@@ -1,0 +1,290 @@
+# CALCRIM No. 560. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "560"
+title: "Homicide: Provocative Act by Defendant"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2011, February 2013"
+  body_sha256: "125ec1771793e17baaf34e1313594239d2007075985d894708df8e36b8210ce2"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The bracket that opens the Degree of Murder section (“[[If you decide that the defendant is guilty of murder…”) never closes. CALCRIM 561 closes the same section after “…is second degree murder.]”, so it is treated as closing there."
+    evidence: "calcrim-2026 pp. 302–303 (PDF 378–379), checked against the rendered page; compare 561"
+    status: confirmed
+questions:
+  - id: goes_beyond_necessary
+    type: boolean
+    prompt: "Include “That goes beyond what is necessary to accomplish the ___” in the definition of provocative act?"
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: defendant_is_charged_in
+    type: boolean
+    prompt: "Include “The defendant is charged [in Count ___] with ___.”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: committing
+    type: multi
+    options: [ { id: o1, label: committing }, { id: o2, label: "attempting to commit" } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_alleged_that_defendant
+    type: boolean
+    prompt: "Include “The People alleged that the defendant committed the following provoca…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “A defendant is not guilty of murder if the killing of ___ was caused…”?"
+  - id: if_you_decide_that_2
+    type: boolean
+    prompt: "Include “If you decide that the defendant is guilty of murder, you must decide…”?"
+  - id: two
+    type: choice
+    options: [ { id: o1, label: two }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - { id: choice, type: boolean, prompt: "Include “___””?" }
+  - id: both_all
+    type: choice
+    options: [ { id: o1, label: both }, { id: o2, label: "all ___." } ]
+    prompt: "Choose one"
+  - id: defendant_has_been_prosecuted
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant has been prosecuted for first degree murder u…”?"
+  - id: murder_attempted_murder
+    type: choice
+    options: [ { id: o1, label: murder }, { id: o2, label: "attempted murder" } ]
+    prompt: "Choose one"
+  - id: caused_was_were_intended
+    type: choice
+    options: [ { id: o1, label: caused }, { id: o2, label: "(was/were) intended to cause" } ]
+    prompt: "Choose one"
+  - id: killing_attempted_killing
+    type: choice
+    options: [ { id: o1, label: killing }, { id: o2, label: "attempted killing" } ]
+    prompt: "Choose one"
+  - id: defendant_is_guilty_first
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant is guilty of first degree murder if the Peopl…”?"
+  - id: prove_that_defendant_is
+    type: boolean
+    prompt: "Give the paragraph beginning “To prove that the defendant is guilty of first degree murde…”?"
+  - id: if_you_decide_that
+    type: boolean
+    prompt: "Give the paragraph beginning “[If you decide that the defendant is guilty of murder, you…”?"
+  - id: if_you_decide_that_3
+    type: boolean
+    prompt: "Include “If you decide that the defendant committed murder, that crime is murd…”?"
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - - opt:
+        - "The defendant is charged "
+        - { opt: [ "in Count ", { field: count } ], if: in_count }
+        - " with "
+        - { field: "text.underlying_crime", hint: "insert underlying crime" }
+        - "."
+      if: defendant_is_charged_in
+    - " The defendant is "
+    - { opt: [ also ], if: also }
+    - " charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with murder. A person can be guilty of murder under the provocative act doctrine even if someone else did the actual killing."
+  - - "To prove that the defendant is guilty of murder under the provocative act doctrine, the People must prove that:"
+  - elements:
+      - n: "1"
+        text:
+          - "In "
+          - { any: committing, options: [ [ committing ], [ { sep: or }, " attempting to commit" ] ] }
+          - " "
+          - { field: "text.underlying_crime", hint: "insert underlying crime" }
+          - ", the defendant intentionally did a provocative act"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that the natural and probable consequences of the provocative act were dangerous to human life and then acted with conscious disregard for life"
+        end: ";"
+      - n: "3"
+        text:
+          - "In response to the defendant’s provocative act, "
+          - { field: "third_party.name", hint: "insert name or description of third party" }
+          - " killed "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: ";"
+      - n: "4"
+        text:
+          - { field: "text.f7" }
+          - "’s "
+          - { note: "insert name of decedent" }
+          - " death was the natural and probable consequence of the defendant’s provocative act"
+        end: "."
+        and: "AND"
+  - [ "A ", { em: "provocative act" }, " is an act:" ]
+  - elements:
+      - n: "1"
+        label: outside
+        if: goes_beyond_necessary
+        text:
+          - "That goes beyond what is necessary to accomplish the "
+          - { field: "text.underlying_crime", hint: "insert underlying crime" }
+        end: ";"
+      - n: "2"
+        label: with-and
+        and: "AND"
+        text:
+          - "Whose natural and probable consequences are dangerous to human life, because there is a high probability that the act will provoke a deadly response"
+        end: "."
+  - - "In order to prove that "
+    - { field: "text.f9" }
+    - "’s "
+    - { note: "insert name of decedent" }
+    - " death was the "
+    - { em: "natural and probable consequence" }
+    - " of the defendant’s provocative act, the People must prove that:"
+  - elements:
+      - n: "1"
+        text:
+          - "A reasonable person in the defendant’s position would have foreseen that there was a high probability that his or her act could begin a chain of events resulting in someone’s death"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant’s act was a direct and substantial factor in causing "
+          - { field: "text.f10" }
+          - "’s "
+          - { note: "insert name of decedent" }
+          - " death"
+        end: ";"
+      - n: "3"
+        text:
+          - { field: "text.f11" }
+          - "’s "
+          - { note: "insert name of decedent" }
+          - " death would not have happened if the defendant had not committed the provocative act"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "substantial factor" }
+    - " is more than a trivial or remote factor. However, it does not need to be the only factor that caused the death."
+  - { note: "Multiple Provocative Acts" }
+  - - opt:
+        - "The People alleged that the defendant committed the following provocative acts: "
+        - { field: "text.acts_alleged", hint: "insert acts alleged" }
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant committed at least one of these acts. However, you do not all need to agree on which act."
+      if: people_alleged_that_defendant
+  - { note: "Independent Criminal Act" }
+  - - opt:
+        - "A defendant is not guilty of murder if the killing of "
+        - { field: "decedent.name", hint: "insert name of decedent" }
+        - " was caused solely by the independent criminal act of someone else. An "
+        - { em: "independent criminal act" }
+        - " is a free, deliberate, and informed criminal act by a person who is not acting with the defendant."
+      if: defendant_is_not_guilty
+  - { note: "Degree of Murder", governs: [ if_you_decide_that ] }
+  - opt:
+      - - opt:
+            - "If you decide that the defendant is guilty of murder, you must decide whether the murder is first or second degree."
+          if: if_you_decide_that_2
+      - { note: "Give if multiple theories alleged.", governs: [ defendant_has_been_prosecuted ] }
+      - opt:
+          - - "The defendant has been prosecuted for first degree murder under "
+            - { choice: two, options: [ [ two ], [ { field: "text.number", hint: "insert number" } ] ] }
+            - " theories: "
+            - "("
+            - "1"
+            - ")"
+            - " "
+            - field: "text.first_theory_e_g"
+              hint: "insert first theory, e.g., “the provocative act was willful, deliberate, and premeditated (murder/attempted murder)”"
+            - " "
+            - { opt: [ and ], if: and }
+            - " "
+            - "("
+            - "2"
+            - ")"
+            - " "
+            - field: "text.second_theory_e_g"
+              hint: "insert second theory, e.g., “the provocative act was committed during the defendant’s perpetration of an enumerated felony"
+            - " "
+            - opt: [ { field: "text.additional_theories", hint: "insert additional theories" }, "”" ]
+              if: choice
+            - "."
+          - - "Each theory of first degree murder has different requirements, and I will instruct you on "
+            - choice: both_all
+              options: [ [ both ], [ "all ", { field: "text.number", hint: "insert number" }, "." ] ]
+          - - "You may not find the defendant guilty of first degree murder unless all of you agree that the People have proved that the defendant committed murder. But all of you do not need to agree on the same theory."
+        if: defendant_has_been_prosecuted
+      - { note: "A. Deliberation and Premeditation", governs: [ defendant_is_guilty_first ] }
+      - opt:
+          - - "The defendant is guilty of first degree murder if the People have proved that "
+            - { pronoun: defendant, forms: [ his, her ] }
+            - " provocative act was a "
+            - { choice: murder_attempted_murder, options: [ [ murder ], [ "attempted murder" ] ] }
+            - " committed willfully, deliberately, and with premeditation. The defendant acted "
+            - { em: willfully }
+            - " in committing this provocative act if "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " intended to kill. The defendant acted "
+            - { em: deliberately }
+            - " if "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " carefully weighed the considerations for and against "
+            - { pronoun: defendant, forms: [ his, her ] }
+            - " choice and, knowing the consequences, decided to kill. The defendant acted with "
+            - { em: premeditation }
+            - " if "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " decided to kill before committing the provocative act"
+            - { opt: [ s ], if: act_plural }
+            - " that "
+            - choice: caused_was_were_intended
+              options:
+                - [ caused ]
+                - [ { when: [ "!act_plural", act_plural ], options: [ was, were ] }, " intended to cause" ]
+            - " death."
+          - - "The length of time the person spends considering whether to kill does not alone determine whether the "
+            - { choice: killing_attempted_killing, options: [ [ killing ], [ "attempted killing" ] ] }
+            - " is deliberate and premeditated. The amount of time required for deliberation and premeditation may vary from person to person and according to the circumstances. A decision to kill made rashly, impulsively, or without careful consideration is not deliberate and premeditated. On the other hand, a cold, calculated decision to kill can be reached quickly. The test is the extent of the reflection, not the length of time."
+        if: defendant_is_guilty_first
+      - note: "Give the following paragraph if more than one defendant was involved in the provocative act"
+      - - "For a defendant to be found guilty of first degree murder, "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " personally must have acted willfully, deliberately, and with premeditation when the "
+        - { choice: murder_attempted_murder, options: [ [ murder ], [ "attempted murder" ] ] }
+        - " was committed."
+      - { note: "B. Enumerated Felony", governs: [ prove_that_defendant_is ] }
+      - opt:
+          - - "To prove that the defendant is guilty of first degree murder, the People must prove that:"
+          - elements:
+              - n: "1"
+                text:
+                  - "As a result of the defendant’s provocative act, "
+                  - { field: "decedent.name", hint: "insert name of decedent" }
+                  - " was killed during the commission of "
+                  - { field: "text.pen_code_189_felony", hint: "insert Pen. Code, § 189 felony" }
+                end: ";"
+              - n: "2"
+                text:
+                  - "Defendant intended to commit "
+                  - { field: "text.pen_code_189_felony", hint: "insert Pen. Code, § 189 felony" }
+                  - " when "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " did the provocative act"
+                end: "."
+                and: "AND"
+          - - "In deciding whether the defendant intended to commit "
+            - { field: "text.pen_code_189_felony", hint: "insert Pen. Code, § 189 felony" }
+            - " and whether the death occurred during the commission of "
+            - { field: "text.pen_code_189_felony", hint: "insert Pen. Code, § 189 felony" }
+            - ", you should refer to the instructions I have given you on "
+            - { field: "text.pen_code_189_felony", hint: "insert Pen. Code, § 189 felony" }
+            - "."
+        if: prove_that_defendant_is
+      - note: "C. If there is another theory, see Bench Note below and modify and use CALCRIM No. 521 in a manner consistent with the modifications in section A. Deliberation and Premeditation"
+      - - "The People have the burden of proving beyond a reasonable doubt that the killing was first degree murder rather than a lesser crime. If the People have not met this burden, you must find the defendant not guilty of first degree murder."
+      - - "Any murder that does not meet these requirements for first degree murder is second degree murder."
+    if: if_you_decide_that
+    unclosed: e1
+  - - opt:
+        - "If you decide that the defendant committed murder, that crime is murder in the second degree."
+      if: if_you_decide_that_3
+people:
+  third_party: { label: "Third party", uses: [ name ] }
+  decedent: { label: "Decedent", uses: [ name ] }

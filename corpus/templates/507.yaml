@@ -1,0 +1,207 @@
+# CALCRIM No. 507. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "507"
+title: "Justifiable Homicide: By Peace Officer"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2011, February 2012, August 2012, April 2020, September 2022"
+  body_sha256: "533de67c248b74ba4704e652767c450770b1b8edb60abdc1c66cb1b749e45adb"
+review: "machine-checked"
+questions:
+  - id: murder
+    type: multi
+    options:
+      - { id: o1, label: murder }
+      - { id: o2, label: manslaughter }
+      - { id: o3, label: "attempted murder" }
+      - { id: o4, label: "attempted voluntary manslaughter" }
+    prompt: "Which apply? (one or more)"
+  - id: killed_attempted_kill
+    type: choice
+    options: [ { id: o1, label: killed }, { id: o2, label: "attempted to kill" } ]
+    prompt: "Choose one"
+  - id: acting_as_peace_officer
+    type: choice
+    options:
+      - { id: o1, label: "acting as a peace officer" }
+      - { id: o2, label: "obeying a peace officer’s command for aid and assistance" }
+    prompt: "Choose one"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    prompt: "Choose one"
+  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
+  - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
+  - id: loss_consciousness
+    type: multi
+    options:
+      - { id: o1, label: "loss of consciousness" }
+      - { id: o2, label: concussion }
+      - { id: o3, label: "bone fracture" }
+      - id: o4
+        label: "protracted loss or impairment of function of any bodily member or organ"
+      - { id: o5, label: "a wound requiring extensive suturing" }
+      - { id: o6, label: "serious disfigurement" }
+    prompt: "Which apply? (one or more)"
+  - id: serious_bodily_injury_means
+    type: boolean
+    prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
+  - id: threat_death_serious_bodily
+    type: boolean
+    prompt: "Include “A threat of death or serious bodily injury is imminent when, based on…”?"
+  - id: totality_circumstances_means_all
+    type: boolean
+    prompt: "Include “Totality of the circumstances means all facts known to the defendant…”?"
+  - id: deadly_force_means_any
+    type: boolean
+    prompt: "Include “Deadly force means any use of force that creates a substantial risk o…”?"
+  - id: peace_officer_who_makes
+    type: boolean
+    prompt: "Include “A peace officer who makes or attempts to make an arrest need not retr…”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: murder_2
+    type: multi
+    options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is not guilty of "
+    - any: murder
+      options:
+        - [ murder ]
+        - [ { sep: or }, " manslaughter" ]
+        - [ "attempted murder" ]
+        - [ { sep: or }, " attempted voluntary manslaughter" ]
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { choice: killed_attempted_kill, options: [ [ killed ], [ "attempted to kill" ] ] }
+    - " someone while "
+    - choice: acting_as_peace_officer
+      options:
+        - [ "acting as a peace officer" ]
+        - [ "obeying a peace officer’s command for aid and assistance" ]
+    - ". "
+    - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+    - " "
+    - { opt: [ attempted ], if: attempted }
+    - " killing is justified, and therefore not unlawful, if:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was "
+          - choice: acting_as_peace_officer
+            options: [ [ "a peace officer" ], [ "obeying a peace officer’s command for aid and assistance" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - { opt: [ attempted ], if: attempted }
+          - " killing was committed while the defendant either"
+        end: ":"
+        and: "AND"
+  - elements:
+      - n: "A"
+        text:
+          - "Reasonably believed, based on the totality of the circumstances, that the force was necessary to defend against an imminent threat of death or serious bodily injury to the defendant or another person"
+        end: ";"
+      - n: "B"
+        text: [ "Reasonably believed, based on the totality of the circumstances, that" ]
+        end: ":"
+        and: "OR"
+    style: upper
+  - elements:
+      - n: "B1"
+        text: [ { field: "fleeing_felon.name", hint: "insert name of fleeing felon" }, " was fleeing" ]
+        end: ";"
+      - n: "B2"
+        text:
+          - "The force was necessary to arrest or detain "
+          - { field: "fleeing_felon.name", hint: "insert name of fleeing felon" }
+          - " for the crime of "
+          - { field: "text.name_felony", hint: "insert name of felony" }
+        end: ";"
+      - n: "B3"
+        text:
+          - "The commission of the crime of "
+          - { field: "text.name_felony", hint: "insert name of felony" }
+          - " created a risk of or resulted in death or serious bodily injury to another person"
+        end: ";"
+      - n: "B4"
+        text:
+          - { field: "fleeing_felon.name", hint: "insert name of fleeing felon" }
+          - " would cause death or serious bodily injury to another person unless immediately arrested or detained"
+        end: "."
+        and: "AND"
+    prefix: "B"
+  - - opt:
+        - "A "
+        - { em: "serious bodily injury" }
+        - " means a serious impairment of physical condition. Such an injury may include"
+        - { opt: [ ", but is not limited to" ], if: but_is_not_limited }
+        - ": "
+        - any: loss_consciousness
+          options:
+            - [ "loss of consciousness" ]
+            - [ concussion ]
+            - [ "bone fracture" ]
+            - [ "protracted loss or impairment of function of any bodily member or organ" ]
+            - [ "a wound requiring extensive suturing" ]
+            - [ { sep: and }, " serious disfigurement" ]
+        - "."
+      if: serious_bodily_injury_means
+  - - opt:
+        - "A threat of death or serious bodily injury is "
+        - { em: imminent }
+        - " when, based on the totality of the circumstances, a reasonable officer in the same situation would believe that a person has the present ability, opportunity, and apparent intent to immediately cause death or serious bodily injury to the peace officer or to another person. An imminent harm is not merely a fear of future harm, no matter how great the fear and no matter how great the likelihood of the harm, but is one that, from appearances, must be instantly confronted and addressed."
+      if: threat_death_serious_bodily
+  - - opt:
+        - { em: "Totality of the circumstances" }
+        - " means all facts known to the defendant at the time, including the conduct of the defendant and "
+        - { field: "decedent.name", hint: "insert name of decedent" }
+        - " leading up to the use of deadly force."
+      if: totality_circumstances_means_all
+  - - opt:
+        - { em: "Deadly force" }
+        - " means any use of force that creates a substantial risk of causing death or serious bodily injury. Deadly force includes, but is not limited to, the discharge of a firearm."
+      if: deadly_force_means_any
+  - - opt:
+        - "A peace officer who makes or attempts to make an arrest need not retreat or stop because the person being arrested is resisting or threatening to resist. A peace officer does not lose "
+        - { pronoun: officer, forms: [ his, her ] }
+        - " right to self-defense by using objectively reasonable force to arrest or to prevent escape or to overcome resistance."
+      if: peace_officer_who_makes
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g, “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - "The People have the burden of proving beyond a reasonable doubt that the "
+    - { opt: [ attempted ], if: attempted }
+    - " killing was not justified. If the People have not met this burden, you must find the defendant not guilty of "
+    - { opt: [ attempted ], if: attempted }
+    - " "
+    - { any: murder_2, options: [ [ murder ], [ { sep: or }, " manslaughter" ] ] }
+    - "."
+people:
+  fleeing_felon: { label: "Fleeing felon", uses: [ name ] }
+  decedent: { label: "Decedent", uses: [ name ] }
+  officer: { label: "Officer", uses: [ agency ] }

@@ -147,7 +147,13 @@ export function markupProblems(t: Template, input: RenderInput): string[] {
       const e = x.e;
       // A conjunction printed unbracketed before a required element is always
       // shown; it must then not be the first element.
-      if (e.and !== undefined && e.if === undefined && !e.and.startsWith("[") && i === 0)
+      if (
+        e.and !== undefined &&
+        e.if === undefined &&
+        !e.and.startsWith("[") &&
+        e.label !== "with-and" &&
+        i === 0
+      )
         p.push(`element ${e.n}: printed ${e.and} but it is the first element`);
     });
   }

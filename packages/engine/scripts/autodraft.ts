@@ -312,10 +312,11 @@ class Drafter {
 // ---------------------------------------------------------------------------
 // Block parsing
 
-const EL_RE = /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|[a-h]|[A-H])\. (.*)$/s;
+const EL_RE = /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|[a-h]|[A-H]\d?)\. (.*)$/s;
 
 /** Numbering style of a printed element label. */
-function labelStyle(n: string): "number" | "alpha" | "upper" {
+function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" {
+  if (/^[A-H]\d$/.test(n)) return "prefixed";
   return /^[a-h]$/.test(n) ? "alpha" : /^[A-H]$/.test(n) ? "upper" : "number";
 }
 const END_RE = /(\(;\/\.\)|[;.:])$/;
@@ -481,7 +482,8 @@ function draft(rec: ExtractedRecord): Template {
         out.push({
           elements: run,
           ...(plain ? { plain: true as const } : {}),
-          ...(style !== "number" ? { style } : {}),
+          ...(style === "alpha" || style === "upper" ? { style } : {}),
+          ...(style === "prefixed" ? { prefix: els[0]!.n[0]! } : {}),
         });
       }
       list = null;

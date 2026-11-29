@@ -108,6 +108,7 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [500](review/500.md) | Homicide: General Principles | machine-checked |
 | [505](review/500.md) | Justifiable Homicide: Self-Defense or Defense of Another | machine-checked |
 | [506](review/500.md) | Justifiable Homicide: Defending Against Harm to Person Within Home or on Property | machine-checked |
+| [507](review/500.md) | Justifiable Homicide: By Peace Officer | machine-checked |
 | [508](review/500.md) | Justifiable Homicide: Citizen Arrest (Non-Peace Officer) | machine-checked |
 | [509](review/500.md) | Justifiable Homicide: Non-Peace Officer Preserving the Peace | machine-checked |
 | [510](review/500.md) | Excusable Homicide: Accident | machine-checked |
@@ -121,7 +122,11 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [525](review/500.md) | Second Degree Murder: Discharge From Motor Vehicle (Pen. Code, § 190(d)) | machine-checked |
 | [526](review/500.md) | Implied Malice Murder: Aiding and Abetting | machine-checked |
 | [540A](review/500.md) | Felony Murder: First Degree—Defendant Allegedly Committed Fatal Act (Pen. Code, § 189) | machine-checked |
+| [540B](review/500.md) | Felony Murder: First Degree—Coparticipant Allegedly Committed Fatal Act (Pen. Code, § 189) | machine-checked |
+| [540C](review/500.md) | Felony Murder: First Degree—Other Acts Allegedly Caused Death (Pen. Code, § 189) | machine-checked |
 | [548](review/500.md) | Murder: Alternative Theories | machine-checked |
+| [560](review/500.md) | Homicide: Provocative Act by Defendant | machine-checked |
+| [561](review/500.md) | Homicide: Provocative Act by Accomplice | machine-checked |
 | [562](review/500.md) | Transferred Intent | machine-checked |
 | [563](review/500.md) | Conspiracy to Commit Murder (Pen. Code, § 182) | machine-checked |
 | [570](review/500.md) | Voluntary Manslaughter: Heat of Passion—Lesser Included Offense (Pen. Code, § 192(a)) | machine-checked |

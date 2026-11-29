@@ -1,0 +1,503 @@
+# CALCRIM No. 540B. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "540B"
+title: "Felony Murder: First Degree—Coparticipant Allegedly Committed Fatal Act (Pen. Code, § 189)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2010, August 2013, February 2015, September 2019, April 2020, September 2020, September 2023, February 2025,* February 2026*"
+  body_sha256: "a95561678b41ca5c8478ea8d93b074a9ae467b85bf91d43a4c92ebeac53def1c"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "CALCRIM opens a second bracket before element 5B (“[5A. … AND [5B. …]”) that never closes; treated as one bracket around 5A and 5B."
+    evidence: "calcrim-2026 p. 284 (PDF 360), checked against the rendered page"
+    status: confirmed
+  - id: e2
+    kind: structure
+    note: "In element 5B, the parenthesis closes after the first option (“(aided and abetted[,])/[or] counseled…”) and again at the end of the list; treated as one list of alternatives."
+    evidence: "calcrim-2026 p. 284 (PDF 360), checked against the rendered page"
+    status: confirmed
+  - id: e3
+    kind: spacing
+    note: "No space between “in the” and the felony blank (“major participant in the______”), so the jury text reads “in therobbery”. Probably a missing space. Reproduced as printed."
+    evidence: "calcrim-2026 p. 284 (PDF 360), checked against the rendered page"
+    status: confirmed
+questions:
+  - id: liability_theory
+    type: multi
+    prompt: "Which theories of liability for element 5? (each one given takes the next number: 5, then 6, then 7)"
+    options:
+      - { id: intent_to_kill, label: "Pen. Code, § 189(e)(2): intent to kill and aiding the murder" }
+      - { id: major_participant, label: "Pen. Code, § 189(e)(3): major participant with reckless indifference" }
+      - { id: peace_officer, label: "Pen. Code, § 189(f): victim was a peace officer" }
+  - id: assisted_how
+    type: multi
+    prompt: "How did the defendant assist the perpetrator? (one or more)"
+    options:
+      - { id: aided, label: "aided and abetted" }
+      - { id: counseled, label: "counseled" }
+      - { id: commanded, label: "commanded" }
+      - { id: induced, label: "induced" }
+      - { id: solicited, label: "solicited" }
+      - { id: requested, label: "requested" }
+      - { id: assisted, label: "assisted" }
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: defendant_is_charged_in
+    type: boolean
+    prompt: "Include “The defendant is charged [in Count ___] with murder, under a theory o…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - { id: attempted_commit, type: boolean, prompt: "Include “or attempted to commit”?" }
+  - id: committed_attempted_commit
+    type: multi
+    options:
+      - { id: o1, label: "committed [or attempted to commit]" }
+      - { id: o2, label: "aided and abetted" }
+      - { id: o3, label: "was a member of a conspiracy to commit" }
+    prompt: "Which apply? (one or more)"
+  - id: intended_commit
+    type: multi
+    options:
+      - { id: o1, label: "intended to commit" }
+      - { id: o2, label: "intended to aid and abet the perpetrator in committing" }
+      - { id: o3, label: "intended that one or more of the members of the conspiracy commit" }
+    prompt: "Which apply? (one or more)"
+  - { id: attempt_commit, type: boolean, prompt: "Include “or attempt to commit”?" }
+  - id: whom_defendant_was
+    type: multi
+    options:
+      - { id: o1, label: "whom the defendant was aiding and abetting" }
+      - { id: o2, label: "with whom the defendant conspired" }
+    prompt: "Which apply? (one or more)"
+  - { id: attempting_commit, type: boolean, prompt: "Include “or attempting to commit”?" }
+  - id: person_may_be_guilty
+    type: boolean
+    prompt: "Include “A person may be guilty of felony murder of a peace officer even if th…”?"
+  - id: defendant
+    type: multi
+    options: [ { id: o1, label: "the defendant" }, { id: o2, label: "the perpetrator" } ]
+    prompt: "Which apply? (one or more)"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: decide_whether_defendant_aided
+    type: boolean
+    prompt: "Include “To decide whether the defendant aided and abetted a crime, please ref…”?"
+  - id: decide_whether_defendant_was
+    type: boolean
+    prompt: "Include “To decide whether the defendant was a member of a conspiracy to commi…”?"
+  - id: intended_commit_2
+    type: multi
+    options:
+      - { id: o1, label: "intended to commit" }
+      - { id: o2, label: "aid and abet" }
+      - { id: o3, label: "been a member of a conspiracy to commit" }
+    prompt: "Which apply? (one or more)"
+  - id: felony_felonies
+    type: choice
+    options: [ { id: o1, label: felony }, { id: o2, label: felonies } ]
+    prompt: "Choose one"
+  - id: defendant_must_have_intended
+    type: boolean
+    prompt: "Include “The defendant must have (intended to commit[,]/[or] aid and abet[,]/[…”?"
+  - id: it_is_not_required
+    type: boolean
+    prompt: "Include “It is not required that the person die immediately, as long as the ac…”?"
+  - id: victim_intended_victim
+    type: choice
+    options: [ { id: o1, label: victim }, { id: o2, label: "intended victim" } ]
+    prompt: "Choose one"
+  - id: it_is_not_required_2
+    type: boolean
+    prompt: "Include “It is not required that the person killed be the (victim/intended vic…”?"
+  - id: it_is_not_required_3
+    type: boolean
+    prompt: "Include “It is not required that the defendant be present when the act causing…”?"
+  - id: you_may_not_find
+    type: boolean
+    prompt: "Give the paragraph beginning “You may not find the defendant guilty of felony murder unle…”?"
+  - id: person_acts_with_reckless
+    type: boolean
+    prompt: "Include “A person acts with reckless indifference to human life when he or she…”?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: did_defendant_know_that
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] would be p…”?"
+  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - id: did_defendant_know_that_2
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
+  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - id: did_defendant_know_that_3
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
+  - id: did_defendant_know_number
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant know the number of weapons involved?”?"
+  - id: was_defendant_near_person
+    type: boolean
+    prompt: "Give the paragraph beginning “Was the defendant near the person(s) killed when the killin…”?"
+  - id: did_defendant_have_opportunity
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant have an opportunity to stop the killing o…”?"
+  - id: how_long_did_crime
+    type: boolean
+    prompt: "Give the paragraph beginning “How long did the crime last?”?"
+  - id: was_defendant_aware_anything
+    type: boolean
+    prompt: "Give the paragraph beginning “Was the defendant aware of anything that would make a copar…”?"
+  - id: did_defendant_try_minimize
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant try to minimize the possibility of violen…”?"
+  - id: how_old_was_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “How old was the defendant?”?"
+  - { id: choice, type: boolean, prompt: "Give the paragraph beginning “___”?" }
+  - id: when_you_decide_whether
+    type: boolean
+    prompt: "Give the paragraph beginning “When you decide whether the defendant acted with reckless i…”?"
+  - id: what_was_defendant_role
+    type: boolean
+    prompt: "Give the paragraph beginning “What was the defendant’s role in planning the crime that le…”?"
+  - id: what_was_defendant_role_2
+    type: boolean
+    prompt: "Give the paragraph beginning “What was the defendant’s role in supplying or using lethal…”?"
+  - id: what_did_defendant_know
+    type: boolean
+    prompt: "Give the paragraph beginning “What did the defendant know about dangers posed by the crim…”?"
+  - id: was_defendant_in_position
+    type: boolean
+    prompt: "Give the paragraph beginning “Was the defendant in a position to facilitate or to prevent…”?"
+  - id: did_defendant_action_inaction
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant’s action or inaction play a role in the d…”?"
+  - id: what_did_defendant_do
+    type: boolean
+    prompt: "Give the paragraph beginning “What did the defendant do after lethal force was used?”?"
+  - { id: choice_2, type: boolean, prompt: "Give the paragraph beginning “___”?" }
+  - id: when_you_decide_whether_2
+    type: boolean
+    prompt: "Give the paragraph beginning “When you decide whether the defendant was a major participa…”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_peace_officer"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: weapon_plural, type: boolean, prompt: "Include the “s” in “weapon[s]”?" }
+  - { id: death_plural, type: boolean, prompt: "Include the “s” in “death[s]”?" }
+  - id: participant_plural
+    type: boolean
+    prompt: "Include the “s” in “participant[s]”?"
+body:
+  - { note: "Give the following introductory sentence when not giving CALCRIM No. 540A." }
+  - - opt:
+        - "The defendant is charged "
+        - { opt: [ "in Count ", { field: count } ], if: in_count }
+        - " with murder, under a theory of first degree felony murder."
+      if: defendant_is_charged_in
+  - - "The defendant may "
+    - { opt: [ also ], if: also }
+    - " be guilty of murder, under a theory of felony murder, even if another person did the act that resulted in the death. I will call the other person the "
+    - { em: "perpetrator." }
+  - - "To prove that the defendant is guilty of first degree murder under this theory, the People must prove that:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: committed_attempted_commit
+            options:
+              - [ "committed ", { opt: [ "or attempted to commit" ], if: attempted_commit }, { sep: "," } ]
+              - [ { sep: or }, " aided and abetted", { sep: "," } ]
+              - [ { sep: or }, " was a member of a conspiracy to commit" ]
+          - " "
+          - field: "text.felony_felonies_from_pen"
+            hint: "insert felony or felonies from Pen. Code, § 189"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - any: intended_commit
+            options:
+              - [ "intended to commit", { sep: "," } ]
+              - [ { sep: or }, " intended to aid and abet the perpetrator in committing", { sep: "," } ]
+              - [ { sep: or }, " intended that one or more of the members of the conspiracy commit" ]
+          - " "
+          - field: "text.felony_felonies_from_pen"
+            hint: "insert felony or felonies from Pen. Code, § 189"
+        end: ";"
+      - n: "3"
+        text:
+          - "If the defendant did not personally commit "
+          - { opt: [ "or attempt to commit" ], if: attempt_commit }
+          - " "
+          - field: "text.felony_felonies_from_pen"
+            hint: "insert felony or felonies from Pen. Code, § 189"
+          - ", then a perpetrator, "
+          - any: whom_defendant_was
+            options:
+              - [ "whom the defendant was aiding and abetting" ]
+              - [ { sep: or }, " with whom the defendant conspired" ]
+          - ", committed "
+          - { opt: [ "or attempted to commit" ], if: attempted_commit }
+          - " "
+          - field: "text.felony_felonies_from_pen"
+            hint: "insert felony or felonies from Pen. Code, § 189"
+        end: ";"
+      - n: "4"
+        text:
+          - "While committing "
+          - { opt: [ "or attempting to commit" ], if: attempting_commit }
+          - " "
+          - field: "text.felony_felonies_from_pen"
+            hint: "insert felony or felonies from Pen. Code, § 189"
+          - ", the perpetrator caused the death of another person"
+        end: ";"
+      - alt: liability_theory
+        or: "OR"
+        sequential: true
+        options:
+          - note: "Alternative for Pen. Code, § 189(e)(2) and (e)(3) liability"
+            elements:
+              - { n: "5A", text: "The defendant intended to kill", end: ";" }
+              - n: "5B"
+                and: "AND"
+                strayOpen: e1
+                text:
+                  - "The defendant "
+                  - any: assisted_how
+                    options:
+                      - [ "aided and abetted", { sep: "," }, { erratum: e2, printed: ")" } ]
+                      - [ { sep: or }, " counseled", { sep: "," } ]
+                      - [ { sep: or }, " commanded", { sep: "," } ]
+                      - [ { sep: or }, " induced", { sep: "," } ]
+                      - [ { sep: or }, " solicited", { sep: "," } ]
+                      - [ { sep: or }, " requested", { sep: "," } ]
+                      - [ { sep: or }, " assisted" ]
+                  - " the perpetrator in the commission of first degree murder"
+                end: "(./;)"
+          - elements:
+              - n: "(5A/6A)"
+                text: [ "The defendant was a major participant in the", { erratum: e3 }, { field: "text.felony_felonies_from_pen", hint: "insert felony or felonies from Pen. Code, § 189" } ]
+                end: ";"
+              - n: "(5B/6B)"
+                and: "AND"
+                text:
+                  - "When the defendant participated in the "
+                  - { field: "text.felony_felonies_from_pen", hint: "insert felony or felonies from Pen. Code, § 189" }
+                  - ", "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " acted with reckless indifference to human life"
+                end: "(./;)"
+          - note: "Alternative for Pen. Code, § 189(f) liability"
+            elements:
+              - n: "(5A/6A/7A)"
+                text:
+                  - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+                  - " was a peace officer lawfully performing "
+                  - { pronoun: officer, forms: [ his, her ] }
+                  - " duties as a peace officer"
+                end: ";"
+              - n: "(5B/6B/7B)"
+                and: "AND"
+                text:
+                  - "When the defendant acted, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " knew, or reasonably should have known, that "
+                  - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+                  - " was a peace officer performing "
+                  - { pronoun: officer, forms: [ his, her ] }
+                  - " duties"
+                end: "."
+  - - opt:
+        - "A person may be guilty of felony murder of a peace officer even if the killing was unintentional, accidental, or negligent."
+      if: person_may_be_guilty
+  - - "To decide whether "
+    - { any: defendant, options: [ [ "the defendant" ], [ { sep: and }, " the perpetrator" ] ] }
+    - " committed "
+    - { opt: [ "or attempted to commit" ], if: attempted_commit }
+    - " "
+    - field: "text.felony_felonies_from_pen"
+      hint: "insert felony or felonies from Pen. Code, § 189"
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - ". "
+    - opt:
+        - "To decide whether the defendant aided and abetted a crime, please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on aiding and abetting."
+      if: decide_whether_defendant_aided
+    - " "
+    - opt:
+        - "To decide whether the defendant was a member of a conspiracy to commit a crime, please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on conspiracy."
+      if: decide_whether_defendant_was
+    - " You must apply those instructions when you decide whether the People have proved first degree murder under a theory of felony murder."
+  - - opt:
+        - "The defendant must have "
+        - any: intended_commit_2
+          options:
+            - [ "intended to commit", { sep: "," } ]
+            - [ { sep: or }, " aid and abet", { sep: "," } ]
+            - [ { sep: or }, " been a member of a conspiracy to commit" ]
+        - " the "
+        - { choice: felony_felonies, options: [ [ felony ], [ felonies ] ] }
+        - " of "
+        - { field: "text.f8" }
+        - " "
+        - { em: "insert felony or felonies from Pen. Code, § 189" }
+        - " before or at the time of the death."
+      if: defendant_must_have_intended
+  - - opt:
+        - "It is not required that the person die immediately, as long as the act causing death occurred while the defendant was committing the "
+        - { choice: felony_felonies, options: [ [ felony ], [ felonies ] ] }
+        - "."
+      if: it_is_not_required
+  - - opt:
+        - "It is not required that the person killed be the "
+        - { choice: victim_intended_victim, options: [ [ victim ], [ "intended victim" ] ] }
+        - " of the "
+        - { choice: felony_felonies, options: [ [ felony ], [ felonies ] ] }
+        - "."
+      if: it_is_not_required_2
+  - - opt:
+        - "It is not required that the defendant be present when the act causing the death occurs."
+      if: it_is_not_required_3
+  - opt:
+      - [ "You may not find the defendant guilty of felony murder unless all of" ]
+      - - "you agree that the defendant or a perpetrator caused the death of another. You do not all need to agree, however, whether the defendant or a perpetrator caused that death."
+    if: you_may_not_find
+  - note: "The following instructions can be given when reckless indifference and major participant under Pen. Code, § 189(e)(3) applies."
+  - - opt:
+        - "A person "
+        - { em: "acts with reckless indifference to human life" }
+        - " when he or she engages in criminal activity that a reasonable person would know involves a grave risk of death and he or she knows that the activity involves a grave risk of death."
+      if: person_acts_with_reckless
+  - opt:
+      - - "When you decide whether the defendant acted with "
+        - { em: "reckless indifference to human life" }
+        - ", consider all the evidence. No one of the following factors is necessary, nor is any one of them necessarily enough, to determine whether the defendant acted with reckless indifference to human life. Among the factors you may consider are:"
+      - opt:
+          - bullet:
+              - "Did the defendant know that "
+              - { opt: [ a ], if: a }
+              - " lethal weapon"
+              - { opt: [ s ], if: weapon_plural }
+              - " would be present during the "
+              - { field: "text.underlying_felony", hint: "insert underlying felony" }
+              - "?"
+        if: did_defendant_know_that
+      - opt:
+          - bullet:
+              - "Did the defendant know that "
+              - { opt: [ a ], if: a_2 }
+              - " lethal weapon"
+              - { opt: [ s ], if: weapon_plural }
+              - " "
+              - { when: [ "!weapon_plural", weapon_plural ], options: [ was, were ] }
+              - " likely to be used?"
+        if: did_defendant_know_that_2
+      - opt:
+          - bullet:
+              - "Did the defendant know that "
+              - { opt: [ a ], if: a_3 }
+              - " lethal weapon"
+              - { opt: [ s ], if: weapon_plural }
+              - " "
+              - { when: [ "!weapon_plural", weapon_plural ], options: [ was, were ] }
+              - " used?"
+        if: did_defendant_know_that_3
+      - opt: [ { bullet: [ "Did the defendant know the number of weapons involved?" ] } ]
+        if: did_defendant_know_number
+      - opt:
+          - bullet: [ "Was the defendant near the person", "(", s, ")", " killed when the killing occurred?" ]
+        if: was_defendant_near_person
+      - opt:
+          - bullet:
+              - "Did the defendant have an opportunity to stop the killing or to help the victim"
+              - "("
+              - s
+              - ")"
+              - "?"
+        if: did_defendant_have_opportunity
+      - { opt: [ { bullet: [ "How long did the crime last?" ] } ], if: how_long_did_crime }
+      - opt:
+          - bullet: [ "Was the defendant aware of anything that would make a coparticipant likely to kill?" ]
+        if: was_defendant_aware_anything
+      - opt: [ { bullet: [ "Did the defendant try to minimize the possibility of violence?" ] } ]
+        if: did_defendant_try_minimize
+      - { opt: [ { bullet: [ "How old was the defendant?" ] } ], if: how_old_was_defendant }
+      - opt:
+          - bullet: [ { field: "text.any_other_relevant_factors", hint: "insert any other relevant factors" } ]
+        if: choice
+    if: when_you_decide_whether
+  - opt:
+      - - "When you decide whether the defendant was a "
+        - { em: "major participant" }
+        - ", consider all the evidence. No one of the following factors is necessary, nor is any one of them necessarily enough, to determine whether the defendant was a major participant. Among the factors you may consider are:"
+      - opt:
+          - bullet:
+              - "What was the defendant’s role in planning the crime that led to the death"
+              - { opt: [ s ], if: death_plural }
+              - "?"
+        if: what_was_defendant_role
+      - opt: [ { bullet: [ "What was the defendant’s role in supplying or using lethal weapons?" ] } ]
+        if: what_was_defendant_role_2
+      - opt:
+          - bullet:
+              - "What did the defendant know about dangers posed by the crime, any weapons used, or past experience or conduct of the other participant"
+              - { opt: [ s ], if: participant_plural }
+              - "?"
+        if: what_did_defendant_know
+      - opt: [ { bullet: [ "Was the defendant in a position to facilitate or to prevent the death?" ] } ]
+        if: was_defendant_in_position
+      - opt: [ { bullet: [ "Did the defendant’s action or inaction play a role in the death?" ] } ]
+        if: did_defendant_action_inaction
+      - opt: [ { bullet: [ "What did the defendant do after lethal force was used?" ] } ]
+        if: what_did_defendant_do
+      - opt:
+          - bullet: [ { field: "text.any_other_relevant_factors", hint: "insert any other relevant factors" } ]
+        if: choice_2
+    if: when_you_decide_whether_2
+  - { note: "Give the following instructions when Pen. Code, § 189(f) applies." }
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a peace officer."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a peace officer if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - { field: "text.title_peace_officer", hint: "insert title of peace officer" }
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+people: { officer: { label: "Peace officer", uses: [ name, agency ] } }

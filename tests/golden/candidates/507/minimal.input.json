@@ -1,0 +1,56 @@
+{
+  "answers": {
+    "murder": [
+      "o1"
+    ],
+    "killed_attempted_kill": "o1",
+    "acting_as_peace_officer": "o1",
+    "a_or_an": "o1",
+    "attempted": false,
+    "but_is_not_limited": false,
+    "loss_consciousness": [
+      "o1"
+    ],
+    "serious_bodily_injury_means": false,
+    "threat_death_serious_bodily": false,
+    "totality_circumstances_means_all": false,
+    "deadly_force_means_any": false,
+    "peace_officer_who_makes": false,
+    "person_who_is_employed": false,
+    "person_employed_by_is": false,
+    "murder_2": [
+      "o1"
+    ]
+  },
+  "people": {
+    "decedent": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    },
+    "fleeing_felon": {
+      "name": "Riley Placeholder",
+      "title": "highway patrol officer",
+      "agency": "the Department of Fish and Wildlife",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Casey Testcase",
+      "title": "game warden",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_facts_necessary_make": "example description facts necessary make",
+    "name_felony": "example name felony"
+  }
+}

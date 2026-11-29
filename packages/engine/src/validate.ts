@@ -259,6 +259,13 @@ export function semanticIssues(t: Template): ValidationIssue[] {
             checkUnbalanced(it, ep);
             if (it.andOutside && (it.if === undefined || it.and === undefined))
               add(ep, "andOutside needs an optional element with a conjunction");
+            if (it.strayOpen) checkErratum(it.strayOpen, `${ep}/strayOpen`, true);
+            if (it.label === "outside" && it.if === undefined)
+              add(ep, `a number printed outside the brackets needs an optional element`);
+            if (it.label === "with-and" && it.and === undefined)
+              add(ep, `a number printed with the conjunction needs a conjunction`);
+            if (it.label !== undefined && it.andOutside)
+              add(ep, "label and andOutside can't be combined");
             if (it.note !== undefined && it.and === undefined)
               add(ep, "an element's note follows its conjunction; use a separate note item");
             if (it.if === undefined && (it.unclosed || it.unopened))
@@ -287,9 +294,14 @@ export function semanticIssues(t: Template): ValidationIssue[] {
             it.options.forEach((o, k) => checkUnbalanced(o, `${ep}/options/${k}`));
             it.options.forEach((o, k) =>
               o.elements.forEach((e, m) => {
-                if (e.if !== undefined || e.and !== undefined || e.andOutside) {
-                  add(`${ep}/options/${k}/elements/${m}`, "elements in a group can't have if/and");
+                if (e.if !== undefined || e.andOutside || (m === 0 && e.and !== undefined)) {
+                  add(
+                    `${ep}/options/${k}/elements/${m}`,
+                    "elements in a group can't be optional, and only a later part of an alternative can have a conjunction",
+                  );
                 }
+                if (e.strayOpen)
+                  checkErratum(e.strayOpen, `${ep}/options/${k}/elements/${m}/strayOpen`, true);
                 walkInlines(e.text, `${ep}/options/${k}/elements/${m}/text`, false);
               }),
             );

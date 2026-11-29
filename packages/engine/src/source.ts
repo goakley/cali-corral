@@ -56,6 +56,8 @@ function wrap(open: string, s: string, close: string, u: Unbalanced): string {
   return (u.unopened ? "" : open) + s + (u.unclosed ? "" : close);
 }
 
+const unbracketed = (s: string): string => s.replace(/^\[|\]$/g, "");
+
 function blocks(bs: Block[]): string[] {
   return bs.flatMap(block);
 }
@@ -97,8 +99,17 @@ function elementItem(it: ElementItem): string[] {
 }
 
 function element(e: Element): string[] {
-  const line = `${e.n}. ${inlines(e.text)}${e.end}`;
+  const body = `${inlines(e.text)}${e.end}`;
+  const stray = e.strayOpen ? "[" : "";
   const note = e.note !== undefined ? [`<${e.note}>`] : [];
+  const wrapped = (s: string): string => (e.if !== undefined ? wrap("[", s, "]", e) : s);
+  if (e.label === "outside")
+    return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}${e.n}. ${wrapped(body)}`];
+  if (e.label === "bracketed")
+    return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}[${e.n}.] ${wrapped(body)}`];
+  if (e.label === "with-and")
+    return [`[${unbracketed(e.and ?? "")}`, ...note, `${e.n}.] ${wrapped(body)}`];
+  const line = `${stray}${e.n}. ${body}`;
   if (e.andOutside && e.and !== undefined) return [e.and, ...note, ...bracket([line], e)];
   const paras = e.and !== undefined ? [e.and, ...note, line] : [...note, line];
   return e.if !== undefined ? bracket(paras, e) : paras;

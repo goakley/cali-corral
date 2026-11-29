@@ -210,6 +210,11 @@ export interface ElementsBlock {
   /** Numbering: "number" (1., 2., …; default), "alpha" (a., b., …) or "upper" (A., B., …). */
   style?: "number" | "alpha" | "upper";
   /**
+   * Numbers carry a printed prefix: "B" gives B1., B2., … for a list nested
+   * under item B (507). Implies a nested list.
+   */
+  prefix?: string;
+  /**
    * A numbered list of complete sentences (e.g. verdict-form directions), not
    * elements of a crime: printed end punctuation is kept, and a printed
    * conjunction is shown between included items (never added). Numbering is
@@ -251,6 +256,12 @@ export interface ElementGroup extends Unbalanced {
   andOutside?: true;
   /** The whole group is optional: source wraps conjunction + group in brackets. */
   if?: Condition;
+  /**
+   * Alternatives given together are numbered in sequence, each taking its own
+   * number with its printed letters: 5A/5B, then 6A/6B (540B; rule 11). Used
+   * where CALCRIM prints labels such as "(5A/6A)".
+   */
+  sequential?: true;
 }
 
 export interface ElementAlternative extends Unbalanced {
@@ -280,6 +291,17 @@ export interface Element extends Unbalanced {
    * inside them (`[AND` … `3. …]`). Rendering is the same.
    */
   andOutside?: true;
+  /**
+   * How the printed number relates to the brackets (default: inside the
+   * element's brackets, "[4. …]"):
+   * - "outside": before them, "1. [That goes beyond …;]" (optional element)
+   * - "bracketed": in brackets of its own, "[1.] [The defendant …]" or "[1.] The defendant …"
+   * - "with-and": inside the conjunction's bracket, "[AND" / "2.] Whose …"
+   * The number is always shown in jury text (rendering rule 11).
+   */
+  label?: "outside" | "bracketed" | "with-and";
+  /** Erratum id: the official text prints a stray "[" before this element's number. */
+  strayOpen?: string;
   /**
    * A drafter note printed after the conjunction line and before the element
    * ("[AND]", "<Give element 5 when …>", "[5. …]"). Never rendered.

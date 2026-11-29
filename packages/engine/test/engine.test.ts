@@ -663,3 +663,136 @@ describe("capital-letter lists", () => {
     expect(jury(t, {})).toBe("A. Knew it;\n\nAND\n\nB. Intended it.");
   });
 });
+
+describe("element numbers printed outside, in brackets, or with the conjunction (rule 11)", () => {
+  it("560: '1. [first;]' / '[AND' / '2.] second' keeps a number on the remaining item", () => {
+    const t = tpl(
+      [
+        "A provocative act is an act:",
+        {
+          elements: [
+            { n: "1", label: "outside", if: "a", text: "That goes beyond", end: ";" },
+            {
+              n: "2",
+              label: "with-and",
+              and: "AND",
+              text: "Whose consequences are dangerous",
+              end: ".",
+            },
+          ],
+        },
+      ],
+      [bool("a")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "A provocative act is an act:",
+      "1. [That goes beyond;]",
+      "[AND",
+      "2.] Whose consequences are dangerous.",
+    ]);
+    expect(jury(t, { answers: { a: true } })).toBe(
+      "A provocative act is an act:\n\n1. That goes beyond;\n\nAND\n\n2. Whose consequences are dangerous.",
+    );
+    expect(jury(t, { answers: { a: false } })).toBe(
+      "A provocative act is an act:\n\n1. Whose consequences are dangerous.",
+    );
+  });
+
+  it("1001: '[1.] [A(;/.)]' / '[OR]' / '[(1/2).] [B.]' numbers a single alternative too", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", label: "bracketed", if: "a", text: "Alternative A", end: "(;/.)" },
+            {
+              n: "(1/2)",
+              label: "bracketed",
+              if: "b",
+              and: "[OR]",
+              text: "Alternative B",
+              end: ".",
+            },
+          ],
+        },
+      ],
+      [bool("a"), bool("b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "[1.] [Alternative A(;/.)]",
+      "[OR]",
+      "[(1/2).] [Alternative B.]",
+    ]);
+    expect(jury(t, { answers: { a: false, b: true } })).toBe("1. Alternative B.");
+    expect(jury(t, { answers: { a: true, b: true } })).toBe(
+      "1. Alternative A;\n\nOR\n\n2. Alternative B.",
+    );
+  });
+
+  it("540B: alternatives given together are numbered in sequence (here 2A/2B, then 3A/3B)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "4", text: "Four", end: ";" },
+            {
+              alt: "theory",
+              or: "OR",
+              sequential: true,
+              options: [
+                {
+                  elements: [
+                    { n: "5A", text: "Intended to kill", end: ";" },
+                    { n: "5B", and: "AND", text: "Aided", end: "(./;)" },
+                  ],
+                },
+                {
+                  elements: [
+                    { n: "(5A/6A)", text: "Major participant", end: ";" },
+                    { n: "(5B/6B)", and: "AND", text: "Reckless", end: "(./;)" },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      [multiQ("theory", "kill", "major")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "4. Four;",
+      "[5A. Intended to kill;",
+      "AND",
+      "5B. Aided(./;)]",
+      "OR",
+      "[(5A/6A). Major participant;",
+      "AND",
+      "(5B/6B). Reckless(./;)]",
+    ]);
+    expect(jury(t, { answers: { theory: ["major"] } })).toBe(
+      "1. Four;\n\n2A. Major participant;\n\nAND\n\n2B. Reckless.",
+    );
+    expect(jury(t, { answers: { theory: ["kill", "major"] } })).toBe(
+      "1. Four;\n\n2A. Intended to kill;\n\nAND\n\n2B. Aided;\n\nOR\n\n3A. Major participant;\n\nAND\n\n3B. Reckless.",
+    );
+  });
+});
+
+describe("prefixed nested lists", () => {
+  it("numbers B1., B2. under item B (507)", () => {
+    const t = tpl([
+      {
+        prefix: "B",
+        elements: [
+          { n: "B1", text: "Fleeing", end: ";" },
+          { n: "B2", and: "AND", text: "Dangerous", end: "." },
+        ],
+      },
+    ]);
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["B1. Fleeing;", "AND", "B2. Dangerous."]);
+    expect(jury(t, {})).toBe("B1. Fleeing;\n\nAND\n\nB2. Dangerous.");
+  });
+});

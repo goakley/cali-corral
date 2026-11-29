@@ -218,7 +218,15 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
     return;
   }
   if ("elements" in b) {
-    renderElements(b.elements, b.conj ?? "AND", b.style ?? "number", b.plain === true, ctx, out);
+    renderElements(
+      b.elements,
+      b.conj ?? "AND",
+      b.style ?? "number",
+      b.plain === true,
+      ctx,
+      out,
+      b.prefix,
+    );
     return;
   }
   const never: never = b;
@@ -226,7 +234,7 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
 }
 
 /** End punctuation forms the engine computes (others are kept as printed). */
-const COMPUTED_ENDS = new Set([";", ".", "(;/.)"]);
+const COMPUTED_ENDS = new Set([";", ".", "(;/.)", "(./;)"]);
 
 export function computeEnd(printed: string, isLast: boolean): string {
   return COMPUTED_ENDS.has(printed) ? (isLast ? "." : ";") : printed;
@@ -277,8 +285,9 @@ function renderElements(
   plain: boolean,
   ctx: Ctx,
   out: RenderedBlock[],
+  prefix?: string,
 ): void {
-  const depth = style === "number" ? 1 : 2;
+  const depth = prefix !== undefined ? 3 : style === "number" ? 1 : 2;
   const positions = includedPositions(
     items,
     (e) => e.if === undefined || cond(e.if, ctx),
@@ -293,11 +302,13 @@ function renderElements(
     const b: RenderedBlock = { kind: "element", depth, number, runs };
     const l =
       label ??
-      (style === "alpha"
-        ? String.fromCharCode(96 + number)
-        : style === "upper"
-          ? String.fromCharCode(64 + number)
-          : undefined);
+      (prefix !== undefined
+        ? `${prefix}${number}`
+        : style === "alpha"
+          ? String.fromCharCode(96 + number)
+          : style === "upper"
+            ? String.fromCharCode(64 + number)
+            : undefined);
     if (l !== undefined) b.label = l;
     out.push(b);
   };
@@ -312,7 +323,8 @@ function renderElements(
       // element; an unbracketed one before a required element, always, since
       // it is literal text. It is shown as printed (AND, OR, BUT).
       const pa = p.e.and;
-      const literal = pa !== undefined && p.e.if === undefined && !pa.startsWith("[");
+      const literal =
+        pa !== undefined && p.e.if === undefined && !pa.startsWith("[") && p.e.label !== "with-and";
       if (!plain && i > 0 && pa !== undefined && (literal || (last && positions.length >= 2)))
         out.push({ kind: "conj", depth, runs: [{ text: unbracket(pa) }] });
       push(p.e, ++n, last);
@@ -322,21 +334,42 @@ function renderElements(
     noteUnbalanced(g, ctx);
     for (const oi of p.selected) noteUnbalanced(g.options[oi]!, ctx);
     if (!plain && last && positions.length >= 2 && g.and !== undefined)
-      out.push({ kind: "conj", depth, runs: [{ text: conj }] });
+      out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.and) }] });
+    // A conjunction printed between the parts of one alternative ("5A. …; AND 5B. …").
+    const inner = (e: Element, k: number): void => {
+      if (k > 0 && e.and !== undefined)
+        out.push({ kind: "conj", depth, runs: [{ text: unbracket(e.and) }] });
+    };
     // When the group is last, only its final element ends the list.
     const finalAlt = p.selected[p.selected.length - 1]!;
     const isFinal = (oi: number, k: number): boolean =>
       last && oi === finalAlt && k === g.options[oi]!.elements.length - 1;
+    if (g.sequential) {
+      // Each alternative takes its own number, keeping its printed letters.
+      p.selected.forEach((oi, j) => {
+        if (j > 0) out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.or ?? "OR") }] });
+        n++;
+        g.options[oi]!.elements.forEach((e, k) => {
+          inner(e, k);
+          push(e, n, isFinal(oi, k), `${n}${/([A-Z]+)\)?$/.exec(e.n)?.[1] ?? ""}`);
+        });
+      });
+      return;
+    }
     if (p.selected.length === 1) {
-      g.options[finalAlt]!.elements.forEach((e, k) => push(e, ++n, isFinal(finalAlt, k)));
+      g.options[finalAlt]!.elements.forEach((e, k) => {
+        inner(e, k);
+        push(e, ++n, isFinal(finalAlt, k));
+      });
       return;
     }
     n++;
     p.selected.forEach((oi, j) => {
       if (j > 0) out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.or ?? "OR") }] });
-      g.options[oi]!.elements.forEach((e, k) =>
-        push(e, n, isFinal(oi, k), `${n}${e.n.replace(/^\d+/, "")}`),
-      );
+      g.options[oi]!.elements.forEach((e, k) => {
+        inner(e, k);
+        push(e, n, isFinal(oi, k), `${n}${e.n.replace(/^\d+/, "")}`);
+      });
     });
   });
 }

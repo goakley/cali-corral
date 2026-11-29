@@ -527,6 +527,10 @@
             },
             "plain": {
               "const": true
+            },
+            "prefix": {
+              "type": "string",
+              "pattern": "^[A-Z]$"
             }
           }
         }
@@ -584,6 +588,9 @@
         },
         "unopened": {
           "$ref": "#/$defs/id"
+        },
+        "sequential": {
+          "const": true
         }
       }
     },
@@ -599,7 +606,7 @@
           "$ref": "#/$defs/content"
         },
         "end": {
-          "enum": [";", ".", "(;/.)", ":", ""]
+          "enum": [";", ".", "(;/.)", "(./;)", ":", ""]
         },
         "and": {
           "enum": ["AND", "[AND]", "OR", "[OR]", "BUT"]
@@ -618,6 +625,12 @@
         },
         "note": {
           "type": "string"
+        },
+        "label": {
+          "enum": ["outside", "bracketed", "with-and"]
+        },
+        "strayOpen": {
+          "$ref": "#/$defs/id"
         }
       }
     }

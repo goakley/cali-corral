@@ -223,6 +223,9 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 
 - `n` is the printed label (`1`, `1A`, `(4/5)`, `a`); jury numbering is computed.
 - `end` is the printed end punctuation (`;`, `.`, `(;/.)`, `:` or none); `and` the printed conjunction paragraph (`AND`, `[AND]`, `OR`, `[OR]`). For an optional element the conjunction prints inside its brackets (`[AND` … `3. …]`), or with `andOutside: true` as its own line before them (`[AND]` then `[3. …]`).
+- Where the number sits (rendering rule 11; the number is always shown): `label: outside` for "1. [text]", `label: bracketed` for "[1.] text" or "[1.] [text]", `label: with-and` for "[AND" / "2.] text" (the conjunction then behaves as bracketed). `strayOpen: <erratum>` prints a stray "[" before the number. `note` prints a drafter note between the conjunction line and the element. `end` may also be `(./;)`; `and` may also be `BUT`.
+- Groups: `sequential: true` numbers alternatives given together one after another, keeping their printed letters (540B: 5A/5B, then 6A/6B). Elements after the first in an alternative may print a conjunction ("5A. …; AND 5B. …"), always shown.
+- `prefix: "B"` numbers a nested list B1., B2., … (507).
 - `conj` sets the list's conjunction (default `AND`); `style: alpha` letters a sub-list; `plain: true` marks a numbered list of complete sentences (verdict-form directions) whose printed punctuation is kept and which gets no conjunction.
 
 ### 4.7 Errata and links to other instructions
