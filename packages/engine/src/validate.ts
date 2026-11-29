@@ -229,7 +229,17 @@ export function semanticIssues(t: Template): ValidationIssue[] {
         if (n.when.length !== n.options.length) add(path, `"when" needs one condition per option`);
         n.when.forEach((c, i) => checkCondition(c, `${path}/when/${i}`));
       }
-      n.options.forEach((o, i) => walkInlines(o, `${path}/options/${i}`, inAny));
+      n.options.forEach((o, i) => {
+        // An alternative made only of drafter notes renders nothing (1700's
+        // "<insert other statutory target>" is a blank: use noBlank).
+        const xs = toInlines(o);
+        if (xs.length && xs.every((x) => typeof x === "object" && "note" in x))
+          add(
+            `${path}/options/${i}`,
+            "an alternative made only of a note renders nothing; use a field with noBlank",
+          );
+        walkInlines(o, `${path}/options/${i}`, inAny);
+      });
       return;
     }
     if ("sep" in n) {

@@ -1013,3 +1013,15 @@ describe("the (;/,) ending", () => {
     expect(jury(t, { answers: { b: false } })).toBe("1. One,");
   });
 });
+
+describe("note-only alternatives", () => {
+  it("are rejected, because they render nothing", () => {
+    const t = tpl(
+      [["Entered ", { choice: "x", options: ["a building", [{ note: "insert other target" }]] }]],
+      [choiceQ("x", "b", "o")],
+    );
+    expect(validateTemplate(t).map((i) => i.message)).toContain(
+      "an alternative made only of a note renders nothing; use a field with noBlank",
+    );
+  });
+});
