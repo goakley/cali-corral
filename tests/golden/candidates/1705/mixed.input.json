@@ -1,0 +1,34 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "theft": [
+      "o1"
+    ],
+    "slim_jim_other": [
+      "o2"
+    ],
+    "including_slim_jim_other": true,
+    "breaking_window": [
+      "o2",
+      "o4"
+    ],
+    "including_breaking_window_cutting": true,
+    "will_give_have_given": "o2",
+    "people_do_not_have": true,
+    "people_allege_that_defendant": false,
+    "crime_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "one_more_felonies": "example one more felonies"
+  }
+}

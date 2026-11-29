@@ -1,0 +1,39 @@
+{
+  "answers": {
+    "as_charged_in_count": true,
+    "for_each_crime_arson": false,
+    "you_must_decide_whether": true,
+    "including_cost_fire_suppression": false,
+    "element_3_alternative": [
+      "o1",
+      "o3"
+    ],
+    "structure": [
+      "o2"
+    ],
+    "length_time_person_spends": true,
+    "dwelling": [
+      "o2"
+    ],
+    "dwelling_structure_is_inhabited": true,
+    "dwelling_structure_is_inhabited_2": false,
+    "dwelling_structure_is_not": true,
+    "structure_garage_office": "o4",
+    "dwelling_includes_any_structure": true,
+    "count_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "date_conviction": "example date conviction",
+    "f1": "example f1",
+    "f3": "example f3"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "choice": true,
+    "or": false,
+    "choice_2": true,
+    "caused_burning": false,
+    "structure_forest_land_property": "o1",
+    "person_acts_recklessly_when": false,
+    "person_acts_recklessly_when_2": true,
+    "building_bridge_tunnel_power": "o5",
+    "structure_is_any_building": true,
+    "forest_land_means_brush": false,
+    "property_means_personal_property": true,
+    "person_does_not_unlawfully": false,
+    "arson_unlawfully_causing_fire": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

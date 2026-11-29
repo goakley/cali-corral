@@ -1,0 +1,129 @@
+# CALCRIM No. 1601. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1601"
+title: "Robbery in Concert (Pen. Code, § 213(a)(1)(A))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "1e427f8dfa57a712b452be3a103f610ece1d0cdbaa8e4dcc0b1724d6a3150c6d"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “___”?" }
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: with, type: boolean, prompt: "Include “with ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 213(a)(1)(A)”?"
+  - id: he
+    type: multi
+    options: [ { id: o1, label: he }, { id: o2, label: she } ]
+    prompt: "Which apply? (one or more)"
+  - id: dwelling_vessel_floating_home
+    type: choice
+    options:
+      - { id: o1, label: dwelling }
+      - { id: o2, label: vessel }
+      - { id: o3, label: "floating home" }
+      - { id: o4, label: "trailer coach" }
+      - { id: o5, label: "part of a building" }
+    prompt: "Choose one"
+  - id: structure_garage_office
+    type: choice
+    options:
+      - { id: o1, label: structure }
+      - { id: o2, label: garage }
+      - { id: o3, label: office }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: dwelling_includes_any_structure
+    type: boolean
+    prompt: "Include “A dwelling includes any (structure/garage/office/___) that is attache…”?"
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: prove_crime_robbery_in
+    type: boolean
+    prompt: "Include “To prove the crime of robbery in concert, the People do not have to p…”?"
+body:
+  - - "The defendant"
+    - { opt: [ s ], if: "@multiple_defendants" }
+    - " "
+    - opt:
+        - field: "text.name_s_if_not"
+          hint: "insert name[s] if not all defendants in trial charged with this count"
+      if: choice
+    - " "
+    - { when: [ "!@multiple_defendants", "@multiple_defendants" ], options: [ is, are ] }
+    - " charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with robbery by acting in concert "
+    - opt:
+        - "with "
+        - field: "text.name_s_description_s"
+          hint: "insert name[s] or description[s] of uncharged participant[s]"
+      if: with
+    - " "
+    - opt: [ "in violation of Penal Code section 213", "(", a, ")", "(", "1", ")", "(", "A", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that a defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant personally committed or aided and abetted a robbery" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When "
+          - { any: he, options: [ [ he ], [ { sep: or }, " she" ] ] }
+          - " did so, the defendant voluntarily acted with two or more other people who also committed or aided and abetted the commission of the robbery"
+        end: ";"
+      - n: "3"
+        text:
+          - "The robbery was committed in an inhabited "
+          - choice: dwelling_vessel_floating_home
+            options: [ [ dwelling ], [ vessel ], [ "floating home" ], [ "trailer coach" ], [ "part of a building" ] ]
+        end: "."
+        and: "AND"
+  - - "A "
+    - choice: dwelling_vessel_floating_home
+      options: [ [ dwelling ], [ vessel ], [ "floating home" ], [ "trailer coach" ], [ "part of a building" ] ]
+    - " is "
+    - { em: inhabited }
+    - " if someone lives there and either is present or has left but intends to return."
+  - - opt:
+        - "A "
+        - { em: dwelling }
+        - " includes any "
+        - choice: structure_garage_office
+          options: [ [ structure ], [ garage ], [ office ], [ { field: "text.f4" } ] ]
+        - " that is attached to the house and functionally connected with it."
+      if: dwelling_includes_any_structure
+  - - "To decide whether the defendant"
+    - { opt: [ s ], if: "@multiple_defendants" }
+    - " "
+    - opt:
+        - "or "
+        - field: "text.name_s_description_s"
+          hint: "insert name[s] or description[s] of uncharged participant[s]"
+      if: or
+    - " committed robbery, please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on that crime. To decide whether the defendant"
+    - { opt: [ s ], if: "@multiple_defendants" }
+    - " "
+    - opt:
+        - "or "
+        - field: "text.name_s_description_s"
+          hint: "insert name[s] or description[s] of uncharged participant[s]"
+      if: or
+    - " aided and abetted robbery, please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on aiding and abetting. You must apply those instructions when you decide whether the People have proved robbery in concert."
+  - note: "MAKE CERTAIN THAT ALL APPROPRIATE INSTRUCTIONS ON ROBBERY AND AIDING AND ABETTING ARE GIVEN."
+  - - opt:
+        - "To prove the crime of robbery in concert, the People do not have to prove a prearranged plan or scheme to commit robbery."
+      if: prove_crime_robbery_in

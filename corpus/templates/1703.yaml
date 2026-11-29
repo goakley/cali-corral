@@ -1,0 +1,66 @@
+# CALCRIM No. 1703. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1703"
+title: "Shoplifting (Pen. Code, § 459.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2015; Revised October 2025*"
+  body_sha256: ec2d55e4c4f8aa07c11e85956a83aeb64d51c96a21eb90fde95ea186dbdda20c
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 459.5”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: some_object_under_his
+    type: boolean
+    prompt: "Include “or some object under his or her control”?"
+  - id: person_enters_structure_if
+    type: boolean
+    prompt: "Include “A person enters a structure if some part of his or her body [or some…”?"
+  - id: structure_outer_boundary_includes
+    type: boolean
+    prompt: "Include “A structure’s outer boundary includes the area inside a window screen.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with shoplifting "
+    - { opt: [ "in violation of Penal Code section 459.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant entered a commercial establishment" ], end: ";" }
+      - n: "2"
+        text:
+          - "When the defendant entered the commercial establishment, it was open during regular business hours"
+        end: ";"
+      - n: "3"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " entered the commercial establishment, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit theft"
+        end: "."
+        and: "AND"
+  - - "To decide whether the defendant intended to commit theft, please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on that crime."
+  - - "The defendant does not need to have actually committed theft as long as "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " entered with the intent to do so."
+  - - opt:
+        - "A person "
+        - { em: "enters a structure" }
+        - " if some part of his or her body "
+        - { opt: [ "or some object under his or her control" ], if: some_object_under_his }
+        - " penetrates the area inside the structure’s outer boundary."
+      if: person_enters_structure_if
+  - - opt: [ "A structure’s ", { em: "outer boundary" }, " includes the area inside a window screen." ]
+      if: structure_outer_boundary_includes

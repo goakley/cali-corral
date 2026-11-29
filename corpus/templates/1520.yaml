@@ -1,0 +1,112 @@
+# CALCRIM No. 1520. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1520"
+title: "Attempted Arson (Pen. Code, § 455)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2018, March 2023, February 2025, February 2026"
+  body_sha256: c64579e99897d1ab86bae5efc29afd52fe5983ea3e127f3e7bc12c08e189bc81
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 455”?"
+  - id: counseled
+    type: multi
+    options:
+      - { id: o1, label: counseled }
+      - { id: o2, label: helped }
+      - { id: o3, label: caused }
+    prompt: "Which apply? (one or more)"
+  - id: counseled_helped_caused_attempted
+    type: boolean
+    prompt: "Include “or (counseled[,]/[or] helped[,]/[or] caused) the attempted burning of”?"
+  - id: structure_forest_land_property
+    type: choice
+    options:
+      - { id: o1, label: "a structure" }
+      - { id: o2, label: "forest land" }
+      - { id: o3, label: property }
+    prompt: "Choose one"
+  - id: structure
+    type: multi
+    options:
+      - { id: o1, label: structure }
+      - { id: o2, label: "forest land" }
+      - { id: o3, label: property }
+    prompt: "Which apply? (one or more)"
+  - id: building_bridge_tunnel_power
+    type: choice
+    options:
+      - { id: o1, label: building }
+      - { id: o2, label: bridge }
+      - { id: o3, label: tunnel }
+      - { id: o4, label: "power plant" }
+      - { id: o5, label: "commercial or public tent" }
+    prompt: "Choose one"
+  - id: structure_is_any_building
+    type: boolean
+    prompt: "Include “A structure is any (building/bridge/tunnel/power plant/commercial or…”?"
+  - id: forest_land_is_any
+    type: boolean
+    prompt: "Include “Forest land is any brush-covered land, cut-over land, forest, grassla…”?"
+  - id: property_means_personal_property
+    type: boolean
+    prompt: "Include “Property means personal property or land other than forest land.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with the crime of attempted arson "
+    - { opt: [ "in violation of Penal Code section 455" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant attempted to set fire to or burn "
+          - opt:
+              - "or "
+              - any: counseled
+                options: [ [ counseled, { sep: "," } ], [ { sep: or }, " helped", { sep: "," } ], [ { sep: or }, " caused" ] ]
+              - " the attempted burning of"
+            if: counseled_helped_caused_attempted
+          - " "
+          - choice: structure_forest_land_property
+            options: [ [ "a structure" ], [ "forest land" ], [ property ] ]
+        end: ";"
+      - n: "2"
+        text: [ { pronoun: defendant, forms: [ "He", "She" ] }, " acted willfully and maliciously" ]
+        end: "."
+        and: "AND"
+  - - "A person "
+    - { em: "attempts to set fire to or burn" }
+    - " "
+    - choice: structure_forest_land_property
+      options: [ [ "a structure" ], [ "forest land" ], [ property ] ]
+    - " when he or she places any flammable, explosive, or combustible material or device in or around it with the intent to set fire to it."
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "As used here, someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act under circumstances that the direct, natural, and highly probable consequences would be the burning of the "
+    - any: structure
+      options: [ [ structure ], [ { sep: or }, " forest land" ], [ { sep: or }, " property" ] ]
+    - " or when he or she acts with the unlawful intent to defraud, annoy, or injure someone else."
+  - - opt:
+        - "A "
+        - { em: structure }
+        - " is any "
+        - choice: building_bridge_tunnel_power
+          options: [ [ building ], [ bridge ], [ tunnel ], [ "power plant" ], [ "commercial or public tent" ] ]
+        - "."
+      if: structure_is_any_building
+  - - opt:
+        - { em: "Forest land" }
+        - " is any brush-covered land, cut-over land, forest, grasslands, or woods."
+      if: forest_land_is_any
+  - - opt: [ { em: "Property" }, " means personal property or land other than forest land." ]
+      if: property_means_personal_property

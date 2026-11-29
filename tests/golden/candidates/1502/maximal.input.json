@@ -1,0 +1,35 @@
+{
+  "answers": {
+    "in_count": true,
+    "inhabited_structure": [
+      "o1",
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "counseled": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "counseled_helped_caused_burning": true,
+    "structure": [
+      "o1",
+      "o2"
+    ],
+    "structure_2": [
+      "o1",
+      "o2"
+    ],
+    "property_means_personal_property": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

@@ -1,0 +1,146 @@
+# CALCRIM No. 1650. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1650"
+title: "Carjacking (Pen. Code, § 215)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2017, March 2019"
+  body_sha256: da83557e2b215837748d96dc3979b3d77be2711f28934003a3416242963b6efa
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 215”?"
+  - id: passenger_vehicle_motorcycle_motor
+    type: choice
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: "motor scooter" }
+      - { id: o4, label: bus }
+      - { id: o5, label: "school bus" }
+      - { id: o6, label: "commercial vehicle" }
+      - { id: o7, label: "truck tractor and trailer" }
+      - { id: o8, label: "___" }
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_passenger
+    type: boolean
+    prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
+  - id: term_motor_vehicle_is
+    type: boolean
+    prompt: "Include “The term motor vehicle is defined in another instruction to which you…”?"
+  - id: act_is_done_against
+    type: boolean
+    prompt: "Include “An act is done against a person’s will if that person does not consen…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: injury_person_himself
+    type: multi
+    options:
+      - { id: o1, label: "injury to the person himself or herself" }
+      - { id: o2, label: "injury to the person’s family or property" }
+      - id: o3
+        label: "immediate injury to someone else present during the incident or to that person’…"
+    prompt: "Which apply? (one or more)"
+  - id: fear_as_used_here
+    type: boolean
+    prompt: "Include “Fear, as used here, means fear of (injury to the person himself or he…”?"
+  - id: vehicle_is_within_person
+    type: boolean
+    prompt: "Include “A vehicle is within a person’s immediate presence if it is sufficient…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with carjacking "
+    - { opt: [ "in violation of Penal Code section 215" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant took a motor vehicle" ], end: ";" }
+      - n: "2"
+        text:
+          - "The vehicle was taken from the immediate presence of a person who possessed the vehicle or was its passenger"
+        end: ";"
+      - { n: "3", text: [ "The vehicle was taken against that person’s will" ], end: ";" }
+      - n: "4"
+        text:
+          - "The defendant used force or fear to take the vehicle or to prevent that person from resisting"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant used force or fear to take the vehicle, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to deprive the other person of possession of the vehicle either temporarily or permanently"
+        end: "."
+        and: "AND"
+  - - "The defendant’s intent to take the vehicle must have been formed before or during the time "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " used force or fear. If the defendant did not form this required intent until after using the force or fear, then "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " did not commit carjacking."
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes a "
+        - choice: passenger_vehicle_motorcycle_motor
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ "motor scooter" ]
+            - [ bus ]
+            - [ "school bus" ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor and trailer" ]
+            - [ { field: "text.other_type_motor_vehicle", hint: "insert other type of motor vehicle" } ]
+        - "."
+      if: motor_vehicle_includes_passenger
+  - - opt:
+        - "The term "
+        - { em: "motor vehicle" }
+        - " is defined in another instruction to which you should refer."
+      if: term_motor_vehicle_is
+  - - "A person "
+    - { em: takes }
+    - " something when he or she gains possession of it and moves it some distance. The distance moved may be short."
+  - - opt:
+        - "An act is done "
+        - { em: "against a person’s will" }
+        - " if that person does not consent to the act. In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: act_is_done_against
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - { em: "Fear" }
+        - ", as used here, means fear of "
+        - any: injury_person_himself
+          options:
+            - [ "injury to the person himself or herself", { sep: "," } ]
+            - [ { sep: or }, " injury to the person’s family or property", { sep: "," } ]
+            - - { sep: or }
+              - " immediate injury to someone else present during the incident or to that person’s property"
+        - "."
+      if: fear_as_used_here
+  - - opt:
+        - "A vehicle is within a person’s "
+        - { em: "immediate presence" }
+        - " if it is sufficiently within his or her control so that he or she could keep possession of it if not prevented by force or fear."
+      if: vehicle_is_within_person

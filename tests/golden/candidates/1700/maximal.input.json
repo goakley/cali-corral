@@ -1,0 +1,42 @@
+{
+  "answers": {
+    "shoplifting_defense": true,
+    "shoplifting_paragraphs": [
+      "value",
+      "noncommercial",
+      "after_hours"
+    ],
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "a_or_an": "o2",
+    "building_room_within_building": "o5",
+    "a_or_an_2": "o2",
+    "building_room_within_building_2": "o5",
+    "theft": [
+      "o1",
+      "o2"
+    ],
+    "will_give_have_given": "o2",
+    "if_you_find_defendant": true,
+    "people_do_not_have": true,
+    "some_object_under_his": true,
+    "under_law_burglary_person": true,
+    "building_outer_boundary_includes": true,
+    "attached_balcony_designed_be": true,
+    "people_allege_that_defendant": true,
+    "crime_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "one_more_felonies": "example one more felonies",
+    "other_statutory_target": "example other statutory target"
+  }
+}

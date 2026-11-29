@@ -1,0 +1,103 @@
+# CALCRIM No. 1751. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1751"
+title: "Defense to Receiving Stolen Property: Innocent Intent"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2026*"
+  body_sha256: "6d7d86d55d7bf56c5d4537092219a408838cb092e44f334c4131d511fe8db9d3"
+review: "machine-checked"
+questions:
+  - id: stolen_extorted
+    type: choice
+    options: [ { id: o1, label: stolen }, { id: o2, label: extorted } ]
+    prompt: "Choose one"
+  - id: return_property_its
+    type: multi
+    options:
+      - { id: o1, label: "return the property to its owner" }
+      - { id: o2, label: "deliver the property to law enforcement" }
+    prompt: "Which apply? (one or more)"
+  - id: bought_received_concealed_withheld
+    type: choice
+    options:
+      - { id: o1, label: bought }
+      - { id: o2, label: received }
+      - { id: o3, label: concealed }
+      - { id: o4, label: withheld }
+    prompt: "Choose one"
+  - id: this_defense_does_not
+    type: boolean
+    prompt: "Include “This defense does not apply if the defendant decided to (return the p…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: sell_conceal_withhold
+    type: choice
+    options: [ { id: o1, label: sell }, { id: o2, label: conceal }, { id: o3, label: withhold } ]
+    prompt: "Choose one"
+  - id: defense_also_does_not
+    type: boolean
+    prompt: "Include “The defense [also] does not apply if the defendant intended to (retur…”?"
+body:
+  - - "The defendant is not guilty of receiving "
+    - { choice: stolen_extorted, options: [ [ stolen ], [ extorted ] ] }
+    - " property if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " intended to "
+    - any: return_property_its
+      options:
+        - [ "return the property to its owner" ]
+        - [ { sep: or }, " deliver the property to law enforcement" ]
+    - " when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - choice: bought_received_concealed_withheld
+      options: [ [ bought ], [ received ], [ concealed ], [ withheld ] ]
+    - " the property."
+  - - "If you have a reasonable doubt about whether the defendant intended to "
+    - any: return_property_its
+      options:
+        - [ "return the property to its owner" ]
+        - [ { sep: or }, " deliver the property to law enforcement" ]
+    - " when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - choice: bought_received_concealed_withheld
+      options: [ [ bought ], [ received ], [ concealed ], [ withheld ] ]
+    - " the property, you must find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " not guilty of receiving "
+    - { choice: stolen_extorted, options: [ [ stolen ], [ extorted ] ] }
+    - " property."
+  - - opt:
+        - "This defense does not apply if the defendant decided to "
+        - any: return_property_its
+          options:
+            - [ "return the property to its owner" ]
+            - [ { sep: or }, " deliver the property to law enforcement" ]
+        - " only after "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " wrongfully "
+        - choice: bought_received_concealed_withheld
+          options: [ [ bought ], [ received ], [ concealed ], [ withheld ] ]
+        - " the property."
+      if: this_defense_does_not
+    - " "
+    - opt:
+        - "The defense "
+        - { opt: [ also ], if: also }
+        - " does not apply if the defendant intended to "
+        - any: return_property_its
+          options:
+            - [ "return the property to its owner" ]
+            - [ { sep: or }, " deliver the property to law enforcement" ]
+        - " when "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: bought_received_concealed_withheld
+          options: [ [ bought ], [ received ], [ concealed ], [ withheld ] ]
+        - " it, but later decided to "
+        - { choice: sell_conceal_withhold, options: [ [ sell ], [ conceal ], [ withhold ] ] }
+        - " the property."
+      if: defense_also_does_not

@@ -1,0 +1,116 @@
+# CALCRIM No. 1501. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1501"
+title: "Arson: Great Bodily Injury (Pen. Code, § 451)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013, April 2020, September 2020, February 2025, October 2025"
+  body_sha256: "4cf60527e928440efa0b0d695b95bf7c3f566b89457a5f39c89e23708f7f5062"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 451”?"
+  - id: counseled
+    type: multi
+    options:
+      - { id: o1, label: counseled }
+      - { id: o2, label: helped }
+      - { id: o3, label: caused }
+    prompt: "Which apply? (one or more)"
+  - id: counseled_helped_caused_burning
+    type: boolean
+    prompt: "Include “or (counseled[,]/[or] helped[,]/[or] caused) the burning of”?"
+  - id: structure_forest_land_property
+    type: choice
+    options:
+      - { id: o1, label: "a structure" }
+      - { id: o2, label: "forest land" }
+      - { id: o3, label: property }
+    prompt: "Choose one"
+  - id: structure
+    type: multi
+    options: [ { id: o1, label: structure }, { id: o2, label: property } ]
+    prompt: "Which apply? (one or more)"
+  - id: building_bridge_tunnel_power
+    type: choice
+    options:
+      - { id: o1, label: building }
+      - { id: o2, label: bridge }
+      - { id: o3, label: tunnel }
+      - { id: o4, label: "power plant" }
+      - { id: o5, label: "commercial or public tent" }
+    prompt: "Choose one"
+  - id: structure_is_any_building
+    type: boolean
+    prompt: "Include “A structure is any (building/bridge/tunnel/power plant/commercial or…”?"
+  - id: forest_land_means_brush
+    type: boolean
+    prompt: "Include “Forest land means brush-covered land, cut-over land, forest, grasslan…”?"
+  - id: property_means_personal_property
+    type: boolean
+    prompt: "Include “Property means personal property or land other than forest land.”?"
+  - id: person_does_not_commit
+    type: boolean
+    prompt: "Include “A person does not commit arson if the only thing burned is his or her…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with arson that caused great bodily injury "
+    - { opt: [ "in violation of Penal Code section 451" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant set fire to or burned "
+          - opt:
+              - "or "
+              - any: counseled
+                options: [ [ counseled, { sep: "," } ], [ { sep: or }, " helped", { sep: "," } ], [ { sep: or }, " caused" ] ]
+              - " the burning of"
+            if: counseled_helped_caused_burning
+          - " "
+          - choice: structure_forest_land_property
+            options: [ [ "a structure" ], [ "forest land" ], [ property ] ]
+        end: ";"
+      - n: "2"
+        text: [ { pronoun: defendant, forms: [ "He", "She" ] }, " acted willfully and maliciously" ]
+        end: ";"
+      - n: "3"
+        text: [ "The fire caused great bodily injury to another person" ]
+        end: "."
+        and: "AND"
+  - - "To "
+    - { em: "set fire to or burn" }
+    - " means to damage or destroy with fire either all or part of something, no matter how small the part."
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "As used here, someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act under circumstances that the direct, natural, and highly probable consequences would be the burning of the "
+    - { any: structure, options: [ [ structure ], [ { sep: or }, " property" ] ] }
+    - " or when he or she acts with the unlawful intent to defraud, annoy, or injure someone else."
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - opt:
+        - "A "
+        - { em: structure }
+        - " is any "
+        - choice: building_bridge_tunnel_power
+          options: [ [ building ], [ bridge ], [ tunnel ], [ "power plant" ], [ "commercial or public tent" ] ]
+        - "."
+      if: structure_is_any_building
+  - - opt:
+        - { em: "Forest land" }
+        - " means brush-covered land, cut-over land, forest, grasslands, or woods."
+      if: forest_land_means_brush
+  - - opt: [ { em: "Property" }, " means personal property or land other than forest land." ]
+      if: property_means_personal_property
+  - - opt:
+        - "A person does not commit arson if the only thing burned is his or her own personal property, unless he or she acts with the intent to defraud, or the fire also injures someone else or someone else’s structure, forest land, or property."
+      if: person_does_not_commit

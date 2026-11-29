@@ -995,3 +995,21 @@ describe("unbracketed alternative groups, bulleted alternatives, chosen separato
     expect(jury(t, { answers: { sys: ["a", "c"], sep: "comma" } })).toBe("Systems: a or c.");
   });
 });
+
+describe("the (;/,) ending", () => {
+  it("gives ';' before another element and ',' when last, as printed (1700)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: "(;/,)" },
+            { n: "2", text: "Two", end: ".", if: "b", and: "AND" },
+          ],
+        },
+      ],
+      [bool("b")],
+    );
+    expect(jury(t, { answers: { b: true } })).toBe("1. One;\n\nAND\n\n2. Two.");
+    expect(jury(t, { answers: { b: false } })).toBe("1. One,");
+  });
+});

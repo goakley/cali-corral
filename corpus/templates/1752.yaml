@@ -1,0 +1,65 @@
+# CALCRIM No. 1752. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1752"
+title: "Owning or Operating a Chop Shop (Veh. Code, § 10801)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: f2444b9f3de148ee42ba46f087dbef5d4b76f61bad7146924bfc7531298670be
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 10801”?"
+  - id: owned
+    type: multi
+    options: [ { id: o1, label: owned }, { id: o2, label: operated } ]
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with owning or operating a chop shop "
+    - { opt: [ "in violation of Vehicle Code section 10801" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { any: owned, options: [ [ owned ], [ { sep: or }, " operated" ] ] }
+          - " a chop shop"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant intentionally "
+          - { any: owned, options: [ [ owned ], [ { sep: or }, " operated" ] ] }
+          - " the chop shop"
+        end: "."
+        and: "AND"
+  - [ "A ", { em: "chop shop" }, " is a building, lot, or other place where:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A person alters, destroys, takes apart, reassembles, or stores a motor vehicle or motor vehicle part"
+        end: ";"
+      - n: "2"
+        text:
+          - "That person knows that the vehicle or part has been obtained by theft, fraud, or conspiracy to defraud"
+        end: ";"
+      - n: "3"
+        text: [ "That person knows that the vehicle or part was obtained in order to either" ]
+        end: ":"
+        and: "AND"
+  - elements:
+      - { n: a, text: [ "Sell or dispose of the vehicle or part" ], end: ";" }
+      - n: b
+        text:
+          - "Alter, counterfeit, deface, destroy, disguise, falsify, forge, obliterate, or remove the identity, including an identification number, of the vehicle or part, in order to misrepresent its identity or prevent its identification"
+        end: "."
+        and: "OR"
+    style: alpha

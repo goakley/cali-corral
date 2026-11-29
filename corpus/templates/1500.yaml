@@ -1,0 +1,165 @@
+# CALCRIM No. 1500. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1500"
+title: "Aggravated Arson (Pen. Code, § 451.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015, April 2020, March 2024, February 2025"
+  body_sha256: fb954a0e6a2e21e4c5bd0cbe16ac9c81c53593d0288fa8b6d979b313c87dca07
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Paragraph 3A prints a period both before and after the drafter note (“…<insert date of conviction>. <Repeat for each prior conviction alleged>.”), so the jury text has two marks there (“.;” or “..”). Reproduced as printed."
+    evidence: "calcrim-2026, CALCRIM 1500"
+    status: proposed
+  - id: e2
+    kind: punctuation
+    note: "Paragraph 3B is printed with “.” although another alternative (3C) can follow it with [OR]. Rule 3 uses “;” when another alternative follows."
+    evidence: "calcrim-2026, CALCRIM 1500"
+    status: proposed
+questions:
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “as charged in Count[s] ___”?"
+  - id: for_each_crime_arson
+    type: boolean
+    prompt: "Include “, for each crime of arson,”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: including_cost_fire_suppression
+    type: boolean
+    prompt: "Include “, including the cost of fire suppression”?"
+  - id: element_3_alternative
+    type: multi
+    options:
+      - { id: o1, label: "3A—prior arson conviction(s) within 10 years" }
+      - { id: o2, label: "3B—loss exceeding $10.1 million" }
+      - { id: o3, label: "3C—destroyed five or more inhabited structures" }
+    prompt: "Which alternative for element 3?"
+  - id: structure
+    type: multi
+    options: [ { id: o1, label: structure }, { id: o2, label: property } ]
+    prompt: "Which apply? (one or more)"
+  - id: length_time_person_spends
+    type: boolean
+    prompt: "Include “The length of time the person spends considering whether to commit ar…”?"
+  - id: dwelling
+    type: multi
+    options: [ { id: o1, label: dwelling }, { id: o2, label: structure } ]
+    prompt: "Which apply? (one or more)"
+  - id: dwelling_structure_is_inhabited
+    type: boolean
+    prompt: "Include “A (dwelling/[or] structure) is inhabited if someone lives there and e…”?"
+  - id: dwelling_structure_is_inhabited_2
+    type: boolean
+    prompt: "Include “A (dwelling/[or] structure) is inhabited if someone used it as a dwel…”?"
+  - id: dwelling_structure_is_not
+    type: boolean
+    prompt: "Include “A (dwelling/[or] structure) is not inhabited if the former residents…”?"
+  - id: structure_garage_office
+    type: choice
+    options:
+      - { id: o1, label: structure }
+      - { id: o2, label: garage }
+      - { id: o3, label: office }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: dwelling_includes_any_structure
+    type: boolean
+    prompt: "Include “A dwelling includes any (structure/garage/office/___) that is attache…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of arson "
+    - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: as_charged_in_count
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime of arson," ], if: for_each_crime_arson }
+    - " the People have proved the additional allegation that the arson was aggravated. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime of arson and return a separate finding for each crime of arson."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant acted willfully, maliciously, deliberately, and with premeditation" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant acted with intent to injure one or more persons, or to damage property under circumstances likely to injure one or more persons, or to damage one or more structures or inhabited dwellings"
+        end: "(;/.)"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—prior arson conviction(s) within 10 years"
+            elements:
+              - n: "3A"
+                text:
+                  - "The defendant was convicted of arson on "
+                  - { field: "text.date_conviction", hint: "insert date of conviction" }
+                  - ". "
+                  - { note: "Repeat for each prior conviction alleged" }
+                  - { erratum: e1 }
+                end: "."
+          - note: "Alternative 3B—loss exceeding $10.1 million"
+            elements:
+              - n: "3B"
+                text:
+                  - "The fire caused property damage and other losses exceeding $10.1 million not including damage to, or destruction of, inhabited dwellings"
+                  - opt: [ ", including the cost of fire suppression" ]
+                    if: including_cost_fire_suppression
+                  - { erratum: e2 }
+                end: "."
+          - note: "Alternative 3C—destroyed five or more inhabited structures"
+            elements:
+              - n: "3C"
+                text: [ "The fire damaged or destroyed five or more inhabited dwellings" ]
+                end: "."
+        or: "[OR]"
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to disturb, defraud, annoy, or injure someone else."
+  - - "As used here, someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act under circumstances that the direct, natural, and highly probable consequences would be the burning of the "
+    - { any: structure, options: [ [ structure ], [ { sep: or }, " property" ] ] }
+    - " or when he or she acts with the unlawful intent to disturb, defraud, annoy, or injure someone else."
+  - - opt:
+        - "The length of time the person spends considering whether to commit arson does not alone determine whether the arson is deliberate and premeditated. The amount of time required for deliberation and premeditation may vary from person to person and according to the circumstances. A decision to commit arson made rashly, impulsively, or without careful consideration of the choice and its consequences is not deliberate and premeditated. On the other hand, a cold, calculated decision to commit arson can be reached quickly. The test is the extent of the reflection, not the length of time."
+      if: length_time_person_spends
+  - - opt:
+        - "A "
+        - { any: dwelling, options: [ [ dwelling ], [ { sep: or }, " structure" ] ] }
+        - " is "
+        - { em: inhabited }
+        - " if someone lives there and either is present or has left but intends to return."
+      if: dwelling_structure_is_inhabited
+  - - opt:
+        - "A "
+        - { any: dwelling, options: [ [ dwelling ], [ { sep: or }, " structure" ] ] }
+        - " is "
+        - { em: inhabited }
+        - " if someone used it as a dwelling and left only because a natural or other disaster caused him or her to leave."
+      if: dwelling_structure_is_inhabited_2
+  - - opt:
+        - "A "
+        - { any: dwelling, options: [ [ dwelling ], [ { sep: or }, " structure" ] ] }
+        - " is not "
+        - { em: inhabited }
+        - " if the former residents have moved out and do not intend to return, even if some personal property remains inside."
+      if: dwelling_structure_is_not
+  - - opt:
+        - "A "
+        - { em: dwelling }
+        - " includes any "
+        - choice: structure_garage_office
+          options: [ [ structure ], [ garage ], [ office ], [ { field: "text.f3" } ] ]
+        - " that is attached to the house and functionally connected with it."
+      if: dwelling_includes_any_structure
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

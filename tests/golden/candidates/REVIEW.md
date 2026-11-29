@@ -365,7 +365,32 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [1401](review/1400.md) | Felony or Misdemeanor Committed for Benefit of Criminal Street Gang (Pen. Code, § 186.22(b)(1) (Felony) and § 186.22(d) (Felony or Misdemeanor)) | machine-checked |
 | [1402](review/1400.md) | Gang-Related Firearm Enhancement (Pen. Code, § 12022.53) | machine-checked |
 | [1403](review/1400.md) | Limited Purpose of Evidence of Gang Activity | machine-checked |
+| [1500](review/1500.md) | Aggravated Arson (Pen. Code, § 451.5) | machine-checked |
+| [1501](review/1500.md) | Arson: Great Bodily Injury (Pen. Code, § 451) | machine-checked |
+| [1502](review/1500.md) | Arson: Inhabited Structure or Property (Pen. Code, § 451(b)) | machine-checked |
+| [1515](review/1500.md) | Arson (Pen. Code, § 451(c) & (d)) | machine-checked |
+| [1520](review/1500.md) | Attempted Arson (Pen. Code, § 455) | machine-checked |
+| [1530](review/1500.md) | Unlawfully Causing a Fire: Great Bodily Injury (Pen. Code, § 452) | machine-checked |
+| [1531](review/1500.md) | Unlawfully Causing a Fire: Inhabited Structure (Pen. Code, § 452) | machine-checked |
+| [1532](review/1500.md) | Unlawfully Causing a Fire (Pen. Code, § 452) | machine-checked |
+| [1550](review/1500.md) | Possession of Incendiary Device (Pen. Code, § 453) | machine-checked |
+| [1551](review/1500.md) | Arson Enhancements (Pen. Code, §§ 451.1, 456(b)) | machine-checked |
+| [1600](review/1600.md) | Robbery (Pen. Code, § 211) | machine-checked |
+| [1601](review/1600.md) | Robbery in Concert (Pen. Code, § 213(a)(1)(A)) | machine-checked |
+| [1602](review/1600.md) | Robbery: Degrees (Pen. Code, § 212.5) | machine-checked |
+| [1603](review/1600.md) | Robbery: Intent of Aider and Abettor | machine-checked |
+| [1650](review/1600.md) | Carjacking (Pen. Code, § 215) | machine-checked |
+| [1700](review/1700.md) | Burglary (Pen. Code, § 459) | machine-checked |
 | [1701](review/1700.md) | Burglary: Degrees (Pen. Code, § 460) | machine-checked |
+| [1702](review/1700.md) | Burglary: Intent of Aider and Abettor | machine-checked |
+| [1703](review/1700.md) | Shoplifting (Pen. Code, § 459.5) | machine-checked |
+| [1704](review/1700.md) | Possession of Burglary Tools (Pen. Code, § 466) | machine-checked |
+| [1705](review/1700.md) | Unlawful Entry of a Vehicle (Pen. Code, § 465(a)) | machine-checked |
+| [1750](review/1700.md) | Receiving Stolen Property (Pen. Code, § 496(a)) | machine-checked |
+| [1751](review/1700.md) | Defense to Receiving Stolen Property: Innocent Intent | machine-checked |
+| [1752](review/1700.md) | Owning or Operating a Chop Shop (Veh. Code, § 10801) | machine-checked |
+| [1760](review/1700.md) | Automotive Property Theft for Resale (Pen. Code, § 496.5) | machine-checked |
+| [1761](review/1700.md) | Unlawful Deprivation of Retail Business Opportunity (Pen. Code, § 496.6(a)) | machine-checked |
 | [1800](review/1800.md) | Theft by Larceny (Pen. Code, § 484) | approved |
 | [2652](review/2600.md) | Resisting an Executive Officer in Performance of Duty (Pen. Code, § 69) | machine-checked |
 | [2670](review/2600.md) | Lawful Performance: Peace Officer | machine-checked |

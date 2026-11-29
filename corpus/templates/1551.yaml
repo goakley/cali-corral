@@ -1,0 +1,322 @@
+# CALCRIM No. 1551. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1551"
+title: "Arson Enhancements (Pen. Code, §§ 451.1, 456(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2020, March 2024, October 2025"
+  body_sha256: "43bdf6f3a260f0c25237e9145728b532ca9abba0ced5a19fc6af23571337beb0"
+review: "machine-checked"
+questions:
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “as charged in Count[s] ___”?"
+  - id: for_each_crime_arson
+    type: boolean
+    prompt: "Include “, for each crime of arson,”?"
+  - id: additional_allegation_that_one
+    type: choice
+    options:
+      - { id: o1, label: "the additional allegation that" }
+      - { id: o2, label: "one or more of the following additional allegations" }
+    prompt: "Choose one"
+  - id: and_or_or
+    type: choice
+    options: [ { id: o1, label: and }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+  - id: felony_arson_felony_unlawfully
+    type: choice
+    options:
+      - { id: o1, label: "felony arson" }
+      - { id: o2, label: "[(and/or)] felony unlawfully causing a fire" }
+    prompt: "Choose one"
+  - id: defendant_was_convicted_felony
+    type: boolean
+    prompt: "Include “The defendant was convicted of (felony arson/[(and/or)] felony unlawf…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    prompt: "Choose one"
+  - id: firefighter
+    type: multi
+    options:
+      - { id: o1, label: firefighter }
+      - { id: o2, label: "peace officer" }
+      - { id: o3, label: "emergency worker" }
+    prompt: "Which apply? (one or more)"
+  - id: firefighter_peace_officer_emergency
+    type: boolean
+    prompt: "Include “(A/An) (firefighter[,]/peace officer[,]/[or] emergency worker) suffer…”?"
+  - id: defendant_caused_great_bodily
+    type: boolean
+    prompt: "Include “The defendant caused great bodily injury to more than one person duri…”?"
+  - id: defendant_caused_multiple_structures
+    type: boolean
+    prompt: "Include “The defendant caused multiple structures to burn during the commissio…”?"
+  - id: caused_great_bodily
+    type: multi
+    options:
+      - { id: o1, label: "caused great bodily injury" }
+      - { id: o2, label: "caused an inhabited structure or inhabited property to burn" }
+      - { id: o3, label: "burned a structure or forest land" }
+    prompt: "Which apply? (one or more)"
+  - id: arson_caused_great_bodily
+    type: boolean
+    prompt: "Include “The arson (caused great bodily injury[,]/[or] caused an inhabited str…”?"
+  - id: defendant_committed_arson_for
+    type: boolean
+    prompt: "Include “The defendant committed the arson for monetary gain.”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: fire_department_fire_protection
+    type: choice
+    options:
+      - { id: o1, label: "fire department" }
+      - { id: o2, label: "fire protection or firefighting agency" }
+    prompt: "Choose one"
+  - id: governmentally_operated_fire_department
+    type: choice
+    options:
+      - id: o1
+        label: "governmentally operated (fire department/fire protection or firefighting agency…"
+      - { id: o2, label: "federal fire department" }
+      - { id: o3, label: "federal fire protection or firefighting agency" }
+    prompt: "Choose one"
+  - id: firefighter_includes_anyone_who
+    type: boolean
+    prompt: "Include “A firefighter includes anyone who is an officer, employee, or member…”?"
+  - id: emergency_worker_includes_emergency
+    type: boolean
+    prompt: "Include “An emergency worker includes an emergency medical technician. An emer…”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: structure
+    type: multi
+    options: [ { id: o1, label: structure }, { id: o2, label: property } ]
+    prompt: "Which apply? (one or more)"
+  - id: structure_property_is_inhabited
+    type: boolean
+    prompt: "Include “A (structure/[or] property) is inhabited if someone lives there and e…”?"
+  - id: structure_property_is_inhabited_2
+    type: boolean
+    prompt: "Include “A (structure/[or] property) is inhabited if someone used it as a dwel…”?"
+  - id: structure_property_is_not
+    type: boolean
+    prompt: "Include “A (structure/[or] property) is not inhabited if the former residents…”?"
+  - id: device_designed_accelerate_fire
+    type: boolean
+    prompt: "Include “A device designed to accelerate the fire means a piece of equipment o…”?"
+  - id: great_bodily_injury
+    type: multi
+    options:
+      - { id: o1, label: "great bodily injury to more than one person" }
+      - { id: o2, label: "more than one structure to burn" }
+    prompt: "Which apply? (one or more)"
+  - id: great_bodily_injury_2
+    type: multi
+    options:
+      - { id: o1, label: "great bodily injury to more than one person" }
+      - { id: o2, label: "the burning of more than one structure" }
+    prompt: "Which apply? (one or more)"
+  - { id: or_the, type: boolean, prompt: "Include “or the”?" }
+  - id: great_bodily_injury_more
+    type: choice
+    options:
+      - { id: o1, label: "great bodily injury to more than one person" }
+      - { id: o2, label: "[or the] burning of more than one structure" }
+    prompt: "Choose one"
+  - id: in_order_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “In order to prove that the defendant caused (great bodily i…”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: this_each
+    type: choice
+    options: [ { id: o1, label: this }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of arson "
+    - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: as_charged_in_count
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime of arson," ], if: for_each_crime_arson }
+    - " the People have proved "
+    - choice: additional_allegation_that_one
+      options:
+        - [ "the additional allegation that" ]
+        - [ "one or more of the following additional allegations" ]
+    - ":"
+  - { note: "Alternative A—prior felony violation(s) of Pen. Code, § 451 or § 452" }
+  - bullet:
+      - opt:
+          - "The defendant was convicted of "
+          - choice: felony_arson_felony_unlawfully
+            options:
+              - [ "felony arson" ]
+              - - { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }
+                - " felony unlawfully causing a fire"
+          - " on "
+          - { field: "text.date_conviction", hint: "insert date of conviction" }
+          - ". "
+          - { note: "Repeat for each prior felony conviction alleged." }
+        if: defendant_was_convicted_felony
+  - { note: "Alternative B—injury to firefighter, peace officer, or EMT" }
+  - bullet:
+      - opt:
+          - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+          - " "
+          - any: firefighter
+            options:
+              - [ firefighter, { sep: "," } ]
+              - [ "peace officer", { sep: "," } ]
+              - [ { sep: or }, " emergency worker" ]
+          - " suffered great bodily injury as a result of the arson."
+        if: firefighter_peace_officer_emergency
+  - { note: "Alternative C—great bodily injury to more than one person" }
+  - bullet:
+      - opt:
+          - "The defendant caused great bodily injury to more than one person during the commission of the arson."
+        if: defendant_caused_great_bodily
+  - { note: "Alternative D—multiple structures burned" }
+  - bullet:
+      - opt: [ "The defendant caused multiple structures to burn during the commission of the arson." ]
+        if: defendant_caused_multiple_structures
+  - { note: "Alternative E—device designed to accelerate fire" }
+  - bullet:
+      - opt:
+          - "The arson "
+          - any: caused_great_bodily
+            options:
+              - [ "caused great bodily injury", { sep: "," } ]
+              - [ { sep: or }, " caused an inhabited structure or inhabited property to burn", { sep: "," } ]
+              - [ { sep: or }, " burned a structure or forest land" ]
+          - ", and was caused by use of a device designed to accelerate the fire or delay ignition."
+        if: arson_caused_great_bodily
+  - { note: "Alternative F—monetary gain, Pen. Code, § 456(b)" }
+  - bullet:
+      - opt: [ "The defendant committed the arson for monetary gain." ]
+        if: defendant_committed_arson_for
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "A "
+        - { em: firefighter }
+        - " includes anyone who is an officer, employee, or member of a "
+        - choice: governmentally_operated_fire_department
+          options:
+            - - "governmentally operated "
+              - choice: fire_department_fire_protection
+                options: [ [ "fire department" ], [ "fire protection or firefighting agency" ] ]
+                link: { q: governmentally_operated_fire_department, map: [ o1, o3 ] }
+              - " in this state"
+            - [ "federal fire department" ]
+            - [ "federal fire protection or firefighting agency" ]
+        - ", whether or not he or she is paid for his or her services."
+      if: firefighter_includes_anyone_who
+  - - opt:
+        - "An "
+        - { em: "emergency worker" }
+        - " includes an emergency medical technician. An "
+        - { em: "emergency medical technician" }
+        - " is someone who holds a valid certificate under the Health and Safety Code as an emergency medical technician."
+      if: emergency_worker_includes_emergency
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "A "
+        - { any: structure, options: [ [ structure ], [ { sep: or }, " property" ] ] }
+        - " is "
+        - { em: inhabited }
+        - " if someone lives there and either is present or has left but intends to return."
+      if: structure_property_is_inhabited
+  - - opt:
+        - "A "
+        - { any: structure, options: [ [ structure ], [ { sep: or }, " property" ] ] }
+        - " is "
+        - { em: inhabited }
+        - " if someone used it as a dwelling and left only because a natural or other disaster caused him or her to leave."
+      if: structure_property_is_inhabited_2
+  - - opt:
+        - "A "
+        - { any: structure, options: [ [ structure ], [ { sep: or }, " property" ] ] }
+        - " is not "
+        - { em: inhabited }
+        - " if the former residents have moved out and do not intend to return, even if some personal property remains inside."
+      if: structure_property_is_not
+  - - opt:
+        - "A "
+        - { em: "device designed to accelerate the fire" }
+        - " means a piece of equipment or a mechanism intended, or devised, to hasten or increase the fire’s progress."
+      if: device_designed_accelerate_fire
+  - opt:
+      - - "In order to prove that the defendant "
+        - { em: caused }
+        - " "
+        - any: great_bodily_injury
+          options:
+            - [ "great bodily injury to more than one person" ]
+            - [ { sep: or }, " more than one structure to burn" ]
+        - ", the People must prove that:"
+      - elements:
+          - n: "1"
+            text:
+              - "A reasonable person in the defendant’s position would have foreseen that committing arson could begin a chain of events likely to result in "
+              - any: great_bodily_injury_2
+                options:
+                  - [ "great bodily injury to more than one person" ]
+                  - [ { sep: or }, " the burning of more than one structure" ]
+            end: ";"
+          - n: "2"
+            text:
+              - "The commission of arson was a direct and substantial factor in causing "
+              - any: great_bodily_injury_2
+                options:
+                  - [ "great bodily injury to more than one person" ]
+                  - [ { sep: or }, " the burning of more than one structure" ]
+            end: ";"
+          - n: "3"
+            text:
+              - "The "
+              - choice: great_bodily_injury_more
+                options:
+                  - [ "great bodily injury to more than one person" ]
+                  - [ { opt: [ "or the" ], if: or_the }, " burning of more than one structure" ]
+              - " would not have happened if the defendant had not committed arson"
+            end: "."
+            and: "AND"
+    if: in_order_prove_that
+  - - opt:
+        - "You must decide whether the People have proved this allegation for each crime of arson and return a separate finding for each crime of arson."
+      if: you_must_decide_whether
+  - - "The People have the burden of proving "
+    - { choice: this_each, options: [ [ this ], [ each ] ] }
+    - " allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+people: { officer: { label: "Officer", uses: [ agency ] } }

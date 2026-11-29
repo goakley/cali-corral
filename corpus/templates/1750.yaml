@@ -1,0 +1,145 @@
+# CALCRIM No. 1750. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1750"
+title: "Receiving Stolen Property (Pen. Code, § 496(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, October 2010, August 2014, August 2015"
+  body_sha256: e4f6076177ec8892fc88863af9693940989b1bdba07ec78bfc7ff347e18a7546
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 496(a)”?"
+  - id: bought_received_sold_aided
+    type: choice
+    options:
+      - { id: o1, label: bought }
+      - { id: o2, label: received }
+      - { id: o3, label: sold }
+      - { id: o4, label: "aided in selling" }
+      - { id: o5, label: "concealed or withheld from its owner" }
+      - { id: o6, label: "aided in concealing or withholding from its owner" }
+    prompt: "Choose one"
+  - id: stolen_obtained_by_extortion
+    type: choice
+    options: [ { id: o1, label: stolen }, { id: o2, label: "obtained by extortion" } ]
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant actually knew of the presence of th…”)?"
+  - id: theft_includes_obtaining_property
+    type: boolean
+    prompt: "Include “Theft includes obtaining property by larceny, embezzlement, false pre…”?"
+  - id: property_is_stolen_if
+    type: boolean
+    prompt: "Include “Property is stolen if it was obtained by any type of theft, or by bur…”?"
+  - id: property_is_obtained_by
+    type: boolean
+    prompt: "Include “Property is obtained by extortion if: (1) the property was obtained f…”?"
+  - id: receive_property_means_take
+    type: boolean
+    prompt: "Include “To receive property means to take possession and control of it. Mere…”?"
+  - id: two_more_people_can
+    type: boolean
+    prompt: "Include “Two or more people can possess the property at the same time.”?"
+  - { id: control_over_it, type: boolean, prompt: "Include “control over it”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: right_control_it, type: boolean, prompt: "Include “the right to control it”?" }
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of receiving stolen property, you mu…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with receiving stolen property "
+    - opt: [ "in violation of Penal Code section 496", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: bought_received_sold_aided
+            options:
+              - [ bought ]
+              - [ received ]
+              - [ sold ]
+              - [ "aided in selling" ]
+              - [ "concealed or withheld from its owner" ]
+              - [ "aided in concealing or withholding from its owner" ]
+          - " property that had been "
+          - { choice: stolen_obtained_by_extortion, options: [ [ stolen ], [ "obtained by extortion" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant "
+          - choice: bought_received_sold_aided
+            options:
+              - [ bought ]
+              - [ received ]
+              - [ sold ]
+              - [ "aided in selling" ]
+              - [ "concealed or withheld" ]
+              - [ "aided in concealing or withholding" ]
+          - " the property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that the property had been "
+          - { choice: stolen_obtained_by_extortion, options: [ [ stolen ], [ "obtained by extortion" ] ] }
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on knowledge of presence of property; see Bench Notes."
+        governs: [ element_3 ]
+      - n: "3"
+        text: [ "The defendant actually knew of the presence of the property" ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - opt:
+        - "Property is "
+        - { em: stolen }
+        - " if it was obtained by any type of theft, or by burglary or robbery. "
+        - opt: [ "Theft includes obtaining property by larceny, embezzlement, false pretense, or trick." ]
+          if: theft_includes_obtaining_property
+      if: property_is_stolen_if
+  - - opt:
+        - "Property is "
+        - { em: "obtained by extortion" }
+        - " if: "
+        - "("
+        - "1"
+        - ")"
+        - " the property was obtained from another person with that person’s consent, and "
+        - "("
+        - "2"
+        - ")"
+        - " that person’s consent was obtained through the use of force or fear."
+      if: property_is_obtained_by
+  - - opt:
+        - "To "
+        - { em: "receive property" }
+        - " means to take possession and control of it. Mere presence near or access to the property is not enough."
+      if: receive_property_means_take
+    - " "
+    - opt: [ "Two or more people can possess the property at the same time." ]
+      if: two_more_people_can
+    - " "
+    - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - { opt: [ "control over it" ], if: control_over_it }
+        - " "
+        - { opt: [ or ], if: or }
+        - " "
+        - { opt: [ "the right to control it" ], if: right_control_it }
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "If you find the defendant guilty of receiving stolen property, you must then decide whether the value of the property received was more than $950. If you have a reasonable doubt whether the property received has a value of more than $950, you must find this allegation has not been proved."
+      if: if_you_find_defendant

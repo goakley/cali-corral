@@ -262,6 +262,8 @@ const COMPUTED_ENDS = new Set([";", ".", "(;/.)", "(./;)"]);
 export function computeEnd(printed: string, isLast: boolean): string {
   // "(;/)" (948) offers ";" or nothing: nothing when last, as printed.
   if (printed === "(;/)") return isLast ? "" : ";";
+  // "(;/,)" (1700): ";" before another element, "," when last, as printed.
+  if (printed === "(;/,)") return isLast ? "," : ";";
   return COMPUTED_ENDS.has(printed) ? (isLast ? "." : ";") : printed;
 }
 

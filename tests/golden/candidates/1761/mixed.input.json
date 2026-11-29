@@ -1,0 +1,55 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "an": true,
+    "possessed": [
+      "o2"
+    ],
+    "shoplifting": [
+      "o1",
+      "o3"
+    ],
+    "sell": [
+      "o2"
+    ],
+    "combined": true,
+    "two_more_people_can": false,
+    "control_over_it": true,
+    "or": false,
+    "right_control_it": true,
+    "person_does_not_have": false,
+    "sold": [
+      "o1",
+      "o3"
+    ],
+    "or_2": false,
+    "in_deciding_whether_defendant": true,
+    "also": false,
+    "in_deciding_whether_defendant_2": true,
+    "an_2": false,
+    "sell_2": [
+      "o1",
+      "o3"
+    ],
+    "in_deciding_whether_combined": false,
+    "an_3": true,
+    "in_deciding_whether_combined_2": false,
+    "identity_identities": "o1",
+    "prosecution_is_not_required": false,
+    "person_plural": true,
+    "act_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "related_offense": "example related offense"
+  }
+}

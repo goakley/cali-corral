@@ -355,7 +355,7 @@ function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" | "par
   if (/^[A-H]\d$/.test(n)) return "prefixed";
   return /^[a-h]$/.test(n) ? "alpha" : /^[A-H]$/.test(n) ? "upper" : "number";
 }
-const END_RE = /(\(;\/\.\)|\(\.\/;\)|\(;\/\)|[;.:])$/;
+const END_RE = /(\(;\/\.\)|\(\.\/;\)|\(;\/\)|\(;\/,\)|[;.:])$/;
 const CONJ = new Set(["AND", "[AND]", "OR", "[OR]", "BUT"]);
 const ALT_NOTE = /^<(?:Give )?Alternative [^<>]*>$/;
 

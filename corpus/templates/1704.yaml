@@ -1,0 +1,353 @@
+# CALCRIM No. 1704. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1704"
+title: "Possession of Burglary Tools (Pen. Code, § 466)"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New September 2022; Revised October 2026"
+  body_sha256: "637d3e10a2c65cfc3dec29bcd0d408694dcaa734af87d563a61a91540c1c43ca"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 466”?"
+  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: bar, type: boolean, prompt: "Include “bar”?" }
+  - { id: s, type: boolean, prompt: "Include “s”?" }
+  - id: programming_device_duplicating_device
+    type: choice
+    options: [ { id: o1, label: "programming device" }, { id: o2, label: "duplicating device" } ]
+    prompt: "Choose one"
+  - id: picklock_s
+    type: multi
+    options:
+      - { id: o1, label: "picklock[s]" }
+      - { id: o2, label: "[or ]crow[bar][s]" }
+      - { id: o3, label: "[or ]keybit[s]" }
+      - { id: o4, label: "[or ]screwdriver[s]" }
+      - { id: o5, label: "[or ]vise grip[s]" }
+      - { id: o6, label: "[or ]pliers" }
+      - { id: o7, label: "[or ]water-pump pliers" }
+      - { id: o8, label: "[or ]slidehammer[s]" }
+      - { id: o9, label: "[or ]slim jim[s]" }
+      - { id: o10, label: "[or ]tension bar[s]" }
+      - { id: o11, label: "[or ]lock pick gun[s]" }
+      - { id: o12, label: "[or ]tubular lock pick[s]" }
+      - { id: o13, label: "[or ]bump key[s]" }
+      - { id: o14, label: "[or ]floor-safe door puller[s]" }
+      - { id: o15, label: "[or ]master key[s]" }
+      - { id: o16, label: "[or ]ceramic or porcelain spark plug chips or pieces" }
+      - { id: o17, label: "key (programming device/duplicating device)" }
+      - { id: o18, label: "signal extender" }
+      - { id: o19, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - { id: s_2, type: boolean, prompt: "Include “s”?" }
+  - id: building_railroad_car_aircraft
+    type: choice
+    options:
+      - { id: o1, label: building }
+      - { id: o2, label: "railroad car" }
+      - { id: o3, label: aircraft }
+      - { id: o4, label: vessel }
+      - { id: o5, label: "trailer coach" }
+      - { id: o6, label: vehicle }
+    prompt: "Choose one"
+  - { id: s_3, type: boolean, prompt: "Include “s”?" }
+  - id: picklock_s_2
+    type: multi
+    options:
+      - { id: o1, label: "picklock[s]" }
+      - { id: o2, label: "[or ]crow[bar][s]" }
+      - { id: o3, label: "[or ]keybit[s]" }
+      - { id: o4, label: "[or ]screwdriver[s]" }
+      - { id: o5, label: "[or ]vise grip[s]" }
+      - { id: o6, label: "[or ]pliers" }
+      - { id: o7, label: "[or ]water-pump pliers" }
+      - { id: o8, label: "[or ]slidehammer[s]" }
+      - { id: o9, label: "[or ]slim jim[s]" }
+      - { id: o10, label: "[or ]tension bar[s]" }
+      - { id: o11, label: "[or ]lock pick gun[s]" }
+      - { id: o12, label: "[or ]tubular lock pick[s]" }
+      - { id: o13, label: "[or ]bump key[s]" }
+      - { id: o14, label: "[or ]floor-safe door puller[s]" }
+      - { id: o15, label: "[or ]master key[s]" }
+      - { id: o16, label: "[or ]ceramic or porcelain spark plug chips or pieces" }
+      - { id: o17, label: "[or ] key (programming device/duplicating device)" }
+      - { id: o18, label: "signal extender" }
+      - { id: o19, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - id: theft
+    type: choice
+    options: [ { id: o1, label: theft }, { id: o2, label: "[or ] ___" } ]
+    prompt: "Choose one"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: decide_whether_defendant_intended
+    type: boolean
+    prompt: "Include “To decide whether the defendant intended to commit ___, please refer…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant intended to commit ___. You may…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: vehicle_is_device_by
+    type: boolean
+    prompt: "Include “A vehicle is a device by which any person or property may be propelle…”?"
+  - id: trailer_coach_is_vehicle
+    type: boolean
+    prompt: "Include “A trailer coach is a vehicle, other than a motor vehicle, designed fo…”?"
+  - id: aircraft_is_manned_contrivance
+    type: boolean
+    prompt: "Include “An aircraft is a manned contrivance used or designed for navigation o…”?"
+  - { id: tool_plural, type: boolean, prompt: "Include the “s” in “tool[s]”?" }
+  - { id: picklock_plural, type: boolean, prompt: "Include the “s” in “picklock[s]”?" }
+  - { id: keybit_plural, type: boolean, prompt: "Include the “s” in “keybit[s]”?" }
+  - id: screwdriver_plural
+    type: boolean
+    prompt: "Include the “s” in “screwdriver[s]”?"
+  - { id: grip_plural, type: boolean, prompt: "Include the “s” in “grip[s]”?" }
+  - id: slidehammer_plural
+    type: boolean
+    prompt: "Include the “s” in “slidehammer[s]”?"
+  - { id: jim_plural, type: boolean, prompt: "Include the “s” in “jim[s]”?" }
+  - { id: bar_plural, type: boolean, prompt: "Include the “s” in “bar[s]”?" }
+  - { id: gun_plural, type: boolean, prompt: "Include the “s” in “gun[s]”?" }
+  - { id: pick_plural, type: boolean, prompt: "Include the “s” in “pick[s]”?" }
+  - { id: key_plural, type: boolean, prompt: "Include the “s” in “key[s]”?" }
+  - { id: puller_plural, type: boolean, prompt: "Include the “s” in “puller[s]”?" }
+  - { id: item_plural, type: boolean, prompt: "Include the “s” in “item[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing "
+    - { opt: [ a ], if: a }
+    - " burglary tool"
+    - { opt: [ s ], if: tool_plural }
+    - " "
+    - { opt: [ "in violation of Penal Code section 466" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed "
+          - { opt: [ "a " ], if: a_2 }
+          - any: picklock_s
+            options:
+              - [ picklock, { opt: [ s ], if: picklock_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - crow
+                - { opt: [ bar ], if: bar }
+                - { opt: [ s ], if: s }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, keybit, { opt: [ s ], if: keybit_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - screwdriver
+                - { opt: [ s ], if: screwdriver_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "vise grip", { opt: [ s ], if: grip_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, pliers, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "water-pump pliers", { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - slidehammer
+                - { opt: [ s ], if: slidehammer_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "slim jim", { opt: [ s ], if: jim_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "tension bar", { opt: [ s ], if: bar_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "lock pick gun", { opt: [ s ], if: gun_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - "tubular lock pick"
+                - { opt: [ s ], if: pick_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "bump key", { opt: [ s ], if: key_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - "floor-safe door puller"
+                - { opt: [ s ], if: puller_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "master key", { opt: [ s ], if: key_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "ceramic or porcelain spark plug chips or pieces" ]
+              - - { sep: or }
+                - " key "
+                - choice: programming_device_duplicating_device
+                  options: [ [ "programming device" ], [ "duplicating device" ] ]
+              - [ { sep: or }, " signal extender" ]
+              - - { sep: or }
+                - " "
+                - { field: "text.other_instrument_tool", hint: "insert other instrument or tool" }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant possessed the "
+          - any: picklock_s
+            options:
+              - [ picklock, { opt: [ s ], if: picklock_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - crow
+                - { opt: [ bar ], if: bar }
+                - { opt: [ s ], if: s_2 }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, keybit, { opt: [ s ], if: keybit_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - screwdriver
+                - { opt: [ s ], if: screwdriver_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "vise grip", { opt: [ s ], if: grip_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, pliers, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "water-pump pliers", { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - slidehammer
+                - { opt: [ s ], if: slidehammer_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "slim jim", { opt: [ s ], if: jim_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "tension bar", { opt: [ s ], if: bar_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "lock pick gun", { opt: [ s ], if: gun_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - "tubular lock pick"
+                - { opt: [ s ], if: pick_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "bump key", { opt: [ s ], if: key_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - "floor-safe door puller"
+                - { opt: [ s ], if: puller_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "master key", { opt: [ s ], if: key_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "ceramic or porcelain spark plug chips or pieces" ]
+              - - { sep: or }
+                - " key "
+                - choice: programming_device_duplicating_device
+                  options: [ [ "programming device" ], [ "duplicating device" ] ]
+              - [ { sep: or }, " signal extender" ]
+              - - { sep: or }
+                - " "
+                - { field: "text.other_instrument_tool", hint: "insert other instrument or tool" }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to use the item"
+          - { opt: [ s ], if: item_plural }
+          - " to break or enter into a "
+          - choice: building_railroad_car_aircraft
+            options: [ [ building ], [ "railroad car" ], [ aircraft ], [ vessel ], [ "trailer coach" ], [ vehicle ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant possessed the "
+          - any: picklock_s_2
+            options:
+              - [ picklock, { opt: [ s ], if: picklock_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - crow
+                - { opt: [ bar ], if: bar }
+                - { opt: [ s ], if: s_3 }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, keybit, { opt: [ s ], if: keybit_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - screwdriver
+                - { opt: [ s ], if: screwdriver_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "vise grip", { opt: [ s ], if: grip_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, pliers, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "water-pump pliers", { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - slidehammer
+                - { opt: [ s ], if: slidehammer_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "slim jim", { opt: [ s ], if: jim_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "tension bar", { opt: [ s ], if: bar_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "lock pick gun", { opt: [ s ], if: gun_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - "tubular lock pick"
+                - { opt: [ s ], if: pick_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "bump key", { opt: [ s ], if: key_plural }, { sep: "," } ]
+              - - { opt: [ "or " ], if: or }
+                - "floor-safe door puller"
+                - { opt: [ s ], if: puller_plural }
+                - { sep: "," }
+              - [ { opt: [ "or " ], if: or }, "master key", { opt: [ s ], if: key_plural }, { sep: "," } ]
+              - [ { opt: [ "or " ], if: or }, "ceramic or porcelain spark plug chips or pieces" ]
+              - - { opt: [ "or " ], if: or }
+                - " key "
+                - choice: programming_device_duplicating_device
+                  options: [ [ "programming device" ], [ "duplicating device" ] ]
+              - [ { sep: or }, " signal extender" ]
+              - - { sep: or }
+                - " "
+                - { field: "text.other_instrument_tool", hint: "insert other instrument or tool" }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit "
+          - { opt: [ "a " ], if: a_3 }
+          - " "
+          - choice: theft
+            options:
+              - [ theft ]
+              - - { opt: [ "or " ], if: or }
+                - " "
+                - { field: "text.one_more_felonies", hint: "insert one or more felonies" }
+          - " within a "
+          - choice: building_railroad_car_aircraft
+            options: [ [ building ], [ "railroad car" ], [ aircraft ], [ vessel ], [ "trailer coach" ], [ vehicle ] ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "To decide whether the defendant intended to commit "
+        - { field: "text.one_more_felonies", hint: "insert one or more felonies" }
+        - ", please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+      if: decide_whether_defendant_intended
+  - - opt:
+        - "The People allege that the defendant intended to commit "
+        - { field: "text.one_more_felonies", hint: "insert one or more felonies" }
+        - ". You may not find the defendant guilty unless you all agree that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended to commit one of those crimes when "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed the item. You do not all have to agree on which one of those crimes "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended to commit."
+      if: people_allege_that_defendant
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "A "
+        - { em: vehicle }
+        - " is a device by which any person or property may be propelled, moved, or drawn upon a highway, except a device moved exclusively by human power or used exclusively upon stationary rails or tracks."
+      if: vehicle_is_device_by
+  - - opt:
+        - "A "
+        - { em: "trailer coach" }
+        - " is a vehicle, other than a motor vehicle, designed for human habitation or human occupancy for industrial, professional, or commercial purposes, for carrying property on its own structure, and for being drawn by a motor vehicle."
+      if: trailer_coach_is_vehicle
+  - - opt:
+        - "An "
+        - { em: aircraft }
+        - " is a manned contrivance used or designed for navigation of, or flight in, the air requiring certification and registration as prescribed by federal statute or regulation."
+      if: aircraft_is_manned_contrivance

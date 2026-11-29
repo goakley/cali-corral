@@ -1,0 +1,78 @@
+# CALCRIM No. 1602. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1602"
+title: "Robbery: Degrees (Pen. Code, § 212.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2015"
+  body_sha256: fc64c984c5fc76537b10b60f4abc0fd8be76b4f92af5b46b0010359283c7d055
+review: "machine-checked"
+questions:
+  - id: dwelling_vessel_floating_home
+    type: choice
+    options:
+      - { id: o1, label: dwelling }
+      - { id: o2, label: vessel }
+      - { id: o3, label: "floating home" }
+      - { id: o4, label: "trailer coach" }
+      - { id: o5, label: "part of a building" }
+    prompt: "Choose one"
+  - id: robbery_was_committed_in
+    type: boolean
+    prompt: "Include “The robbery was committed in an inhabited (dwelling/vessel/floating h…”?"
+  - id: robbery_was_committed_while
+    type: boolean
+    prompt: "Include “The robbery was committed while the person robbed was using or had ju…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: bus_taxi_cable_car
+    type: choice
+    options:
+      - { id: o1, label: bus }
+      - { id: o2, label: taxi }
+      - { id: o3, label: "cable car" }
+      - { id: o4, label: streetcar }
+      - { id: o5, label: "trackless trolley" }
+      - { id: o6, label: "___" }
+    prompt: "Choose one"
+  - id: robbery_was_committed_while_2
+    type: boolean
+    prompt: "Include “The robbery was committed while the person robbed was performing (his…”?"
+body:
+  - - "Robbery is divided into two degrees. If you conclude that the defendant committed a robbery, you must then decide the degree."
+  - - "To prove that the defendant is guilty of first degree robbery, the People must prove that:"
+  - - opt:
+        - "The robbery was committed in an inhabited "
+        - choice: dwelling_vessel_floating_home
+          options: [ [ dwelling ], [ vessel ], [ "floating home" ], [ "trailer coach" ], [ "part of a building" ] ]
+        - ". A "
+        - choice: dwelling_vessel_floating_home
+          options: [ [ dwelling ], [ vessel ], [ "floating home" ], [ "trailer coach" ], [ "part of a building" ] ]
+        - " is inhabited if someone lives there and either is present or has left but intends to return."
+      if: robbery_was_committed_in
+  - - opt:
+        - "The robbery was committed while the person robbed was using or had just used an ATM machine and was still near the machine."
+      if: robbery_was_committed_while
+  - - opt:
+        - "The robbery was committed while the person robbed was performing "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " duties as the driver of or was a passenger on "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - choice: bus_taxi_cable_car
+          options:
+            - [ bus ]
+            - [ taxi ]
+            - [ "cable car" ]
+            - [ streetcar ]
+            - [ "trackless trolley" ]
+            - - field: "text.other_kind_vehicle_used"
+                hint: "other kind of vehicle used to transport people"
+        - "."
+      if: robbery_was_committed_while_2
+  - [ "All other robberies are of the second degree." ]
+  - - "The People have the burden of proving beyond a reasonable doubt that the robbery was first degree rather than a lesser crime. If the People have not met this burden, you must find the defendant not guilty of first degree robbery."

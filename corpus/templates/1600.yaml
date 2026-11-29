@@ -1,0 +1,178 @@
+# CALCRIM No. 1600. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1600"
+title: "Robbery (Pen. Code, § 211)"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009, October 2010, April 2011, August 2013, August 2014, March 2017, September 2018, March 2022, February 2025, October 2026*"
+  body_sha256: "7047de522e0ed121e91fa867e5cbc8aeaf47132a08189b37ba91e321298bd6a6"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 211”?"
+  - id: take
+    type: multi
+    options:
+      - { id: o1, label: take }
+      - { id: o2, label: retain }
+      - { id: o3, label: "resist an attempt to regain" }
+    prompt: "Which apply? (one or more)"
+  - id: deprive_owner_property
+    type: multi
+    options:
+      - { id: o1, label: "to deprive the owner of the property permanently" }
+      - id: o2
+        label: "to remove the property from the owner’s possession for so extended a period of…"
+    prompt: "Which apply? (one or more)"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of robbery, it is robbery of the sec…”?"
+  - id: person_takes_something_when
+    type: boolean
+    prompt: "Include “A person takes something when he or she gains possession of it and mo…”?"
+  - id: property_taken_can_be
+    type: boolean
+    prompt: "Include “The property taken can be of any value, however slight.”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: store
+    type: multi
+    options: [ { id: o1, label: store }, { id: o2, label: business } ]
+    prompt: "Which apply? (one or more)"
+  - id: employee
+    type: choice
+    options: [ { id: o1, label: employee }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: store_business_employee
+    type: boolean
+    prompt: "Give the paragraph beginning “A (store/[or] business) (employee/___)”?"
+  - id: injury_person_himself
+    type: multi
+    options:
+      - { id: o1, label: "injury to the person himself or herself" }
+      - { id: o2, label: "injury to the person’s family or property" }
+      - id: o3
+        label: "immediate injury to someone else present during the incident or to that person’…"
+    prompt: "Which apply? (one or more)"
+  - id: fear_as_used_here
+    type: boolean
+    prompt: "Include “Fear, as used here, means fear of (injury to the person himself or he…”?"
+  - id: property_is_within_person
+    type: boolean
+    prompt: "Include “Property is within a person’s immediate presence if it is sufficientl…”?"
+  - id: act_is_done_against
+    type: boolean
+    prompt: "Include “An act is done against a person’s will if that person does not consen…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with robbery "
+    - { opt: [ "in violation of Penal Code section 211" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant took property that was not "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " own"
+        end: ";"
+      - { n: "2", text: [ "The property was in the possession of another person" ], end: ";" }
+      - n: "3"
+        text:
+          - "The property was taken from the other person or "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " immediate presence"
+        end: ";"
+      - { n: "4", text: [ "The property was taken against that person’s will" ], end: ";" }
+      - n: "5"
+        text:
+          - "The defendant used force or fear to "
+          - any: take
+            options: [ [ take ], [ { sep: or }, " retain" ], [ { sep: or }, " resist an attempt to regain" ] ]
+          - " the property or to prevent the person from resisting"
+        end: ";"
+      - n: "6"
+        text:
+          - "When the defendant used force or fear, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended "
+          - any: deprive_owner_property
+            options:
+              - [ "to deprive the owner of the property permanently" ]
+              - - { sep: or }
+                - " to remove the property from the owner’s possession for so extended a period of time that the owner would be deprived of a major portion of the value or enjoyment of the property"
+        end: "."
+        and: "AND"
+  - - "The defendant’s intent to take the property must have been formed before or during the time "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " used force or fear. If the defendant did not form this required intent until after using the force or fear, then "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " did not commit robbery."
+  - note: "Give the following bracketed paragraph if the second degree is the only possible degree of the charged crime for which the jury may return a verdict."
+  - - opt: [ "If you find the defendant guilty of robbery, it is robbery of the second degree." ]
+      if: if_you_find_defendant
+  - - opt:
+        - "A person "
+        - { em: takes }
+        - " something when he or she gains possession of it and moves it some distance. The distance moved may be short."
+      if: person_takes_something_when
+  - - opt: [ "The property taken can be of any value, however slight." ]
+      if: property_taken_can_be
+    - " "
+    - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - opt:
+      - - "A "
+        - { any: store, options: [ [ store ], [ { sep: or }, " business" ] ] }
+        - " "
+        - choice: employee
+          options: [ [ employee ], [ { field: "text.description", hint: "insert description" } ] ]
+      - - "who is on duty has possession of the "
+        - { any: store, options: [ [ store ], [ { sep: or }, " business" ] ] }
+        - " owner’s property."
+    if: store_business_employee
+  - - opt:
+        - { em: "Fear" }
+        - ", as used here, means fear of "
+        - any: injury_person_himself
+          options:
+            - [ "injury to the person himself or herself", { sep: "," } ]
+            - [ { sep: or }, " injury to the person’s family or property", { sep: "," } ]
+            - - { sep: or }
+              - " immediate injury to someone else present during the incident or to that person’s property"
+        - "."
+      if: fear_as_used_here
+  - - "An act is accomplished by "
+    - { em: fear }
+    - " if the other person is actually afraid. The other person’s actual fear may be inferred from the circumstances."
+  - - opt:
+        - "Property is within a person’s "
+        - { em: "immediate presence" }
+        - " if it is sufficiently within his or her physical control that he or she could keep possession of it if not prevented by force or fear."
+      if: property_is_within_person
+  - - opt:
+        - "An act is done "
+        - { em: "against a person’s will" }
+        - " if that person does not consent to the act. In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: act_is_done_against

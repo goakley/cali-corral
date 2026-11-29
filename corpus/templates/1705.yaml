@@ -1,0 +1,141 @@
+# CALCRIM No. 1705. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1705"
+title: "Unlawful Entry of a Vehicle (Pen. Code, § 465(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2025"
+  body_sha256: "49cdd89acd6dca842ead63ca777eaa94d958f7724babaeb594d55e50342a51f1"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 465”?"
+  - id: theft
+    type: multi
+    options: [ { id: o1, label: theft }, { id: o2, label: "___" } ]
+    prompt: "Which apply? (one or more)"
+  - id: slim_jim_other
+    type: multi
+    options:
+      - { id: o1, label: "a slim jim or other lockout tool" }
+      - { id: o2, label: "a shaved key, jiggler key, or lock pick" }
+      - { id: o3, label: "an electronic device such as a signal extender" }
+    prompt: "Which apply? (one or more)"
+  - id: including_slim_jim_other
+    type: boolean
+    prompt: "Include “including (a slim jim or other lockout tool[, ]/a shaved key, jiggler…”?"
+  - id: breaking_window
+    type: multi
+    options:
+      - { id: o1, label: "breaking a window" }
+      - { id: o2, label: "cutting a convertible top" }
+      - { id: o3, label: "punching a lock" }
+      - { id: o4, label: "prying open a door" }
+    prompt: "Which apply? (one or more)"
+  - id: including_breaking_window_cutting
+    type: boolean
+    prompt: "Include “including (breaking a window[,]/cutting a convertible top[,]/punching…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the defendant actually committed…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant intended to commit (theft/[or] _…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawful entry of a vehicle "
+    - { opt: [ "in violation of Penal Code section 465" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant forcibly entered a vehicle" ], end: ";" }
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " entered the vehicle, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit "
+          - any: theft
+            options:
+              - [ theft ]
+              - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+        end: "."
+        and: "AND"
+  - - { em: "Forcibly entered" }
+    - " means gaining entry through the use of a tool or device that manipulates the vehicle’s locking mechanism "
+    - opt:
+        - "including "
+        - any: slim_jim_other
+          options:
+            - [ "a slim jim or other lockout tool", { sep: ", " } ]
+            - [ "a shaved key, jiggler key, or lock pick", { sep: "," } ]
+            - [ { sep: or }, " an electronic device such as a signal extender" ]
+        - ","
+      if: including_slim_jim_other
+    - " or through the use of force that damages the exterior of the vehicle "
+    - opt:
+        - "including "
+        - any: breaking_window
+          options:
+            - [ "breaking a window", { sep: "," } ]
+            - [ "cutting a convertible top", { sep: "," } ]
+            - [ "punching a lock", { sep: "," } ]
+            - [ { sep: or }, " prying open a door" ]
+      if: including_breaking_window_cutting
+    - "."
+  - - "To decide whether the defendant intended to commit "
+    - any: theft
+      options:
+        - [ theft ]
+        - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - - "An unlawful entry was committed if the defendant forcibly entered with the intent to commit "
+    - any: theft
+      options:
+        - [ theft ]
+        - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+    - ". The defendant does not need to have actually committed "
+    - any: theft
+      options:
+        - [ theft ]
+        - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+    - " as long as "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " entered with the intent to do so. "
+    - opt:
+        - "The People do not have to prove that the defendant actually committed "
+        - any: theft
+          options:
+            - [ theft ]
+            - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+        - "."
+      if: people_do_not_have
+  - - opt:
+        - "The People allege that the defendant intended to commit "
+        - any: theft
+          options:
+            - [ theft ]
+            - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+        - ". You may not find the defendant guilty of unlawful entry of a vehicle unless you all agree that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended to commit one of those crimes at the time of the entry. You do not all have to agree on which one of those crimes "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended."
+      if: people_allege_that_defendant

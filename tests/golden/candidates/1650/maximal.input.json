@@ -1,0 +1,35 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "passenger_vehicle_motorcycle_motor": "o8",
+    "motor_vehicle_includes_passenger": true,
+    "term_motor_vehicle_is": true,
+    "act_is_done_against": true,
+    "two_more_people_may": true,
+    "control_over_it": [
+      "o1",
+      "o2"
+    ],
+    "person_does_not_have": true,
+    "injury_person_himself": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "fear_as_used_here": true,
+    "vehicle_is_within_person": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_type_motor_vehicle": "example other type motor vehicle"
+  }
+}

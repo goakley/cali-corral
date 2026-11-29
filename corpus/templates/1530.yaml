@@ -1,0 +1,137 @@
+# CALCRIM No. 1530. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1530"
+title: "Unlawfully Causing a Fire: Great Bodily Injury (Pen. Code, § 452)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2020, October 2025"
+  body_sha256: d1f147fa872c466f1352ee0ecba164fab8601fbb2065cb75e608c26b62042c52
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 452”?"
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - { id: caused_burning, type: boolean, prompt: "Include “or caused the burning of”?" }
+  - id: structure_forest_land_property
+    type: choice
+    options:
+      - { id: o1, label: "a structure" }
+      - { id: o2, label: "forest land" }
+      - { id: o3, label: property }
+    prompt: "Choose one"
+  - id: person_acts_recklessly_when
+    type: boolean
+    prompt: "Include “A person acts recklessly when (1) he or she is aware that his or her…”?"
+  - id: person_acts_recklessly_when_2
+    type: boolean
+    prompt: "Include “A person acts recklessly when (1) he or she does an act that presents…”?"
+  - id: building_bridge_tunnel_power
+    type: choice
+    options:
+      - { id: o1, label: building }
+      - { id: o2, label: bridge }
+      - { id: o3, label: tunnel }
+      - { id: o4, label: "power plant" }
+      - { id: o5, label: "commercial or public tent" }
+    prompt: "Choose one"
+  - id: structure_is_any_building
+    type: boolean
+    prompt: "Include “A structure is any (building/bridge/tunnel/power plant/commercial or…”?"
+  - id: forest_land_means_brush
+    type: boolean
+    prompt: "Include “Forest land means brush-covered land, cut-over land, forest, grasslan…”?"
+  - id: property_means_personal_property
+    type: boolean
+    prompt: "Include “Property means personal property or land other than forest land.”?"
+  - id: person_does_not_unlawfully
+    type: boolean
+    prompt: "Include “A person does not unlawfully cause a fire if the only thing burned is…”?"
+  - id: arson_unlawfully_causing_fire
+    type: boolean
+    prompt: "Include “Arson and unlawfully causing a fire require different mental states.…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully causing a fire that caused great bodily injury "
+    - { opt: [ "in violation of Penal Code section 452" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant set fire to"
+          - { opt: [ "," ], if: choice }
+          - " "
+          - { opt: [ or ], if: or }
+          - " burned"
+          - { opt: [ "," ], if: choice_2 }
+          - " "
+          - { opt: [ "or caused the burning of" ], if: caused_burning }
+          - " "
+          - choice: structure_forest_land_property
+            options: [ [ "a structure" ], [ "forest land" ], [ property ] ]
+        end: ";"
+      - { n: "2", text: [ "The defendant did so recklessly" ], end: ";" }
+      - n: "3"
+        text: [ "The fire caused great bodily injury to another person" ]
+        end: "."
+        and: "AND"
+      - { note: "Alternative A—Recklessness: General Definition" }
+  - - opt:
+        - "A person acts recklessly when "
+        - "("
+        - "1"
+        - ")"
+        - " he or she is aware that his or her actions present a substantial and unjustifiable risk of causing a fire, "
+        - "("
+        - "2"
+        - ")"
+        - " he or she ignores that risk, and "
+        - "("
+        - "3"
+        - ")"
+        - " ignoring the risk is a gross deviation from what a reasonable person would have done in the same situation."
+      if: person_acts_recklessly_when
+  - { note: "Alternative B—Recklessness: Voluntary Intoxication" }
+  - - opt:
+        - "A person acts recklessly when "
+        - "("
+        - "1"
+        - ")"
+        - " he or she does an act that presents a substantial and unjustifiable risk of causing a fire but "
+        - "("
+        - "2"
+        - ")"
+        - " he or she is unaware of the risk because he or she is voluntarily intoxicated. Intoxication is voluntary if the defendant willingly used any intoxicating drink, drug, or other substance knowing that it could produce an intoxicating effect."
+      if: person_acts_recklessly_when_2
+  - - "To "
+    - { em: "set fire to or burn" }
+    - " means to damage or destroy with fire either all or part of something, no matter how small the part."
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - opt:
+        - "A "
+        - { em: structure }
+        - " is any "
+        - choice: building_bridge_tunnel_power
+          options: [ [ building ], [ bridge ], [ tunnel ], [ "power plant" ], [ "commercial or public tent" ] ]
+        - "."
+      if: structure_is_any_building
+  - - opt:
+        - { em: "Forest land" }
+        - " means brush-covered land, cut-over land, forest, grasslands, or woods."
+      if: forest_land_means_brush
+  - - opt: [ { em: "Property" }, " means personal property or land other than forest land." ]
+      if: property_means_personal_property
+  - - opt:
+        - "A person does not unlawfully cause a fire if the only thing burned is his or her own personal property, unless he or she acts with the intent to defraud, or the fire also injures someone else or someone else’s structure, forest land, or property."
+      if: person_does_not_unlawfully
+  - - opt:
+        - "Arson and unlawfully causing a fire require different mental states. For arson, a person must act willfully and maliciously. For unlawfully causing a fire, a person must act recklessly."
+      if: arson_unlawfully_causing_fire

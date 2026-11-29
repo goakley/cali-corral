@@ -1,0 +1,125 @@
+# CALCRIM No. 1550. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1550"
+title: "Possession of Incendiary Device (Pen. Code, § 453)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "91fbf399413bbcfadbfaf49fddba3a7e85aa004033e256d76d96ae0ea15f60ec"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 453”?"
+  - id: possessed_made_manufactured_disposed
+    type: choice
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: made }
+      - { id: o3, label: manufactured }
+      - { id: o4, label: "disposed of" }
+    prompt: "Choose one"
+  - id: structure_forest_land_property
+    type: choice
+    options:
+      - { id: o1, label: "a structure" }
+      - { id: o2, label: "forest land" }
+      - { id: o3, label: property }
+    prompt: "Choose one"
+  - id: it_is_not_device
+    type: boolean
+    prompt: "Include “It is not a device commercially manufactured primarily for illuminati…”?"
+  - id: dispose_means_give_give
+    type: boolean
+    prompt: "Include “Dispose of means to give, give away, offer, offer for sale, sell, tra…”?"
+  - id: building_bridge_tunnel_power
+    type: choice
+    options:
+      - { id: o1, label: building }
+      - { id: o2, label: bridge }
+      - { id: o3, label: tunnel }
+      - { id: o4, label: "power plant" }
+      - { id: o5, label: "commercial or public tent" }
+    prompt: "Choose one"
+  - id: structure_means_any_building
+    type: boolean
+    prompt: "Include “A structure means any (building/bridge/tunnel/power plant/commercial…”?"
+  - id: forest_land_means_any
+    type: boolean
+    prompt: "Include “Forest land means any brush-covered land, cut-over land, forest, gras…”?"
+  - id: property_means_personal_property
+    type: boolean
+    prompt: "Include “Property means personal property or land other than forest land.”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing an incendiary device or flammable material "
+    - { opt: [ "in violation of Penal Code section 453" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: possessed_made_manufactured_disposed
+            options: [ [ possessed ], [ made ], [ manufactured ], [ "disposed of" ] ]
+          - " flammable or combustible material or an incendiary device in an arrangement or preparation"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant willfully and maliciously intended to use the material or device to set fire to or burn "
+          - choice: structure_forest_land_property
+            options: [ [ "a structure" ], [ "forest land" ], [ property ] ]
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to defraud, annoy, or injure someone else."
+  - - { em: "Incendiary device" }
+    - " means a device constructed or designed to start an incendiary fire by instant, remote or delayed means. "
+    - opt: [ "It is not a device commercially manufactured primarily for illumination." ]
+      if: it_is_not_device
+  - - { em: "Incendiary fire" }
+    - " means a fire deliberately ignited under circumstances in which a person knows that the fire should not be ignited."
+  - - opt:
+        - { em: "Dispose of" }
+        - " means to give, give away, offer, offer for sale, sell, transfer, or loan."
+      if: dispose_means_give_give
+  - - opt:
+        - "A "
+        - { em: structure }
+        - " means any "
+        - choice: building_bridge_tunnel_power
+          options: [ [ building ], [ bridge ], [ tunnel ], [ "power plant" ], [ "commercial or public tent" ] ]
+        - "."
+      if: structure_means_any_building
+  - - opt:
+        - { em: "Forest land" }
+        - " means any brush-covered land, cut-over land, forest, grasslands, or woods."
+      if: forest_land_means_any
+  - - opt: [ { em: "Property" }, " means personal property or land other than forest land." ]
+      if: property_means_personal_property
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

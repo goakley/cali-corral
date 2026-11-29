@@ -1,0 +1,221 @@
+# CALCRIM No. 1700. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1700"
+title: "Burglary (Pen. Code, § 459)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2010, February 2012, February 2013, August 2015, February 2026*"
+  body_sha256: "e63ee430dce9143c3d790d7d543f124ea9b3bd6c04767261489e96c255d47671"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The shoplifting paragraphs 3A–3C print a stray “]” after “$950.00” (“…$950.00](;/.)]”) and end with “]]”. Read as one optional set of alternatives (with the [AND] before it) whose opening bracket is missing; the stray “]” is not shown."
+    evidence: "calcrim-2026, CALCRIM 1700"
+    status: proposed
+  - id: e2
+    kind: punctuation
+    note: "Paragraph 3B ends with “(;/,)”, offering “;” or “,”, where “(;/.)” was probably meant. Reproduced as printed: when 3B ends the list it ends with a comma."
+    evidence: "calcrim-2026, CALCRIM 1700"
+    status: proposed
+  - id: e3
+    kind: punctuation
+    note: "Element 2 is printed with “.” although the shoplifting paragraphs (3A–3C) can follow it. Rule 3 uses “;” when they are given."
+    evidence: "calcrim-2026, CALCRIM 1700"
+    status: proposed
+questions:
+  - id: shoplifting_defense
+    type: boolean
+    prompt: "Does the evidence support a defense theory of shoplifting (Pen. Code, § 459.5)? (gives paragraphs 3A–3C)"
+  - id: shoplifting_paragraphs
+    type: multi
+    prompt: "Which shoplifting paragraphs? (one or more)"
+    options:
+      - { id: value, label: "3A—value more than $950" }
+      - { id: noncommercial, label: "3B—noncommercial establishment" }
+      - { id: after_hours, label: "3C—commercial establishment during non-business hours" }
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 459”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: building_room_within_building
+    type: choice
+    options:
+      - { id: o1, label: building }
+      - { id: o2, label: "room within a building" }
+      - { id: o3, label: "locked vehicle" }
+      - { id: o4, label: structure }
+      - { id: o5, label: "___" }
+    prompt: "Choose one"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: building_room_within_building_2
+    type: choice
+    options:
+      - { id: o1, label: building }
+      - { id: o2, label: "room within the building" }
+      - { id: o3, label: "locked vehicle" }
+      - { id: o4, label: structure }
+      - { id: o5, label: "option 5" }
+    prompt: "Choose one"
+  - id: theft
+    type: multi
+    options: [ { id: o1, label: theft }, { id: o2, label: "___" } ]
+    prompt: "Which apply? (one or more)"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of burglary, it is burglary of the s…”?"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the defendant actually committed…”?"
+  - id: some_object_under_his
+    type: boolean
+    prompt: "Include “or some object under his or her control”?"
+  - id: under_law_burglary_person
+    type: boolean
+    prompt: "Include “Under the law of burglary, a person enters a building if some part of…”?"
+  - id: building_outer_boundary_includes
+    type: boolean
+    prompt: "Include “A building’s outer boundary includes the area inside a window screen.”?"
+  - id: attached_balcony_designed_be
+    type: boolean
+    prompt: "Include “An attached balcony designed to be entered only from inside of a priv…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant intended to commit (theft/[or] _…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with burglary "
+    - { opt: [ "in violation of Penal Code section 459" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant entered "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: building_room_within_building
+            options:
+              - [ building ]
+              - [ "room within a building" ]
+              - [ "locked vehicle" ]
+              - [ structure ]
+              - [ { field: "text.other_statutory_target", hint: "insert other statutory target" } ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " entered "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: building_room_within_building_2
+            options:
+              - [ building ]
+              - [ "room within the building" ]
+              - [ "locked vehicle" ]
+              - [ structure ]
+              - [ { note: "insert other statutory target" } ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit "
+          - any: theft
+            options:
+              - [ theft ]
+              - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+          - { erratum: e3 }
+        end: "."
+        and: "[AND]"
+      - note: "If the evidence supports a defense theory that the crime was shoplifting as defined by Penal Code section 459.5, give paragraph 3A and the appropriate following optional paragraphs"
+      - alt: shoplifting_paragraphs
+        or: "[OR]"
+        and: "[AND]"
+        andOutside: true
+        if: shoplifting_defense
+        unopened: e1
+        options:
+          - elements:
+              - n: "3A"
+                text: [ "The value of the property taken or intended to be taken was more than $950.00", { erratum: e1, printed: "]" } ]
+                end: "(;/.)"
+          - elements:
+              - { n: "3B", text: [ "The structure that the defendant entered was a noncommercial establishment", { erratum: e2 } ], end: "(;/,)" }
+          - elements:
+              - { n: "3C", text: "The structure was a commercial establishment that the defendant entered during non-business hours", end: "." }
+  - - "To decide whether the defendant intended to commit "
+    - any: theft
+      options:
+        - [ theft ]
+        - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - note: "Give the following bracketed paragraph if the second degree is the only possible degree of the charged crime for which the jury may return a verdict."
+  - - opt: [ "If you find the defendant guilty of burglary, it is burglary of the second degree." ]
+      if: if_you_find_defendant
+  - - "A burglary was committed if the defendant entered with the intent to commit "
+    - any: theft
+      options:
+        - [ theft ]
+        - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+    - ". The defendant does not need to have actually committed "
+    - any: theft
+      options:
+        - [ theft ]
+        - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+    - " as long as "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " entered with the intent to do so. "
+    - opt:
+        - "The People do not have to prove that the defendant actually committed "
+        - any: theft
+          options:
+            - [ theft ]
+            - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+        - "."
+      if: people_do_not_have
+  - - opt:
+        - "Under the law of burglary, a person "
+        - { em: "enters a building" }
+        - " if some part of his or her body "
+        - { opt: [ "or some object under his or her control" ], if: some_object_under_his }
+        - " penetrates the area inside the building’s outer boundary."
+      if: under_law_burglary_person
+  - - opt: [ "A building’s ", { em: "outer boundary" }, " includes the area inside a window screen." ]
+      if: building_outer_boundary_includes
+  - - opt:
+        - "An attached balcony designed to be entered only from inside of a private, residential apartment on the second or higher floor of a building is inside a building’s "
+        - { em: "outer boundary" }
+        - "."
+      if: attached_balcony_designed_be
+  - - opt:
+        - "The People allege that the defendant intended to commit "
+        - any: theft
+          options:
+            - [ theft ]
+            - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+        - ". You may not find the defendant guilty of burglary unless you all agree that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended to commit one of those crimes at the time of the entry. You do not all have to agree on which one of those crimes "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended."
+      if: people_allege_that_defendant

@@ -1,0 +1,222 @@
+# CALCRIM No. 1761. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1761"
+title: "Unlawful Deprivation of Retail Business Opportunity (Pen. Code, § 496.6(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2025"
+  body_sha256: "9e27db4c598330e4565a5b54ee26d96d89707dae1188fb4008be031a3ac450d5"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "In the sentence about property sold, exchanged or returned within two years, the list prints its commas as separate alternatives (“(shoplifting/[,]/[or] theft/[,]/[or] burglary)”). Read as “(shoplifting[,]/[or] theft[,]/[or] burglary)”, as elsewhere in this instruction; the extra slashes are not shown."
+    evidence: "calcrim-2026, CALCRIM 1761"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 496.6(a)”?"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: possessed
+    type: multi
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: "acted together with [an]other person[s] to possess" }
+    prompt: "Which apply? (one or more)"
+  - id: shoplifting
+    type: multi
+    options:
+      - { id: o1, label: shoplifting }
+      - { id: o2, label: theft }
+      - { id: o3, label: burglary }
+    prompt: "Which apply? (one or more)"
+  - id: sell
+    type: multi
+    options: [ { id: o1, label: sell }, { id: o2, label: exchange }, { id: o3, label: return } ]
+    prompt: "Which apply? (one or more)"
+  - { id: combined, type: boolean, prompt: "Include “combined”?" }
+  - id: two_more_people_can
+    type: boolean
+    prompt: "Include “Two or more people can possess an item at the same time.”?"
+  - { id: control_over_it, type: boolean, prompt: "Include “control over it”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: right_control_it, type: boolean, prompt: "Include “the right to control it”?" }
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: sold
+    type: multi
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: exchanged }
+      - { id: o3, label: returned }
+    prompt: "Which apply? (one or more)"
+  - { id: or_2, type: boolean, prompt: "Include “, or ___”?" }
+  - id: in_deciding_whether_defendant
+    type: boolean
+    prompt: "Include “In deciding whether the defendant intended to (sell[,]/[or] exchange[…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: in_deciding_whether_defendant_2
+    type: boolean
+    prompt: "Include “In deciding whether the defendant intended to sell or exchange the pr…”?"
+  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+  - id: sell_2
+    type: multi
+    options: [ { id: o1, label: sell }, { id: o2, label: exchange }, { id: o3, label: return } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_deciding_whether_combined
+    type: boolean
+    prompt: "Include “In deciding whether the combined value of the property is more than $…”?"
+  - { id: an_3, type: boolean, prompt: "Include “an”?" }
+  - id: in_deciding_whether_combined_2
+    type: boolean
+    prompt: "Include “In deciding whether the combined value of the property is more than $…”?"
+  - id: identity_identities
+    type: choice
+    options: [ { id: o1, label: identity }, { id: o2, label: identities } ]
+    prompt: "Choose one"
+  - id: prosecution_is_not_required
+    type: boolean
+    prompt: "Include “The prosecution is not required to prove the (identity/identities) of…”?"
+  - { id: person_plural, type: boolean, prompt: "Include the “s” in “person[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawful deprivation of a retail business opportunity "
+    - opt: [ "in violation of Penal Code section 496.6", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: possessed
+            options:
+              - [ possessed ]
+              - - { sep: or }
+                - " acted together with "
+                - { opt: [ an ], if: an }
+                - "other person"
+                - { opt: [ s ], if: person_plural }
+                - " to possess"
+          - " property that had been obtained by "
+          - any: shoplifting
+            options:
+              - [ shoplifting, { sep: "," } ]
+              - [ { sep: or }, " theft", { sep: "," } ]
+              - [ { sep: or }, " burglary" ]
+          - " from a retail business"
+        end: ";"
+      - { n: "2", text: [ "The defendant knew that the property had been stolen" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant possessed the property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did not intend to personally use the property"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant possessed the property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - any: sell
+            options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ { sep: or }, " return" ] ]
+          - " the property for value"
+        end: ";"
+      - n: "5"
+        text: [ "The ", { opt: [ combined ], if: combined }, " value of the property was more than $950" ]
+        end: "."
+        and: "AND"
+  - - "As used here, "
+    - { em: property }
+    - " includes merchandise or other products or goods that can be bought or sold in a retail business."
+  - - opt: [ "Two or more people can possess an item at the same time." ]
+      if: two_more_people_can
+    - " "
+    - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - { opt: [ "control over it" ], if: control_over_it }
+        - " "
+        - { opt: [ or ], if: or }
+        - " "
+        - { opt: [ "the right to control it" ], if: right_control_it }
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "In deciding whether the defendant intended to "
+        - any: sell
+          options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ { sep: or }, " return" ] ]
+        - " the property for value, you may consider whether, in the two years prior to the offense date, the defendant "
+        - any: sold
+          options: [ [ sold, { sep: "," } ], [ { sep: or }, " exchanged", { sep: "," } ], [ { sep: or }, " returned" ] ]
+        - " for value any property obtained through "
+        - any: shoplifting
+          options:
+            - [ shoplifting, { erratum: e1, printed: "/" }, { sep: "," } ]
+            - [ { sep: or }, " theft", { erratum: e1, printed: "/" }, { sep: "," } ]
+            - [ { sep: or }, " burglary" ]
+        - " from a retail business"
+        - opt: [ ", or ", { field: "text.related_offense", hint: "insert related offense" } ]
+          if: or_2
+        - "."
+      if: in_deciding_whether_defendant
+  - - opt:
+        - "In deciding whether the defendant intended to sell or exchange the property for value, you may "
+        - { opt: [ also ], if: also }
+        - " consider whether the property is of a type or quantity that would not normally be purchased for personal use or personal consumption, including use or consumption by one’s immediate family."
+      if: in_deciding_whether_defendant_2
+  - - opt:
+        - "In deciding whether the combined value of the property is more than $950, you may include the value of other property obtained through "
+        - { opt: [ "an " ], if: an_2 }
+        - act
+        - { opt: [ s ], if: act_plural }
+        - " of "
+        - any: shoplifting
+          options:
+            - [ shoplifting, { sep: "," } ]
+            - [ { sep: or }, " theft", { sep: "," } ]
+            - [ { sep: or }, " burglary" ]
+        - " from a retail business that the defendant possessed within two years prior to the offense date, if the defendant also intended to "
+        - any: sell_2
+          options: [ [ sell, { sep: "," } ], [ { sep: or }, exchange, { sep: "," } ], [ { sep: or }, " return" ] ]
+        - " that property for value."
+      if: in_deciding_whether_combined
+  - - opt:
+        - "In deciding whether the combined value of the property is more than $950, you may "
+        - { opt: [ also ], if: also }
+        - " include the value of property possessed by another person if that person acted with the defendant to "
+        - any: sell
+          options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ { sep: or }, " return" ] ]
+        - " that property for value and that property was also obtained through "
+        - { opt: [ an ], if: an_3 }
+        - " act"
+        - { opt: [ s ], if: act_plural }
+        - " of "
+        - any: shoplifting
+          options:
+            - [ shoplifting, { sep: "," } ]
+            - [ { sep: or }, " theft", { sep: "," } ]
+            - [ { sep: or }, " burglary" ]
+        - " from a retail business."
+      if: in_deciding_whether_combined_2
+  - - opt:
+        - "The prosecution is not required to prove the "
+        - { choice: identity_identities, options: [ [ identity ], [ identities ] ] }
+        - " of the person"
+        - { opt: [ s ], if: person_plural }
+        - " who committed the act"
+        - { opt: [ s ], if: act_plural }
+        - " of "
+        - any: shoplifting
+          options:
+            - [ shoplifting, { sep: "," } ]
+            - [ { sep: or }, " theft", { sep: "," } ]
+            - [ { sep: or }, " burglary" ]
+        - " from a retail business."
+      if: prosecution_is_not_required

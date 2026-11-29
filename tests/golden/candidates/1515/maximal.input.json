@@ -1,0 +1,33 @@
+{
+  "answers": {
+    "in_count": true,
+    "c_d": "o2",
+    "in_violation_penal_code": true,
+    "counseled": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "counseled_helped_caused_burning": true,
+    "structure_forest_land_property": "o3",
+    "structure": [
+      "o1",
+      "o2"
+    ],
+    "building_bridge_tunnel_power": "o5",
+    "structure_is_any_building": true,
+    "forest_land_means_brush": true,
+    "property_means_personal_property": true,
+    "person_does_not_commit": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

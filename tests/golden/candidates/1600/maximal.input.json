@@ -1,0 +1,50 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "take": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "deprive_owner_property": [
+      "o1",
+      "o2"
+    ],
+    "if_you_find_defendant": true,
+    "person_takes_something_when": true,
+    "property_taken_can_be": true,
+    "two_more_people_may": true,
+    "control_over_it": [
+      "o1",
+      "o2"
+    ],
+    "person_does_not_have": true,
+    "store": [
+      "o1",
+      "o2"
+    ],
+    "employee": "o2",
+    "store_business_employee": true,
+    "injury_person_himself": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "fear_as_used_here": true,
+    "property_is_within_person": true,
+    "act_is_done_against": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description": "example description"
+  }
+}

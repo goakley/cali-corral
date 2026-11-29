@@ -1,0 +1,99 @@
+# CALCRIM No. 1502. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1502"
+title: "Arson: Inhabited Structure or Property (Pen. Code, § 451(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013, August 2016, March 2017, September 2019, April 2020, February 2025"
+  body_sha256: "680f77067fb16b203f1b7a094bdf24840fce648d0fc5bdad057fddc39f4c4f47"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: inhabited_structure
+    type: multi
+    options: [ { id: o1, label: "inhabited structure" }, { id: o2, label: "inhabited property" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 451(b)”?"
+  - id: counseled
+    type: multi
+    options:
+      - { id: o1, label: counseled }
+      - { id: o2, label: helped }
+      - { id: o3, label: caused }
+    prompt: "Which apply? (one or more)"
+  - id: counseled_helped_caused_burning
+    type: boolean
+    prompt: "Include “or (counseled[,]/[or] helped[,]/[or] caused) the burning of”?"
+  - id: structure
+    type: multi
+    options: [ { id: o1, label: "a structure" }, { id: o2, label: property } ]
+    prompt: "Which apply? (one or more)"
+  - id: structure_2
+    type: multi
+    options: [ { id: o1, label: structure }, { id: o2, label: property } ]
+    prompt: "Which apply? (one or more)"
+  - id: property_means_personal_property
+    type: boolean
+    prompt: "Include “Property means personal property or land other than forest land.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with arson that burned an "
+    - any: inhabited_structure
+      options: [ [ "inhabited structure" ], [ { sep: or }, " inhabited property" ] ]
+    - " "
+    - opt: [ "in violation of Penal Code section 451", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant set fire to or burned "
+          - opt:
+              - "or "
+              - any: counseled
+                options: [ [ counseled, { sep: "," } ], [ { sep: or }, " helped", { sep: "," } ], [ { sep: or }, " caused" ] ]
+              - " the burning of"
+            if: counseled_helped_caused_burning
+          - " "
+          - { any: structure, options: [ [ "a structure" ], [ { sep: or }, " property" ] ] }
+        end: ";"
+      - n: "2"
+        text: [ { pronoun: defendant, forms: [ "He", "She" ] }, " acted willfully and maliciously" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The fire burned an "
+          - any: inhabited_structure
+            options: [ [ "inhabited structure" ], [ { sep: or }, " inhabited property" ] ]
+        end: "."
+        and: "AND"
+  - - "To "
+    - { em: "set fire to or burn" }
+    - " means to damage or destroy with fire either all or part of something, no matter how small the part."
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to defraud, annoy, or injure someone else."
+  - - "As used here, someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act under circumstances that the direct, natural, and highly probable consequences would be the burning of the "
+    - { any: structure_2, options: [ [ structure ], [ { sep: or }, " property" ] ] }
+    - " or when he or she acts with the unlawful intent to defraud, annoy, or injure someone else."
+  - - "A "
+    - { any: structure_2, options: [ [ structure ], [ { sep: or }, " property" ] ] }
+    - " is "
+    - { em: inhabited }
+    - " if someone uses it as a dwelling, whether or not someone is inside at the time of the fire. An "
+    - any: inhabited_structure
+      options: [ [ "inhabited structure" ], [ { sep: or }, " inhabited property" ] ]
+    - " does not include the land on which it is located."
+  - - opt: [ { em: "Property" }, " means personal property or land other than forest land." ]
+      if: property_means_personal_property
