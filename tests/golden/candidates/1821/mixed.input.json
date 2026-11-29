@@ -1,0 +1,30 @@
+{
+  "answers": {
+    "in_count": true,
+    "damaging": [
+      "o2"
+    ],
+    "in_violation_vehicle_code": true,
+    "damaged": [
+      "o2"
+    ],
+    "contents_that_vehicle": true,
+    "broke": [
+      "o2"
+    ],
+    "element_1_alternative": "o1",
+    "element_3": false,
+    "vehicle_is_device_by": true,
+    "person_acts_in_association": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

@@ -1,0 +1,199 @@
+# CALCRIM No. 1951. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1951"
+title: "Acquiring or Retaining an Access Card or Account Number (Pen. Code, § 484e(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "4d95655f4a09c7ec3875c9b6ec8160113f61ef8453660c33aeda60d30d12d625"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: acquiring
+    type: multi
+    options: [ { id: o1, label: acquiring }, { id: o2, label: retaining } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 484e(c)”?"
+  - id: acquired
+    type: multi
+    options: [ { id: o1, label: acquired }, { id: o2, label: retained } ]
+    prompt: "Which apply? (one or more)"
+  - id: using_it
+    type: multi
+    options:
+      - { id: o1, label: "using it" }
+      - id: o2
+        label: "selling or transferring it to someone other than the cardholder or issuer"
+    prompt: "Which apply? (one or more)"
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "anything of value" }
+    prompt: "Which apply? (one or more)"
+  - id: other_than_transfer_originated
+    type: boolean
+    prompt: "Include “, other than a transfer originated solely by a paper document”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.description_e_g_atm"
+    prompt: "Choose one"
+  - id: is_access_card
+    type: boolean
+    prompt: "Include “(A/An) ___ is an access card.”?"
+  - id: who_has_agreed_with
+    type: boolean
+    prompt: "Include “or who has agreed with a card issuer to pay debts arising from the is…”?"
+  - { id: person, type: boolean, prompt: "Include “or person”?" }
+  - id: agent_company_person
+    type: boolean
+    prompt: "Include “or the agent of a company or person”?"
+  - id: selling_means_exchanging_something
+    type: boolean
+    prompt: "Include “Selling means exchanging something for money, services, or anything o…”?"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money_2
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (acquired/[or] retained) the fol…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully "
+    - { any: acquiring, options: [ [ acquiring ], [ { sep: or }, " retaining" ] ] }
+    - " an access card "
+    - opt: [ "in violation of Penal Code section 484e", "(", c, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: acquired, options: [ [ acquired ], [ { sep: or }, " retained" ] ] }
+          - " an access card"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant did so without the consent of the cardholder or the issuer of the card" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant "
+          - { any: acquired, options: [ [ acquired ], [ { sep: or }, " retained" ] ] }
+          - " the access card, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud by "
+          - any: using_it
+            options:
+              - [ "using it", { sep: "," } ]
+              - - { sep: or }
+                - " selling or transferring it to someone other than the cardholder or issuer"
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "access card" }
+    - " is a card, plate, code, account number, or other means of account access that can be used, alone or with another access card, to obtain "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " anything of value" ]
+    - ", or that can be used to begin a transfer of funds"
+    - opt: [ ", other than a transfer originated solely by a paper document" ]
+      if: other_than_transfer_originated
+    - "."
+  - - opt:
+        - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - field: "text.description_e_g_atm"
+          hint: "insert description, e.g., ATM card, credit card"
+        - " is an access card."
+      if: is_access_card
+  - - "A "
+    - { em: cardholder }
+    - " is someone who has been issued an access card "
+    - opt:
+        - "or who has agreed with a card issuer to pay debts arising from the issuance of an access card to someone else"
+      if: who_has_agreed_with
+    - "."
+  - - "A "
+    - { em: "card issuer" }
+    - " is a company "
+    - { opt: [ "or person" ], if: person }
+    - " "
+    - { opt: [ "or the agent of a company or person" ], if: agent_company_person }
+    - " that issues an access card to a cardholder."
+  - - opt:
+        - { em: "Selling" }
+        - " means exchanging something for money, services, or anything of value."
+      if: selling_means_exchanging_something
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money_2
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt:
+        - "The People allege that the defendant "
+        - { any: acquired, options: [ [ acquired ], [ { sep: or }, " retained" ] ] }
+        - " the following access cards: "
+        - field: "text.description_each_card_when"
+          hint: "insert description of each card when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant "
+        - { any: acquired, options: [ [ acquired ], [ { sep: or }, " retained" ] ] }
+        - " at least one of these cards and you all agree on which card "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { any: acquired, options: [ [ acquired ], [ { sep: or }, " retained" ] ] }
+        - "."
+      if: people_allege_that_defendant

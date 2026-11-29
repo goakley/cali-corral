@@ -1,0 +1,226 @@
+# CALCRIM No. 1807. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1807"
+title: "Theft From Elder or Dependent Adult (Pen. Code, § 368(d), (e))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, February 2013, October 2021, March 2024*"
+  body_sha256: "ce51ddccfc531ae2c2c892c6dac91bec5ee4ffea19b7230115804a87259dec90"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Alternative 4A is printed with “.” although “[OR]” lets alternative 4B follow it. Rule 3 uses “;” when both are given."
+    evidence: "calcrim-2026, PDF p. 1270, line 18 (end of 4A: “…(an elder/a dependent adult).]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: elder_dependent_adult
+    type: choice
+    options: [ { id: o1, label: "an elder" }, { id: o2, label: "a dependent adult" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 368”?"
+  - id: theft
+    type: multi
+    options:
+      - { id: o1, label: theft }
+      - { id: o2, label: embezzlement }
+      - { id: o3, label: forgery }
+      - { id: o4, label: fraud }
+      - { id: o5, label: "identity theft" }
+    prompt: "Which apply? (one or more)"
+  - id: property_taken
+    type: multi
+    options:
+      - { id: o1, label: "property taken" }
+      - { id: o2, label: "personal identifying information used" }
+    prompt: "Which apply? (one or more)"
+  - id: owned_by_that
+    type: choice
+    options: [ { id: o1, label: "owned by" }, { id: o2, label: "that of" } ]
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The property, goods, or services obtained was wor…”)?"
+  - id: owner_property_person_whom
+    type: choice
+    options:
+      - { id: o1, label: "owner of the property" }
+      - { id: o2, label: "person to whom the identifying information belonged" }
+    prompt: "Choose one"
+  - id: element_4_alternative
+    type: multi
+    options:
+      - { id: o1, label: "4A—defendant not caretaker" }
+      - { id: o2, label: "4B—defendant caretaker" }
+    prompt: "Which alternative for element 4?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: elder_is_someone_who
+    type: boolean
+    prompt: "Include “An elder is someone who is at least 65 years old.”?"
+  - id: dependent_adult_is_someone
+    type: boolean
+    prompt: "Include “A dependent adult is someone who is between 18 and 64 years old and h…”?"
+  - id: this_definition_includes_adult
+    type: boolean
+    prompt: "Include “This definition includes an adult who has physical or developmental d…”?"
+  - { id: psychiatric, type: boolean, prompt: "Include “psychiatric”?" }
+  - id: chemical_dependency_recovery_hospital_2
+    type: choice
+    options:
+      - { id: o1, label: "or chemical dependency recovery hospital" }
+      - { id: o2, label: "or ___" }
+    prompt: "Choose one"
+  - id: chemical_dependency_recovery_hospital
+    type: boolean
+    prompt: "Include “or chemical dependency recovery hospital/or ___”?"
+  - id: dependent_adult_is_also
+    type: boolean
+    prompt: "Include “A dependent adult is also someone between 18 and 64 years old who is…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: caretaker_is_someone_who
+    type: boolean
+    prompt: "Include “A caretaker is someone who has the care, custody, or control of (a/an…”?"
+  - id: property_includes_money_labor
+    type: boolean
+    prompt: "Include “Property includes money, labor, or real or personal property.”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with theft of property from "
+    - { choice: elder_dependent_adult, options: [ [ "an elder" ], [ "a dependent adult" ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 368" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant committed "
+          - any: theft
+            options:
+              - [ theft, { sep: "," } ]
+              - [ embezzlement, { sep: "," } ]
+              - [ forgery, { sep: "," } ]
+              - [ fraud, { sep: "," } ]
+              - [ { sep: or }, " identity theft" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - any: property_taken
+            options: [ [ "property taken" ], [ { sep: or }, " personal identifying information used" ] ]
+          - " was "
+          - { choice: owned_by_that, options: [ [ "owned by" ], [ "that of" ] ] }
+          - " "
+          - { choice: elder_dependent_adult, options: [ [ "an elder" ], [ "a dependent adult" ] ] }
+        end: ";"
+      - note: "Do not give element 3 in misdemeanor cases where the value is $950 or less."
+        governs: [ element_3 ]
+      - n: "3"
+        text: [ "The property, goods, or services obtained was worth more than $950" ]
+        end: ";"
+        if: element_3
+        label: outside
+      - alt: element_4_alternative
+        options:
+          - note: "Alternative 4A—defendant not caretaker"
+            elements:
+              - n: "4"
+                text:
+                  - "The defendant knew or reasonably should have known that the "
+                  - choice: owner_property_person_whom
+                    options: [ [ "owner of the property" ], [ "person to whom the identifying information belonged" ] ]
+                  - " was "
+                  - { choice: elder_dependent_adult, options: [ [ "an elder" ], [ "a dependent adult" ] ] }
+                  - { erratum: e1 }
+                end: "."
+          - note: "Alternative 4B—defendant caretaker"
+            elements:
+              - n: "4"
+                text:
+                  - "The defendant was a caretaker of the "
+                  - { choice: elder_dependent_adult, options: [ [ elder ], [ "dependent adult" ] ] }
+                end: "."
+        or: "[OR]"
+        and: "AND"
+  - - "To decide whether the defendant committed "
+    - any: theft
+      options:
+        - [ theft, { sep: "," } ]
+        - [ embezzlement, { sep: "," } ]
+        - [ forgery, { sep: "," } ]
+        - [ fraud, { sep: "," } ]
+        - [ { sep: or }, " identity theft" ]
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - - opt: [ "An ", { em: elder }, " is someone who is at least 65 years old." ]
+      if: elder_is_someone_who
+  - - opt:
+        - "A "
+        - { em: "dependent adult" }
+        - " is someone who is between 18 and 64 years old and has physical or mental limitations that restrict his or her ability to carry out normal activities or to protect his or her rights."
+      if: dependent_adult_is_someone
+    - " "
+    - opt:
+        - "This definition includes an adult who has physical or developmental disabilities or whose physical or mental abilities have decreased because of age."
+      if: this_definition_includes_adult
+    - " "
+    - opt:
+        - "A "
+        - { em: "dependent adult" }
+        - " is also someone between 18 and 64 years old who is an inpatient in a "
+        - { opt: [ psychiatric ], if: psychiatric }
+        - " health facility "
+        - opt:
+            - choice: chemical_dependency_recovery_hospital_2
+              options:
+                - [ "or chemical dependency recovery hospital" ]
+                - - "or "
+                  - field: "text.relevant_type_health_facility"
+                    hint: "insert relevant type of health facility from Health & Saf. Code, § 1250"
+              bare: true
+          if: chemical_dependency_recovery_hospital
+        - " that provides 24-hour inpatient care."
+      if: dependent_adult_is_also
+  - - opt:
+        - "A "
+        - { em: caretaker }
+        - " is someone who has the care, custody, or control of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - { choice: elder_dependent_adult, options: [ [ elder ], [ "dependent adult" ] ] }
+        - ", or is someone who stands in a position of trust with "
+        - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+        - " "
+        - { choice: elder_dependent_adult, options: [ [ elder ], [ "dependent adult" ] ] }
+        - "."
+      if: caretaker_is_someone_who
+  - - opt: [ { em: "Property" }, " includes money, labor, or real or personal property." ]
+      if: property_includes_money_labor
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

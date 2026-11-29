@@ -1,0 +1,187 @@
+# CALCRIM No. 1932. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1932"
+title: "Possession of Completed Check: With Intent to Defraud (Pen. Code, § 475(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2019"
+  body_sha256: "471db47c1b5dfcbb704249fa4f4e5e9aeccd6105543f24dd0da863ee727941f9"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: check
+    type: multi
+    options:
+      - { id: o1, label: check }
+      - { id: o2, label: "money order" }
+      - { id: o3, label: "traveler’s check" }
+      - { id: o4, label: "warrant or county order" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 475(c)”?"
+  - id: pass
+    type: multi
+    options:
+      - { id: o1, label: pass }
+      - { id: o2, label: use }
+      - { id: o3, label: "aid the passage or use of" }
+    prompt: "Which apply? (one or more)"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: passes
+    type: multi
+    options: [ { id: o1, label: passes }, { id: o2, label: uses } ]
+    prompt: "Which apply? (one or more)"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: check_money_order_traveler
+    type: boolean
+    prompt: "Include “The (check[,]/[or] money order[,]/[or] traveler’s check[,]/[or] warra…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following document…”?"
+  - id: check_2
+    type: multi
+    options:
+      - { id: o1, label: check }
+      - { id: o2, label: "money order" }
+      - { id: o3, label: "traveler’s check" }
+    prompt: "Which apply? (one or more)"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of possessing a completed (check[,]/…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing a completed "
+    - any: check
+      options:
+        - [ check, { sep: "," } ]
+        - [ { sep: or }, " money order", { sep: "," } ]
+        - [ { sep: or }, " traveler’s check", { sep: "," } ]
+        - [ { sep: or }, " warrant or county order" ]
+    - " with intent to defraud "
+    - opt: [ "in violation of Penal Code section 475", "(", c, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed a completed "
+          - any: check
+            options:
+              - [ check, { sep: "," } ]
+              - [ { sep: or }, " money order", { sep: "," } ]
+              - [ { sep: or }, " traveler’s check", { sep: "," } ]
+              - [ { sep: or }, " warrant or county order" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant possessed the document, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - any: pass
+            options:
+              - [ pass, { sep: "," } ]
+              - [ { sep: or }, " use", { sep: "," } ]
+              - [ { sep: or }, " aid the passage or use of" ]
+          - " the document in order to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - "A person "
+    - { any: passes, options: [ [ { em: passes } ], [ { sep: or }, " ", { em: uses } ] ] }
+    - " a document if he or she represents to someone that the document is genuine. The representation may be made by words or conduct and may be either direct or indirect."
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt:
+        - "The "
+        - any: check
+          options:
+            - [ check, { sep: "," } ]
+            - [ { sep: or }, " money order", { sep: "," } ]
+            - [ { sep: or }, " traveler’s check", { sep: "," } ]
+            - [ { sep: or }, " warrant or county order" ]
+        - " may be real or false."
+      if: check_money_order_traveler
+  - - opt:
+        - "The People allege that the defendant possessed the following documents: "
+        - field: "text.description_each_document_when"
+          hint: "insert description of each document when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant possessed at least one of these documents and you all agree on which document "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant
+  - { note: "Sentencing factor for instruments specified in Penal Code section 473(b)" }
+  - - opt:
+        - "If you find the defendant guilty of possessing a completed "
+        - any: check_2
+          options:
+            - [ check, { sep: "," } ]
+            - [ { sep: or }, " money order", { sep: "," } ]
+            - [ { sep: or }, " traveler’s check" ]
+        - " with intent to defraud, you must then decide whether the value of the "
+        - { field: "text.f3" }
+        - " "
+        - any: check_2
+          options:
+            - [ check, { sep: "," } ]
+            - [ { sep: or }, " money order", { sep: "," } ]
+            - [ { sep: or }, " traveler’s check" ]
+        - " was more than $950. If you have a reasonable doubt whether the value of the "
+        - { field: "text.f4" }
+        - " "
+        - any: check_2
+          options:
+            - [ check, { sep: "," } ]
+            - [ { sep: or }, " money order", { sep: "," } ]
+            - [ { sep: or }, " traveler’s check" ]
+        - " has a value of more than $950, you must find this allegation has not been proved."
+      if: if_you_find_defendant

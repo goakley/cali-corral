@@ -4,7 +4,8 @@ Questions raised while working. Each says what was chosen in the meantime (the m
 
 ## Open
 
-_None._
+- **Q7. A comma before omitted text that meets a semicolon** (2026-11-29). In 1830, 1831 and 1832, element 1C (2C in 1831) reads “…about another person[, or that person’s relative or family member,] [or to expose or connect (him/her/any of them) with a (disgrace/…)];”. The comma after “family member” is there for the optional phrase after it. When the relative phrase is given and the “[or to expose …]” phrase is not, the jury text reads “…or that person’s relative or family member,;”. Rule 10 drops a doubled comma in this situation, but it covers only a comma followed by another comma. **Meanwhile:** reproduced as printed (“member,;”) with an erratum in each instruction. **Question:** may rule 10 also drop a comma that, once omitted text is gone, sits directly before “;” or “.”? Then the text would read “…family member;”.
+- **Q8. 1808 (organized retail theft) needs hand encoding** (2026-11-29). It's the only instruction with italic alternative headings and no angle brackets. It also has a definition paragraph between alternatives C and D, and a sub-list under D's element 2 whose first two items are printed identically (PDF p. 1274, lines 2–8). On top of that, one of the “In deciding” paragraphs has an unclosed bracket, the sentencing-factor note has mixed italics, and an italic hint follows the blank after a comma (“Counts ______, *list counts…*,”). **Meanwhile:** left undrafted for a maintainer to encode, like 1142. **Question:** none for the owner unless the duplicated sub-item is thought to be intended; it will be recorded as an erratum.
 
 ## Resolved
 

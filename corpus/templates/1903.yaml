@@ -1,0 +1,188 @@
+# CALCRIM No. 1903. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1903"
+title: "Forgery by Altering or Falsifying Will or Other Legal Document (Pen. Code, § 470(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: fb704601b68b81b3bd2c23721036aeb1a41abda0a77babdf4356a3e4037f1e80
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: altering
+    type: multi
+    options:
+      - { id: o1, label: altering }
+      - { id: o2, label: corrupting }
+      - { id: o3, label: falsifying }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 470(c)”?"
+  - id: altered
+    type: multi
+    options:
+      - { id: o1, label: altered }
+      - { id: o2, label: corrupted }
+      - { id: o3, label: falsified }
+    prompt: "Which apply? (one or more)"
+  - { id: record, type: boolean, prompt: "Include “a record of”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: other, type: boolean, prompt: "Include “or other”?" }
+  - id: will
+    type: multi
+    options:
+      - { id: o1, label: will }
+      - { id: o2, label: codicil }
+      - { id: o3, label: conveyance }
+      - { id: o4, label: "court judgment" }
+      - { id: o5, label: "officer’s return to a court’s process" }
+      - { id: o6, label: "[or other] legal writing that the law accepts as evidence" }
+    prompt: "Which apply? (one or more)"
+  - id: altered_2
+    type: multi
+    options:
+      - { id: o1, label: altered }
+      - { id: o2, label: corrupted }
+      - { id: o3, label: falsified }
+    prompt: "Which apply? (one or more)"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: someone_alters_document_if
+    type: boolean
+    prompt: "Include “Someone alters a document if he or she adds to, erases, or changes a…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (altered[,]/[or] corrupted[,]/[o…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with forgery committed by "
+    - any: altering
+      options: [ [ altering, { sep: "," } ], [ corrupting, { sep: "," } ], [ { sep: or }, " falsifying" ] ]
+    - " a legal document "
+    - opt: [ "in violation of Penal Code section 470", "(", c, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: altered
+            options: [ [ altered, { sep: "," } ], [ corrupted, { sep: "," } ], [ { sep: or }, " falsified" ] ]
+          - " a document"
+        end: ";"
+      - n: "2"
+        text:
+          - "That document was "
+          - { opt: [ "a record of" ], if: record }
+          - " "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: will
+            options:
+              - [ will, { sep: "," } ]
+              - [ codicil, { sep: "," } ]
+              - [ conveyance, { sep: "," } ]
+              - [ { sep: or }, " court judgment", { sep: "," } ]
+              - [ { sep: or }, " officer’s return to a court’s process" ]
+              - [ { opt: [ "or other" ], if: other }, " legal writing that the law accepts as evidence" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant "
+          - any: altered_2
+            options:
+              - [ altered, { sep: "," } ]
+              - [ { sep: or }, " corrupted", { sep: "," } ]
+              - [ { sep: or }, " falsified" ]
+          - " the document, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt:
+        - "Someone "
+        - { em: alters }
+        - " a document if he or she adds to, erases, or changes a part of the document that affects a legal, financial, or property right."
+      if: someone_alters_document_if
+  - - opt:
+        - "The People allege that the defendant "
+        - any: altered_2
+          options:
+            - [ altered, { sep: "," } ]
+            - [ { sep: or }, " corrupted", { sep: "," } ]
+            - [ { sep: or }, " falsified" ]
+        - " the following documents: "
+        - field: "text.description_each_document_when"
+          hint: "insert description of each document when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - any: altered_2
+          options:
+            - [ altered, { sep: "," } ]
+            - [ { sep: or }, " corrupted", { sep: "," } ]
+            - [ { sep: or }, " falsified" ]
+        - " at least one of these documents and you all agree on which document "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: altered_2
+          options:
+            - [ altered, { sep: "," } ]
+            - [ { sep: or }, " corrupted", { sep: "," } ]
+            - [ { sep: or }, " falsified" ]
+        - "."
+      if: people_allege_that_defendant

@@ -18,6 +18,7 @@ import type {
   Element,
   ElementGroup,
   ElementItem,
+  ElementsBlock,
   Inline,
   InlineNode,
   Origin,
@@ -34,7 +35,12 @@ import { isElement, isGroup, toInlines } from "./walk.ts";
 export type Mode = "jury" | "annotated";
 
 /** Built-in flags available to conditions. v1 supports a single defendant. */
-export const DEFAULT_FLAGS: Record<string, boolean> = { multiple_defendants: false };
+/**
+ * Built-in flags, all false in v1. `repeat` guards a "<Repeat for each …>"
+ * placeholder (1851's element 3): it stands for another copy of the content
+ * above it, which needs repeatable blocks, so v1 never gives it.
+ */
+export const DEFAULT_FLAGS: Record<string, boolean> = { multiple_defendants: false, repeat: false };
 
 interface Ctx {
   t: Template;
@@ -46,6 +52,10 @@ interface Ctx {
   consulted: Set<string>;
   /** Errata of unbalanced markup that was included in the output. */
   structural: Set<string>;
+  /** Last number given by a top-level numbered list (for `continues`). */
+  lastNumber: number;
+  /** A following list continues the numbering, with items included (2045). */
+  continued: boolean;
 }
 
 interface SepState {
@@ -69,9 +79,16 @@ export function render(t: Template, input: RenderInput, mode: Mode = "jury"): Re
     unanswered: new Set(),
     consulted: new Set(),
     structural: new Set(),
+    lastNumber: 0,
+    continued: false,
   };
   const out: RenderedBlock[] = [];
-  for (const b of t.body) renderBlock(b, ctx, out);
+  t.body.forEach((b, i) => {
+    const next = t.body[i + 1];
+    ctx.continued = isContinuation(next) && includedItems(next.elements, ctx) > 0;
+    renderBlock(b, ctx, out);
+    ctx.continued = false;
+  });
   const blocks = out
     .map((b) => finishBlock(b, mode))
     .filter((b) => b.kind === "conj" || hasVisibleText(b));
@@ -88,6 +105,18 @@ export function render(t: Template, input: RenderInput, mode: Mode = "jury"): Re
     relevant: [...ctx.consulted],
     errata,
   };
+}
+
+function isContinuation(b: Block | undefined): b is ElementsBlock {
+  return typeof b === "object" && !Array.isArray(b) && "elements" in b && b.continues === true;
+}
+
+function includedItems(items: ElementItem[], ctx: Ctx): number {
+  return includedPositions(
+    items,
+    (e) => e.if === undefined || cond(e.if, ctx),
+    (g) => (g.if === undefined || cond(g.if, ctx) ? groupSelection(g, ctx) : []),
+  ).length;
 }
 
 function hasVisibleText(b: RenderedBlock): boolean {
@@ -249,6 +278,7 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
       ctx,
       out,
       b.prefix,
+      b.continues === true,
     );
     return;
   }
@@ -313,14 +343,19 @@ function renderElements(
   ctx: Ctx,
   out: RenderedBlock[],
   prefix?: string,
+  continues = false,
 ): void {
   const depth = prefix !== undefined ? 3 : style === "number" ? 1 : 2;
+  // A list that ends just before a continuing list doesn't end the elements.
+  const more = ctx.continued;
   const positions = includedPositions(
     items,
     (e) => e.if === undefined || cond(e.if, ctx),
     (g) => (g.if === undefined || cond(g.if, ctx) ? groupSelection(g, ctx) : []),
   );
-  let n = 0;
+  // A continuing list picks up the numbering, and counts the items before it.
+  let n = continues ? ctx.lastNumber : 0;
+  const before = continues ? 1 : 0;
   const push = (e: Element, number: number, last: boolean, label?: string): void => {
     noteUnbalanced(e, ctx);
     if (e.paras) {
@@ -369,8 +404,13 @@ function renderElements(
     if (style === "paren") b.keepCase = true;
     out.push(b);
   };
-  positions.forEach((p, i) => {
-    const last = i === positions.length - 1;
+  positions.forEach((p, idx) => {
+    // `i`/`count` place the item among all the list's items (conjunctions);
+    // `last` says whether it ends the elements (punctuation).
+    const i = idx + before;
+    const count = positions.length + before;
+    const atEnd = idx === positions.length - 1;
+    const last = atEnd && !more;
     if (p.kind === "element") {
       // A plain list keeps a printed conjunction between included items.
       if (plain && i > 0 && p.e.and !== undefined)
@@ -382,7 +422,7 @@ function renderElements(
       const pa = p.e.and;
       const literal =
         pa !== undefined && p.e.if === undefined && !pa.startsWith("[") && p.e.label !== "with-and";
-      if (!plain && i > 0 && pa !== undefined && (literal || (last && positions.length >= 2)))
+      if (!plain && i > 0 && pa !== undefined && (literal || (atEnd && count >= 2)))
         out.push({ kind: "conj", depth, runs: [{ text: unbracket(pa) }] });
       push(p.e, ++n, last);
       return;
@@ -390,7 +430,7 @@ function renderElements(
     const g = p.g;
     noteUnbalanced(g, ctx);
     for (const oi of p.selected) noteUnbalanced(g.options[oi]!, ctx);
-    if (!plain && last && positions.length >= 2 && g.and !== undefined)
+    if (!plain && atEnd && count >= 2 && g.and !== undefined)
       out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.and) }] });
     // A conjunction printed between the parts of one alternative ("5A. …; AND 5B. …").
     const inner = (e: Element, k: number): void => {
@@ -408,7 +448,7 @@ function renderElements(
         n++;
         g.options[oi]!.elements.forEach((e, k) => {
           inner(e, k);
-          push(e, n, isFinal(oi, k), `${n}${/([A-Z]+)\)?$/.exec(e.n)?.[1] ?? ""}`);
+          push(e, n, isFinal(oi, k), sequentialLabel(style, n, e.n));
         });
       });
       return;
@@ -429,6 +469,20 @@ function renderElements(
       });
     });
   });
+  if (style === "number" && prefix === undefined) ctx.lastNumber = n;
+}
+
+/**
+ * Label of an element in a sequential group: the computed number or letter
+ * with the printed sub-label kept. "(5A/6A)" → "6A" (540B); in a lettered
+ * list, "B(2)" → "A(2)" when B's alternative is the first given (2044).
+ */
+function sequentialLabel(style: string, n: number, printed: string): string {
+  if (style === "upper" || style === "alpha")
+    return (
+      String.fromCharCode((style === "upper" ? 64 : 96) + n) + printed.replace(/^[A-Za-z]/, "")
+    );
+  return `${n}${/([A-Z]+)\)?$/.exec(printed)?.[1] ?? ""}`;
 }
 
 /**

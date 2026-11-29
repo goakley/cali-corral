@@ -1,0 +1,59 @@
+# CALCRIM No. 1802. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1802"
+title: "Theft: As Part of Overall Plan"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, August 2015, August 2016, September 2023"
+  body_sha256: "840b9bf3a709e6e38a053200e153177ef9ee8c0aafd31fcc7d110eaa2b21e7a1"
+review: "machine-checked"
+questions:
+  - id: and_or_or
+    type: choice
+    options: [ { id: o1, label: and }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+  - id: property_services
+    type: choice
+    options: [ { id: o1, label: property }, { id: o2, label: "[(and/or)] services" } ]
+    prompt: "Choose one"
+  - { id: theft_plural, type: boolean, prompt: "Include the “s” in “theft[s]”?" }
+body:
+  - - "If you conclude that the defendant committed more than one theft, you must then decide if the defendant committed grand theft. To prove that the defendant is guilty of grand theft, the People must prove that:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant committed multiple thefts of "
+          - choice: property_services
+            options:
+              - [ property ]
+              - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " services" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The combined value of the "
+          - choice: property_services
+            options:
+              - [ property ]
+              - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " services" ]
+          - " was over $950"
+        end: ";"
+      - n: "3"
+        text:
+          - "In obtaining the "
+          - choice: property_services
+            options:
+              - [ property ]
+              - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " services" ]
+          - ", the defendant was motivated by one intention, one general impulse, and one plan"
+        end: "."
+        and: "AND"
+  - - "If you conclude that, as to one or more alleged theft, the People have failed to prove grand theft, the theft"
+    - { opt: [ s ], if: theft_plural }
+    - " you have found proven "
+    - { when: [ "!theft_plural", theft_plural ], options: [ is, are ] }
+    - " petty theft"
+    - { opt: [ s ], if: theft_plural }
+    - "."

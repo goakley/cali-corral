@@ -1,0 +1,120 @@
+# CALCRIM No. 1945. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1945"
+title: "Procuring Filing of False Document or Offering False Document for Filing (Pen. Code, § 115)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2020"
+  body_sha256: "7e706ae45e787ebb48cf4b93ee84e5730715378d7ad774eb68e8b2b4ed852ce4"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: "false"
+    type: multi
+    options: [ { id: o1, label: "false" }, { id: o2, label: forged } ]
+    prompt: "Which apply? (one or more)"
+  - id: filing
+    type: multi
+    options:
+      - { id: o1, label: filing }
+      - { id: o2, label: recording }
+      - { id: o3, label: registration }
+    prompt: "Which apply? (one or more)"
+  - id: filed
+    type: multi
+    options:
+      - { id: o1, label: filed }
+      - { id: o2, label: recorded }
+      - { id: o3, label: registered }
+    prompt: "Which apply? (one or more)"
+  - id: offering_false_forged_document
+    type: choice
+    options:
+      - id: o1
+        label: "offering a (false/[or] forged) document for (filing[,]/[or] recording[,]/[or] r…"
+      - id: o2
+        label: "having a (false/[or] forged) document (filed[,]/[or] recorded[,]/[or] registere…"
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 115”?"
+  - id: element_1_alternative
+    type: choice
+    options: [ { id: o1, label: "1A—offering" }, { id: o2, label: "1B—procuring" } ]
+    prompt: "Which alternative for element 1?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: offering_false_forged_document
+      options:
+        - - "offering a "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " forged" ] ] }
+          - " document for "
+          - any: filing
+            options:
+              - [ filing, { sep: "," } ]
+              - [ { sep: or }, " recording", { sep: "," } ]
+              - [ { sep: or }, " registration" ]
+        - - "having a "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " forged" ] ] }
+          - " document "
+          - any: filed
+            options:
+              - [ filed, { sep: "," } ]
+              - [ { sep: or }, " recorded", { sep: "," } ]
+              - [ { sep: or }, " registered" ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 115" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—offering"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant offered a "
+                  - { any: "false", options: [ [ "false" ], [ { sep: or }, " forged" ] ] }
+                  - " document for "
+                  - any: filing
+                    options:
+                      - [ filing, { sep: "," } ]
+                      - [ { sep: or }, " recording", { sep: "," } ]
+                      - [ { sep: or }, " registration" ]
+                  - " in a public office in California"
+                end: ";"
+          - note: "Alternative 1B—procuring"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant caused a "
+                  - { any: "false", options: [ [ "false" ], [ { sep: or }, " forged" ] ] }
+                  - " document to be "
+                  - any: filed
+                    options:
+                      - [ filed, { sep: "," } ]
+                      - [ { sep: or }, " recorded", { sep: "," } ]
+                      - [ { sep: or }, " registered" ]
+                  - " in a public office in California"
+                end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did that act, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that the document was "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " forged" ] ] }
+        end: ";"
+      - n: "3"
+        text:
+          - "The document was one that, if genuine, could be legally "
+          - any: filed
+            options:
+              - [ filed, { sep: "," } ]
+              - [ { sep: or }, " recorded", { sep: "," } ]
+              - [ { sep: or }, " registered" ]
+        end: "."
+        and: "AND"

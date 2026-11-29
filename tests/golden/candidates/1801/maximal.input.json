@@ -1,0 +1,43 @@
+{
+  "answers": {
+    "and_or_or": "o2",
+    "and_or": true,
+    "property_services": "o2",
+    "defendant_committed_petty_theft": true,
+    "defendant_committed_grand_theft": true,
+    "property": [
+      "o1",
+      "o2"
+    ],
+    "referenced_in_count": true,
+    "defendant_committed_grand_theft_2": true,
+    "theft_property_from_person": true,
+    "automobile_horse": "o3",
+    "theft_automobile_horse_is": true,
+    "theft_firearm_is_grand": true,
+    "fruit_nuts": "o3",
+    "theft_fruit_nuts_worth": true,
+    "fish_shellfish_aquacultural_products": "o4",
+    "it_they": "o2",
+    "commercial_fishery_research_operation": "o2",
+    "theft_fish_shellfish_aquacultural": true,
+    "value_may_be_established": true,
+    "market_value_property_market": "o2",
+    "value_property_services_is": true,
+    "fair_market_value_is": true,
+    "fair_market_value_is_2": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_item_listed_in": "example other item listed in",
+    "relevant_item_enumerated_in": "example relevant item enumerated in"
+  }
+}

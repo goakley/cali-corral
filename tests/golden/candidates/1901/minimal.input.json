@@ -1,0 +1,38 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation_penal_code": false,
+    "a_or_an": "o2",
+    "back_check": "o1",
+    "check": "o1",
+    "cash_that_check_negotiate": "o1",
+    "name_payee_that": [
+      "o1"
+    ],
+    "else": false,
+    "money": [
+      "o1"
+    ],
+    "governmental_agency_corporation_business": "o1",
+    "for_purpose_this_instruction": false,
+    "it_is_not_necessary": false,
+    "people_allege_that_defendant": false,
+    "check_bond_bank_bill": "o1",
+    "if_you_find_defendant": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_each_document_when": "example description each document when",
+    "f5": "example f5",
+    "f6": "example f6",
+    "type_negotiable_instrument": "example type negotiable instrument"
+  }
+}

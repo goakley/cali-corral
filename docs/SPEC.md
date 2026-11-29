@@ -223,6 +223,7 @@ The extractor proposes these links. It parses each LESSER INCLUDED OFFENSES sect
 | `q>n` | multi question `q` has more than `n` options selected |
 | `!a`, `a & b`, `a \| b`, `( )` | negation, conjunction, disjunction, grouping |
 | `@multiple_defendants` | built-in flag; always false in v1 |
+| `@repeat` | built-in flag; always false in v1. Guards a placeholder line such as 1851's “[AND 3. <Repeat for each prior conviction alleged>.]”, which stands for another copy of the content above it. It becomes a repeatable block when those exist (Template format: Repeatable blocks). |
 
 **Inline nodes:**
 
@@ -260,7 +261,7 @@ The extractor proposes these links. It parses each LESSER INCLUDED OFFENSES sect
   - **Visible to users.** Every erratum shows in the app's highlighted-template view, and in the preview beside the affected text ("CALCRIM prints this as shown; possible misprint: …"). The attorney decides whether to change it. A hand edit marks the instruction "modified", as with any other edit.
 
   Errata are reviewed like template changes and listed in the template's review notes.
-- **Repeatable blocks.** A few instructions print identical copies of a paragraph to mean "repeat as needed". A closer look during drafting found 4 (3517, 3518, 3519 and 540B), not the 50 first counted; most of those were repeated `[AND]`/`[OR]` lines. Until this is built, these are encoded as their printed copies (as 3517 is). A repeatable block holds one copy of the content, the number of copies CALCRIM prints (so source mode still round-trips), and a prompt for how many the user needs. In jury mode each copy gets its own answers and fields.
+- **Repeatable blocks.** A few instructions print identical copies of a paragraph to mean "repeat as needed". A closer look during drafting found 4 (3517, 3518, 3519 and 540B), not the 50 first counted; most of those were repeated `[AND]`/`[OR]` lines. Until this is built, these are encoded as their printed copies (as 3517 is). Some instructions print a placeholder line for further copies instead (“[AND 3. <Repeat for each prior conviction alleged>.]” in 1851; 1850 likewise). Until then, such a line is guarded by the built-in flag `@repeat`, which is always false, so it's never offered and never renders as a bare “3. .”. A repeatable block holds one copy of the content, the number of copies CALCRIM prints (so source mode still round-trips), and a prompt for how many the user needs. In jury mode each copy gets its own answers and fields.
 - **Linked questions.** A choice node can map its options onto a subset of another question's options instead of declaring its own question. For example, 860's element 1A lists six weapons and its introduction lists seven. When the linked answer falls within the mapped subset, the choice is answered automatically and not asked again. Otherwise it is asked, with only the mapped options. The same thing is never asked twice.
 
 **Not in v1: counts and plurals.** 290 instructions use `[s]` plural markers (`defendant[s]`, `count[s]`, `crime[s]`), often tied to the number of counts or crimes charged. In v1 each marker is a yes/no question. The multi-count phase should instead model plurality from the case data (counts, crimes, defendants) and derive the markers from it, rather than asking one question per marker.

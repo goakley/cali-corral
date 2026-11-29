@@ -1,0 +1,24 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "acts_while_impersonating": [
+      "o1",
+      "o3"
+    ],
+    "might_cause": [
+      "o2",
+      "o4"
+    ]
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

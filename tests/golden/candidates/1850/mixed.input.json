@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "is_penal_institution": true,
+    "a": false,
+    "city_jail_county_jail": "o3",
+    "penal_institution_includes_city": false,
+    "for_limited_purpose": true,
+    "consider_evidence_presented_on": false,
+    "you_must_consider_each": true,
+    "crime_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "code_section_violated": "example code section violated",
+    "date_conviction": "example date conviction",
+    "docket_case_number": "example docket case number",
+    "name_court": "example name court",
+    "name_penal_institution": "example name penal institution",
+    "numbers_descriptions_exhibits": "example numbers descriptions exhibits",
+    "other_permitted_purpose_e": "example other permitted purpose e",
+    "specify_other_institution": "example specify other institution"
+  }
+}

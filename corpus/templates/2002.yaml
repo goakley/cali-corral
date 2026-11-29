@@ -1,0 +1,125 @@
+# CALCRIM No. 2002. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2002"
+title: "Insurance Fraud: Vehicle Accident (Pen. Code, § 550(a)(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "8b8a145423de4b22fce0ea5686cc6d372e015db3b0a012a9f5006b376b47ac17"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 550(a)(3)”?"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: loss
+    type: multi
+    options: [ { id: o1, label: loss }, { id: o2, label: injury } ]
+    prompt: "Which apply? (one or more)"
+  - id: loss_injury_health_care
+    type: choice
+    options: [ { id: o1, label: "(loss/[or] injury)" }, { id: o2, label: "health-care benefit" } ]
+    prompt: "Choose one"
+  - id: person_causes_accident_if
+    type: boolean
+    prompt: "Include “A person causes an accident if the accident is the direct, natural, a…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of an accident. An act causes an acc…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with insurance fraud in connection with a vehicle accident "
+    - opt: [ "in violation of Penal Code section 550", "(", a, ")", "(", "3", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant caused or participated in a vehicle accident" ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant knew that the purpose of the accident was to present a false or fraudulent insurance claim"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant caused or participated in the accident, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - "A person "
+    - { em: "presents a claim" }
+    - " by demanding payment under a contract of insurance for "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - choice: loss_injury_health_care
+      options: [ [ { any: loss, options: [ [ loss ], [ { sep: or }, " injury" ] ] } ], [ "health-care benefit" ] ]
+    - "."
+  - - opt:
+        - "A person "
+        - { em: "causes an accident" }
+        - " if the accident is the direct, natural, and probable consequence of the person’s action and the accident would not have happened without the act. A "
+        - { em: "natural and probable consequence" }
+        - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all the circumstances established by the evidence."
+      if: person_causes_accident_if
+  - - opt:
+        - "There may be more than one cause of an accident. An act causes an accident only if it is a substantial factor in causing the accident. A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it need not be the only factor that causes the accident."
+      if: there_may_be_more

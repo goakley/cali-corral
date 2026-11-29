@@ -347,12 +347,14 @@ class Drafter {
 // ---------------------------------------------------------------------------
 // Block parsing
 
-const EL_RE = /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|[a-h]|[A-H]\d?)\. (.*)$|^(\(\d+\)) (.*)$/s;
+const EL_RE =
+  /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|\([A-H](?:\/[A-H])+\)|[a-h]|[A-H]\d?|[A-H]\(\d\))\. (.*)$|^(\(\d+\)) (.*)$/s;
 
 /** Numbering style of a printed element label. */
 function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" | "paren" {
   if (/^\(\d+\)$/.test(n)) return "paren";
   if (/^[A-H]\d$/.test(n)) return "prefixed";
+  if (/^\([A-H](?:\/[A-H])+\)$|^[A-H]\(\d\)$/.test(n)) return "upper"; // "(A/B)", "B(1)" // "(A/B)": the letter depends on what is given
   return /^[a-h]$/.test(n) ? "alpha" : /^[A-H]$/.test(n) ? "upper" : "number";
 }
 const END_RE = /(\(;\/\.\)|\(\.\/;\)|\(;\/\)|\(;\/,\)|[;.:])$/;
@@ -557,15 +559,26 @@ function draft(rec: ExtractedRecord): Template {
       const lines = paras.slice(p, close + 1);
       lines[0] = lines[0]!.slice(1);
       lines[lines.length - 1] = lines[lines.length - 1]!.slice(0, -1);
-      if (!lines.every((l) => EL_RE.test(l))) return null;
-      try {
-        options.push({
-          ...(note !== undefined ? { note } : {}),
-          elements: lines.map((l) => parseElement(l)),
-        });
-      } catch {
-        return null;
+      // A conjunction line between two elements of one alternative ("1. …;" /
+      // "AND" / "2. …", 1808, 1820) is printed before the element that follows.
+      const els: Element[] = [];
+      let pending: string | undefined;
+      for (const [k, l] of lines.entries()) {
+        if (CONJ.has(l) && k > 0 && k < lines.length - 1 && pending === undefined) {
+          pending = l;
+          continue;
+        }
+        if (!EL_RE.test(l)) return null;
+        try {
+          const e = parseElement(l);
+          if (pending !== undefined) e.and = pending as NonNullable<Element["and"]>;
+          pending = undefined;
+          els.push(e);
+        } catch {
+          return null;
+        }
       }
+      options.push({ ...(note !== undefined ? { note } : {}), elements: els });
       p = close + 1;
       if (p >= hi) break;
       const conj = paras[p];

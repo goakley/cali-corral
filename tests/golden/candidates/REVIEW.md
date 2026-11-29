@@ -392,6 +392,68 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [1760](review/1700.md) | Automotive Property Theft for Resale (Pen. Code, § 496.5) | machine-checked |
 | [1761](review/1700.md) | Unlawful Deprivation of Retail Business Opportunity (Pen. Code, § 496.6(a)) | machine-checked |
 | [1800](review/1800.md) | Theft by Larceny (Pen. Code, § 484) | approved |
+| [1801](review/1800.md) | Grand and Petty Theft (Pen. Code, §§ 486, 487–488, 490.2, 490.3, 491) | machine-checked |
+| [1802](review/1800.md) | Theft: As Part of Overall Plan | machine-checked |
+| [1803](review/1800.md) | Theft: By Employee or Agent (Pen. Code, § 487(b)(3)) | machine-checked |
+| [1804](review/1800.md) | Theft by False Pretense (Pen. Code, § 484) | machine-checked |
+| [1805](review/1800.md) | Theft by Trick (Pen. Code, § 484) | machine-checked |
+| [1806](review/1800.md) | Theft by Embezzlement (Pen. Code, §§ 484, 503) | machine-checked |
+| [1807](review/1800.md) | Theft From Elder or Dependent Adult (Pen. Code, § 368(d), (e)) | machine-checked |
+| [1810](review/1800.md) | Diversion of Construction Funds (Pen. Code, § 484b) | machine-checked |
+| [1820](review/1800.md) | Felony Unlawful Taking or Driving of Vehicle (Veh. Code, § 10851(a), (b)) | machine-checked |
+| [1821](review/1800.md) | Tampering With a Vehicle (Veh. Code, § 10852) | machine-checked |
+| [1822](review/1800.md) | Unlawful Taking of Bicycle or Vessel (Pen. Code, § 499b) | machine-checked |
+| [1830](review/1800.md) | Extortion by Threat or Force (Pen. Code, §§ 518, 519) | machine-checked |
+| [1831](review/1800.md) | Extortion by Threatening Letter (Pen. Code, § 523) | machine-checked |
+| [1832](review/1800.md) | Extortion of Signature (Pen. Code, § 522) | machine-checked |
+| [1850](review/1800.md) | Petty Theft With Prior Conviction (Pen. Code, § 666) | machine-checked |
+| [1851](review/1800.md) | Petty Theft or Shoplifting With Two or More Prior Convictions (Pen. Code, § 666.1) | machine-checked |
+| [1860](review/1800.md) | Owner’s Opinion of Value | machine-checked |
+| [1861](review/1800.md) | Jury Does Not Need to Agree on Form of Theft | machine-checked |
+| [1862](review/1800.md) | Return of Property Not a Defense to Theft (Pen. Code, §§ 512, 513) | machine-checked |
+| [1863](review/1800.md) | Defense to Theft or Robbery: Claim of Right (Pen. Code, § 511) | machine-checked |
+| [1900](review/1900.md) | Forgery by False Signature (Pen. Code, § 470(a)) | machine-checked |
+| [1901](review/1900.md) | Forgery by Endorsement (Pen. Code, § 470(a)) | machine-checked |
+| [1902](review/1900.md) | Forgery of Handwriting or Seal (Pen. Code, § 470(b)) | machine-checked |
+| [1903](review/1900.md) | Forgery by Altering or Falsifying Will or Other Legal Document (Pen. Code, § 470(c)) | machine-checked |
+| [1904](review/1900.md) | Forgery by Falsifying, Altering, or Counterfeiting Document (Pen. Code, § 470(d)) | machine-checked |
+| [1905](review/1900.md) | Forgery by Passing or Attempting to Use Forged Document (Pen. Code, § 470(d)) | machine-checked |
+| [1906](review/1900.md) | Forging and Passing or Attempting to Pass: Two Theories in One Count | machine-checked |
+| [1920](review/1900.md) | Falsifying, Altering, or Counterfeiting a Driver’s License (Pen. Code, § 470a) | machine-checked |
+| [1921](review/1900.md) | Possessing or Displaying False, Altered, or Counterfeit Driver’s License (Pen. Code, § 470b) | machine-checked |
+| [1925](review/1900.md) | Forgery of Government, Public, or Corporate Seal (Pen. Code, § 472) | machine-checked |
+| [1926](review/1900.md) | Possession of Counterfeit Government, Public, or Corporate Seal (Pen. Code, § 472) | machine-checked |
+| [1930](review/1900.md) | Possession of Forged Document (Pen. Code, § 475(a)) | machine-checked |
+| [1931](review/1900.md) | Possession of Blank Check: With Intent to Defraud (Pen. Code, § 475(b)) | machine-checked |
+| [1932](review/1900.md) | Possession of Completed Check: With Intent to Defraud (Pen. Code, § 475(c)) | machine-checked |
+| [1933](review/1900.md) | Possession of Counterfeiting Equipment (Pen. Code, § 480) | machine-checked |
+| [1935](review/1900.md) | Making, Passing, etc., Fictitious Check or Bill (Pen. Code, § 476) | machine-checked |
+| [1945](review/1900.md) | Procuring Filing of False Document or Offering False Document for Filing (Pen. Code, § 115) | machine-checked |
+| [1950](review/1900.md) | Sale or Transfer of Access Card or Account Number (Pen. Code, § 484e(a)) | machine-checked |
+| [1951](review/1900.md) | Acquiring or Retaining an Access Card or Account Number (Pen. Code, § 484e(c)) | machine-checked |
+| [1952](review/1900.md) | Acquiring or Retaining Account Information (Pen. Code, § 484e(d)) | machine-checked |
+| [1953](review/1900.md) | Making Counterfeit Access Card or Account Number (Pen. Code, § 484f(a)) | machine-checked |
+| [1954](review/1900.md) | Using or Attempting to Use Counterfeit Access Card (Pen. Code, § 484f(a)) | machine-checked |
+| [1955](review/1900.md) | False Signature on Access Card or Receipt (Pen. Code, § 484f(b)) | machine-checked |
+| [1956](review/1900.md) | Use of Forged, etc., Access Card (Pen. Code, § 484g(a)) | machine-checked |
+| [1957](review/1900.md) | Obtaining Money, etc., by Representing Self as Holder of Access Card (Pen. Code, § 484g(b)) | machine-checked |
+| [1970](review/1900.md) | Making, Using, etc., Check Knowing Funds Insufficient (Pen. Code, § 476a) | machine-checked |
+| [1971](review/1900.md) | Making, Using, etc., Check Knowing Funds Insufficient: Total Value of Checks (Pen. Code, § 476a(b)) | machine-checked |
+| [2000](review/2000.md) | Insurance Fraud: Fraudulent Claims (Pen. Code, § 550(a)(1), (4)–(7) & (9)) | machine-checked |
+| [2001](review/2000.md) | Insurance Fraud: Multiple Claims (Pen. Code, § 550(a)(2) & (8)) | machine-checked |
+| [2002](review/2000.md) | Insurance Fraud: Vehicle Accident (Pen. Code, § 550(a)(3)) | machine-checked |
+| [2003](review/2000.md) | Insurance Fraud: Health-Care Claims—Total Value (Pen. Code, § 550(c)(2)) | machine-checked |
+| [2004](review/2000.md) | Insurance Fraud: Destruction of Insured Property (Pen. Code, § 548(a)) | machine-checked |
+| [2020](review/2000.md) | False Financial Statement: Making False Statement (Pen. Code, § 532a(1)) | machine-checked |
+| [2021](review/2000.md) | False Financial Statement: Obtaining Benefit (Pen. Code, § 532a(2)) | machine-checked |
+| [2022](review/2000.md) | False Financial Statement: Reaffirming Statement (Pen. Code, § 532a(3)) | machine-checked |
+| [2023](review/2000.md) | False Financial Statement: Use of False Identifying Information (Pen. Code, § 532a(4)) | machine-checked |
+| [2040](review/2000.md) | Unauthorized Use of Personal Identifying Information (Pen. Code, § 530.5(a)) | machine-checked |
+| [2041](review/2000.md) | Fraudulent Possession of Personal Identifying Information (Pen. Code, § 530.5(c)(1), (2), or (3)) | machine-checked |
+| [2042](review/2000.md) | Fraudulent Sale, Transfer or Conveyance of Personal Identifying Information (Pen. Code, § 530.5(d)(1)) | machine-checked |
+| [2043](review/2000.md) | Knowing Sale, Transfer, or Conveyance of Personal Identifying Information to Facilitate Its Unauthorized Use (Pen. Code, § 530.5(d)(2)) | machine-checked |
+| [2044](review/2000.md) | False Personation (Pen. Code, § 529(a)) | machine-checked |
+| [2045](review/2000.md) | False Personation (Pen. Code, § 530) | machine-checked |
 | [2652](review/2600.md) | Resisting an Executive Officer in Performance of Duty (Pen. Code, § 69) | machine-checked |
 | [2670](review/2600.md) | Lawful Performance: Peace Officer | machine-checked |
 | [3470](review/3400.md) | Right to Self-Defense or Defense of Another (Non-Homicide) | approved |

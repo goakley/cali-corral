@@ -1,0 +1,30 @@
+{
+  "answers": {
+    "in_count": true,
+    "with_prior_conviction_for": false,
+    "q_1_2_3": "o3",
+    "in_violation_penal_code": false,
+    "another_person_ten_more": "o1",
+    "element_3": false,
+    "choice": true,
+    "or": false,
+    "else": true,
+    "money": [
+      "o2"
+    ],
+    "as_used_here_person": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "prior_conviction_suffered_pursuant": "example prior conviction suffered pursuant",
+    "relevant_items_from_pen": "example relevant items from pen"
+  }
+}

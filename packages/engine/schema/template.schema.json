@@ -534,6 +534,9 @@
             "plain": {
               "const": true
             },
+            "continues": {
+              "const": true
+            },
             "prefix": {
               "type": "string",
               "pattern": "^[A-Z]$"

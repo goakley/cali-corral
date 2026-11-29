@@ -258,6 +258,13 @@ export interface ElementsBlock {
    * still computed.
    */
   plain?: true;
+  /**
+   * The list continues the numbered list before it, after a nested sub-list
+   * (2045: "2. While falsely impersonating that person:" / "A. …" … "C. …(;/.)"
+   * / "[AND]" / "[3. …]"). Numbering picks up where that list stopped, and the
+   * sub-list's last item doesn't end the elements when this list has items.
+   */
+  continues?: true;
 }
 
 export type ElementItem = Element | NoteBlock | ElementGroup;
@@ -383,6 +390,8 @@ export interface Element extends Unbalanced {
 //   terms>1             multi question has more than N options selected
 //   a & b, a | b, ( )   conjunction, disjunction, grouping
 //   @multiple_defendants  built-in flag (always false in v1: single defendant)
+//   @repeat             built-in flag (always false in v1: a "<Repeat for each …>"
+//                       placeholder, given once repeatable blocks exist)
 export type Condition = string;
 
 // ---------------------------------------------------------------------------

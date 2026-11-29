@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "as_used_here_person": true,
+    "obtaining": [
+      "o2"
+    ],
+    "credit": [
+      "o1",
+      "o3",
+      "o5"
+    ]
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_unlawful_purpose": "example other unlawful purpose",
+    "relevant_items_from_pen": "example relevant items from pen"
+  }
+}

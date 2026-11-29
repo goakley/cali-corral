@@ -1,0 +1,304 @@
+# CALCRIM No. 1956. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1956"
+title: "Use of Forged, etc., Access Card (Pen. Code, § 484g(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "4ab90488b100cad6f31ac249aa08f6f618fb77485116e7430c38077be087c327"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: access_card
+    type: multi
+    options:
+      - { id: o1, label: "an access card" }
+      - { id: o2, label: "account information for an access card" }
+    prompt: "Which apply? (one or more)"
+  - { id: been, type: boolean, prompt: "Include “been”?" }
+  - id: altered
+    type: multi
+    options:
+      - { id: o1, label: altered }
+      - { id: o2, label: forged }
+      - { id: o3, label: expired }
+      - { id: o4, label: revoked }
+      - id: o5
+        label: "acquired or retained without permission of the cardholder or card issuer"
+      - { id: o6, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 484g(a)”?"
+  - id: access_card_2
+    type: multi
+    options: [ { id: o1, label: "access card" }, { id: o2, label: "account information" } ]
+    prompt: "Which apply? (one or more)"
+  - id: card
+    type: multi
+    options: [ { id: o1, label: card }, { id: o2, label: information } ]
+    prompt: "Which apply? (one or more)"
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "anything of value" }
+    prompt: "Which apply? (one or more)"
+  - id: other_than_transfer_originated
+    type: boolean
+    prompt: "Include “, other than a transfer originated solely by a paper document”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.description_e_g_atm"
+    prompt: "Choose one"
+  - id: is_access_card
+    type: boolean
+    prompt: "Include “(A/An) ___ is an access card.”?"
+  - id: expired_access_card_is
+    type: boolean
+    prompt: "Include “An expired access card is one that shows on its face an expiration da…”?"
+  - id: revoked_access_card_is
+    type: boolean
+    prompt: "Include “A revoked access card is one that the card issuer no longer authorize…”?"
+  - id: who_has_agreed_with
+    type: boolean
+    prompt: "Include “or who has agreed with a card issuer to pay debts arising from the is…”?"
+  - id: cardholder_is_anyone_who
+    type: boolean
+    prompt: "Include “A cardholder is anyone who has been issued an access card [or who has…”?"
+  - { id: person, type: boolean, prompt: "Include “or person”?" }
+  - id: agent_company_person
+    type: boolean
+    prompt: "Include “or the agent of a company or person”?"
+  - id: card_issuer_is_company
+    type: boolean
+    prompt: "Include “A card issuer is a company [or person] [or the agent of a company or…”?"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money_2
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: person_alters_access_card
+    type: boolean
+    prompt: "Include “A person alters an access card if he or she adds to, erases, or chang…”?"
+  - id: access_cards
+    type: multi
+    options: [ { id: o1, label: "access cards" }, { id: o2, label: "access card account information" } ]
+    prompt: "Which apply? (one or more)"
+  - id: cards
+    type: multi
+    options: [ { id: o1, label: cards }, { id: o2, label: "card’s account information" } ]
+    prompt: "Which apply? (one or more)"
+  - id: card_2
+    type: multi
+    options: [ { id: o1, label: card }, { id: o2, label: "card account information" } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant used the following (access cards…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with using "
+    - any: access_card
+      options: [ [ "an access card" ], [ { sep: or }, " account information for an access card" ] ]
+    - " that had "
+    - { opt: [ been ], if: been }
+    - " "
+    - any: altered
+      options:
+        - [ altered, { sep: "," } ]
+        - [ { sep: or }, " forged", { sep: "," } ]
+        - [ { sep: or }, " expired", { sep: "," } ]
+        - [ { sep: or }, " revoked", { sep: "," } ]
+        - - { sep: or }
+          - " acquired or retained without permission of the cardholder or card issuer"
+          - { sep: "," }
+        - - { sep: or }
+          - " "
+          - field: "text.other_description_card_obtained"
+            hint: "insert other description of card obtained or retained in violation of Pen. Code, §§ 484e or 484f"
+    - " "
+    - opt: [ "in violation of Penal Code section 484g", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant used "
+          - any: access_card
+            options: [ [ "an access card" ], [ { sep: or }, " account information for an access card" ] ]
+          - " that had "
+          - { opt: [ been ], if: been }
+          - " "
+          - any: altered
+            options:
+              - [ altered, { sep: "," } ]
+              - [ { sep: or }, " forged", { sep: "," } ]
+              - [ { sep: or }, " expired", { sep: "," } ]
+              - [ { sep: or }, " revoked", { sep: "," } ]
+              - - { sep: or }
+                - " acquired or retained without permission of the cardholder or card issuer"
+                - { sep: "," }
+              - - { sep: or }
+                - " "
+                - field: "text.other_description_card_obtained"
+                  hint: "insert other description of card obtained or retained in violation of Pen. Code, §§ 484e or 484f"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that the "
+          - { any: access_card_2, options: [ [ "access card" ], [ { sep: or }, " account information" ] ] }
+          - " had "
+          - { opt: [ been ], if: been }
+          - " "
+          - any: altered
+            options:
+              - [ altered, { sep: "," } ]
+              - [ { sep: or }, " forged", { sep: "," } ]
+              - [ { sep: or }, " expired", { sep: "," } ]
+              - [ { sep: or }, " revoked", { sep: "," } ]
+              - - { sep: or }
+                - " acquired or retained without permission of the cardholder or card issuer"
+                - { sep: "," }
+              - - { sep: or }
+                - " "
+                - field: "text.other_description_card_obtained"
+                  hint: "insert other description of card obtained or retained in violation of Pen. Code, §§ 484e or 484f"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant used the "
+          - { any: card, options: [ [ card ], [ { sep: or }, " information" ] ] }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to obtain money, goods, services, or anything of value"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant used the "
+          - { any: card, options: [ [ card ], [ { sep: or }, " information" ] ] }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "access card" }
+    - " is a card, plate, code, account number, or other means of account access that can be used, alone or with another access card, to obtain "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " anything of value" ]
+    - ", or that can be used to begin a transfer of funds"
+    - opt: [ ", other than a transfer originated solely by a paper document" ]
+      if: other_than_transfer_originated
+    - "."
+  - - opt:
+        - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - field: "text.description_e_g_atm"
+          hint: "insert description, e.g., ATM card, credit card"
+        - " is an access card."
+      if: is_access_card
+  - - opt:
+        - "An "
+        - { em: "expired access card" }
+        - " is one that shows on its face an expiration date that has passed."
+      if: expired_access_card_is
+  - - opt:
+        - "A "
+        - { em: "revoked access card" }
+        - " is one that the card issuer no longer authorizes for use by the cardholder who has been given written notice of the revocation."
+      if: revoked_access_card_is
+  - - opt:
+        - "A "
+        - { em: cardholder }
+        - " is anyone who has been issued an access card "
+        - opt:
+            - "or who has agreed with a card issuer to pay debts arising from the issuance of an access card to someone else"
+          if: who_has_agreed_with
+        - "."
+      if: cardholder_is_anyone_who
+  - - opt:
+        - "A "
+        - { em: "card issuer" }
+        - " is a company "
+        - { opt: [ "or person" ], if: person }
+        - " "
+        - { opt: [ "or the agent of a company or person" ], if: agent_company_person }
+        - " that issues an access card to a cardholder."
+      if: card_issuer_is_company
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money_2
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt:
+        - "A person "
+        - { em: alters }
+        - " an access card if he or she adds to, erases, or changes a part of the card that affects a legal, financial, or property right."
+      if: person_alters_access_card
+  - - opt:
+        - "The People allege that the defendant used the following "
+        - any: access_cards
+          options: [ [ "access cards" ], [ { sep: or }, " access card account information" ] ]
+        - ": "
+        - field: "text.description_each_card_when"
+          hint: "insert description of each card when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant used at least one of these "
+        - { any: cards, options: [ [ cards ], [ { sep: or }, " card’s account information" ] ] }
+        - " and you all agree on which "
+        - { any: card_2, options: [ [ card ], [ { sep: or }, " card account information" ] ] }
+        - " "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " used."
+      if: people_allege_that_defendant

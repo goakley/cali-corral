@@ -1,0 +1,92 @@
+# CALCRIM No. 1971. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1971"
+title: "Making, Using, etc., Check Knowing Funds Insufficient: Total Value of Checks (Pen. Code, § 476a(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015"
+  body_sha256: bcb19ac5bb7be901c5ade80a4f21b1e1fd9e81bae14b6b02e228f68ce41a7dfc
+review: "machine-checked"
+questions:
+  - id: making
+    type: multi
+    options:
+      - { id: o1, label: making }
+      - { id: o2, label: drawing }
+      - { id: o3, label: delivering }
+      - { id: o4, label: using }
+      - { id: o5, label: "attempting to use" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: check
+    type: multi
+    options: [ { id: o1, label: check }, { id: o2, label: draft }, { id: o3, label: order } ]
+    prompt: "Which apply? (one or more)"
+  - id: made
+    type: multi
+    options:
+      - { id: o1, label: made }
+      - { id: o2, label: drew }
+      - { id: o3, label: delivered }
+      - { id: o4, label: used }
+      - { id: o5, label: "attempted to use" }
+    prompt: "Which apply? (one or more)"
+  - id: checks
+    type: multi
+    options: [ { id: o1, label: checks }, { id: o2, label: drafts }, { id: o3, label: orders } ]
+    prompt: "Which apply? (one or more)"
+body:
+  - - "If you find the defendant guilty of "
+    - any: making
+      options:
+        - [ making, { sep: "," } ]
+        - [ { sep: or }, " drawing", { sep: "," } ]
+        - [ { sep: or }, " delivering", { sep: "," } ]
+        - [ { sep: or }, " using", { sep: "," } ]
+        - [ { sep: or }, " attempting to use" ]
+    - " "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - any: check
+      options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+    - " knowing that there were insufficient funds to cover it, you must then decide whether the People have proved either of the following:"
+  - elements:
+      - n: "1"
+        text:
+          - "That at least one "
+          - any: check
+            options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+          - " that the defendant "
+          - any: made
+            options:
+              - [ made, { sep: "," } ]
+              - [ { sep: or }, " drew", { sep: "," } ]
+              - [ { sep: or }, " delivered", { sep: "," } ]
+              - [ { sep: or }, " used", { sep: "," } ]
+              - [ { sep: or }, " attempted to use" ]
+          - " knowing that there were insufficient funds to cover it was for more than $950"
+        end: ";"
+      - n: "2"
+        text:
+          - "That the total value of the "
+          - any: checks
+            options: [ [ checks, { sep: "," } ], [ { sep: or }, " drafts", { sep: "," } ], [ { sep: or }, " orders" ] ]
+          - " charged in Count "
+          - { field: count }
+          - " that the defendant "
+          - any: made
+            options:
+              - [ made, { sep: "," } ]
+              - [ { sep: or }, " drew", { sep: "," } ]
+              - [ { sep: or }, " delivered", { sep: "," } ]
+              - [ { sep: or }, " used", { sep: "," } ]
+              - [ { sep: or }, " attempted to use" ]
+          - " knowing that there were insufficient funds to cover them was more than $950"
+        end: "."
+        and: "OR"
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

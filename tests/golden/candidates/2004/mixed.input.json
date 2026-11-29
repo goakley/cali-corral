@@ -1,0 +1,40 @@
+{
+  "answers": {
+    "in_count": true,
+    "injuring": [
+      "o2",
+      "o4"
+    ],
+    "in_violation_penal_code": true,
+    "injured": [
+      "o2",
+      "o4"
+    ],
+    "theft": [
+      "o1",
+      "o3"
+    ],
+    "defraud": [
+      "o2"
+    ],
+    "else": true,
+    "money": [
+      "o2",
+      "o4"
+    ],
+    "governmental_agency_corporation_business": "o4",
+    "for_purpose_this_instruction": false,
+    "it_is_not_necessary": true,
+    "it_does_not_matter": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

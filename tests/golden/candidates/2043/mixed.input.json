@@ -1,0 +1,42 @@
+{
+  "answers": {
+    "in_count": true,
+    "or": false,
+    "sale": [
+      "o1"
+    ],
+    "in_violation_penal_code": false,
+    "sold": [
+      "o1",
+      "o3"
+    ],
+    "specific_person": "o2",
+    "credit": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "or_3": false,
+    "or_2": true,
+    "as_used_here_person": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "victim": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_unlawful_purpose": "example other unlawful purpose",
+    "relevant_items_from_pen": "example relevant items from pen"
+  }
+}

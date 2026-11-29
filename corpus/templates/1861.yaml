@@ -1,0 +1,35 @@
+# CALCRIM No. 1861. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1861"
+title: "Jury Does Not Need to Agree on Form of Theft"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "9eaa6b13db0c78d71e5a7aaf7df9c62dc74779aa04e414eaa4961e3ad6037a2b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: two
+    type: choice
+    options: [ { id: o1, label: two }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: both_all
+    type: choice
+    options: [ { id: o1, label: both }, { id: o2, label: all } ]
+    prompt: "Choose one"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with theft."
+  - - "The defendant has been prosecuted for theft under "
+    - { choice: two, options: [ [ two ], [ { field: "text.number", hint: "insert number" } ] ] }
+    - " theories: "
+    - field: "text.theories_e_g_theft"
+      hint: "insert theories, e.g., theft by trick, theft by larceny, etc."
+    - "."
+  - - "Each theory of theft has different requirements, and I have instructed you on "
+    - { choice: both_all, options: [ [ both ], [ all ] ] }
+    - "."
+  - - "You may not find the defendant guilty of theft unless all of you agree that the People have proved that the defendant committed theft under at least one theory. But all of you do not have to agree on the same theory."

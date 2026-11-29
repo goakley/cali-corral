@@ -52,6 +52,110 @@ describe("conditions", () => {
     expect(evalCondition("!(a | b)", ctx({}))).toBe(true);
     expect(evalCondition("@multiple_defendants", ctx({}))).toBe(false);
   });
+  it("never gives a repeat placeholder in v1 (@repeat is false)", () => {
+    const t = tpl([
+      {
+        elements: [
+          { n: "1", text: "A violation of X", end: "(;/.)" },
+          {
+            n: "2",
+            text: [{ note: "Repeat for each prior conviction alleged" }],
+            end: ".",
+            and: "AND",
+            if: "@repeat",
+          },
+        ],
+      },
+    ]);
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. A violation of X(;/.)",
+      "[AND",
+      "2. <Repeat for each prior conviction alleged>.]",
+    ]);
+    expect(jury(t, {})).toBe("1. A violation of X.");
+  });
+  it("continues numbering after a nested sub-list (2045)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: ";" },
+            { n: "2", text: "Two", end: ":", and: "AND" },
+          ],
+        },
+        {
+          elements: [
+            { n: "A", text: "Sub a", end: ";" },
+            { n: "B", text: "Sub b", end: "(;/.)", and: "[AND]" },
+          ],
+          style: "upper",
+        },
+        {
+          elements: [
+            { n: "3", text: "Three", end: ".", and: "[AND]", if: "three", andOutside: true },
+          ],
+          continues: true,
+        },
+      ],
+      [bool("three")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. One;",
+      "AND",
+      "2. Two:",
+      "A. Sub a;",
+      "[AND]",
+      "B. Sub b(;/.)",
+      "[AND]",
+      "[3. Three.]",
+    ]);
+    expect(jury(t, { answers: { three: true } })).toBe(
+      "1. One;\n\nAND\n\n2. Two:\n\nA. Sub a;\n\nAND\n\nB. Sub b;\n\nAND\n\n3. Three.",
+    );
+    expect(jury(t, { answers: { three: false } })).toBe(
+      "1. One;\n\nAND\n\n2. Two:\n\nA. Sub a;\n\nAND\n\nB. Sub b.",
+    );
+  });
+  it("letters sequential alternatives in a lettered list, keeping sub-labels (2044)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            {
+              alt: "acts",
+              or: "[OR]",
+              sequential: true,
+              options: [
+                { elements: [{ n: "A", text: "Aa", end: "(;/.)" }] },
+                {
+                  elements: [
+                    { n: "B(1)", text: "Bb one", end: ";" },
+                    { n: "B(2)", text: "Bb two", end: "(./;)", and: "AND" },
+                  ],
+                },
+              ],
+            },
+          ],
+          style: "upper",
+        },
+      ],
+      [multiQ("acts", "a", "b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "[A. Aa(;/.)]",
+      "[OR]",
+      "[B(1). Bb one;",
+      "AND",
+      "B(2). Bb two(./;)]",
+    ]);
+    expect(jury(t, { answers: { acts: ["b"] } })).toBe("A(1). Bb one;\n\nAND\n\nA(2). Bb two.");
+    expect(jury(t, { answers: { acts: ["a", "b"] } })).toBe(
+      "A. Aa;\n\nOR\n\nB(1). Bb one;\n\nAND\n\nB(2). Bb two.",
+    );
+  });
   it("rejects malformed expressions", () => {
     expect(() => parseCondition("a &")).toThrow(ConditionError);
     expect(() => parseCondition("a b")).toThrow(ConditionError);

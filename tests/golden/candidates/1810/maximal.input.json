@@ -1,0 +1,30 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "construction": true,
+    "services": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "either": true,
+    "complete_improvements_for": [
+      "o1",
+      "o2"
+    ],
+    "element_4": true,
+    "element_4_2": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

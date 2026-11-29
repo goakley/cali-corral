@@ -1,0 +1,81 @@
+# CALCRIM No. 2044. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2044"
+title: "False Personation (Pen. Code, § 529(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2015; Revised March 2021"
+  body_sha256: "73572539d76089aad2000ed937b1ea305b6d58f98769c446986add802ffa59c4"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 529(a)”?"
+  - id: acts_while_impersonating
+    type: multi
+    options:
+      - { id: o1, label: "A—posted bail or acted as surety" }
+      - { id: o2, label: "B—verified, published, acknowledged, or proved a written document" }
+      - { id: o3, label: "C—did an act that might cause liability, payment, penalty, or benefit" }
+    prompt: "Which acts in element 2? (one or more)"
+  - id: might_cause
+    type: multi
+    options:
+      - { id: o1, label: "that person to be liable in a lawsuit or criminal prosecution" }
+      - { id: o2, label: "that person to pay any amount of money" }
+      - { id: o3, label: "that person to be subject to any charge, forfeiture, or penalty" }
+      - { id: o4, label: "the defendant or anyone else to receive a benefit as a result" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with falsely impersonating another person in that person’s private or official capacity and performing certain acts "
+    - opt: [ "in violation of Penal Code section 529", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant falsely impersonated another person in the other person’s private or official capacity"
+        end: ";"
+      - n: "2"
+        text: [ "While falsely impersonating that person, the defendant" ]
+        end: ":"
+        and: "AND"
+  - elements:
+      - alt: acts_while_impersonating
+        or: "[OR]"
+        sequential: true
+        options:
+          - elements:
+              - n: "A"
+                text:
+                  - "Posted bail or acted as surety for anyone in any proceeding, before any judge or officer authorized to take that bail or surety"
+                end: "(;/.)"
+          - elements:
+              - n: "B(1)"
+                text: [ "Verified, published, acknowledged, or proved, in the name of that person, any written document" ]
+                end: ";"
+              - n: "B(2)"
+                text:
+                  - "When the defendant did so, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended that the written document be recorded, delivered, or used as though it were an authentic document"
+                end: "(./;)"
+                and: "AND"
+          - elements:
+              - n: "C"
+                text:
+                  - "Did any act that, if done by the person being falsely impersonated, might cause "
+                  - any: might_cause
+                    options:
+                      - [ "that person to be liable in a lawsuit or criminal prosecution" ]
+                      - [ { sep: or }, " that person to pay any amount of money" ]
+                      - [ { sep: or }, " that person to be subject to any charge, forfeiture, or penalty" ]
+                      - [ { sep: or }, " the defendant or anyone else to receive a benefit as a result" ]
+                end: "."
+    style: upper

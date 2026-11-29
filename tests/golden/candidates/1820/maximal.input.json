@@ -1,0 +1,41 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_vehicle_code": true,
+    "element_1_alternative": [
+      "o1",
+      "o2"
+    ],
+    "even_if_you_conclude": true,
+    "taking_requires_that_vehicle": true,
+    "passenger_vehicle": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7",
+      "o8",
+      "o9",
+      "o10"
+    ],
+    "vehicle_includes_passenger_vehicle": true,
+    "ambulance_distinctively_marked_law": "o3",
+    "if_you_find_defendant": true,
+    "if_you_find_defendant_2": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "date_alleged_crime": "example date alleged crime",
+    "other_type_vehicle": "example other type vehicle"
+  }
+}

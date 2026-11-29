@@ -1,0 +1,46 @@
+{
+  "answers": {
+    "in_count": true,
+    "selling": [
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "sold": [
+      "o2"
+    ],
+    "money": [
+      "o1",
+      "o3"
+    ],
+    "other_than_transfer_originated": false,
+    "a_or_an": "o2",
+    "is_access_card": false,
+    "who_has_agreed_with": true,
+    "person": false,
+    "agent_company_person": true,
+    "selling_means_exchanging_something": false,
+    "else": true,
+    "money_2": [
+      "o2",
+      "o4"
+    ],
+    "governmental_agency_corporation_business": "o5",
+    "for_purpose_this_instruction": false,
+    "it_is_not_necessary": true,
+    "people_allege_that_defendant": false,
+    "if_you_find_defendant": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_e_g_atm": "example description e g atm",
+    "description_each_card_when": "example description each card when"
+  }
+}

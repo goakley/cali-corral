@@ -1,0 +1,175 @@
+# CALCRIM No. 1926. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1926"
+title: "Possession of Counterfeit Government, Public, or Corporate Seal (Pen. Code, § 472)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "70cfa3e79a1bb23230caec3b9f746578305d6a2596b49bdb7052db4b7c9bbb00"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: government_public_corporate
+    type: choice
+    options:
+      - { id: o1, label: government }
+      - { id: o2, label: public }
+      - { id: o3, label: corporate }
+    prompt: "Choose one"
+  - id: impression_counterfeit_government_public
+    type: boolean
+    prompt: "Include “or an impression of a counterfeit (government/public/corporate) seal”?"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 472”?"
+  - id: impression_counterfeit_seal
+    type: boolean
+    prompt: "Include “or an impression of a counterfeit seal”?"
+  - id: this_state
+    type: multi
+    options:
+      - { id: o1, label: "this state" }
+      - { id: o2, label: "a legally authorized public officer" }
+      - { id: o3, label: "a court of record" }
+      - { id: o4, label: "a corporation" }
+      - id: o5
+        label: "a public seal legally authorized or recognized by any state, government, or cou…"
+    prompt: "Which apply? (one or more)"
+  - { id: impression_seal, type: boolean, prompt: "Include “or impression of the seal”?" }
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following items: _…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing a counterfeit "
+    - choice: government_public_corporate
+      options: [ [ government ], [ public ], [ corporate ] ]
+    - " seal "
+    - opt:
+        - "or an impression of a counterfeit "
+        - choice: government_public_corporate
+          options: [ [ government ], [ public ], [ corporate ] ]
+        - " seal"
+      if: impression_counterfeit_government_public
+    - " "
+    - { opt: [ "in violation of Penal Code section 472" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed a counterfeit seal "
+          - { opt: [ "or an impression of a counterfeit seal" ], if: impression_counterfeit_seal }
+          - " of "
+          - any: this_state
+            options:
+              - [ "this state", { sep: "," } ]
+              - [ { sep: or }, " a legally authorized public officer", { sep: "," } ]
+              - [ { sep: or }, " a court of record", { sep: "," } ]
+              - [ { sep: or }, " a corporation", { sep: "," } ]
+              - - { sep: or }
+                - " a public seal legally authorized or recognized by any state, government, or country"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that the seal "
+          - { opt: [ "or impression of the seal" ], if: impression_seal }
+          - " was counterfeit"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant willfully concealed the fact that the seal "
+          - { opt: [ "or impression of the seal" ], if: impression_seal }
+          - " was counterfeit"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant possessed the seal "
+          - { opt: [ "or impression of the seal" ], if: impression_seal }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant possessed the following items: "
+        - field: "text.description_each_seal_impression"
+          hint: "insert description of each seal or impression when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant possessed at least one of these items and you all agree on which item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant

@@ -1,0 +1,66 @@
+# CALCRIM No. 1822. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1822"
+title: "Unlawful Taking of Bicycle or Vessel (Pen. Code, § 499b)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "76a89767f387b4d33ef92ad7ae0ae225b08ea0f4c889ba2e91210b394b4f3237"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: bicycle_vessel
+    type: choice
+    options: [ { id: o1, label: bicycle }, { id: o2, label: vessel } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 499b”?"
+  - { id: operate, type: boolean, prompt: "Include “or operate”?" }
+  - id: taking_requires_that_bicycle
+    type: boolean
+    prompt: "Include “A taking requires that the (bicycle/vessel) be moved for any distance…”?"
+  - id: vessel_includes_ships_all
+    type: boolean
+    prompt: "Include “A vessel includes ships of all kinds, steamboats, steamships, canal b…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully taking a "
+    - { choice: bicycle_vessel, options: [ [ bicycle ], [ vessel ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 499b" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this charge, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant took someone else’s "
+          - { choice: bicycle_vessel, options: [ [ bicycle ], [ vessel ] ] }
+          - " without the owner’s consent"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to use "
+          - { opt: [ "or operate" ], if: operate }
+          - " the "
+          - { choice: bicycle_vessel, options: [ [ bicycle ], [ vessel ] ] }
+          - " for any period of time"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { em: taking }
+        - " requires that the "
+        - { choice: bicycle_vessel, options: [ [ bicycle ], [ vessel ] ] }
+        - " be moved for any distance, no matter how slight."
+      if: taking_requires_that_bicycle
+  - - opt:
+        - "A "
+        - { em: vessel }
+        - " includes ships of all kinds, steamboats, steamships, canal boats, barges, sailing vessels, and any structure intended to transport people or merchandise over water."
+      if: vessel_includes_ships_all

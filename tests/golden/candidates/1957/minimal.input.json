@@ -1,0 +1,35 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation_penal_code": false,
+    "else": false,
+    "money": [
+      "o1"
+    ],
+    "money_2": [
+      "o1"
+    ],
+    "other_than_transfer_originated": false,
+    "a_or_an": "o2",
+    "is_access_card": false,
+    "who_has_agreed_with": false,
+    "person": false,
+    "agent_company_person": false,
+    "governmental_agency_corporation_business": "o1",
+    "for_purpose_this_instruction": false,
+    "it_is_not_necessary": false,
+    "if_you_find_defendant": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_e_g_atm": "example description e g atm"
+  }
+}

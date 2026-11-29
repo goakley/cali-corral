@@ -1,0 +1,193 @@
+# CALCRIM No. 1804. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1804"
+title: "Theft by False Pretense (Pen. Code, § 484)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, December 2008, April 2010"
+  body_sha256: "9f9b4eb706cb77df71355ef4804a3409fae4ce5cb25121f49176a4e1ab7d640b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: grand_petty_2
+    type: choice
+    options: [ { id: o1, label: grand }, { id: o2, label: petty } ]
+    prompt: "Choose one"
+  - { id: grand_petty, type: boolean, prompt: "Include “grand/petty”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 484”?"
+  - { id: owner_agent, type: boolean, prompt: "Include “or the owner’s agent”?" }
+  - { id: another_person, type: boolean, prompt: "Include “or another person”?" }
+  - id: element_a
+    type: boolean
+    prompt: "Include element A (“The false pretense was accompanied by either a false…”)?"
+  - id: element_b
+    type: boolean
+    prompt: "Include element (A/B) (“There was a note or memorandum of the pretense si…”)?"
+  - id: element_b_2
+    type: boolean
+    prompt: "Include element (A/B/C) (“Testimony from two witnesses or testimony from a…”)?"
+  - id: property_includes_money_labor
+    type: boolean
+    prompt: "Include “Property includes money, labor, and real or personal property.”?"
+  - { id: one_more, type: boolean, prompt: "Include “one or more of”?" }
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Gives information he or she knows is false”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“Makes a misrepresentation recklessly without info…”)?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“Does not give information when he or she has an o…”)?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“Makes a promise not intending to do what he or sh…”)?"
+  - id: someone_makes_false_pretense
+    type: boolean
+    prompt: "Give the paragraph beginning “Someone makes a false pretense if, intending to deceive, he…”?"
+  - id: proof_that_representation_pretense
+    type: boolean
+    prompt: "Include “Proof that the representation or pretense was false is not enough by…”?"
+  - id: proof_that_defendant_did
+    type: boolean
+    prompt: "Include “Proof that the defendant did not perform as promised is not enough by…”?"
+  - id: false_token_is_document
+    type: boolean
+    prompt: "Include “A false token is a document or object that is not authentic, but appe…”?"
+  - id: for_petty_theft_property
+    type: boolean
+    prompt: "Include “For petty theft, the property taken can be of any value, no matter ho…”?"
+  - { id: owner_agent_2, type: boolean, prompt: "Include “or an owner’s agent”?" }
+  - { id: agent, type: boolean, prompt: "Include “or agent”?" }
+  - id: if_owner_agent_gives
+    type: boolean
+    prompt: "Include “If the owner [or agent] gives up property some time after the pretens…”?"
+  - id: owner_owner_agent_relies
+    type: boolean
+    prompt: "Include “An owner [or an owner’s agent] relies on false pretense, if the false…”?"
+  - id: agent_is_someone_whom
+    type: boolean
+    prompt: "Include “An agent is someone to whom the owner has given complete or partial a…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - opt: [ { choice: grand_petty_2, options: [ [ grand ], [ petty ] ], bare: true } ]
+      if: grand_petty
+    - " theft by false pretense "
+    - { opt: [ "in violation of Penal Code section 484" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant knowingly and intentionally deceived a property owner "
+          - { opt: [ "or the owner’s agent" ], if: owner_agent }
+          - " by false or fraudulent representation or pretense"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant did so intending to persuade the owner "
+          - { opt: [ "or the owner’s agent" ], if: owner_agent }
+          - " to let the defendant "
+          - { opt: [ "or another person" ], if: another_person }
+          - " take possession and ownership of the property"
+        end: ";"
+      - n: "3"
+        text:
+          - "The owner "
+          - { opt: [ "or the owner’s agent" ], if: owner_agent }
+          - " let the defendant "
+          - { opt: [ "or another person" ], if: another_person }
+          - " take possession and ownership of the property because the owner "
+          - { opt: [ "or the owner’s agent" ], if: owner_agent }
+          - " relied on the representation or pretense"
+        end: "."
+        and: "AND"
+  - - "You may not find the defendant guilty of this crime unless the People have proved that:"
+  - elements:
+      - n: "A"
+        text: [ "The false pretense was accompanied by either a false writing or false token" ]
+        end: "(;/.)"
+        if: element_a
+      - n: "(A/B)"
+        text: [ "There was a note or memorandum of the pretense signed or handwritten by the defendant" ]
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_b
+        andOutside: true
+      - n: "(A/B/C)"
+        text:
+          - "Testimony from two witnesses or testimony from a single witness along with other evidence supports the conclusion that the defendant made the pretense"
+        end: "."
+        and: "[OR]"
+        if: element_b_2
+        andOutside: true
+    style: upper
+  - - opt: [ { em: "Property" }, " includes money, labor, and real or personal property." ]
+      if: property_includes_money_labor
+  - - "A "
+    - { em: "false pretense" }
+    - " is any act, word, symbol, or token the purpose of which is to deceive."
+  - opt:
+      - - "Someone makes a false pretense if, intending to deceive, he or she does "
+        - { opt: [ "one or more of" ], if: one_more }
+        - " the following:"
+      - elements:
+          - n: "1"
+            text: [ "Gives information he or she knows is false" ]
+            end: "(./;)"
+            if: element_1
+          - n: "2"
+            text:
+              - "Makes a misrepresentation recklessly without information that justifies a reasonable belief in its truth"
+            end: "(./;)"
+            and: "OR"
+            if: element_2
+          - n: "3"
+            text: [ "Does not give information when he or she has an obligation to do so" ]
+            end: "(./;)"
+            and: "OR"
+            if: element_3
+          - n: "4"
+            text: [ "Makes a promise not intending to do what he or she promises" ]
+            end: "."
+            and: "OR"
+            if: element_4
+    if: someone_makes_false_pretense
+  - - opt:
+        - "Proof that the representation or pretense was false is not enough by itself to prove that the defendant intended to deceive."
+      if: proof_that_representation_pretense
+  - - opt:
+        - "Proof that the defendant did not perform as promised is not enough by itself to prove that the defendant did not intend to perform as promised."
+      if: proof_that_defendant_did
+  - - opt:
+        - "A false token is a document or object that is not authentic, but appears to be, and is used to deceive."
+      if: false_token_is_document
+  - - opt: [ "For petty theft, the property taken can be of any value, no matter how slight." ]
+      if: for_petty_theft_property
+  - - opt:
+        - "An owner "
+        - { opt: [ "or an owner’s agent" ], if: owner_agent_2 }
+        - " relies on false pretense, if the falsehood is an important part of the reason the owner "
+        - { opt: [ "or agent" ], if: agent }
+        - " decides to give up the property. The false pretense must be an important factor, but it does not have to be the only factor the owner "
+        - { opt: [ "or agent" ], if: agent }
+        - " considers in making the decision. "
+        - opt:
+            - "If the owner "
+            - { opt: [ "or agent" ], if: agent }
+            - " gives up property some time after the pretense is made, the owner "
+            - { opt: [ "or agent" ], if: agent }
+            - " must do so because he or she relies on the pretense."
+          if: if_owner_agent_gives
+      if: owner_owner_agent_relies
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is someone to whom the owner has given complete or partial authority and control over the owner’s property."
+      if: agent_is_someone_whom

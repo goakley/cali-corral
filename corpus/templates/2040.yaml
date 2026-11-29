@@ -1,0 +1,93 @@
+# CALCRIM No. 2040. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2040"
+title: "Unauthorized Use of Personal Identifying Information (Pen. Code, § 530.5(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, August 2009, April 2010, August 2012, August 2013, September 2022"
+  body_sha256: "97ff09e8539321cedea141c91c1d6d6bc949d79a5a7c310ca97c41799a2b38b9"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The list in the definition of unlawful purpose prints a stray “)” after “medical information” (“…[or] medical information)/[or] ______ <insert other unlawful purpose>)”), which closes the list before its last alternative. Read as one list; the stray parenthesis is not shown."
+    evidence: "calcrim-2026, PDF p. 1467, line 26 (“medical information)/ [or] <insert other unlawful purpose>)”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 530.5(a)”?"
+  - id: as_used_here_person
+    type: boolean
+    prompt: "Include “As used here, person means a human being, whether living or dead, or…”?"
+  - id: obtaining
+    type: multi
+    options: [ { id: o1, label: obtaining }, { id: o2, label: "attempting to obtain" } ]
+    prompt: "Which apply? (one or more)"
+  - id: credit
+    type: multi
+    options:
+      - { id: o1, label: credit }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "real property" }
+      - { id: o5, label: "medical information" }
+      - { id: o6, label: "___" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with the unauthorized use of someone else’s personal identifying information "
+    - opt: [ "in violation of Penal Code section 530.5", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant willfully obtained someone else’s personal identifying information" ]
+        end: ";"
+      - n: "2"
+        text: [ "The defendant willfully used that information for an unlawful purpose" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant used the information without the consent of the person whose identifying information "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " using"
+        end: "."
+        and: "AND"
+  - - { em: "Personal identifying information" }
+    - " means "
+    - field: "text.relevant_items_from_pen"
+      hint: "insert relevant items from Pen. Code, § 530.55(b)"
+    - " or an equivalent form of identification."
+  - - opt:
+        - "As used here, "
+        - { em: person }
+        - " means a human being, whether living or dead, or a firm, association, organization, partnership, business trust, company, corporation, limited liability company, or public entity, or any other legal entity."
+      if: as_used_here_person
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "An "
+    - { em: "unlawful purpose" }
+    - " includes unlawfully "
+    - { any: obtaining, options: [ [ obtaining ], [ { sep: or }, " attempting to obtain" ] ] }
+    - " "
+    - any: credit
+      options:
+        - [ credit, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " real property", { sep: "," } ]
+        - [ { sep: or }, " medical information", { erratum: e1, printed: ")" } ]
+        - - { sep: or }
+          - " "
+          - { field: "text.other_unlawful_purpose", hint: "insert other unlawful purpose" }
+    - " without the consent of the other person."
+  - - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."

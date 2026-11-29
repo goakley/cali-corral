@@ -1,0 +1,190 @@
+# CALCRIM No. 1801. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1801"
+title: "Grand and Petty Theft (Pen. Code, §§ 486, 487–488, 490.2, 490.3, 491)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, August 2015, April 2020, September 2023, October 2025"
+  body_sha256: "a0884eb8ef25dc881b1da753f3ddbbef9d7e1486647b0e4dd65cf90b78cbc88f"
+review: "machine-checked"
+questions:
+  - id: and_or_or
+    type: choice
+    options: [ { id: o1, label: and }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+  - id: property_services
+    type: choice
+    options: [ { id: o1, label: property }, { id: o2, label: "[(and/or)] services" } ]
+    prompt: "Choose one"
+  - id: defendant_committed_petty_theft
+    type: boolean
+    prompt: "Include “The defendant committed petty theft if (he/she) stole (property/[(and…”?"
+  - id: defendant_committed_grand_theft
+    type: boolean
+    prompt: "Include “The defendant committed grand theft if the value of the (property/[(a…”?"
+  - id: property
+    type: multi
+    options: [ { id: o1, label: property }, { id: o2, label: merchandise } ]
+    prompt: "Which apply? (one or more)"
+  - id: referenced_in_count
+    type: boolean
+    prompt: "Include “referenced in Count ___”?"
+  - id: defendant_committed_grand_theft_2
+    type: boolean
+    prompt: "Include “The defendant committed grand theft if the sum of the value of all (p…”?"
+  - id: theft_property_from_person
+    type: boolean
+    prompt: "Include “Theft of property from the person is grand theft if the value of the…”?"
+  - id: automobile_horse
+    type: choice
+    options:
+      - { id: o1, label: "an automobile" }
+      - { id: o2, label: "a horse" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: theft_automobile_horse_is
+    type: boolean
+    prompt: "Include “Theft of (an automobile/a horse/___) is grand theft if the value of t…”?"
+  - id: theft_firearm_is_grand
+    type: boolean
+    prompt: "Include “Theft of a firearm is grand theft.”?"
+  - id: fruit_nuts
+    type: choice
+    options: [ { id: o1, label: fruit }, { id: o2, label: nuts }, { id: o3, label: "___" } ]
+    prompt: "Choose one"
+  - id: theft_fruit_nuts_worth
+    type: boolean
+    prompt: "Include “Theft of (fruit/nuts/___) worth more than $950 is grand theft.”?"
+  - id: fish_shellfish_aquacultural_products
+    type: choice
+    options:
+      - { id: o1, label: fish }
+      - { id: o2, label: shellfish }
+      - { id: o3, label: "aquacultural products" }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: it_they
+    type: choice
+    options: [ { id: o1, label: it }, { id: o2, label: they } ]
+    prompt: "Choose one"
+  - id: commercial_fishery_research_operation
+    type: choice
+    options: [ { id: o1, label: "commercial fishery" }, { id: o2, label: "research operation" } ]
+    prompt: "Choose one"
+  - id: theft_fish_shellfish_aquacultural
+    type: boolean
+    prompt: "Include “Theft of (fish/shellfish/aquacultural products/___) worth more than $…”?"
+  - id: value_may_be_established
+    type: boolean
+    prompt: "Include “The value of ___may be established by evidence proving that on the da…”?"
+  - id: market_value_property_market
+    type: choice
+    options:
+      - { id: o1, label: "market value of the property" }
+      - { id: o2, label: "market wage for the services performed" }
+    prompt: "Choose one"
+  - id: value_property_services_is
+    type: boolean
+    prompt: "Include “The value of (property/services) is the fair (market value of the pro…”?"
+  - id: fair_market_value_is
+    type: boolean
+    prompt: "Include “Fair market value is the highest price the property would reasonably…”?"
+  - id: fair_market_value_is_2
+    type: boolean
+    prompt: "Include “Fair market value is the price a reasonable buyer and seller would ag…”?"
+body:
+  - - "If you conclude that the defendant committed a theft, you must decide whether the crime was grand theft or petty theft."
+  - - opt:
+        - "The defendant committed petty theft if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " stole "
+        - choice: property_services
+          options:
+            - [ property ]
+            - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " services" ]
+        - " worth $950 or less."
+      if: defendant_committed_petty_theft
+  - - opt:
+        - "The defendant committed grand theft if the value of the "
+        - choice: property_services
+          options:
+            - [ property ]
+            - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " services" ]
+        - " is more than $950."
+      if: defendant_committed_grand_theft
+  - - opt:
+        - "The defendant committed grand theft if the sum of the value of all "
+        - { any: property, options: [ [ property ], [ { sep: or }, " merchandise" ] ] }
+        - " "
+        - { opt: [ "referenced in Count ", { field: count } ], if: referenced_in_count }
+        - " is more than $950."
+      if: defendant_committed_grand_theft_2
+  - - opt:
+        - "Theft of property from the person is grand theft if the value of the property is more than $950. Theft is "
+        - { em: "from the person" }
+        - " if the property taken was in the clothing of, on the body of, or in a container held or carried by, that person."
+      if: theft_property_from_person
+  - - opt:
+        - "Theft of "
+        - choice: automobile_horse
+          options:
+            - [ "an automobile" ]
+            - [ "a horse" ]
+            - [ { field: "text.other_item_listed_in", hint: "insert other item listed in statute" } ]
+        - " is grand theft if the value of the property is more than $950."
+      if: theft_automobile_horse_is
+  - [ { opt: [ "Theft of a firearm is grand theft." ], if: theft_firearm_is_grand } ]
+  - - opt:
+        - "Theft of "
+        - choice: fruit_nuts
+          options:
+            - [ fruit ]
+            - [ nuts ]
+            - [ { field: "text.other_item_listed_in", hint: "insert other item listed in statute" } ]
+        - " worth more than $950 is grand theft."
+      if: theft_fruit_nuts_worth
+  - - opt:
+        - "Theft of "
+        - choice: fish_shellfish_aquacultural_products
+          options:
+            - [ fish ]
+            - [ shellfish ]
+            - [ "aquacultural products" ]
+            - [ { field: "text.other_item_listed_in", hint: "insert other item listed in statute" } ]
+        - " worth more than $950 is grand theft if "
+        - { choice: it_they, options: [ [ it ], [ they ] ] }
+        - " "
+        - { when: [ "it_they=o1", "it_they=o2" ], options: [ is, are ] }
+        - " taken from a "
+        - choice: commercial_fishery_research_operation
+          options: [ [ "commercial fishery" ], [ "research operation" ] ]
+        - "."
+      if: theft_fish_shellfish_aquacultural
+  - - opt:
+        - "The value of "
+        - field: "text.relevant_item_enumerated_in"
+          hint: "insert relevant item enumerated in Pen. Code, § 487(b)(1)(B)"
+        - "may be established by evidence proving that on the day of the theft, the same items of the same variety and weight as those stolen had a wholesale value of more than $950."
+      if: value_may_be_established
+  - - opt:
+        - "The value of "
+        - { choice: property_services, options: [ [ property ], [ services ] ] }
+        - " is the fair "
+        - choice: market_value_property_market
+          options: [ [ "market value of the property" ], [ "market wage for the services performed" ] ]
+        - "."
+      if: value_property_services_is
+  - { note: "Fair Market Value—Generally" }
+  - - opt:
+        - { em: "Fair market value" }
+        - " is the highest price the property would reasonably have been sold for in the open market at the time of, and in the general location of, the theft."
+      if: fair_market_value_is
+  - { note: "Fair Market Value—Urgent Sale" }
+  - - opt:
+        - { em: "Fair market value" }
+        - " is the price a reasonable buyer and seller would agree on if the buyer wanted to buy the property and the seller wanted to sell it, but neither was under an urgent need to buy or sell."
+      if: fair_market_value_is_2
+  - - "The People have the burden of proving beyond a reasonable doubt that the theft was grand theft rather than a lesser crime. If the People have not met this burden, you must find the defendant not guilty of grand theft."

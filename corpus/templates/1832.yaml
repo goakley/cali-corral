@@ -1,0 +1,205 @@
+# CALCRIM No. 1832. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1832"
+title: "Extortion of Signature (Pen. Code, § 522)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "db83b282a58e7d413c447686556912c5486ce72f0f5cf95dfd90f09e4d93f52a"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The comma closing “[, or that person’s relative or family member,]” is printed for the optional “[or to expose or connect …]” that follows it. When that phrase is left out, the comma meets the element's “;” (“…family member,;”). Reproduced as printed; rule 10 covers only a following comma (see QUESTIONS.md Q7)."
+    evidence: "calcrim-2026, PDF p. 1296, line 15 (“person[, or that person’s relative or family member,] [or to”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 522”?"
+  - id: threatened_unlawfully_injure
+    type: multi
+    options:
+      - { id: o1, label: "threatened to unlawfully injure" }
+      - { id: o2, label: "used force against" }
+    prompt: "Which apply? (one or more)"
+  - id: another_person_someone
+    type: multi
+    options:
+      - { id: o1, label: "another person or someone else" }
+      - { id: o2, label: "the property of another person or someone else" }
+    prompt: "Which apply? (one or more)"
+  - id: that_person_relative_family
+    type: boolean
+    prompt: "Include “, or that person’s relative or family member,”?"
+  - id: him_her_any_them
+    type: choice
+    options: [ { id: o1, label: him }, { id: o2, label: her }, { id: o3, label: "any of them" } ]
+    prompt: "Choose one"
+  - id: disgrace
+    type: multi
+    options:
+      - { id: o1, label: disgrace }
+      - { id: o2, label: crime }
+      - { id: o3, label: deformity }
+    prompt: "Which apply? (one or more)"
+  - id: expose_connect_him_her
+    type: boolean
+    prompt: "Include “or to expose or connect (him/her/any of them) with a (disgrace[,]/[or…”?"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—threatened to injure or used force" }
+      - { id: o2, label: "1B—threatened to accuse of crime" }
+      - { id: o3, label: "1C—threatened to expose secret" }
+    prompt: "Which alternative for element 1?"
+  - id: making_threat
+    type: multi
+    options: [ { id: o1, label: "making the threat" }, { id: o2, label: "using force" } ]
+    prompt: "Which apply? (one or more)"
+  - id: fear
+    type: multi
+    options: [ { id: o1, label: fear }, { id: o2, label: force } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: document_check
+    type: choice
+    options: [ { id: o1, label: document }, { id: o2, label: check }, { id: o3, label: "___" } ]
+    prompt: "Choose one"
+  - id: debt_demand_charge_right
+    type: choice
+    options:
+      - { id: o1, label: debt }
+      - { id: o2, label: demand }
+      - { id: o3, label: charge }
+      - { id: o4, label: "right of legal action" }
+    prompt: "Choose one"
+  - id: threat
+    type: multi
+    options: [ { id: o1, label: threat }, { id: o2, label: "use of force" } ]
+    prompt: "Which apply? (one or more)"
+  - id: threatening_do_something_that
+    type: boolean
+    prompt: "Include “Threatening to do something that a person has a legal right to do is…”?"
+  - id: fear_caused_by_threat
+    type: boolean
+    prompt: "Include “The fear caused by the threat must be the controlling reason that the…”?"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: secret_is_fact_that
+    type: boolean
+    prompt: "Give the paragraph beginning “A secret is a fact that:”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with obtaining a signature by extortion "
+    - { opt: [ "in violation of Penal Code section 522" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—threatened to injure or used force"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - any: threatened_unlawfully_injure
+                    options: [ [ "threatened to unlawfully injure" ], [ { sep: or }, " used force against" ] ]
+                  - " "
+                  - any: another_person_someone
+                    options:
+                      - [ "another person or someone else" ]
+                      - [ { sep: or }, " the property of another person or someone else" ]
+                end: ";"
+          - note: "Alternative 1B—threatened to accuse of crime"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant threatened to accuse another person"
+                  - opt: [ ", or that person’s relative or family member," ]
+                    if: that_person_relative_family
+                  - " of a crime"
+                end: ";"
+          - note: "Alternative 1C—threatened to expose secret"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant threatened to expose a secret about another person"
+                  - opt: [ ", or that person’s relative or family member,", { erratum: e1 } ]
+                    if: that_person_relative_family
+                  - " "
+                  - opt:
+                      - "or to expose or connect "
+                      - choice: him_her_any_them
+                        options: [ [ him ], [ her ], [ "any of them" ] ]
+                      - " with a "
+                      - any: disgrace
+                        options: [ [ disgrace, { sep: "," } ], [ { sep: or }, " crime", { sep: "," } ], [ { sep: or }, " deformity" ] ]
+                    if: expose_connect_him_her
+                end: ";"
+      - n: "2"
+        text:
+          - "When "
+          - { any: making_threat, options: [ [ "making the threat" ], [ { sep: or }, " using force" ] ] }
+          - ", the defendant intended to use that "
+          - { any: fear, options: [ [ fear ], [ { sep: or }, " force" ] ] }
+          - " to obtain the other person’s signature on "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: document_check
+            options:
+              - [ document ]
+              - [ check ]
+              - - { field: "text.specify_other_paper_instrument", hint: "specify other paper or instrument" }
+          - " that, if voluntarily signed, would transfer property or create a "
+          - choice: debt_demand_charge_right
+            options: [ [ debt ], [ demand ], [ charge ], [ "right of legal action" ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "As a result of the "
+          - { any: threat, options: [ [ threat ], [ { sep: or }, " use of force" ] ] }
+          - ", the other person signed the "
+          - choice: document_check
+            options:
+              - [ document ]
+              - [ check ]
+              - - { field: "text.specify_other_paper_instrument", hint: "specify other paper or instrument" }
+        end: "."
+        and: "AND"
+  - - opt:
+        - "Threatening to do something that a person has a legal right to do is not a threat to commit an unlawful injury."
+      if: threatening_do_something_that
+  - - opt:
+        - "The fear caused by the threat must be the controlling reason that the other person signed the document. If the person signed the document because of some other controlling reason, the defendant is not guilty of extortion."
+      if: fear_caused_by_threat
+  - opt:
+      - [ "A ", { em: secret }, " is a fact that:" ]
+      - elements:
+          - n: "1"
+            text:
+              - "Is unknown to the general public or to someone who might be interested in knowing the fact"
+            end: ";"
+          - n: "2"
+            text:
+              - "Harms the threatened person’s reputation or other interest so greatly that he or she would be likely to sign "
+              - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+              - " "
+              - choice: document_check
+                options:
+                  - [ document ]
+                  - [ check ]
+                  - - { field: "text.specify_other_paper_instrument", hint: "specify other paper or instrument" }
+              - " to prevent the fact from being revealed"
+            end: "."
+            and: "AND"
+    if: secret_is_fact_that

@@ -1,0 +1,68 @@
+{
+  "answers": {
+    "in_count": true,
+    "access_card": [
+      "o2"
+    ],
+    "been": true,
+    "altered": [
+      "o2",
+      "o4",
+      "o6"
+    ],
+    "in_violation_penal_code": true,
+    "access_card_2": [
+      "o2"
+    ],
+    "card": [
+      "o1"
+    ],
+    "money": [
+      "o2",
+      "o4"
+    ],
+    "other_than_transfer_originated": true,
+    "a_or_an": "o2",
+    "is_access_card": true,
+    "expired_access_card_is": false,
+    "revoked_access_card_is": true,
+    "who_has_agreed_with": false,
+    "cardholder_is_anyone_who": true,
+    "person": false,
+    "agent_company_person": true,
+    "card_issuer_is_company": false,
+    "else": true,
+    "money_2": [
+      "o2",
+      "o4"
+    ],
+    "governmental_agency_corporation_business": "o1",
+    "for_purpose_this_instruction": false,
+    "it_is_not_necessary": true,
+    "person_alters_access_card": false,
+    "access_cards": [
+      "o1"
+    ],
+    "cards": [
+      "o2"
+    ],
+    "card_2": [
+      "o1"
+    ],
+    "people_allege_that_defendant": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_e_g_atm": "example description e g atm",
+    "description_each_card_when": "example description each card when",
+    "other_description_card_obtained": "example other description card obtained"
+  }
+}

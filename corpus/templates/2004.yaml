@@ -1,0 +1,144 @@
+# CALCRIM No. 2004. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2004"
+title: "Insurance Fraud: Destruction of Insured Property (Pen. Code, § 548(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "25d4cc6532e9a541086646a98f0c02a52bf81e0198dcd07d18d36152cdef97ec"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: injuring
+    type: multi
+    options:
+      - { id: o1, label: injuring }
+      - { id: o2, label: destroying }
+      - { id: o3, label: hiding }
+      - { id: o4, label: abandoning }
+      - { id: o5, label: "disposing of" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 548(a)”?"
+  - id: injured
+    type: multi
+    options:
+      - { id: o1, label: injured }
+      - { id: o2, label: destroyed }
+      - { id: o3, label: hid }
+      - { id: o4, label: abandoned }
+      - { id: o5, label: "disposed of" }
+    prompt: "Which apply? (one or more)"
+  - id: theft
+    type: multi
+    options:
+      - { id: o1, label: theft }
+      - { id: o2, label: embezzlement }
+      - { id: o3, label: "any casualty other than fire" }
+    prompt: "Which apply? (one or more)"
+  - id: defraud
+    type: multi
+    options: [ { id: o1, label: defraud }, { id: o2, label: prejudice } ]
+    prompt: "Which apply? (one or more)"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: it_does_not_matter
+    type: boolean
+    prompt: "Include “It does not matter whether the defendant or someone else owned or pos…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: injuring
+      options:
+        - [ injuring, { sep: "," } ]
+        - [ { sep: or }, " destroying", { sep: "," } ]
+        - [ { sep: or }, " hiding", { sep: "," } ]
+        - [ { sep: or }, " abandoning", { sep: "," } ]
+        - [ { sep: or }, " disposing of" ]
+    - " insured property with intent to defraud "
+    - opt: [ "in violation of Penal Code section 548", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: injured
+            options:
+              - [ injured, { sep: "," } ]
+              - [ { sep: or }, " destroyed", { sep: "," } ]
+              - [ { sep: or }, " hid", { sep: "," } ]
+              - [ { sep: or }, " abandoned", { sep: "," } ]
+              - [ { sep: or }, " disposed of" ]
+          - " property that was insured against loss or damage from "
+          - any: theft
+            options:
+              - [ theft, { sep: "," } ]
+              - [ { sep: or }, " embezzlement", { sep: "," } ]
+              - [ { sep: or }, " any casualty other than fire" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did that act, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - { any: defraud, options: [ [ defraud ], [ { sep: or }, " prejudice" ] ] }
+          - " the insurer"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt:
+        - "It does not matter whether the defendant or someone else owned or possessed the property."
+      if: it_does_not_matter

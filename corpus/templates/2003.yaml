@@ -1,0 +1,30 @@
+# CALCRIM No. 2003. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2003"
+title: "Insurance Fraud: Health-Care Claims—Total Value (Pen. Code, § 550(c)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "12f69a0fa8bff18a4c75452fae97eecda190becaaa11b2a4fb66a320484f3650"
+review: "machine-checked"
+questions:
+  - id: claim_s_involved
+    type: multi
+    options: [ { id: o1, label: "claim[s] involved" }, { id: o2, label: "amount at issue" } ]
+    prompt: "Which apply? (one or more)"
+  - id: within_period_12_consecutive
+    type: boolean
+    prompt: "Include “within a period of 12 consecutive months”?"
+  - { id: claim_plural, type: boolean, prompt: "Include the “s” in “claim[s]”?" }
+body:
+  - - "If you find the defendant guilty of insurance fraud in connection with health-care claims, you must then decide whether the People have proved that the total value of the "
+    - any: claim_s_involved
+      options:
+        - [ claim, { opt: [ s ], if: claim_plural }, " involved" ]
+        - [ { sep: or }, " amount at issue" ]
+    - " was more than $950 "
+    - { opt: [ "within a period of 12 consecutive months" ], if: within_period_12_consecutive }
+    - "."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

@@ -1,0 +1,253 @@
+# CALCRIM No. 1930. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1930"
+title: "Possession of Forged Document (Pen. Code, § 475(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2019, October 2021"
+  body_sha256: "d03f978bc746d6e19434c8a267f5ed0019f15da0c9f152a65a9c5af05415115c"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The sentencing-factor paragraph opens with “[If you find the defendant guilty…” but has no closing bracket. Read as closing at the end of the paragraph."
+    evidence: "calcrim-2026, PDF p. 1393, lines 2–7 (ends “…you must find this allegation has not been proved.” with no “]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: possessing
+    type: multi
+    options: [ { id: o1, label: possessing }, { id: o2, label: receiving } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: forged
+    type: multi
+    options:
+      - { id: o1, label: forged }
+      - { id: o2, label: altered }
+      - { id: o3, label: counterfeit }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 475(a)”?"
+  - id: possessed
+    type: multi
+    options: [ { id: o1, label: possessed }, { id: o2, label: received } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: document
+    type: multi
+    options: [ { id: o1, label: document }, { id: o2, label: "completed ___" } ]
+    prompt: "Which apply? (one or more)"
+  - id: pass
+    type: multi
+    options:
+      - { id: o1, label: pass }
+      - { id: o2, label: use }
+      - { id: o3, label: "aid the passage or use of" }
+    prompt: "Which apply? (one or more)"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: passes
+    type: multi
+    options: [ { id: o1, label: passes }, { id: o2, label: uses } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_alters_document_if
+    type: boolean
+    prompt: "Include “A person alters a document if he or she adds to, erases, or changes a…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following document…”?"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: check_bond_bank_bill
+    type: choice
+    options:
+      - { id: o1, label: check }
+      - { id: o2, label: bond }
+      - { id: o3, label: "bank bill" }
+      - { id: o4, label: note }
+      - { id: o5, label: "cashier’s check" }
+      - { id: o6, label: "traveler’s check" }
+      - { id: o7, label: "money order" }
+    prompt: "Choose one"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of (possessing/[or] receiving) (a/an…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: possessing, options: [ [ possessing ], [ { sep: or }, " receiving" ] ] }
+    - " "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - any: forged
+      options:
+        - [ forged, { sep: "," } ]
+        - [ { sep: or }, " altered", { sep: "," } ]
+        - [ { sep: or }, " counterfeit" ]
+    - " document "
+    - opt: [ "in violation of Penal Code section 475", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: possessed, options: [ [ possessed ], [ { sep: or }, " received" ] ] }
+          - " "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: forged
+            options:
+              - [ forged, { sep: "," } ]
+              - [ { sep: or }, " altered", { sep: "," } ]
+              - [ { sep: or }, " counterfeit" ]
+          - " "
+          - any: document
+            options:
+              - [ document ]
+              - - { sep: or }
+                - " completed "
+                - field: "text.type_s_document_s"
+                  hint: "insert type[s] of document[s] from Pen. Code, § 470(d)"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that the document was "
+          - any: forged
+            options:
+              - [ forged, { sep: "," } ]
+              - [ { sep: or }, " altered", { sep: "," } ]
+              - [ { sep: or }, " counterfeit" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant intended to "
+          - any: pass
+            options:
+              - [ pass, { sep: "," } ]
+              - [ { sep: or }, " use", { sep: "," } ]
+              - [ { sep: or }, " aid the passage or use of" ]
+          - " the document as genuine"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant "
+          - { any: possessed, options: [ [ possessed ], [ { sep: or }, " received" ] ] }
+          - " the document, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - "A person "
+    - { any: passes, options: [ [ { em: passes } ], [ { sep: or }, " ", { em: uses } ] ] }
+    - " a document if he or she represents to someone that the document is genuine. The representation may be made by words or conduct and may be either direct or indirect."
+  - - opt:
+        - "A person "
+        - { em: alters }
+        - " a document if he or she adds to, erases, or changes a part of the document that affects a legal, financial, or property right."
+      if: person_alters_document_if
+  - - opt:
+        - "The People allege that the defendant possessed the following documents: "
+        - field: "text.description_each_document_when"
+          hint: "insert description of each document when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant possessed at least one of these documents and you all agree on which document "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant
+  - { note: "Sentencing factor for instruments specified in Penal Code section 473(b)" }
+  - - opt:
+        - "If you find the defendant guilty of "
+        - { any: possessing, options: [ [ possessing ], [ { sep: or }, " receiving" ] ] }
+        - " "
+        - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+        - " "
+        - any: forged
+          options:
+            - [ forged, { sep: "," } ]
+            - [ { sep: or }, " altered", { sep: "," } ]
+            - [ { sep: or }, " counterfeit" ]
+        - " document, you must then decide whether the value of the "
+        - choice: check_bond_bank_bill
+          options:
+            - [ check ]
+            - [ bond ]
+            - [ "bank bill" ]
+            - [ note ]
+            - [ "cashier’s check" ]
+            - [ "traveler’s check" ]
+            - [ "money order" ]
+        - " was more than $950. If you have a reasonable doubt whether the value of the "
+        - choice: check_bond_bank_bill
+          options:
+            - [ check ]
+            - [ bond ]
+            - [ "bank bill" ]
+            - [ note ]
+            - [ "cashier’s check" ]
+            - [ "traveler’s check" ]
+            - [ "money order" ]
+        - " has a value of more than $950, you must find this allegation has not been proved."
+      if: if_you_find_defendant
+      unclosed: e1

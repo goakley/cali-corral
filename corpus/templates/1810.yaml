@@ -1,0 +1,120 @@
+# CALCRIM No. 1810. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1810"
+title: "Diversion of Construction Funds (Pen. Code, § 484b)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2025"
+  body_sha256: "902f8959514522ef5b17ed3b9fc4fed8731332666f70c452ae7933fddc6409d7"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Element 4's alternatives “(to complete the improvements … /[or] to pay for the …” have no closing parenthesis; it is read as closing before “(;/.)”."
+    evidence: "calcrim-2026, PDF p. 1276, lines 17–20 (“…for which the money was provided(;/.)]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 484b”?"
+  - { id: construction, type: boolean, prompt: "Include “construction”?" }
+  - id: services
+    type: multi
+    options:
+      - { id: o1, label: services }
+      - { id: o2, label: labor }
+      - { id: o3, label: materials }
+      - { id: o4, label: equipment }
+    prompt: "Which apply? (one or more)"
+  - { id: either, type: boolean, prompt: "Include “either”?" }
+  - id: complete_improvements_for
+    type: multi
+    options:
+      - { id: o1, label: "to complete the improvements for which the money was provided" }
+      - id: o2
+        label: "to pay for the [construction] (services[,]/[or] labor[,]/[or] materials[,]/[or]…"
+    prompt: "Which apply? (one or more)"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The wrongful diversion caused the failure (to com…”)?"
+  - id: element_4_2
+    type: boolean
+    prompt: "Include element (4/5) (“The amount of money diverted was greater than $23…”)?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with diversion of construction funds "
+    - { opt: [ "in violation of Penal Code section 484b" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant received money for the purpose of obtaining or paying for "
+          - { opt: [ construction ], if: construction }
+          - " "
+          - any: services
+            options:
+              - [ services, { sep: "," } ]
+              - [ { sep: or }, " labor", { sep: "," } ]
+              - [ { sep: or }, " materials", { sep: "," } ]
+              - [ { sep: or }, " equipment" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant willfully failed "
+          - { opt: [ either ], if: either }
+          - " "
+          - any: complete_improvements_for
+            options:
+              - [ "to complete the improvements for which the money was provided" ]
+              - - { sep: or }
+                - " to pay for the "
+                - { opt: [ construction ], if: construction }
+                - " "
+                - any: services
+                  options:
+                    - [ services, { sep: "," } ]
+                    - [ { sep: or }, " labor", { sep: "," } ]
+                    - [ { sep: or }, " materials", { sep: "," } ]
+                    - [ { sep: or }, " equipment" ]
+                - " for which the money was provided"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant wrongfully diverted this money for a use other than one for which the money was received"
+        end: "(;/.)"
+        and: "[AND]"
+      - n: "4"
+        text:
+          - "The wrongful diversion caused the failure "
+          - any: complete_improvements_for
+            unclosed: e1
+            options:
+              - [ "to complete the improvements for which the money was provided" ]
+              - - { sep: or }
+                - " to pay for the "
+                - { opt: [ construction ], if: construction }
+                - " "
+                - any: services
+                  options:
+                    - [ services, { sep: "," } ]
+                    - [ { sep: or }, " labor", { sep: "," } ]
+                    - [ { sep: or }, " materials", { sep: "," } ]
+                    - [ { sep: or }, " equipment" ]
+                - " for which the money was provided"
+        end: "(;/.)"
+        and: "[AND]"
+        if: element_4
+        andOutside: true
+      - n: "(4/5)"
+        text: [ "The amount of money diverted was greater than $2350" ]
+        end: "."
+        and: "AND"
+        if: element_4_2
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."

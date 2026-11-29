@@ -1,0 +1,137 @@
+# CALCRIM No. 2001. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2001"
+title: "Insurance Fraud: Multiple Claims (Pen. Code, § 550(a)(2) & (8))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "808dac7ff879f5945b0c318fbce6496dfe3736e704f037ddee890d23dd60ed5f"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 550(a)”?"
+  - id: loss
+    type: multi
+    options: [ { id: o1, label: loss }, { id: o2, label: injury } ]
+    prompt: "Which apply? (one or more)"
+  - id: same_loss_injury_payment
+    type: choice
+    options:
+      - { id: o1, label: "the same (loss/[or] injury)" }
+      - { id: o2, label: "payment of the same health-care benefit" }
+    prompt: "Choose one"
+  - id: same
+    type: multi
+    options: [ { id: o1, label: "the same" }, { id: o2, label: "more than one" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: claim_for_payment_health
+    type: boolean
+    prompt: "Include “A claim for payment of a health-care benefit includes a claim submitt…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with submitting multiple insurance claims with intent to defraud "
+    - opt: [ "in violation of Penal Code section 550", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant presented two or more claims for "
+          - choice: same_loss_injury_payment
+            options:
+              - [ "the same ", { any: loss, options: [ [ loss ], [ { sep: or }, " injury" ] ] } ]
+              - [ "payment of the same health-care benefit" ]
+          - " to "
+          - { any: same, options: [ [ "the same" ], [ { sep: or }, " more than one" ] ] }
+          - " insurer"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " submitting two or more claims for the same "
+          - choice: same_loss_injury_payment
+            options: [ [ { any: loss, options: [ [ loss ], [ { sep: or }, " injury" ] ] } ], [ "health-care benefit" ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant presented the claims, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - "A person "
+    - { em: "presents a claim for payment" }
+    - " by demanding payment under a contract of insurance for "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - choice: same_loss_injury_payment
+      options: [ [ { any: loss, options: [ [ loss ], [ { sep: or }, " injury" ] ] } ], [ "health-care benefit" ] ]
+    - "."
+  - - opt:
+        - "A "
+        - { em: "claim for payment of a health-care benefit" }
+        - " includes a claim submitted by or on behalf of the provider of a workers’ compensation health benefit defined in the Labor Code."
+      if: claim_for_payment_health

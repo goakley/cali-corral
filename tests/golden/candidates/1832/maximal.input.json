@@ -1,0 +1,54 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "threatened_unlawfully_injure": [
+      "o1",
+      "o2"
+    ],
+    "another_person_someone": [
+      "o1",
+      "o2"
+    ],
+    "that_person_relative_family": true,
+    "him_her_any_them": "o3",
+    "disgrace": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "expose_connect_him_her": true,
+    "element_1_alternative": "o3",
+    "making_threat": [
+      "o1",
+      "o2"
+    ],
+    "fear": [
+      "o1",
+      "o2"
+    ],
+    "a_or_an": "o2",
+    "document_check": "o3",
+    "debt_demand_charge_right": "o4",
+    "threat": [
+      "o1",
+      "o2"
+    ],
+    "threatening_do_something_that": true,
+    "fear_caused_by_threat": true,
+    "a_or_an_2": "o2",
+    "secret_is_fact_that": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "specify_other_paper_instrument": "example specify other paper instrument"
+  }
+}

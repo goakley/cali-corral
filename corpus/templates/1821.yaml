@@ -1,0 +1,99 @@
+# CALCRIM No. 1821. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1821"
+title: "Tampering With a Vehicle (Veh. Code, § 10852)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: c824357fe8aa4b2d8c142a94db7d0772d9546fc10d19c19e2712e06aa61105c1
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: damaging
+    type: multi
+    options: [ { id: o1, label: damaging }, { id: o2, label: "tampering with" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 10852”?"
+  - id: damaged
+    type: multi
+    options: [ { id: o1, label: damaged }, { id: o2, label: "tampered with" } ]
+    prompt: "Which apply? (one or more)"
+  - id: contents_that_vehicle
+    type: boolean
+    prompt: "Include “or the contents of that vehicle”?"
+  - id: broke
+    type: multi
+    options: [ { id: o1, label: broke }, { id: o2, label: removed } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—damaged or tampered with" }
+      - { id: o2, label: "1B—broke or removed part of" }
+    prompt: "Which alternative for element 1?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant acted in association with one or mo…”)?"
+  - id: vehicle_is_device_by
+    type: boolean
+    prompt: "Include “A vehicle is a device by which people or things may be moved on a roa…”?"
+  - id: person_acts_in_association
+    type: boolean
+    prompt: "Include “A person acts in association with one or more other people, when he o…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: damaging, options: [ [ damaging ], [ { sep: or }, " tampering with" ] ] }
+    - " a vehicle "
+    - { opt: [ "in violation of Vehicle Code section 10852" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—damaged or tampered with"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully "
+                  - { any: damaged, options: [ [ damaged ], [ { sep: or }, " tampered with" ] ] }
+                  - " someone else’s vehicle "
+                  - { opt: [ "or the contents of that vehicle" ], if: contents_that_vehicle }
+                end: ";"
+          - note: "Alternative 1B—broke or removed part of"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully "
+                  - { any: broke, options: [ [ broke ], [ { sep: or }, " removed" ] ] }
+                  - " part of someone else’s vehicle"
+                end: ";"
+      - n: "2"
+        text: [ "The defendant did not have the owner’s consent to do that act" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on “in association with” others."
+        governs: [ element_3 ]
+      - n: "3"
+        text: [ "The defendant acted in association with one or more other persons" ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "A "
+        - { em: vehicle }
+        - " is a device by which people or things may be moved on a road or highway. A vehicle does not include a device that is moved only by human power or used only on stationary rails or tracks."
+      if: vehicle_is_device_by
+  - - opt:
+        - "A person acts "
+        - { em: "in association with one or more other people," }
+        - " when he or she joins with another to accomplish a common unlawful purpose."
+      if: person_acts_in_association

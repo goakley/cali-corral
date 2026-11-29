@@ -1,0 +1,258 @@
+# CALCRIM No. 2000. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2000"
+title: "Insurance Fraud: Fraudulent Claims (Pen. Code, § 550(a)(1), (4)–(7) & (9))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, August 2016"
+  body_sha256: "9f77844da0b4edfbdb299e268c4426423ebf7c5deed0bee190989d45886512d1"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 550(a)”?"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: aided_abetted, type: boolean, prompt: "Include “aided and abetted”?" }
+  - { id: or_2, type: boolean, prompt: "Include “or”?" }
+  - { id: solicited, type: boolean, prompt: "Include “solicited”?" }
+  - { id: or_3, type: boolean, prompt: "Include “or”?" }
+  - id: conspired_with_someone_else
+    type: boolean
+    prompt: "Include “conspired with someone else”?"
+  - id: aided_abetted_solicited_conspired
+    type: boolean
+    prompt: "Include “[or] [aided and abetted] [or] [solicited] [or] [conspired with someon…”?"
+  - id: presented
+    type: multi
+    options: [ { id: o1, label: presented }, { id: o2, label: "caused to be presented" } ]
+    prompt: "Which apply? (one or more)"
+  - id: theft
+    type: multi
+    options:
+      - { id: o1, label: theft }
+      - { id: o2, label: destruction }
+      - { id: o3, label: damage }
+      - { id: o4, label: conversion }
+    prompt: "Which apply? (one or more)"
+  - id: motor_vehicle
+    type: multi
+    options:
+      - { id: o1, label: "a motor vehicle" }
+      - { id: o2, label: "a motor vehicle part" }
+      - { id: o3, label: "contents of a motor vehicle" }
+    prompt: "Which apply? (one or more)"
+  - id: prepared
+    type: multi
+    options:
+      - { id: o1, label: prepared }
+      - { id: o2, label: made }
+      - { id: o3, label: "signed or subscribed" }
+    prompt: "Which apply? (one or more)"
+  - id: present_use_it
+    type: multi
+    options: [ { id: o1, label: "present or use it" }, { id: o2, label: "allow it to be presented" } ]
+    prompt: "Which apply? (one or more)"
+  - id: made
+    type: multi
+    options: [ { id: o1, label: made }, { id: o2, label: "caused to be made" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: on_behalf, type: boolean, prompt: "Include “or on behalf of”?" }
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—presented fraudulent claim" }
+      - { id: o2, label: "1B—presented fraudulent claim for vehicle theft or damage" }
+      - { id: o3, label: "1C—writing to be used for fraudulent claim" }
+      - { id: o4, label: "1D—made fraudulent claim for health-care benefits" }
+      - { id: o5, label: "1E—submitted claim for health-care benefit not used" }
+      - { id: o6, label: "1F—presented claim for health-care benefit undercharges" }
+    prompt: "Which alternative for element 1?"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: loss
+    type: multi
+    options: [ { id: o1, label: loss }, { id: o2, label: injury } ]
+    prompt: "Which apply? (one or more)"
+  - id: loss_injury_health_care
+    type: choice
+    options: [ { id: o1, label: "(loss/[or] injury)" }, { id: o2, label: "health-care benefit" } ]
+    prompt: "Choose one"
+  - id: claim_for_payment_health
+    type: boolean
+    prompt: "Include “A claim for payment of a health-care benefit includes a claim submitt…”?"
+  - id: conversion_property_means_interfering
+    type: boolean
+    prompt: "Include “Conversion of property means interfering with someone else’s property…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with insurance fraud committed by fraudulent claim "
+    - opt: [ "in violation of Penal Code section 550", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - - "To prove that the defendant is guilty of this crime, the People must prove that the defendant knowingly committed the following crime"
+    - { opt: [ s ], if: crime_plural }
+    - " "
+    - opt:
+        - { opt: [ or ], if: or }
+        - " "
+        - { opt: [ "aided and abetted" ], if: aided_abetted }
+        - " "
+        - { opt: [ or ], if: or_2 }
+        - " "
+        - { opt: [ solicited ], if: solicited }
+        - " "
+        - { opt: [ or ], if: or_3 }
+        - " "
+        - { opt: [ "conspired with someone else" ], if: conspired_with_someone_else }
+        - " to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ it, them ] }
+      if: aided_abetted_solicited_conspired
+    - ":"
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—presented fraudulent claim"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - { any: presented, options: [ [ presented ], [ { sep: or }, " caused to be presented" ] ] }
+                  - " a false or fraudulent claim for payment for a loss or injury"
+                end: ";"
+          - note: "Alternative 1B—presented fraudulent claim for vehicle theft or damage"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant falsely or fraudulently claimed payment for a loss due to "
+                  - any: theft
+                    options:
+                      - [ theft, { sep: "," } ]
+                      - [ { sep: or }, " destruction", { sep: "," } ]
+                      - [ { sep: or }, " damage", { sep: "," } ]
+                      - [ { sep: or }, " conversion" ]
+                  - " of "
+                  - any: motor_vehicle
+                    options:
+                      - [ "a motor vehicle", { sep: "," } ]
+                      - [ { sep: or }, " a motor vehicle part", { sep: "," } ]
+                      - [ { sep: or }, " contents of a motor vehicle" ]
+                end: ";"
+          - note: "Alternative 1C—writing to be used for fraudulent claim"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - any: prepared
+                    options:
+                      - [ prepared, { sep: "," } ]
+                      - [ { sep: or }, " made", { sep: "," } ]
+                      - [ { sep: or }, " signed or subscribed" ]
+                  - " a document with the intent to "
+                  - any: present_use_it
+                    options: [ [ "present or use it" ], [ { sep: or }, " allow it to be presented" ] ]
+                  - " to support a false or fraudulent claim"
+                end: ";"
+          - note: "Alternative 1D—made fraudulent claim for health-care benefits"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - { any: made, options: [ [ made ], [ { sep: or }, " caused to be made" ] ] }
+                  - " a false or fraudulent claim for payment of a health-care benefit"
+                end: ";"
+          - note: "Alternative 1E—submitted claim for health-care benefit not used"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant presented a claim for a health-care benefit that was not used by "
+                  - { opt: [ "or on behalf of" ], if: on_behalf }
+                  - " the person named in the claim"
+                end: ";"
+          - note: "Alternative 1F—presented claim for health-care benefit undercharges"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant claimed payment for undercharges for health-care benefits for a specific person without presenting for reconciliation, at that same time, any known overcharges for benefits for the same person"
+                end: ";"
+      - { n: "2", text: [ "The defendant knew that the claim was false or fraudulent" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant did that act, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - "A person "
+    - { em: "claims, makes, or presents a claim for payment" }
+    - " by requesting payment under a contract of insurance for "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - choice: loss_injury_health_care
+      options: [ [ { any: loss, options: [ [ loss ], [ { sep: or }, " injury" ] ] } ], [ "health-care benefit" ] ]
+    - "."
+  - - opt:
+        - "A "
+        - { em: "claim for payment of a health-care benefit" }
+        - " includes a claim submitted by or on behalf of the provider of a workers’ compensation health benefit defined in the Labor Code."
+      if: claim_for_payment_health
+  - - opt:
+        - { em: "Conversion" }
+        - " of property means interfering with someone else’s property, without authorization or justification, and depriving the owner of use and possession of the property."
+      if: conversion_property_means_interfering

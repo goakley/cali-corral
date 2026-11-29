@@ -1,0 +1,92 @@
+# CALCRIM No. 2023. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2023"
+title: "False Financial Statement: Use of False Identifying Information (Pen. Code, § 532a(4))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "77b20f820f40a94fd11d5f044bec2ef42cdab3af2fad75a73786b45e452ffcf2"
+review: "machine-checked"
+questions:
+  - id: making
+    type: multi
+    options: [ { id: o1, label: making }, { id: o2, label: "causing to be made" } ]
+    prompt: "Which apply? (one or more)"
+  - id: making_causing_be
+    type: multi
+    options:
+      - id: o1
+        label: "(making/[or] causing to be made) a false written statement as charged in Count…"
+      - id: o2
+        label: "obtaining a benefit using a false written statement as charged in Count ___"
+      - id: o3
+        label: "representing as true a false written statement as charged in Count ___"
+    prompt: "Which apply? (one or more)"
+  - id: name
+    type: multi
+    options:
+      - { id: o1, label: name }
+      - { id: o2, label: "social security number" }
+      - { id: o3, label: "business name" }
+      - { id: o4, label: "business address" }
+    prompt: "Which apply? (one or more)"
+  - id: prove_this_allegation_people
+    type: boolean
+    prompt: "Include “To prove this allegation, the People must prove that the defendant us…”?"
+  - id: represented_that_he
+    type: multi
+    options:
+      - { id: o1, label: "represented that (he/she) was someone else" }
+      - { id: o2, label: "claimed that (he/she) represented a business when (he/she) did not" }
+    prompt: "Which apply? (one or more)"
+  - id: prove_this_allegation_people_2
+    type: boolean
+    prompt: "Include “To prove this allegation, the People must prove that the defendant fa…”?"
+body:
+  - - "If you find the defendant guilty of "
+    - any: making_causing_be
+      options:
+        - - { any: making, options: [ [ making ], [ { sep: or }, " causing to be made" ] ] }
+          - " a false written statement as charged in Count "
+          - { field: count }
+          - { sep: "," }
+        - - { sep: or }
+          - " obtaining a benefit using a false written statement as charged in Count "
+          - { field: count }
+          - { sep: "," }
+        - - { sep: or }
+          - " representing as true a false written statement as charged in Count "
+          - { field: count }
+    - ", you must then decide whether the People have proved that the defendant used false identifying information."
+  - { note: "Alternative A—fictitious information" }
+  - - opt:
+        - "To prove this allegation, the People must prove that the defendant used a fictitious "
+        - any: name
+          options:
+            - [ name, { sep: "," } ]
+            - [ { sep: or }, " social security number", { sep: "," } ]
+            - [ { sep: or }, " business name", { sep: "," } ]
+            - [ { sep: or }, " business address" ]
+        - "."
+      if: prove_this_allegation_people
+  - { note: "Alternative B—represented self as someone else" }
+  - - opt:
+        - "To prove this allegation, the People must prove that the defendant falsely "
+        - any: represented_that_he
+          options:
+            - - "represented that "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: was, pl: were }
+              - " someone else"
+            - - { sep: or }
+              - " claimed that "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " represented a business when "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " did not"
+        - "."
+      if: prove_this_allegation_people_2
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

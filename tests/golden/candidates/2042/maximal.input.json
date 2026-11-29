@@ -1,0 +1,37 @@
+{
+  "answers": {
+    "in_count": true,
+    "sale": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "in_violation_penal_code": true,
+    "sold": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "choice": true,
+    "or": true,
+    "else": true,
+    "money": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "as_used_here_person": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "relevant_items_from_pen": "example relevant items from pen"
+  }
+}

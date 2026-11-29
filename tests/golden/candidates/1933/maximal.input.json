@@ -1,0 +1,42 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "made": true,
+    "or": true,
+    "possessed": true,
+    "a_or_an": "o2",
+    "die": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7"
+    ],
+    "element_2": true,
+    "bars_bullion_lumps_pieces": "o5",
+    "coin_gold_dust_gold": "o4",
+    "two_more_people_may": true,
+    "control_over_it": [
+      "o1",
+      "o2"
+    ],
+    "person_does_not_have": true,
+    "people_allege_that_defendant": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_each_item_when": "example description each item when",
+    "other_item": "example other item"
+  }
+}

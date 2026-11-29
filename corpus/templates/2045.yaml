@@ -1,0 +1,61 @@
+# CALCRIM No. 2045. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2045"
+title: "False Personation (Pen. Code, § 530)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2021"
+  body_sha256: "74d6fd447ef30dc2cd583dbb2bc12b2ea56b884bd7bcc6274c04440fe9eb143f"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 530”?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The money or property was worth more than $950”)?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with falsely impersonating another person in that person’s private or official capacity and performing certain acts "
+    - { opt: [ "in violation of Penal Code section 530" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant falsely impersonated another person in the other person’s private or official capacity"
+        end: ";"
+      - { n: "2", text: [ "While falsely impersonating that person" ], end: ":", and: "AND" }
+  - elements:
+      - { n: "A", text: [ "The defendant received money or property" ], end: ";" }
+      - n: "B"
+        text:
+          - "The defendant knew that the money or property was intended to be delivered to the person that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " falsely impersonating"
+        end: ";"
+      - n: "C"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to deprive the true owner of the money or property, or to use it for "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " own benefit, or to let someone else use it"
+        end: "(;/.)"
+        and: "[AND]"
+    style: upper
+  - elements:
+      - n: "3"
+        text: [ "The money or property was worth more than $950" ]
+        end: "."
+        and: "[AND]"
+        if: element_3
+        andOutside: true
+        note: "Do not give element 3 in misdemeanor cases where the value is $950 or less."
+    continues: true

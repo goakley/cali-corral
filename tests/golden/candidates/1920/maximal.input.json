@@ -1,0 +1,47 @@
+{
+  "answers": {
+    "in_count": true,
+    "altering": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6"
+    ],
+    "driver_license": [
+      "o1",
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "altered": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6"
+    ],
+    "driver_license_2": [
+      "o1",
+      "o2"
+    ],
+    "governmental_agency_corporation_business": "o5",
+    "for_purpose_this_instruction": true,
+    "person_alters_document_if": true,
+    "it_is_not_necessary": true,
+    "people_allege_that_defendant": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_each_document_when": "example description each document when"
+  }
+}

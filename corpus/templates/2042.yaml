@@ -1,0 +1,90 @@
+# CALCRIM No. 2042. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2042"
+title: "Fraudulent Sale, Transfer or Conveyance of Personal Identifying Information (Pen. Code, § 530.5(d)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised April 2010"
+  body_sha256: "0dc669038bce8a1c93b41564e671c0cbe1679f7b41f2dee803083780c5cc4f69"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: sale
+    type: multi
+    options:
+      - { id: o1, label: sale }
+      - { id: o2, label: transfer }
+      - { id: o3, label: conveyance }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 530.5(d)(1)”?"
+  - id: sold
+    type: multi
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: transferred }
+      - { id: o3, label: conveyed }
+    prompt: "Which apply? (one or more)"
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: "services[,] [or] something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: as_used_here_person
+    type: boolean
+    prompt: "Include “As used here, person means a human being, whether living or dead, or…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with the fraudulent "
+    - any: sale
+      options: [ [ sale ], [ { sep: or }, " transfer" ], [ { sep: or }, " conveyance" ] ]
+    - " of personal identifying information "
+    - opt: [ "in violation of Penal Code section 530.5", "(", d, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: sold
+            options: [ [ sold ], [ { sep: or }, " transferred" ], [ { sep: or }, " conveyed" ] ]
+          - " the personal identifying information of another person"
+        end: ";"
+      - { n: "2", text: [ "The defendant did so with the intent to defraud" ], end: ".", and: "AND" }
+  - - "A person intends to "
+    - { em: defraud }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - - { sep: or }
+          - " services"
+          - { opt: [ "," ], if: choice }
+          - " "
+          - { opt: [ or ], if: or }
+          - " something "
+          - { opt: [ else ], if: else }
+          - " of value"
+    - ", or to cause damage to a legal, financial, or property right."
+  - - { em: "Personal identifying information" }
+    - " means "
+    - field: "text.relevant_items_from_pen"
+      hint: "insert relevant items from Pen. Code, § 530.55(b)"
+    - " or an equivalent form of identification."
+  - - opt:
+        - "As used here, "
+        - { em: person }
+        - " means a human being, whether living or dead, or a firm, association, organization, partnership, business trust, company, corporation, limited liability company, public entity or any other legal entity."
+      if: as_used_here_person
+  - - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."

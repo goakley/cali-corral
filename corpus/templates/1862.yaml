@@ -1,0 +1,22 @@
+# CALCRIM No. 1862. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1862"
+title: "Return of Property Not a Defense to Theft (Pen. Code, §§ 512, 513)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2010"
+  body_sha256: e595a9fcc3b9f9cf826ad9c98721610ce0737276a854aef006bc38e9ed99f547
+review: "machine-checked"
+questions:
+  - id: some_all
+    type: choice
+    options: [ { id: o1, label: some }, { id: o2, label: all } ]
+    prompt: "Choose one"
+body:
+  - - "If you conclude that the People have proved that the defendant committed "
+    - { field: "text.charged_theft_crime", hint: "insert charged theft crime" }
+    - ", the return or offer to return "
+    - { choice: some_all, options: [ [ some ], [ all ] ] }
+    - " of the property wrongfully obtained is not a defense to that charge."

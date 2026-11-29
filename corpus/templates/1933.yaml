@@ -1,0 +1,140 @@
+# CALCRIM No. 1933. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1933"
+title: "Possession of Counterfeiting Equipment (Pen. Code, § 480)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2021"
+  body_sha256: e2cada8df3e4342dd239c8b06eb2be38a9640b6c1018a1f2dd3d4f5d314f17fa
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 480”?"
+  - { id: made, type: boolean, prompt: "Include “made”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: possessed, type: boolean, prompt: "Include “possessed”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: die
+    type: multi
+    options:
+      - { id: o1, label: die }
+      - { id: o2, label: plate }
+      - { id: o3, label: apparatus }
+      - { id: o4, label: paper }
+      - { id: o5, label: metal }
+      - { id: o6, label: machine }
+      - { id: o7, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“The defendant knew of the equipment’s presence”)?"
+  - id: bars_bullion_lumps_pieces
+    type: choice
+    options:
+      - { id: o1, label: bars }
+      - { id: o2, label: bullion }
+      - { id: o3, label: lumps }
+      - { id: o4, label: pieces }
+      - { id: o5, label: nuggets }
+    prompt: "Choose one"
+  - id: coin_gold_dust_gold
+    type: choice
+    options:
+      - { id: o1, label: coin }
+      - { id: o2, label: "gold dust" }
+      - { id: o3, label: "gold or silver (bars/bullion/lumps/pieces/nuggets)" }
+      - { id: o4, label: "bank notes or bills" }
+    prompt: "Choose one"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “The People allege that the defendant possessed the followin…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with making or possessing counterfeiting equipment "
+    - { opt: [ "in violation of Penal Code section 480" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ made ], if: made }
+          - " "
+          - { opt: [ or ], if: or }
+          - " "
+          - { opt: [ possessed ], if: possessed }
+          - " "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: die
+            options:
+              - [ die ]
+              - [ { sep: or }, " plate" ]
+              - [ { sep: or }, " apparatus" ]
+              - [ { sep: or }, " paper" ]
+              - [ { sep: or }, " metal" ]
+              - [ { sep: or }, " machine" ]
+              - [ { sep: or }, " ", { field: "text.other_item", hint: "insert other item" } ]
+        end: ";"
+      - n: "2"
+        text: [ "The defendant knew of the equipment’s presence" ]
+        end: ";"
+        if: element_2
+      - n: "(2/3)"
+        text:
+          - "The defendant knew that the "
+          - any: die
+            options:
+              - [ die ]
+              - [ { sep: or }, " plate" ]
+              - [ { sep: or }, " apparatus" ]
+              - [ { sep: or }, " paper" ]
+              - [ { sep: or }, " metal" ]
+              - [ { sep: or }, " machine" ]
+              - [ { sep: or }, " ", { field: "text.other_item", hint: "insert other item" } ]
+          - " had been or would be used to counterfeit "
+          - choice: coin_gold_dust_gold
+            options:
+              - [ coin ]
+              - [ "gold dust" ]
+              - - "gold or silver "
+                - choice: bars_bullion_lumps_pieces
+                  options: [ [ bars ], [ bullion ], [ lumps ], [ pieces ], [ nuggets ] ]
+              - [ "bank notes or bills" ]
+        end: "."
+        and: "AND"
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - opt:
+      - - "The People allege that the defendant possessed the following items: "
+        - field: "text.description_each_item_when"
+          hint: "insert description of each item when multiple items alleged"
+        - "."
+      - - "You may not find the defendant guilty unless you all agree that the People have proved that the defendant possessed at least one of these items and you all agree on which item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+    if: people_allege_that_defendant

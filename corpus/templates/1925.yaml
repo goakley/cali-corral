@@ -1,0 +1,201 @@
+# CALCRIM No. 1925. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1925"
+title: "Forgery of Government, Public, or Corporate Seal (Pen. Code, § 472)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "13a15c6490c7e22a0e19d1d9f23315b100bfbfc8d70841c3cf79b9776aa40f4b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: forging
+    type: multi
+    options: [ { id: o1, label: forging }, { id: o2, label: counterfeiting } ]
+    prompt: "Which apply? (one or more)"
+  - id: government_public_corporate
+    type: choice
+    options:
+      - { id: o1, label: government }
+      - { id: o2, label: public }
+      - { id: o3, label: corporate }
+    prompt: "Choose one"
+  - id: falsely_making
+    type: multi
+    options:
+      - { id: o1, label: "falsely making" }
+      - { id: o2, label: forging }
+      - { id: o3, label: counterfeiting }
+    prompt: "Which apply? (one or more)"
+  - id: falsely_making_forging_counterfeiting
+    type: boolean
+    prompt: "Include “or (falsely making[,]/[or] forging[,]/[or] counterfeiting) an impress…”?"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 472”?"
+  - id: forged
+    type: multi
+    options: [ { id: o1, label: forged }, { id: o2, label: counterfeited } ]
+    prompt: "Which apply? (one or more)"
+  - id: falsely_made
+    type: multi
+    options:
+      - { id: o1, label: "falsely made" }
+      - { id: o2, label: forged }
+      - { id: o3, label: counterfeited }
+    prompt: "Which apply? (one or more)"
+  - id: falsely_made_forged_counterfeited
+    type: boolean
+    prompt: "Include “or (falsely made[,]/[or] forged[,]/[or] counterfeited) an impression…”?"
+  - id: this_state
+    type: multi
+    options:
+      - { id: o1, label: "this state" }
+      - { id: o2, label: "a legally authorized public officer" }
+      - { id: o3, label: "a court of record" }
+      - { id: o4, label: "a corporation" }
+      - id: o5
+        label: "a public seal legally authorized or recognized by any state, government, or cou…"
+    prompt: "Which apply? (one or more)"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: forged_2
+    type: multi
+    options:
+      - { id: o1, label: forged }
+      - { id: o2, label: counterfeited }
+      - { id: o3, label: "falsely made" }
+    prompt: "Which apply? (one or more)"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (forged[,]/[or] counterfeited[,]…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: forging, options: [ [ forging ], [ { sep: or }, " counterfeiting" ] ] }
+    - " a "
+    - choice: government_public_corporate
+      options: [ [ government ], [ public ], [ corporate ] ]
+    - " seal "
+    - opt:
+        - "or "
+        - any: falsely_making
+          options:
+            - [ "falsely making", { sep: "," } ]
+            - [ { sep: or }, " forging", { sep: "," } ]
+            - [ { sep: or }, " counterfeiting" ]
+        - " an impression representing a seal"
+      if: falsely_making_forging_counterfeiting
+    - " "
+    - { opt: [ "in violation of Penal Code section 472" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: forged, options: [ [ forged ], [ { sep: or }, " counterfeited" ] ] }
+          - " a seal "
+          - opt:
+              - "or "
+              - any: falsely_made
+                options:
+                  - [ "falsely made", { sep: "," } ]
+                  - [ { sep: or }, " forged", { sep: "," } ]
+                  - [ { sep: or }, " counterfeited" ]
+              - " an impression representing a seal"
+            if: falsely_made_forged_counterfeited
+          - " of "
+          - any: this_state
+            options:
+              - [ "this state", { sep: "," }, " " ]
+              - [ { sep: or }, " a legally authorized public officer", { sep: "," }, " " ]
+              - [ { sep: or }, " a court of record", { sep: "," }, " " ]
+              - [ { sep: or }, " a corporation", { sep: "," } ]
+              - - { sep: or }
+                - " a public seal legally authorized or recognized by any state, government, or country"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did that act, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt:
+        - "The People allege that the defendant "
+        - any: forged_2
+          options:
+            - [ forged, { sep: "," } ]
+            - [ { sep: or }, " counterfeited", { sep: "," } ]
+            - [ { sep: or }, " falsely made" ]
+        - " the following items: "
+        - field: "text.description_each_seal_impression"
+          hint: "insert description of each seal or impression when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant "
+        - any: forged_2
+          options:
+            - [ forged, { sep: "," } ]
+            - [ { sep: or }, " counterfeited", { sep: "," } ]
+            - [ { sep: or }, " falsely made" ]
+        - " at least one of these items and you all agree on which item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: forged_2
+          options:
+            - [ forged, { sep: "," } ]
+            - [ { sep: or }, " counterfeited", { sep: "," } ]
+            - [ { sep: or }, " falsely made" ]
+        - "."
+      if: people_allege_that_defendant

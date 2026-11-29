@@ -1,0 +1,96 @@
+# CALCRIM No. 1805. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1805"
+title: "Theft by Trick (Pen. Code, § 484)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "0d022774d66ab65912a3b1ad68313e8e00b6fb58b11367d61919896ba1194e54"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: grand_petty_2
+    type: choice
+    options: [ { id: o1, label: grand }, { id: o2, label: petty } ]
+    prompt: "Choose one"
+  - { id: grand_petty, type: boolean, prompt: "Include “grand/petty”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 484”?"
+  - { id: owner_agent, type: boolean, prompt: "Include “or the owner’s agent”?" }
+  - { id: owner_agent_2, type: boolean, prompt: "Include “or owner’s agent’s”?" }
+  - id: deprive_owner_it
+    type: multi
+    options:
+      - { id: o1, label: "to deprive the owner of it permanently" }
+      - id: o2
+        label: "to remove it from the owner’s [or owner’s agent’s] possession for so extended a…"
+    prompt: "Which apply? (one or more)"
+  - { id: owner_agent_3, type: boolean, prompt: "Include “or the owner’s agent’s”?" }
+  - id: obtaining_owner_owner_agent
+    type: boolean
+    prompt: "Include “Obtaining the owner’s [or the owner’s agent’s] consent to use the pro…”?"
+  - id: agent_is_someone_whom
+    type: boolean
+    prompt: "Include “An agent is someone to whom the owner has given complete or partial a…”?"
+  - id: for_petty_theft_property
+    type: boolean
+    prompt: "Include “For petty theft, the property taken can be of any value, no matter ho…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - opt: [ { choice: grand_petty_2, options: [ [ grand ], [ petty ] ], bare: true } ]
+      if: grand_petty
+    - " theft by trick "
+    - { opt: [ "in violation of Penal Code section 484" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant obtained property that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew was owned by someone else"
+        end: ";"
+      - n: "2"
+        text:
+          - "The property owner "
+          - { opt: [ "or the owner’s agent" ], if: owner_agent }
+          - " consented to the defendant’s possession of the property because the defendant used fraud or deceit"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant obtained the property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended "
+          - any: deprive_owner_it
+            options:
+              - [ "to deprive the owner of it permanently" ]
+              - - { sep: or }
+                - " to remove it from the owner’s "
+                - { opt: [ "or owner’s agent’s" ], if: owner_agent_2 }
+                - " possession for so extended a period of time that the owner would be deprived of a major portion of the value or enjoyment of the property"
+        end: ";"
+      - { n: "4", text: [ "The defendant kept the property for any length of time" ], end: ";" }
+      - n: "5"
+        text:
+          - "The owner "
+          - { opt: [ "or the owner’s agent" ], if: owner_agent }
+          - " did not intend to transfer ownership of the property"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "Obtaining the owner’s "
+        - { opt: [ "or the owner’s agent’s" ], if: owner_agent_3 }
+        - " consent to use the property for a specified purpose while intending to use it in a different way constitutes fraud or deceit."
+      if: obtaining_owner_owner_agent
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is someone to whom the owner has given complete or partial authority and control over the owner’s property."
+      if: agent_is_someone_whom
+  - - opt: [ "For petty theft, the property taken can be of any value, no matter how slight." ]
+      if: for_petty_theft_property

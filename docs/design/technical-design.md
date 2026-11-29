@@ -174,6 +174,7 @@ A small expression language used by `if`, `when` and `onlyIf`:
 | `q>n` | multi question `q` has more than `n` options selected |
 | `!a`, `a & b`, `a \| b`, `( )` | negation, conjunction, disjunction, grouping |
 | `@multiple_defendants` | built-in flag; always false in v1 (single defendant) |
+| `@repeat` | built-in flag; always false in v1 (a "<Repeat for each …>" placeholder such as 1851's element 3; needs repeatable blocks) |
 
 Unanswered questions make atoms false and are reported as unanswered.
 

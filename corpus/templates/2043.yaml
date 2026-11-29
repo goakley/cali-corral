@@ -1,0 +1,99 @@
+# CALCRIM No. 2043. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2043"
+title: "Knowing Sale, Transfer, or Conveyance of Personal Identifying Information to Facilitate Its Unauthorized Use (Pen. Code, § 530.5(d)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised April 2010"
+  body_sha256: a121c5b5224f8a33ccbf38e71bd9cab41928c7ead28b8a9ff2ce034ff1716ce2
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: sale
+    type: multi
+    options: [ { id: o1, label: sale }, { id: o2, label: "transfer [or] conveyance" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 530.5(d)(2)”?"
+  - id: sold
+    type: multi
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: transferred }
+      - { id: o3, label: conveyed }
+    prompt: "Which apply? (one or more)"
+  - id: specific_person
+    type: choice
+    options: [ { id: o1, label: "a specific person" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: credit
+    type: multi
+    options:
+      - { id: o1, label: credit }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "real property" }
+      - { id: o5, label: "medical information" }
+    prompt: "Which apply? (one or more)"
+  - { id: or_3, type: boolean, prompt: "Include “or”?" }
+  - { id: or_2, type: boolean, prompt: "Include “[or] ___”?" }
+  - id: as_used_here_person
+    type: boolean
+    prompt: "Include “As used here, person means a human being, whether living or dead, or…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with the knowing "
+    - any: sale
+      options: [ [ sale ], [ { sep: or }, " transfer ", { opt: [ or ], if: or }, " conveyance" ] ]
+    - " of personal identifying information "
+    - opt: [ "in violation of Penal Code section 530.5", "(", d, ")", "(", "2", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: sold
+            options: [ [ sold ], [ { sep: or }, " transferred" ], [ { sep: or }, " conveyed" ] ]
+          - " the personal identifying information of "
+          - choice: specific_person
+            options: [ [ "a specific person" ], [ { field: "victim.name", hint: "insert name of victim" } ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that the personal identifying information would be used to obtain or attempt to obtain "
+          - any: credit
+            options:
+              - [ credit ]
+              - [ { sep: or }, " goods" ]
+              - [ { sep: or }, " services" ]
+              - [ { sep: or }, " real property" ]
+              - [ { sep: or }, " medical information" ]
+          - " "
+          - opt:
+              - { opt: [ or ], if: or_3 }
+              - " "
+              - { field: "text.other_unlawful_purpose", hint: "insert other unlawful purpose" }
+            if: or_2
+          - " without the consent of that specific person"
+        end: "."
+        and: "AND"
+  - - { em: "Personal identifying information" }
+    - " means "
+    - field: "text.relevant_items_from_pen"
+      hint: "insert relevant items from Pen. Code, § 530.55(b)"
+    - " or an equivalent form of identification."
+  - - opt:
+        - "As used here, "
+        - { em: person }
+        - " means a human being, whether living or dead, or a firm, association, organization, partnership, business trust, company, corporation, limited liability company, public entity or any other legal entity."
+      if: as_used_here_person
+people: { victim: { label: "Victim", uses: [ name ] } }

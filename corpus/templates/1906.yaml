@@ -1,0 +1,58 @@
+# CALCRIM No. 1906. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1906"
+title: "Forging and Passing or Attempting to Pass: Two Theories in One Count"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "9021537801451e2150bbcf2b6f8ddc461e1b9172016a29445957b8e9a3c78617"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: a_an, type: boolean, prompt: "Include “a/an”?" }
+  - id: attempted
+    type: multi
+    options: [ { id: o1, label: attempted }, { id: o2, label: offered } ]
+    prompt: "Which apply? (one or more)"
+  - id: passed
+    type: multi
+    options:
+      - { id: o1, label: passed }
+      - { id: o2, label: used }
+      - { id: o3, label: "(attempted/[or] offered) to use" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with forgery of "
+    - { opt: [ { choice: a_or_an, options: [ [ a ], [ an ] ], bare: true } ], if: a_an }
+    - " "
+    - field: "text.type_s_document_s"
+      hint: "insert type[s] of document[s] from Pen. Code, § 470(d)"
+    - "."
+  - - "The defendant is being prosecuted for forgery under two theories: "
+    - "("
+    - "1"
+    - ")"
+    - " that the defendant forged the document; and "
+    - "("
+    - "2"
+    - ")"
+    - " that the defendant "
+    - any: passed
+      options:
+        - [ passed, { sep: "," } ]
+        - [ used, { sep: "," } ]
+        - - { sep: or }
+          - " "
+          - { any: attempted, options: [ [ attempted ], [ { sep: or }, " offered" ] ] }
+          - " to use"
+    - " the forged document."
+  - [ "Each theory of forgery has different requirements, and I have instructed you on both." ]
+  - - "You may not find the defendant guilty of forgery unless all of you agree that the People have proved that the defendant committed forgery under at least one theory. But all of you do not have to agree on the same theory."

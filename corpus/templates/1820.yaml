@@ -1,0 +1,168 @@
+# CALCRIM No. 1820. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1820"
+title: "Felony Unlawful Taking or Driving of Vehicle (Veh. Code, § 10851(a), (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2018, March 2021, February 2025"
+  body_sha256: "acb4bf1ba0027dbaf527da80c156c8015ff623bc806e64efd4465aeeada06fd9"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Alternative A's element 3 is printed with “.” although “[OR]” lets alternative B follow it. Rule 3 uses “;” when both are given."
+    evidence: "calcrim-2026, PDF p. 1279, line 15 (“3. The vehicle was worth more than $950.]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 10851”?"
+  - id: element_1_alternative
+    type: multi
+    options:
+      - { id: o1, label: "A—taking with intent to deprive" }
+      - { id: o2, label: "B—posttheft driving" }
+    prompt: "Which alternative for element 1?"
+  - id: even_if_you_conclude
+    type: boolean
+    prompt: "Include “Even if you conclude that the owner had allowed the defendant or some…”?"
+  - id: taking_requires_that_vehicle
+    type: boolean
+    prompt: "Include “A taking requires that the vehicle be moved for any distance, no matt…”?"
+  - id: passenger_vehicle
+    type: multi
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: "motor scooter" }
+      - { id: o4, label: bus }
+      - { id: o5, label: schoolbus }
+      - { id: o6, label: "commercial vehicle" }
+      - { id: o7, label: "truck tractor" }
+      - { id: o8, label: trailer }
+      - { id: o9, label: semitrailer }
+      - { id: o10, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: vehicle_includes_passenger_vehicle
+    type: boolean
+    prompt: "Include “A vehicle includes a (passenger vehicle/motorcycle/motor scooter/bus/…”?"
+  - id: ambulance_distinctively_marked_law
+    type: choice
+    options:
+      - { id: o1, label: "an ambulance" }
+      - { id: o2, label: "a distinctively marked law enforcement vehicle" }
+      - { id: o3, label: "a distinctively marked fire department vehicle" }
+    prompt: "Choose one"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “If you find the defendant guilty of unlawfully taking or dr…”?"
+  - id: if_you_find_defendant_2
+    type: boolean
+    prompt: "Give the paragraph beginning “If you find the defendant guilty of unlawfully taking or dr…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully taking or driving a vehicle "
+    - { opt: [ "in violation of Vehicle Code section 10851" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative A—taking with intent to deprive"
+            elements:
+              - n: "1"
+                text: [ "The defendant took someone else’s vehicle without the owner’s consent" ]
+                end: ";"
+              - n: "2"
+                text:
+                  - "When the defendant took the vehicle, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to deprive the owner of possession or ownership of the vehicle for any period of time"
+                end: ";"
+              - { n: "3", text: [ "The vehicle was worth more than $950", { erratum: e1 } ], end: ".", and: "AND" }
+          - note: "Alternative B—posttheft driving"
+            elements:
+              - n: "1"
+                text: [ "The defendant drove someone else’s vehicle without the owner’s consent" ]
+                end: ";"
+              - n: "2"
+                text:
+                  - "When the defendant drove the vehicle, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to deprive the owner of possession or ownership of the vehicle for any period of time"
+                end: ";"
+              - n: "3"
+                text: [ "The driving occurred after a substantial break from the original theft of the vehicle" ]
+                end: "."
+                and: "AND"
+        or: "[OR]"
+  - - opt:
+        - "Even if you conclude that the owner had allowed the defendant or someone else to take or drive the vehicle before, you may not conclude that the owner consented to the driving or taking on "
+        - { field: "text.date_alleged_crime", hint: "insert date of alleged crime" }
+        - " based on that previous consent alone."
+      if: even_if_you_conclude
+  - - opt:
+        - "A "
+        - { em: taking }
+        - " requires that the vehicle be moved for any distance, no matter how small."
+      if: taking_requires_that_vehicle
+  - - opt:
+        - "A "
+        - { em: vehicle }
+        - " includes a "
+        - any: passenger_vehicle
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ "motor scooter" ]
+            - [ bus ]
+            - [ schoolbus ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor" ]
+            - [ { sep: and }, " trailer" ]
+            - [ { sep: and }, " semitrailer" ]
+            - [ { field: "text.other_type_vehicle", hint: "insert other type of vehicle" } ]
+        - "."
+      if: vehicle_includes_passenger_vehicle
+  - note: "Sentencing Factor: Ambulance, Police Vehicle, Fire Dept. Vehicle"
+    governs: [ if_you_find_defendant ]
+  - opt:
+      - - "If you find the defendant guilty of unlawfully taking or driving a vehicle, you must then decide whether the People have proved the additional allegation that the defendant took or drove an emergency vehicle on call. To prove this allegation, the People must prove that:"
+      - elements:
+          - n: "1"
+            text:
+              - "The vehicle was "
+              - choice: ambulance_distinctively_marked_law
+                options:
+                  - [ "an ambulance" ]
+                  - [ "a distinctively marked law enforcement vehicle" ]
+                  - [ "a distinctively marked fire department vehicle" ]
+            end: ";"
+          - { n: "2", text: [ "The vehicle was on an emergency call when it was taken" ], end: ";" }
+          - n: "3"
+            text: [ "The defendant knew that the vehicle was on an emergency call" ]
+            end: "."
+            and: "AND"
+      - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+    if: if_you_find_defendant
+  - note: "Sentencing Factor: Modified for Disabled Person"
+    governs: [ if_you_find_defendant_2 ]
+  - opt:
+      - - "If you find the defendant guilty of unlawfully taking or driving a vehicle, you must then decide whether the People have proved the additional allegation that the defendant took or drove a vehicle modified for a disabled person. To prove this allegation, the People must prove that:"
+      - elements:
+          - { n: "1", text: [ "The vehicle was modified for the use of a disabled person" ], end: ";" }
+          - n: "2"
+            text:
+              - "The vehicle displayed a distinguishing license plate or placard issued to disabled persons"
+            end: ";"
+          - n: "3"
+            text:
+              - "The defendant knew or reasonably should have known that the vehicle was so modified and displayed the distinguishing plate or placard"
+            end: "."
+            and: "AND"
+      - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+    if: if_you_find_defendant_2

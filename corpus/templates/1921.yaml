@@ -1,0 +1,227 @@
+# CALCRIM No. 1921. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1921"
+title: "Possessing or Displaying False, Altered, or Counterfeit Driver’s License (Pen. Code, § 470b)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "6838a34a9f17c38cff6fe76f398f34497a4bfee3cc9b940fedf8b32fa0b50ce4"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: permitting, type: boolean, prompt: "Include “or permitting”?" }
+  - id: possessing
+    type: multi
+    options:
+      - { id: o1, label: possessing }
+      - { id: o2, label: displaying }
+      - { id: o3, label: "causing [or permitting] to be displayed" }
+    prompt: "Which apply? (one or more)"
+  - id: an_or_a
+    type: choice
+    options: [ { id: o1, label: an }, { id: o2, label: a } ]
+    prompt: "Choose one"
+  - id: altered
+    type: multi
+    options:
+      - { id: o1, label: altered }
+      - { id: o2, label: falsified }
+      - { id: o3, label: forged }
+      - { id: o4, label: duplicated }
+      - { id: o5, label: reproduced }
+      - { id: o6, label: counterfeited }
+    prompt: "Which apply? (one or more)"
+  - id: driver_license
+    type: multi
+    options:
+      - { id: o1, label: "driver’s license" }
+      - { id: o2, label: "government-issued identification card" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 470b”?"
+  - { id: permitted, type: boolean, prompt: "Include “or permitted”?" }
+  - id: possessed
+    type: multi
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: displayed }
+      - { id: o3, label: "caused [or permitted] to be displayed" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: person_alters_document_if
+    type: boolean
+    prompt: "Include “A person alters a document if he or she adds to, erases, or changes a…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (possessed[,]/[or] displayed[,]/…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: possessing
+      options:
+        - [ possessing, { sep: "," } ]
+        - [ { sep: or }, " displaying", { sep: "," } ]
+        - [ { sep: or }, " causing ", { opt: [ "or permitting" ], if: permitting }, " to be displayed" ]
+    - " "
+    - { choice: an_or_a, options: [ [ an ], [ a ] ] }
+    - " "
+    - any: altered
+      options:
+        - [ altered, { sep: "," } ]
+        - [ { sep: or }, " falsified", { sep: "," } ]
+        - [ { sep: or }, " forged", { sep: "," } ]
+        - [ { sep: or }, " duplicated", { sep: "," } ]
+        - [ { sep: or }, " reproduced", { sep: "," } ]
+        - [ { sep: or }, " counterfeited" ]
+    - " "
+    - any: driver_license
+      options: [ [ "driver’s license" ], [ { sep: or }, " government-issued identification card" ] ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 470b" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: possessed
+            options:
+              - [ possessed, { sep: "," } ]
+              - [ { sep: or }, " displayed", { sep: "," } ]
+              - [ { sep: or }, " caused ", { opt: [ "or permitted" ], if: permitted }, " to be displayed" ]
+          - " a "
+          - any: driver_license
+            options: [ [ "driver’s license" ], [ { sep: or }, " government-issued identification card" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - any: driver_license
+            options: [ [ "driver’s license" ], [ { sep: or }, " government-issued identification card" ] ]
+          - " was "
+          - any: altered
+            options:
+              - [ altered, { sep: "," } ]
+              - [ { sep: or }, " falsified", { sep: "," } ]
+              - [ { sep: or }, " forged", { sep: "," } ]
+              - [ { sep: or }, " duplicated", { sep: "," } ]
+              - [ { sep: or }, " reproduced", { sep: "," } ]
+              - [ { sep: or }, " counterfeited" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that the "
+          - any: driver_license
+            options: [ [ "driver’s license" ], [ { sep: or }, " government-issued identification card" ] ]
+          - " had been "
+          - any: altered
+            options:
+              - [ altered, { sep: "," } ]
+              - [ { sep: or }, " falsified", { sep: "," } ]
+              - [ { sep: or }, " forged", { sep: "," } ]
+              - [ { sep: or }, " duplicated", { sep: "," } ]
+              - [ { sep: or }, " reproduced", { sep: "," } ]
+              - [ { sep: or }, " counterfeited" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant "
+          - any: possessed
+            options:
+              - [ possessed, { sep: "," } ]
+              - [ { sep: or }, " displayed", { sep: "," } ]
+              - [ { sep: or }, " caused ", { opt: [ "or permitted" ], if: permitted }, " to be displayed" ]
+          - " the "
+          - any: driver_license
+            options: [ [ "driver’s license" ], [ { sep: or }, " government-issued identification card" ] ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended that the document be used to commit forgery"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to commit forgery" }
+    - " if he or she intends to use a forged, counterfeit, altered, falsified, duplicated, or reproduced document to deceive another person in order to cause a loss of, or damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "A person "
+        - { em: alters }
+        - " a document if he or she adds to, erases, or changes a part of the document that affects a legal, financial, or property right."
+      if: person_alters_document_if
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant "
+        - any: possessed
+          options:
+            - [ possessed, { sep: "," } ]
+            - [ { sep: or }, " displayed", { sep: "," } ]
+            - [ { sep: or }, " caused ", { opt: [ "or permitted" ], if: permitted }, " to be displayed" ]
+        - " the following documents: "
+        - field: "text.description_each_documents_when"
+          hint: "insert description of each documents when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant "
+        - any: possessed
+          options:
+            - [ possessed, { sep: "," } ]
+            - [ { sep: or }, " displayed", { sep: "," } ]
+            - [ { sep: or }, " caused ", { opt: [ "or permitted" ], if: permitted }, " to be displayed" ]
+        - " at least one of these documents and you all agree on which document "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: possessed
+          options:
+            - [ possessed, { sep: "," } ]
+            - [ { sep: or }, " displayed", { sep: "," } ]
+            - [ { sep: or }, " caused ", { opt: [ "or permitted" ], if: permitted }, " to be displayed" ]
+        - "."
+      if: people_allege_that_defendant

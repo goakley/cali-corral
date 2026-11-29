@@ -1,0 +1,105 @@
+# CALCRIM No. 1850. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1850"
+title: "Petty Theft With Prior Conviction (Pen. Code, § 666)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015, March 2018"
+  body_sha256: "981bca5192444f128a781aa1eba1b8a4bd4407b88aaf4241f0ad96f2278046bb"
+review: "machine-checked"
+questions:
+  - id: is_penal_institution
+    type: boolean
+    prompt: "Include “___ is a penal institution.”?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: city_jail_county_jail
+    type: choice
+    options:
+      - { id: o1, label: "city jail" }
+      - { id: o2, label: "county jail" }
+      - { id: o3, label: "state prison" }
+      - id: o4
+        label: "any facility, camp, hospital, or institution operated to confine, treat, employ…"
+      - { id: o5, label: "federal prison" }
+      - { id: o6, label: "___" }
+    prompt: "Choose one"
+  - id: penal_institution_includes_city
+    type: boolean
+    prompt: "Include “A penal institution includes [a] (city jail/county jail/state prison/…”?"
+  - id: for_limited_purpose
+    type: boolean
+    prompt: "Include “or for the limited purpose of ___”?"
+  - id: consider_evidence_presented_on
+    type: boolean
+    prompt: "Include “Consider the evidence presented on this allegation only when deciding…”?"
+  - id: you_must_consider_each
+    type: boolean
+    prompt: "Include “You must consider each alleged conviction separately.”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "If you find the defendant guilty of petty theft, you must then decide whether the People have proved the additional allegation that the defendant has been convicted of a theft offense before and served a term in a penal institution as a result of that conviction. It has already been determined that the defendant is the person named in exhibits "
+    - field: "text.numbers_descriptions_exhibits"
+      hint: "insert numbers or descriptions of exhibits"
+    - ". You must decide whether the evidence proves that the defendant was previously convicted of the alleged crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant was previously convicted of a theft offense" ], end: ";" }
+      - n: "2"
+        text: [ "The defendant served a term in a penal institution for that conviction" ]
+        end: "."
+        and: "AND"
+  - [ "The People allege that the defendant was previously convicted of:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A violation of "
+          - { field: "text.code_section_violated", hint: "insert code section violated" }
+          - ", on "
+          - { field: "text.date_conviction", hint: "insert date of conviction" }
+          - ", in the "
+          - { field: "text.name_court", hint: "insert name of court" }
+          - ", in Case Number "
+          - { field: "text.docket_case_number", hint: "insert docket or case number" }
+        end: "(;/.)"
+        label: bracketed
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: "@repeat" } ]
+  - - opt:
+        - { field: "text.name_penal_institution", hint: "insert name of penal institution" }
+        - " is a "
+        - { em: "penal institution" }
+        - "."
+      if: is_penal_institution
+  - - opt:
+        - "A "
+        - { em: "penal institution" }
+        - " includes "
+        - { opt: [ a ], if: a }
+        - " "
+        - choice: city_jail_county_jail
+          options:
+            - [ "city jail" ]
+            - [ "county jail" ]
+            - [ "state prison" ]
+            - - "any facility, camp, hospital, or institution operated to confine, treat, employ, train, and discipline persons in the legal custody of the Department of Corrections"
+            - [ "federal prison" ]
+            - [ { field: "text.specify_other_institution", hint: "specify other institution" } ]
+        - "."
+      if: penal_institution_includes_city
+  - - opt:
+        - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " alleged "
+        - opt:
+            - "or for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., assessing credibility of the defendant"
+          if: for_limited_purpose
+        - ". Do not consider this evidence for any other purpose."
+      if: consider_evidence_presented_on
+  - - opt: [ "You must consider each alleged conviction separately." ]
+      if: you_must_consider_each
+    - " The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

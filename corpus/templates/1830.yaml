@@ -1,0 +1,356 @@
+# CALCRIM No. 1830. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1830"
+title: "Extortion by Threat or Force (Pen. Code, §§ 518, 519)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2022"
+  body_sha256: "41972f99d18be47680845c233d403c74f19f6c1e68e85d344e4d4919b9561a40"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The bracket that opens “[Sexual conduct means any of the following:” never closes; the last bullet's “]” closes only that bullet. Read as closing after the last bullet."
+    evidence: "calcrim-2026, PDF p. 1290, lines 21–33 (opens “[Sexual conduct means any of the following:”; the list ends “the viewer.]”)"
+    status: confirmed
+  - id: e2
+    kind: punctuation
+    note: "The comma closing “[, or that person’s relative or family member,]” is printed for the optional “[or to expose or connect …]” that follows it. When that phrase is left out, the comma meets the element's “;” (“…family member,;”). Reproduced as printed; rule 10 covers only a following comma (see QUESTIONS.md Q7)."
+    evidence: "calcrim-2026, PDF p. 1289, line 16 (“person[, or that person’s relative or family member,] [or to”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: threat
+    type: multi
+    options: [ { id: o1, label: threat }, { id: o2, label: force } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 518”?"
+  - id: threatened_unlawfully_injure
+    type: multi
+    options:
+      - { id: o1, label: "threatened to unlawfully injure" }
+      - { id: o2, label: "used force against" }
+    prompt: "Which apply? (one or more)"
+  - id: another_person_third
+    type: multi
+    options:
+      - { id: o1, label: "another person or a third person" }
+      - { id: o2, label: "the property of another person or a third person" }
+    prompt: "Which apply? (one or more)"
+  - id: that_person_relative_family
+    type: boolean
+    prompt: "Include “, or that person’s relative or family member,”?"
+  - id: him_her_any_them
+    type: choice
+    options: [ { id: o1, label: him }, { id: o2, label: her }, { id: o3, label: "any of them" } ]
+    prompt: "Choose one"
+  - id: disgrace
+    type: multi
+    options:
+      - { id: o1, label: disgrace }
+      - { id: o2, label: crime }
+      - { id: o3, label: deformity }
+    prompt: "Which apply? (one or more)"
+  - id: expose_connect_him_her
+    type: boolean
+    prompt: "Include “or to expose or connect (him/her/any of them) with a (disgrace[,]/[or…”?"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—threatened to injure or used force" }
+      - { id: o2, label: "1B—threatened to accuse of crime" }
+      - { id: o3, label: "1C—threatened to expose secret" }
+    prompt: "Which alternative for element 1?"
+  - id: making_threat
+    type: multi
+    options: [ { id: o1, label: "making the threat" }, { id: o2, label: "using force" } ]
+    prompt: "Which apply? (one or more)"
+  - id: fear
+    type: multi
+    options: [ { id: o1, label: fear }, { id: o2, label: force } ]
+    prompt: "Which apply? (one or more)"
+  - { id: property, type: boolean, prompt: "Include “or property”?" }
+  - id: sexual_conduct
+    type: multi
+    options:
+      - { id: o1, label: "sexual conduct" }
+      - { id: o2, label: "an image of an intimate body part" }
+    prompt: "Which apply? (one or more)"
+  - id: that_involves_sexual_conduct
+    type: boolean
+    prompt: "Include “that involves (sexual conduct/[or] an image of an intimate body part)”?"
+  - id: give_defendant_money
+    type: multi
+    options:
+      - { id: o1, label: "to give the defendant money [or property]" }
+      - id: o2
+        label: "to give the defendant anything of value [that involves (sexual conduct/[or] an…"
+      - { id: o3, label: "to do an official act" }
+    prompt: "Which apply? (one or more)"
+  - id: threat_2
+    type: multi
+    options: [ { id: o1, label: threat }, { id: o2, label: "use of force" } ]
+    prompt: "Which apply? (one or more)"
+  - id: gave_defendant_money
+    type: multi
+    options:
+      - { id: o1, label: "gave the defendant money [or property]" }
+      - id: o2
+        label: "gave the defendant anything of value [that involves (sexual conduct/[or] an ima…"
+      - { id: o3, label: "did an official act" }
+    prompt: "Which apply? (one or more)"
+  - id: threat_use_force
+    type: choice
+    options: [ { id: o1, label: threat }, { id: o2, label: "use of force" } ]
+    prompt: "Choose one"
+  - id: threatening_do_something_that
+    type: boolean
+    prompt: "Include “Threatening to do something that a person has a legal right to do is…”?"
+  - id: threat_may_involve_harm
+    type: boolean
+    prompt: "Include “The threat may involve harm to be inflicted by the defendant or by so…”?"
+  - id: official_act_is_act
+    type: boolean
+    prompt: "Include “An official act is an act that a person does in his or her official c…”?"
+  - id: give_defendant_money_2
+    type: multi
+    options:
+      - { id: o1, label: "give the defendant money [or property]" }
+      - id: o2
+        label: "give the defendant anything of value [that involves (sexual conduct/[or] an ima…"
+      - { id: o3, label: "do an official act" }
+    prompt: "Which apply? (one or more)"
+  - id: secret_is_fact_that
+    type: boolean
+    prompt: "Give the paragraph beginning “A secret is a fact that:”?"
+  - id: or
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: sexual_intercourse_including_genital
+    type: boolean
+    prompt: "Give the paragraph beginning “Sexual intercourse, including genital-genital, oral-genital…”?"
+  - id: or_2
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: penetration_vagina_rectum_by
+    type: boolean
+    prompt: "Give the paragraph beginning “Penetration of the vagina or rectum by any object(;/.)”?"
+  - id: or_3
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: masturbation_for_purpose_sexual
+    type: boolean
+    prompt: "Give the paragraph beginning “Masturbation for the purpose of sexual stimulation of the v…”?"
+  - id: or_4
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: sadomasochistic_abuse_for_purpose
+    type: boolean
+    prompt: "Give the paragraph beginning “Sadomasochistic abuse for the purpose of sexual stimulation…”?"
+  - id: or_5
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: exhibition_genitals_pubic_rectal
+    type: boolean
+    prompt: "Give the paragraph beginning “Exhibition of the genitals or the pubic or rectal area of a…”?"
+  - id: defecation_urination_for_purpose
+    type: boolean
+    prompt: "Give the paragraph beginning “Defecation or urination for the purpose of sexual stimulati…”?"
+  - id: sexual_conduct_means_any
+    type: boolean
+    prompt: "Give the paragraph beginning “Sexual conduct means any of the following:”?"
+  - id: intimate_body_part_means
+    type: boolean
+    prompt: "Include “An intimate body part means any portion of the genitals, the anus, an…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with extortion by "
+    - { any: threat, options: [ [ threat ], [ { sep: or }, " force" ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 518" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—threatened to injure or used force"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - any: threatened_unlawfully_injure
+                    options: [ [ "threatened to unlawfully injure" ], [ { sep: or }, " used force against" ] ]
+                  - " "
+                  - any: another_person_third
+                    options:
+                      - [ "another person or a third person" ]
+                      - [ { sep: or }, " the property of another person or a third person" ]
+                end: ";"
+          - note: "Alternative 1B—threatened to accuse of crime"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant threatened to accuse another person"
+                  - opt: [ ", or that person’s relative or family member," ]
+                    if: that_person_relative_family
+                  - " of a crime"
+                end: ";"
+          - note: "Alternative 1C—threatened to expose secret"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant threatened to expose a secret about another person"
+                  - opt: [ ", or that person’s relative or family member,", { erratum: e2 } ]
+                    if: that_person_relative_family
+                  - " "
+                  - opt:
+                      - "or to expose or connect "
+                      - choice: him_her_any_them
+                        options: [ [ him ], [ her ], [ "any of them" ] ]
+                      - " with a "
+                      - any: disgrace
+                        options: [ [ disgrace, { sep: "," } ], [ { sep: or }, " crime", { sep: "," } ], [ { sep: or }, " deformity" ] ]
+                    if: expose_connect_him_her
+                end: ";"
+      - n: "2"
+        text:
+          - "When "
+          - { any: making_threat, options: [ [ "making the threat" ], [ { sep: or }, " using force" ] ] }
+          - ", the defendant intended to use that "
+          - { any: fear, options: [ [ fear ], [ { sep: or }, " force" ] ] }
+          - " to obtain the other person’s consent "
+          - any: give_defendant_money
+            options:
+              - [ "to give the defendant money ", { opt: [ "or property" ], if: property } ]
+              - - { sep: or }
+                - " to give the defendant anything of value "
+                - opt:
+                    - "that involves "
+                    - any: sexual_conduct
+                      options: [ [ "sexual conduct" ], [ { sep: or }, " an image of an intimate body part" ] ]
+                  if: that_involves_sexual_conduct
+              - [ { sep: or }, " to do an official act" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "As a result of the "
+          - { any: threat_2, options: [ [ threat ], [ { sep: or }, " use of force" ] ] }
+          - ", the other person consented "
+          - any: give_defendant_money
+            options:
+              - [ "to give the defendant money ", { opt: [ "or property" ], if: property } ]
+              - - { sep: or }
+                - " to give the defendant anything of value "
+                - opt:
+                    - "that involves "
+                    - any: sexual_conduct
+                      options: [ [ "sexual conduct" ], [ { sep: or }, " an image of an intimate body part" ] ]
+                  if: that_involves_sexual_conduct
+              - [ { sep: or }, " to do an official act" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "As a result of the "
+          - { any: threat_2, options: [ [ threat ], [ { sep: or }, " use of force" ] ] }
+          - ", the other person then "
+          - any: gave_defendant_money
+            options:
+              - [ "gave the defendant money ", { opt: [ "or property" ], if: property } ]
+              - - { sep: or }
+                - " gave the defendant anything of value "
+                - opt:
+                    - "that involves "
+                    - any: sexual_conduct
+                      options: [ [ "sexual conduct" ], [ { sep: or }, " an image of an intimate body part" ] ]
+                  if: that_involves_sexual_conduct
+              - [ { sep: or }, " did an official act" ]
+        end: "."
+        and: "AND"
+  - - "The term "
+    - { em: consent }
+    - " has a special meaning here. Consent for extortion can be coerced or unwilling, as long as it is given as a result of the wrongful use of force or fear."
+  - - "The "
+    - { choice: threat_use_force, options: [ [ threat ], [ "use of force" ] ] }
+    - " must be the controlling reason that the other person consented. If the person consented because of some other controlling reason, the defendant is not guilty of extortion."
+  - - opt:
+        - "Threatening to do something that a person has a legal right to do is not a threat to commit an unlawful injury."
+      if: threatening_do_something_that
+  - - opt: [ "The threat may involve harm to be inflicted by the defendant or by someone else." ]
+      if: threat_may_involve_harm
+  - - opt:
+        - "An "
+        - { em: "official act" }
+        - " is an act that a person does in his or her official capacity, using the authority of his or her public office."
+      if: official_act_is_act
+  - opt:
+      - [ "A ", { em: secret }, " is a fact that:" ]
+      - elements:
+          - n: "1"
+            text:
+              - "Is unknown to the general public or to someone who might be interested in knowing the fact"
+            end: ";"
+          - n: "2"
+            text:
+              - "Harms the threatened person’s reputation or other interest so greatly that he or she would be likely to "
+              - any: give_defendant_money_2
+                options:
+                  - [ "give the defendant money ", { opt: [ "or property" ], if: property } ]
+                  - - { sep: or }
+                    - " give the defendant anything of value "
+                    - opt:
+                        - "that involves "
+                        - any: sexual_conduct
+                          options: [ [ "sexual conduct" ], [ { sep: or }, " an image of an intimate body part" ] ]
+                      if: that_involves_sexual_conduct
+                  - [ { sep: or }, " do an official act" ]
+              - " to prevent the fact from being revealed"
+            end: "."
+            and: "AND"
+    if: secret_is_fact_that
+  - opt:
+      - [ { em: "Sexual conduct" }, " means any of the following:" ]
+      - opt:
+          - bullet:
+              - "Sexual intercourse, including genital-genital, oral-genital, anal-genital, or oral-anal, whether between persons of the same or opposite sex or between humans and animals"
+              - { choice: or, options: [ [ ";" ], [ "." ] ] }
+        if: sexual_intercourse_including_genital
+      - opt:
+          - bullet:
+              - "Penetration of the vagina or rectum by any object"
+              - { choice: or_2, options: [ [ ";" ], [ "." ] ] }
+        if: penetration_vagina_rectum_by
+      - opt:
+          - bullet:
+              - "Masturbation for the purpose of sexual stimulation of the viewer"
+              - { choice: or_3, options: [ [ ";" ], [ "." ] ] }
+        if: masturbation_for_purpose_sexual
+      - opt:
+          - bullet:
+              - "Sadomasochistic abuse for the purpose of sexual stimulation of the viewer"
+              - { choice: or_4, options: [ [ ";" ], [ "." ] ] }
+        if: sadomasochistic_abuse_for_purpose
+      - opt:
+          - bullet:
+              - "Exhibition of the genitals or the pubic or rectal area of any person for the purpose of sexual stimulation of the viewer"
+              - { choice: or_5, options: [ [ ";" ], [ "." ] ] }
+        if: exhibition_genitals_pubic_rectal
+      - opt:
+          - bullet: [ "Defecation or urination for the purpose of sexual stimulation of the viewer." ]
+        if: defecation_urination_for_purpose
+    if: sexual_conduct_means_any
+    unclosed: e1
+  - - opt:
+        - "An "
+        - { em: "intimate body part" }
+        - " means any portion of the genitals, the anus, and, in the case of a female, also includes any portion of the breasts below the top of the areola that is either uncovered or clearly visible through clothing."
+      if: intimate_body_part_means

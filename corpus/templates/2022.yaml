@@ -1,0 +1,171 @@
+# CALCRIM No. 2022. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2022"
+title: "False Financial Statement: Reaffirming Statement (Pen. Code, § 532a(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "756f7157fe52e496274116197cc32c1d433b5cfa9778df5bc3efabc11738da85"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: his_her_another_person
+    type: choice
+    options:
+      - { id: o1, label: "his/her" }
+      - { id: o2, label: "another person’s" }
+      - { id: o3, label: "a corporation’s" }
+    prompt: "Choose one"
+  - id: financial_condition
+    type: multi
+    options:
+      - { id: o1, label: "financial condition" }
+      - { id: o2, label: means }
+      - { id: o3, label: "ability to pay" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 532a(3)”?"
+  - id: in_which_defendant
+    type: multi
+    options:
+      - { id: o1, label: "in which the defendant had an interest" }
+      - { id: o2, label: "for which the defendant was acting" }
+    prompt: "Which apply? (one or more)"
+  - id: another_person_firm_corporation
+    type: choice
+    options:
+      - { id: o1, label: "another person" }
+      - id: o2
+        label: "a firm or corporation (in which the defendant had an interest/[or] for which th…"
+    prompt: "Choose one"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—statement made about defendant himself/herself" }
+      - { id: o2, label: "1B—statement made about someone else or a corporation" }
+    prompt: "Which alternative for element 1?"
+  - id: delivery_personal_property
+    type: multi
+    options:
+      - { id: o1, label: "delivery of personal property" }
+      - { id: o2, label: "payment of cash" }
+      - { id: o3, label: "making of a loan" }
+      - { id: o4, label: "extension of credit" }
+      - { id: o5, label: "execution of a contract of guaranty or suretyship" }
+      - { id: o6, label: "discount of an account receivable" }
+      - id: o7
+        label: "making, acceptance, discount, sale, or endorsement of a bill of exchange or pro…"
+    prompt: "Which apply? (one or more)"
+  - id: other_person_corporation
+    type: choice
+    options: [ { id: o1, label: "other person" }, { id: o2, label: corporation } ]
+    prompt: "Choose one"
+  - id: his_her_benefit_benefit
+    type: choice
+    options:
+      - { id: o1, label: "(his/her) benefit" }
+      - { id: o2, label: "the benefit of the (other person/corporation)" }
+    prompt: "Choose one"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant represented that the following s…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with representing in writing that a false written statement about "
+    - choice: his_her_another_person
+      options:
+        - [ { pronoun: defendant, forms: [ his, her ], bare: true } ]
+        - [ "another person’s" ]
+        - [ "a corporation’s" ]
+    - " "
+    - any: financial_condition
+      options:
+        - [ "financial condition", { sep: "," } ]
+        - [ { sep: or }, " means", { sep: "," } ]
+        - [ { sep: or }, " ability to pay" ]
+    - " was true "
+    - opt: [ "in violation of Penal Code section 532a", "(", "3", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—statement made about defendant himself/herself"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant knew a written statement had been made about "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " "
+                  - any: financial_condition
+                    options:
+                      - [ "financial condition", { sep: "," } ]
+                      - [ { sep: or }, " means", { sep: "," } ]
+                      - [ { sep: or }, " ability to pay" ]
+                end: ";"
+          - note: "Alternative 1B—statement made about someone else or a corporation"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant knew a written statement had been made about the "
+                  - any: financial_condition
+                    options:
+                      - [ "financial condition", { sep: "," } ]
+                      - [ { sep: or }, " means", { sep: "," } ]
+                      - [ { sep: or }, " ability to pay" ]
+                  - " of "
+                  - choice: another_person_firm_corporation
+                    options:
+                      - [ "another person" ]
+                      - - "a firm or corporation "
+                        - any: in_which_defendant
+                          options:
+                            - [ "in which the defendant had an interest" ]
+                            - [ { sep: or }, " for which the defendant was acting" ]
+                end: ";"
+      - n: "2"
+        text:
+          - "After that first written statement had been made, the defendant made a second written statement representing that the contents of the first statement were true at the time of the second statement"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that the contents of the first statement were not true at the time "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " made the second statement"
+        end: ";"
+      - n: "4"
+        text:
+          - "Based on the second statement, the defendant obtained the "
+          - any: delivery_personal_property
+            options:
+              - [ "delivery of personal property", { sep: "," } ]
+              - [ { sep: or }, " payment of cash", { sep: "," } ]
+              - [ { sep: or }, " making of a loan", { sep: "," } ]
+              - [ { sep: or }, " extension of credit", { sep: "," } ]
+              - [ { sep: or }, " execution of a contract of guaranty or suretyship", { sep: "," } ]
+              - [ { sep: or }, " discount of an account receivable", { sep: "," } ]
+              - - { sep: or }
+                - " making, acceptance, discount, sale, or endorsement of a bill of exchange or promissory note"
+          - " for "
+          - choice: his_her_benefit_benefit
+            options:
+              - [ { pronoun: defendant, forms: [ his, her ] }, " benefit" ]
+              - - "the benefit of the "
+                - choice: other_person_corporation
+                  options: [ [ "other person" ], [ corporation ] ]
+                  link: { q: his_her_another_person, map: [ o2, o3 ] }
+        end: "."
+        and: "AND"
+  - - opt:
+        - "The People allege that the defendant represented that the following statements were true: "
+        - field: "text.descriptions_when_multiple_statements"
+          hint: "insert descriptions when multiple statements alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant represented that at least one of these statements was true while knowing that the statement was false. You must all agree on which false statement "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " represented to be true."
+      if: people_allege_that_defendant

@@ -1,0 +1,105 @@
+# CALCRIM No. 2041. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2041"
+title: "Fraudulent Possession of Personal Identifying Information (Pen. Code, § 530.5(c)(1), (2), or (3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised April 2010"
+  body_sha256: "94ae2416332e08681d6ec45a45de43a563a6e1389c8d3d053b1677c45e1829d6"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: with_prior_conviction_for
+    type: boolean
+    prompt: "Include “with a prior conviction for the same offense”?"
+  - id: q_1_2_3
+    type: choice
+    options: [ { id: o1, label: "(1)" }, { id: o2, label: "(2)" }, { id: o3, label: "(3)" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 530.5(c)((1)/(2)/(3))”?"
+  - id: another_person_ten_more
+    type: choice
+    options: [ { id: o1, label: "another person" }, { id: o2, label: "ten or more other persons" } ]
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant has a prior conviction for ___”)?"
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: "services[,] [or] something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: as_used_here_person
+    type: boolean
+    prompt: "Include “As used here, person means a human being, whether living or dead, or…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with the fraudulent possession of personal identifying information "
+    - { opt: [ "with a prior conviction for the same offense" ], if: with_prior_conviction_for }
+    - opt:
+        - "in violation of Penal Code section 530.5"
+        - "("
+        - c
+        - ")"
+        - { choice: q_1_2_3, options: [ [ "(", "1", ")" ], [ "(", "2", ")" ], [ "(", "3", ")" ] ] }
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant acquired or kept the personal identifying information of "
+          - choice: another_person_ten_more
+            options: [ [ "another person" ], [ "ten or more other persons" ] ]
+        end: ";"
+      - n: "2"
+        text: [ "The defendant did so with the intent to defraud another person" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give paragraph 3 if defendant is charged with having a prior conviction and has not stipulated to that conviction."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant has a prior conviction for "
+          - field: "text.prior_conviction_suffered_pursuant"
+            hint: "insert prior conviction suffered pursuant to Penal Code section 530.5"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "A person intends to "
+    - { em: defraud }
+    - " if he or she intends to deceive another person in order to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - - { sep: or }
+          - " services"
+          - { opt: [ "," ], if: choice }
+          - " "
+          - { opt: [ or ], if: or }
+          - " something "
+          - { opt: [ else ], if: else }
+          - " of value"
+    - ", or to cause damage to a legal, financial, or property right."
+  - - { em: "Personal identifying information" }
+    - " means "
+    - field: "text.relevant_items_from_pen"
+      hint: "insert relevant items from Pen. Code, § 530.55(b)"
+    - " or an equivalent form of identification."
+  - - opt:
+        - "As used here, "
+        - { em: person }
+        - " means a human being, whether living or dead, or a firm, association, organization, partnership, business trust, company, corporation, limited liability company, public entity or any other legal entity."
+      if: as_used_here_person
+  - - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."

@@ -1,0 +1,477 @@
+# CALCRIM No. 1970. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1970"
+title: "Making, Using, etc., Check Knowing Funds Insufficient (Pen. Code, § 476a)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015"
+  body_sha256: a8043b23108c67dcef76419205487437195d64c6e6db825344a85922dae6cfb8
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: making
+    type: multi
+    options:
+      - { id: o1, label: making }
+      - { id: o2, label: drawing }
+      - { id: o3, label: delivering }
+      - { id: o4, label: using }
+      - { id: o5, label: "attempting to use" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: check
+    type: multi
+    options: [ { id: o1, label: check }, { id: o2, label: draft }, { id: o3, label: order } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 476a”?"
+  - id: made
+    type: multi
+    options:
+      - { id: o1, label: made }
+      - { id: o2, label: drew }
+      - { id: o3, label: delivered }
+      - { id: o4, label: used }
+      - { id: o5, label: "attempted to use" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: bank_depositary
+    type: multi
+    options:
+      - { id: o1, label: "bank or depositary" }
+      - { id: o2, label: person }
+      - { id: o3, label: firm }
+      - { id: o4, label: corporation }
+    prompt: "Which apply? (one or more)"
+  - id: for_himself_herself
+    type: multi
+    options:
+      - { id: o1, label: "for (himself/herself)" }
+      - { id: o2, label: "as an agent or representative of someone else" }
+      - { id: o3, label: "as an officer of a corporation" }
+    prompt: "Which apply? (one or more)"
+  - id: were_was
+    type: choice
+    options: [ { id: o1, label: were }, { id: o2, label: was } ]
+    prompt: "Choose one"
+  - id: funds_in
+    type: multi
+    options: [ { id: o1, label: "funds in" }, { id: o2, label: "credit with" } ]
+    prompt: "Which apply? (one or more)"
+  - id: checks
+    type: multi
+    options: [ { id: o1, label: checks }, { id: o2, label: drafts }, { id: o3, label: orders } ]
+    prompt: "Which apply? (one or more)"
+  - id: funds
+    type: multi
+    options: [ { id: o1, label: funds }, { id: o2, label: credit } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    prompt: "Choose one"
+  - id: check_2
+    type: multi
+    options: [ { id: o1, label: check }, { id: o2, label: draft }, { id: o3, label: order } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_4
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: causes_it_be_written
+    type: boolean
+    prompt: "Include “or causes it to be written”?"
+  - id: credit_as_used_here
+    type: boolean
+    prompt: "Include “Credit, as used here, is an arrangement or understanding with a (bank…”?"
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: uses
+    type: multi
+    options: [ { id: o1, label: uses }, { id: o2, label: "attempts to use" } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_5
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: person_uses_attempts_use
+    type: boolean
+    prompt: "Include “A person (uses/[or] attempts to use) (a/an) (check[,]/[or] draft[,]/[…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (made[,]/[or] drew[,]/[or] deliv…”?"
+  - id: a_or_an_6
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of (making[,]/[or] drawing[,]/[or] d…”?"
+  - id: a_or_an_7
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: check_3
+    type: multi
+    options: [ { id: o1, label: check }, { id: o2, label: draft }, { id: o3, label: order } ]
+    prompt: "Which apply? (one or more)"
+  - id: even_if_defendant_made
+    type: boolean
+    prompt: "Give the paragraph beginning “Even if the defendant (made[,]/[or] drew[,]/[or] delivered[…”?"
+  - id: if_when_defendant_made
+    type: boolean
+    prompt: "Give the paragraph beginning “If, when the defendant (made[,]/[or] drew[,]/[or] delivered…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: making
+      options:
+        - [ making, { sep: "," } ]
+        - [ { sep: or }, " drawing", { sep: "," } ]
+        - [ { sep: or }, " delivering", { sep: "," } ]
+        - [ { sep: or }, " using", { sep: "," } ]
+        - [ { sep: or }, " attempting to use" ]
+    - " "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - any: check
+      options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+    - " knowing that there were insufficient funds for payment of the "
+    - any: check
+      options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 476a" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully "
+          - any: made
+            options:
+              - [ made, { sep: "," } ]
+              - [ { sep: or }, " drew", { sep: "," } ]
+              - [ { sep: or }, " delivered", { sep: "," } ]
+              - [ { sep: or }, " used", { sep: "," } ]
+              - [ { sep: or }, " attempted to use" ]
+          - " "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: check
+            options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+          - " on a "
+          - any: bank_depositary
+            options:
+              - [ "bank or depositary", { sep: "," } ]
+              - [ { sep: or }, " person", { sep: "," } ]
+              - [ { sep: or }, " firm", { sep: "," } ]
+              - [ { sep: or }, " corporation" ]
+          - " for the payment of money"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant acted "
+          - any: for_himself_herself
+            options:
+              - [ "for ", { pronoun: defendant, forms: [ himself, herself ] }, { sep: "," } ]
+              - [ { sep: or }, " as an agent or representative of someone else", { sep: "," } ]
+              - [ { sep: or }, " as an officer of a corporation" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant "
+          - any: made
+            options:
+              - [ made, { sep: "," } ]
+              - [ { sep: or }, " drew", { sep: "," } ]
+              - [ { sep: or }, " delivered", { sep: "," } ]
+              - [ { sep: or }, " used", { sep: "," } ]
+              - [ { sep: or }, " attempted to use" ]
+          - " the "
+          - any: check
+            options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+          - ", there "
+          - { choice: were_was, options: [ [ were ], [ was ] ] }
+          - " insufficient "
+          - { any: funds_in, options: [ [ "funds in" ], [ { sep: or }, " credit with" ] ] }
+          - " the "
+          - any: bank_depositary
+            options:
+              - [ "bank or depositary", { sep: "," } ]
+              - [ { sep: or }, " person", { sep: "," } ]
+              - [ { sep: or }, " firm", { sep: "," } ]
+              - [ { sep: or }, " corporation" ]
+          - " to cover full payment of the "
+          - any: check
+            options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+          - " and all other outstanding "
+          - any: checks
+            options: [ [ checks, { sep: "," } ], [ { sep: or }, " drafts", { sep: "," } ], [ { sep: or }, " orders" ] ]
+          - " on that account"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew that there "
+          - { choice: were_was, options: [ [ were ], [ was ] ] }
+          - " insufficient "
+          - { any: funds, options: [ [ funds ], [ { sep: or }, " credit" ] ] }
+          - " available in that account"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant "
+          - any: made
+            options:
+              - [ made, { sep: "," } ]
+              - [ { sep: or }, " drew", { sep: "," } ]
+              - [ { sep: or }, " delivered", { sep: "," } ]
+              - [ { sep: or }, " used", { sep: "," } ]
+              - [ { sep: or }, " attempted to use" ]
+          - " the "
+          - any: check
+            options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to defraud"
+        end: "."
+        and: "AND"
+  - - { choice: a_or_an_3, options: [ [ "A" ], [ "An" ] ] }
+    - " "
+    - any: check_2
+      options:
+        - [ { em: check }, { sep: "," } ]
+        - [ { sep: or }, " ", { em: draft }, { sep: "," } ]
+        - [ { sep: or }, " ", { em: order } ]
+    - " is a written document directing a "
+    - any: bank_depositary
+      options:
+        - [ "bank or depositary", { sep: "," } ]
+        - [ { sep: or }, " person", { sep: "," } ]
+        - [ { sep: or }, " firm", { sep: "," } ]
+        - [ { sep: or }, " corporation" ]
+    - " to pay the indicated amount to a person named as payee or to someone designated by that person."
+  - - "A person "
+    - { em: "makes or draws" }
+    - " "
+    - { choice: a_or_an_4, options: [ [ a ], [ an ] ] }
+    - " "
+    - any: check
+      options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+    - " when he or she writes it "
+    - { opt: [ "or causes it to be written" ], if: causes_it_be_written }
+    - " and signs it to authorize payment."
+  - - opt:
+        - { em: "Credit" }
+        - ", as used here, is an arrangement or understanding with a "
+        - any: bank_depositary
+          options:
+            - [ "bank or depositary", { sep: "," } ]
+            - [ { sep: or }, " person", { sep: "," } ]
+            - [ { sep: or }, " firm", { sep: "," } ]
+            - [ { sep: or }, " corporation" ]
+        - " for payment of money authorized by "
+        - any: check
+          options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+        - "."
+      if: credit_as_used_here
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt:
+        - "A person "
+        - { any: uses, options: [ [ { em: uses } ], [ { sep: or }, " ", { em: "attempts to use" } ] ] }
+        - " "
+        - { choice: a_or_an_5, options: [ [ a ], [ an ] ] }
+        - " "
+        - any: check
+          options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+        - " if he or she represents to someone that the instrument is genuine. The representation may be made by words or conduct and may be either direct or indirect."
+      if: person_uses_attempts_use
+  - - opt:
+        - "The People allege that the defendant "
+        - any: made
+          options:
+            - [ made, { sep: "," } ]
+            - [ { sep: or }, " drew", { sep: "," } ]
+            - [ { sep: or }, " delivered", { sep: "," } ]
+            - [ { sep: or }, " used", { sep: "," } ]
+            - [ { sep: or }, " attempted to use" ]
+        - " the following items: "
+        - field: "text.description_each_instrument_when"
+          hint: "insert description of each instrument when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant "
+        - any: made
+          options:
+            - [ made, { sep: "," } ]
+            - [ { sep: or }, " drew", { sep: "," } ]
+            - [ { sep: or }, " delivered", { sep: "," } ]
+            - [ { sep: or }, " used", { sep: "," } ]
+            - [ { sep: or }, " attempted to use" ]
+        - " at least one of these items and you all agree on which item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: made
+          options:
+            - [ made, { sep: "," } ]
+            - [ { sep: or }, " drew", { sep: "," } ]
+            - [ { sep: or }, " delivered", { sep: "," } ]
+            - [ { sep: or }, " used", { sep: "," } ]
+            - [ { sep: or }, " attempted to use" ]
+        - "."
+      if: people_allege_that_defendant
+  - - opt:
+        - "If you find the defendant guilty of "
+        - any: making
+          options:
+            - [ making, { sep: "," } ]
+            - [ { sep: or }, " drawing", { sep: "," } ]
+            - [ { sep: or }, " delivering", { sep: "," } ]
+            - [ { sep: or }, " using", { sep: "," } ]
+            - [ { sep: or }, " attempting to use" ]
+        - " "
+        - { choice: a_or_an_6, options: [ [ a ], [ an ] ] }
+        - " "
+        - any: check
+          options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+        - " knowing that there were insufficient funds for payment of the "
+        - any: check
+          options: [ [ check, { sep: "," } ], [ { sep: or }, " draft", { sep: "," } ], [ { sep: or }, " order" ] ]
+        - " you must also determine whether the defendant was previously convicted of "
+        - field: "text.at_least_three_theft"
+          hint: "insert at least three theft crimes specified in Penal Code section 476a(b)"
+        - "."
+      if: if_you_find_defendant
+  - { note: "Defense: Reasonable Expectation of Payment", governs: [ even_if_defendant_made ] }
+  - opt:
+      - - "Even if the defendant "
+        - any: made
+          options:
+            - [ made, { sep: "," } ]
+            - [ { sep: or }, " drew", { sep: "," } ]
+            - [ { sep: or }, " delivered", { sep: "," } ]
+            - [ { sep: or }, " used", { sep: "," } ]
+            - [ { sep: or }, " attempted to use" ]
+        - " "
+        - { choice: a_or_an_7, options: [ [ a ], [ an ] ] }
+        - " "
+        - any: check_3
+          options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+        - " knowing that there were insufficient funds for payment of the "
+        - any: check_3
+          options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+        - ", the defendant did not intend to defraud if, at the time "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " acted, "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the "
+        - any: check_3
+          options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+        - " would be paid by the "
+        - any: bank_depositary
+          options:
+            - [ "bank or depositary", { sep: "," } ]
+            - [ { sep: or }, " person", { sep: "," } ]
+            - [ { sep: or }, " firm", { sep: "," } ]
+            - [ { sep: or }, " corporation" ]
+        - " when presented for payment."
+      - - "The People have the burden of proving beyond a reasonable doubt that the defendant intended to defraud. If the People have not met this burden, you must find the defendant not guilty of this crime."
+    if: even_if_defendant_made
+  - note: "Defense: Defendant Informed Payee About Insufficient Funds"
+    governs: [ if_when_defendant_made ]
+  - opt:
+      - - "If, when the defendant "
+        - any: made
+          options:
+            - [ made, { sep: "," } ]
+            - [ { sep: or }, " drew", { sep: "," } ]
+            - [ { sep: or }, " delivered", { sep: "," } ]
+            - [ { sep: or }, " used", { sep: "," } ]
+            - [ { sep: or }, " attempted to use" ]
+        - " the "
+        - any: check_3
+          options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+        - ", "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " told the person designated to receive payment on the "
+        - any: check_3
+          options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+        - " that there were insufficient funds to allow the "
+        - any: check_3
+          options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+        - " to be paid, then the defendant is not guilty of this crime."
+      - - "The People have the burden of proving beyond a reasonable doubt that when the defendant "
+        - any: made
+          options:
+            - [ made, { sep: "," } ]
+            - [ { sep: or }, " drew", { sep: "," } ]
+            - [ { sep: or }, " delivered", { sep: "," } ]
+            - [ { sep: or }, " used", { sep: "," } ]
+            - [ { sep: or }, " attempted to use" ]
+        - " the "
+        - any: check_3
+          options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+        - ", "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " did not tell the person designated to receive payment that there were insufficient funds to allow the "
+        - any: check_3
+          options: [ [ check, { sep: "," } ], [ draft, { sep: "," } ], [ { sep: or }, " order" ] ]
+        - " to be paid. If the People have not met this burden, you must find the defendant not guilty of this crime."
+    if: if_when_defendant_made

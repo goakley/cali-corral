@@ -1,0 +1,24 @@
+# CALCRIM No. 1860. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1860"
+title: "Owner’s Opinion of Value"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "1d4316cc95a67a94a11d86a099abd98e661df78622bc4bcb30dec52a5c6d2241"
+review: "machine-checked"
+questions: [ { id: allegedly, type: boolean, prompt: "Include “allegedly”?" } ]
+body:
+  - - "A witness gave "
+    - { pronoun: witness, forms: [ his, her ] }
+    - " opinion of the value of the property "
+    - { pronoun: witness, forms: [ he, she ] }
+    - " "
+    - { opt: [ allegedly ], if: allegedly }
+    - " owned. In considering the opinion, you may but are not required to accept it as true or correct. Consider the reasons the witness gave for any opinion, the facts or information on which "
+    - { pronoun: witness, forms: [ he, she ] }
+    - " relied in forming that opinion, and whether the information on which the witness relied was true and accurate. You may disregard all or any part of an opinion that you find unbelievable or unreasonable. You may give the opinion whatever weight, if any, you believe it deserves."
+people:
+  witness: { label: "Witness who gave the opinion of value" }

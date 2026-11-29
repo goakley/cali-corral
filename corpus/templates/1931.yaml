@@ -1,0 +1,146 @@
+# CALCRIM No. 1931. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1931"
+title: "Possession of Blank Check: With Intent to Defraud (Pen. Code, § 475(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: cfb0cc120a216f3fd480e2668578e2ab13625c4b45bc082a9641bf39fd007f52
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: blank
+    type: multi
+    options: [ { id: o1, label: blank }, { id: o2, label: unfinished } ]
+    prompt: "Which apply? (one or more)"
+  - id: check
+    type: multi
+    options:
+      - { id: o1, label: check }
+      - { id: o2, label: note }
+      - { id: o3, label: "money order" }
+      - { id: o4, label: "traveler’s check" }
+      - { id: o5, label: "bank bill" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 475(b)”?"
+  - { id: aid_completion, type: boolean, prompt: "Include “or aid the completion of”?" }
+  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: money
+    type: multi
+    options:
+      - { id: o1, label: money }
+      - { id: o2, label: goods }
+      - { id: o3, label: services }
+      - { id: o4, label: "something [else] of value" }
+    prompt: "Which apply? (one or more)"
+  - id: governmental_agency_corporation_business
+    type: choice
+    options:
+      - { id: o1, label: "a governmental agency" }
+      - { id: o2, label: "a corporation" }
+      - { id: o3, label: "a business" }
+      - { id: o4, label: "an association" }
+      - { id: o5, label: "the body politic" }
+    prompt: "Choose one"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
+  - id: check_note_money_order
+    type: boolean
+    prompt: "Include “The (check[,]/[or] note[,]/[or] money order[,]/[or] traveler’s check[…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following document…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing a "
+    - { any: blank, options: [ [ blank ], [ { sep: or }, " unfinished" ] ] }
+    - " "
+    - any: check
+      options:
+        - [ check, { sep: "," } ]
+        - [ { sep: or }, " note", { sep: "," } ]
+        - [ { sep: or }, " money order", { sep: "," } ]
+        - [ { sep: or }, " traveler’s check", { sep: "," } ]
+        - [ { sep: or }, " bank bill" ]
+    - " with intent to defraud "
+    - opt: [ "in violation of Penal Code section 475", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed a "
+          - { any: blank, options: [ [ blank ], [ { sep: or }, " unfinished" ] ] }
+          - " "
+          - any: check
+            options:
+              - [ check, { sep: "," } ]
+              - [ { sep: or }, " note", { sep: "," } ]
+              - [ { sep: or }, " money order", { sep: "," } ]
+              - [ { sep: or }, " traveler’s check", { sep: "," } ]
+              - [ { sep: or }, " bank bill" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant possessed the document, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to complete "
+          - { opt: [ "or aid the completion of" ], if: aid_completion }
+          - " the document in order to defraud"
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "intends to defraud" }
+    - " if he or she intends to deceive another person either to cause a loss of "
+    - any: money
+      options:
+        - [ money, { sep: "," } ]
+        - [ { sep: or }, " goods", { sep: "," } ]
+        - [ { sep: or }, " services", { sep: "," } ]
+        - [ { sep: or }, " something ", { opt: [ else ], if: else }, " of value" ]
+    - ", or to cause damage to, a legal, financial, or property right."
+  - - opt:
+        - "For the purpose of this instruction, a "
+        - { em: person }
+        - " includes "
+        - choice: governmental_agency_corporation_business
+          options:
+            - [ "a governmental agency" ]
+            - [ "a corporation" ]
+            - [ "a business" ]
+            - [ "an association" ]
+            - [ "the body politic" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "It is not necessary that anyone actually be defrauded or actually suffer a financial, legal, or property loss as a result of the defendant’s acts."
+      if: it_is_not_necessary
+  - - opt:
+        - "The "
+        - any: check
+          options:
+            - [ check, { sep: "," } ]
+            - [ { sep: or }, " note", { sep: "," } ]
+            - [ { sep: or }, " money order", { sep: "," } ]
+            - [ { sep: or }, " traveler’s check", { sep: "," } ]
+            - [ { sep: or }, " bank bill" ]
+        - " may be real or fictitious."
+      if: check_note_money_order
+  - - opt:
+        - "The People allege that the defendant possessed the following documents: "
+        - field: "text.description_each_document_when"
+          hint: "insert description of each document when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant possessed at least one of these documents and you all agree on which document "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant

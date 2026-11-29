@@ -1,0 +1,62 @@
+{
+  "answers": {
+    "in_count": true,
+    "forging": [
+      "o1",
+      "o2"
+    ],
+    "government_public_corporate": "o3",
+    "falsely_making": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "falsely_making_forging_counterfeiting": true,
+    "in_violation_penal_code": true,
+    "forged": [
+      "o1",
+      "o2"
+    ],
+    "falsely_made": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "falsely_made_forged_counterfeited": true,
+    "this_state": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+    ],
+    "else": true,
+    "money": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "governmental_agency_corporation_business": "o5",
+    "for_purpose_this_instruction": true,
+    "it_is_not_necessary": true,
+    "forged_2": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "people_allege_that_defendant": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_each_seal_impression": "example description each seal impression"
+  }
+}

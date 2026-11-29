@@ -1,0 +1,123 @@
+# CALCRIM No. 1806. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1806"
+title: "Theft by Embezzlement (Pen. Code, §§ 484, 503)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, April 2008, October 2010, April 2011"
+  body_sha256: "7ba2acbdde380435b165fa93368ac032886df22b1469007beffa139f6c25d871"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: grand_petty_2
+    type: choice
+    options: [ { id: o1, label: grand }, { id: o2, label: petty } ]
+    prompt: "Choose one"
+  - { id: grand_petty, type: boolean, prompt: "Include “grand/petty”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 503”?"
+  - { id: owner_agent, type: boolean, prompt: "Include “or the owner’s agent”?" }
+  - { id: owner_agent_2, type: boolean, prompt: "Include “or owner’s agent”?" }
+  - id: converted_used
+    type: choice
+    options: [ { id: o1, label: converted }, { id: o2, label: used } ]
+    prompt: "Choose one"
+  - id: it_its_use
+    type: choice
+    options: [ { id: o1, label: it }, { id: o2, label: "its use" } ]
+    prompt: "Choose one"
+  - id: good_faith_belief_in
+    type: boolean
+    prompt: "Include “A good faith belief in acting with authorization to use the property…”?"
+  - id: in_deciding_whether_defendant
+    type: boolean
+    prompt: "Include “In deciding whether the defendant believed that (he/she) had a right…”?"
+  - id: intent_deprive_owner_property
+    type: boolean
+    prompt: "Include “An intent to deprive the owner of property, even temporarily, is enou…”?"
+  - id: intent_restore_property_its
+    type: boolean
+    prompt: "Include “Intent to restore the property to its owner is not a defense.”?"
+  - id: agent_is_someone_whom
+    type: boolean
+    prompt: "Include “An agent is someone to whom the owner has given complete or partial a…”?"
+  - id: for_petty_theft_property
+    type: boolean
+    prompt: "Include “For petty theft, the property taken can be of any value, no matter ho…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - opt: [ { choice: grand_petty_2, options: [ [ grand ], [ petty ] ], bare: true } ]
+      if: grand_petty
+    - " theft by embezzlement "
+    - { opt: [ "in violation of Penal Code section 503" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "An owner "
+          - { opt: [ "or the owner’s agent" ], if: owner_agent }
+          - " entrusted "
+          - { pronoun: owner, forms: [ his, her ] }
+          - " property to the defendant"
+        end: ";"
+      - n: "2"
+        text:
+          - "The owner "
+          - { opt: [ "or owner’s agent" ], if: owner_agent_2 }
+          - " did so because "
+          - { pronoun: owner, forms: [ he, she ] }
+          - " trusted the defendant"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant fraudulently "
+          - { choice: converted_used, options: [ [ converted ], [ used ] ] }
+          - " that property for "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " own benefit"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant "
+          - { choice: converted_used, options: [ [ converted ], [ used ] ] }
+          - " the property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to deprive the owner of "
+          - { choice: it_its_use, options: [ [ it ], [ "its use" ] ] }
+        end: "."
+        and: "AND"
+  - - "A person acts "
+    - { em: fraudulently }
+    - " when he or she takes undue advantage of another person or causes a loss to that person by breaching a duty, trust or confidence."
+  - - opt: [ "A good faith belief in acting with authorization to use the property is a defense." ]
+      if: good_faith_belief_in
+  - - opt:
+        - "In deciding whether the defendant believed that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had a right to the property and whether "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " held that belief in good faith, consider all the facts known to "
+        - { pronoun: defendant, forms: [ him, her ] }
+        - " at the time "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " obtained the property, along with all the other evidence in the case. The defendant may hold a belief in good faith even if the belief is mistaken or unreasonable. But if the defendant was aware of facts that made that belief completely unreasonable, you may conclude that the belief was not held in good faith."
+      if: in_deciding_whether_defendant
+  - - opt: [ "An intent to deprive the owner of property, even temporarily, is enough." ]
+      if: intent_deprive_owner_property
+  - - opt: [ "Intent to restore the property to its owner is not a defense." ]
+      if: intent_restore_property_its
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is someone to whom the owner has given complete or partial authority and control over the owner’s property."
+      if: agent_is_someone_whom
+  - - opt: [ "For petty theft, the property taken can be of any value, no matter how slight." ]
+      if: for_petty_theft_property
+people:
+  owner: { label: "Owner (or owner’s agent)" }

@@ -1,0 +1,51 @@
+# CALCRIM No. 1803. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1803"
+title: "Theft: By Employee or Agent (Pen. Code, § 487(b)(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "23828e72d824a2c5d05b9da90906b606e8e26a3266a3edad2d2711b6ca0c6b00"
+review: "machine-checked"
+questions:
+  - id: employee_agent
+    type: choice
+    options: [ { id: o1, label: employee }, { id: o2, label: agent } ]
+    prompt: "Choose one"
+  - { id: services, type: boolean, prompt: "Include “or services”?" }
+  - id: agent_is_person_who
+    type: boolean
+    prompt: "Include “An agent is a person who represents someone else in dealing with othe…”?"
+body:
+  - - "If you conclude that the defendant committed more than one theft, you must decide whether the defendant committed multiple petty thefts or a single grand theft. To prove that the defendant is guilty of a single grand theft, the People must prove that:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was an "
+          - { choice: employee_agent, options: [ [ employee ], [ agent ] ] }
+          - " of "
+          - { field: "employer_principal.name", hint: "insert name of employer/principal" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant committed theft of property "
+          - { opt: [ "or services" ], if: services }
+          - " from "
+          - { field: "employer_principal.name", hint: "insert name of employer/principal" }
+        end: ";"
+      - n: "3"
+        text:
+          - "The combined value of the property "
+          - { opt: [ "or services" ], if: services }
+          - " that the defendant obtained during a period of 12 consecutive months was $950 or more"
+        end: "."
+        and: "AND"
+  - - "If you conclude that the People have failed to prove grand theft, any multiple thefts you have found proven are petty thefts."
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is a person who represents someone else in dealing with other people, corporations, or entities."
+      if: agent_is_person_who
+people: { employer_principal: { label: "Employer/principal", uses: [ name ] } }
