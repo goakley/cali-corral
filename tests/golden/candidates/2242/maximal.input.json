@@ -1,0 +1,75 @@
+{
+  "answers": {
+    "in_count": true,
+    "altering": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7",
+      "o8",
+      "o9"
+    ],
+    "a": true,
+    "in_violation_vehicle_code": true,
+    "altered": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7",
+      "o8",
+      "o9"
+    ],
+    "a_2": true,
+    "misrepresent_identity": [
+      "o1",
+      "o2"
+    ],
+    "a_3": true,
+    "a_4": true,
+    "motor_vehicle_s": [
+      "o1",
+      "o2"
+    ],
+    "sale": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "motor_vehicle_s_2": [
+      "o1",
+      "o2"
+    ],
+    "sale_2": [
+      "o1",
+      "o2"
+    ],
+    "for_purpose_sale_transfer": true,
+    "and_or_or": "o2",
+    "and_or": true,
+    "motor_vehicle_s_motor": "o2",
+    "people_allege_that_defendant": true,
+    "number_plural": true,
+    "act_plural": true,
+    "vehicle_plural": true,
+    "part_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_when_multiple_items": "example description when multiple items"
+  }
+}

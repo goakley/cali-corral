@@ -173,6 +173,131 @@ describe("conditions", () => {
     expect(jury(t, { answers: { a: false, b: true, c: true } })).toBe("A. Bb;\n\nOR\n\nC. Cc.");
     expect(jury(t, { answers: { a: true, b: true, c: false } })).toBe("A. Aa;\n\nOR\n\nB. Bb.");
   });
+  it("renders a bullet sub-list as elements and resumes the lettered list (2140)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "(a)", text: "Stop", end: ";" },
+            { n: "(b)", text: "Give information", end: ":" },
+          ],
+          style: "alpha",
+        },
+        {
+          elements: [
+            { n: "•", text: "Name", end: ";" },
+            { n: "•", text: "Plate", end: "(;/.)", and: "[AND]" },
+            { n: "•", text: "Owner", end: "(;/.)", and: "[AND]", if: "owner" },
+          ],
+          style: "bullet",
+        },
+        {
+          elements: [
+            { n: "(c)", text: "Show license", end: ".", and: "[AND]", if: "c", andOutside: true },
+          ],
+          style: "alpha",
+          continues: true,
+        },
+      ],
+      [bool("owner"), bool("c")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "(a) Stop;",
+      "(b) Give information:",
+      "• Name;",
+      "[AND]",
+      "• Plate(;/.)",
+      "[[AND]",
+      "• Owner(;/.)]",
+      "[AND]",
+      "[(c) Show license.]",
+    ]);
+    expect(jury(t, { answers: { owner: false, c: true } })).toBe(
+      "(a) Stop;\n\n(b) Give information:\n\n• Name;\n\nAND\n\n• Plate;\n\nAND\n\n(c) Show license.",
+    );
+    expect(jury(t, { answers: { owner: true, c: false } })).toBe(
+      "(a) Stop;\n\n(b) Give information:\n\n• Name;\n\n• Plate;\n\nAND\n\n• Owner.",
+    );
+  });
+  it("continues a list that ended inside an optional block (450)", () => {
+    const t = tpl(
+      [
+        {
+          opt: [
+            {
+              elements: [
+                { n: "1", text: "One", end: ";" },
+                { n: "2", text: "Two", end: "(;/.)", and: "[AND]" },
+              ],
+            },
+          ],
+          if: "b",
+        },
+        {
+          elements: [{ n: "3", text: "Three", end: ".", and: "AND", if: "b & three" }],
+          continues: true,
+        },
+      ],
+      [bool("b"), bool("three")],
+    );
+    expect(jury(t, { answers: { b: true, three: true } })).toBe(
+      "1. One;\n\n2. Two;\n\nAND\n\n3. Three.",
+    );
+    expect(jury(t, { answers: { b: true, three: false } })).toBe("1. One;\n\nAND\n\n2. Two.");
+  });
+  it("gives a group only when its bracketless `when` holds (2181)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: ";" },
+            {
+              alt: "three",
+              or: "[OR]",
+              when: "charged",
+              options: [
+                { elements: [{ n: "2A", text: "Aa", end: ";" }] },
+                { elements: [{ n: "2B", text: "Bb", end: ";" }] },
+              ],
+            },
+            { n: "[2/3]", text: "Last", end: ".", and: "AND" },
+          ],
+        },
+      ],
+      [bool("charged"), multiQ("three", "a", "b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. One;",
+      "[2A. Aa;]",
+      "[OR]",
+      "[2B. Bb;]",
+      "AND",
+      "[2/3]. Last.",
+    ]);
+    expect(jury(t, { answers: { charged: false } })).toBe("1. One;\n\nAND\n\n2. Last.");
+    expect(jury(t, { answers: { charged: true, three: ["a", "b"] } })).toBe(
+      "1. One;\n\n2A. Aa;\n\nOR\n\n2B. Bb;\n\nAND\n\n3. Last.",
+    );
+  });
+  it("keeps a paragraph finishing the list's sentence lowercase (2220)", () => {
+    const t = tpl([
+      "If the People prove that:",
+      {
+        elements: [
+          { n: "1", text: "One", end: ";" },
+          { n: "2", text: "Two", end: ";", and: "AND" },
+        ],
+        plain: true,
+      },
+      { p: "then you may conclude so.", keepCase: true },
+    ]);
+    expect(validateTemplate(t)).toEqual([]);
+    expect(jury(t, {})).toBe(
+      "If the People prove that:\n\n1. One;\n\nAND\n\n2. Two;\n\nthen you may conclude so.",
+    );
+  });
   it("rejects malformed expressions", () => {
     expect(() => parseCondition("a &")).toThrow(ConditionError);
     expect(() => parseCondition("a b")).toThrow(ConditionError);

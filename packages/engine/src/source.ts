@@ -132,7 +132,10 @@ function elementLines(e: Element): string[] {
     return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}[${e.n}.] ${wrapped(body)}`];
   if (e.label === "with-and")
     return [`[${unbracketed(e.and ?? "")}`, ...note, `${e.n}.] ${wrapped(body)}`];
-  const line = /^\(\d+\)$/.test(e.n) ? `${stray}${e.n} ${body}` : `${stray}${e.n}. ${body}`;
+  // "(1)", "(a)" and "•" labels are printed without a period.
+  const line = /^\([\da-z]+\)$|^•$/.test(e.n)
+    ? `${stray}${e.n} ${body}`
+    : `${stray}${e.n}. ${body}`;
   if (e.andOutside && e.and !== undefined) return [e.and, ...note, ...bracket([line], e)];
   const paras = e.and !== undefined ? [e.and, ...note, line] : [...note, line];
   if (e.span !== undefined) {

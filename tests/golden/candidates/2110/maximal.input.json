@@ -1,0 +1,46 @@
+{
+  "answers": {
+    "in_count": true,
+    "combined": true,
+    "alcoholic_beverage": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "in_violation_vehicle_code": true,
+    "vehicle_code_subdivision": "g",
+    "consuming": true,
+    "drinking_consuming_alcoholic": [
+      "o1",
+      "o2"
+    ],
+    "alcoholic_beverage_2": [
+      "o1",
+      "o2"
+    ],
+    "under_combined_influence_alcoholic": true,
+    "alcoholic_beverage_includes": true,
+    "alcoholic_beverage_is_liquid": true,
+    "drug_is_substance_combination": true,
+    "if_people_have_proved": true,
+    "in_evaluating_any_test": true,
+    "it_is_not_defense": true,
+    "alcoholic_beverage_3": [
+      "o1",
+      "o2"
+    ],
+    "if_defendant_was_under": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "type_s_beverage_s": "example type s beverage s"
+  }
+}

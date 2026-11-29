@@ -1,0 +1,48 @@
+# CALCRIM No. 2130. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2130"
+title: "Refusal—Consciousness of Guilt (Veh. Code, § 23612)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009, March 2017, February 2025*"
+  body_sha256: c26203e696153b365fee6ac79e7c82d548125cb305246c5ffcf61fa0b3c1b437
+review: "machine-checked"
+questions:
+  - { id: lawfully, type: boolean, prompt: "Include “lawfully”?" }
+  - id: if_defendant_refused_submit
+    type: boolean
+    prompt: "Include “If the defendant refused to submit to such a test after a peace offic…”?"
+  - id: submit_chemical_test
+    type: multi
+    options:
+      - { id: o1, label: "submit to a chemical test" }
+      - { id: o2, label: "complete a chemical test" }
+    prompt: "Which apply? (one or more)"
+  - id: defendant_silence_in_response
+    type: boolean
+    prompt: "Include “A defendant’s silence in response to an officer’s request to (submit…”?"
+body:
+  - - "The law requires that any driver who has been "
+    - { opt: [ lawfully ], if: lawfully }
+    - " arrested submit to a chemical test at the request of a peace officer who has reasonable cause to believe that the person arrested was driving under the influence."
+  - { note: "Give for refusal by words or conduct" }
+  - - opt:
+        - "If the defendant refused to submit to such a test after a peace officer asked "
+        - { pronoun: defendant, forms: [ him, her ] }
+        - " to do so and explained the test’s nature to the defendant, then the defendant’s conduct may show that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " aware of "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " guilt. If you conclude that the defendant refused to submit to such a test, it is up to you to decide the meaning and importance of the refusal. However, evidence that the defendant refused to submit to a chemical test cannot prove guilt by itself."
+      if: if_defendant_refused_submit
+  - { note: "Give for refusal by silence" }
+  - - opt:
+        - "A defendant’s silence in response to an officer’s request to "
+        - any: submit_chemical_test
+          options: [ [ "submit to a chemical test" ], [ { sep: or }, " complete a chemical test" ] ]
+        - " may be a refusal. If you conclude that the defendant’s silence was a refusal, it is up to you to decide its meaning and importance. However, evidence that the defendant refused to submit to a chemical test cannot prove guilt by itself."
+      if: defendant_silence_in_response

@@ -1,0 +1,135 @@
+# CALCRIM No. 2150. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2150"
+title: "Failure to Perform Duty Following Accident: Property Damage—Defendant Driver (Veh. Code, § 20002)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009"
+  body_sha256: "1c945b298ac05139846f86c7d1aee99c57067f2223e6473643d9399b9b65a288"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 20002”?"
+  - id: knew_from_nature_accident
+    type: boolean
+    prompt: "Include “or knew from the nature of the accident that it was probable that pro…”?"
+  - id: name_address_owner_vehicle
+    type: boolean
+    prompt: "Include “and the name and address of the owner of the vehicle the defendant wa…”?"
+  - id: be_involved_in_vehicle
+    type: boolean
+    prompt: "Include “To be involved in a vehicle accident means to be connected with the a…”?"
+  - id: when_providing_his_her
+    type: boolean
+    prompt: "Include “When providing his or her name and address, the driver is required to…”?"
+  - id: property_damaged_may_include
+    type: boolean
+    prompt: "Include “The property damaged may include any vehicle other than the one alleg…”?"
+  - id: accident_causes_property_damage
+    type: boolean
+    prompt: "Include “An accident causes property damage if the property damage is the dire…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of property damage. An accident caus…”?"
+  - id: however_he_she_was
+    type: boolean
+    prompt: "Include “However, (he/she) was required to do so as soon as reasonably possibl…”?"
+  - id: if_accident_caused_defendant
+    type: boolean
+    prompt: "Include “If the accident caused the defendant to be unconscious or disabled so…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to perform a legal duty following a vehicle accident that caused property damage "
+    - { opt: [ "in violation of Vehicle Code section 20002" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "While driving, the defendant was involved in a vehicle accident" ]
+        end: ";"
+      - { n: "2", text: [ "The accident caused damage to someone else’s property" ], end: ";" }
+      - n: "3"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had been involved in an accident that caused property damage "
+          - opt:
+              - "or knew from the nature of the accident that it was probable that property had been damaged"
+            if: knew_from_nature_accident
+        end: ";"
+      - n: "4"
+        text: [ "The defendant willfully failed to perform one or more of the following duties" ]
+        end: ":"
+        and: "AND"
+  - [ "(", a, ")", " To immediately stop at the scene of the accident;" ]
+  - "OR"
+  - - "("
+    - b
+    - ")"
+    - " To immediately provide the owner or person in control of the damaged property with "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " name and current residence address "
+    - opt: [ "and the name and address of the owner of the vehicle the defendant was driving" ]
+      if: name_address_owner_vehicle
+    - "."
+  - [ "The driver of a vehicle may provide the required information in one of two ways:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The driver may locate the owner or person in control of the damaged property and give that person the information directly. On request, the driver must also show that person his or her driver’s license and the vehicle registration"
+        end: ";"
+      - n: "2"
+        text:
+          - "The driver may leave the required information in a written note in a conspicuous place on the vehicle or other damaged property. The driver must then also, without unnecessary delay, notify either the police department of the city where the accident happened or the local headquarters of the California Highway Patrol if the accident happened in an unincorporated area"
+        end: "."
+        and: "OR"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The duty to "
+    - { em: "immediately stop" }
+    - " means that the driver must stop his or her vehicle as soon as reasonably possible under the circumstances."
+  - - "The driver of a vehicle must perform the duties listed regardless of how or why the accident happened. It does not matter if someone else caused the accident or if the accident was unavoidable."
+  - - "You may not find the defendant guilty unless all of you agree that the People have proved that the defendant failed to perform at least one of the required duties. You must all agree on which duty the defendant failed to perform."
+  - - opt:
+        - "To be "
+        - { em: "involved in a vehicle accident" }
+        - " means to be connected with the accident in a natural or logical manner. It is not necessary for the driver’s vehicle to collide with another vehicle or person."
+      if: be_involved_in_vehicle
+  - - opt:
+        - "When providing his or her name and address, the driver is required to identify himself or herself as the driver of a vehicle involved in the accident."
+      if: when_providing_his_her
+  - - opt:
+        - "The property damaged may include any vehicle other than the one allegedly driven by the defendant."
+      if: property_damaged_may_include
+  - - opt:
+        - "An accident causes property damage if the property damage is the direct, natural, and probable consequence of the accident and the damage would not have happened without the accident. A "
+        - { em: "natural and probable consequence" }
+        - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all the circumstances established by the evidence."
+      if: accident_causes_property_damage
+  - - opt:
+        - "There may be more than one cause of property damage. An accident causes property damage only if it is a substantial factor in causing the damage. A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it need not be the only factor that causes the property damage."
+      if: there_may_be_more
+  - - opt:
+        - "If the accident caused the defendant to be unconscious or disabled so that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " not capable of performing the duties required by law, then "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " did not have to perform those duties at that time. "
+        - opt:
+            - "However, "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " "
+            - { agree: defendant, sg: was, pl: were }
+            - " required to do so as soon as reasonably possible."
+          if: however_he_she_was
+      if: if_accident_caused_defendant

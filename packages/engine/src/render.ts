@@ -52,10 +52,13 @@ interface Ctx {
   consulted: Set<string>;
   /** Errata of unbalanced markup that was included in the output. */
   structural: Set<string>;
-  /** Last number given by a top-level numbered list (for `continues`). */
-  lastNumber: number;
-  /** A following list continues the numbering, with items included (2045). */
-  continued: boolean;
+  /** Last number given by each list style (for `continues`). */
+  lastNumber: Record<string, number>;
+  /**
+   * Style key of a following list that continues the numbering and has items
+   * included (2045), or false.
+   */
+  continued: string | false;
 }
 
 interface SepState {
@@ -79,13 +82,12 @@ export function render(t: Template, input: RenderInput, mode: Mode = "jury"): Re
     unanswered: new Set(),
     consulted: new Set(),
     structural: new Set(),
-    lastNumber: 0,
+    lastNumber: {},
     continued: false,
   };
   const out: RenderedBlock[] = [];
   t.body.forEach((b, i) => {
-    const next = t.body[i + 1];
-    ctx.continued = isContinuation(next) && includedItems(next.elements, ctx) > 0;
+    ctx.continued = continuedAfter(t.body, i, ctx);
     renderBlock(b, ctx, out);
     ctx.continued = false;
   });
@@ -107,16 +109,44 @@ export function render(t: Template, input: RenderInput, mode: Mode = "jury"): Re
   };
 }
 
-function isContinuation(b: Block | undefined): b is ElementsBlock {
-  return typeof b === "object" && !Array.isArray(b) && "elements" in b && b.continues === true;
+/**
+ * Whether a continuing list with included items follows body[i] within the
+ * same run of lists (2140: "(c) …:" / bullets / "(d) …", the bullets don't
+ * end the elements when (d) or (e) is given).
+ */
+function continuedAfter(body: Block[], i: number, ctx: Ctx): string | false {
+  if (!endsWithList(body[i])) return false;
+  for (let k = i + 1; k < body.length; k++) {
+    const b = body[k];
+    if (typeof b === "object" && !Array.isArray(b) && "note" in b) continue;
+    if (!isElementsBlock(b)) return false;
+    if (b.continues && includedItems(b.elements, ctx) > 0)
+      return `${b.style ?? "number"}${b.prefix ?? ""}`;
+  }
+  return false;
+}
+
+/** The block is a list, or an optional block ending with one (450). */
+function endsWithList(b: Block | undefined): boolean {
+  if (isElementsBlock(b)) return true;
+  return typeof b === "object" && !Array.isArray(b) && "opt" in b && endsWithList(b.opt.at(-1));
+}
+
+function isElementsBlock(b: Block | undefined): b is ElementsBlock {
+  return typeof b === "object" && !Array.isArray(b) && "elements" in b;
 }
 
 function includedItems(items: ElementItem[], ctx: Ctx): number {
   return includedPositions(
     items,
     (e) => e.if === undefined || cond(e.if, ctx),
-    (g) => (g.if === undefined || cond(g.if, ctx) ? groupSelection(g, ctx) : []),
+    (g) => (groupGiven(g, ctx) ? groupSelection(g, ctx) : []),
   ).length;
+}
+
+/** A group is given unless its `if` or `when` condition is false. */
+function groupGiven(g: ElementGroup, ctx: Ctx): boolean {
+  return (g.if === undefined || cond(g.if, ctx)) && (g.when === undefined || cond(g.when, ctx));
 }
 
 function hasVisibleText(b: RenderedBlock): boolean {
@@ -250,7 +280,13 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
     return;
   }
   if ("p" in b) {
-    out.push({ kind: "p", depth: 0, runs: inlines(b.p, ctx, undefined, undefined) });
+    const blk: RenderedBlock = {
+      kind: "p",
+      depth: 0,
+      runs: inlines(b.p, ctx, undefined, undefined),
+    };
+    if (b.keepCase) blk.keepCase = true;
+    out.push(blk);
     return;
   }
   if ("bullet" in b) {
@@ -261,7 +297,13 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
   if ("opt" in b) {
     if (cond(b.if, ctx)) {
       noteUnbalanced(b, ctx);
-      for (const x of b.opt) renderBlock(x, ctx, out);
+      // Only the optional block's last list can be followed by a continuation.
+      const cont = ctx.continued;
+      b.opt.forEach((x, k) => {
+        ctx.continued = k === b.opt.length - 1 ? cont : false;
+        renderBlock(x, ctx, out);
+      });
+      ctx.continued = cont;
     }
     return;
   }
@@ -338,23 +380,27 @@ const unbracket = (s: string): string => s.replace(/^\[|\]$/g, "");
 function renderElements(
   items: ElementItem[],
   conj: string,
-  style: "number" | "alpha" | "upper" | "paren",
+  style: "number" | "alpha" | "upper" | "paren" | "bullet",
   plain: boolean,
   ctx: Ctx,
   out: RenderedBlock[],
   prefix?: string,
   continues = false,
 ): void {
-  const depth = prefix !== undefined ? 3 : style === "number" ? 1 : 2;
-  // A list that ends just before a continuing list doesn't end the elements.
-  const more = ctx.continued;
+  const depth = prefix !== undefined || style === "bullet" ? 3 : style === "number" ? 1 : 2;
+  // A list that ends just before a continuing list doesn't end the elements;
+  // when the continuation is this same list resumed, its last item here is
+  // not the list's last either (conjunctions). A nested sub-list keeps its own.
+  const key = `${style}${prefix ?? ""}`;
+  const more = ctx.continued !== false;
+  const resumed = ctx.continued === key;
   const positions = includedPositions(
     items,
     (e) => e.if === undefined || cond(e.if, ctx),
-    (g) => (g.if === undefined || cond(g.if, ctx) ? groupSelection(g, ctx) : []),
+    (g) => (groupGiven(g, ctx) ? groupSelection(g, ctx) : []),
   );
   // A continuing list picks up the numbering, and counts the items before it.
-  let n = continues ? ctx.lastNumber : 0;
+  let n = continues ? (ctx.lastNumber[key] ?? 0) : 0;
   const before = continues ? 1 : 0;
   const push = (e: Element, number: number, last: boolean, label?: string): void => {
     noteUnbalanced(e, ctx);
@@ -397,7 +443,9 @@ function renderElements(
           ? `${prefix}${number}`
           : style === "alpha" || style === "upper"
             ? letterLabel(style, number, e.n)
-            : undefined);
+            : style === "bullet"
+              ? "•"
+              : undefined);
     if (l !== undefined) b.label = l;
     if (style === "paren") b.keepCase = true;
     out.push(b);
@@ -407,7 +455,7 @@ function renderElements(
     // `last` says whether it ends the elements (punctuation).
     const i = idx + before;
     const count = positions.length + before;
-    const atEnd = idx === positions.length - 1;
+    const atEnd = idx === positions.length - 1 && !resumed;
     const last = atEnd && !more;
     if (p.kind === "element") {
       // A plain list keeps a printed conjunction between included items.
@@ -474,7 +522,7 @@ function renderElements(
       });
     });
   });
-  if (style === "number" && prefix === undefined) ctx.lastNumber = n;
+  ctx.lastNumber[key] = n;
 }
 
 /**
@@ -756,7 +804,9 @@ export function toPlainText(r: Rendered, opts: { title?: boolean } = {}): string
     const text = b.runs.map((x) => x.text).join("");
     if (b.kind === "element")
       lines.push(
-        b.label?.startsWith("(") ? `${b.label} ${text}` : `${b.label ?? b.number}. ${text}`,
+        b.label?.startsWith("(") || b.label === "•"
+          ? `${b.label} ${text}`
+          : `${b.label ?? b.number}. ${text}`,
       );
     else if (b.kind === "bullet") lines.push(`• ${text}`);
     else lines.push(text);

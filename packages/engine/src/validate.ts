@@ -355,6 +355,7 @@ export function semanticIssues(t: Template): ValidationIssue[] {
             if (q?.type === "multi" && it.or === undefined)
               add(ep, `a multi-choice group needs an "or" conjunction`);
             if (it.if !== undefined) checkCondition(it.if, `${ep}/if`);
+            if (it.when !== undefined) checkCondition(it.when, `${ep}/when`);
             checkUnbalanced(it, ep);
             if (it.andOutside && (it.if === undefined || it.and === undefined))
               add(ep, "andOutside needs an optional group with a conjunction");

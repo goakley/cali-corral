@@ -1,0 +1,25 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_vehicle_code": true,
+    "in_court": [
+      "o1",
+      "o2"
+    ],
+    "signed_written_promise": [
+      "o1",
+      "o2"
+    ],
+    "it_does_not_matter": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

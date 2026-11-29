@@ -1,0 +1,48 @@
+# CALCRIM No. 2113. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2113"
+title: "Driving With 0.05 Percent Blood Alcohol When Under 21 (Veh. Code, § 23140(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015, February 2026*"
+  body_sha256: cc9e0d543600ee6c98f27d1c22d9a078961073506b33cc653d1324848f41b0df
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23140(a)”?"
+  - id: in_evaluating_any_test
+    type: boolean
+    prompt: "Include “In evaluating any test results in this case, you may consider whether…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with driving when under the age of 21 years with a blood alcohol level of 0.05 percent or more "
+    - opt: [ "in violation of Vehicle Code section 23140", "(", a, ")" ]
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant drove a vehicle" ], end: ";" }
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " drove, the defendant’s blood alcohol level was 0.05 percent or more by weight"
+        end: ";"
+      - n: "3"
+        text: [ "At that time, the defendant was under 21 years old" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "In evaluating any test results in this case, you may consider whether or not the person administering the test or the agency maintaining the testing device followed the regulations of the California Department of Public Health."
+      if: in_evaluating_any_test
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

@@ -236,6 +236,11 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - Blocks that carry an erratum are exempt from the doubled-punctuation and list-end checks, so a recorded misprint is reproduced as printed (1002's "not guilty.].").
 - A field may carry `possessive: "’s"` for "______’s <insert name of decedent>"; jury text is the value plus "’s".
 - `conj` sets the list's conjunction (default `AND`); `style: alpha` (or `upper`) letters a sub-list, keeping each printed letter even when earlier items are left out (2044); only a label printed as a choice of letters, "(A/B)", is computed from the items given (1804); `plain: true` marks a numbered list of complete sentences (verdict-form directions) whose printed punctuation is kept and which gets no conjunction.
+- `continues: true` on a list resumes the list of the same style before it, after a nested sub-list (2045: element 3 after 2's A–C; 2140: (d)–(e) after (c)'s bullets; 450, where the earlier list ends inside an optional block). Numbering picks up where that list stopped; a list just before the continuation doesn't end the elements when the continuation has items, and a bracketed conjunction in the resumed list shows only before its overall last item.
+- `style: bullet` makes a bullet sub-list whose items are elements, with computed ends and printed conjunctions (2140, 2141: "• …;" / "[AND]" / "• …(;/.)"). Items labeled "(a)" are lettered and kept as printed. The drafter treats bullets and "(a)" lines as elements only inside an open element list.
+- Bracketed alternatives of one element printed without notes ("[1A. …;]" / "[OR]" / "[1B. …;]", 520, 2181) form a group, so that given together they read "1A. …; OR 1B. …". A group's `when` condition gives or omits it without adding brackets (2181's 3A–3C, given only for section 2800.2). A label printed "[3/4]." is computed like any number.
+- A paragraph with `keepCase: true` finishes the sentence of the list above it and keeps its printed lowercase start (2220: "1. …;" … "3. …;" / "then you may …").
+- The built-in flag `@repeat` is always false in v1; it guards "<Repeat for each …>" placeholder lines (1850, 1851).
 
 ### 4.7 Errata and links to other instructions
 

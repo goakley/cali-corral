@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2012"
-  body_sha256: edd455c7e579e0d08421d797443b037fa32a600ab4dd4f32d8559627c853b844
+  body_sha256: "edd455c7e579e0d08421d797443b037fa32a600ab4dd4f32d8559627c853b844"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -85,7 +85,9 @@ body:
             and: "[AND]"
     if: prove_that_defendant_was
   - note: "Alternative 3A: Give if offense alleged requires only knowledge or general criminal intent."
-  - elements:
+    governs: [ element_3 ]
+  - continues: true
+    elements:
       - n: "3"
         text:
           - "The defendant knew "
@@ -93,7 +95,7 @@ body:
             hint: "insert description of knowledge about conduct alleged in offense"
         end: "(;/.)"
         and: "AND"
-        if: element_3
+        if: "prove_that_defendant_was & element_3"
       - note: "Alternative 3B: Give if offense alleged requires specific intent."
         governs: [ element_3_2 ]
       - n: "3"
@@ -105,4 +107,4 @@ body:
             hint: "insert description of specific intent required"
         end: "."
         and: "AND"
-        if: element_3_2
+        if: "prove_that_defendant_was & element_3_2"

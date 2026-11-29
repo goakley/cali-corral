@@ -1,0 +1,68 @@
+# CALCRIM No. 2142. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2142"
+title: "Failure to Perform Duty Following Accident: Lesser Included Offense (Veh. Code, §§ 20001, 20003 & 20004)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2024*"
+  body_sha256: c2f39de7533e6cf7221c133ef614038a0849462d4bcbefe2ad30c52ae1e9bb3c
+review: "machine-checked"
+questions:
+  - id: failing_perform_legal
+    type: multi
+    options:
+      - id: o1
+        label: "failing to perform a legal duty following a vehicle accident that caused injury"
+      - id: o2
+        label: "failing to perform a legal duty following a vehicle accident that caused proper…"
+    prompt: "Which apply? (one or more)"
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: "is a" }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - id: death
+    type: multi
+    options: [ { id: o1, label: death }, { id: o2, label: "permanent, serious injury" } ]
+    prompt: "Which apply? (one or more)"
+  - id: failing_perform_legal_duty
+    type: boolean
+    prompt: "Include “failing to perform a legal duty following a vehicle accident that cau…”?"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: failing_perform_legal_duty_2
+    type: boolean
+    prompt: "Include “failing to perform a legal duty following a vehicle accident that cau…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The crime"
+    - { opt: [ s ], if: crime_plural }
+    - " of "
+    - any: failing_perform_legal
+      options:
+        - [ "failing to perform a legal duty following a vehicle accident that caused injury" ]
+        - - { sep: and }
+          - " failing to perform a legal duty following a vehicle accident that caused property damage"
+    - " "
+    - { choice: is_are, options: [ [ "is a" ], [ are ] ] }
+    - " lesser crime"
+    - { opt: [ s ], if: crime_plural }
+    - " than failing to perform a legal duty following a vehicle accident that caused "
+    - { any: death, options: [ [ death ], [ { sep: or }, " permanent, serious injury" ] ] }
+    - "."
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant committed the crime of failing to perform a legal duty following a vehicle accident that caused "
+    - { any: death, options: [ [ death ], [ { sep: or }, " permanent, serious injury" ] ] }
+    - " rather than a lesser offense. If the People have not met this burden, you must find the defendant not guilty of failing to perform a legal duty following a vehicle accident that caused "
+    - { any: death, options: [ [ death ], [ { sep: or }, " permanent, serious injury" ] ] }
+    - ". You must consider whether the defendant is guilty of the lesser crime"
+    - { opt: [ s ], if: crime_plural }
+    - " of "
+    - opt: [ "failing to perform a legal duty following a vehicle accident that caused injury" ]
+      if: failing_perform_legal_duty
+    - " "
+    - { opt: [ or ], if: or }
+    - " "
+    - opt:
+        - "failing to perform a legal duty following a vehicle accident that caused property damage"
+      if: failing_perform_legal_duty_2
+    - "."

@@ -1,0 +1,56 @@
+# CALCRIM No. 2112. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2112"
+title: "Driving While Addicted to a Drug (Veh. Code, § 23152(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2018, February 2026*"
+  body_sha256: "56d0e4d1005e36d1ef1a2518ecb9a669b2f32a375e7b3aa254b10737d1002a87"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23152(c)”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the defendant was legally entitled to use th…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with driving while addicted to a drug "
+    - opt: [ "in violation of Vehicle Code section 23152", "(", c, ")" ]
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant drove a vehicle" ], end: ";" }
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " drove, the defendant was addicted to a drug"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: drug }
+    - " is a substance or combination of substances, other than alcohol, that could so affect the nervous system, brain, or muscles of a person that it would appreciably impair his or her ability to drive as an ordinarily cautious person, in full possession of his or her faculties and using reasonable care, would drive under similar circumstances."
+  - [ "A person is ", { em: addicted }, " to a drug if he or she:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "Has become physically dependent on the drug, suffering withdrawal symptoms if he or she is deprived of it"
+        end: ";"
+      - n: "2"
+        text:
+          - "Has developed a tolerance to the drug’s effects and therefore requires larger and more potent doses"
+        end: ";"
+      - n: "3"
+        text:
+          - "Has become emotionally dependent on the drug, experiencing a compulsive need to continue its use"
+        end: "."
+        and: "AND"
+  - - opt: [ "It is not a defense that the defendant was legally entitled to use the drug." ]
+      if: it_is_not_defense

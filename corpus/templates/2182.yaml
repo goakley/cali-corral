@@ -1,0 +1,76 @@
+# CALCRIM No. 2182. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2182"
+title: "Evading Peace Officer: Misdemeanor (Veh. Code, § 2800.1(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006"
+  body_sha256: "7b3e08e498c079245e09e5d8cd568427e27c75f3893bf85033a992e3503155ec"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 2800.1(a)”?"
+  - id: person_employed_as_police
+    type: boolean
+    prompt: "Include “A person employed as a police officer by ___ is a peace officer.”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with evading a peace officer "
+    - opt: [ "in violation of Vehicle Code section 2800.1", "(", a, ")" ]
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "A peace officer driving a motor vehicle was pursuing the defendant" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant, who was also driving a motor vehicle, willfully fled from, or tried to elude, the officer, intending to evade the officer"
+        end: ";"
+      - { n: "3", text: [ "All of the following were true" ], end: ":", and: "AND" }
+  - - "("
+    - a
+    - ")"
+    - " There was at least one lighted red lamp visible from the front of the peace officer’s vehicle;"
+  - [ "(", b, ")", " The defendant either saw or reasonably should have seen the lamp;" ]
+  - [ "(", c, ")", " The peace officer’s vehicle was sounding a siren as reasonably necessary;" ]
+  - [ "(", d, ")", " The peace officer’s vehicle was distinctively marked;" ]
+  - "AND"
+  - [ "(", e, ")", " The peace officer was wearing a distinctive uniform." ]
+  - - opt:
+        - "A person employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_employed_as_police
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "A vehicle is "
+    - { em: "distinctively marked" }
+    - " if it has features that are reasonably noticeable to other drivers, including a red lamp, siren, and at least one other feature that makes it look different from vehicles that are not used for law enforcement purposes."
+  - - "A "
+    - { em: "distinctive uniform" }
+    - " means clothing adopted by a law enforcement agency to identify or distinguish members of its force. The uniform does not have to be complete or of any particular level of formality. However, a badge, without more, is not enough."
+people: { officer: { label: "Officer", uses: [ agency ] } }

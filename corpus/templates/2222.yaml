@@ -1,0 +1,91 @@
+# CALCRIM No. 2222. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2222"
+title: "Failing to Present Driver’s License (Veh. Code, § 12951(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "1c483ab915255a260f0e0a8dfcf4ba58d23e8ac3429d0c76b1673e4b4e915c0b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 12951(b)”?"
+  - id: passenger_vehicle_motorcycle_motor
+    type: choice
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: "motor scooter" }
+      - { id: o4, label: bus }
+      - { id: o5, label: "school bus" }
+      - { id: o6, label: "commercial vehicle" }
+      - { id: o7, label: "truck tractor and trailer" }
+      - { id: o8, label: "___" }
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_passenger
+    type: boolean
+    prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
+  - id: term_motor_vehicle_is
+    type: boolean
+    prompt: "Include “The term motor vehicle is defined in another instruction to which you…”?"
+  - id: person_employed_as_police
+    type: boolean
+    prompt: "Include “A person employed as a police officer by ___ is a peace officer.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to present "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " driver’s license to a peace officer "
+    - opt: [ "in violation of Vehicle Code section 12951", "(", b, ")" ]
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant drove a motor vehicle" ], end: ";" }
+      - n: "2"
+        text:
+          - "A peace officer, enforcing the Vehicle Code, demanded that the defendant present "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " driver’s license for the officer to examine"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant did not present "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " driver’s license in response to the officer’s request"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes a "
+        - choice: passenger_vehicle_motorcycle_motor
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ "motor scooter" ]
+            - [ bus ]
+            - [ "school bus" ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor and trailer" ]
+            - [ { field: "text.other_type_motor_vehicle", hint: "insert other type of motor vehicle" } ]
+        - "."
+      if: motor_vehicle_includes_passenger
+  - - opt:
+        - "The term "
+        - { em: "motor vehicle" }
+        - " is defined in another instruction to which you should refer."
+      if: term_motor_vehicle_is
+  - - opt:
+        - "A person employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_employed_as_police
+people: { officer: { label: "Officer", uses: [ agency ] } }

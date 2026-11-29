@@ -1,0 +1,212 @@
+# CALCRIM No. 2101. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2101"
+title: "Driving With 0.08 Percent Blood Alcohol Causing Injury (Veh. Code, § 23153(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, April 2008, August 2015, March 2018, September 2019, October 2025*"
+  body_sha256: "442ac82472c92a809fb53d47d3f43edf8e79cf4326472c83e825add7545956d5"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23153(b)”?"
+  - id: committed_illegal_act
+    type: multi
+    options:
+      - { id: o1, label: "committed an illegal act" }
+      - { id: o2, label: "neglected to perform a legal duty" }
+    prompt: "Which apply? (one or more)"
+  - id: illegal_act
+    type: multi
+    options: [ { id: o1, label: "illegal act" }, { id: o2, label: "failure to perform a legal duty" } ]
+    prompt: "Which apply? (one or more)"
+  - id: blood_breath
+    type: choice
+    options: [ { id: o1, label: blood }, { id: o2, label: breath } ]
+    prompt: "Choose one"
+  - { id: alleged, type: boolean, prompt: "Include “alleged”?" }
+  - id: if_people_have_proved
+    type: boolean
+    prompt: "Include “If the People have proved beyond a reasonable doubt that a sample of…”?"
+  - id: in_evaluating_any_test
+    type: boolean
+    prompt: "Include “In evaluating any test results in this case, you may consider whether…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “The People allege that the defendant committed the followin…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: duty_duties
+    type: choice
+    options: [ { id: o1, label: duty }, { id: o2, label: duties } ]
+    prompt: "Choose one"
+  - id: duty_exercise_ordinary_care
+    type: choice
+    options:
+      - id: o1
+        label: "the duty to exercise ordinary care at all times and to maintain proper control…"
+      - { id: o2, label: "___" }
+    prompt: "Choose one"
+  - id: people_also_allege_that
+    type: boolean
+    prompt: "Include “The People [also] allege that the defendant failed to perform the fol…”?"
+  - { id: at_least, type: boolean, prompt: "Include “at least”?" }
+  - id: committed_at_least
+    type: multi
+    options:
+      - { id: o1, label: "committed [at least] one illegal act" }
+      - { id: o2, label: "failed to perform [at least] one duty" }
+    prompt: "Which apply? (one or more)"
+  - id: act_defendant_committed
+    type: multi
+    options:
+      - { id: o1, label: "act the defendant committed" }
+      - { id: o2, label: "duty the defendant failed to perform" }
+    prompt: "Which apply? (one or more)"
+  - id: you_must_all_agree
+    type: boolean
+    prompt: "Include “You must all agree on which (act the defendant committed/[or] duty th…”?"
+  - id: but_you_do_not
+    type: boolean
+    prompt: "Include “But you do not have to all agree on which (act the defendant committe…”?"
+  - id: you_may_not_find
+    type: boolean
+    prompt: "Give the paragraph beginning “You may not find the defendant guilty unless all of you agr…”?"
+  - id: does_something_that
+    type: multi
+    options:
+      - id: o1
+        label: "does something that a reasonably careful person would not do in the same situat…"
+      - id: o2
+        label: "fails to do something that a reasonably careful person would do in the same sit…"
+    prompt: "Which apply? (one or more)"
+  - id: using_ordinary_care_means
+    type: boolean
+    prompt: "Include “Using ordinary care means using reasonable care to prevent reasonably…”?"
+  - id: act_causes_bodily_injury
+    type: boolean
+    prompt: "Include “An act causes bodily injury to another person if the injury is the di…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of injury. An act causes bodily inju…”?"
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with causing injury to another person while driving with a blood alcohol level of 0.08 percent or more "
+    - opt: [ "in violation of Vehicle Code section 23153", "(", b, ")" ]
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant drove a vehicle" ], end: ";" }
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " drove, the defendant’s blood alcohol level was 0.08 percent or more by weight"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant was driving with that blood alcohol level, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " also "
+          - any: committed_illegal_act
+            options: [ [ "committed an illegal act" ], [ { sep: or }, " neglected to perform a legal duty" ] ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant’s "
+          - any: illegal_act
+            options: [ [ "illegal act" ], [ { sep: or }, " failure to perform a legal duty" ] ]
+          - " caused bodily injury to another person"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "If the People have proved beyond a reasonable doubt that a sample of the defendant’s "
+        - { choice: blood_breath, options: [ [ blood ], [ breath ] ] }
+        - " was taken within three hours of the defendant’s "
+        - { opt: [ alleged ], if: alleged }
+        - " driving and that a chemical analysis of the sample showed a blood alcohol level of 0.08 percent or more, you may, but are not required to, conclude that the defendant’s blood alcohol level was 0.08 percent or more at the time of the alleged offense."
+      if: if_people_have_proved
+  - - opt:
+        - "In evaluating any test results in this case, you may consider whether or not the person administering the test or the agency maintaining the testing device followed the regulations of the California Department of Public Health."
+      if: in_evaluating_any_test
+  - opt:
+      - - "The People allege that the defendant committed the following illegal act"
+        - { opt: [ s ], if: act_plural }
+        - ": "
+        - { field: "text.list_name_s_offense", hint: "list name[s] of offense[s]" }
+      - - "To decide whether the defendant committed "
+        - { field: "text.list_name_s_offense", hint: "list name[s] of offense[s]" }
+        - ", please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+    if: people_allege_that_defendant
+  - - opt:
+        - "The People "
+        - { opt: [ also ], if: also }
+        - " allege that the defendant failed to perform the following legal "
+        - { choice: duty_duties, options: [ [ duty ], [ duties ] ] }
+        - " while driving the vehicle: "
+        - choice: duty_exercise_ordinary_care
+          options:
+            - - "the duty to exercise ordinary care at all times and to maintain proper control of the vehicle"
+            - [ { field: "text.other_duty_duties_alleged", hint: "insert other duty or duties alleged" } ]
+        - "."
+      if: people_also_allege_that
+  - opt:
+      - - "You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - any: committed_at_least
+          options:
+            - [ "committed ", { opt: [ "at least" ], if: at_least }, " one illegal act" ]
+            - [ { sep: or }, " failed to perform ", { opt: [ "at least" ], if: at_least }, " one duty" ]
+        - "."
+      - { note: "Alternative A—unanimity required; see Bench Notes" }
+      - - opt:
+            - "You must all agree on which "
+            - any: act_defendant_committed
+              options: [ [ "act the defendant committed" ], [ { sep: or }, " duty the defendant failed to perform" ] ]
+            - "."
+          if: you_must_all_agree
+      - { note: "Alternative B—unanimity not required; see Bench Notes" }
+      - - opt:
+            - "But you do not have to all agree on which "
+            - any: act_defendant_committed
+              options: [ [ "act the defendant committed" ], [ { sep: or }, " duty the defendant failed to perform" ] ]
+            - "."
+          if: but_you_do_not
+    if: you_may_not_find
+  - - opt:
+        - "Using "
+        - { em: "ordinary care" }
+        - " means using reasonable care to prevent reasonably foreseeable harm to someone else. A person fails to exercise ordinary care if he or she "
+        - any: does_something_that
+          options:
+            - [ "does something that a reasonably careful person would not do in the same situation" ]
+            - - { sep: or }
+              - " fails to do something that a reasonably careful person would do in the same situation"
+        - "."
+      if: using_ordinary_care_means
+  - - opt:
+        - "An act causes bodily injury to another person if the injury is the direct, natural, and probable consequence of the act and the injury would not have happened without the act. A "
+        - { em: "natural and probable consequence" }
+        - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all of the circumstances established by the evidence."
+      if: act_causes_bodily_injury
+  - - opt:
+        - "There may be more than one cause of injury. An act causes bodily injury to another person only if it is a substantial factor in causing the injury. A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it need not be the only factor that causes the injury."
+      if: there_may_be_more

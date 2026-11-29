@@ -1,0 +1,51 @@
+{
+  "answers": {
+    "in_count": true,
+    "death": [
+      "o1",
+      "o2"
+    ],
+    "in_violation": true,
+    "death_2": [
+      "o1",
+      "o2"
+    ],
+    "person_employed_as_police": true,
+    "person_employed_by_is": true,
+    "but_is_not_limited": true,
+    "loss_consciousness": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6"
+    ],
+    "serious_bodily_injury_means": true,
+    "death_3": [
+      "o1",
+      "o2"
+    ],
+    "act_causes_death_serious": true,
+    "there_may_be_more": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s",
+    "description_facts_necessary_make": "example description facts necessary make"
+  }
+}

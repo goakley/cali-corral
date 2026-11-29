@@ -1,0 +1,356 @@
+# CALCRIM No. 2100. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2100"
+title: "Driving a Vehicle or Operating a Vessel Under the Influence Causing Injury (Veh. Code, § 23153(a), (f), (g))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, April 2008, December 2008, August 2015, September 2017, March 2018, September 2019, October 2021, October 2025*"
+  body_sha256: "98d77439fa671b71a291b07cc1d67816cc09d7fa7ddc09aea9d6ba54b45e4f34"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: driving_vehicle_operating_vessel
+    type: choice
+    options: [ { id: o1, label: "driving a vehicle" }, { id: o2, label: "operating a vessel" } ]
+    prompt: "Choose one"
+  - { id: combined, type: boolean, prompt: "Include “combined”?" }
+  - id: alcoholic_beverage
+    type: multi
+    options:
+      - { id: o1, label: "an alcoholic beverage" }
+      - { id: o2, label: "a drug" }
+      - { id: o3, label: "an alcoholic beverage and a drug" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23153(a)/(f)/(g)”?"
+  - id: vehicle_code_subdivision
+    type: choice
+    options:
+      - { id: a, label: "(a)—alcoholic beverage" }
+      - { id: f, label: "(f)—drug" }
+      - { id: g, label: "(g)—combined alcoholic beverage and drug" }
+    prompt: "Which subdivision of Vehicle Code section 23153?"
+  - id: drove_vehicle_operated_vessel
+    type: choice
+    options: [ { id: o1, label: "drove a vehicle" }, { id: o2, label: "operated a vessel" } ]
+    prompt: "Choose one"
+  - id: committed_illegal_act
+    type: multi
+    options:
+      - { id: o1, label: "committed an illegal act" }
+      - { id: o2, label: "neglected to perform a legal duty" }
+    prompt: "Which apply? (one or more)"
+  - id: illegal_act
+    type: multi
+    options: [ { id: o1, label: "illegal act" }, { id: o2, label: "failure to perform a legal duty" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: consuming, type: boolean, prompt: "Include “or consuming”?" }
+  - id: drinking_consuming_alcoholic
+    type: multi
+    options:
+      - { id: o1, label: "drinking [or consuming] an alcoholic beverage" }
+      - { id: o2, label: "taking a drug" }
+    prompt: "Which apply? (one or more)"
+  - id: drive_vehicle_operate_vessel
+    type: choice
+    options: [ { id: o1, label: "drive a vehicle" }, { id: o2, label: "operate a vessel" } ]
+    prompt: "Choose one"
+  - id: alcoholic_beverage_2
+    type: multi
+    options: [ { id: o1, label: "an alcoholic beverage" }, { id: o2, label: "a drug" } ]
+    prompt: "Which apply? (one or more)"
+  - id: under_combined_influence_alcoholic
+    type: boolean
+    prompt: "Include “or under the combined influence of an alcoholic beverage and a drug”?"
+  - id: alcoholic_beverage_includes
+    type: boolean
+    prompt: "Include “An alcoholic beverage includes ___.”?"
+  - id: alcoholic_beverage_is_liquid
+    type: boolean
+    prompt: "Include “An alcoholic beverage is a liquid or solid material intended to be co…”?"
+  - id: drug_is_substance_combination
+    type: boolean
+    prompt: "Include “A drug is a substance or combination of substances, other than alcoho…”?"
+  - id: if_people_have_proved
+    type: boolean
+    prompt: "Include “If the People have proved beyond a reasonable doubt that the defendan…”?"
+  - id: in_evaluating_any_test
+    type: boolean
+    prompt: "Include “In evaluating any test results in this case, you may consider whether…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “The People allege that the defendant committed the followin…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: duty_duties
+    type: choice
+    options: [ { id: o1, label: duty }, { id: o2, label: duties } ]
+    prompt: "Choose one"
+  - id: driving_vehicle_operating_vessel_2
+    type: choice
+    options: [ { id: o1, label: "driving the vehicle" }, { id: o2, label: "operating the vessel" } ]
+    prompt: "Choose one"
+  - id: duty_exercise_ordinary_care
+    type: choice
+    options:
+      - id: o1
+        label: "the duty to exercise ordinary care at all times and to maintain proper control…"
+      - { id: o2, label: "___" }
+    prompt: "Choose one"
+  - id: people_also_allege_that
+    type: boolean
+    prompt: "Include “The People [also] allege that the defendant failed to perform the fol…”?"
+  - { id: at_least, type: boolean, prompt: "Include “at least”?" }
+  - id: committed_at_least
+    type: multi
+    options:
+      - { id: o1, label: "committed [at least] one illegal act" }
+      - { id: o2, label: "failed to perform [at least] one duty" }
+    prompt: "Which apply? (one or more)"
+  - id: act_defendant_committed
+    type: multi
+    options:
+      - { id: o1, label: "act the defendant committed" }
+      - { id: o2, label: "duty the defendant failed to perform" }
+    prompt: "Which apply? (one or more)"
+  - id: you_must_all_agree
+    type: boolean
+    prompt: "Include “You must all agree on which (act the defendant committed/[or] duty th…”?"
+  - id: but_you_do_not
+    type: boolean
+    prompt: "Include “But you do not have to all agree on which (act the defendant committe…”?"
+  - id: you_may_not_find
+    type: boolean
+    prompt: "Give the paragraph beginning “You may not find the defendant guilty unless all of you agr…”?"
+  - id: does_something_that
+    type: multi
+    options:
+      - id: o1
+        label: "does something that a reasonably careful person would not do in the same situat…"
+      - id: o2
+        label: "fails to do something that a reasonably careful person would do in the same sit…"
+    prompt: "Which apply? (one or more)"
+  - id: using_ordinary_care_means
+    type: boolean
+    prompt: "Include “Using ordinary care means using reasonable care to prevent reasonably…”?"
+  - id: act_causes_bodily_injury
+    type: boolean
+    prompt: "Include “An act causes bodily injury to another person if the injury is the di…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of injury. An act causes bodily inju…”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the defendant was legally entitled to use th…”?"
+  - id: alcoholic_beverage_3
+    type: multi
+    options: [ { id: o1, label: "an alcoholic beverage" }, { id: o2, label: "a drug" } ]
+    prompt: "Which apply? (one or more)"
+  - id: if_defendant_was_under
+    type: boolean
+    prompt: "Include “If the defendant was under the influence of (an alcoholic beverage/[a…”?"
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with causing injury to another person while "
+    - choice: driving_vehicle_operating_vessel
+      options: [ [ "driving a vehicle" ], [ "operating a vessel" ] ]
+    - " under the "
+    - { opt: [ combined ], if: combined }
+    - " influence of "
+    - any: alcoholic_beverage
+      options:
+        - [ "an alcoholic beverage" ]
+        - [ { sep: or }, " a drug" ]
+        - [ { sep: or }, " an alcoholic beverage and a drug" ]
+    - " "
+    - opt:
+        - "in violation of Vehicle Code section 23153"
+        - { choice: vehicle_code_subdivision, bare: true, options: [ [ "(a)" ], [ "(f)" ], [ "(g)" ] ] }
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: drove_vehicle_operated_vessel
+            options: [ [ "drove a vehicle" ], [ "operated a vessel" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - choice: drove_vehicle_operated_vessel
+            options: [ [ "drove a vehicle" ], [ "operated a vessel" ] ]
+          - ", the defendant was under the "
+          - { opt: [ combined ], if: combined }
+          - " influence of "
+          - any: alcoholic_beverage
+            options:
+              - [ "an alcoholic beverage" ]
+              - [ { sep: or }, " a drug" ]
+              - [ { sep: or }, " an alcoholic beverage and a drug" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "While "
+          - choice: driving_vehicle_operating_vessel
+            options: [ [ "driving a vehicle" ], [ "operating a vessel" ] ]
+          - " under the influence, the defendant also "
+          - any: committed_illegal_act
+            options: [ [ "committed an illegal act" ], [ { sep: or }, " neglected to perform a legal duty" ] ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant’s "
+          - any: illegal_act
+            options: [ [ "illegal act" ], [ { sep: or }, " failure to perform a legal duty" ] ]
+          - " caused bodily injury to another person"
+        end: "."
+        and: "AND"
+  - - "A person is "
+    - { em: "under the influence" }
+    - " if, as a result of "
+    - any: drinking_consuming_alcoholic
+      options:
+        - [ "drinking ", { opt: [ "or consuming" ], if: consuming }, " an alcoholic beverage" ]
+        - [ { sep: "and/or" }, " taking a drug" ]
+    - ", his or her mental or physical abilities are so impaired that he or she is no longer able to "
+    - choice: drive_vehicle_operate_vessel
+      options: [ [ "drive a vehicle" ], [ "operate a vessel" ] ]
+    - " with the caution of a sober person, using ordinary care, under similar circumstances."
+  - - "The manner in which a person drives is not enough by itself to establish whether the person is or is not under the influence of "
+    - any: alcoholic_beverage_2
+      options: [ [ "an alcoholic beverage" ], [ { sep: or }, " a drug" ] ]
+    - " "
+    - opt: [ "or under the combined influence of an alcoholic beverage and a drug" ]
+      if: under_combined_influence_alcoholic
+    - ". However, it is a factor to be considered, in light of all the surrounding circumstances, in deciding whether the person was under the influence."
+  - - opt:
+        - "An "
+        - { em: "alcoholic beverage" }
+        - " is a liquid or solid material intended to be consumed that contains ethanol. Ethanol is also known as ethyl alcohol, drinking alcohol, or alcohol. "
+        - opt:
+            - "An "
+            - { em: "alcoholic beverage" }
+            - " includes "
+            - field: "text.type_s_beverage_s"
+              hint: "insert type[s] of beverage[s] from Veh. Code, § 109 or Bus. & Prof. Code, § 23004, e.g., wine, beer"
+            - "."
+          if: alcoholic_beverage_includes
+      if: alcoholic_beverage_is_liquid
+  - - opt:
+        - "A "
+        - { em: drug }
+        - " is a substance or combination of substances, other than alcohol, that could so affect the nervous system, brain, or muscles of a person that it would appreciably impair his or her ability to "
+        - choice: drive_vehicle_operate_vessel
+          options: [ [ "drive a vehicle" ], [ "operate a vessel" ] ]
+        - " as an ordinarily cautious person, in full possession of his or her faculties and using reasonable care, would "
+        - choice: drive_vehicle_operate_vessel
+          options: [ [ "drive a vehicle" ], [ "operate a vessel" ] ]
+        - " under similar circumstances."
+      if: drug_is_substance_combination
+  - - opt:
+        - "If the People have proved beyond a reasonable doubt that the defendant’s blood alcohol level was 0.08 percent or more at the time of the chemical analysis, you may, but are not required to, conclude that the defendant was under the influence of an alcoholic beverage at the time of the alleged offense."
+      if: if_people_have_proved
+  - - opt:
+        - "In evaluating any test results in this case, you may consider whether or not the person administering the test or the agency maintaining the testing device followed the regulations of the California Department of Public Health."
+      if: in_evaluating_any_test
+  - opt:
+      - - "The People allege that the defendant committed the following illegal act"
+        - { opt: [ s ], if: act_plural }
+        - ": "
+        - { field: "text.list_name_s_offense", hint: "list name[s] of offense[s]" }
+        - "."
+      - - "To decide whether the defendant committed "
+        - { field: "text.list_name_s_offense", hint: "list name[s] of offense[s]" }
+        - ", please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+    if: people_allege_that_defendant
+  - - opt:
+        - "The People "
+        - { opt: [ also ], if: also }
+        - " allege that the defendant failed to perform the following legal "
+        - { choice: duty_duties, options: [ [ duty ], [ duties ] ] }
+        - " while "
+        - choice: driving_vehicle_operating_vessel_2
+          options: [ [ "driving the vehicle" ], [ "operating the vessel" ] ]
+        - ": "
+        - choice: duty_exercise_ordinary_care
+          options:
+            - - "the duty to exercise ordinary care at all times and to maintain proper control of the "
+              - { choice: driving_vehicle_operating_vessel, options: [ [ vehicle ], [ vessel ] ] }
+            - [ { field: "text.other_duty_duties_alleged", hint: "insert other duty or duties alleged" } ]
+        - "."
+      if: people_also_allege_that
+  - opt:
+      - - "You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - any: committed_at_least
+          options:
+            - [ "committed ", { opt: [ "at least" ], if: at_least }, " one illegal act" ]
+            - [ { sep: or }, " failed to perform ", { opt: [ "at least" ], if: at_least }, " one duty" ]
+        - "."
+      - { note: "Alternative A—unanimity required; see Bench Notes" }
+      - - opt:
+            - "You must all agree on which "
+            - any: act_defendant_committed
+              options: [ [ "act the defendant committed" ], [ { sep: or }, " duty the defendant failed to perform" ] ]
+            - "."
+          if: you_must_all_agree
+      - { note: "Alternative B—unanimity not required; see Bench Notes" }
+      - - opt:
+            - "But you do not have to all agree on which "
+            - any: act_defendant_committed
+              options: [ [ "act the defendant committed" ], [ { sep: or }, " duty the defendant failed to perform" ] ]
+            - "."
+          if: but_you_do_not
+    if: you_may_not_find
+  - - opt:
+        - "Using "
+        - { em: "ordinary care" }
+        - " means using reasonable care to prevent reasonably foreseeable harm to someone else. A person fails to exercise ordinary care if he or she "
+        - any: does_something_that
+          options:
+            - [ "does something that a reasonably careful person would not do in the same situation" ]
+            - - { sep: or }
+              - " fails to do something that a reasonably careful person would do in the same situation"
+        - "."
+      if: using_ordinary_care_means
+  - - opt:
+        - "An act causes bodily injury to another person if the injury is the direct, natural, and probable consequence of the act and the injury would not have happened without the act. A "
+        - { em: "natural and probable consequence" }
+        - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all the circumstances established by the evidence."
+      if: act_causes_bodily_injury
+  - - opt:
+        - "There may be more than one cause of injury. An act causes bodily injury to another person only if it is a substantial factor in causing the injury. A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it need not be the only factor that causes the injury."
+      if: there_may_be_more
+  - - opt: [ "It is not a defense that the defendant was legally entitled to use the drug." ]
+      if: it_is_not_defense
+  - - opt:
+        - "If the defendant was under the influence of "
+        - any: alcoholic_beverage_3
+          options: [ [ "an alcoholic beverage" ], [ { sep: "and/or" }, " a drug" ] ]
+        - ", then it is not a defense that something else also impaired "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " ability to "
+        - choice: drive_vehicle_operate_vessel
+          options: [ [ "drive a vehicle" ], [ "operate a vessel" ] ]
+        - "."
+      if: if_defendant_was_under

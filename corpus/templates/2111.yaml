@@ -1,0 +1,54 @@
+# CALCRIM No. 2111. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2111"
+title: "Driving With 0.08 Percent Blood Alcohol (Veh. Code, § 23152(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, April 2008, August 2015, March 2018, February 2026*"
+  body_sha256: a929a6e88828678c0910e6a32747b224f91b4f2fafae102ea4bb020377c1a7eb
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23152(b)”?"
+  - id: blood_breath
+    type: choice
+    options: [ { id: o1, label: blood }, { id: o2, label: breath } ]
+    prompt: "Choose one"
+  - { id: alleged, type: boolean, prompt: "Include “alleged”?" }
+  - id: if_people_have_proved
+    type: boolean
+    prompt: "Include “If the People have proved beyond a reasonable doubt that a sample of…”?"
+  - id: in_evaluating_any_test
+    type: boolean
+    prompt: "Include “In evaluating any test results in this case, you may consider whether…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with driving with a blood alcohol level of 0.08 percent or more "
+    - opt: [ "in violation of Vehicle Code section 23152", "(", b, ")" ]
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant drove a vehicle" ], end: ";" }
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " drove, the defendant’s blood alcohol level was 0.08 percent or more by weight"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "If the People have proved beyond a reasonable doubt that a sample of the defendant’s "
+        - { choice: blood_breath, options: [ [ blood ], [ breath ] ] }
+        - " was taken within three hours of the defendant’s "
+        - { opt: [ alleged ], if: alleged }
+        - " driving and that a chemical analysis of the sample showed a blood alcohol level of 0.08 percent or more, you may, but are not required to, conclude that the defendant’s blood alcohol level was 0.08 percent or more at the time of the alleged offense."
+      if: if_people_have_proved
+  - - opt:
+        - "In evaluating any test results in this case, you may consider whether or not the person administering the test or the agency maintaining the testing device followed the regulations of the California Department of Public Health."
+      if: in_evaluating_any_test

@@ -2,12 +2,14 @@
   "answers": {
     "in_count": true,
     "in_violation_penal_code": true,
-    "element_1a": true,
+    "element_1_alternative": [
+      "o1",
+      "o2"
+    ],
     "another_person": [
       "o1",
       "o2"
     ],
-    "element_1b": true,
     "help_care_for_protect": "o7",
     "acted": [
       "o1",

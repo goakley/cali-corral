@@ -9,21 +9,27 @@ source:
   revision_line: "New January 2006; Revised August 2009, October 2010, February 2013, August 2013, September 2017, March 2019, September 2019, March 2021, March 2024, September 2024,* October 2025"
   body_sha256: "8fef260be7ff0a96e26a9f93052ff2ff58cceccf4932d0ce5f3031993fe21775"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “An” before “(act/[or] failure to act)”, so with only “failure to act” chosen the jury text reads “An failure to act is dangerous to human life…”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 326, line 7 (“An (act/[ or] failure to act) is dangerous to human life…”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 187”?"
-  - id: element_1a
-    type: boolean
-    prompt: "Include element 1A (“The defendant committed an act that caused the de…”)?"
+  - id: element_1_alternative
+    type: multi
+    options:
+      - { id: o1, label: "1A—act caused the death" }
+      - { id: o2, label: "1B—failure to perform a legal duty caused the death" }
+    prompt: "Which alternative for element 1? (one or both)"
   - id: another_person
     type: multi
     options: [ { id: o1, label: "another person" }, { id: o2, label: "a fetus" } ]
     prompt: "Which apply? (one or more)"
-  - id: element_1b
-    type: boolean
-    prompt: "Include element 1B (“The defendant had a legal duty to (help/care for/…”)?"
   - id: help_care_for_protect
     type: choice
     options:
@@ -120,33 +126,34 @@ body:
     - "."
   - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
   - elements:
-      - n: "1A"
-        text:
-          - "The defendant committed an act that caused the death of "
-          - { any: another_person, options: [ [ "another person" ], [ { sep: or }, " a fetus" ] ] }
-        end: ";"
-        if: element_1a
-      - n: "1B"
-        text:
-          - "The defendant had a legal duty to "
-          - choice: help_care_for_protect
-            options:
-              - [ help ]
-              - [ "care for" ]
-              - [ protect ]
-              - [ rescue ]
-              - [ warn ]
-              - [ "maintain the property of" ]
-              - [ { field: "text.other_required_action_s", hint: "insert other required action[s]" } ]
-          - " "
-          - field: "text.description_decedent_person_whom"
-            hint: "insert description of decedent/person to whom duty is owed"
-          - " and the defendant failed to perform that duty and that failure caused the death of "
-          - { any: another_person, options: [ [ "another person" ], [ { sep: or }, " a fetus" ] ] }
-        end: ";"
-        and: "[OR]"
-        if: element_1b
-        andOutside: true
+      - alt: element_1_alternative
+        or: "[OR]"
+        options:
+          - elements:
+              - n: "1A"
+                text:
+                  - "The defendant committed an act that caused the death of "
+                  - { any: another_person, options: [ [ "another person" ], [ { sep: or }, " a fetus" ] ] }
+                end: ";"
+          - elements:
+              - n: "1B"
+                text:
+                  - "The defendant had a legal duty to "
+                  - choice: help_care_for_protect
+                    options:
+                      - [ help ]
+                      - [ "care for" ]
+                      - [ protect ]
+                      - [ rescue ]
+                      - [ warn ]
+                      - [ "maintain the property of" ]
+                      - [ { field: "text.other_required_action_s", hint: "insert other required action[s]" } ]
+                  - " "
+                  - field: "text.description_decedent_person_whom"
+                    hint: "insert description of decedent/person to whom duty is owed"
+                  - " and the defendant failed to perform that duty and that failure caused the death of "
+                  - { any: another_person, options: [ [ "another person" ], [ { sep: or }, " a fetus" ] ] }
+                end: ";"
       - n: "2"
         text:
           - "When the defendant "
@@ -213,6 +220,7 @@ body:
   - - "Malice aforethought does not require hatred or ill will toward the victim. It is a mental state that must be formed before the act that causes death is committed. It does not require deliberation or the passage of any particular period of time."
   - - "An "
     - { any: act, options: [ [ act ], [ { sep: or }, " failure to act" ] ] }
+    - { erratum: e1 }
     - " is "
     - { em: "dangerous to human life" }
     - " if it involved a high degree of probability that it would result in death."

@@ -1,0 +1,69 @@
+# CALCRIM No. 2240. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2240"
+title: "Failure to Appear (Veh. Code, § 40508(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised December 2008"
+  body_sha256: f0a64a6247b6c57b744f417a14267a6db263db70012a2b6579db1dbc082cf502
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 40508(a)”?"
+  - id: in_court
+    type: multi
+    options:
+      - { id: o1, label: "in court" }
+      - { id: o2, label: "before a person authorized to receive a deposit of bail" }
+    prompt: "Which apply? (one or more)"
+  - id: signed_written_promise
+    type: multi
+    options:
+      - id: o1
+        label: "signed a written promise to appear (in court/[or] before a person authorized to…"
+      - id: o2
+        label: "received a lawfully granted continuance of (his/her) promise to appear"
+    prompt: "Which apply? (one or more)"
+  - id: it_does_not_matter
+    type: boolean
+    prompt: "Include “It does not matter whether the defendant was found guilty of the viol…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to appear in court "
+    - opt: [ "in violation of Vehicle Code section 40508", "(", a, ")" ]
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant received a citation" ], end: ";" }
+      - n: "2"
+        text:
+          - "In connection with that citation, the defendant "
+          - any: signed_written_promise
+            options:
+              - - "signed a written promise to appear "
+                - any: in_court
+                  options: [ [ "in court" ], [ { sep: or }, " before a person authorized to receive a deposit of bail" ] ]
+              - - { sep: or }
+                - " received a lawfully granted continuance of "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " promise to appear"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant willfully failed to appear "
+          - any: in_court
+            options: [ [ "in court" ], [ { sep: or }, " before a person authorized to receive a deposit of bail" ] ]
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "It does not matter whether the defendant was found guilty of the violation of the Vehicle Code alleged in the original citation."
+      if: it_does_not_matter

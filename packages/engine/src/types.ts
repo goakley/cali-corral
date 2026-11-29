@@ -213,6 +213,13 @@ export interface AltParagraph {
 
 export interface ParagraphBlock {
   p: Inline[] | string;
+  /**
+   * The paragraph finishes the sentence of the list above it and is printed
+   * starting lowercase (2220: "If the People prove that:" / "1. …;" … "3. …;"
+   * / "then you may …"). Its first letter is not capitalized, and the list
+   * before it may end with its printed ";".
+   */
+  keepCase?: true;
 }
 
 /**
@@ -245,7 +252,11 @@ export interface ElementsBlock {
    * "paren" labels items "(1)", "(2)" with no period; such items continue the
    * sentence before the list, so they keep their printed letter case (1121).
    */
-  style?: "number" | "alpha" | "upper" | "paren";
+  /**
+   * "bullet" is a sub-list printed with bullets whose items are elements, with
+   * computed ends and conjunctions (2140: "• …;" / "[AND]" / "• …(;/.)").
+   */
+  style?: "number" | "alpha" | "upper" | "paren" | "bullet";
   /**
    * Numbers carry a printed prefix: "B" gives B1., B2., … for a list nested
    * under item B (507). Implies a nested list.
@@ -259,7 +270,7 @@ export interface ElementsBlock {
    */
   plain?: true;
   /**
-   * The list continues the numbered list before it, after a nested sub-list
+   * The list continues the list of the same style before it, after a nested sub-list
    * (2045: "2. While falsely impersonating that person:" / "A. …" … "C. …(;/.)"
    * / "[AND]" / "[3. …]"). Numbering picks up where that list stopped, and the
    * sub-list's last item doesn't end the elements when this list has items.
@@ -307,6 +318,12 @@ export interface ElementGroup extends Unbalanced {
    * printed letters are kept as printed (2044: "B(1)" stays "B(1)").
    */
   sequential?: true;
+  /**
+   * The group is given only when this holds. Unlike `if`, it adds no brackets:
+   * for alternatives each printed in its own brackets that may all be left
+   * out (2181's 3A/3B/3C, given only for Vehicle Code section 2800.2).
+   */
+  when?: Condition;
   /**
    * The alternatives are printed without brackets, each under its note
    * (1304: "<Alternative A…>" / "1. …" … "<Alternative B…>" / "1. …").

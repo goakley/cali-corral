@@ -1,0 +1,162 @@
+# CALCRIM No. 2151. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2151"
+title: "Failure to Perform Duty Following Accident: Property Damage—Defendant Nondriving Owner or Passenger in Control (Veh. Code, § 20002)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "92638d8818b1cf9dc364de07d3d3947e98be68736549335e4ed73bf2f76477e3"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 20002”?"
+  - { id: owned, type: boolean, prompt: "Include “owned and”?" }
+  - id: knew_from_nature_accident
+    type: boolean
+    prompt: "Include “or knew from the nature of the accident that it was probable that pro…”?"
+  - id: name_address_driver_vehicle
+    type: boolean
+    prompt: "Include “and the name and address of the driver of the vehicle the defendant […”?"
+  - id: owner_passenger_in_control
+    type: choice
+    options: [ { id: o1, label: owner }, { id: o2, label: "passenger in control" } ]
+    prompt: "Choose one"
+  - id: be_involved_in_accident
+    type: boolean
+    prompt: "Include “To be involved in an accident means to be connected with the accident…”?"
+  - id: owned_was_passenger_in
+    type: choice
+    options: [ { id: o1, label: owned }, { id: o2, label: "was a passenger in" } ]
+    prompt: "Choose one"
+  - id: property_damaged_may_include
+    type: boolean
+    prompt: "Include “The property damaged may include any vehicle other than the one the d…”?"
+  - id: accident_causes_property_damage
+    type: boolean
+    prompt: "Include “An accident causes property damage if the property damage is the dire…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of property damage. An accident caus…”?"
+  - id: however_he_she_was
+    type: boolean
+    prompt: "Include “However, (he/she) was required to do so as soon as reasonably possibl…”?"
+  - id: if_accident_caused_defendant
+    type: boolean
+    prompt: "Include “If the accident caused the defendant to be unconscious or disabled so…”?"
+  - id: if_defendant_told_driver
+    type: boolean
+    prompt: "Include “If the defendant told the driver to stop and made a reasonable effort…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to perform a legal duty following a vehicle accident that caused property damage "
+    - { opt: [ "in violation of Vehicle Code section 20002" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ "owned and" ], if: owned }
+          - " was riding as a passenger in a vehicle involved in an accident"
+        end: ";"
+      - n: "2"
+        text:
+          - "At the time of the accident, the defendant had full authority to direct and control the vehicle even though another person was driving"
+        end: ";"
+      - { n: "3", text: [ "The accident caused damage to someone else’s property" ], end: ";" }
+      - n: "4"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had been involved in an accident that caused property damage "
+          - opt:
+              - "or knew from the nature of the accident that it was probable that property had been damaged"
+            if: knew_from_nature_accident
+        end: ";"
+      - n: "5"
+        text: [ "The defendant willfully failed to perform one or more of the following duties" ]
+        end: ":"
+        and: "AND"
+  - [ "(", a, ")", " To cause the vehicle to immediately stop at the scene of the accident;" ]
+  - "OR"
+  - - "("
+    - b
+    - ")"
+    - " To provide the owner or person in control of the damaged property with "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " name and current residence address "
+    - opt:
+        - "and the name and address of the driver of the vehicle the defendant "
+        - { opt: [ "owned and" ], if: owned }
+        - " was a passenger in"
+      if: name_address_driver_vehicle
+    - "."
+  - - "The "
+    - { choice: owner_passenger_in_control, options: [ [ owner ], [ "passenger in control" ] ] }
+    - " may provide the required information in one of two ways:"
+  - elements:
+      - n: "1"
+        text:
+          - "He or she may locate the owner or person in control of the damaged property and give that person the required information directly. On request, he or she must also show that person his or her driver’s license, or any other available identification, and the vehicle registration"
+        end: ";"
+      - n: "2"
+        text:
+          - "He or she may leave the required information in a written note in a conspicuous place on the vehicle or other damaged property. He or she must then also, without unnecessary delay, notify either the police department of the city where the accident happened or the local headquarters of the California Highway Patrol if the accident happened in an unincorporated area"
+        end: "."
+        and: "OR"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The duty to "
+    - { em: "immediately stop" }
+    - " means that the "
+    - { choice: owner_passenger_in_control, options: [ [ owner ], [ "passenger in control" ] ] }
+    - " must cause the vehicle he or she is a passenger in to stop as soon as reasonably possible under the circumstances."
+  - - "The "
+    - { choice: owner_passenger_in_control, options: [ [ owner ], [ "passenger in control" ] ] }
+    - " of a vehicle must perform the duties listed regardless of how or why the accident happened. It does not matter if someone else caused the accident or if the accident was unavoidable."
+  - - "You may not find the defendant guilty unless all of you agree that the People have proved that the defendant failed to perform at least one of the required duties. You must all agree on which duty the defendant failed to perform."
+  - - opt:
+        - "To be "
+        - { em: "involved in an accident" }
+        - " means to be connected with the accident in a natural or logical manner. It is not necessary for the vehicle to collide with another vehicle or person."
+      if: be_involved_in_accident
+  - - opt:
+        - "The property damaged may include any vehicle other than the one the defendant allegedly "
+        - { choice: owned_was_passenger_in, options: [ [ owned ], [ "was a passenger in" ] ] }
+        - "."
+      if: property_damaged_may_include
+  - - opt:
+        - "An accident causes property damage if the property damage is the direct, natural, and probable consequence of the accident and the damage would not have happened without the accident. A "
+        - { em: "natural and probable consequence" }
+        - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all the circumstances established by the evidence."
+      if: accident_causes_property_damage
+  - - opt:
+        - "There may be more than one cause of property damage. An accident causes damage only if it is a substantial factor in causing the damage. A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it need not be the only factor that causes the property damage."
+      if: there_may_be_more
+  - - opt:
+        - "If the accident caused the defendant to be unconscious or disabled so that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " not capable of performing the duties required by law, then "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " did not have to perform those duties at that time. "
+        - opt:
+            - "However, "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " "
+            - { agree: defendant, sg: was, pl: were }
+            - " required to do so as soon as reasonably possible."
+          if: however_he_she_was
+      if: if_accident_caused_defendant
+  - - opt:
+        - "If the defendant told the driver to stop and made a reasonable effort to stop the vehicle, but the driver refused, then the defendant is not guilty of this crime."
+      if: if_defendant_told_driver

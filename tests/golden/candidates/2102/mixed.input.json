@@ -1,0 +1,53 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_vehicle_code": false,
+    "committed_illegal_act": [
+      "o1"
+    ],
+    "illegal_act": [
+      "o2"
+    ],
+    "blood_breath": "o1",
+    "alleged": false,
+    "if_people_have_proved": true,
+    "in_evaluating_any_test": false,
+    "will_give_have_given": "o1",
+    "people_allege_that_defendant": false,
+    "also": true,
+    "duty_duties": "o2",
+    "duty_exercise_ordinary_care": "o1",
+    "people_also_allege_that": false,
+    "at_least": true,
+    "committed_at_least": [
+      "o2"
+    ],
+    "act_defendant_committed": [
+      "o1"
+    ],
+    "you_must_all_agree": false,
+    "but_you_do_not": true,
+    "you_may_not_find": false,
+    "does_something_that": [
+      "o1"
+    ],
+    "using_ordinary_care_means": false,
+    "act_causes_bodily_injury": true,
+    "there_may_be_more": false,
+    "act_plural": true,
+    "crime_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "list_name_s_offense": "example list name s offense",
+    "other_duty_duties_alleged": "example other duty duties alleged"
+  }
+}

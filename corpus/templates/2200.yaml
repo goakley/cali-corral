@@ -1,0 +1,99 @@
+# CALCRIM No. 2200. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2200"
+title: "Reckless Driving (Veh. Code, § 23103(a) & (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2013, October 2021"
+  body_sha256: "0a090ab71d91358fd253e14bb7513f3f0d5dcd5223482d614a52b0ae658bcc21"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23103”?"
+  - id: on_highway_in_off
+    type: choice
+    options:
+      - { id: o1, label: "on a highway" }
+      - { id: o2, label: "in an off-street parking facility" }
+    prompt: "Choose one"
+  - id: if_you_conclude_that
+    type: boolean
+    prompt: "Include “If you conclude that the defendant drove faster than the legal speed…”?"
+  - id: vehicle_is_device_by
+    type: boolean
+    prompt: "Include “A vehicle is a device by which people or things may be moved on a roa…”?"
+  - id: term_highway_describes_any
+    type: boolean
+    prompt: "Include “The term highway describes any area publicly maintained and open to t…”?"
+  - id: vehicle
+    type: multi
+    options: [ { id: o1, label: vehicle }, { id: o2, label: highway } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_vehicle_highway
+    type: boolean
+    prompt: "Include “The term[s] (vehicle/[and] highway) (is/are) defined in another instr…”?"
+  - id: off_street_parking_facility
+    type: boolean
+    prompt: "Include “An off-street parking facility is an off-street facility open for use…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with reckless driving "
+    - { opt: [ "in violation of Vehicle Code section 23103" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant drove a vehicle "
+          - choice: on_highway_in_off
+            options: [ [ "on a highway" ], [ "in an off-street parking facility" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant intentionally drove with wanton disregard for the safety of persons or property"
+        end: "."
+        and: "AND"
+  - - "A person acts with "
+    - { em: "wanton disregard for safety" }
+    - " when "
+    - "("
+    - "1"
+    - ")"
+    - " he or she is aware that his or her actions present a substantial and unjustifiable risk of harm, and "
+    - "("
+    - "2"
+    - ")"
+    - " he or she intentionally ignores that risk. The person does not, however, have to intend to cause damage."
+  - - opt:
+        - "If you conclude that the defendant drove faster than the legal speed limit, that fact by itself does not establish that the defendant drove with wanton disregard for safety. You may consider the defendant’s speed, along with all the surrounding circumstances, in deciding whether the defendant drove with wanton disregard for safety."
+      if: if_you_conclude_that
+  - - opt:
+        - "A "
+        - { em: vehicle }
+        - " is a device by which people or things may be moved on a road or highway. A vehicle does not include a device that is moved only by human power or used only on stationary rails or tracks."
+      if: vehicle_is_device_by
+  - - opt:
+        - "The term "
+        - { em: highway }
+        - " describes any area publicly maintained and open to the public for purposes of vehicular travel, and includes a street."
+      if: term_highway_describes_any
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - { any: vehicle, options: [ [ { em: vehicle } ], [ { sep: and }, " ", { em: highway } ] ] }
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_vehicle_highway
+  - - opt:
+        - "An "
+        - { em: "off-street parking facility" }
+        - " is an off-street facility open for use by the public for parking vehicles. It includes a facility open to retail customers, where no fee is charged for parking."
+      if: off_street_parking_facility

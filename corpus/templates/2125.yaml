@@ -1,0 +1,119 @@
+# CALCRIM No. 2125. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2125"
+title: "Driving Under the Influence or With 0.08 or 0.04 Percent Blood Alcohol: Prior Convictions (Veh. Code, §§ 23550, 23550.5 & 23566)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2018"
+  body_sha256: e7a4c5ccead26386846dde6372f73de01bbadf7b408addbea3a404dc3c1b8f1d
+review: "machine-checked"
+questions:
+  - id: causing_injury_while_2
+    type: boolean
+    prompt: "Include “causing injury while”?"
+  - id: q_0_08_0_04
+    type: choice
+    options: [ { id: o1, label: "0.08" }, { id: o2, label: "0.04" } ]
+    prompt: "Choose one"
+  - id: causing_injury_while
+    type: multi
+    options:
+      - { id: o1, label: "[causing injury while] driving under the influence" }
+      - id: o2
+        label: "[causing injury while] driving with a blood alcohol level of (0.08/0.04) percen…"
+    prompt: "Which apply? (one or more)"
+  - id: driving_with_blood_alcohol
+    type: boolean
+    prompt: "Include “or driving with a blood alcohol level of (0.08/0.04) percent or more”?"
+  - id: lesser_offense_driving_under
+    type: boolean
+    prompt: "Include “or the lesser offense of driving under the influence [or driving with…”?"
+  - id: another_other
+    type: choice
+    options: [ { id: o1, label: another }, { id: o2, label: other } ]
+    prompt: "Choose one"
+  - { id: and, type: boolean, prompt: "Include “AND .”?" }
+  - id: for_limited_purpose
+    type: boolean
+    prompt: "Include “or for the limited purpose of ___”?"
+  - id: consider_evidence_presented_on
+    type: boolean
+    prompt: "Include “Consider the evidence presented on this allegation only when deciding…”?"
+  - id: you_must_consider_each
+    type: boolean
+    prompt: "Include “You must consider each alleged conviction separately.”?"
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: for_any_alleged_conviction
+    type: boolean
+    prompt: "Include “for any alleged conviction”?"
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "If you find the defendant guilty of "
+    - any: causing_injury_while
+      options:
+        - - { opt: [ "causing injury while" ], if: causing_injury_while_2 }
+          - " driving under the influence"
+        - - { sep: or }
+          - " "
+          - { opt: [ "causing injury while" ], if: causing_injury_while_2 }
+          - " driving with a blood alcohol level of "
+          - { choice: q_0_08_0_04, options: [ [ "0.08" ], [ "0.04" ] ] }
+          - " percent or more"
+    - ", "
+    - opt:
+        - "or the lesser offense of driving under the influence "
+        - opt:
+            - "or driving with a blood alcohol level of "
+            - { choice: q_0_08_0_04, options: [ [ "0.08" ], [ "0.04" ] ] }
+            - " percent or more"
+          if: driving_with_blood_alcohol
+      if: lesser_offense_driving_under
+    - ", you must then determine whether the People have proved the additional allegation that the defendant has been convicted of "
+    - { choice: another_other, options: [ [ another ], [ other ] ] }
+    - " driving under the influence offense"
+    - { opt: [ s ], if: offense_plural }
+    - " before. It has already been determined that the defendant is the person named in exhibits "
+    - field: "text.numbers_descriptions_exhibits"
+      hint: "insert numbers or descriptions of exhibits"
+    - ". You must decide whether the evidence proves that the defendant was convicted of the alleged crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - [ "The People allege that the defendant has been convicted of:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A violation of "
+          - { field: "text.veh_code_section_violated", hint: "insert Veh. Code section violated" }
+          - ", on "
+          - { field: "text.date_conviction", hint: "insert date of conviction" }
+          - ", in the "
+          - { field: "text.name_court", hint: "insert name of court" }
+          - ", in Case Number "
+          - { field: "text.docket_case_number", hint: "insert docket or case number" }
+        end: "(;/.)"
+        label: bracketed
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: and } ]
+  - - opt:
+        - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " alleged "
+        - opt:
+            - "or for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., assessing credibility of the defendant"
+          if: for_limited_purpose
+        - ". Do not consider this evidence for any other purpose."
+      if: consider_evidence_presented_on
+  - - opt: [ "You must consider each alleged conviction separately." ]
+      if: you_must_consider_each
+    - " The People have the burden of proving "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " alleged conviction beyond a reasonable doubt. If the People have not met this burden "
+    - { opt: [ "for any alleged conviction" ], if: for_any_alleged_conviction }
+    - ", you must find that the alleged conviction has not been proved."

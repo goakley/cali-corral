@@ -1,0 +1,153 @@
+# CALCRIM No. 2110. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2110"
+title: "Driving Under the Influence (Veh. Code, § 23152(a), (f), (g))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, April 2008, August 2015, September 2017, March 2018, February 2026*"
+  body_sha256: "d13b56782dc5b4c9d0f424e7f03f2db77e9e59f9b8652fcb3ffac7af3da52396"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: combined, type: boolean, prompt: "Include “combined”?" }
+  - id: alcoholic_beverage
+    type: multi
+    options:
+      - { id: o1, label: "an alcoholic beverage" }
+      - { id: o2, label: "a drug" }
+      - { id: o3, label: "an alcoholic beverage and a drug" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23152(a)/(f)/(g)”?"
+  - id: vehicle_code_subdivision
+    type: choice
+    options:
+      - { id: a, label: "(a)—alcoholic beverage" }
+      - { id: f, label: "(f)—drug" }
+      - { id: g, label: "(g)—combined alcoholic beverage and drug" }
+    prompt: "Which subdivision of Vehicle Code section 23152?"
+  - { id: consuming, type: boolean, prompt: "Include “or consuming”?" }
+  - id: drinking_consuming_alcoholic
+    type: multi
+    options:
+      - { id: o1, label: "drinking [or consuming] an alcoholic beverage" }
+      - { id: o2, label: "taking a drug" }
+    prompt: "Which apply? (one or more)"
+  - id: alcoholic_beverage_2
+    type: multi
+    options: [ { id: o1, label: "an alcoholic beverage" }, { id: o2, label: "a drug" } ]
+    prompt: "Which apply? (one or more)"
+  - id: under_combined_influence_alcoholic
+    type: boolean
+    prompt: "Include “or under the combined influence of an alcoholic beverage and a drug”?"
+  - id: alcoholic_beverage_includes
+    type: boolean
+    prompt: "Include “An alcoholic beverage includes ___.”?"
+  - id: alcoholic_beverage_is_liquid
+    type: boolean
+    prompt: "Include “An alcoholic beverage is a liquid or solid material intended to be co…”?"
+  - id: drug_is_substance_combination
+    type: boolean
+    prompt: "Include “A drug is a substance or combination of substances, other than alcoho…”?"
+  - id: if_people_have_proved
+    type: boolean
+    prompt: "Include “If the People have proved beyond a reasonable doubt that the defendan…”?"
+  - id: in_evaluating_any_test
+    type: boolean
+    prompt: "Include “In evaluating any test results in this case, you may consider whether…”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the defendant was legally entitled to use th…”?"
+  - id: alcoholic_beverage_3
+    type: multi
+    options: [ { id: o1, label: "an alcoholic beverage" }, { id: o2, label: "a drug" } ]
+    prompt: "Which apply? (one or more)"
+  - id: if_defendant_was_under
+    type: boolean
+    prompt: "Include “If the defendant was under the influence of (an alcoholic beverage/[a…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with driving under the "
+    - { opt: [ combined ], if: combined }
+    - " influence of "
+    - any: alcoholic_beverage
+      options:
+        - [ "an alcoholic beverage" ]
+        - [ { sep: or }, " a drug" ]
+        - [ { sep: or }, " an alcoholic beverage and a drug" ]
+    - " "
+    - opt:
+        - "in violation of Vehicle Code section 23152"
+        - { choice: vehicle_code_subdivision, bare: true, options: [ [ "(a)" ], [ "(f)" ], [ "(g)" ] ] }
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant drove a vehicle" ], end: ";" }
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " drove, the defendant was under the "
+          - { opt: [ combined ], if: combined }
+          - " influence of "
+          - any: alcoholic_beverage
+            options:
+              - [ "an alcoholic beverage" ]
+              - [ { sep: or }, " a drug" ]
+              - [ { sep: or }, " an alcoholic beverage and a drug" ]
+        end: "."
+        and: "AND"
+  - - "A person is "
+    - { em: "under the influence" }
+    - " if, as a result of "
+    - any: drinking_consuming_alcoholic
+      options:
+        - [ "drinking ", { opt: [ "or consuming" ], if: consuming }, " an alcoholic beverage" ]
+        - [ { sep: "and/or" }, " taking a drug" ]
+    - ", his or her mental or physical abilities are so impaired that he or she is no longer able to drive a vehicle with the caution of a sober person, using ordinary care, under similar circumstances."
+  - - "The manner in which a person drives is not enough by itself to establish whether the person is or is not under the influence of "
+    - any: alcoholic_beverage_2
+      options: [ [ "an alcoholic beverage" ], [ { sep: or }, " a drug" ] ]
+    - " "
+    - opt: [ "or under the combined influence of an alcoholic beverage and a drug" ]
+      if: under_combined_influence_alcoholic
+    - ". However, it is a factor to be considered, in light of all the surrounding circumstances, in deciding whether the person was under the influence."
+  - - opt:
+        - "An "
+        - { em: "alcoholic beverage" }
+        - " is a liquid or solid material intended to be consumed that contains ethanol. Ethanol is also known as ethyl alcohol, drinking alcohol, or alcohol. "
+        - opt:
+            - "An "
+            - { em: "alcoholic beverage" }
+            - " includes "
+            - field: "text.type_s_beverage_s"
+              hint: "insert type[s] of beverage[s] from Veh. Code, § 109 or Bus. & Prof. Code, § 23004, e.g., wine, beer"
+            - "."
+          if: alcoholic_beverage_includes
+      if: alcoholic_beverage_is_liquid
+  - - opt:
+        - "A "
+        - { em: drug }
+        - " is a substance or combination of substances, other than alcohol, that could so affect the nervous system, brain, or muscles of a person that it would appreciably impair his or her ability to drive as an ordinarily cautious person, in full possession of his or her faculties and using reasonable care, would drive under similar circumstances."
+      if: drug_is_substance_combination
+  - - opt:
+        - "If the People have proved beyond a reasonable doubt that the defendant’s blood alcohol level was 0.08 percent or more at the time of the chemical analysis, you may, but are not required to, conclude that the defendant was under the influence of an alcoholic beverage at the time of the alleged offense."
+      if: if_people_have_proved
+  - - opt:
+        - "In evaluating any test results in this case, you may consider whether or not the person administering the test or the agency maintaining the testing device followed the regulations of the California Department of Public Health."
+      if: in_evaluating_any_test
+  - - opt: [ "It is not a defense that the defendant was legally entitled to use the drug." ]
+      if: it_is_not_defense
+  - - opt:
+        - "If the defendant was under the influence of "
+        - any: alcoholic_beverage_3
+          options: [ [ "an alcoholic beverage" ], [ { sep: "and/or" }, " a drug" ] ]
+        - ", then it is not a defense that something else also impaired "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " ability to drive."
+      if: if_defendant_was_under

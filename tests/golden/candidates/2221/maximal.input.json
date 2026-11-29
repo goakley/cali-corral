@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_vehicle_code": true,
+    "element_3": true,
+    "passenger_vehicle_motorcycle_motor": "o8",
+    "motor_vehicle_includes_passenger": true,
+    "term_highway_describes_any": true,
+    "motor_vehicle": [
+      "o1",
+      "o2"
+    ],
+    "term_s_motor_vehicle": true,
+    "term_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_type_motor_vehicle": "example other type motor vehicle"
+  }
+}

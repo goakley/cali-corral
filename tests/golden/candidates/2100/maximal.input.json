@@ -1,0 +1,87 @@
+{
+  "answers": {
+    "in_count": true,
+    "driving_vehicle_operating_vessel": "o2",
+    "combined": true,
+    "alcoholic_beverage": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "in_violation_vehicle_code": true,
+    "vehicle_code_subdivision": "g",
+    "drove_vehicle_operated_vessel": "o2",
+    "committed_illegal_act": [
+      "o1",
+      "o2"
+    ],
+    "illegal_act": [
+      "o1",
+      "o2"
+    ],
+    "consuming": true,
+    "drinking_consuming_alcoholic": [
+      "o1",
+      "o2"
+    ],
+    "drive_vehicle_operate_vessel": "o2",
+    "alcoholic_beverage_2": [
+      "o1",
+      "o2"
+    ],
+    "under_combined_influence_alcoholic": true,
+    "alcoholic_beverage_includes": true,
+    "alcoholic_beverage_is_liquid": true,
+    "drug_is_substance_combination": true,
+    "if_people_have_proved": true,
+    "in_evaluating_any_test": true,
+    "will_give_have_given": "o2",
+    "people_allege_that_defendant": true,
+    "also": true,
+    "duty_duties": "o2",
+    "driving_vehicle_operating_vessel_2": "o2",
+    "duty_exercise_ordinary_care": "o2",
+    "people_also_allege_that": true,
+    "at_least": true,
+    "committed_at_least": [
+      "o1",
+      "o2"
+    ],
+    "act_defendant_committed": [
+      "o1",
+      "o2"
+    ],
+    "you_must_all_agree": true,
+    "but_you_do_not": true,
+    "you_may_not_find": true,
+    "does_something_that": [
+      "o1",
+      "o2"
+    ],
+    "using_ordinary_care_means": true,
+    "act_causes_bodily_injury": true,
+    "there_may_be_more": true,
+    "it_is_not_defense": true,
+    "alcoholic_beverage_3": [
+      "o1",
+      "o2"
+    ],
+    "if_defendant_was_under": true,
+    "act_plural": true,
+    "crime_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "list_name_s_offense": "example list name s offense",
+    "other_duty_duties_alleged": "example other duty duties alleged",
+    "type_s_beverage_s": "example type s beverage s"
+  }
+}

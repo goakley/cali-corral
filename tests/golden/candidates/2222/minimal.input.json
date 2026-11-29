@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation_vehicle_code": false,
+    "passenger_vehicle_motorcycle_motor": "o1",
+    "motor_vehicle_includes_passenger": false,
+    "term_motor_vehicle_is": false,
+    "person_employed_as_police": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_type_motor_vehicle": "example other type motor vehicle"
+  }
+}

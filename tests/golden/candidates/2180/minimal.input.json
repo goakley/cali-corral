@@ -1,0 +1,43 @@
+{
+  "answers": {
+    "in_count": false,
+    "death": [
+      "o1"
+    ],
+    "in_violation": false,
+    "death_2": [
+      "o1"
+    ],
+    "person_employed_as_police": false,
+    "person_employed_by_is": false,
+    "but_is_not_limited": false,
+    "loss_consciousness": [
+      "o1"
+    ],
+    "serious_bodily_injury_means": false,
+    "death_3": [
+      "o1"
+    ],
+    "act_causes_death_serious": false,
+    "there_may_be_more": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s",
+    "description_facts_necessary_make": "example description facts necessary make"
+  }
+}

@@ -25,9 +25,12 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 288.2”?"
-  - id: element_1
-    type: boolean
-    prompt: "Include element 1 (“The defendant (exhibited[,]/sent[,]/caused to be…”)?"
+  - id: element_1_paragraph
+    type: choice
+    options:
+      - { id: o1, label: "1A—Pen. Code, § 288.2(a)(1)" }
+      - { id: o2, label: "1B—Pen. Code, § 288.2(a)(2)" }
+    prompt: "Which alternative paragraph for element 1?"
   - id: exhibited
     type: multi
     options:
@@ -37,9 +40,6 @@ questions:
       - { id: o4, label: distributed }
       - { id: o5, label: "offered to exhibit or distribute" }
     prompt: "Which apply? (one or more)"
-  - id: element_1_2
-    type: boolean
-    prompt: "Include element 1 (“The defendant (exhibited[,]/sent[,]/caused to be…”)?"
   - id: book_magazine_newspaper
     type: multi
     options:
@@ -116,7 +116,7 @@ body:
     - { opt: [ "in violation of Penal Code section 288.2" ], if: in_violation_penal_code }
     - "."
   - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
-  - { note: "Give alternative paragraph 1A for violations of Penal Code section 288.2(a)(1)" }
+  - { note: "Give alternative paragraph 1A for violations of Penal Code section 288.2(a)(1)", governs: [ element_1_paragraph ] }
   - elements:
       - n: "1"
         text:
@@ -130,9 +130,9 @@ body:
               - [ { sep: or }, " offered to exhibit or distribute" ]
           - " harmful material depicting a minor or minors engaging in sexual conduct to another person by any means"
         end: ";"
-        if: element_1
+        if: "element_1_paragraph=o1"
       - note: "Give alternative paragraph 1B for violations of Penal Code section 288.2(a)(2)"
-        governs: [ element_1_2 ]
+        governs: [ element_1_paragraph ]
       - n: "1"
         text:
           - "The defendant "
@@ -145,7 +145,7 @@ body:
               - [ { sep: or }, " offered to exhibit or distribute" ]
           - " harmful material to another person by any means"
         end: ";"
-        if: element_1_2
+        if: "element_1_paragraph=o2"
       - n: "2"
         text:
           - "When the defendant acted, "

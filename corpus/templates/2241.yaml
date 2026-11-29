@@ -1,0 +1,29 @@
+# CALCRIM No. 2241. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2241"
+title: "Driver and Driving Defined (Veh. Code, § 305)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "9fc2b6d984e48689e68909cdcdc56ccf83de92dfd518e47ea2c1aa8b6a0371eb"
+review: "machine-checked"
+questions:
+  - id: driver_is_person_who
+    type: boolean
+    prompt: "Include “A driver is a person who drives or is in actual physical control of a…”?"
+  - id: person_drives_vehicle_when
+    type: boolean
+    prompt: "Include “A person drives a vehicle when he or she intentionally causes it to m…”?"
+body:
+  - - opt:
+        - "A "
+        - { em: driver }
+        - " is a person who drives or is in actual physical control of a vehicle."
+      if: driver_is_person_who
+  - - opt:
+        - "A person "
+        - { em: drives }
+        - " a vehicle when he or she intentionally causes it to move by exercising actual physical control over it. The person must cause the vehicle to move, but the movement may be slight."
+      if: person_drives_vehicle_when

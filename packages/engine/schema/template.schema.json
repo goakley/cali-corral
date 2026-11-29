@@ -469,6 +469,9 @@
           "properties": {
             "p": {
               "$ref": "#/$defs/content"
+            },
+            "keepCase": {
+              "const": true
             }
           }
         },
@@ -529,7 +532,7 @@
               "type": "string"
             },
             "style": {
-              "enum": ["number", "alpha", "upper", "paren"]
+              "enum": ["number", "alpha", "upper", "paren", "bullet"]
             },
             "plain": {
               "const": true
@@ -603,6 +606,9 @@
         },
         "sequential": {
           "const": true
+        },
+        "when": {
+          "$ref": "#/$defs/condition"
         },
         "bare": {
           "const": true

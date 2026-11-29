@@ -2,46 +2,47 @@
   "answers": {
     "in_count": true,
     "in_violation_penal_code": false,
-    "element_1a": true,
+    "element_1_alternative": [
+      "o1"
+    ],
     "another_person": [
       "o2"
     ],
-    "element_1b": true,
-    "help_care_for_protect": "o6",
+    "help_care_for_protect": "o5",
     "acted": [
-      "o1"
+      "o2"
     ],
-    "element_3": false,
+    "element_3": true,
     "excuse": [
-      "o1"
+      "o2"
     ],
     "committed_act": [
-      "o2"
+      "o1"
     ],
     "act": [
-      "o1"
+      "o2"
     ],
     "human": [
-      "o2"
-    ],
-    "alcohol": [
       "o1"
     ],
-    "if_you_find_that": false,
-    "it_is_not_necessary": true,
-    "fetus_is_unborn_human": false,
-    "a_or_a": "o1",
-    "act_2": [
+    "alcohol": [
       "o2"
     ],
-    "act_failure_act_causes": true,
-    "there_may_be_more": false,
+    "if_you_find_that": true,
+    "it_is_not_necessary": false,
+    "fetus_is_unborn_human": true,
+    "a_or_a": "o2",
+    "act_2": [
+      "o1"
+    ],
+    "act_failure_act_causes": false,
+    "there_may_be_more": true,
     "a_or_an": "o2",
-    "help_care_for_rescue": "o4",
-    "has_legal_duty_help": true,
-    "parent_has_legal_duty": false,
-    "if_you_find_defendant": true,
-    "if_you_decide_that": false
+    "help_care_for_rescue": "o3",
+    "has_legal_duty_help": false,
+    "parent_has_legal_duty": true,
+    "if_you_find_defendant": false,
+    "if_you_decide_that": true
   },
   "people": {
     "defendant": {

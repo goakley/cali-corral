@@ -454,6 +454,36 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [2043](review/2000.md) | Knowing Sale, Transfer, or Conveyance of Personal Identifying Information to Facilitate Its Unauthorized Use (Pen. Code, § 530.5(d)(2)) | machine-checked |
 | [2044](review/2000.md) | False Personation (Pen. Code, § 529(a)) | machine-checked |
 | [2045](review/2000.md) | False Personation (Pen. Code, § 530) | machine-checked |
+| [2100](review/2100.md) | Driving a Vehicle or Operating a Vessel Under the Influence Causing Injury (Veh. Code, § 23153(a), (f), (g)) | machine-checked |
+| [2101](review/2100.md) | Driving With 0.08 Percent Blood Alcohol Causing Injury (Veh. Code, § 23153(b)) | machine-checked |
+| [2102](review/2100.md) | Driving With 0.04 Percent Blood Alcohol Causing Injury With a Passenger for Hire (Veh. Code, § 23153(e)) | machine-checked |
+| [2110](review/2100.md) | Driving Under the Influence (Veh. Code, § 23152(a), (f), (g)) | machine-checked |
+| [2111](review/2100.md) | Driving With 0.08 Percent Blood Alcohol (Veh. Code, § 23152(b)) | machine-checked |
+| [2112](review/2100.md) | Driving While Addicted to a Drug (Veh. Code, § 23152(c)) | machine-checked |
+| [2113](review/2100.md) | Driving With 0.05 Percent Blood Alcohol When Under 21 (Veh. Code, § 23140(a)) | machine-checked |
+| [2114](review/2100.md) | Driving With 0.04 Percent Blood Alcohol With a Passenger for Hire (Veh. Code, § 23152(e)) | machine-checked |
+| [2125](review/2100.md) | Driving Under the Influence or With 0.08 or 0.04 Percent Blood Alcohol: Prior Convictions (Veh. Code, §§ 23550, 23550.5 & 23566) | machine-checked |
+| [2126](review/2100.md) | Driving Under the Influence or With 0.08 or 0.04 Percent Blood Alcohol: Prior Convictions—Bifurcated Trial (Veh. Code, §§ 23550, 23550.5 & 23566) | machine-checked |
+| [2130](review/2100.md) | Refusal—Consciousness of Guilt (Veh. Code, § 23612) | machine-checked |
+| [2131](review/2100.md) | Refusal—Enhancement (Veh. Code, §§ 23577, 23612) | machine-checked |
+| [2140](review/2100.md) | Failure to Perform Duty Following Accident: Death or Injury—Defendant Driver (Veh. Code, §§ 20001, 20003 & 20004) | machine-checked |
+| [2141](review/2100.md) | Failure to Perform Duty Following Accident: Death or Injury—Defendant Nondriving Owner or Passenger in Control (Veh. Code, §§ 20001, 20003 & 20004) | machine-checked |
+| [2142](review/2100.md) | Failure to Perform Duty Following Accident: Lesser Included Offense (Veh. Code, §§ 20001, 20003 & 20004) | machine-checked |
+| [2150](review/2100.md) | Failure to Perform Duty Following Accident: Property Damage—Defendant Driver (Veh. Code, § 20002) | machine-checked |
+| [2151](review/2100.md) | Failure to Perform Duty Following Accident: Property Damage—Defendant Nondriving Owner or Passenger in Control (Veh. Code, § 20002) | machine-checked |
+| [2160](review/2100.md) | Fleeing the Scene Following Accident: Enhancement for Vehicular Manslaughter (Veh. Code, § 20001(c)) | machine-checked |
+| [2180](review/2100.md) | Evading Peace Officer: Death or Serious Bodily Injury (Veh. Code, §§ 2800.1(a), 2800.3(a), (b)) | machine-checked |
+| [2181](review/2100.md) | Evading Peace Officer (Veh. Code, §§ 2800.1(a), 2800.2) | machine-checked |
+| [2182](review/2100.md) | Evading Peace Officer: Misdemeanor (Veh. Code, § 2800.1(a)) | machine-checked |
+| [2200](review/2200.md) | Reckless Driving (Veh. Code, § 23103(a) & (b)) | machine-checked |
+| [2201](review/2200.md) | Speed Contest (Veh. Code, § 23109(c), (e)(2), (f)(1)–(3)) | machine-checked |
+| [2202](review/2200.md) | Exhibition of Speed (Veh. Code, § 23109(c)) | machine-checked |
+| [2220](review/2200.md) | Driving With Suspended or Revoked Driving Privilege (Veh. Code, §§ 13106, 14601, 14601.1, 14601.2, 14601.5) | machine-checked |
+| [2221](review/2200.md) | Driving Without a License (Veh. Code, § 12500(a)) | machine-checked |
+| [2222](review/2200.md) | Failing to Present Driver’s License (Veh. Code, § 12951(b)) | machine-checked |
+| [2240](review/2200.md) | Failure to Appear (Veh. Code, § 40508(a)) | machine-checked |
+| [2241](review/2200.md) | Driver and Driving Defined (Veh. Code, § 305) | machine-checked |
+| [2242](review/2200.md) | Altering, Counterfeiting, Defacing, Destroying, Etc. Vehicle Identification Numbers (Veh. Code, § 10802) | machine-checked |
 | [2652](review/2600.md) | Resisting an Executive Officer in Performance of Duty (Pen. Code, § 69) | machine-checked |
 | [2670](review/2600.md) | Lawful Performance: Peace Officer | machine-checked |
 | [3470](review/3400.md) | Right to Self-Defense or Defense of Another (Non-Homicide) | approved |

@@ -1,0 +1,148 @@
+# CALCRIM No. 2220. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2220"
+title: "Driving With Suspended or Revoked Driving Privilege (Veh. Code, §§ 13106, 14601, 14601.1, 14601.2, 14601.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, March 2022"
+  body_sha256: "455fc1ec788e4cdddb0769b327e3043477e2c862bcb847186050f0eb18f9f2e9"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: suspended
+    type: multi
+    options: [ { id: o1, label: suspended }, { id: o2, label: revoked } ]
+    prompt: "Which apply? (one or more)"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: for, type: boolean, prompt: "Include “for ___”?" }
+  - id: any_more_recent_address
+    type: boolean
+    prompt: "Include “or any more recent address reported by the person, a court, or a law…”?"
+  - id: if_people_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “If the People prove that:”?"
+  - id: if_people_prove_beyond
+    type: boolean
+    prompt: "Include “If the People prove beyond a reasonable doubt that a court informed t…”?"
+  - id: passenger_vehicle_motorcycle_motor
+    type: choice
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: "motor scooter" }
+      - { id: o4, label: bus }
+      - { id: o5, label: "school bus" }
+      - { id: o6, label: "commercial vehicle" }
+      - { id: o7, label: "truck tractor and trailer" }
+      - { id: o8, label: "___" }
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_passenger
+    type: boolean
+    prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
+  - id: term_motor_vehicle_is
+    type: boolean
+    prompt: "Include “The term motor vehicle is defined in another instruction to which you…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with driving while "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " driving privilege was "
+    - { any: suspended, options: [ [ suspended ], [ { sep: or }, " revoked" ] ] }
+    - " "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant drove a motor vehicle while "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " driving privilege was "
+          - { any: suspended, options: [ [ suspended ], [ { sep: or }, " revoked" ] ] }
+          - " "
+          - opt:
+              - "for "
+              - field: "text.basis_for_suspension_revocation"
+                hint: "insert basis for suspension or revocation"
+            if: for
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant drove, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " driving privilege was "
+          - { any: suspended, options: [ [ suspended ], [ { sep: or }, " revoked" ] ] }
+        end: "."
+        and: "AND"
+  - opt:
+      - [ "If the People prove that:" ]
+      - elements:
+          - n: "1"
+            text:
+              - "The California Department of Motor Vehicles mailed a notice to the defendant telling "
+              - { pronoun: defendant, forms: [ him, her ] }
+              - " that "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " driving privilege had been "
+              - { any: suspended, options: [ [ suspended ], [ { sep: or }, " revoked" ] ] }
+            end: ";"
+          - n: "2"
+            text:
+              - "The notice was sent to the most recent address reported to the department "
+              - opt:
+                  - "or any more recent address reported by the person, a court, or a law enforcement agency"
+                if: any_more_recent_address
+            end: ";"
+          - n: "3"
+            text: [ "The notice was not returned to the department as undeliverable or unclaimed" ]
+            end: ";"
+            and: "AND"
+        plain: true
+      - keepCase: true
+        p:
+          - "then you may, but are not required to, conclude that the defendant knew that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " driving privilege was "
+          - { any: suspended, options: [ [ suspended ], [ { sep: or }, " revoked" ] ] }
+          - "."
+    if: if_people_prove_that
+  - - opt:
+        - "If the People prove beyond a reasonable doubt that a court informed the defendant that "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " driving privilege had been "
+        - { any: suspended, options: [ [ suspended ], [ { sep: or }, " revoked" ] ] }
+        - ", you may but are not required to conclude that the defendant knew that "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " driving privilege was "
+        - { any: suspended, options: [ [ suspended ], [ { sep: or }, " revoked" ] ] }
+        - "."
+      if: if_people_prove_beyond
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes a "
+        - choice: passenger_vehicle_motorcycle_motor
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ "motor scooter" ]
+            - [ bus ]
+            - [ "school bus" ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor and trailer" ]
+            - [ { field: "text.other_type_motor_vehicle", hint: "insert other type of motor vehicle" } ]
+        - "."
+      if: motor_vehicle_includes_passenger
+  - - opt:
+        - "The term "
+        - { em: "motor vehicle" }
+        - " is defined in another instruction to which you should refer."
+      if: term_motor_vehicle_is

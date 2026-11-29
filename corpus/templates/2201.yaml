@@ -1,0 +1,137 @@
+# CALCRIM No. 2201. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2201"
+title: "Speed Contest (Veh. Code, § 23109(c), (e)(2), (f)(1)–(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007"
+  body_sha256: "4f1ffc6232579e3a82813ed2eedbabfd83bef22e60d0697b5a482fcb5dec42e9"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23109”?"
+  - { id: serious, type: boolean, prompt: "Include “serious”?" }
+  - id: speed_contest_does_not
+    type: boolean
+    prompt: "Include “A speed contest does not include an event in which the participants m…”?"
+  - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
+  - id: loss_consciousness
+    type: multi
+    options:
+      - { id: o1, label: "loss of consciousness" }
+      - { id: o2, label: concussion }
+      - { id: o3, label: "bone fracture" }
+      - id: o4
+        label: "protracted loss or impairment of function of any bodily member or organ"
+      - { id: o5, label: "a wound requiring extensive suturing" }
+      - { id: o6, label: "serious disfigurement" }
+    prompt: "Which apply? (one or more)"
+  - id: serious_bodily_injury_means
+    type: boolean
+    prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
+  - id: passenger_vehicle_motorcycle_bus
+    type: choice
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: bus }
+      - { id: o4, label: "school bus" }
+      - { id: o5, label: "commercial vehicle" }
+      - { id: o6, label: "truck tractor" }
+      - { id: o7, label: "___" }
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_passenger
+    type: boolean
+    prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/bus/school b…”?"
+  - id: term_highway_describes_any
+    type: boolean
+    prompt: "Include “The term highway describes any area publicly maintained and open to t…”?"
+  - id: motor_vehicle
+    type: multi
+    options: [ { id: o1, label: "motor vehicle" }, { id: o2, label: highway } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_motor_vehicle
+    type: boolean
+    prompt: "Include “The term[s] (motor vehicle/[and] highway) (is/are) defined in another…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with engaging in a speed contest "
+    - { opt: [ "in violation of Vehicle Code section 23109" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant drove a motor vehicle on a highway" ], end: ";" }
+      - n: "2"
+        text: [ "While so driving, the defendant willfully engaged in a speed contest" ]
+        end: "(./;)"
+        and: "[AND]"
+      - n: "3"
+        text:
+          - "The speed contest was a substantial factor in causing someone other than the defendant to suffer "
+          - { opt: [ serious ], if: serious }
+          - " bodily injury"
+        end: "."
+        and: "[AND]"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "A person "
+    - { em: "engages in a speed contest" }
+    - " when he or she uses a motor vehicle to race against another vehicle, a clock, or other timing device. "
+    - opt:
+        - "A "
+        - { em: "speed contest" }
+        - " does not include an event in which the participants measure the time required to cover a set route of more than 20 miles but where the vehicle does not exceed the speed limits."
+      if: speed_contest_does_not
+  - - opt:
+        - "A "
+        - { em: "serious bodily injury" }
+        - " means a serious impairment of physical condition. Such an injury may include"
+        - { opt: [ ", but is not limited to" ], if: but_is_not_limited }
+        - ": "
+        - any: loss_consciousness
+          options:
+            - [ "loss of consciousness" ]
+            - [ concussion ]
+            - [ "bone fracture" ]
+            - [ "protracted loss or impairment of function of any bodily member or organ" ]
+            - [ "a wound requiring extensive suturing" ]
+            - [ { sep: and }, " serious disfigurement" ]
+        - "."
+      if: serious_bodily_injury_means
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes a "
+        - choice: passenger_vehicle_motorcycle_bus
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ bus ]
+            - [ "school bus" ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor" ]
+            - [ { field: "text.other_type_motor_vehicle", hint: "insert other type of motor vehicle" } ]
+        - "."
+      if: motor_vehicle_includes_passenger
+  - - opt:
+        - "The term "
+        - { em: highway }
+        - " describes any area publicly maintained and open to the public for purposes of vehicular travel, and includes a street."
+      if: term_highway_describes_any
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: motor_vehicle
+          options: [ [ { em: "motor vehicle" } ], [ { sep: and }, " ", { em: highway } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_motor_vehicle

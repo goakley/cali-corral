@@ -1,0 +1,37 @@
+{
+  "answers": {
+    "in_count": false,
+    "vehicle_code_section": [
+      "o1"
+    ],
+    "in_violation_vehicle_code": false,
+    "charged_2800_2": false,
+    "element_3_alternative": [
+      "o1"
+    ],
+    "person_employed_as_police": false,
+    "person_employed_by_is": false,
+    "person_acts_with_wanton": false,
+    "are_each_assigned_traffic": false,
+    "section_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_facts_necessary_make": "example description facts necessary make",
+    "traffic_violations_alleged": "example traffic violations alleged"
+  }
+}

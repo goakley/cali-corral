@@ -339,7 +339,7 @@ class Drafter {
     return { choice: this.q("choice", labels), options: opts };
   }
 
-  private dropQuestion(id: string): void {
+  dropQuestion(id: string): void {
     this.questions = this.questions.filter((q) => q.id !== id);
   }
 }
@@ -348,11 +348,13 @@ class Drafter {
 // Block parsing
 
 const EL_RE =
-  /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|\([A-H](?:\/[A-H])+\)|[a-h]|[A-H]\d?|[A-H]\(\d\))\. (.*)$|^(\(\d+\)) (.*)$/s;
+  /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|\[\d+\/\d+\]|\([A-H](?:\/[A-H])+\)|[a-h]|[A-H]\d?|[A-H]\(\d\))\. (.*)$|^(\(\d+\)|\([a-h]\)|•) (.*)$/s;
 
 /** Numbering style of a printed element label. */
-function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" | "paren" {
+function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" | "paren" | "bullet" {
   if (/^\(\d+\)$/.test(n)) return "paren";
+  if (n === "•") return "bullet"; // bullets inside an element list (2140)
+  if (/^\([a-h]\)$/.test(n)) return "alpha"; // "(a)", kept as printed
   if (/^[A-H]\d$/.test(n)) return "prefixed";
   if (/^\([A-H](?:\/[A-H])+\)$|^[A-H]\(\d\)$/.test(n)) return "upper"; // "(A/B)", "B(1)" // "(A/B)": the letter depends on what is given
   return /^[a-h]$/.test(n) ? "alpha" : /^[A-H]$/.test(n) ? "upper" : "number";
@@ -531,9 +533,11 @@ function draft(rec: ExtractedRecord): Template {
       }
       const first = paras[p];
       // Unbracketed alternatives (1304, 1305): elements up to the next note.
-      if (note !== undefined && first && EL_RE.test(first) && bare !== false) {
+      const isLabeled = (s: string | undefined): boolean =>
+        !!s && EL_RE.test(s) && !s.startsWith("•"); // bullets aren't alternatives' elements (1551)
+      if (note !== undefined && isLabeled(first) && bare !== false) {
         const els: Element[] = [];
-        while (p < hi && EL_RE.test(paras[p] ?? "")) {
+        while (p < hi && isLabeled(paras[p])) {
           try {
             els.push(parseElement(paras[p]!));
           } catch {
@@ -604,11 +608,64 @@ function draft(rec: ExtractedRecord): Template {
     return { group, next: p };
   }
 
+  /**
+   * "[1A. …;]" / "[OR]" / "[1B. …;]": bracketed alternatives of one element
+   * printed without "<Alternative …>" notes (520, 2181) form one group, so
+   * that given together they read "1A. …; OR 1B. …" rather than "1." and "2.".
+   */
+  function groupLetteredAlternatives(items: ElementItem[]): ElementItem[] {
+    const out: ElementItem[] = [];
+    const key = (it: ElementItem | undefined): string | undefined =>
+      it && isElement(it) && it.if !== undefined && !it.paras
+        ? /^(\d+)[A-Z]$/.exec(it.n)?.[1]
+        : undefined;
+    for (let k = 0; k < items.length; k++) {
+      const first = items[k]!;
+      const num = key(first);
+      const run: Element[] = [];
+      if (num !== undefined) {
+        run.push(first as Element);
+        let j = k + 1;
+        while (
+          key(items[j]) === num &&
+          ((items[j] as Element).and === "[OR]" || (items[j] as Element).and === "OR")
+        )
+          run.push(items[j++] as Element);
+      }
+      if (run.length < 2) {
+        out.push(first);
+        continue;
+      }
+      const or = run[1]!.and!;
+      const options = run.map((e) => {
+        d.dropQuestion(e.if!);
+        const rest: Element = { ...e };
+        delete rest.if;
+        delete rest.and;
+        delete rest.andOutside;
+        return { elements: [rest] };
+      });
+      const group: ElementGroup = {
+        alt: d.q(
+          "multi",
+          run.map((e) => e.n),
+        ),
+        or: or as NonNullable<ElementGroup["or"]>,
+        options,
+      };
+      if (run[0]!.and !== undefined) group.and = run[0]!.and;
+      out.push(group);
+      k += run.length - 1;
+    }
+    return out;
+  }
+
   function blocks(lo: number, hi: number): Block[] {
     const out: Block[] = [];
     let p = lo;
     let list: ElementItem[] | null = null;
     const closeList = (): void => {
+      list = groupLetteredAlternatives(list ?? []);
       // Split where the label style changes (1. / a. / A.): a lettered run is
       // its own list, numbered with letters.
       const runs: ElementItem[][] = [];
@@ -633,13 +690,13 @@ function draft(rec: ExtractedRecord): Template {
         const e = r.find(isElement);
         return e ? labelStyle(e.n) : undefined;
       });
-      if (
-        styles.some(
-          (st, k) => st === "number" && styles.slice(0, k).some((x) => x && x !== "number"),
-        )
-      )
-        throw new DraftError("elements", "numbered elements continue after a lettered sub-list");
-      for (const run of runs) {
+      // A style seen earlier in the run, after a nested sub-list of another
+      // style, continues that list (2045, 2140).
+      const continues = styles.map(
+        (st, k) =>
+          k > 0 && st !== undefined && styles[k - 1] !== st && styles.slice(0, k).includes(st),
+      );
+      for (const [k, run] of runs.entries()) {
         // A numbered list of complete sentences (every item ends with "." or
         // "?") is a list of directions, not elements of a crime.
         const els = run.filter(isElement);
@@ -657,8 +714,11 @@ function draft(rec: ExtractedRecord): Template {
         const style = els.length ? labelStyle(els[0]!.n) : "number";
         out.push({
           elements: run,
+          ...(continues[k] ? { continues: true as const } : {}),
           ...(plain ? { plain: true as const } : {}),
-          ...(style === "alpha" || style === "upper" || style === "paren" ? { style } : {}),
+          ...(style === "alpha" || style === "upper" || style === "paren" || style === "bullet"
+            ? { style }
+            : {}),
           ...(style === "prefixed" && els[0] ? { prefix: els[0].n[0]! } : {}),
         });
       }
@@ -674,7 +734,11 @@ function draft(rec: ExtractedRecord): Template {
         p++;
         continue;
       }
-      const isEl = EL_RE.test(s) || /^\[(\d+[A-Z]?|\(\d+\/\d+\))\. /.test(s);
+      // A bullet or "(a)" item is an element only inside an open element list
+      // (2140's "4. … duties:" / "(a) …" / bullets); elsewhere it is a paragraph.
+      const isEl =
+        (EL_RE.test(s) && (list !== null || !/^(?:•|\([a-h]\)) /.test(s))) ||
+        /^\[(\d+[A-Z]?|\(\d+\/\d+\))\. /.test(s);
       // labeled alternatives: <Alternative 1A—…> [1A. …] [OR] <Alternative 1B—…> [1B. …]
       if (ALT_NOTE.test(s)) {
         const g = parseGroup(p);

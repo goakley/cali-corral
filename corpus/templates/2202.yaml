@@ -1,0 +1,98 @@
+# CALCRIM No. 2202. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2202"
+title: "Exhibition of Speed (Veh. Code, § 23109(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "2b1ae090dacf7632bf14154b42c077252e86261eaaaac3d32ea6f740e0ab275d"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 23109”?"
+  - id: people_must_prove_that
+    type: boolean
+    prompt: "Include “The People must prove that the defendant intended to show off or impr…”?"
+  - id: passenger_vehicle_motorcycle_motor
+    type: choice
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: "motor scooter" }
+      - { id: o4, label: bus }
+      - { id: o5, label: "school bus" }
+      - { id: o6, label: "commercial vehicle" }
+      - { id: o7, label: "truck tractor and trailer" }
+      - { id: o8, label: "___" }
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_passenger
+    type: boolean
+    prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
+  - id: term_highway_describes_any
+    type: boolean
+    prompt: "Include “The term highway describes any area publicly maintained and open to t…”?"
+  - id: motor_vehicle
+    type: multi
+    options: [ { id: o1, label: "motor vehicle" }, { id: o2, label: highway } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_motor_vehicle
+    type: boolean
+    prompt: "Include “The term[s] (motor vehicle/[and] highway) (is/are) defined in another…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with engaging in an exhibition of speed "
+    - { opt: [ "in violation of Vehicle Code section 23109" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant drove a motor vehicle on a highway" ], end: ";" }
+      - n: "2"
+        text: [ "While so driving, the defendant willfully engaged in an exhibition of speed" ]
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "A person "
+    - { em: "engages in an exhibition of speed" }
+    - " when he or she accelerates or drives at a rate of speed that is dangerous and unsafe in order to show off or make an impression on someone else."
+  - - opt:
+        - "The People must prove that the defendant intended to show off or impress someone but are not required to prove that the defendant intended to show off to or impress any particular person."
+      if: people_must_prove_that
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes a "
+        - choice: passenger_vehicle_motorcycle_motor
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ "motor scooter" ]
+            - [ bus ]
+            - [ "school bus" ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor and trailer" ]
+            - [ { field: "text.other_type_motor_vehicle", hint: "insert other type of motor vehicle" } ]
+        - "."
+      if: motor_vehicle_includes_passenger
+  - - opt:
+        - "The term "
+        - { em: highway }
+        - " describes any area publicly maintained and open to the public for purposes of vehicular travel, and includes a street."
+      if: term_highway_describes_any
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: motor_vehicle
+          options: [ [ { em: "motor vehicle" } ], [ { sep: and }, " ", { em: highway } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_motor_vehicle

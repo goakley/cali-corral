@@ -1,0 +1,324 @@
+# CALCRIM No. 2131. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2131"
+title: "Refusal—Enhancement (Veh. Code, §§ 23577, 23612)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009, March 2017, September 2022"
+  body_sha256: "bc4cebdea7b33e8d709eb00ae35e0222d6afaad5db5f36eea61c3d9d9b150984"
+review: "machine-checked"
+questions:
+  - { id: lesser_offense, type: boolean, prompt: "Include “the lesser offense of”?" }
+  - id: causing_injury_while
+    type: multi
+    options:
+      - { id: o1, label: "causing injury while driving under the influence" }
+      - { id: o2, label: "[the lesser offense of] driving under the influence" }
+    prompt: "Which apply? (one or more)"
+  - id: submit
+    type: multi
+    options: [ { id: o1, label: "submit to" }, { id: o2, label: complete } ]
+    prompt: "Which apply? (one or more)"
+  - id: his_her_blood
+    type: multi
+    options:
+      - { id: o1, label: "(his/her) blood alcohol content" }
+      - { id: o2, label: "whether (he/she) had consumed a drug" }
+    prompt: "Which apply? (one or more)"
+  - id: submit_test
+    type: multi
+    options: [ { id: o1, label: "submit to a test" }, { id: o2, label: "to complete the test" } ]
+    prompt: "Which apply? (one or more)"
+  - id: or_or
+    type: choice
+    options: [ { id: o1, label: "," }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - { id: urine, type: boolean, prompt: "Include “, or urine”?" }
+  - { id: urine_2, type: boolean, prompt: "Include “or urine”?" }
+  - id: if_he_she_completes
+    type: boolean
+    prompt: "Include “if (he/she) completes a breath test, (he/she) may also be required to…”?"
+  - id: if_only_one_test
+    type: boolean
+    prompt: "Include “if only one test is available, (he/she) must complete the test availa…”?"
+  - id: other_another
+    type: choice
+    options: [ { id: o1, label: "the other" }, { id: o2, label: another } ]
+    prompt: "Choose one"
+  - id: if_he_she_is
+    type: boolean
+    prompt: "Include “if (he/she) is not able to complete the test chosen, (he/she) must su…”?"
+  - id: his_her_driving_privilege
+    type: boolean
+    prompt: "Include “(His/Her) driving privilege will be revoked for two or three years if…”?"
+  - id: seven_ten
+    type: choice
+    options: [ { id: o1, label: seven }, { id: o2, label: ten } ]
+    prompt: "Choose one"
+  - id: his_her_driving_privilege_2
+    type: boolean
+    prompt: "Give the paragraph beginning “(His/Her) driving privilege will be revoked for two years i…”?"
+  - id: vehicle_code_section_23140
+    type: boolean
+    prompt: "Include “Vehicle Code section 23140 prohibits a person under the age of 21 fro…”?"
+  - id: person_employed_as_police
+    type: boolean
+    prompt: "Include “A person employed as a police officer by ___ is a peace officer.”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: submit_chemical_test
+    type: multi
+    options:
+      - { id: o1, label: "submit to a chemical test" }
+      - { id: o2, label: "complete a chemical test" }
+    prompt: "Which apply? (one or more)"
+  - id: defendant_silence_in_response
+    type: boolean
+    prompt: "Include “A defendant’s silence in response to an officer’s request to (submit…”?"
+body:
+  - - "If you find the defendant guilty of "
+    - any: causing_injury_while
+      options:
+        - [ "causing injury while driving under the influence" ]
+        - - { sep: or }
+          - " "
+          - { opt: [ "the lesser offense of" ], if: lesser_offense }
+          - " driving under the influence"
+    - ", you must then decide whether the People have proved the additional allegation that the defendant willfully refused to "
+    - { any: submit, options: [ [ "submit to" ], [ { sep: or }, " complete" ] ] }
+    - " a chemical test to determine "
+    - any: his_her_blood
+      options:
+        - [ { pronoun: defendant, forms: [ his, her ] }, " blood alcohol content" ]
+        - - { sep: or }
+          - " whether "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had consumed a drug"
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A peace officer asked the defendant to submit to a chemical test to determine "
+          - any: his_her_blood
+            options:
+              - [ { pronoun: defendant, forms: [ his, her ] }, " blood alcohol content" ]
+              - - { sep: or }
+                - " whether "
+                - { pronoun: defendant, forms: [ he, she ] }
+                - " had consumed a drug"
+        end: ";"
+      - n: "2"
+        text:
+          - "The peace officer fully advised the defendant of the requirement to submit to a test and the consequences of not submitting to a test"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant willfully refused to "
+          - any: submit_test
+            options: [ [ "submit to a test" ], [ { sep: or }, " to complete the test" ] ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The peace officer lawfully arrested the defendant and had reasonable cause to believe that defendant was driving a motor vehicle in violation of Vehicle Code section 23140, 23152, or 23153"
+        end: "."
+        and: "AND"
+  - - "To have "
+    - { em: "fully advised the defendant" }
+    - ", the peace officer must have told "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " all of the following information:"
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: defendant, forms: [ "He", "She" ] }
+          - " may choose a blood"
+          - { choice: or_or, options: [ [ "," ], [ or ] ] }
+          - " breath"
+          - { opt: [ ", or urine" ], if: urine }
+          - " test; "
+          - opt:
+              - "if "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: completes, pl: complete }
+              - " a breath test, "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " may also be required to submit to a blood "
+              - { opt: [ "or urine" ], if: urine_2 }
+              - " test to determine if "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " had consumed a drug;"
+            if: if_he_she_completes
+          - " "
+          - opt:
+              - "if only one test is available, "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " must complete the test available;"
+            if: if_only_one_test
+          - " "
+          - opt:
+              - "if "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: is, pl: are }
+              - " not able to complete the test chosen, "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " must submit to "
+              - { choice: other_another, options: [ [ "the other" ], [ another ] ] }
+              - " test;"
+            if: if_he_she_is
+        end: ""
+      - n: "2"
+        text:
+          - { pronoun: defendant, forms: [ "He", "She" ] }
+          - " "
+          - { agree: defendant, sg: does, pl: do }
+          - " not have the right to have an attorney present before saying whether "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " will submit to a test, before deciding which test to take, or during administration of a test"
+        end: ";"
+      - n: "3"
+        text:
+          - "If "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: refuses, pl: refuse }
+          - " to submit to a test, the refusal may be used against "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " in court"
+        end: ";"
+      - n: "4"
+        text:
+          - "Failure to submit to or complete a test will result in a fine and mandatory imprisonment if "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: is, pl: are }
+          - " convicted of driving under the influence or with a blood alcohol level of 0.08 percent or more"
+        end: ";"
+      - n: "5"
+        text:
+          - "Failure to submit to or complete a test will result in suspension of "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " driving privilege for one year or revocation of "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " driving privilege for two or three years"
+        end: "."
+        and: "AND"
+      - { note: "Short Alternative; see Bench Notes" }
+  - - opt:
+        - { pronoun: defendant, forms: [ "His", "Her" ] }
+        - " driving privilege will be revoked for two or three years if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: has, pl: have }
+        - " previously been convicted of one or more specific offenses related to driving under the influence or if "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " driving privilege has previously been suspended or revoked."
+      if: his_her_driving_privilege
+  - { note: "Long Alternative; see Bench Notes", governs: [ his_her_driving_privilege_2 ] }
+  - opt:
+      - elements:
+          - n: "A"
+            text:
+              - { pronoun: defendant, forms: [ "His", "Her" ] }
+              - " driving privilege will be revoked for two years if "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: has, pl: have }
+              - " been convicted within the previous "
+              - { choice: seven_ten, options: [ [ seven ], [ ten ] ] }
+              - " years of a separate violation of Vehicle Code section 23140, 23152, 23153, or 23103 as specified in section 23103.5, or of Penal Code section 191.5 or 192"
+              - "("
+              - c
+              - ")"
+              - "("
+              - "3"
+              - ")"
+              - ". "
+              - { pronoun: defendant, forms: [ "His", "Her" ] }
+              - " driving privilege will also be revoked for two years if "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " driving privilege has been suspended or revoked under Vehicle Code section 13353, 13353.1, or 13353.2 for an offense that occurred on a separate occasion within the previous "
+              - { choice: seven_ten, options: [ [ seven ], [ ten ] ] }
+              - " years"
+            end: ";"
+          - n: "B"
+            text:
+              - { pronoun: defendant, forms: [ "His", "Her" ] }
+              - " driving privilege will be revoked for three years if "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: has, pl: have }
+              - " been convicted within the previous "
+              - { choice: seven_ten, options: [ [ seven ], [ ten ] ] }
+              - " years of two or more of the offenses just listed. "
+              - { pronoun: defendant, forms: [ "His", "Her" ] }
+              - " driving privilege will also be revoked for three years if "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " driving privilege was previously suspended or revoked on two occasions, or if "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: has, pl: have }
+              - " had any combination of two convictions, suspensions, or revocations, on separate occasions, within the previous "
+              - { choice: seven_ten, options: [ [ seven ], [ ten ] ] }
+              - " years"
+            end: "."
+            and: "AND"
+        style: upper
+    if: his_her_driving_privilege_2
+  - - opt:
+        - "Vehicle Code section 23140 prohibits a person under the age of 21 from driving with a blood alcohol content of 0.05 percent or more. Vehicle Code section 23152 prohibits driving under the influence of alcohol or drugs or driving with a blood alcohol level of 0.08 percent or more. Vehicle Code section 23153 prohibits causing injury while driving under the influence of alcohol or drugs or causing injury while driving with a blood alcohol level of 0.08 percent or more. Vehicle Code section 23103 as specified in section 23103.5 prohibits reckless driving involving alcohol. Penal Code section 191.5 prohibits gross vehicular manslaughter while intoxicated, and Penal Code section 192"
+        - "("
+        - c
+        - ")"
+        - "("
+        - "3"
+        - ")"
+        - " prohibits vehicular manslaughter while intoxicated."
+      if: vehicle_code_section_23140
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "A person employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_employed_as_police
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "A defendant’s silence in response to an officer’s request to "
+        - any: submit_chemical_test
+          options: [ [ "submit to a chemical test" ], [ { sep: or }, " complete a chemical test" ] ]
+        - " may be a refusal. If you conclude that the defendant was silent in response to an officer’s request to "
+        - any: submit_chemical_test
+          options: [ [ "submit to a chemical test" ], [ { sep: or }, " complete a chemical test" ] ]
+        - ", you must decide whether that conduct was a refusal."
+      if: defendant_silence_in_response
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant willfully refused to "
+    - { any: submit, options: [ [ "submit to" ], [ { sep: or }, " complete" ] ] }
+    - " a chemical test to determine "
+    - any: his_her_blood
+      options:
+        - [ { pronoun: defendant, forms: [ his, her ] }, " blood alcohol content" ]
+        - - { sep: or }
+          - " whether "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had consumed a drug"
+    - ". If the People have not met this burden, you must find this allegation has not been proved."
+people: { officer: { label: "Officer", uses: [ agency ] } }

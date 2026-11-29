@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "in_count": true,
+    "suspended": [
+      "o1",
+      "o2"
+    ],
+    "in_violation": true,
+    "for": true,
+    "any_more_recent_address": true,
+    "if_people_prove_that": true,
+    "if_people_prove_beyond": true,
+    "passenger_vehicle_motorcycle_motor": "o8",
+    "motor_vehicle_includes_passenger": true,
+    "term_motor_vehicle_is": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s",
+    "basis_for_suspension_revocation": "example basis for suspension revocation",
+    "other_type_motor_vehicle": "example other type motor vehicle"
+  }
+}

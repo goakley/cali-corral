@@ -127,6 +127,7 @@ export function markupProblems(t: Template, input: RenderInput): string[] {
       (e) => e.if === undefined || evalCondition(e.if, ctx),
       (g) => {
         if (g.if !== undefined && !evalCondition(g.if, ctx)) return [];
+        if (g.when !== undefined && !evalCondition(g.when, ctx)) return [];
         const q = qs.get(g.alt);
         const a = input.answers[g.alt];
         if (!q || q.type === "boolean") return [];
@@ -207,6 +208,8 @@ export function renderProblems(
     // An alternative paragraph continuing the element (1124's "OR" / "The
     // defendant believed …") carries the list's end instead.
     if (next && next.kind === "p" && next.depth === b.depth && b.depth > 0) return;
+    // A paragraph finishing the list's sentence ("…;" / "then you may …", 2220).
+    if (next && next.kind === "p" && next.keepCase) return;
     // A sub-list's last item continues its parent list ("…; or" then the next element).
     if (next && next.kind === "element" && next.depth < b.depth) return;
     const text = b.runs.map((x) => x.text).join("");

@@ -1,0 +1,252 @@
+# CALCRIM No. 2140. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2140"
+title: "Failure to Perform Duty Following Accident: Death or Injury—Defendant Driver (Veh. Code, §§ 20001, 20003 & 20004)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, October 2010, February 2012, March 2019, September 2024*"
+  body_sha256: "2c81ed26ace1cf877cf87d55a1ae9516c95aa99f8785fadb44d8ea32f4352001"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The last bullet under element 4(c) is printed with “.” although elements 4(d) and 4(e) follow it (2141's matching bullet prints “(;/.)”). Rule 3 uses “;” when 4(d) or 4(e) is given."
+    evidence: "calcrim-2026, PDF p. 1528, line 9 (“the accident.]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: permanent, type: boolean, prompt: "Include “permanent”?" }
+  - id: death
+    type: multi
+    options: [ { id: o1, label: death }, { id: o2, label: "[permanent] injury" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: permanent_serious, type: boolean, prompt: "Include “permanent, serious”?" }
+  - id: death_2
+    type: multi
+    options: [ { id: o1, label: "the death of" }, { id: o2, label: "[permanent, serious] injury to" } ]
+    prompt: "Which apply? (one or more)"
+  - id: knew_from_nature_accident
+    type: boolean
+    prompt: "Include “or knew from the nature of the accident that it was probable that ano…”?"
+  - id: person_struck_driver_occupants
+    type: choice
+    options:
+      - { id: o1, label: "the person struck" }
+      - { id: o2, label: "the driver or occupants of any vehicle collided with" }
+    prompt: "Choose one"
+  - id: owner_information
+    type: boolean
+    prompt: "Include the bullet “The name and current residence address of the owner of the vehicle…” (defendant not the owner)?"
+  - id: occupant_information
+    type: boolean
+    prompt: "Include the bullet “The names and current residence addresses of any occupants…” (occupants injured)?"
+  - id: element_e
+    type: boolean
+    prompt: "Include element (e) (“The driver must, without unnecessary delay, notif…”)?"
+  - id: driver_is_not_required
+    type: boolean
+    prompt: "Include “The driver is not required to provide assistance that is unnecessary…”?"
+  - id: be_involved_in_vehicle
+    type: boolean
+    prompt: "Include “To be involved in a vehicle accident means to be connected with the a…”?"
+  - id: when_providing_his_her
+    type: boolean
+    prompt: "Include “When providing his or her name and address, the driver is required to…”?"
+  - id: permanent_serious_injury_is
+    type: boolean
+    prompt: "Include “A permanent, serious injury is one that permanently impairs the funct…”?"
+  - id: death_3
+    type: multi
+    options: [ { id: o1, label: death }, { id: o2, label: "[permanent, serious] injury" } ]
+    prompt: "Which apply? (one or more)"
+  - id: death_4
+    type: multi
+    options: [ { id: o1, label: death }, { id: o2, label: injury } ]
+    prompt: "Which apply? (one or more)"
+  - id: accident_causes_death_permanent
+    type: boolean
+    prompt: "Include “An accident causes (death/[or] [permanent, serious] injury) if the (d…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of (death/[or] [permanent, serious]…”?"
+  - id: however_he_she_was
+    type: boolean
+    prompt: "Include “However, (he/she) was required to do so as soon as reasonably possibl…”?"
+  - id: if_accident_caused_defendant
+    type: boolean
+    prompt: "Include “If the accident caused the defendant to be unconscious or disabled so…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to perform a legal duty following a vehicle accident that caused "
+    - any: death
+      options: [ [ death ], [ { sep: or }, " ", { opt: [ permanent ], if: permanent }, " injury" ] ]
+    - " to another person "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "While driving, the defendant was involved in a vehicle accident" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The accident caused "
+          - any: death_2
+            options:
+              - [ "the death of" ]
+              - [ { sep: or }, " ", { opt: [ "permanent, serious" ], if: permanent_serious }, " injury to" ]
+          - " someone else"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had been involved in an accident that injured another person "
+          - opt:
+              - "or knew from the nature of the accident that it was probable that another person had been injured"
+            if: knew_from_nature_accident
+        end: ";"
+      - n: "4"
+        text: [ "The defendant willfully failed to perform one or more of the following duties" ]
+        end: ":"
+        and: "AND"
+  - elements:
+      - { n: "(a)", text: [ "To immediately stop at the scene of the accident" ], end: ";" }
+      - n: "(b)"
+        text: [ "To provide reasonable assistance to any person injured in the accident" ]
+        end: ";"
+      - n: "(c)"
+        text:
+          - "To give to "
+          - choice: person_struck_driver_occupants
+            options: [ [ "the person struck" ], [ "the driver or occupants of any vehicle collided with" ] ]
+          - " or any peace officer at the scene of the accident all of the following information"
+        end: ":"
+    style: alpha
+  - elements:
+      - { n: "•", text: [ "The defendant’s name and current residence address" ], end: ";" }
+      - n: "•"
+        text:
+          - "The registration number of the vehicle "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " driving"
+        end: "(;/.)"
+        and: "[AND]"
+      - { note: "Give following sentence if defendant not owner of vehicle.", governs: [ owner_information ] }
+      - n: "•"
+        text:
+          - "The name and current residence address of the owner of the vehicle if the defendant is not the owner"
+        end: "(;/.)"
+        and: "[AND]"
+        if: owner_information
+      - { note: "Give following sentence if occupants of defendant’s vehicle were injured.", governs: [ occupant_information ] }
+      - n: "•"
+        text:
+          - "The names and current residence addresses of any occupants of the defendant’s vehicle who were injured in the accident"
+          - { erratum: e1 }
+        end: "."
+        and: "AND"
+        if: occupant_information
+    style: bullet
+  - continues: true
+    elements:
+      - n: "(d)"
+        text:
+          - "When requested, to show "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " driver’s license if available to "
+          - choice: person_struck_driver_occupants
+            options: [ [ "the person struck" ], [ "the driver or occupants of any vehicle collided with" ] ]
+          - " or any peace officer at the scene of the accident"
+        end: "(;/.)"
+        and: "[AND]"
+      - { note: "Give element 4(e) if accident caused death.", governs: [ element_e ] }
+      - n: "(e)"
+        text:
+          - "The driver must, without unnecessary delay, notify either the police department of the city where the accident happened or the local headquarters of the California Highway Patrol if the accident happened in an unincorporated area"
+        end: "."
+        and: "AND"
+        if: element_e
+    style: alpha
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The duty to "
+    - { em: "immediately stop" }
+    - " means that the driver must stop his or her vehicle as soon as reasonably possible under the circumstances."
+  - - "To "
+    - { em: "provide reasonable assistance" }
+    - " means the driver must determine what assistance, if any, the injured person needs and make a reasonable effort to see that such assistance is provided, either by the driver or someone else. "
+    - { em: "Reasonable assistance" }
+    - " includes transporting anyone who has been injured for medical treatment, or arranging the transportation for such treatment, if it is apparent that treatment is necessary or if an injured person requests transportation. "
+    - opt:
+        - "The driver is not required to provide assistance that is unnecessary or that is already being provided by someone else. However, the requirement that the driver provide assistance is not excused merely because bystanders are on the scene or could provide assistance."
+      if: driver_is_not_required
+  - - "The driver of a vehicle must perform the duties listed regardless of who was injured and regardless of how or why the accident happened. It does not matter if someone else caused the accident or if the accident was unavoidable."
+  - - "You may not find the defendant guilty unless all of you agree that the People have proved that the defendant failed to perform at least one of the required duties. You must all agree on which duty the defendant failed to perform."
+  - - opt:
+        - "To be "
+        - { em: "involved in a vehicle accident" }
+        - " means to be connected with the accident in a natural or logical manner. It is not necessary for the driver’s vehicle to collide with another vehicle or person."
+      if: be_involved_in_vehicle
+  - - opt:
+        - "When providing his or her name and address, the driver is required to identify himself or herself as the driver of a vehicle involved in the accident."
+      if: when_providing_his_her
+  - - opt:
+        - "A "
+        - { em: "permanent, serious injury" }
+        - " is one that permanently impairs the function or causes the loss of any organ or body part."
+      if: permanent_serious_injury_is
+  - - opt:
+        - "An accident causes "
+        - any: death_3
+          options:
+            - [ death ]
+            - [ { sep: or }, " ", { opt: [ "permanent, serious" ], if: permanent_serious }, " injury" ]
+        - " if the "
+        - { any: death_4, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+        - " is the direct, natural, and probable consequence of the accident and the "
+        - { any: death_4, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+        - " would not have happened without the accident. A natural and probable consequence is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all the circumstances established by the evidence."
+      if: accident_causes_death_permanent
+  - - opt:
+        - "There may be more than one cause of "
+        - any: death_3
+          options:
+            - [ death ]
+            - [ { sep: or }, " ", { opt: [ "permanent, serious" ], if: permanent_serious }, " injury" ]
+        - ". An accident causes "
+        - { any: death_4, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+        - " only if it is a substantial factor in causing the "
+        - { any: death_4, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+        - ". A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it need not be the only factor that causes the "
+        - { any: death_4, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+        - "."
+      if: there_may_be_more
+  - - opt:
+        - "If the accident caused the defendant to be unconscious or disabled so that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " not capable of performing the duties required by law, then "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " did not have to perform those duties at that time. "
+        - opt:
+            - "However, "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " "
+            - { agree: defendant, sg: was, pl: were }
+            - " required to do so as soon as reasonably possible."
+          if: however_he_she_was
+      if: if_accident_caused_defendant

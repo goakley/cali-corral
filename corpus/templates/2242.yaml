@@ -1,0 +1,242 @@
+# CALCRIM No. 2242. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2242"
+title: "Altering, Counterfeiting, Defacing, Destroying, Etc. Vehicle Identification Numbers (Veh. Code, § 10802)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2025"
+  body_sha256: "566914ec1a82522c3088db2a25a826a1d23a5a2ac097a7ccbf4b33472c7b6251"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: altering
+    type: multi
+    options:
+      - { id: o1, label: altering }
+      - { id: o2, label: counterfeiting }
+      - { id: o3, label: defacing }
+      - { id: o4, label: destroying }
+      - { id: o5, label: disguising }
+      - { id: o6, label: falsifying }
+      - { id: o7, label: forging }
+      - { id: o8, label: obliterating }
+      - { id: o9, label: removing }
+    prompt: "Which apply? (one or more)"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section 10802”?"
+  - id: altered
+    type: multi
+    options:
+      - { id: o1, label: altered }
+      - { id: o2, label: counterfeited }
+      - { id: o3, label: defaced }
+      - { id: o4, label: destroyed }
+      - { id: o5, label: disguised }
+      - { id: o6, label: falsified }
+      - { id: o7, label: forged }
+      - { id: o8, label: obliterated }
+      - { id: o9, label: removed }
+    prompt: "Which apply? (one or more)"
+  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - id: misrepresent_identity
+    type: multi
+    options:
+      - { id: o1, label: "misrepresent the identity" }
+      - { id: o2, label: "prevent the identification" }
+    prompt: "Which apply? (one or more)"
+  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - { id: a_4, type: boolean, prompt: "Include “a”?" }
+  - id: motor_vehicle_s
+    type: multi
+    options:
+      - { id: o1, label: "[a] motor vehicle[s]" }
+      - { id: o2, label: "[a] motor vehicle part[s]" }
+    prompt: "Which apply? (one or more)"
+  - id: sale
+    type: multi
+    options:
+      - { id: o1, label: sale }
+      - { id: o2, label: transfer }
+      - { id: o3, label: import }
+      - { id: o4, label: export }
+    prompt: "Which apply? (one or more)"
+  - id: motor_vehicle_s_2
+    type: multi
+    options: [ { id: o1, label: "motor vehicle[s]" }, { id: o2, label: "motor vehicle part[s]" } ]
+    prompt: "Which apply? (one or more)"
+  - id: sale_2
+    type: multi
+    options: [ { id: o1, label: sale }, { id: o2, label: transfer } ]
+    prompt: "Which apply? (one or more)"
+  - id: for_purpose_sale_transfer
+    type: boolean
+    prompt: "Include “For the purpose of (sale/[or] transfer) of the motor vehicle[s] or mo…”?"
+  - id: and_or_or
+    type: choice
+    options: [ { id: o1, label: and }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+  - id: motor_vehicle_s_motor
+    type: choice
+    options:
+      - { id: o1, label: "motor vehicle[s]" }
+      - { id: o2, label: "[(and/or)] motor vehicle part[s]" }
+    prompt: "Choose one"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (altered[,]/[or] counterfeited[,…”?"
+  - { id: number_plural, type: boolean, prompt: "Include the “s” in “number[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+  - { id: vehicle_plural, type: boolean, prompt: "Include the “s” in “vehicle[s]”?" }
+  - { id: part_plural, type: boolean, prompt: "Include the “s” in “part[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: altering
+      options:
+        - [ altering, { sep: "," } ]
+        - [ { sep: or }, " counterfeiting", { sep: "," } ]
+        - [ { sep: or }, " defacing", { sep: "," } ]
+        - [ { sep: or }, " destroying", { sep: "," } ]
+        - [ { sep: or }, " disguising", { sep: "," } ]
+        - [ { sep: or }, " falsifying", { sep: "," } ]
+        - [ { sep: or }, " forging", { sep: "," } ]
+        - [ { sep: or }, " obliterating", { sep: "," } ]
+        - [ { sep: or }, " removing" ]
+    - " "
+    - { opt: [ a ], if: a }
+    - " vehicle identification number"
+    - { opt: [ s ], if: number_plural }
+    - " "
+    - { opt: [ "in violation of Vehicle Code section 10802" ], if: in_violation_vehicle_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant knowingly "
+          - any: altered
+            options:
+              - [ altered, { sep: "," } ]
+              - [ { sep: or }, " counterfeited", { sep: "," } ]
+              - [ { sep: or }, " defaced", { sep: "," } ]
+              - [ { sep: or }, " destroyed", { sep: "," } ]
+              - [ { sep: or }, " disguised", { sep: "," } ]
+              - [ { sep: or }, " falsified", { sep: "," } ]
+              - [ { sep: or }, " forged", { sep: "," } ]
+              - [ { sep: or }, " obliterated", { sep: "," } ]
+              - [ { sep: or }, " removed" ]
+          - " "
+          - { opt: [ a ], if: a_2 }
+          - " vehicle identification number"
+          - { opt: [ s ], if: number_plural }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did "
+          - { when: [ "!act_plural", act_plural ], options: [ that, those ] }
+          - " act"
+          - { opt: [ s ], if: act_plural }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - any: misrepresent_identity
+            options: [ [ "misrepresent the identity" ], [ { sep: or }, " prevent the identification" ] ]
+          - " of "
+          - any: motor_vehicle_s
+            options:
+              - [ { opt: [ a ], if: a_3 }, " motor vehicle", { opt: [ s ], if: vehicle_plural } ]
+              - - { sep: or }
+                - " "
+                - { opt: [ a ], if: a_4 }
+                - " motor vehicle part"
+                - { opt: [ s ], if: part_plural }
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant did "
+          - { when: [ "!act_plural", act_plural ], options: [ that, those ] }
+          - " act"
+          - { opt: [ s ], if: act_plural }
+          - " for the purpose of "
+          - any: sale
+            options: [ [ sale ], [ { sep: or }, " transfer" ], [ { sep: or }, " import" ], [ { sep: or }, " export" ] ]
+          - " of the "
+          - any: motor_vehicle_s_2
+            options:
+              - [ "motor vehicle", { opt: [ s ], if: vehicle_plural } ]
+              - [ { sep: or }, " motor vehicle part", { opt: [ s ], if: part_plural } ]
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "vehicle identification number" }
+    - " is the distinguishing number, letter, or mark used by the manufacturer or the Department of Motor Vehicles to uniquely identify a motor vehicle or a motor vehicle part for registration."
+  - - opt:
+        - "For the purpose of "
+        - { any: sale_2, options: [ [ sale ], [ { sep: or }, " transfer" ] ] }
+        - " of the motor vehicle"
+        - { opt: [ s ], if: vehicle_plural }
+        - " or motor vehicle part"
+        - { opt: [ s ], if: part_plural }
+        - ", the defendant need not have intended to act as seller, buyer, transferor, or transferee."
+      if: for_purpose_sale_transfer
+  - - opt:
+        - "The People allege that the defendant "
+        - any: altered
+          options:
+            - [ altered, { sep: "," } ]
+            - [ { sep: or }, " counterfeited", { sep: "," } ]
+            - [ { sep: or }, " defaced", { sep: "," } ]
+            - [ { sep: or }, " destroyed", { sep: "," } ]
+            - [ { sep: or }, " disguised", { sep: "," } ]
+            - [ { sep: or }, " falsified", { sep: "," } ]
+            - [ { sep: or }, " forged", { sep: "," } ]
+            - [ { sep: or }, " obliterated", { sep: "," } ]
+            - [ { sep: or }, " removed" ]
+        - " the vehicle identification number"
+        - { opt: [ s ], if: number_plural }
+        - " on the following "
+        - choice: motor_vehicle_s_motor
+          options:
+            - [ "motor vehicle", { opt: [ s ], if: vehicle_plural } ]
+            - - { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }
+              - " motor vehicle part"
+              - { opt: [ s ], if: part_plural }
+        - ": "
+        - field: "text.description_when_multiple_items"
+          hint: "insert description when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant "
+        - any: altered
+          options:
+            - [ altered, { sep: "," } ]
+            - [ { sep: or }, " counterfeited", { sep: "," } ]
+            - [ { sep: or }, " defaced", { sep: "," } ]
+            - [ { sep: or }, " destroyed", { sep: "," } ]
+            - [ { sep: or }, " disguised", { sep: "," } ]
+            - [ { sep: or }, " falsified", { sep: "," } ]
+            - [ { sep: or }, " forged", { sep: "," } ]
+            - [ { sep: or }, " obliterated", { sep: "," } ]
+            - [ { sep: or }, " removed" ]
+        - " at least one of these vehicle identification numbers and you all agree on which vehicle identification number"
+        - { opt: [ s ], if: number_plural }
+        - " "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: altered
+          options:
+            - [ altered, { sep: "," } ]
+            - [ { sep: or }, " counterfeited", { sep: "," } ]
+            - [ { sep: or }, " defaced", { sep: "," } ]
+            - [ { sep: or }, " destroyed", { sep: "," } ]
+            - [ { sep: or }, " disguised", { sep: "," } ]
+            - [ { sep: or }, " falsified", { sep: "," } ]
+            - [ { sep: or }, " forged", { sep: "," } ]
+            - [ { sep: or }, " obliterated", { sep: "," } ]
+            - [ { sep: or }, " removed" ]
+        - "."
+      if: people_allege_that_defendant

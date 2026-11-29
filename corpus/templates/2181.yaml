@@ -1,0 +1,143 @@
+# CALCRIM No. 2181. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2181"
+title: "Evading Peace Officer (Veh. Code, §§ 2800.1(a), 2800.2)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, September 2018, March 2023"
+  body_sha256: "770becdf91935653021ab5713a3e29ea734056fb60c0165d17b2f04a099cb69f"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: vehicle_code_section
+    type: multi
+    options: [ { id: o1, label: "2800.1(a)" }, { id: o2, label: "2800.2" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_vehicle_code
+    type: boolean
+    prompt: "Include “in violation of Vehicle Code section[s] (2800.1(a)/[or] 2800.2)”?"
+  - id: charged_2800_2
+    type: boolean
+    prompt: "Is the defendant charged under Vehicle Code section 2800.2? (gives element 3: 3A, 3B or 3C)"
+  - id: element_3_alternative
+    type: multi
+    options: [ { id: o1, label: "3A" }, { id: o2, label: "3B" }, { id: o3, label: "3C" } ]
+    prompt: "Which alternative for element 3?"
+  - id: person_employed_as_police
+    type: boolean
+    prompt: "Include “A person employed as a police officer by ___ is a peace officer.”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: person_acts_with_wanton
+    type: boolean
+    prompt: "Include “A person acts with wanton disregard for safety when (1) he or she is…”?"
+  - id: are_each_assigned_traffic
+    type: boolean
+    prompt: "Include “___ are each assigned a traffic violation point.”?"
+  - { id: section_plural, type: boolean, prompt: "Include the “s” in “section[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with evading a peace officer "
+    - opt:
+        - "in violation of Vehicle Code section"
+        - { opt: [ s ], if: section_plural }
+        - " "
+        - { any: vehicle_code_section, options: [ [ "2800.1", "(", a, ")" ], [ { sep: or }, " 2800.2" ] ] }
+      if: in_violation_vehicle_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "A peace officer driving a motor vehicle was pursuing the defendant" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant, who was also driving a motor vehicle, willfully fled from, or tried to elude, the officer, intending to evade the officer"
+        end: ";"
+      - note: "Give the appropriate paragraph[s] of element 3 when the defendant is charged with a violation of Vehicle Code section 2800.2"
+        governs: [ element_3_alternative ]
+      - alt: element_3_alternative
+        or: "[OR]"
+        when: charged_2800_2
+        options:
+          - elements:
+              - n: "3A"
+                text:
+                  - "During the pursuit, the defendant drove with willful or wanton disregard for the safety of persons or property"
+                end: ";"
+          - elements:
+              - n: "3B"
+                text: [ "During the pursuit, the defendant caused damage to property while driving" ]
+                end: ";"
+          - elements:
+              - n: "3C"
+                text:
+                  - "During the pursuit, the defendant committed three or more violations, each of which would make the defendant eligible for a traffic violation point"
+                end: ";"
+      - { n: "[3/4]", text: [ "All of the following were true" ], end: ":", and: "AND" }
+  - elements:
+      - n: "(a)"
+        text:
+          - "There was at least one lighted red lamp visible from the front of the peace officer’s vehicle"
+        end: ";"
+      - n: "(b)"
+        text: [ "The defendant either saw or reasonably should have seen the lamp" ]
+        end: ";"
+      - n: "(c)"
+        text: [ "The peace officer’s vehicle was sounding a siren as reasonably necessary" ]
+        end: ";"
+      - { n: "(d)", text: [ "The peace officer’s vehicle was distinctively marked" ], end: ";" }
+      - n: "(e)"
+        text: [ "The peace officer was wearing a distinctive uniform" ]
+        end: "."
+        and: "AND"
+    style: alpha
+  - - opt:
+        - "A person employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_employed_as_police
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "A person acts with "
+        - { em: "wanton disregard for safety" }
+        - " when "
+        - "("
+        - "1"
+        - ")"
+        - " he or she is aware that his or her actions present a substantial and unjustifiable risk of harm, and "
+        - "("
+        - "2"
+        - ")"
+        - " he or she intentionally ignores that risk. The person does not, however, have to intend to cause damage."
+      if: person_acts_with_wanton
+  - - opt:
+        - { field: "text.traffic_violations_alleged", hint: "insert traffic violations alleged" }
+        - " are each assigned a traffic violation point."
+      if: are_each_assigned_traffic
+  - - "A vehicle is "
+    - { em: "distinctively marked" }
+    - " if it has features that are reasonably noticeable to other drivers, including a red lamp, siren, and at least one other feature that makes it look different from vehicles that are not used for law enforcement purposes."
+  - - "A "
+    - { em: "distinctive uniform" }
+    - " means clothing adopted by a law enforcement agency to identify or distinguish members of its force. The uniform does not have to be complete or of any particular level of formality. However, a badge, without more, is not enough."
+people: { officer: { label: "Officer", uses: [ agency ] } }
