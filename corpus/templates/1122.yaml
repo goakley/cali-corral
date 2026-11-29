@@ -1,0 +1,72 @@
+# CALCRIM No. 1122. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1122"
+title: "Annoying or Molesting a Child (Pen. Code, § 647.6(a)–(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016"
+  body_sha256: "76bb773fc7c6cdef083ec2c9be2528c77fbba027b4944d8537451747f708b9d1"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 647.6”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that the child actually be irritated or disturbed.”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: it_is_also_not
+    type: boolean
+    prompt: "Include “It is [also] not necessary that the child actually be touched.”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the child may have consented to the act.”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) actually and re…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with annoying or molesting a child "
+    - { opt: [ "in violation of Penal Code section 647.6" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant engaged in conduct directed at a child" ], end: ";" }
+      - n: "2"
+        text:
+          - "A normal person, without hesitation, would have been disturbed, irritated, offended, or injured by the defendant’s conduct"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant’s conduct was motivated by an unnatural or abnormal sexual interest in the child"
+        end: ";"
+      - n: "4"
+        text: [ "The child was under the age of 18 years at the time of the conduct" ]
+        end: "."
+        and: "AND"
+  - - opt: [ "It is not necessary that the child actually be irritated or disturbed." ]
+      if: it_is_not_necessary
+    - " "
+    - opt:
+        - "It is "
+        - { opt: [ also ], if: also }
+        - " not necessary that the child actually be touched."
+      if: it_is_also_not
+  - - opt: [ "It is not a defense that the child may have consented to the act." ]
+      if: it_is_not_defense
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - { note: "Defense: Good Faith Belief Over 18" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " actually and reasonably believed that the child was at least 18 years of age. The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe the child was at least 18 years of age. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty

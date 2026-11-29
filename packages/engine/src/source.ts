@@ -8,6 +8,7 @@
 
 import { BLANK, canonicalSource } from "./text.ts";
 import type {
+  AltParagraphsBlock,
   Block,
   Element,
   ElementItem,
@@ -70,6 +71,7 @@ function block(b: Block): string[] {
   if ("note" in b) return [`<${b.note}>`];
   if ("opt" in b) return bracket(blocks(b.opt), b);
   if ("elements" in b) return b.elements.flatMap(elementItem);
+  if ("alts" in b) return altParagraphs(b);
   const never: never = b;
   throw new Error(`unknown block ${JSON.stringify(never)}`);
 }
@@ -107,7 +109,19 @@ function element(e: Element): string[] {
   return [...elementLines(e), ...cont];
 }
 
+function altParagraphs(b: AltParagraphsBlock, label?: string): string[] {
+  return b.options.flatMap((o, k) => [
+    ...(k > 0 ? [b.or] : []),
+    ...(o.note !== undefined ? [`<${o.note}>`] : []),
+    `${k === 0 && label !== undefined ? `${label}. ` : ""}[${inlines(o.text)}${o.end}]`,
+  ]);
+}
+
 function elementLines(e: Element): string[] {
+  if (e.paras) {
+    const lines = altParagraphs(e.paras, e.n);
+    return e.and !== undefined ? [e.and, ...lines] : lines;
+  }
   const body = `${inlines(e.text)}${e.end}`;
   const stray = e.strayOpen ? "[" : "";
   const note = e.note !== undefined ? [`<${e.note}>`] : [];
@@ -118,7 +132,7 @@ function elementLines(e: Element): string[] {
     return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}[${e.n}.] ${wrapped(body)}`];
   if (e.label === "with-and")
     return [`[${unbracketed(e.and ?? "")}`, ...note, `${e.n}.] ${wrapped(body)}`];
-  const line = `${stray}${e.n}. ${body}`;
+  const line = /^\(\d+\)$/.test(e.n) ? `${stray}${e.n} ${body}` : `${stray}${e.n}. ${body}`;
   if (e.andOutside && e.and !== undefined) return [e.and, ...note, ...bracket([line], e)];
   const paras = e.and !== undefined ? [e.and, ...note, line] : [...note, line];
   if (e.span !== undefined) {

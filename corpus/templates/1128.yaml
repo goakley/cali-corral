@@ -1,0 +1,112 @@
+# CALCRIM No. 1128. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1128"
+title: "Engaging in Oral Copulation or Sexual Penetration With Child 10 Years of Age or Younger (Pen. Code, § 288.7(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised April 2010, February 2013, February 2015, September 2017, September 2019, September 2020"
+  body_sha256: bd8dcf3f7372a00530bf863a67a437cdb45fe2cebe10ef0d7b7532dc8a5026a1
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: oral_copulation
+    type: multi
+    options: [ { id: o1, label: "oral copulation" }, { id: o2, label: "sexual penetration" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 288.7(b)”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: oral_copulation_is_any
+    type: boolean
+    prompt: "Include “Oral copulation is any contact, no matter how slight, between the mou…”?"
+  - id: penetration_however_slight
+    type: multi
+    options:
+      - id: o1
+        label: "penetration, however slight, of the genital or anal opening of the other person"
+      - id: o2
+        label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
+      - id: o3
+        label: "causing the other person to penetrate, however slightly, his or her own genital…"
+    prompt: "Which apply? (one or more)"
+  - id: sexual_penetration_means_penetration
+    type: boolean
+    prompt: "Include “Sexual penetration means (penetration, however slight, of the genital…”?"
+  - id: penetration_for_sexual_abuse
+    type: boolean
+    prompt: "Include “Penetration for sexual abuse means penetration for the purpose of cau…”?"
+  - id: unknown_object_includes_any
+    type: boolean
+    prompt: "Include “An unknown object includes any foreign object, substance, instrument,…”?"
+  - id: foreign_object_substance_instrument
+    type: boolean
+    prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with engaging in "
+    - any: oral_copulation
+      options: [ [ "oral copulation" ], [ { sep: or }, " sexual penetration" ] ]
+    - " with a child 10 years of age or younger "
+    - opt: [ "in violation of Penal Code section 288.7", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant engaged in an act of "
+          - any: oral_copulation
+            options: [ [ "oral copulation" ], [ { sep: or }, " sexual penetration" ] ]
+          - " with "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+          - " was 10 years of age or younger"
+        end: ";"
+      - n: "3"
+        text: [ "At the time of the act, the defendant was at least 18 years old" ]
+        end: "."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - { em: "Oral copulation" }
+        - " is any contact, no matter how slight, between the mouth of one person and the sexual organ or anus of another person. Penetration is not required."
+      if: oral_copulation_is_any
+  - - opt:
+        - { em: "Sexual penetration" }
+        - " means "
+        - any: penetration_however_slight
+          options:
+            - [ "penetration, however slight, of the genital or anal opening of the other person" ]
+            - - { sep: or }
+              - " causing the other person to penetrate, however slightly, the defendant’s or someone else’s genital or anal opening"
+            - - { sep: or }
+              - " causing the other person to penetrate, however slightly, his or her own genital or anal opening"
+        - " by any foreign object, substance, instrument, device, or any unknown object for the purpose of sexual abuse, arousal, or gratification."
+      if: sexual_penetration_means_penetration
+  - - opt:
+        - "Penetration for "
+        - { em: "sexual abuse" }
+        - " means penetration for the purpose of causing pain, injury, or discomfort."
+      if: penetration_for_sexual_abuse
+  - - opt:
+        - "An "
+        - { em: "unknown object" }
+        - " includes any foreign object, substance, instrument, or device, or any part of the body, including a penis, if it is not known what object penetrated the opening."
+      if: unknown_object_includes_any
+  - - opt:
+        - "A "
+        - { em: "foreign object, substance, instrument, or device" }
+        - " includes any part of the body except a sexual organ."
+      if: foreign_object_substance_instrument
+people: { complaining_witness: { label: "Complaining witness", uses: [ name ] } }

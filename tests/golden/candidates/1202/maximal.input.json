@@ -1,0 +1,70 @@
+{
+  "answers": {
+    "in_count": true,
+    "for_ransom": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "death": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "that_resulted_in_death": true,
+    "in_violation_penal_code": true,
+    "kidnapped": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7",
+      "o8",
+      "o9"
+    ],
+    "element_2_alternative": "o2",
+    "element_5": true,
+    "it_is_not_necessary": true,
+    "in_order_consent_person": true,
+    "defendant_is_not_guilty": true,
+    "defendant_is_not_guilty_2": true,
+    "consent_may_be_withdrawn": true,
+    "someone_intends_commit_extortion": true,
+    "someone_intends_commit_extortion_2": true,
+    "official_act_is_act": true,
+    "for_ransom_2": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "die_suffer_bodily_harm": "o2",
+    "caused_kidnapped_person": [
+      "o1",
+      "o2"
+    ],
+    "bodily_harm_means_any": true,
+    "death_bodily_harm": "o2",
+    "defendant_caused_death_bodily": true,
+    "if_you_find_defendant": true
+  },
+  "people": {
+    "allegedly_kidnapped_person": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

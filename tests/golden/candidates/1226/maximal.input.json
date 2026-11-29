@@ -1,0 +1,23 @@
+{
+  "answers": {
+    "arrest_basis": [
+      "felony_committed",
+      "reasonable_cause",
+      "misdemeanor_presence"
+    ],
+    "reasonable_cause_def": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "felony": "example felony",
+    "misdemeanor": "example misdemeanor"
+  }
+}

@@ -1,0 +1,132 @@
+# CALCRIM No. 1162. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1162"
+title: "Soliciting Lewd Conduct in Public (Pen. Code, § 647(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, December 2008, September 2017, March 2019"
+  body_sha256: "0030536431b859c3b453b587663524dc5de091c3102e8535f8a02485dae3c644"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 647(a)”?"
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: his_her_own
+    type: multi
+    options: [ { id: o1, label: "(his/her) own" }, { id: o2, label: "another person’s" } ]
+    prompt: "Which apply? (one or more)"
+  - id: genitals
+    type: multi
+    options:
+      - { id: o1, label: genitals }
+      - { id: o2, label: buttocks }
+      - { id: o3, label: "female breast" }
+    prompt: "Which apply? (one or more)"
+  - { id: in_public_view, type: boolean, prompt: "Include “or in public view”?" }
+  - id: public_place
+    type: multi
+    options:
+      - { id: o1, label: "a public place" }
+      - { id: o2, label: "a place open to the public [or in public view]" }
+    prompt: "Which apply? (one or more)"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“The other person received the communication conta…”)?"
+  - id: as_used_here_public
+    type: boolean
+    prompt: "Include “As used here, a public place is a place that is open and accessible t…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with soliciting another person to engage in lewd conduct in public "
+    - opt: [ "in violation of Penal Code section 647", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant requested "
+          - opt:
+              - "or "
+              - field: "text.other_synonyms_for_solicit"
+                hint: "insert other synonyms for “solicit,” as appropriate"
+            if: or
+          - " that another person engage in the touching of "
+          - any: his_her_own
+            options:
+              - [ { pronoun: defendant, forms: [ his, her ] }, " own" ]
+              - [ { sep: or }, " another person’s" ]
+          - " "
+          - any: genitals
+            options:
+              - [ genitals, { sep: "," } ]
+              - [ { sep: or }, " buttocks", { sep: "," } ]
+              - [ { sep: or }, " female breast" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant requested that the other person engage in the requested conduct in "
+          - any: public_place
+            options:
+              - [ "a public place" ]
+              - - { sep: or }
+                - " a place open to the public "
+                - { opt: [ "or in public view" ], if: in_public_view }
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant made the request, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " in "
+          - any: public_place
+            options:
+              - [ "a public place" ]
+              - - { sep: or }
+                - " a place open to the public "
+                - { opt: [ "or in public view" ], if: in_public_view }
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant intended for the conduct to occur in "
+          - any: public_place
+            options:
+              - [ "a public place" ]
+              - - { sep: or }
+                - " a place open to the public "
+                - { opt: [ "or in public view" ], if: in_public_view }
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant made the request, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did so with the intent to sexually arouse or gratify "
+          - { pronoun: defendant, forms: [ himself, herself ] }
+          - " or another person, or to annoy or offend another person"
+        end: ";"
+      - n: "6"
+        text:
+          - "The defendant knew or reasonably should have known that someone was likely to be present who could be offended by the requested conduct"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 7 when instructing that person solicited must receive message; see Bench Notes."
+        governs: [ element_7 ]
+      - n: "7"
+        text: [ "The other person received the communication containing the request" ]
+        end: "."
+        and: "AND"
+        if: element_7
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "As used here, a "
+        - { em: "public place" }
+        - " is a place that is open and accessible to anyone who wishes to go there."
+      if: as_used_here_public

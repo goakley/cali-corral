@@ -1,0 +1,46 @@
+{
+  "answers": {
+    "in_count": true,
+    "and_or_or": "o2",
+    "causing_inducing_persuading_attempting": "o2",
+    "in_violation_penal_code": true,
+    "caused": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "attempted": true,
+    "or": true,
+    "cause": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "commit": [
+      "o1",
+      "o2"
+    ],
+    "felony": true,
+    "other_person_was": [
+      "o1",
+      "o2"
+    ],
+    "defendant_agent_s": true,
+    "under_law_person_becomes": true,
+    "other_person_consent_is": true,
+    "being_mistaken_about_other": true,
+    "agent_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s"
+  }
+}

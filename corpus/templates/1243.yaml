@@ -1,0 +1,214 @@
+# CALCRIM No. 1243. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1243"
+title: "Human Trafficking (Pen. Code, § 236.1(a) & (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised August 2013, February 2014, October 2021, September 2024"
+  body_sha256: "324f9384d06bebbd1385a7c90901af15839012a801ff3d1b7d635b4487c5767e"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Element 2B prints a stray “)” after the code-section blank (“…<insert appropriate code section[s]>).”), with no opening parenthesis. Not shown in jury text."
+    evidence: "calcrim-2026, CALCRIM 1243"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 236.1”?"
+  - id: commit
+    type: multi
+    options: [ { id: o1, label: commit }, { id: o2, label: maintain } ]
+    prompt: "Which apply? (one or more)"
+  - { id: felony, type: boolean, prompt: "Include “felony”?" }
+  - id: element_2_alternative
+    type: multi
+    options:
+      - id: o1
+        label: "Give Alternative 2A if the defendant is charged with a violation of subsection (a)."
+      - id: o2
+        label: "Give Alternative 2B if the defendant is charged with a violation of subsection (b)."
+    prompt: "Which alternative for element 2?"
+  - id: force
+    type: multi
+    options:
+      - { id: o1, label: force }
+      - { id: o2, label: fear }
+      - { id: o3, label: fraud }
+      - { id: o4, label: deceit }
+      - { id: o5, label: coercion }
+      - { id: o6, label: violence }
+      - { id: o7, label: duress }
+      - { id: o8, label: menace }
+      - id: o9
+        label: "threat of unlawful injury to the victim or to another person under circumstance…"
+    prompt: "Which apply? (one or more)"
+  - id: forced_labor_services_as
+    type: boolean
+    prompt: "Include “Forced labor or services, as used here, means labor or services that…”?"
+  - { id: submit, type: boolean, prompt: "Include “or submit to”?" }
+  - id: duress_means_direct_implied
+    type: boolean
+    prompt: "Include “Duress means a direct or implied threat of force, violence, danger, h…”?"
+  - id: direct_implied_threat
+    type: multi
+    options:
+      - id: o1
+        label: "a direct or implied threat to destroy, conceal, remove, confiscate, or possess…"
+      - id: o2
+        label: "knowingly destroying, concealing, removing, confiscating, or possessing any act…"
+    prompt: "Which apply? (one or more)"
+  - id: duress_includes_direct_implied
+    type: boolean
+    prompt: "Include “Duress includes (a direct or implied threat to destroy, conceal, remo…”?"
+  - id: violence_means_using_physical
+    type: boolean
+    prompt: "Include “Violence means using physical force that is greater than the force re…”?"
+  - id: including_use_deadly_weapon
+    type: boolean
+    prompt: "Include “, including use of a deadly weapon”?"
+  - id: menace_means_verbal_physical
+    type: boolean
+    prompt: "Include “Menace means a verbal or physical threat of harm[, including use of a…”?"
+  - id: serious_harm_physical
+    type: multi
+    options:
+      - { id: o1, label: "serious harm to or physical restraint against someone else" }
+      - { id: o2, label: "the abuse or threatened abuse of the legal process" }
+      - { id: o3, label: "debt bondage" }
+      - id: o4
+        label: "providing or facilitating the possession of any controlled substance to impair…"
+    prompt: "Which apply? (one or more)"
+  - id: coercion_includes_any_scheme
+    type: boolean
+    prompt: "Include “Coercion includes any scheme, plan, or pattern intended to cause a pe…”?"
+  - id: used_duress
+    type: multi
+    options:
+      - { id: o1, label: "used duress" }
+      - { id: o2, label: "used coercion" }
+      - id: o3
+        label: "deprived another person of personal liberty or violated that other person’s per…"
+    prompt: "Which apply? (one or more)"
+  - { id: defendant_agent_s, type: boolean, prompt: "Include “or defendant’s agent[s]”?" }
+  - id: when_you_decide_whether
+    type: boolean
+    prompt: "Include “When you decide whether the defendant (used duress/[or] used coercion…”?"
+  - { id: agent_plural, type: boolean, prompt: "Include the “s” in “agent[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with human trafficking "
+    - { opt: [ "in violation of Penal Code section 236.1" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant either deprived another person of personal liberty or violated that other person’s personal liberty"
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Give Alternative 2A if the defendant is charged with a violation of subsection (a)."
+            elements:
+              - n: "2A"
+                text:
+                  - "When the defendant acted, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to obtain forced labor or services"
+                end: "(./;)"
+          - note: "Give Alternative 2B if the defendant is charged with a violation of subsection (b)."
+            elements:
+              - n: "2B"
+                text:
+                  - "When the defendant acted, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to "
+                  - { any: commit, options: [ [ commit ], [ { sep: or }, " maintain" ] ] }
+                  - " a "
+                  - { opt: [ felony ], if: felony }
+                  - " violation of "
+                  - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+                  - { erratum: e1, printed: ")" }
+                end: "."
+        or: "[OR]"
+        and: "AND"
+  - - { em: "Depriving or violating another person’s personal liberty" }
+    - ", as used here, includes substantial and sustained restriction of another person’s liberty accomplished through "
+    - any: force
+      options:
+        - [ force, { sep: "," } ]
+        - [ { sep: or }, " fear", { sep: "," } ]
+        - [ { sep: or }, " fraud", { sep: "," } ]
+        - [ { sep: or }, " deceit", { sep: "," } ]
+        - [ { sep: or }, " coercion", { sep: "," } ]
+        - [ { sep: or }, " violence", { sep: "," } ]
+        - [ { sep: or }, " duress", { sep: "," } ]
+        - [ { sep: or }, " menace", { sep: "," } ]
+        - - { sep: or }
+          - " threat of unlawful injury to the victim or to another person under circumstances in which the person receiving or perceiving the threat reasonably believes that it is likely that the person making the threat would carry it out"
+    - "."
+  - - opt:
+        - { em: "Forced labor or services," }
+        - " as used here, means labor or services that are performed or provided by a person and are obtained or maintained through force, fraud, duress, or coercion, or equivalent conduct that would reasonably overbear the will of the person."
+      if: forced_labor_services_as
+  - - opt:
+        - { em: "Duress" }
+        - " means a direct or implied threat of force, violence, danger, hardship, or retribution that is enough to cause a reasonable person to do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " something that he or she would not otherwise do "
+        - { opt: [ "or submit to" ], if: submit }
+        - "."
+      if: duress_means_direct_implied
+  - - opt:
+        - { em: "Duress" }
+        - " includes "
+        - any: direct_implied_threat
+          options:
+            - - "a direct or implied threat to destroy, conceal, remove, confiscate, or possess any actual or purported passport or immigration document of the other person"
+            - - { sep: or }
+              - " knowingly destroying, concealing, removing, confiscating, or possessing any actual or purported passport or immigration document of the other person"
+        - "."
+      if: duress_includes_direct_implied
+  - - opt:
+        - { em: "Violence" }
+        - " means using physical force that is greater than the force reasonably necessary to restrain someone."
+      if: violence_means_using_physical
+  - - opt:
+        - { em: "Menace" }
+        - " means a verbal or physical threat of harm"
+        - { opt: [ ", including use of a deadly weapon" ], if: including_use_deadly_weapon }
+        - ". The threat of harm may be express or implied."
+      if: menace_means_verbal_physical
+  - - opt:
+        - { em: "Coercion" }
+        - " includes any scheme, plan, or pattern intended to cause a person to believe that failing to perform an act would result in "
+        - any: serious_harm_physical
+          options:
+            - [ "serious harm to or physical restraint against someone else" ]
+            - [ { sep: or }, " the abuse or threatened abuse of the legal process" ]
+            - [ { sep: or }, " debt bondage" ]
+            - - { sep: or }
+              - " providing or facilitating the possession of any controlled substance to impair the other person’s judgment"
+        - "."
+      if: coercion_includes_any_scheme
+  - - opt:
+        - "When you decide whether the defendant "
+        - any: used_duress
+          options:
+            - [ "used ", { em: duress } ]
+            - [ { sep: or }, " used ", { em: coercion } ]
+            - - { sep: or }
+              - " "
+              - em: "deprived another person of personal liberty or violated that other person’s personal liberty"
+        - ", consider all of the circumstances, including the age of the other person, "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " relationship to the defendant "
+        - opt: [ "or defendant’s agent", { opt: [ s ], if: agent_plural } ]
+          if: defendant_agent_s
+        - ", and the other person’s handicap or disability, if any."
+      if: when_you_decide_whether

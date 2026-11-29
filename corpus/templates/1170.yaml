@@ -1,0 +1,145 @@
+# CALCRIM No. 1170. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1170"
+title: "Failure to Register as Sex Offender (Pen. Code, § 290(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, April 2010, October 2010, February 2013, February 2014, August 2014, August 2015, February 2026"
+  body_sha256: ee5b7c97df009ce29b8f77160cb132c8c5d9a6ea18cc6629b6e0930502657d0a
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 290(b)”?"
+  - id: convicted_found_have_committed
+    type: choice
+    options: [ { id: o1, label: "convicted of" }, { id: o2, label: "found to have committed" } ]
+    prompt: "Choose one"
+  - id: in_california_in_unincorporated
+    type: choice
+    options:
+      - { id: o1, label: "in ___, California" }
+      - id: o2
+        label: "in an unincorporated area or a city with no police department in ___ County, Ca…"
+      - { id: o3, label: "on the campus or in the facilities of ___ in California" }
+    prompt: "Choose one"
+  - { id: living_at, type: boolean, prompt: "Include “living at ___”?" }
+  - id: police_chief_that_city
+    type: choice
+    options:
+      - { id: o1, label: "police chief of that city" }
+      - { id: o2, label: "sheriff of that county" }
+      - { id: o3, label: "the police chief of that campus or its facilities" }
+    prompt: "Choose one"
+  - id: coming_into
+    type: multi
+    options:
+      - { id: o1, label: "coming into" }
+      - { id: o2, label: "changing (his/her) residence within" }
+    prompt: "Which apply? (one or more)"
+  - id: element_4_alternative
+    type: choice
+    options: [ { id: o1, label: "4A—change of residence" }, { id: o2, label: "4B—birthday" } ]
+    prompt: "Which alternative for element 4?"
+  - id: residence_means_one_more
+    type: boolean
+    prompt: "Include “Residence means one or more addresses where someone regularly resides…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to register as a sex offender "
+    - opt: [ "in violation of Penal Code section 290", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was previously "
+          - choice: convicted_found_have_committed
+            options: [ [ "convicted of" ], [ "found to have committed" ] ]
+          - " "
+          - field: "text.specify_offense_for_which"
+            hint: "specify the offense for which the defendant is allegedly required to register"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant resided "
+          - choice: in_california_in_unincorporated
+            options:
+              - [ "in ", { field: "text.name_city", hint: "insert name of city" }, ", California" ]
+              - - "in an unincorporated area or a city with no police department in "
+                - { field: "text.name_county", hint: "insert name of county" }
+                - " County, California"
+              - - "on the campus or in the facilities of "
+                - { field: "text.name_university_college", hint: "insert name of university or college" }
+                - " in California"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant actually knew "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had a duty under Penal Code section 290 to register as a sex offender "
+          - opt:
+              - "living at "
+              - field: "text.specific_address_addresses_in"
+                hint: "insert specific address or addresses in California"
+            if: living_at
+          - " and that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had to register within five working days of "
+          - field: "text.triggering_event_specified_in"
+            hint: "insert triggering event specified in Penal Code section 290(b)"
+        end: ";"
+      - alt: element_4_alternative
+        options:
+          - note: "Alternative 4A—change of residence"
+            elements:
+              - n: "4"
+                text:
+                  - "The defendant willfully failed to register as a sex offender with the "
+                  - choice: police_chief_that_city
+                    options:
+                      - [ "police chief of that city" ]
+                      - [ "sheriff of that county" ]
+                      - [ "the police chief of that campus or its facilities" ]
+                  - " within five working days of "
+                  - any: coming_into
+                    options:
+                      - [ "coming into" ]
+                      - - { sep: or }
+                        - " changing "
+                        - { pronoun: defendant, forms: [ his, her ] }
+                        - " residence within"
+                  - " that "
+                  - { choice: police_chief_that_city, options: [ [ city ], [ county ], [ campus ] ] }
+                end: "."
+          - note: "Alternative 4B—birthday"
+            elements:
+              - n: "4"
+                text:
+                  - "The defendant willfully failed to annually update "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " registration as a sex offender with the "
+                  - choice: police_chief_that_city
+                    options:
+                      - [ "police chief of that city" ]
+                      - [ "sheriff of that county" ]
+                      - [ "the police chief of that campus" ]
+                  - " within five working days of "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " birthday"
+                end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - { em: "Residence" }
+        - " means one or more addresses where someone regularly resides, regardless of the number of days or nights spent there, such as a shelter or structure that can be located by a street address. A "
+        - { em: residence }
+        - " may include, but is not limited to, houses, apartment buildings, motels, hotels, homeless shelters, and recreational and other vehicles."
+      if: residence_means_one_more

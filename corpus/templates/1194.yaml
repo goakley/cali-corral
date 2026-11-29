@@ -1,0 +1,47 @@
+# CALCRIM No. 1194. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1194"
+title: "Consent: Prior Sexual Intercourse"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: ca6ffbe1e612ca2019b9cf839c792bb9464fb8c40473422b5d7c28bf51247cf5
+review: "machine-checked"
+questions:
+  - id: jane_doe_john_doe
+    type: choice
+    options: [ { id: o1, label: "___" }, { id: o2, label: "Jane Doe" }, { id: o3, label: "John Doe" } ]
+    prompt: "Choose one"
+  - id: whether_alleged_victim
+    type: multi
+    options:
+      - { id: o1, label: "whether the alleged victim consented to the charged act[s]" }
+      - id: o2
+        label: "whether the defendant reasonably and in good faith believed that (___/Jane Doe/…"
+    prompt: "Which apply? (one or more)"
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - - "You have heard evidence that "
+    - choice: jane_doe_john_doe
+      options:
+        - [ { field: "complaining_witness.name", hint: "insert name of complaining witness" } ]
+        - [ "Jane Doe" ]
+        - [ "John Doe" ]
+    - " had consensual sexual intercourse with the defendant before the act that is charged in this case. You may consider this evidence only to help you decide "
+    - any: whether_alleged_victim
+      options:
+        - - "whether the alleged victim consented to the charged act"
+          - { opt: [ s ], if: act_plural }
+        - - { sep: and }
+          - " whether the defendant reasonably and in good faith believed that "
+          - choice: jane_doe_john_doe
+            options:
+              - [ { field: "complaining_witness.name", hint: "insert name of complaining witness" } ]
+              - [ "Jane Doe" ]
+              - [ "John Doe" ]
+          - " consented to the charged act"
+          - { opt: [ s ], if: act_plural }
+    - ". Do not consider this evidence for any other purpose."
+people: { complaining_witness: { label: "Complaining witness", uses: [ name ] } }

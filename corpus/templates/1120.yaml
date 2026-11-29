@@ -1,0 +1,123 @@
+# CALCRIM No. 1120. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1120"
+title: "Continuous Sexual Abuse (Pen. Code, § 288.5(a))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013, October 2025,* October 2026*"
+  body_sha256: "84da25f55b29bf5fa7643e2cc43f5eb955126d54c0c690411dcbf0288cea9c78"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 288.5(a)”?"
+  - id: lived_in_same
+    type: multi
+    options:
+      - { id: o1, label: "lived in the same home with" }
+      - { id: o2, label: "had recurring access to" }
+    prompt: "Which apply? (one or more)"
+  - id: substantial_sexual_conduct
+    type: multi
+    options:
+      - { id: o1, label: "substantial sexual conduct" }
+      - { id: o2, label: "lewd or lascivious conduct" }
+    prompt: "Which apply? (one or more)"
+  - id: other_person_penis
+    type: multi
+    options: [ { id: o1, label: "the other person’s penis" }, { id: o2, label: "any foreign object" } ]
+    prompt: "Which apply? (one or more)"
+  - id: substantial_sexual_conduct_means
+    type: boolean
+    prompt: "Include “Substantial sexual conduct means oral copulation or masturbation of e…”?"
+  - id: oral_copulation_is_any
+    type: boolean
+    prompt: "Include “Oral copulation is any contact, no matter how slight, between the mou…”?"
+  - id: lewd_lascivious_conduct_is
+    type: boolean
+    prompt: "Include “Lewd or lascivious conduct is any willful touching of a child accompl…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: lewd_lascivious_conduct_also
+    type: boolean
+    prompt: "Include “Lewd or lascivious conduct [also] includes causing a child to touch h…”?"
+  - id: someone_commits_act_willfully
+    type: boolean
+    prompt: "Include “Someone commits an act willfully when he or she does it willingly or…”?"
+  - id: actually_arousing_appealing_gratifying
+    type: boolean
+    prompt: "Include “Actually arousing, appealing to, or gratifying the lust, passions, or…”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the child may have consented to the act.”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with continuous sexual abuse of a child under the age of 14 years "
+    - opt: [ "in violation of Penal Code section 288.5", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: lived_in_same
+            options: [ [ "lived in the same home with" ], [ { sep: or }, " had recurring access to" ] ]
+          - " a minor child"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant engaged in three or more acts of "
+          - any: substantial_sexual_conduct
+            options: [ [ "substantial sexual conduct" ], [ { sep: or }, " lewd or lascivious conduct" ] ]
+          - " with the child"
+        end: ";"
+      - { n: "3", text: [ "Three or more months passed between the first and last acts" ], end: ";" }
+      - n: "4"
+        text: [ "The child was under the age of 14 years at the time of the acts" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - { em: "Substantial sexual conduct" }
+        - " means oral copulation or masturbation of either the child or the perpetrator, or penetration of the child’s or perpetrator’s vagina or rectum by "
+        - any: other_person_penis
+          options: [ [ "the other person’s penis" ], [ { sep: or }, " any foreign object" ] ]
+        - "."
+      if: substantial_sexual_conduct_means
+  - - opt:
+        - { em: "Oral copulation" }
+        - " is any contact, no matter how slight, between the mouth of one person and the sexual organ or anus of another person. Penetration is not required."
+      if: oral_copulation_is_any
+  - - opt:
+        - { em: "Lewd or lascivious conduct" }
+        - " is any willful touching of a child accomplished with the intent to sexually arouse the perpetrator or the child. Contact with the child’s bare skin or private parts is not required. Any part of the child’s body or the clothes the child is wearing may be touched."
+      if: lewd_lascivious_conduct_is
+    - " "
+    - opt:
+        - { em: "Lewd or lascivious conduct" }
+        - " "
+        - { opt: [ also ], if: also }
+        - " includes causing a child to touch his or her own body or someone else’s body at the instigation of a perpetrator who has the required intent."
+      if: lewd_lascivious_conduct_also
+  - - opt:
+        - "Someone commits an act "
+        - { em: willfully }
+        - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+      if: someone_commits_act_willfully
+  - - "You cannot convict the defendant unless all of you agree that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " committed three or more acts over a period of at least three months, but you do not all need to agree on which three acts were committed."
+  - - opt:
+        - "Actually arousing, appealing to, or gratifying the lust, passions, or sexual desires of the perpetrator or child is not required for lewd or lascivious conduct."
+      if: actually_arousing_appealing_gratifying
+  - - opt: [ "It is not a defense that the child may have consented to the act." ]
+      if: it_is_not_defense
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

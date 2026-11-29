@@ -28,6 +28,8 @@ export function textProblems(text: string): string[] {
   if (/\s[,;:)]|\s\.(?!\d)/.test(text)) p.push("space before punctuation");
   if (/\p{L}[.,]\d/u.test(text)) p.push("missing space before a number");
   if (/\*/.test(text)) p.push("leftover emphasis markup");
+  if ((text.match(/\(/g) ?? []).length !== (text.match(/\)/g) ?? []).length)
+    p.push("unbalanced parentheses");
   return p;
 }
 
@@ -181,16 +183,30 @@ export function renderProblems(
       if (pr === "doubled punctuation" && b.errata?.length) continue;
       problems.push(`${pr}: ${JSON.stringify(text)}`);
     }
-    if (b.kind !== "conj" && !/^(?:\([0-9a-z]{1,3}\) )?[\p{Lu}\p{N}“"‘]/u.test(text)) {
+    if (
+      b.kind !== "conj" &&
+      !b.keepCase &&
+      !/^(?:\([0-9a-z]{1,3}\) )?[\p{Lu}\p{N}“"‘]/u.test(text)
+    ) {
       problems.push(`block does not start with a capital: ${JSON.stringify(text.slice(0, 40))}`);
     }
   }
   // Every element list (a run of element blocks) must end with a period
   // unless its last item introduces a sub-list (":").
   r.blocks.forEach((b, i) => {
+    if (b.kind === "p" && b.depth > 0) {
+      const after = r.blocks.slice(i + 1).find((x) => x.kind !== "conj");
+      const text = b.runs.map((x) => x.text).join("");
+      if (!(after && after.depth === b.depth) && !/[.:?]$/.test(text) && !b.errata?.length)
+        problems.push(`element list does not end with a period: ${text}`);
+      return;
+    }
     if (b.kind !== "element") return;
     const next = r.blocks.slice(i + 1).find((x) => x.kind !== "conj");
     if (next && next.kind === "element" && next.depth === b.depth) return;
+    // An alternative paragraph continuing the element (1124's "OR" / "The
+    // defendant believed …") carries the list's end instead.
+    if (next && next.kind === "p" && next.depth === b.depth && b.depth > 0) return;
     // A sub-list's last item continues its parent list ("…; or" then the next element).
     if (next && next.kind === "element" && next.depth < b.depth) return;
     const text = b.runs.map((x) => x.text).join("");

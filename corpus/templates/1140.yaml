@@ -1,0 +1,278 @@
+# CALCRIM No. 1140. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1140"
+title: "Distributing, Sending, or Exhibiting Harmful Material (Pen. Code, § 288.2(a)(1) & (2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2015, March 2021"
+  body_sha256: "8f0fc73d6a5e58b58f1a91602c2da52c1b954a22fa83a14c1b188c898a8a39d0"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: exhibiting
+    type: multi
+    options:
+      - { id: o1, label: exhibiting }
+      - { id: o2, label: sending }
+      - { id: o3, label: distributing }
+      - { id: o4, label: "offering to exhibit or distribute" }
+    prompt: "Which apply? (one or more)"
+  - id: person_defendant_believed_was
+    type: boolean
+    prompt: "Include “or to a person the defendant believed was a minor”?"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 288.2”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“The defendant (exhibited[,]/sent[,]/caused to be…”)?"
+  - id: exhibited
+    type: multi
+    options:
+      - { id: o1, label: exhibited }
+      - { id: o2, label: sent }
+      - { id: o3, label: "caused to be sent" }
+      - { id: o4, label: distributed }
+      - { id: o5, label: "offered to exhibit or distribute" }
+    prompt: "Which apply? (one or more)"
+  - id: element_1_2
+    type: boolean
+    prompt: "Include element 1 (“The defendant (exhibited[,]/sent[,]/caused to be…”)?"
+  - id: book_magazine_newspaper
+    type: multi
+    options:
+      - id: o1
+        label: "book, magazine, newspaper, video recording, or other printed or written material"
+      - id: o2
+        label: "any picture, drawing, photograph, motion picture, or other pictorial representa…"
+      - { id: o3, label: "any statue or other figure" }
+      - id: o4
+        label: "any recording, transcription, or mechanical, chemical, or electrical reproducti…"
+      - { id: o5, label: "any other articles, equipment, machines, or materials" }
+    prompt: "Which apply? (one or more)"
+  - id: material_includes_live_recorded
+    type: boolean
+    prompt: "Include “Material includes live or recorded telephone messages when transmitte…”?"
+  - id: you_may_consider_evidence
+    type: boolean
+    prompt: "Include “You may consider evidence of local community standards in deciding wh…”?"
+  - id: depiction_nudity_by_itself
+    type: boolean
+    prompt: "Include “The depiction of nudity, by itself, does not make material harmful. I…”?"
+  - id: depiction_sexual_activity_by
+    type: boolean
+    prompt: "Include “The depiction of sexual activity, by itself, does not make material h…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: if_it_appears_from
+    type: boolean
+    prompt: "Include “If it appears from the nature of the material or the circumstances of…”?"
+  - id: production
+    type: multi
+    options:
+      - { id: o1, label: production }
+      - { id: o2, label: presentation }
+      - { id: o3, label: sale }
+      - { id: o4, label: dissemination }
+      - { id: o5, label: distribution }
+      - { id: o6, label: publicity }
+    prompt: "Which apply? (one or more)"
+  - id: in_deciding_material_nature
+    type: boolean
+    prompt: "Include “In deciding the material’s nature and whether it lacks serious litera…”?"
+  - id: in_deciding_whether_applying
+    type: boolean
+    prompt: "Include “In deciding whether, applying contemporary statewide standards, the m…”?"
+  - id: harmful_material_may_be
+    type: boolean
+    prompt: "Include “Harmful material may be sent or distributed by live or recorded telep…”?"
+  - id: distribute_means_transfer_possession
+    type: boolean
+    prompt: "Include “To distribute means to transfer possession, whether or not the transf…”?"
+  - id: parent_guardian_is_not
+    type: boolean
+    prompt: "Include “A parent or guardian is not guilty of this offense if he or she acted…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) was engaging in…”?"
+  - { id: meet_plural, type: boolean, prompt: "Include the “s” in “meet[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: exhibiting
+      options:
+        - [ exhibiting, { sep: "," } ]
+        - [ sending, { sep: "," } ]
+        - [ distributing, { sep: "," } ]
+        - [ { sep: or }, " offering to exhibit or distribute" ]
+    - " harmful material to a minor "
+    - opt: [ "or to a person the defendant believed was a minor" ]
+      if: person_defendant_believed_was
+    - " "
+    - { opt: [ "in violation of Penal Code section 288.2" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - { note: "Give alternative paragraph 1A for violations of Penal Code section 288.2(a)(1)" }
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: exhibited
+            options:
+              - [ exhibited, { sep: "," } ]
+              - [ sent, { sep: "," } ]
+              - [ "caused to be sent", { sep: "," } ]
+              - [ distributed, { sep: "," } ]
+              - [ { sep: or }, " offered to exhibit or distribute" ]
+          - " harmful material depicting a minor or minors engaging in sexual conduct to another person by any means"
+        end: ";"
+        if: element_1
+      - note: "Give alternative paragraph 1B for violations of Penal Code section 288.2(a)(2)"
+        governs: [ element_1_2 ]
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: exhibited
+            options:
+              - [ exhibited, { sep: "," } ]
+              - [ sent, { sep: "," } ]
+              - [ "caused to be sent", { sep: "," } ]
+              - [ distributed, { sep: "," } ]
+              - [ { sep: or }, " offered to exhibit or distribute" ]
+          - " harmful material to another person by any means"
+        end: ";"
+        if: element_1_2
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew the character of the material"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, should have known, or believed that the other person was a minor"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to arouse, appeal to, or gratify the lust, passions, or sexual desires of "
+          - { pronoun: defendant, forms: [ himself, herself ] }
+          - " or of the other person"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to engage in sexual intercourse, sodomy, or oral copulation with the other person or to have either person touch an intimate body part of the other person"
+        end: "."
+        and: "AND"
+  - - "You must decide whether the material at issue in this case meet"
+    - { opt: [ s ], if: meet_plural }
+    - " the definition of harmful material. Material is "
+    - { em: harmful }
+    - " if, when considered as a whole:"
+  - elements:
+      - n: "1"
+        text: [ "It shows or describes sexual conduct in an obviously offensive way" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "A reasonable person would conclude that it lacks serious literary, artistic, political, or scientific value for minors"
+        end: ";"
+      - n: "3"
+        text:
+          - "An average adult person, applying contemporary statewide standards, would conclude it appeals to prurient interest"
+        end: "."
+        and: "AND"
+  - - "For the purpose of this instruction, an "
+    - { em: "intimate body part" }
+    - " includes the sexual organ, anus, groin, or buttocks of any person, or the breasts of a female."
+  - - "A "
+    - { em: "prurient interest" }
+    - " is a shameful or morbid interest in nudity, sex, or excretion."
+  - - { em: "Material," }
+    - " as used in this instruction, means any "
+    - any: book_magazine_newspaper
+      options:
+        - - "book, magazine, newspaper, video recording, or other printed or written material"
+          - { sep: ";" }
+        - - { sep: or }
+          - " any picture, drawing, photograph, motion picture, or other pictorial representation"
+          - { sep: ";" }
+        - [ { sep: or }, " any statue or other figure", { sep: ";" } ]
+        - - { sep: or }
+          - " any recording, transcription, or mechanical, chemical, or electrical reproduction"
+          - { sep: ";" }
+        - [ { sep: or }, " any other articles, equipment, machines, or materials" ]
+    - ". "
+    - opt:
+        - { em: "Material" }
+        - " includes live or recorded telephone messages when transmitted or distributed as part of a commercial transaction."
+      if: material_includes_live_recorded
+  - - { em: "Applying contemporary statewide standards" }
+    - " means using present-day standards and determining the effect of the material on all those whom it is likely to reach within the state, in other words, its impact on the average person in the statewide community. The "
+    - { em: "average adult person" }
+    - " is a hypothetical person who represents the entire community, including both men and women; religious and nonreligious people; and adults of varying ages, educational and economic levels, races, ethnicities, and points of view. The "
+    - { em: "contemporary statewide standard" }
+    - " means what is acceptable to the statewide community as a whole, not what some person or persons may believe the community ought to accept. The test you must apply is not what you find offensive based on your own personal, social, or moral views. Instead, you must make an objective determination of what would offend the statewide community as a whole."
+  - - opt:
+        - "You may consider evidence of local community standards in deciding what the contemporary statewide standard is. However, you may not use the standard of a local community, by itself, to establish the contemporary statewide standard."
+      if: you_may_consider_evidence
+  - - "The material is not harmful unless a reasonable person would conclude that, taken as a whole, it lacks serious literary, artistic, political, or scientific value for minors. When deciding whether the material is harmful, do not weigh its value against its prurient appeal."
+  - - opt:
+        - "The depiction of nudity, by itself, does not make material harmful. In order for material containing nudity to be harmful, it must depict sexual activity and it must meet the requirements for harmful material listed above."
+      if: depiction_nudity_by_itself
+  - - opt:
+        - "The depiction of sexual activity, by itself, does not make material harmful. In order for material depicting sexual activity to be harmful, it must meet the requirements for harmful material listed above."
+      if: depiction_sexual_activity_by
+  - - "The People must prove that the defendant knew the character of the material but do not need to prove that the defendant knew whether the material met the definition of harmful material."
+  - - "A "
+    - { em: minor }
+    - " is anyone under the age of 18. "
+    - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - "If it appears from the nature of the material or the circumstances of its distribution or showing that it is designed for clearly defined deviant sexual groups, the appeal of the material must be judged based on its intended audience."
+      if: if_it_appears_from
+  - - opt:
+        - "In deciding the material’s nature and whether it lacks serious literary, artistic, political, or scientific value, consider whether the circumstances of its "
+        - any: production
+          options:
+            - [ production, { sep: "," } ]
+            - [ presentation, { sep: "," } ]
+            - [ sale, { sep: "," } ]
+            - [ dissemination, { sep: "," } ]
+            - [ distribution, { sep: "," } ]
+            - [ publicity ]
+        - " indicate that the material was being commercially exploited because of its prurient appeal. You must determine the weight, if any, to give this evidence."
+      if: in_deciding_material_nature
+  - - opt:
+        - "In deciding whether, applying contemporary statewide standards, the material appeals to a prurient interest, you may consider whether similar material is openly shown in the community. You must determine the weight, if any, to give this evidence."
+      if: in_deciding_whether_applying
+  - - opt: [ "Harmful material may be sent or distributed by live or recorded telephone messages." ]
+      if: harmful_material_may_be
+  - - opt:
+        - "To "
+        - { em: distribute }
+        - " means to transfer possession, whether or not the transfer is made for money or anything else of value."
+      if: distribute_means_transfer_possession
+  - { note: "Defense: Parent providing sex education" }
+  - - opt:
+        - "A parent or guardian is not guilty of this offense if he or she acted to promote legitimate sex education. The People must prove beyond a reasonable doubt that the defendant was not providing legitimate sex education. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: parent_guardian_is_not
+  - { note: "Defense: Legitimate scientific or educational purpose" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " engaging in legitimate scientific or educational activities. The People have the burden of proving beyond a reasonable doubt that the defendant was not acting for a legitimate scientific or educational purpose. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty

@@ -319,16 +319,17 @@ class Drafter {
 // ---------------------------------------------------------------------------
 // Block parsing
 
-const EL_RE = /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|[a-h]|[A-H]\d?)\. (.*)$/s;
+const EL_RE = /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|[a-h]|[A-H]\d?)\. (.*)$|^(\(\d+\)) (.*)$/s;
 
 /** Numbering style of a printed element label. */
-function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" {
+function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" | "paren" {
+  if (/^\(\d+\)$/.test(n)) return "paren";
   if (/^[A-H]\d$/.test(n)) return "prefixed";
   return /^[a-h]$/.test(n) ? "alpha" : /^[A-H]$/.test(n) ? "upper" : "number";
 }
 const END_RE = /(\(;\/\.\)|\(\.\/;\)|\(;\/\)|[;.:])$/;
 const CONJ = new Set(["AND", "[AND]", "OR", "[OR]", "BUT"]);
-const ALT_NOTE = /^<Alternative [^<>]*>$/;
+const ALT_NOTE = /^<(?:Give )?Alternative [^<>]*>$/;
 
 /** True when s starts with "[" whose matching "]" is its last character. */
 function wholeBracket(s: string): boolean {
@@ -407,7 +408,7 @@ function draft(rec: ExtractedRecord): Template {
     }
     if (opts.length < 2) return at;
     const labels = opts.map((o, i) =>
-      (o.note ?? `alternative ${i + 1}`).replace(/^Alternative\s*/, ""),
+      (o.note ?? `alternative ${i + 1}`).replace(/^(?:Give )?Alternative\s*/, ""),
     );
     e.continuation = { alt: d.q("choice", labels), options: opts };
     return p;
@@ -416,11 +417,12 @@ function draft(rec: ExtractedRecord): Template {
   function parseElement(text: string, cond?: string, and?: string): Element {
     const m = EL_RE.exec(text);
     if (!m) throw new DraftError("elements", `not an element: ${text.slice(0, 40)}`);
-    let body = m[2]!;
+    const label = m[1] ?? m[3]!;
+    let body = m[2] ?? m[4]!;
     const em = END_RE.exec(body);
     const end = em ? em[1]! : "";
     if (em) body = body.slice(0, -end.length);
-    const e: Element = { n: m[1]!, text: d.inline(body), end };
+    const e: Element = { n: label, text: d.inline(body), end };
     if (and !== undefined) e.and = and;
     if (cond !== undefined) e.if = cond;
     return e;
@@ -489,7 +491,7 @@ function draft(rec: ExtractedRecord): Template {
     }
     if (options.length < 2) return null;
     const labels = options.map((o, i) =>
-      (o.note ?? `alternative ${i + 1}`).replace(/^Alternative\s*/, ""),
+      (o.note ?? `alternative ${i + 1}`).replace(/^(?:Give )?Alternative\s*/, ""),
     );
     const alt = d.q(or ? "multi" : "choice", labels);
     const group: ElementGroup = { alt, options };
@@ -551,7 +553,7 @@ function draft(rec: ExtractedRecord): Template {
         out.push({
           elements: run,
           ...(plain ? { plain: true as const } : {}),
-          ...(style === "alpha" || style === "upper" ? { style } : {}),
+          ...(style === "alpha" || style === "upper" || style === "paren" ? { style } : {}),
           ...(style === "prefixed" ? { prefix: els[0]!.n[0]! } : {}),
         });
       }
@@ -673,6 +675,12 @@ function draft(rec: ExtractedRecord): Template {
         }
         if (CONJ.has(s)) {
           const next = paras[p + 1];
+          // "A; AND B." between unnumbered paragraphs: a literal printed line.
+          if (next && !EL_RE.test(next) && !next.startsWith("[") && !list?.length) {
+            out.push(s);
+            p++;
+            continue;
+          }
           if (!next || !(EL_RE.test(next) || next.startsWith("["))) {
             throw new DraftError("elements", `conjunction not followed by an element`);
           }

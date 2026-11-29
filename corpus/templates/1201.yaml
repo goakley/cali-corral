@@ -1,0 +1,120 @@
+# CALCRIM No. 1201. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1201"
+title: "Kidnapping: Child or Person Incapable of Consent (Pen. Code, § 207(a), (e))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, April 2020, September 2020, October 2021, March 2022, March 2024,* February 2025"
+  body_sha256: "36453a1a0e783d7c3ed30021da7a35c512fcb65ccb0bacd3d55cd96ddc3cf9d0"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: child_person_with_mental
+    type: choice
+    options: [ { id: o1, label: child }, { id: o2, label: "person with a mental impairment" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 207”?"
+  - id: physical_force_fear
+    type: choice
+    options: [ { id: o1, label: "physical force" }, { id: o2, label: fear } ]
+    prompt: "Choose one"
+  - id: mental_impairment_includes_impairment
+    type: boolean
+    prompt: "Include “A mental impairment includes impairment due to intoxication.”?"
+  - id: physical_psychological
+    type: boolean
+    prompt: "Include “physical or psychological”?"
+  - id: thus_in_addition_considering
+    type: boolean
+    prompt: "Include “Thus, in addition to considering the actual distance moved, you may a…”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of kidnapping ___, you must then dec…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with kidnapping a "
+    - choice: child_person_with_mental
+      options: [ [ child ], [ "person with a mental impairment" ] ]
+    - " who was incapable of giving legal consent to the movement "
+    - { opt: [ "in violation of Penal Code section 207" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant used "
+          - { choice: physical_force_fear, options: [ [ "physical force" ], [ fear ] ] }
+          - " to take and carry away an unresisting "
+          - choice: child_person_with_mental
+            options: [ [ child ], [ "person with a mental impairment" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant moved the "
+          - choice: child_person_with_mental
+            options: [ [ child ], [ "person with a mental impairment" ] ]
+          - " a substantial distance"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant moved the "
+          - choice: child_person_with_mental
+            options: [ [ child ], [ "person with a mental impairment" ] ]
+          - ", the defendant had an illegal intent or an illegal purpose"
+        end: ";"
+      - n: "4"
+        text:
+          - { field: "victim.name", hint: "insert name of alleged victim" }
+          - "was a "
+          - choice: child_person_with_mental
+            options: [ [ child ], [ "person with a mental impairment" ] ]
+          - " who was incapable of giving legal consent to the movement"
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant knew or reasonably should have known that "
+          - { field: "victim.name", hint: "insert name of alleged victim" }
+          - " was a "
+          - choice: child_person_with_mental
+            options: [ [ child ], [ "person with a mental impairment" ] ]
+          - " who was incapable of giving legal consent to the movement"
+        end: "."
+        and: "[AND]"
+  - - opt: [ "A ", { em: "mental impairment" }, " includes impairment due to intoxication." ]
+      if: mental_impairment_includes_impairment
+  - - "The amount of force required to move an unresisting "
+    - choice: child_person_with_mental
+      options: [ [ child ], [ "person with a mental impairment" ] ]
+    - " who is incapable of giving legal consent is the amount of physical force sufficient to take and carry that "
+    - { choice: child_person_with_mental, options: [ [ child ], [ person ] ] }
+    - " a substantial distance."
+  - - { em: "Substantial distance" }
+    - " means more than a slight or trivial distance. In deciding whether the distance was substantial, consider all the circumstances relating to the movement. "
+    - opt:
+        - "Thus, in addition to considering the actual distance moved, you may also consider other factors such as whether the movement increased the risk of "
+        - { opt: [ "physical or psychological" ], if: physical_psychological }
+        - " harm, increased the danger of a foreseeable escape attempt, gave the attacker a greater opportunity to commit additional crimes, or decreased the likelihood of detection."
+      if: thus_in_addition_considering
+  - - "A person is "
+    - { em: "incapable of giving legal consent" }
+    - " if he or she is unable to understand the act, its nature, and possible consequences."
+  - { note: "Sentencing factor for child under 14 years old (Pen. Code, § 208(b))." }
+  - - opt:
+        - "If you find the defendant guilty of kidnapping "
+        - { field: "victim.name", hint: "insert name of alleged victim" }
+        - ", you must then decide whether "
+        - { field: "victim.name", hint: "insert name of alleged victim" }
+        - "was under 14 years old at the time of the kidnapping."
+      if: if_you_find_defendant
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+people: { victim: { label: "Victim", uses: [ name ] } }

@@ -1,0 +1,114 @@
+# CALCRIM No. 1251. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1251"
+title: "Child Abduction: By Depriving Right to Custody or Visitation (Pen. Code, §§ 277, 278.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "9c0a41a3eb28c115417168ae63c6c1d5d6c1b210a93b663a43d8ce8e3fb1c982"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: custody
+    type: multi
+    options: [ { id: o1, label: custody }, { id: o2, label: visitation } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 278.5”?"
+  - id: took
+    type: multi
+    options:
+      - { id: o1, label: took }
+      - { id: o2, label: "enticed away" }
+      - { id: o3, label: kept }
+      - { id: o4, label: withheld }
+      - { id: o5, label: concealed }
+    prompt: "Which apply? (one or more)"
+  - id: his_her_its
+    type: choice
+    options: [ { id: o1, label: "his/her" }, { id: o2, label: its } ]
+    prompt: "Choose one"
+  - id: deprived_lawful_custodian
+    type: multi
+    options:
+      - { id: o1, label: "deprived a lawful custodian of (his/her/its) right to custody" }
+      - { id: o2, label: "deprived a person of a lawful right to visitation" }
+    prompt: "Which apply? (one or more)"
+  - id: public_agency_has_right
+    type: boolean
+    prompt: "Include “A public agency has the right to custody if it has been given protect…”?"
+  - id: entice_away_means_lure
+    type: boolean
+    prompt: "Include “To entice away means to lure away by creating hope or desire.”?"
+  - id: defendant_can_be_guilty
+    type: boolean
+    prompt: "Include “The defendant can be guilty of child abduction whether or not the chi…”?"
+  - id: visitation_means_time_ordered
+    type: boolean
+    prompt: "Include “Visitation means the time ordered by a court granting someone access…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with depriving someone else of the right to "
+    - { any: custody, options: [ [ custody ], [ { sep: or }, " visitation" ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 278.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: took
+            options:
+              - [ took, { sep: "," } ]
+              - [ { sep: or }, " enticed away", { sep: "," } ]
+              - [ { sep: or }, " kept", { sep: "," } ]
+              - [ { sep: or }, " withheld", { sep: "," } ]
+              - [ { sep: or }, " concealed" ]
+          - " a child"
+        end: ";"
+      - { n: "2", text: [ "The child was under the age of 18" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " maliciously "
+          - any: deprived_lawful_custodian
+            options:
+              - - "deprived a lawful custodian of "
+                - choice: his_her_its
+                  options: [ [ { pronoun: defendant, forms: [ his, her ], bare: true } ], [ its ] ]
+                - " right to custody"
+              - [ { sep: or }, " deprived a person of a lawful right to visitation" ]
+        end: "."
+        and: "AND"
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to disturb, defraud, annoy, or injure someone else."
+  - - "A "
+    - { em: "lawful custodian" }
+    - " is a person, guardian, or public agency that has a right to custody of the child. The "
+    - { em: "right to custody" }
+    - " means the right to physical care, custody, and control of the child according to the law or because of a court order. "
+    - opt:
+        - "A public agency has the right to custody if it has been given protective custody or jurisdiction of the care, custody, control, or conduct of the child by statute or court order."
+      if: public_agency_has_right
+  - - opt: [ "To ", { em: "entice away" }, " means to lure away by creating hope or desire." ]
+      if: entice_away_means_lure
+  - - opt:
+        - "The defendant can be guilty of child abduction whether or not the child resisted or objected, and even if the child consented to go with the defendant."
+      if: defendant_can_be_guilty
+  - - opt:
+        - { em: "Visitation" }
+        - " means the time ordered by a court granting someone access to the child."
+      if: visitation_means_time_ordered
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

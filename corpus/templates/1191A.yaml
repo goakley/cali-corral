@@ -1,0 +1,83 @@
+# CALCRIM No. 1191A. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1191A"
+title: "Evidence of Uncharged Sex Offense"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, February 2013, February 2014, March 2017, September 2019, September 2024,* February 2026"
+  body_sha256: aee9b62fe6591ecb490cbc71103405fdf4efcd3a06d5c6fa0872948f4821edfc
+review: "machine-checked"
+questions:
+  - { id: may_have, type: boolean, prompt: "Include “may have”?" }
+  - { id: did_commit, type: boolean, prompt: "Include “and did commit”?" }
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: charge
+    type: multi
+    options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
+    prompt: "Which apply? (one or more)"
+  - id: except_for_limited_purpose
+    type: boolean
+    prompt: "Include “except for the limited purpose of ___”?"
+  - id: do_not_consider_this
+    type: boolean
+    prompt: "Include “Do not consider this evidence for any other purpose [except for the l…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+body:
+  - - "The People presented evidence that the defendant "
+    - { opt: [ "may have" ], if: may_have }
+    - " committed the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " of "
+    - { note: "insert description of offense[s]" }
+    - " "
+    - { field: "text.f1" }
+    - " that "
+    - { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }
+    - " not charged in this case. "
+    - { when: [ "!crime_plural", crime_plural ], options: [ "This", "These" ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - " "
+    - { when: [ "!crime_plural", crime_plural ], options: [ is, are ] }
+    - " defined for you in these instructions."
+  - - "You may consider this evidence only if the People have proved by a preponderance of the evidence that the defendant in fact committed the uncharged offense"
+    - { opt: [ s ], if: offense_plural }
+    - ". Proof by a preponderance of the evidence is a different burden of proof from proof beyond a reasonable doubt. A fact is proved by a preponderance of the evidence if you conclude that it is more likely than not that the fact is true."
+  - - "If the People have not met this burden of proof, you must disregard this evidence entirely."
+  - - "If you decide that the defendant committed the uncharged offense"
+    - { opt: [ s ], if: offense_plural }
+    - ", you may, but are not required to, conclude from that evidence that the defendant was disposed or inclined to commit sexual offenses, and based on that decision, also conclude that the defendant was likely to commit "
+    - { opt: [ "and did commit" ], if: did_commit }
+    - " "
+    - { note: "insert charged sex offense[s]" }
+    - " "
+    - { field: "text.f2" }
+    - ", as charged here. If you conclude that the defendant committed the uncharged offense"
+    - { opt: [ s ], if: offense_plural }
+    - ", that conclusion is only one factor to consider along with all the other evidence. It is not sufficient by itself to prove that the defendant is guilty of "
+    - { note: "insert charged sex offense[s]" }
+    - " "
+    - { field: "text.f3" }
+    - ". The People must still prove "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " "
+    - { field: "text.f4" }
+    - " "
+    - { any: charge, options: [ [ charge ], [ { sep: and }, " allegation" ] ] }
+    - " beyond a reasonable doubt."
+  - - opt:
+        - "Do not consider this evidence for any other purpose "
+        - opt:
+            - "except for the limited purpose of "
+            - { note: "insert other permitted purpose, e.g., determining the defendant’s credibility" }
+            - " "
+            - { field: "text.f5" }
+          if: except_for_limited_purpose
+        - "."
+      if: do_not_consider_this

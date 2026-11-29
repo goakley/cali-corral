@@ -1,0 +1,176 @@
+# CALCRIM No. 1121. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1121"
+title: "Annoying or Molesting a Child in a Dwelling (Pen. Code, § 647.6(a)–(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016"
+  body_sha256: "148bfdaac781d4215f51797ef5ceb3a13e561a83201f54328e797a40d8148071"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 647.6(b)”?"
+  - id: dwelling_house_part_building
+    type: choice
+    options:
+      - { id: o1, label: "dwelling house" }
+      - { id: o2, label: "part of a building" }
+      - { id: o3, label: "trailer coach" }
+    prompt: "Choose one"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that the child actually be irritated or disturbed.”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: it_is_also_not
+    type: boolean
+    prompt: "Include “It is [also] not necessary that the child actually be touched.”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the child may have consented to the act.”?"
+  - id: house_part_building_trailer
+    type: boolean
+    prompt: "Include “A (house/part of a building/trailer coach) is inhabited if someone us…”?"
+  - id: house_part_building_trailer_2
+    type: boolean
+    prompt: "Include “A (house/part of a building/trailer coach) is inhabited if someone us…”?"
+  - id: house_part_building_trailer_3
+    type: boolean
+    prompt: "Include “A (house/part of a building/trailer coach) is not inhabited if the fo…”?"
+  - id: structure_garage_office
+    type: choice
+    options:
+      - { id: o1, label: structure }
+      - { id: o2, label: garage }
+      - { id: o3, label: office }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: house_includes_any_structure
+    type: boolean
+    prompt: "Include “A house includes any (structure/garage/office/___) that is attached t…”?"
+  - id: trailer_coach_is_vehicle
+    type: boolean
+    prompt: "Include “A trailer coach is a vehicle without its own mode of power, designed…”?"
+  - id: trailer_coach_is_also
+    type: boolean
+    prompt: "Give the paragraph beginning “A trailer coach is [also] a park trailer that is intended f…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with annoying or molesting a child in an inhabited dwelling "
+    - opt: [ "in violation of Penal Code section 647.6", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant entered an inhabited "
+          - choice: dwelling_house_part_building
+            options: [ [ "dwelling house" ], [ "part of a building" ], [ "trailer coach" ] ]
+          - " without consent"
+        end: ";"
+      - n: "2"
+        text:
+          - "After entering the "
+          - choice: dwelling_house_part_building
+            options: [ [ house ], [ building ], [ "trailer coach" ] ]
+          - ", the defendant engaged in conduct directed at a child"
+        end: ";"
+      - n: "3"
+        text:
+          - "A normal person, without hesitation, would have been disturbed, irritated, offended, or injured by the defendant’s conduct"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant’s conduct was motivated by an unnatural or abnormal sexual interest in the child"
+        end: ";"
+      - n: "5"
+        text: [ "The child was under the age of 18 years at the time of the conduct" ]
+        end: "."
+        and: "AND"
+  - - opt: [ "It is not necessary that the child actually be irritated or disturbed." ]
+      if: it_is_not_necessary
+    - " "
+    - opt:
+        - "It is "
+        - { opt: [ also ], if: also }
+        - " not necessary that the child actually be touched."
+      if: it_is_also_not
+  - - opt: [ "It is not a defense that the child may have consented to the act." ]
+      if: it_is_not_defense
+  - - opt:
+        - "A "
+        - choice: dwelling_house_part_building
+          options: [ [ house ], [ "part of a building" ], [ "trailer coach" ] ]
+        - " is "
+        - { em: inhabited }
+        - " if someone uses it as a dwelling, whether or not someone is inside at the time of the alleged conduct."
+      if: house_part_building_trailer
+  - - opt:
+        - "A "
+        - choice: dwelling_house_part_building
+          options: [ [ house ], [ "part of a building" ], [ "trailer coach" ] ]
+        - " is "
+        - { em: inhabited }
+        - " if someone used it as a dwelling and left only because a natural or other disaster caused him or her to leave."
+      if: house_part_building_trailer_2
+  - - opt:
+        - "A "
+        - choice: dwelling_house_part_building
+          options: [ [ house ], [ "part of a building" ], [ "trailer coach" ] ]
+        - " is not "
+        - { em: inhabited }
+        - " if the former residents have moved out and do not intend to return, even if some personal property remains inside."
+      if: house_part_building_trailer_3
+  - - opt:
+        - "A "
+        - { em: house }
+        - " includes any "
+        - choice: structure_garage_office
+          options:
+            - [ structure ]
+            - [ garage ]
+            - [ office ]
+            - [ { field: "text.other_description", hint: "insert other description" } ]
+        - " that is attached to the house and functionally connected with it."
+      if: house_includes_any_structure
+  - - opt:
+        - "A "
+        - { em: "trailer coach" }
+        - " is a vehicle without its own mode of power, designed to be pulled by a motor vehicle. It is made for human habitation or human occupancy and for carrying property."
+      if: trailer_coach_is_vehicle
+  - opt:
+      - - "A "
+        - { em: "trailer coach" }
+        - " is "
+        - { opt: [ also ], if: also }
+        - " a park trailer that is intended for human habitation for recreational or seasonal use only and"
+      - elements:
+          - { n: "(1)", text: [ "has a floor area of no more than 400 square feet" ], end: ";" }
+          - { n: "(2)", text: [ "is not more than 14 feet wide" ], end: ";" }
+          - { n: "(3)", text: [ "is built on a single chassis" ], end: ";" }
+          - n: "(4)"
+            text: [ "may be transported on public highways only with a permit" ]
+            end: "."
+            and: "AND"
+        style: paren
+    if: trailer_coach_is_also
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - { note: "Defense: Good Faith Belief Over 18" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the child was at least 18 years of age. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe the child was at least 18 years of age. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty

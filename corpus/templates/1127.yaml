@@ -1,0 +1,73 @@
+# CALCRIM No. 1127. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1127"
+title: "Engaging in Sexual Intercourse or Sodomy With Child 10 Years of Age or Younger (Pen. Code, § 288.7(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised February 2013, September 2017"
+  body_sha256: "941a20d7e0a1138ca814881525c349ba524c7e029490543d862764283dc271de"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: sexual_intercourse
+    type: multi
+    options: [ { id: o1, label: "sexual intercourse" }, { id: o2, label: sodomy } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 288.7(a)”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+  - id: sexual_intercourse_means_any
+    type: boolean
+    prompt: "Include “Sexual intercourse means any penetration, no matter how slight, of th…”?"
+  - id: sodomy_is_any_penetration
+    type: boolean
+    prompt: "Include “Sodomy is any penetration, no matter how slight, of the anus of one p…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with engaging in "
+    - { any: sexual_intercourse, options: [ [ "sexual intercourse" ], [ { sep: or }, " sodomy" ] ] }
+    - " with a child 10 years of age or younger "
+    - opt: [ "in violation of Penal Code section 288.7", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant engaged in an act of "
+          - { any: sexual_intercourse, options: [ [ "sexual intercourse" ], [ { sep: or }, " sodomy" ] ] }
+          - " with "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+          - " was 10 years of age or younger"
+        end: ";"
+      - n: "3"
+        text: [ "At the time of the act, the defendant was at least 18 years old" ]
+        end: "."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - { em: "Sexual intercourse" }
+        - " means any penetration, no matter how slight, of the vagina or genitalia by the penis. "
+        - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+      if: sexual_intercourse_means_any
+  - - opt:
+        - { em: "Sodomy" }
+        - " is any penetration, no matter how slight, of the anus of one person by the penis of another person. "
+        - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+      if: sodomy_is_any_penetration
+people: { complaining_witness: { label: "Complaining witness", uses: [ name ] } }

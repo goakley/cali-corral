@@ -488,7 +488,7 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
       if ("choice" in x && x.choice !== undefined && !rename.has(x.choice)) {
         const key = x.options.map(plainText).join("/");
         // Punctuation choices ("(./,)") depend on their neighbors: never merged.
-        const punct = x.options.some((o) => !/\p{L}/u.test(plainText(o)));
+        const punct = x.options.some((o) => !/[\p{L}\p{N}]/u.test(plainText(o)));
         if (key.toLowerCase() !== "a/an" && !punct) {
           const prev = seenChoice.get(key);
           if (prev && prev !== x.choice) {

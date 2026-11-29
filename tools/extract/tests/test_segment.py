@@ -68,3 +68,12 @@ def test_dedented_lowercase_line_after_punctuation_starts_a_paragraph():
     lines = [line(1, 600, "x" * 59 + ",", x0=106, x1=445), line(2, 64, "then you must find", x0=60)]
     paras = paragraphs(lines, {1: 60.0, 2: 60.0})
     assert len(paras) == 2
+
+
+def test_paragraph_continues_while_a_note_is_open():
+    lines = [
+        line(1, 100, "simulated (sexual intercourse/______ <insert other conduct, Pen. Code,"),
+        line(1, 125, "§ 311.4(d)(1)>). An act is simulated…"),
+    ]
+    paras = paragraphs(lines, {1: 60.0})
+    assert len(paras) == 1

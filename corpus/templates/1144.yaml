@@ -1,0 +1,265 @@
+# CALCRIM No. 1144. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1144"
+title: "Using a Minor to Perform Prohibited Acts (Pen. Code, § 311.4(b), (c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New April 2010; Revised October 2025"
+  body_sha256: bb7360fc6fafc69c38d69dab1c52f12638f8775f8b7c1a26f82b3b35e5e342a5
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The bracket that opens before element 6 (“[AND” / “6. The defendant knew…”) never closes; treated as closing at the end of element 6, like the bracket around element 7."
+    evidence: "calcrim-2026, CALCRIM 1144"
+    status: proposed
+  - id: e2
+    kind: punctuation
+    note: "Element 5 is printed with “;” although it ends the list when the optional elements 6 and 7 are not given. Rule 3 ends the last element with “.”."
+    evidence: "calcrim-2026, CALCRIM 1144"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: promoted
+    type: multi
+    options:
+      - { id: o1, label: promoted }
+      - { id: o2, label: employed }
+      - { id: o3, label: used }
+      - { id: o4, label: persuaded }
+      - { id: o5, label: induced }
+      - { id: o6, label: coerced }
+    prompt: "Which apply? (one or more)"
+  - id: minor_age
+    type: choice
+    options: [ { id: o1, label: "18" }, { id: o2, label: "14" } ]
+    prompt: "Age threshold for the minor (under 18 or under 14)"
+  - id: promoting
+    type: multi
+    options:
+      - { id: o1, label: promoting }
+      - { id: o2, label: employing }
+      - { id: o3, label: using }
+      - { id: o4, label: persuading }
+      - { id: o5, label: inducing }
+      - { id: o6, label: coercing }
+    prompt: "Which apply? (one or more)"
+  - id: parent
+    type: multi
+    options: [ { id: o1, label: parent }, { id: o2, label: guardian } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "A: defendant promoted, employed, etc." }
+      - { id: o2, label: "B: defendant was parent or guardian" }
+    prompt: "Which alternative for element 1?"
+  - { id: incorporating, type: boolean, prompt: "Include “or incorporating”?" }
+  - { id: with_other_persons, type: boolean, prompt: "Include “, or with other persons”?" }
+  - { id: with_animals, type: boolean, prompt: "Include “, or with animals”?" }
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The defendant knew[, or reasonably should have kn…”)?"
+  - id: reasonably_should_have_known
+    type: boolean
+    prompt: "Include “, or reasonably should have known, based on facts of which (he/she) w…”?"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“When the defendant acted, (he/she) intended that…”)?"
+  - { id: as_used_here, type: boolean, prompt: "Include “As used here,”?" }
+  - id: m_m
+    type: choice
+    options: [ { id: o1, label: "M" }, { id: o2, label: m } ]
+    prompt: "Choose one"
+  - id: in_which_all
+    type: multi
+    options:
+      - id: o1
+        label: "in which all of the persons depicted under the age of 18 are legally emancipated"
+      - { id: o2, label: "that only depicts lawful conduct between spouses" }
+    prompt: "Which apply? (one or more)"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction matter does not include material…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: sexual_intercourse
+    type: multi
+    options:
+      - { id: o1, label: "sexual intercourse" }
+      - { id: o2, label: "oral copulation" }
+      - { id: o3, label: "anal intercourse" }
+      - { id: o4, label: "anal oral copulation" }
+      - { id: o5, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: use_for_commercial_purposes
+    type: boolean
+    prompt: "Include “Use for commercial purposes includes intending to trade the matter de…”?"
+  - id: person_accused_committing_this
+    type: boolean
+    prompt: "Include “A person accused of committing this crime can be an individual, partn…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) was engaging in…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with using a minor to perform prohibited acts "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative A: defendant promoted, employed, etc."
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - any: promoted
+                    options:
+                      - [ promoted ]
+                      - [ { sep: or }, " employed" ]
+                      - [ { sep: or }, " used" ]
+                      - [ { sep: or }, " persuaded" ]
+                      - [ { sep: or }, " induced" ]
+                      - [ { sep: or }, " coerced" ]
+                  - " a minor who was under "
+                  - { choice: minor_age, options: [ [ "18" ], [ "14" ] ] }
+                  - " years old at the time to pose or model or assist others to pose or model, alone or with others"
+                end: ";"
+              - n: "2"
+                text:
+                  - "The defendant knew that "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " "
+                  - { agree: defendant, sg: was, pl: were }
+                  - " "
+                  - any: promoting
+                    options:
+                      - [ promoting ]
+                      - [ { sep: or }, " employing" ]
+                      - [ { sep: or }, " using" ]
+                      - [ { sep: or }, " persuading" ]
+                      - [ { sep: or }, " inducing" ]
+                      - [ { sep: or }, " coercing" ]
+                  - " a minor of that age to pose or model or assist others to pose or model"
+                end: ";"
+          - note: "Alternative B: defendant was parent or guardian"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant was the "
+                  - { any: parent, options: [ [ parent ], [ { sep: or }, " guardian" ] ] }
+                  - " in control of a minor who was under "
+                  - { choice: minor_age, options: [ [ "18" ], [ "14" ] ] }
+                  - " years old at the time and the defendant permitted that minor to pose or model or assist others to pose or model, alone or with others"
+                end: ";"
+              - n: "2"
+                text:
+                  - "At the time the defendant gave permission to the minor, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " knew that the minor would pose or model or assist others to pose or model, alone or with others"
+                end: ";"
+      - n: "3"
+        text:
+          - "The purpose of the posing or modeling was to prepare matter containing "
+          - { opt: [ "or incorporating" ], if: incorporating }
+          - " sexual conduct"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant was aware that the purpose of the minor’s posing or modeling was to prepare matter containing "
+          - { opt: [ "or incorporating" ], if: incorporating }
+          - " sexual conduct"
+        end: ";"
+      - n: "5"
+        text:
+          - "The minor participated in the sexual conduct alone"
+          - { opt: [ ", or with other persons" ], if: with_other_persons }
+          - { opt: [ ", or with animals" ], if: with_animals }
+          - { erratum: e2 }
+        end: ";"
+      - n: "6"
+        text:
+          - "The defendant knew"
+          - opt:
+              - ", or reasonably should have known, based on facts of which "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: was, pl: were }
+              - " aware,"
+            if: reasonably_should_have_known
+          - " that the minor was under "
+          - { choice: minor_age, options: [ [ "18" ], [ "14" ] ] }
+          - " years of age"
+        end: "(;/.)"
+        and: "AND"
+        if: element_6
+        unclosed: e1
+      - { note: "Give only for Pen. Code, § 311.4(b) offense.", governs: [ element_7 ] }
+      - n: "7"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended that the matter would be used for commercial purposes"
+        end: "."
+        and: "AND"
+        if: element_7
+  - - { opt: [ "As used here, " ], if: as_used_here }
+    - { choice: m_m, options: [ [ { em: "M" } ], [ { em: m } ] ] }
+    - { em: atter }
+    - " means any representation of information, data, or image, including any "
+    - field: "text.type_material_described_in"
+      hint: "insert type of material described in Pen. Code, § 311.4."
+    - " "
+    - opt:
+        - "For the purpose of this instruction "
+        - { em: matter }
+        - " does not include material "
+        - any: in_which_all
+          options:
+            - [ "in which all of the persons depicted under the age of 18 are legally emancipated" ]
+            - [ { sep: or }, " that only depicts lawful conduct between spouses" ]
+        - "."
+      if: for_purpose_this_instruction
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - { em: "Sexual conduct" }
+    - " means actual or simulated "
+    - any: sexual_intercourse
+      options:
+        - [ "sexual intercourse" ]
+        - [ { sep: or }, " oral copulation", { sep: "," } ]
+        - [ { sep: or }, " anal intercourse", { sep: "," } ]
+        - [ { sep: or }, " anal oral copulation", { sep: "," } ]
+        - - { sep: or }
+          - " "
+          - field: "text.other_sexual_conduct_as"
+            hint: "insert other sexual conduct as defined in Pen. Code, § 311.4(d)(1)"
+    - ". An act is simulated when it gives the appearance of being sexual conduct."
+  - - opt:
+        - { em: "Use for commercial purposes" }
+        - " includes intending to trade the matter depicting sexual conduct for a commercial purpose at some point in the future. A commercial purpose does not have to include financial gain."
+      if: use_for_commercial_purposes
+  - - opt:
+        - "A "
+        - { em: person }
+        - " accused of committing this crime can be an individual, partnership, firm, association, corporation, limited liability company, or other legal entity."
+      if: person_accused_committing_this
+  - { note: "Defense: Legitimate scientific or educational purpose" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " engaging in legitimate medical, scientific, or educational activities. The People have the burden of proving beyond a reasonable doubt that the defendant was not acting for a legitimate medical, scientific, or educational purpose. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty

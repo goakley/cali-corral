@@ -1,0 +1,53 @@
+# CALCRIM No. 1123. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1123"
+title: "Aggravated Sexual Assault of Child Under 14 Years (Pen. Code, § 269(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, March 2022"
+  body_sha256: "28b8b1718a30c297be576ad77d65a52d2a9b0a841a805df3861078abeb97fda5"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 269(a)”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with aggravated sexual assault of a child who was under the age of 14 years and at least seven years younger than the defendant "
+    - opt: [ "in violation of Penal Code section 269", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant committed "
+          - field: "text.sex_offense_specified_in"
+            hint: "insert sex offense specified in Pen. Code, § 269(a)(1)–(5)"
+          - " on another person"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, the other person was under the age of 14 years and was at least seven years younger than the defendant"
+        end: "."
+        and: "AND"
+  - - "To decide whether the defendant committed "
+    - field: "text.sex_offense_specified_in"
+      hint: "insert sex offense specified in Pen. Code, § 269(a)(1)–(5)"
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on that crime."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

@@ -1,0 +1,100 @@
+# CALCRIM No. 1240. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1240"
+title: "Felony False Imprisonment (Pen. Code, §§ 236, 237)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2025"
+  body_sha256: "07a36d07f427c2df1a32573879979b9a9434ab93c8cf0ba5cfec540183e6b9f6"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code sections 236 and 237(a)”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: restrained
+    type: multi
+    options:
+      - { id: o1, label: restrained }
+      - { id: o2, label: confined }
+      - { id: o3, label: detained }
+    prompt: "Which apply? (one or more)"
+  - id: caused_that_person_be
+    type: boolean
+    prompt: "Include “or caused that person to be (restrained[,]/[or] confined[,]/[or] deta…”?"
+  - id: violence
+    type: multi
+    options:
+      - { id: o1, label: violence }
+      - { id: o2, label: menace }
+      - { id: o3, label: fraud }
+      - { id: o4, label: deceit }
+    prompt: "Which apply? (one or more)"
+  - id: including_use_deadly_weapon
+    type: boolean
+    prompt: "Include “, including use of a deadly weapon”?"
+  - id: act_is_done_against
+    type: boolean
+    prompt: "Include “An act is done against a person’s will if that person does not consen…”?"
+  - id: false_imprisonment_does_not
+    type: boolean
+    prompt: "Include “False imprisonment does not require that the person restrained be con…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with false imprisonment by violence, menace, fraud, or deceit "
+    - opt: [ "in violation of Penal Code sections 236 and 237", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intentionally "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " "
+          - any: restrained
+            options:
+              - [ restrained, { sep: "," } ]
+              - [ { sep: or }, " confined", { sep: "," } ]
+              - [ { sep: or }, " detained" ]
+          - " someone "
+          - opt:
+              - "or caused that person to be "
+              - any: restrained
+                options:
+                  - [ restrained, { sep: "," } ]
+                  - [ { sep: or }, " confined", { sep: "," } ]
+                  - [ { sep: or }, " detained" ]
+            if: caused_that_person_be
+          - " by "
+          - any: violence
+            options:
+              - [ violence, { sep: "," } ]
+              - [ { sep: or }, " menace" ]
+              - [ { sep: or }, " fraud", { sep: "," } ]
+              - [ { sep: or }, " deceit" ]
+        end: ";"
+      - n: "2"
+        text: [ "The defendant made the other person stay or go somewhere against that person’s will" ]
+        end: "."
+        and: "AND"
+  - - { em: "Violence" }
+    - " means using physical force that is greater than the force reasonably necessary to restrain someone."
+  - - { em: "Menace" }
+    - " means a verbal or physical threat of harm"
+    - { opt: [ ", including use of a deadly weapon" ], if: including_use_deadly_weapon }
+    - ". The threat of harm may be express or implied."
+  - - opt:
+        - "An act is done "
+        - { em: "against a person’s will" }
+        - " if that person does not consent to the act. In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: act_is_done_against
+  - - opt:
+        - "False imprisonment does not require that the person restrained be confined in jail or prison."
+      if: false_imprisonment_does_not

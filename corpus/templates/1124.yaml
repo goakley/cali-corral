@@ -1,0 +1,132 @@
+# CALCRIM No. 1124. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1124"
+title: "Contacting Minor With Intent to Commit Certain Felonies (Pen. Code, § 288.3(a))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised March 2017, September 2020, October 2026*"
+  body_sha256: "788060494ca23104009ae681c25a5c16267923bda724bf5dd9ef3648cdeecd16"
+review: "machine-checked"
+questions:
+  - id: minor_knowledge
+    type: multi
+    prompt: "Element 3: what did the defendant know or believe? (one or more)"
+    options:
+      - { id: knew, label: "knew or reasonably should have known that the person was a minor" }
+      - { id: believed, label: "believed that the person was a minor" }
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: contacting
+    type: multi
+    options: [ { id: o1, label: contacting }, { id: o2, label: "attempting to contact" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 288.3(a)”?"
+  - id: contacted_communicated_with
+    type: multi
+    options:
+      - { id: o1, label: "contacted or communicated with" }
+      - { id: o2, label: "attempted to contact or communicate with" }
+    prompt: "Which apply? (one or more)"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - { id: device_system, type: boolean, prompt: "Include “device or system”?" }
+  - id: agent_agency
+    type: multi
+    options:
+      - { id: o1, label: "an agent or agency" }
+      - { id: o2, label: "any print medium" }
+      - { id: o3, label: "any postal service" }
+      - { id: o4, label: "a common carrier" }
+      - { id: o5, label: "communication common carrier" }
+      - { id: o6, label: "any electronic communications system" }
+      - { id: o7, label: "any telecommunications" }
+      - { id: o8, label: wire }
+      - { id: o9, label: computer }
+      - { id: o10, label: "radio communications [device or system]" }
+    prompt: "Which apply? (one or more)"
+  - id: that_contact_communication_may
+    type: boolean
+    prompt: "Include “That contact or communication may take place personally or by using (…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: contacting, options: [ [ contacting ], [ { sep: or }, " attempting to contact" ] ] }
+    - " a minor with the intent to commit "
+    - field: "text.enumerated_offense_from_statute"
+      hint: "insert enumerated offense from statute"
+    - " "
+    - opt: [ "in violation of Penal Code section 288.3", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: contacted_communicated_with
+            options:
+              - [ "contacted or communicated with" ]
+              - [ { sep: or }, " attempted to contact or communicate with" ]
+          - " a minor"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit "
+          - field: "text.enumerated_offense_from_statute"
+            hint: "insert enumerated offense from statute"
+          - " involving that minor"
+        end: ";"
+      - n: "3"
+        and: "AND"
+        text: ""
+        end: ""
+        paras:
+          alts: minor_knowledge
+          or: "[OR]"
+          options:
+            - { text: "The defendant knew or reasonably should have known that the person was a minor", end: "(;/.)" }
+            - { text: "The defendant believed that the person was a minor", end: "." }
+  - [ "A ", { em: minor }, " is a person under the age of 18." ]
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - { em: "Contacting or communicating" }
+    - " with a minor includes direct and indirect contact or communication. "
+    - opt:
+        - "That contact or communication may take place personally or by using "
+        - any: agent_agency
+          options:
+            - [ "an agent or agency" ]
+            - [ { sep: or }, " any print medium" ]
+            - [ { sep: or }, " any postal service" ]
+            - [ { sep: or }, " a common carrier" ]
+            - [ { sep: or }, " communication common carrier" ]
+            - [ { sep: or }, " any electronic communications system" ]
+            - [ { sep: or }, " any telecommunications" ]
+            - [ { sep: or }, " wire" ]
+            - [ { sep: or }, " computer" ]
+            - [ { sep: or }, " radio communications ", { opt: [ "device or system" ], if: device_system } ]
+        - "."
+      if: that_contact_communication_may
+  - - "To decide whether the defendant intended to commit "
+    - field: "text.specify_sex_offense_s"
+      hint: "specify sex offense[s] listed in Pen. Code, § 288.3(a)"
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."

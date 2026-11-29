@@ -1,0 +1,127 @@
+# CALCRIM No. 1150. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1150"
+title: "Pimping (Pen. Code, § 266h)"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2011, October 2026*"
+  body_sha256: "197393d47ea5276f18f8bf1470b12919ffde6a245e927a81bc17f7af2d4af964"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 266h”?"
+  - id: money_proceeds
+    type: choice
+    options: [ { id: o1, label: money }, { id: o2, label: proceeds } ]
+    prompt: "Choose one"
+  - id: loaned_advanced_charged_against
+    type: choice
+    options:
+      - { id: o1, label: "loaned to" }
+      - { id: o2, label: "advanced to" }
+      - { id: o3, label: "charged against" }
+    prompt: "Choose one"
+  - id: kept_managed_was_prostitute
+    type: choice
+    options:
+      - { id: o1, label: kept }
+      - { id: o2, label: managed }
+      - { id: o3, label: "was a prostitute at" }
+    prompt: "Choose one"
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—money earned by prostitute supported defendant" }
+      - { id: o2, label: "2B—money loaned by house manager supported defendant" }
+      - { id: o3, label: "2C—defendant asked for payment" }
+    prompt: "Which alternative for element 2?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“___ was a minor (over the age of 16 years/under t…”)?"
+  - id: over_age_16_years
+    type: choice
+    options:
+      - { id: o1, label: "over the age of 16 years" }
+      - { id: o2, label: "under the age of 16 years" }
+    prompt: "Choose one"
+  - { id: other_compensation, type: boolean, prompt: "Include “or other compensation”?" }
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with pimping "
+    - { opt: [ "in violation of Penal Code section 266h" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of pimping, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant knew that "
+          - { field: "text.name", hint: "insert name" }
+          - " was a prostitute"
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—money earned by prostitute supported defendant"
+            elements:
+              - n: "2"
+                text:
+                  - "The "
+                  - { choice: money_proceeds, options: [ [ money ], [ proceeds ] ] }
+                  - " that "
+                  - { field: "text.name", hint: "insert name" }
+                  - " earned as a prostitute supported defendant, in whole or in part"
+                end: "(;/.)"
+          - note: "Alternative 2B—money loaned by house manager supported defendant"
+            elements:
+              - n: "2"
+                text:
+                  - "Money that was "
+                  - choice: loaned_advanced_charged_against
+                    options: [ [ "loaned to" ], [ "advanced to" ], [ "charged against" ] ]
+                  - " "
+                  - { field: "text.name", hint: "insert name" }
+                  - " by a person who "
+                  - choice: kept_managed_was_prostitute
+                    options: [ [ kept ], [ managed ], [ "was a prostitute at" ] ]
+                  - " the house or other place where the prostitution occurred, supported the defendant in whole or in part"
+                end: "(;/.)"
+          - note: "Alternative 2C—defendant asked for payment"
+            elements:
+              - n: "2"
+                text:
+                  - "The defendant asked for payment or received payment for soliciting prostitution customers for "
+                  - { field: "text.name", hint: "insert name" }
+                  - " "
+                end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when defendant charged with pimping a minor."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - { field: "text.name", hint: "insert name" }
+          - " was a minor "
+          - choice: over_age_16_years
+            options: [ [ "over the age of 16 years" ], [ "under the age of 16 years" ] ]
+          - " when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " engaged in the prostitution"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "A "
+    - { em: prostitute }
+    - " is a person who engages in sexual intercourse or any lewd act with another person in exchange for money "
+    - { opt: [ "or other compensation" ], if: other_compensation }
+    - ". A "
+    - { em: "lewd act" }
+    - " means physical contact of the genitals, buttocks, or female breast of either the prostitute or customer with some part of the other person’s body for the purpose of sexual arousal or gratification."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

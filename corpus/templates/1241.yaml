@@ -1,0 +1,83 @@
+# CALCRIM No. 1241. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1241"
+title: "False Imprisonment: Hostage (Pen. Code, §§ 210.5, 236)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "47d76cad85e895b1d87f400abfe8a65d900086b2335794e1e53c319ee5f649a1"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 210.5”?"
+  - id: restrained
+    type: multi
+    options:
+      - { id: o1, label: restrained }
+      - { id: o2, label: confined }
+      - { id: o3, label: detained }
+    prompt: "Which apply? (one or more)"
+  - id: physical_psychological
+    type: boolean
+    prompt: "Include “physical or psychological”?"
+  - id: act_is_done_against
+    type: boolean
+    prompt: "Include “An act is done against a person’s will if that person does not consen…”?"
+  - id: false_imprisonment_does_not
+    type: boolean
+    prompt: "Include “False imprisonment does not require that the person restrained be con…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with false imprisonment of a hostage "
+    - { opt: [ "in violation of Penal Code section 210.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant faced a threat or risk of imminent arrest" ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant "
+          - any: restrained
+            options:
+              - [ restrained, { sep: "," } ]
+              - [ { sep: or }, " confined", { sep: "," } ]
+              - [ { sep: or }, " detained" ]
+          - " another person by force or by a threat to use force"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant intended to protect "
+          - { pronoun: defendant, forms: [ himself, herself ] }
+          - " against the threat of imminent arrest by restraining the other person"
+        end: ";"
+      - n: "4"
+        text: [ "The defendant made the other person stay or go somewhere against that person’s will" ]
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant either substantially increased the risk of "
+          - { opt: [ "physical or psychological" ], if: physical_psychological }
+          - " harm to the "
+          - any: restrained
+            options:
+              - [ restrained, { sep: "," } ]
+              - [ { sep: or }, " confined", { sep: "," } ]
+              - [ { sep: or }, " detained" ]
+          - " person or intended to use that person as a shield"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "An act is done "
+        - { em: "against a person’s will" }
+        - " if that person does not consent to the act. In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: act_is_done_against
+  - - opt:
+        - "False imprisonment does not require that the person restrained be confined in jail or prison."
+      if: false_imprisonment_does_not

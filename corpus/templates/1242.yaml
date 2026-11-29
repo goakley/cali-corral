@@ -1,0 +1,64 @@
+# CALCRIM No. 1242. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1242"
+title: "Misdemeanor False Imprisonment (Pen. Code, § 236)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2025"
+  body_sha256: "684b92e84a1cf8e5943861ce75b6b29772df8862a1e0aa9c5cc6aa141119a30a"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 236”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: restrained
+    type: multi
+    options:
+      - { id: o1, label: restrained }
+      - { id: o2, label: detained }
+      - { id: o3, label: confined }
+    prompt: "Which apply? (one or more)"
+  - id: act_is_done_against
+    type: boolean
+    prompt: "Include “An act is done against a person’s will if that person does not consen…”?"
+  - id: false_imprisonment_does_not
+    type: boolean
+    prompt: "Include “False imprisonment does not require that the person restrained or det…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with false imprisonment "
+    - { opt: [ "in violation of Penal Code section 236" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intentionally "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " "
+          - any: restrained
+            options:
+              - [ restrained, { sep: "," } ]
+              - [ { sep: or }, " detained", { sep: "," } ]
+              - [ { sep: or }, " confined" ]
+          - " a person"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant’s act made that person stay or go somewhere against that person’s will" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "An act is done "
+        - { em: "against a person’s will" }
+        - " if that person does not consent to the act. In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: act_is_done_against
+  - - opt:
+        - "False imprisonment does not require that the person restrained or detained be confined in jail or prison."
+      if: false_imprisonment_does_not

@@ -1,0 +1,135 @@
+# CALCRIM No. 1244. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1244"
+title: "Human Trafficking of a Minor for Commercial Sex Act (Pen. Code, § 236.1(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2014; Revised March 2019, October 2021, March 2024, October 2025"
+  body_sha256: e27417c7b2569cc947a9031be27a140df82eefc5aa1ede7dd5b41f3907b7e9da
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Element 1 ends the phrase “[or] attempted to (cause/[or] induce/[or] persuade)” with a “]” that has no opening bracket. Treated as an optional phrase whose opening bracket is missing."
+    evidence: "calcrim-2026, CALCRIM 1244"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: and_or_or
+    type: choice
+    options: [ { id: o1, label: and }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - id: causing_inducing_persuading_attempting
+    type: choice
+    options:
+      - { id: o1, label: "causing, inducing, or persuading" }
+      - { id: o2, label: "(and/or) attempting to cause, induce, or persuade" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 236.1(c)”?"
+  - id: caused
+    type: multi
+    options:
+      - { id: o1, label: caused }
+      - { id: o2, label: induced }
+      - { id: o3, label: persuaded }
+    prompt: "Which apply? (one or more)"
+  - { id: attempted, type: boolean, prompt: "Include “attempted to (cause/induce/persuade)” in element 1?" }
+  - { id: or, type: boolean, prompt: "Include “or” before “attempted to”?" }
+  - id: cause
+    type: multi
+    options: [ { id: o1, label: cause }, { id: o2, label: induce }, { id: o3, label: persuade } ]
+    prompt: "Which apply? (one or more)"
+  - id: commit
+    type: multi
+    options: [ { id: o1, label: commit }, { id: o2, label: maintain } ]
+    prompt: "Which apply? (one or more)"
+  - { id: felony, type: boolean, prompt: "Include “felony”?" }
+  - id: other_person_was
+    type: multi
+    options:
+      - { id: o1, label: "the other person was under 18 years of age" }
+      - { id: o2, label: "the defendant believed that the person was under 18 years of age" }
+    prompt: "Which apply? (one or more)"
+  - { id: defendant_agent_s, type: boolean, prompt: "Include “or defendant’s agent[s]”?" }
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: other_person_consent_is
+    type: boolean
+    prompt: "Include “The other person’s consent is not a defense to this crime.”?"
+  - id: being_mistaken_about_other
+    type: boolean
+    prompt: "Include “Being mistaken about the other person’s age is not a defense to this…”?"
+  - { id: agent_plural, type: boolean, prompt: "Include the “s” in “agent[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: causing_inducing_persuading_attempting
+      options:
+        - [ "causing, inducing, or persuading " ]
+        - - { choice: and_or_or, options: [ [ and ], [ or ] ] }
+          - " attempting to cause, induce, or persuade"
+    - " a minor to engage in a commercial sex act "
+    - opt: [ "in violation of Penal Code section 236.1", "(", c, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: caused
+            options: [ [ caused ], [ { sep: or }, " induced" ], [ { sep: or }, " persuaded" ] ]
+          - " "
+          - opt:
+              - { opt: [ or ], if: or }
+              - " attempted to "
+              - { any: cause, options: [ [ cause ], [ { sep: or }, " induce" ], [ { sep: or }, " persuade" ] ] }
+            if: attempted
+            unopened: e1
+          - " another person to engage in a commercial sex act"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - { any: commit, options: [ [ commit ], [ { sep: or }, " maintain" ] ] }
+          - " a "
+          - { opt: [ felony ], if: felony }
+          - " violation of "
+          - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant did so, "
+          - any: other_person_was
+            options:
+              - [ "the other person was under 18 years of age" ]
+              - [ { sep: or }, " the defendant believed that the person was under 18 years of age" ]
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "commercial sex act" }
+    - " is sexual conduct that takes place in exchange for anything of value."
+  - - "When you decide whether the defendant "
+    - any: caused
+      options: [ [ caused ], [ { sep: or }, " induced" ], [ { sep: or }, " persuaded" ] ]
+    - " the other person to engage in a commercial sex act, consider all of the circumstances, including the age of the other person, "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " relationship to the defendant "
+    - opt: [ "or defendant’s agent", { opt: [ s ], if: agent_plural } ]
+      if: defendant_agent_s
+    - ", and the other person’s handicap or disability, if any."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt: [ "The other person’s consent is not a defense to this crime." ]
+      if: other_person_consent_is
+  - - opt: [ "Being mistaken about the other person’s age is not a defense to this crime." ]
+      if: being_mistaken_about_other

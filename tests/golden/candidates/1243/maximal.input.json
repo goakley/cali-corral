@@ -1,0 +1,64 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "commit": [
+      "o1",
+      "o2"
+    ],
+    "felony": true,
+    "element_2_alternative": [
+      "o1",
+      "o2"
+    ],
+    "force": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7",
+      "o8",
+      "o9"
+    ],
+    "forced_labor_services_as": true,
+    "submit": true,
+    "duress_means_direct_implied": true,
+    "direct_implied_threat": [
+      "o1",
+      "o2"
+    ],
+    "duress_includes_direct_implied": true,
+    "violence_means_using_physical": true,
+    "including_use_deadly_weapon": true,
+    "menace_means_verbal_physical": true,
+    "serious_harm_physical": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "coercion_includes_any_scheme": true,
+    "used_duress": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "defendant_agent_s": true,
+    "when_you_decide_whether": true,
+    "agent_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s"
+  }
+}

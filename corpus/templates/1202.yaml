@@ -1,0 +1,349 @@
+# CALCRIM No. 1202. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1202"
+title: "Kidnapping: For Ransom, Reward, Extortion, or to Exact From Another Person (Pen. Code, § 209(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2011, February 2015, March 2017, September 2020, March 2021, September 2024*"
+  body_sha256: "6063f9238139fa48d6de9520d6ebe5fe1870a2522976a9cf2841f0bb1dd0f90b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: for_ransom
+    type: multi
+    options:
+      - { id: o1, label: "for ransom" }
+      - { id: o2, label: "for reward" }
+      - { id: o3, label: "to commit extortion" }
+      - { id: o4, label: "to get from a different person money or something valuable" }
+    prompt: "Which apply? (one or more)"
+  - id: death
+    type: multi
+    options:
+      - { id: o1, label: death }
+      - { id: o2, label: "bodily harm" }
+      - { id: o3, label: "exposure to a substantial likelihood of death" }
+    prompt: "Which apply? (one or more)"
+  - id: that_resulted_in_death
+    type: boolean
+    prompt: "Include “that resulted in (death[,]/[or] bodily harm[,]/[or] exposure to a sub…”?"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 209(a)”?"
+  - id: kidnapped
+    type: multi
+    options:
+      - { id: o1, label: kidnapped }
+      - { id: o2, label: abducted }
+      - { id: o3, label: seized }
+      - { id: o4, label: confined }
+      - { id: o5, label: concealed }
+      - { id: o6, label: "carried away" }
+      - { id: o7, label: inveigled }
+      - { id: o8, label: enticed }
+      - { id: o9, label: decoyed }
+    prompt: "Which apply? (one or more)"
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—held or detained" }
+      - { id: o2, label: "2B—intended to hold or detain that person" }
+    prompt: "Which alternative for element 2?"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“The defendant did not actually and reasonably bel…”)?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that the person be moved for any distance.”?"
+  - id: in_order_consent_person
+    type: boolean
+    prompt: "Include “In order to consent, a person must act freely and voluntarily and kno…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of kidnapping if (he/she) reasonably and…”?"
+  - id: defendant_is_not_guilty_2
+    type: boolean
+    prompt: "Include “The defendant is not guilty of kidnapping if the person consented to…”?"
+  - id: consent_may_be_withdrawn
+    type: boolean
+    prompt: "Include “Consent may be withdrawn. If, at first, a person agreed to go with th…”?"
+  - id: someone_intends_commit_extortion
+    type: boolean
+    prompt: "Include “Someone intends to commit extortion if he or she intends to: (1) obta…”?"
+  - id: someone_intends_commit_extortion_2
+    type: boolean
+    prompt: "Include “Someone intends to commit extortion if he or she: (1) intends to get…”?"
+  - id: official_act_is_act
+    type: boolean
+    prompt: "Include “An official act is an act that a person does in his or her official c…”?"
+  - id: for_ransom_2
+    type: multi
+    options:
+      - { id: o1, label: "for ransom" }
+      - { id: o2, label: "for reward" }
+      - { id: o3, label: "to commit extortion" }
+      - { id: o4, label: "to get from a different person money or something valuable" }
+    prompt: "Which apply? (one or more)"
+  - id: die_suffer_bodily_harm
+    type: choice
+    options: [ { id: o1, label: die }, { id: o2, label: "suffer bodily harm" } ]
+    prompt: "Choose one"
+  - id: caused_kidnapped_person
+    type: multi
+    options:
+      - { id: o1, label: "caused the kidnapped person to (die/suffer bodily harm)" }
+      - id: o2
+        label: "intentionally confined the kidnapped person in a way that created a substantial…"
+    prompt: "Which apply? (one or more)"
+  - id: bodily_harm_means_any
+    type: boolean
+    prompt: "Include “Bodily harm means any substantial physical injury resulting from the…”?"
+  - id: death_bodily_harm
+    type: choice
+    options: [ { id: o1, label: death }, { id: o2, label: "bodily harm" } ]
+    prompt: "Choose one"
+  - id: defendant_caused_death_bodily
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant caused ___’s (death/bodily harm) if:”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “If you find the defendant guilty of kidnapping (for ransom…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with kidnapping "
+    - any: for_ransom
+      options:
+        - [ "for ransom", { sep: "," } ]
+        - [ { sep: or }, " for reward", { sep: "," } ]
+        - [ { sep: or }, " to commit extortion", { sep: "," } ]
+        - [ { sep: or }, " to get from a different person money or something valuable" ]
+    - " "
+    - opt:
+        - "that resulted in "
+        - any: death
+          options:
+            - [ death, { sep: "," } ]
+            - [ { sep: or }, " bodily harm", { sep: "," } ]
+            - [ { sep: or }, " exposure to a substantial likelihood of death" ]
+      if: that_resulted_in_death
+    - " "
+    - opt: [ "in violation of Penal Code section 209", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: kidnapped
+            options:
+              - [ kidnapped, { sep: "," } ]
+              - [ { sep: or }, " abducted", { sep: "," } ]
+              - [ { sep: or }, " seized", { sep: "," } ]
+              - [ { sep: or }, " confined", { sep: "," } ]
+              - [ { sep: or }, " concealed", { sep: "," } ]
+              - [ { sep: or }, " carried away", { sep: "," } ]
+              - [ { sep: or }, " inveigled", { sep: "," } ]
+              - [ { sep: or }, " enticed", { sep: "," } ]
+              - [ { sep: or }, " decoyed" ]
+          - " a person"
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—held or detained"
+            elements: [ { n: "2", text: [ "The defendant held or detained that person" ], end: ";" } ]
+          - note: "Alternative 2B—intended to hold or detain that person"
+            elements:
+              - n: "2"
+                text:
+                  - "When the defendant acted, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to hold or detain that person"
+                end: ";"
+      - n: "3"
+        text:
+          - "The defendant did so "
+          - any: for_ransom
+            options:
+              - [ "for ransom", { sep: "," } ]
+              - [ { sep: or }, " for reward", { sep: "," } ]
+              - [ { sep: or }, " to commit extortion", { sep: "," } ]
+              - [ { sep: or }, " to get from a different person money or something valuable" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The person did not consent to being "
+          - any: kidnapped
+            options:
+              - [ kidnapped, { sep: "," } ]
+              - [ { sep: or }, " abducted", { sep: "," } ]
+              - [ { sep: or }, " seized", { sep: "," } ]
+              - [ { sep: or }, " confined", { sep: "," } ]
+              - [ { sep: or }, " concealed", { sep: "," } ]
+              - [ { sep: or }, " carried away", { sep: "," } ]
+              - [ { sep: or }, " inveigled", { sep: "," } ]
+              - [ { sep: or }, " enticed", { sep: "," } ]
+              - [ { sep: or }, " decoyed" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 if instructing on reasonable belief in consent."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - "The defendant did not actually and reasonably believe that the person consented to being "
+          - any: kidnapped
+            options:
+              - [ kidnapped, { sep: "," } ]
+              - [ { sep: or }, " abducted", { sep: "," } ]
+              - [ { sep: or }, " seized", { sep: "," } ]
+              - [ { sep: or }, " confined", { sep: "," } ]
+              - [ { sep: or }, " concealed", { sep: "," } ]
+              - [ { sep: or }, " carried away", { sep: "," } ]
+              - [ { sep: or }, " inveigled", { sep: "," } ]
+              - [ { sep: or }, " enticed", { sep: "," } ]
+              - [ { sep: or }, " decoyed" ]
+        end: "."
+        and: "AND"
+        if: element_5
+  - - opt: [ "It is not necessary that the person be moved for any distance." ]
+      if: it_is_not_necessary
+  - - opt:
+        - "In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: in_order_consent_person
+  - { note: "Defense: Good Faith Belief in Consent" }
+  - - opt:
+        - "The defendant is not guilty of kidnapping if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the person consented to the movement. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe that the person consented to the movement. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty
+  - { note: "Defense: Consent Given" }
+  - - opt:
+        - "The defendant is not guilty of kidnapping if the person consented to go with the defendant. The person consented if "
+        - { pronoun: allegedly_kidnapped_person, forms: [ he, she ] }
+        - " "
+        - "("
+        - "1"
+        - ")"
+        - " freely and voluntarily agreed to go with or be moved by the defendant, "
+        - "("
+        - "2"
+        - ")"
+        - " was aware of the movement, and "
+        - "("
+        - "3"
+        - ")"
+        - " had sufficient mental capacity to choose to go with the defendant. The People have the burden of proving beyond a reasonable doubt that the person did not consent to go with the defendant. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty_2
+  - - opt:
+        - "Consent may be withdrawn. If, at first, a person agreed to go with the defendant, that consent ended if the person changed his or her mind and no longer freely and voluntarily agreed to go with or be moved by the defendant. The defendant is guilty of kidnapping if after the person withdrew consent, the defendant committed the crime as I have defined it."
+      if: consent_may_be_withdrawn
+  - - opt:
+        - "Someone intends to commit "
+        - { em: extortion }
+        - " if he or she intends to: "
+        - "("
+        - "1"
+        - ")"
+        - " obtain a person’s property with the person’s consent and "
+        - "("
+        - "2"
+        - ")"
+        - " obtain the person’s consent through the use of force or fear."
+      if: someone_intends_commit_extortion
+  - - opt:
+        - "Someone intends to commit "
+        - { em: extortion }
+        - " if he or she: "
+        - "("
+        - "1"
+        - ")"
+        - " intends to get a public official to do an official act and "
+        - "("
+        - "2"
+        - ")"
+        - " uses force or fear to make the official do the act."
+      if: someone_intends_commit_extortion_2
+    - " "
+    - opt:
+        - "An "
+        - { em: "official act" }
+        - " is an act that a person does in his or her official capacity using the authority of his or her public office."
+      if: official_act_is_act
+  - { note: "Sentencing Factor", governs: [ if_you_find_defendant ] }
+  - opt:
+      - - "If you find the defendant guilty of kidnapping "
+        - any: for_ransom_2
+          options:
+            - [ "for ransom ", { sep: "," } ]
+            - [ { sep: or }, " for reward", { sep: "," } ]
+            - [ { sep: or }, " to commit extortion", { sep: "," } ]
+            - [ { sep: or }, " to get from a different person money or something valuable" ]
+        - ", you must then decide whether the People have proved the additional allegation that the defendant "
+        - any: caused_kidnapped_person
+          options:
+            - - "caused the kidnapped person to "
+              - { choice: die_suffer_bodily_harm, options: [ [ die ], [ "suffer bodily harm" ] ] }
+            - - { sep: or }
+              - " intentionally confined the kidnapped person in a way that created a substantial likelihood of death"
+        - "."
+      - - opt:
+            - { em: "Bodily harm" }
+            - " means any substantial physical injury resulting from the use of force that is more than the force necessary to commit kidnapping."
+          if: bodily_harm_means_any
+      - opt:
+          - - "The defendant caused "
+            - field: "allegedly_kidnapped_person.name"
+              hint: "insert name of allegedly kidnapped person"
+              possessive: "’s"
+            - " "
+            - { choice: death_bodily_harm, options: [ [ death ], [ "bodily harm" ] ] }
+            - " if:"
+          - elements:
+              - n: "1"
+                text:
+                  - "A reasonable person in the defendant’s position would have foreseen that the defendant’s use of force or fear could begin a chain of events likely to result in "
+                  - field: "allegedly_kidnapped_person.name"
+                    hint: "insert name of allegedly kidnapped person"
+                    possessive: "’s"
+                  - " "
+                  - { choice: death_bodily_harm, options: [ [ death ], [ "bodily harm" ] ] }
+                end: ";"
+              - n: "2"
+                text:
+                  - "The defendant’s use of force or fear was a direct and substantial factor in causing "
+                  - field: "allegedly_kidnapped_person.name"
+                    hint: "insert name of allegedly kidnapped person"
+                    possessive: "’s"
+                  - " "
+                  - { choice: death_bodily_harm, options: [ [ death ], [ "bodily harm" ] ] }
+                end: ";"
+              - n: "3"
+                text:
+                  - field: "allegedly_kidnapped_person.name"
+                    hint: "insert name of allegedly kidnapped person"
+                    possessive: "’s"
+                  - " "
+                  - { choice: death_bodily_harm, options: [ [ death ], [ "bodily harm" ] ] }
+                  - " would not have happened if the defendant had not used force or fear to hold or detain "
+                  - field: "allegedly_kidnapped_person.name"
+                    hint: "insert name of allegedly kidnapped person"
+                end: "."
+                and: "AND"
+          - - "A "
+            - { em: "substantial factor" }
+            - " is more than a trivial or remote factor. However, it need not have been the only factor that caused "
+            - field: "allegedly_kidnapped_person.name"
+              hint: "insert name of allegedly kidnapped person"
+              possessive: "’s"
+            - " "
+            - { choice: death_bodily_harm, options: [ [ death ], [ "bodily harm" ] ] }
+            - "."
+        if: defendant_caused_death_bodily
+      - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+    if: if_you_find_defendant
+people: { allegedly_kidnapped_person: { label: "Allegedly kidnapped person", uses: [ name ] } }

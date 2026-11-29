@@ -11,6 +11,7 @@ import { pronounText } from "./pronouns.ts";
 import { renderInlineSource } from "./source.ts";
 import { BLANK, cleanJuryText } from "./text.ts";
 import type {
+  AltParagraphsBlock,
   AnyNode,
   Block,
   ChoiceNode,
@@ -165,7 +166,7 @@ function finishBlock(b: RenderedBlock, mode: Mode): RenderedBlock {
     ...new Set(b.runs.flatMap((r) => (r.origin?.erratum ? [r.origin.erratum] : []))),
   ];
   const cleaned = cleanJuryText(b.runs.map((r) => r.text));
-  if (b.kind !== "conj") capitalizeFirst(cleaned);
+  if (b.kind !== "conj" && !b.keepCase) capitalizeFirst(cleaned);
   const runs: Run[] = [];
   b.runs.forEach((r, i) => {
     const text = cleaned[i]!;
@@ -235,6 +236,10 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
     }
     return;
   }
+  if ("alts" in b) {
+    out.push(...altParagraphRuns(b, ctx, undefined, true));
+    return;
+  }
   if ("elements" in b) {
     renderElements(
       b.elements,
@@ -301,7 +306,7 @@ const unbracket = (s: string): string => s.replace(/^\[|\]$/g, "");
 function renderElements(
   items: ElementItem[],
   conj: string,
-  style: "number" | "alpha" | "upper",
+  style: "number" | "alpha" | "upper" | "paren",
   plain: boolean,
   ctx: Ctx,
   out: RenderedBlock[],
@@ -316,6 +321,17 @@ function renderElements(
   let n = 0;
   const push = (e: Element, number: number, last: boolean, label?: string): void => {
     noteUnbalanced(e, ctx);
+    if (e.paras) {
+      out.push(
+        ...altParagraphRuns(
+          e.paras,
+          ctx,
+          { number, depth, ...(label !== undefined ? { label } : {}) },
+          last,
+        ),
+      );
+      return;
+    }
     const runs = inlines(e.text, ctx, undefined, undefined);
     if (e.continuation) {
       const c = e.continuation;
@@ -338,14 +354,17 @@ function renderElements(
     const b: RenderedBlock = { kind: "element", depth, number, runs };
     const l =
       label ??
-      (prefix !== undefined
-        ? `${prefix}${number}`
-        : style === "alpha"
-          ? String.fromCharCode(96 + number)
-          : style === "upper"
-            ? String.fromCharCode(64 + number)
-            : undefined);
+      (style === "paren"
+        ? `(${number})`
+        : prefix !== undefined
+          ? `${prefix}${number}`
+          : style === "alpha"
+            ? String.fromCharCode(96 + number)
+            : style === "upper"
+              ? String.fromCharCode(64 + number)
+              : undefined);
     if (l !== undefined) b.label = l;
+    if (style === "paren") b.keepCase = true;
     out.push(b);
   };
   positions.forEach((p, i) => {
@@ -408,6 +427,43 @@ function renderElements(
       });
     });
   });
+}
+
+/**
+ * The selected alternative paragraphs, the conjunction between them, and
+ * computed ends. `last` says whether the final one ends its list.
+ */
+function altParagraphRuns(
+  b: AltParagraphsBlock,
+  ctx: Ctx,
+  first: { number: number; depth: number; label?: string } | undefined,
+  last: boolean,
+): RenderedBlock[] {
+  ctx.consulted.add(b.alts);
+  const qd = ctx.questions.get(b.alts);
+  const ans = ctx.input.answers[b.alts];
+  const sel =
+    qd?.type === "multi" && Array.isArray(ans)
+      ? qd.options
+          .map((o, i) => (ans.includes(o.id) ? i : -1))
+          .filter((i) => i >= 0 && i < b.options.length)
+      : [];
+  if (!sel.length) ctx.unanswered.add(b.alts);
+  const out: RenderedBlock[] = [];
+  sel.forEach((i, k) => {
+    const o = b.options[i]!;
+    const depth = first?.depth ?? 0;
+    if (k > 0) out.push({ kind: "conj", depth, runs: [{ text: unbracket(b.or) }] });
+    const runs = inlines(o.text, ctx, { question: b.alts }, undefined);
+    const end = computeEnd(o.end, last && k === sel.length - 1);
+    if (end) runs.push({ text: end });
+    if (k === 0 && first) {
+      const blk: RenderedBlock = { kind: "element", depth, number: first.number, runs };
+      if (first.label !== undefined) blk.label = first.label;
+      out.push(blk);
+    } else out.push({ kind: "p", depth, runs });
+  });
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -610,7 +666,10 @@ export function toPlainText(r: Rendered, opts: { title?: boolean } = {}): string
   if (opts.title) lines.push(r.title, "");
   for (const b of r.blocks) {
     const text = b.runs.map((x) => x.text).join("");
-    if (b.kind === "element") lines.push(`${b.label ?? b.number}. ${text}`);
+    if (b.kind === "element")
+      lines.push(
+        b.label?.startsWith("(") ? `${b.label} ${text}` : `${b.label ?? b.number}. ${text}`,
+      );
     else if (b.kind === "bullet") lines.push(`• ${text}`);
     else lines.push(text);
   }

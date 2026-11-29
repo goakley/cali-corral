@@ -181,7 +181,28 @@ export type Block =
   | BulletBlock
   | NoteBlock
   | OptBlock
-  | ElementsBlock;
+  | ElementsBlock
+  | AltParagraphsBlock;
+
+/**
+ * Alternatives printed as separate bracketed paragraphs joined by a
+ * conjunction line ("<Alternative A…>" / "[The person arrested committed
+ * …(;/.)]" / "[OR]" / …). `alts` names a multi question. Jury text: the
+ * selected ones, each its own paragraph, the conjunction between them; an
+ * end of "(;/.)" becomes ";" before another selected one and "." on the last.
+ */
+export interface AltParagraphsBlock {
+  alts: string;
+  or: string;
+  options: AltParagraph[];
+}
+
+export interface AltParagraph {
+  note?: string;
+  text: Inline[] | string;
+  /** Printed end inside the bracket: "(;/.)", ".", ";" or "". */
+  end: string;
+}
 
 export interface ParagraphBlock {
   p: Inline[] | string;
@@ -213,7 +234,11 @@ export interface ElementsBlock {
   /** Conjunction placed before the last element (default "AND"). */
   conj?: string;
   /** Numbering: "number" (1., 2., …; default), "alpha" (a., b., …) or "upper" (A., B., …). */
-  style?: "number" | "alpha" | "upper";
+  /**
+   * "paren" labels items "(1)", "(2)" with no period; such items continue the
+   * sentence before the list, so they keep their printed letter case (1121).
+   */
+  style?: "number" | "alpha" | "upper" | "paren";
   /**
    * Numbers carry a printed prefix: "B" gives B1., B2., … for a list nested
    * under item B (507). Implies a nested list.
@@ -319,6 +344,12 @@ export interface Element extends Unbalanced {
    * the element's sentence.
    */
   continuation?: { alt: string; options: { note?: string; text: Inline[] | string }[] };
+  /**
+   * The element's body is a set of alternative paragraphs (1124: "3. [A(;/.)]"
+   * / "[OR]" / "[B.]"). The printed number goes with the first selected one
+   * (rule 11); `text` is then empty.
+   */
+  paras?: Omit<AltParagraphsBlock, never>;
   /** Erratum id: the official text prints a stray "[" before this element's number. */
   strayOpen?: string;
   /**
@@ -492,6 +523,8 @@ export interface RenderedBlock {
   runs: Run[];
   /** Errata anchored in this block, for display beside it. */
   errata?: string[];
+  /** Keep the printed letter case (items that continue a sentence). */
+  keepCase?: true;
 }
 
 export interface Rendered {

@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised June 2007, April 2010, April 2011, February 2016, March 2019, April 2020, September 2023"
   body_sha256: "3598b8e487394ca742c731b0b2b13c0f7c83d7735f618166bbd128d94d394f81"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The second witness blank's hint is printed “<insert name[s] of witness[es>)”: the hint's “]” is missing and a stray “)” follows. The stray parenthesis is not shown; the blank is the same witness as earlier in the sentence."
+    evidence: "calcrim-2026, CALCRIM 334"
+    status: proposed
 questions:
   - id: statement
     type: multi
@@ -90,8 +96,8 @@ body:
           hint: "insert name[s] of crime[s] if corroboration only required for some crime[s]"
       if: regarding_crime_s
     - ", you must decide whether "
-    - { field: "text.name_s_witness_es_2", hint: "insert name[s] of witness[es" }
-    - ")"
+    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es" }
+    - { erratum: e1, printed: ")" }
     - " "
     - { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }
     - " "

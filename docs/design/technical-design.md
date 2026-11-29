@@ -228,6 +228,8 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - `prefix: "B"` numbers a nested list B1., B2., … (507).
 - `span: start | middle | end` puts one printed bracket around several consecutive optional elements with the same condition ("[3. …" / "4. …" / "5. …]", 640–642); numbering continues from the list.
 - `continuation: {alt, options: [{note?, text}]}` holds alternatives that finish an element's sentence, each printed as its own bracketed paragraph after a note (1000: "3. The defendant accomplished the intercourse by" / "<Alternative 3A—…>" / "[force, violence, …]"). Jury text joins the chosen one onto the element.
+- An `alts` block (and an element's `paras`) holds alternatives printed as separate bracketed paragraphs joined by a conjunction line (1226; 1124's element 3). Jury text shows the selected ones, the conjunction between them, and "(;/.)" as ";" before another and "." on the last; on an element, the printed number goes with the first selected one.
+- `style: paren` labels items "(1)", "(2)" and keeps their printed letter case, since they continue a sentence (1121, 1701).
 - `end: "(;/)"` (948) gives ";" before another element and nothing when last, as printed.
 - Blocks that carry an erratum are exempt from the doubled-punctuation and list-end checks, so a recorded misprint is reproduced as printed (1002's "not guilty.].").
 - A field may carry `possessive: "’s"` for "______’s <insert name of decedent>"; jury text is the value plus "’s".

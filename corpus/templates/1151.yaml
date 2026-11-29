@@ -1,0 +1,271 @@
+# CALCRIM No. 1151. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1151"
+title: "Pandering (Pen. Code, § 266i)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2011, February 2012, August 2012, February 2015, April 2020, March 2021"
+  body_sha256: a5f8f75c008b7440ccc6272c97972b6226fbf3f101fa5abc716e5224d379cde9
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 266i”?"
+  - id: persuaded_procured
+    type: choice
+    options: [ { id: o1, label: persuaded }, { id: o2, label: procured } ]
+    prompt: "Choose one"
+  - id: promises
+    type: multi
+    options:
+      - { id: o1, label: promises }
+      - { id: o2, label: threats }
+      - { id: o3, label: violence }
+      - { id: o4, label: "any device or scheme" }
+    prompt: "Which apply? (one or more)"
+  - id: cause_persuade_encourage_induce
+    type: choice
+    options:
+      - { id: o1, label: cause }
+      - { id: o2, label: persuade }
+      - { id: o3, label: encourage }
+      - { id: o4, label: induce }
+    prompt: "Choose one"
+  - id: although_defendant_efforts_need
+    type: boolean
+    prompt: "Include “, although the defendant’s efforts need not have been successful”?"
+  - id: arranged_procured_position
+    type: choice
+    options: [ { id: o1, label: arranged }, { id: o2, label: "procured a position" } ]
+    prompt: "Choose one"
+  - id: abused_position_confidence_authority
+    type: boolean
+    prompt: "Include “or abused a position of confidence or authority”?"
+  - id: be_prostitute_enter_any
+    type: choice
+    options:
+      - { id: o1, label: "be a prostitute" }
+      - { id: o2, label: "enter any place where prostitution is encouraged or allowed" }
+      - { id: o3, label: "enter or leave California for the purpose of prostitution" }
+    prompt: "Choose one"
+  - id: received_gave_agreed_receive
+    type: choice
+    options:
+      - { id: o1, label: received }
+      - { id: o2, label: gave }
+      - { id: o3, label: "agreed to receive" }
+      - { id: o4, label: "agreed to give" }
+    prompt: "Choose one"
+  - id: persuading_attempting_persuade_procuring
+    type: choice
+    options:
+      - { id: o1, label: persuading }
+      - { id: o2, label: "attempting to persuade" }
+      - { id: o3, label: procuring }
+      - { id: o4, label: "attempting to procure" }
+    prompt: "Choose one"
+  - id: be_prostitute_enter_leave
+    type: choice
+    options:
+      - { id: o1, label: "be a prostitute" }
+      - { id: o2, label: "enter or leave California for the purpose of prostitution" }
+    prompt: "Choose one"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—persuaded/procured" }
+      - id: o2
+        label: "1B—promises/threats/violence used to cause person to become prostitute"
+      - { id: o3, label: "1C—arranged/procured a position" }
+      - { id: o4, label: "1D—promises/threats/violence used to cause person to remain" }
+      - { id: o5, label: "1E—used fraud" }
+      - { id: o6, label: "1F—received money" }
+    prompt: "Which alternative for element 1?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“___ was (16 years old or older/under the age of 1…”)?"
+  - id: q_16_years_old_older
+    type: choice
+    options: [ { id: o1, label: "16 years old or older" }, { id: o2, label: "under the age of 16" } ]
+    prompt: "Choose one"
+  - id: prostitute_already
+    type: multi
+    options:
+      - { id: o1, label: "a prostitute already" }
+      - { id: o2, label: "an undercover police officer" }
+    prompt: "Which apply? (one or more)"
+  - id: it_does_not_matter
+    type: boolean
+    prompt: "Include “It does not matter whether ___ was (a prostitute already/[or] an unde…”?"
+  - { id: other_compensation, type: boolean, prompt: "Include “or other compensation”?" }
+  - id: pandering_requires_that_intended
+    type: boolean
+    prompt: "Include “Pandering requires that an intended act of prostitution be with someo…”?"
+  - { id: submit, type: boolean, prompt: "Include “or submit to”?" }
+  - id: her_his
+    type: choice
+    options: [ { id: o1, label: her }, { id: o2, label: his } ]
+    prompt: "Choose one"
+  - id: duress_means_direct_implied
+    type: boolean
+    prompt: "Include “Duress means a direct or implied threat of force, violence, danger, h…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with pandering "
+    - { opt: [ "in violation of Penal Code section 266i" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of pandering, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—persuaded/procured"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant successfully "
+                  - { choice: persuaded_procured, options: [ [ persuaded ], [ procured ] ] }
+                  - " "
+                  - { field: "text.name", hint: "insert name" }
+                  - " to become a prostitute"
+                end: "(;/.)"
+          - note: "Alternative 1B—promises/threats/violence used to cause person to become prostitute"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant used "
+                  - any: promises
+                    options:
+                      - [ promises, { sep: "," } ]
+                      - [ threats, { sep: "," } ]
+                      - [ violence, { sep: "," } ]
+                      - [ { sep: or }, " any device or scheme" ]
+                  - " to "
+                  - choice: cause_persuade_encourage_induce
+                    options: [ [ cause ], [ persuade ], [ encourage ], [ induce ] ]
+                  - " "
+                  - { field: "text.name", hint: "insert name" }
+                  - " to become a prostitute"
+                  - opt: [ ", although the defendant’s efforts need not have been successful" ]
+                    if: although_defendant_efforts_need
+                end: "(;/.)"
+          - note: "Alternative 1C—arranged/procured a position"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - { choice: arranged_procured_position, options: [ [ arranged ], [ "procured a position" ] ] }
+                  - " for "
+                  - { field: "text.name", hint: "insert name" }
+                  - " to be a prostitute in either a house of prostitution or any other place where prostitution is encouraged or allowed"
+                end: "(;/.)"
+          - note: "Alternative 1D—promises/threats/violence used to cause person to remain"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant used "
+                  - any: promises
+                    options:
+                      - [ promises, { sep: "," } ]
+                      - [ threats, { sep: "," } ]
+                      - [ violence, { sep: "," } ]
+                      - [ { sep: or }, " any device or scheme" ]
+                  - " to "
+                  - choice: cause_persuade_encourage_induce
+                    options: [ [ cause ], [ persuade ], [ encourage ], [ induce ] ]
+                  - " "
+                  - { field: "text.name", hint: "insert name" }
+                  - " to remain as a prostitute in a house of prostitution or any other place where prostitution is encouraged or allowed"
+                end: "(;/.)"
+          - note: "Alternative 1E—used fraud"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant used fraud, trickery, or duress "
+                  - opt: [ "or abused a position of confidence or authority" ]
+                    if: abused_position_confidence_authority
+                  - " to "
+                  - { choice: persuaded_procured, options: [ [ persuade ], [ procure ] ] }
+                  - " "
+                  - { field: "text.name", hint: "insert name" }
+                  - " to "
+                  - choice: be_prostitute_enter_any
+                    options:
+                      - [ "be a prostitute" ]
+                      - [ "enter any place where prostitution is encouraged or allowed" ]
+                      - [ "enter or leave California for the purpose of prostitution" ]
+                end: "(;/.)"
+          - note: "Alternative 1F—received money"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - choice: received_gave_agreed_receive
+                    options: [ [ received ], [ gave ], [ "agreed to receive" ], [ "agreed to give" ] ]
+                  - " money or something of value in exchange for "
+                  - choice: persuading_attempting_persuade_procuring
+                    options: [ [ persuading ], [ "attempting to persuade" ], [ procuring ], [ "attempting to procure" ] ]
+                  - " "
+                  - { field: "text.name", hint: "insert name" }
+                  - " to "
+                  - choice: be_prostitute_enter_leave
+                    options: [ [ "be a prostitute" ], [ "enter or leave California for the purpose of prostitution" ] ]
+                    link: { q: be_prostitute_enter_any, map: [ o1, o3 ] }
+                end: "(;/.)"
+      - n: "2"
+        text:
+          - "The defendant intended to influence "
+          - { field: "text.name", hint: "insert name" }
+          - " to be a prostitute"
+        end: "(;/.)"
+        and: "AND"
+      - note: "Give element 3 when defendant charged with pandering a minor."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - { field: "text.name", hint: "insert name" }
+          - " was "
+          - choice: q_16_years_old_older
+            options: [ [ "16 years old or older" ], [ "under the age of 16" ] ]
+          - " at the time the defendant acted"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - opt:
+        - "It does not matter whether "
+        - { field: "text.name", hint: "insert name" }
+        - " was "
+        - any: prostitute_already
+          options: [ [ "a prostitute already" ], [ { sep: or }, " an undercover police officer" ] ]
+        - "."
+      if: it_does_not_matter
+  - - "A "
+    - { em: prostitute }
+    - " is a person who engages in sexual intercourse or any lewd act with another person in exchange for money "
+    - { opt: [ "or other compensation" ], if: other_compensation }
+    - ". "
+    - opt:
+        - "Pandering requires that an intended act of prostitution be with someone other than the defendant."
+      if: pandering_requires_that_intended
+    - " A "
+    - { em: "lewd act" }
+    - " means physical contact of the genitals, buttocks, or female breast of either the prostitute or customer with some part of the other person’s body for the purpose of sexual arousal or gratification."
+  - - opt:
+        - { em: "Duress" }
+        - " means a direct or implied threat of force, violence, danger, hardship, or retribution that would cause a reasonable person to do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " something that he or she would not do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " otherwise. When deciding whether the act was accomplished by duress, consider all the circumstances, including the person’s age and "
+        - { choice: her_his, options: [ [ her ], [ his ] ] }
+        - " relationship to the defendant."
+      if: duress_means_direct_implied
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

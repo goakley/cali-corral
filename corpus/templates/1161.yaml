@@ -1,0 +1,99 @@
+# CALCRIM No. 1161. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1161"
+title: "Lewd Conduct in Public (Pen. Code, § 647(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2017, March 2019"
+  body_sha256: f5cb6c43dac33dea809560cbcd0a34c1135045d2c1b2e734530ee075509d7105
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 647(a)”?"
+  - id: his_her_own
+    type: multi
+    options: [ { id: o1, label: "(his/her) own" }, { id: o2, label: "another person’s" } ]
+    prompt: "Which apply? (one or more)"
+  - id: genitals
+    type: multi
+    options:
+      - { id: o1, label: genitals }
+      - { id: o2, label: buttocks }
+      - { id: o3, label: "female breast" }
+    prompt: "Which apply? (one or more)"
+  - { id: public_view, type: boolean, prompt: "Include “or to public view”?" }
+  - id: public_place
+    type: multi
+    options:
+      - { id: o1, label: "a public place" }
+      - { id: o2, label: "a place open to the public [or to public view]" }
+    prompt: "Which apply? (one or more)"
+  - id: as_used_here_public
+    type: boolean
+    prompt: "Include “As used here, a public place is a place that is open and accessible t…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with engaging in lewd conduct in public "
+    - opt: [ "in violation of Penal Code section 647", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully engaged in the touching of "
+          - any: his_her_own
+            options:
+              - [ { pronoun: defendant, forms: [ his, her ] }, " own" ]
+              - [ { sep: or }, " another person’s" ]
+          - " "
+          - any: genitals
+            options:
+              - [ genitals, { sep: "," } ]
+              - [ { sep: or }, " buttocks", { sep: "," } ]
+              - [ { sep: or }, " female breast" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant did so with the intent to sexually arouse or gratify "
+          - { pronoun: defendant, forms: [ himself, herself ] }
+          - " or another person, or to annoy or offend another person"
+        end: ";"
+      - n: "3"
+        text:
+          - "At the time the defendant engaged in the conduct, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " in "
+          - any: public_place
+            options:
+              - [ "a public place" ]
+              - - { sep: or }
+                - " a place open to the public "
+                - { opt: [ "or to public view" ], if: public_view }
+        end: ";"
+      - n: "4"
+        text:
+          - "At the time the defendant engaged in the conduct, someone else who might have been offended was present"
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant knew or reasonably should have known that another person who might have been offended by "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " conduct was present"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "As used here, a "
+        - { em: "public place" }
+        - " is a place that is open and accessible to anyone who wishes to go there."
+      if: as_used_here_public

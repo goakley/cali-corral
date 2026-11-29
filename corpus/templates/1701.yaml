@@ -1,0 +1,137 @@
+# CALCRIM No. 1701. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1701"
+title: "Burglary: Degrees (Pen. Code, § 460)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: f105b63f2ff79cd4aed8416374d5ddce5ee382e5e6fcfb21ab0420a1f77a51e2
+review: "machine-checked"
+questions:
+  - id: room_within_inhabited_house
+    type: boolean
+    prompt: "Include “or a room within an inhabited house”?"
+  - id: house_room_within_inhabited
+    type: choice
+    options:
+      - { id: o1, label: "house [or a room within an inhabited house]" }
+      - { id: o2, label: vessel }
+      - { id: o3, label: "floating home" }
+      - { id: o4, label: "trailer coach" }
+      - { id: o5, label: "part of a building" }
+    prompt: "Choose one"
+  - id: house_vessel_floating_home
+    type: boolean
+    prompt: "Include “A (house/vessel/floating home/trailer coach/part of a building) is in…”?"
+  - id: house_vessel_floating_home_2
+    type: boolean
+    prompt: "Include “A (house/vessel/floating home/trailer coach/part of a building) is no…”?"
+  - id: structure_garage_office
+    type: choice
+    options:
+      - { id: o1, label: structure }
+      - { id: o2, label: garage }
+      - { id: o3, label: office }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: house_includes_any_structure
+    type: boolean
+    prompt: "Include “A house includes any (structure/garage/office/___) that is attached t…”?"
+  - id: vessel_includes_ships_all
+    type: boolean
+    prompt: "Include “A vessel includes ships of all kinds, steamboats, steamships, canal b…”?"
+  - id: floating_home_is_floating
+    type: boolean
+    prompt: "Give the paragraph beginning “A floating home is a floating structure that:”?"
+  - id: trailer_coach_is_vehicle
+    type: boolean
+    prompt: "Include “A trailer coach is a vehicle without its own mode of power, designed…”?"
+  - id: trailer_coach_is_also
+    type: boolean
+    prompt: "Give the paragraph beginning “A trailer coach is also a park trailer that is intended for…”?"
+body:
+  - - "Burglary is divided into two degrees. If you conclude that the defendant committed a burglary, you must then decide the degree."
+  - - "First degree burglary is the burglary of an inhabited "
+    - choice: house_room_within_inhabited
+      options:
+        - - "house "
+          - { opt: [ "or a room within an inhabited house" ], if: room_within_inhabited_house }
+        - [ vessel ]
+        - [ "floating home" ]
+        - [ "trailer coach" ]
+        - [ "part of a building" ]
+    - "."
+  - - "A "
+    - choice: house_room_within_inhabited
+      options: [ [ house ], [ vessel ], [ "floating home" ], [ "trailer coach" ], [ "part of a building" ] ]
+    - " is "
+    - { em: inhabited }
+    - " if someone uses it as a dwelling, whether or not someone is inside at the time of the alleged entry."
+  - - opt:
+        - "A "
+        - choice: house_room_within_inhabited
+          options: [ [ house ], [ vessel ], [ "floating home" ], [ "trailer coach" ], [ "part of a building" ] ]
+        - " is "
+        - { em: inhabited }
+        - " if someone used it as a dwelling and left only because a natural or other disaster caused him or her to leave."
+      if: house_vessel_floating_home
+  - - opt:
+        - "A "
+        - choice: house_room_within_inhabited
+          options: [ [ house ], [ vessel ], [ "floating home" ], [ "trailer coach" ], [ "part of a building" ] ]
+        - " is not "
+        - { em: inhabited }
+        - " if the former residents have moved out and do not intend to return, even if some personal property remains inside."
+      if: house_vessel_floating_home_2
+  - - opt:
+        - "A "
+        - { em: house }
+        - " includes any "
+        - choice: structure_garage_office
+          options: [ [ structure ], [ garage ], [ office ], [ { field: "text.f1" } ] ]
+        - " that is attached to the house and functionally connected with it."
+      if: house_includes_any_structure
+  - - opt:
+        - "A "
+        - { em: vessel }
+        - " includes ships of all kinds, steamboats, steamships, canal boats, barges, sailing vessels, and any structure intended to transport people or merchandise over water."
+      if: vessel_includes_ships_all
+  - opt:
+      - [ "A ", { em: "floating home" }, " is a floating structure that:" ]
+      - elements:
+          - n: "(1)"
+            text: [ "is intended to be used as a stationary waterborne residence" ]
+            end: ";"
+          - { n: "(2)", text: [ "does not have its own mode of power" ], end: ";" }
+          - n: "(3)"
+            text: [ "is dependent on a continuous utility link originating on shore" ]
+            end: ";"
+          - n: "(4)"
+            text: [ "has a permanent continuous hookup to a sewage system on shore" ]
+            end: "."
+            and: "AND"
+        style: paren
+    if: floating_home_is_floating
+  - - opt:
+        - "A "
+        - { em: "trailer coach" }
+        - " is a vehicle without its own mode of power, designed to be pulled by a motor vehicle. It is made for human habitation or human occupancy and for carrying property."
+      if: trailer_coach_is_vehicle
+  - opt:
+      - - "A "
+        - { em: "trailer coach" }
+        - " is also a park trailer that is intended for human habitation for recreational or seasonal use only and:"
+      - elements:
+          - { n: "(1)", text: [ "has a floor area of no more than 400 square feet" ], end: ";" }
+          - { n: "(2)", text: [ "is not more than 14 feet wide" ], end: ";" }
+          - { n: "(3)", text: [ "is built on a single chassis" ], end: ";" }
+          - n: "(4)"
+            text: [ "may only be transported on public highways with a permit" ]
+            end: "."
+            and: "AND"
+        style: paren
+    if: trailer_coach_is_also
+  - [ "All other burglaries are second degree." ]
+  - - "The People have the burden of proving beyond a reasonable doubt that the burglary was first degree burglary. If the People have not met this burden, you must find the defendant not guilty of first degree burglary."

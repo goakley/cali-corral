@@ -1,0 +1,33 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "took": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "public_agency_has_right": false,
+    "intending_detain_includes_delaying": true,
+    "entice_away_means_lure": false,
+    "defendant_can_be_guilty": true,
+    "parent_has_no_right": false,
+    "is_unable_take": [
+      "o1",
+      "o3"
+    ],
+    "parent_loses_his_her": false,
+    "parent_abandons_child_by": true,
+    "under_law_person_becomes": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

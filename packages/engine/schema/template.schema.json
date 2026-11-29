@@ -526,7 +526,7 @@
               "type": "string"
             },
             "style": {
-              "enum": ["number", "alpha", "upper"]
+              "enum": ["number", "alpha", "upper", "paren"]
             },
             "plain": {
               "const": true
@@ -536,6 +536,9 @@
               "pattern": "^[A-Z]$"
             }
           }
+        },
+        {
+          "$ref": "#/$defs/altParagraphs"
         }
       ]
     },
@@ -661,6 +664,42 @@
                     "$ref": "#/$defs/content"
                   }
                 }
+              }
+            }
+          }
+        },
+        "paras": {
+          "$ref": "#/$defs/altParagraphs"
+        }
+      }
+    },
+    "altParagraphs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alts", "or", "options"],
+      "properties": {
+        "alts": {
+          "$ref": "#/$defs/id"
+        },
+        "or": {
+          "enum": ["OR", "[OR]", "AND", "[AND]"]
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "end"],
+            "properties": {
+              "note": {
+                "type": "string"
+              },
+              "text": {
+                "$ref": "#/$defs/content"
+              },
+              "end": {
+                "enum": [";", ".", "(;/.)", ""]
               }
             }
           }

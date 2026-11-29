@@ -221,6 +221,12 @@ def paragraphs(lines: list[Line], margins: dict[int, float]) -> list[Paragraph]:
                     new = True
                 if not new and re.match(r"^(\d+\.|<|\[)", ln.text) and re.search(r"[.;:\]>)]$", prev.text):
                     new = True
+        # A note ("<…>") never ends mid-way: while one is open, the next
+        # line continues the paragraph (1145 split "…Pen. Code," / "§ 311.4…>").
+        if new and groups and prev is not None:
+            text = " ".join(x.text for x in groups[-1])
+            if text.count("<") > text.count(">"):
+                new = False
         if new:
             groups.append([ln])
         else:

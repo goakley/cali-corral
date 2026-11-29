@@ -295,6 +295,61 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [1090](review/1000.md) | Sodomy With Person Under 14 (Pen. Code, § 286(c)(1)) | machine-checked |
 | [1091](review/1000.md) | Sodomy With Minor: Defendant 21 or Older (Pen. Code, § 286(b)(2)) | machine-checked |
 | [1092](review/1000.md) | Sodomy With Person Under 18 (Pen. Code, § 286(b)(1)) | machine-checked |
+| [1100](review/1100.md) | Sexual Penetration With Person Under 14 (Pen. Code, § 289(j)) | machine-checked |
+| [1101](review/1100.md) | Sexual Penetration With Minor: Defendant 21 or Older (Pen. Code, § 289(i)) | machine-checked |
+| [1102](review/1100.md) | Sexual Penetration With Person Under 18 (Pen. Code, § 289(h)) | machine-checked |
+| [1110](review/1100.md) | Lewd or Lascivious Act: Child Under 14 Years (Pen. Code, § 288(a)) | machine-checked |
+| [1111](review/1100.md) | Lewd or Lascivious Act: By Force or Fear (Pen. Code, § 288(b)(1)) | machine-checked |
+| [1112](review/1100.md) | Lewd or Lascivious Act: Child 14 or 15 Years (Pen. Code, § 288(c)(1)) | machine-checked |
+| [1120](review/1100.md) | Continuous Sexual Abuse (Pen. Code, § 288.5(a)) | machine-checked |
+| [1121](review/1100.md) | Annoying or Molesting a Child in a Dwelling (Pen. Code, § 647.6(a)–(c)) | machine-checked |
+| [1122](review/1100.md) | Annoying or Molesting a Child (Pen. Code, § 647.6(a)–(c)) | machine-checked |
+| [1123](review/1100.md) | Aggravated Sexual Assault of Child Under 14 Years (Pen. Code, § 269(a)) | machine-checked |
+| [1124](review/1100.md) | Contacting Minor With Intent to Commit Certain Felonies (Pen. Code, § 288.3(a)) | machine-checked |
+| [1125](review/1100.md) | Arranging Meeting With Minor for Lewd Purpose (Pen. Code, § 288.4(a)(1)) | machine-checked |
+| [1126](review/1100.md) | Going to Meeting With Minor for Lewd Purpose (Pen. Code, § 288.4(b)) | machine-checked |
+| [1127](review/1100.md) | Engaging in Sexual Intercourse or Sodomy With Child 10 Years of Age or Younger (Pen. Code, § 288.7(a)) | machine-checked |
+| [1128](review/1100.md) | Engaging in Oral Copulation or Sexual Penetration With Child 10 Years of Age or Younger (Pen. Code, § 288.7(b)) | machine-checked |
+| [1140](review/1100.md) | Distributing, Sending, or Exhibiting Harmful Material (Pen. Code, § 288.2(a)(1) & (2)) | machine-checked |
+| [1141](review/1100.md) | Distributing Obscene Matter Showing Sexual Conduct by a Minor (Pen. Code, §§ 311.1(a), 311.2(b)) | machine-checked |
+| [1143](review/1100.md) | Obscene Live Conduct (Pen. Code, § 311.6) | machine-checked |
+| [1144](review/1100.md) | Using a Minor to Perform Prohibited Acts (Pen. Code, § 311.4(b), (c)) | machine-checked |
+| [1145](review/1100.md) | Possession of Matter Depicting Minor Engaged in Sexual Conduct (Pen. Code, § 311.11(a)) | machine-checked |
+| [1150](review/1100.md) | Pimping (Pen. Code, § 266h) | machine-checked |
+| [1151](review/1100.md) | Pandering (Pen. Code, § 266i) | machine-checked |
+| [1152](review/1100.md) | Child Procurement (Pen. Code, § 266j) | machine-checked |
+| [1153](review/1100.md) | Prostitution: Engaging in Act (Pen. Code, § 647(b)) | machine-checked |
+| [1154](review/1100.md) | Prostitution: Soliciting Another (Pen. Code, § 647(b)) | machine-checked |
+| [1155](review/1100.md) | Prostitution: Agreeing to Engage in Act (Pen. Code, § 647(b)) | machine-checked |
+| [1160](review/1100.md) | Indecent Exposure (Pen. Code, § 314) | machine-checked |
+| [1161](review/1100.md) | Lewd Conduct in Public (Pen. Code, § 647(a)) | machine-checked |
+| [1162](review/1100.md) | Soliciting Lewd Conduct in Public (Pen. Code, § 647(a)) | machine-checked |
+| [1170](review/1100.md) | Failure to Register as Sex Offender (Pen. Code, § 290(b)) | machine-checked |
+| [1180](review/1100.md) | Incest (Pen. Code, § 285) | machine-checked |
+| [1181](review/1100.md) | Sexual Abuse of Animal (Pen. Code, § 286.5) | machine-checked |
+| [1190](review/1100.md) | Other Evidence Not Required to Support Testimony in Sex Offense Case | machine-checked |
+| [1191A](review/1100.md) | Evidence of Uncharged Sex Offense | machine-checked |
+| [1191B](review/1100.md) | Evidence of Charged Sex Offense | machine-checked |
+| [1192](review/1100.md) | Expert Testimony on Adult Sexual Assault Victims | machine-checked |
+| [1193](review/1100.md) | Expert Testimony on Child Sexual Abuse Victims | machine-checked |
+| [1194](review/1100.md) | Consent: Prior Sexual Intercourse | machine-checked |
+| [1200](review/1200.md) | Kidnapping: For Child Molestation (Pen. Code, §§ 207(b), 288(a)) | machine-checked |
+| [1201](review/1200.md) | Kidnapping: Child or Person Incapable of Consent (Pen. Code, § 207(a), (e)) | machine-checked |
+| [1202](review/1200.md) | Kidnapping: For Ransom, Reward, Extortion, or to Exact From Another Person (Pen. Code, § 209(a)) | machine-checked |
+| [1203](review/1200.md) | Kidnapping: For Robbery, Rape, or Other Sex Offenses (Pen. Code, § 209(b)) | machine-checked |
+| [1204](review/1200.md) | Kidnapping: During Carjacking (Pen. Code, §§ 207(a), 209.5(a), (b), 215(a)) | machine-checked |
+| [1215](review/1200.md) | Kidnapping (Pen. Code, § 207(a)) | machine-checked |
+| [1225](review/1200.md) | Defense to Kidnapping: Protecting Child From Imminent Harm (Pen. Code, § 207(f)(1)) | machine-checked |
+| [1226](review/1200.md) | Defense to Kidnapping: Citizen’s Arrest (Pen. Code, §§ 207(f)(2), 834, 837) | machine-checked |
+| [1240](review/1200.md) | Felony False Imprisonment (Pen. Code, §§ 236, 237) | machine-checked |
+| [1241](review/1200.md) | False Imprisonment: Hostage (Pen. Code, §§ 210.5, 236) | machine-checked |
+| [1242](review/1200.md) | Misdemeanor False Imprisonment (Pen. Code, § 236) | machine-checked |
+| [1243](review/1200.md) | Human Trafficking (Pen. Code, § 236.1(a) & (b)) | machine-checked |
+| [1244](review/1200.md) | Human Trafficking of a Minor for Commercial Sex Act (Pen. Code, § 236.1(c)) | machine-checked |
+| [1250](review/1200.md) | Child Abduction: No Right to Custody (Pen. Code, §§ 277, 278) | machine-checked |
+| [1251](review/1200.md) | Child Abduction: By Depriving Right to Custody or Visitation (Pen. Code, §§ 277, 278.5) | machine-checked |
+| [1252](review/1200.md) | Defense to Child Abduction: Protection From Immediate Injury (Pen. Code, § 278.7(a) and (b)) | machine-checked |
+| [1701](review/1700.md) | Burglary: Degrees (Pen. Code, § 460) | machine-checked |
 | [1800](review/1800.md) | Theft by Larceny (Pen. Code, § 484) | approved |
 | [2652](review/2600.md) | Resisting an Executive Officer in Performance of Duty (Pen. Code, § 69) | machine-checked |
 | [2670](review/2600.md) | Lawful Performance: Peace Officer | machine-checked |

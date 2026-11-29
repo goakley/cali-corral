@@ -1,0 +1,35 @@
+# CALCRIM No. 1193. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1193"
+title: "Expert Testimony on Child Sexual Abuse Victims"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016, April 2020, March 2021, September 2022, September 2024,* October 2026"
+  body_sha256: c9b3df6df144a79cac43c0785fe8ecb10f6720719f150b3ab55239b53de0b417
+review: "machine-checked"
+questions:
+  - id: any_conduct_crime_s
+    type: boolean
+    prompt: "Include “or any conduct or crime[s] with which (he/she) was not charged”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "You have heard testimony from "
+    - { field: "expert.name", hint: "insert name of expert" }
+    - " offered for the purposes of explaining the range of behaviors of child sexual abuse victims, possible misconceptions about those behaviors, and that those behaviors are not necessarily inconsistent with having been abused. You may consider this testimony only for these purposes. "
+    - { field: "expert.name", hint: "insert name of expert", possessive: "’s" }
+    - " testimony about the behaviors of child sexual abuse victims is not evidence that the defendant committed any of the crimes charged against "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " "
+    - opt:
+        - "or any conduct or crime"
+        - { opt: [ s ], if: crime_plural }
+        - " with which "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " not charged"
+      if: any_conduct_crime_s
+    - "."
+people: { expert: { label: "Expert", uses: [ name ] } }

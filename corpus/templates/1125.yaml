@@ -1,0 +1,101 @@
+# CALCRIM No. 1125. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1125"
+title: "Arranging Meeting With Minor for Lewd Purpose (Pen. Code, § 288.4(a)(1))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised April 2010, February 2013, August 2016, March 2017, October 2026*"
+  body_sha256: "22568f3c836aace869d0d594ea4d8e813b718b5c5a7d1d11b70cc8b93f747a1c"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: while_having_prior_conviction
+    type: boolean
+    prompt: "Include “while having a prior conviction”?"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 288.4(a)(1)”?"
+  - id: minor
+    type: multi
+    options:
+      - { id: o1, label: "a minor" }
+      - { id: o2, label: "a person (he/she) believed to be a minor" }
+    prompt: "Which apply? (one or more)"
+  - id: expose_his_her
+    type: multi
+    options:
+      - { id: o1, label: "expose (his/her) genitals or pubic or rectal area" }
+      - { id: o2, label: "have the minor expose (his/her) genitals or pubic or rectal area" }
+      - { id: o3, label: "engage in lewd or lascivious behavior" }
+    prompt: "Which apply? (one or more)"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: lewd_lascivious_act_includes
+    type: boolean
+    prompt: "Include “A lewd or lascivious act includes causing someone to touch his or her…”?"
+  - id: lewd_lascivious_behavior_includes
+    type: boolean
+    prompt: "Include “Lewd and lascivious behavior includes any touching of a person with t…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with arranging a meeting with a minor for a lewd purpose "
+    - { opt: [ "while having a prior conviction" ], if: while_having_prior_conviction }
+    - " "
+    - opt: [ "in violation of Penal Code section 288.4", "(", a, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant arranged a meeting with "
+          - any: minor
+            options:
+              - [ "a minor " ]
+              - - { sep: or }
+                - " a person "
+                - { pronoun: defendant, forms: [ he, she ] }
+                - " believed to be a minor"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " motivated by an unnatural or abnormal sexual interest in children"
+        end: ";"
+      - n: "3"
+        text:
+          - "At that meeting, the defendant intended to "
+          - any: expose_his_her
+            options:
+              - - "expose "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " genitals or pubic or rectal area"
+              - - { sep: or }
+                - " have the minor expose "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " genitals or pubic or rectal area"
+              - [ { sep: or }, " engage in lewd or lascivious behavior" ]
+        end: "."
+        and: "[AND]"
+  - [ "A ", { em: minor }, " is a person under the age of 18." ]
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - { em: "Lewd and lascivious behavior" }
+        - " includes any touching of a person with the intent to sexually arouse the perpetrator or the other person. "
+        - { em: "Lewd or lascivious behavior" }
+        - " includes touching any part of the person’s body, either on the bare skin or through the clothes the person is wearing. "
+        - opt:
+            - "A "
+            - { em: "lewd or lascivious act" }
+            - " includes causing someone to touch his or her own body or someone else’s body at the instigation of the perpetrator who has the required intent."
+          if: lewd_lascivious_act_includes
+      if: lewd_lascivious_behavior_includes

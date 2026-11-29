@@ -1,0 +1,124 @@
+# CALCRIM No. 1152. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1152"
+title: "Child Procurement (Pen. Code, § 266j)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013"
+  body_sha256: db5774922e752fd81c42961945f1e71f2593ed3f3a492a13d853aa447e79ab7e
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: providing_causing
+    type: choice
+    options: [ { id: o1, label: providing }, { id: o2, label: causing } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 266j”?"
+  - id: gave_transported_provided_made
+    type: choice
+    options:
+      - { id: o1, label: gave }
+      - { id: o2, label: transported }
+      - { id: o3, label: provided }
+      - { id: o4, label: "made available" }
+    prompt: "Choose one"
+  - id: give_transport_provide_make
+    type: choice
+    options:
+      - { id: o1, label: give }
+      - { id: o2, label: transport }
+      - { id: o3, label: provide }
+      - { id: o4, label: "make available" }
+    prompt: "Choose one"
+  - id: caused_persuaded_induced
+    type: choice
+    options:
+      - { id: o1, label: caused }
+      - { id: o2, label: persuaded }
+      - { id: o3, label: induced }
+    prompt: "Choose one"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—gave/transported a child" }
+      - { id: o2, label: "1B—offered to give/transport a child" }
+      - { id: o3, label: "1C—caused child to engage in" }
+    prompt: "Which alternative for element 1?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“When the defendant made the offer, (he/she) inten…”)?"
+  - id: lewd_lascivious_act_includes
+    type: boolean
+    prompt: "Include “A lewd or lascivious act includes causing a child to touch his or her…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { choice: providing_causing, options: [ [ providing ], [ causing ] ] }
+    - " a child to engage in a lewd or lascivious act "
+    - { opt: [ "in violation of Penal Code section 266j" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—gave/transported a child"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant intentionally "
+                  - choice: gave_transported_provided_made
+                    options: [ [ gave ], [ transported ], [ provided ], [ "made available" ] ]
+                  - " a child to someone else so the person could engage in a lewd or lascivious act with that child"
+                end: ";"
+          - note: "Alternative 1B—offered to give/transport a child"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant offered to "
+                  - choice: give_transport_provide_make
+                    options: [ [ give ], [ transport ], [ provide ], [ "make available" ] ]
+                  - " a child to someone else so the person could engage in a lewd or lascivious act with that child"
+                end: ";"
+          - note: "Alternative 1C—caused child to engage in"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - { choice: caused_persuaded_induced, options: [ [ caused ], [ persuaded ], [ induced ] ] }
+                  - " a child to engage in a lewd or lascivious act with someone else"
+                end: ";"
+      - n: "2"
+        text: [ "When the defendant acted, the child was under the age of 16 years" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - { note: "Give element 3 when instructing on “offered.”", governs: [ element_3 ] }
+      - n: "3"
+        text:
+          - "When the defendant made the offer, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - choice: give_transport_provide_make
+            options: [ [ give ], [ transport ], [ provide ], [ "make available" ] ]
+          - " a child to someone else so the person could engage in a lewd or lascivious act with that child"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "A "
+    - { em: "lewd or lascivious act" }
+    - " is any touching of a child with the intent to sexually arouse either the perpetrator or the child. Contact with the child’s bare skin or private parts is not required. Any part of the child’s body or the clothes the child is wearing may be touched. "
+    - opt:
+        - "A "
+        - { em: "lewd or lascivious act" }
+        - " includes causing a child to touch his or her own body or someone else’s body at the instigation of the other person who has the required intent."
+      if: lewd_lascivious_act_includes
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

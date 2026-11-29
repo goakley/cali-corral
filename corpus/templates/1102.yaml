@@ -1,0 +1,123 @@
+# CALCRIM No. 1102. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1102"
+title: "Sexual Penetration With Person Under 18 (Pen. Code, § 289(h))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: cd0f7ace29b397e12d4b8c6c9956f23bd406a7b1b5259bc41b6a2111034d3515
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 289(h)”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: foreign_object
+    type: multi
+    options:
+      - { id: o1, label: "foreign object" }
+      - { id: o2, label: substance }
+      - { id: o3, label: instrument }
+      - { id: o4, label: device }
+      - { id: o5, label: "unknown object" }
+    prompt: "Which apply? (one or more)"
+  - id: penetration_however_slight
+    type: multi
+    options:
+      - id: o1
+        label: "penetration, however slight, of the genital or anal openings of another person"
+      - id: o2
+        label: "causing another person to penetrate, however slightly, the defendant’s or someo…"
+      - id: o3
+        label: "causing the other person to penetrate, no matter how slightly, his or her own g…"
+    prompt: "Which apply? (one or more)"
+  - id: foreign_object_substance_instrument
+    type: boolean
+    prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"
+  - id: unknown_object_includes_any
+    type: boolean
+    prompt: "Include “An unknown object includes any foreign object, substance, instrument,…”?"
+  - id: penetration_for_sexual_abuse
+    type: boolean
+    prompt: "Include “Penetration for sexual abuse means penetration for the purpose of cau…”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the other person may have consented to the a…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual penetration with a person who was under the age of 18 "
+    - opt: [ "in violation of Penal Code section 289", "(", h, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant participated in an act of sexual penetration with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The penetration was accomplished by using "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: foreign_object
+            options:
+              - [ "foreign object", { sep: "," } ]
+              - [ { sep: or }, " substance", { sep: "," } ]
+              - [ { sep: or }, " instrument", { sep: "," } ]
+              - [ { sep: or }, " device", { sep: "," } ]
+              - [ { sep: or }, " unknown object" ]
+        end: ";"
+      - n: "3"
+        text: [ "The other person was under the age of 18 years at the time of the act" ]
+        end: "."
+        and: "AND"
+  - - { em: "Sexual penetration" }
+    - " means "
+    - any: penetration_however_slight
+      options:
+        - [ "penetration, however slight, of the genital or anal openings of another person" ]
+        - - { sep: or }
+          - " causing another person to penetrate, however slightly, the defendant’s or someone else’s genital or anal opening"
+        - - { sep: or }
+          - " causing the other person to penetrate, no matter how slightly, his or her own genital or anal opening"
+    - " for the purpose of sexual abuse, arousal, or gratification."
+  - - opt:
+        - "A "
+        - { em: "foreign object, substance, instrument, or device" }
+        - " includes any part of the body except a sexual organ."
+      if: foreign_object_substance_instrument
+    - " "
+    - opt:
+        - "An "
+        - { em: "unknown object" }
+        - " includes any foreign object, substance, instrument, or device, or any part of the body, including a penis, if it is not known what object penetrated the opening."
+      if: unknown_object_includes_any
+  - - opt:
+        - "Penetration for "
+        - { em: "sexual abuse" }
+        - " means penetration for the purpose of causing pain, injury, or discomfort."
+      if: penetration_for_sexual_abuse
+  - - opt: [ "It is not a defense that the other person may have consented to the act." ]
+      if: it_is_not_defense
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - { note: "Defense: Good Faith Belief 18 or Over" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the other person was age 18 or older. The People must prove beyond a reasonable doubt that the defendant did not reasonably and actually believe that the other person was at least 18 years old. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty

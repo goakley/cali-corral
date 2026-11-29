@@ -1,0 +1,245 @@
+# CALCRIM No. 1145. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1145"
+title: "Possession of Matter Depicting Minor Engaged in Sexual Conduct (Pen. Code, § 311.11(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2019; Revised October 2025"
+  body_sha256: c51a5d1901e742156e3416b50cd868f9f7c752de26e059fa4d5e625c641c0533
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 311.11(a)”?"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+  - { id: as_used_here, type: boolean, prompt: "Include “As used here,”?" }
+  - id: m_m
+    type: choice
+    options: [ { id: o1, label: "M" }, { id: o2, label: m } ]
+    prompt: "Choose one"
+  - id: film
+    type: multi
+    options:
+      - { id: o1, label: film }
+      - { id: o2, label: filmstrip }
+      - { id: o3, label: photograph }
+      - { id: o4, label: negative }
+      - { id: o5, label: slide }
+      - { id: o6, label: photocopy }
+      - { id: o7, label: "video recording" }
+      - { id: o8, label: "computer-generated media" }
+      - { id: o9, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: matter_includes_digitally_altered
+    type: boolean
+    prompt: "Include “Matter includes digitally altered and artificial intelligence-generat…”?"
+  - id: matter_does_not_include
+    type: boolean
+    prompt: "Include “Matter does not include drawings, figurines, or statues.”?"
+  - id: matter_does_not_include_2
+    type: boolean
+    prompt: "Include “Matter does not include any film rated by the Motion Picture Associat…”?"
+  - id: matter_does_not_have
+    type: boolean
+    prompt: "Include “The matter does not have to be obscene.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: sexual_intercourse
+    type: multi
+    options:
+      - { id: o1, label: "sexual intercourse" }
+      - { id: o2, label: "oral copulation" }
+      - { id: o3, label: "anal intercourse" }
+      - { id: o4, label: "anal oral copulation" }
+      - { id: o5, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “as charged in Count[s] ___”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of this crime [as charged in Count[s…”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved (this/these) allegatio…”?"
+  - id: prove_prior_conviction_allegation
+    type: boolean
+    prompt: "Include “To prove the prior conviction allegation, the People must prove that…”?"
+  - id: prove_multiple_images_allegation
+    type: boolean
+    prompt: "Give the paragraph beginning “To prove the multiple images allegation, the People must pr…”?"
+  - id: prove_sexual_sadism_sexual
+    type: boolean
+    prompt: "Give the paragraph beginning “To prove the sexual sadism or sexual masochism allegation,…”?"
+  - { id: image_plural, type: boolean, prompt: "Include the “s” in “image[s]”?" }
+  - { id: work_plural, type: boolean, prompt: "Include the “s” in “work[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing matter that shows a minor engaged in or simulating sexual conduct "
+    - opt: [ "in violation of Penal Code section 311.11", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed or controlled matter that contained "
+          - { opt: [ an ], if: an }
+          - " image"
+          - { opt: [ s ], if: image_plural }
+          - " of a minor personally engaging in or simulating sexual conduct"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " possessed or controlled the matter"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that the matter contained "
+          - { opt: [ an ], if: an_2 }
+          - " image"
+          - { opt: [ s ], if: image_plural }
+          - " of a minor personally engaging in or simulating sexual conduct"
+        end: "."
+        and: "AND"
+  - - { opt: [ "As used here, " ], if: as_used_here }
+    - { choice: m_m, options: [ [ { em: "M" } ], [ { em: m } ] ] }
+    - { em: atter }
+    - " means any visual work"
+    - { opt: [ s ], if: work_plural }
+    - ", including any "
+    - any: film
+      options:
+        - [ film ]
+        - [ filmstrip ]
+        - [ photograph ]
+        - [ negative ]
+        - [ slide ]
+        - [ photocopy ]
+        - [ "video recording" ]
+        - [ "computer-generated media", { sep: "," } ]
+        - - { sep: or }
+          - " "
+          - field: "text.other_item_listed_in"
+            hint: "insert other item listed in Pen. Code, § 311.11(a)"
+    - "."
+  - - opt:
+        - { em: "Matter" }
+        - " includes digitally altered and artificial intelligence-generated data."
+      if: matter_includes_digitally_altered
+  - - opt: [ { em: "Matter" }, " does not include drawings, figurines, or statues." ]
+      if: matter_does_not_include
+  - - opt:
+        - { em: "Matter" }
+        - " does not include any film rated by the Motion Picture Association of America."
+      if: matter_does_not_include_2
+  - - opt: [ "The ", { em: matter }, " does not have to be obscene." ]
+      if: matter_does_not_have
+    - " "
+    - { note: "For a definition of obscene, see CALCRIM No. 1141." }
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - " either personally or through another person."
+      if: person_does_not_have
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - "A "
+    - { em: minor }
+    - " is anyone under the age of 18. "
+    - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - { em: "Sexual conduct" }
+    - " means actual or simulated "
+    - any: sexual_intercourse
+      options:
+        - [ "sexual intercourse" ]
+        - [ { sep: or }, " oral copulation", { sep: "," } ]
+        - [ { sep: or }, " anal intercourse", { sep: "," } ]
+        - [ { sep: or }, " anal oral copulation", { sep: "," } ]
+        - - { sep: or }
+          - " "
+          - field: "text.other_sexual_conduct_as"
+            hint: "insert other sexual conduct as defined in Pen. Code, § 311.4(d)(1)"
+    - ". An act is simulated when it gives the appearance of being sexual conduct."
+  - { note: "Sentencing Factors" }
+  - - opt:
+        - "If you find the defendant guilty of this crime "
+        - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f4" } ]
+          if: as_charged_in_count
+        - ", you must then decide whether the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - "."
+      if: if_you_find_defendant
+    - " "
+    - opt:
+        - "You must decide whether the People have proved "
+        - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+        - " allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " for each crime beyond a reasonable doubt and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - note: "Give the following paragraph if the defendant is charged with the felony enhancement under Penal Code section 311.11(b)"
+  - - opt:
+        - "To prove the prior conviction allegation, the People must prove that the defendant has at least one prior conviction for violating or attempting to violate Penal Code section 311.11"
+        - "("
+        - a
+        - ")"
+        - " or for committing or attempting to commit "
+        - "("
+        - { field: "text.f5" }
+        - ")"
+        - " "
+        - note: "insert description of offense requiring registration pursuant to Penal Code section 290"
+        - "."
+      if: prove_prior_conviction_allegation
+  - note: "Give the following four paragraphs if the defendant is charged with the felony enhancement under Penal Code section 311.11(c)(1)"
+    governs: [ prove_multiple_images_allegation ]
+  - opt:
+      - [ "To prove the multiple images allegation, the People must prove that:" ]
+      - - "The "
+        - { em: matter }
+        - " the defendant knowingly possessed or controlled contained more than 600 images all of which the defendant knew showed a minor engaged in or simulating sexual conduct;"
+      - "AND"
+      - - "The "
+        - { em: matter }
+        - " contained at least ten or more images involving a prepubescent minor or a minor under 12 years of age."
+      - - "Each photograph, picture, computer or computer-generated image, or any similar visual depiction counts as "
+        - { em: "one image." }
+      - - "Each video, video-clip, movie, or similar visual depiction counts as "
+        - { em: "50 images" }
+        - "."
+    if: prove_multiple_images_allegation
+  - note: "Give the following three paragraphs if the defendant is charged under Penal Code section 311.11(c)(2)"
+    governs: [ prove_sexual_sadism_sexual ]
+  - opt:
+      - - "To prove the sexual sadism or sexual masochism allegation, the People must prove that the "
+        - { em: matter }
+        - " showed sexual sadism or sexual masochism involving a minor."
+      - - { em: "Sexual sadism" }
+        - " means intentionally causing pain for purposes of sexual gratification or stimulation."
+      - - { em: "Sexual masochism" }
+        - " means intentionally experiencing pain for purposes of sexual gratification or stimulation."
+    if: prove_sexual_sadism_sexual

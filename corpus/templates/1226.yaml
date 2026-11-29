@@ -1,0 +1,53 @@
+# CALCRIM No. 1226. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1226"
+title: "Defense to Kidnapping: Citizen’s Arrest (Pen. Code, §§ 207(f)(2), 834, 837)"
+source:
+  file: calcrim-2026
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "04c3dd7153c2deca6211a5ab20d829023c5d520a0ce0916e036ecd96bc55cc84"
+review: "machine-checked"
+questions:
+  - id: arrest_basis
+    type: multi
+    prompt: "Why did the defendant make the arrest? (one or more)"
+    options:
+      - { id: felony_committed, label: "A—person actually committed felony" }
+      - { id: reasonable_cause, label: "B—reasonable cause to believe person committed felony" }
+      - { id: misdemeanor_presence, label: "C—person committed misdemeanor in defendant’s presence" }
+  - id: reasonable_cause_def
+    type: boolean
+    prompt: "Give the definition of reasonable cause?"
+body:
+  - - "The defendant is not guilty of kidnapping if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " making a lawful citizen’s arrest. The defendant was making a lawful citizen’s arrest if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted because:"
+  - alts: arrest_basis
+    or: "[OR]"
+    options:
+      - note: "Alternative A—person actually committed felony"
+        text: [ "The person arrested committed ", { field: "text.felony", hint: "insert specific felony" } ]
+        end: "(;/.)"
+      - note: "Alternative B—reasonable cause to believe person committed felony"
+        text:
+          - { field: "text.felony", hint: "Insert specific felony" }
+          - " had been committed, and the defendant had reasonable cause to believe the person arrested committed it"
+        end: "(;/.)"
+      - note: "Alternative C—person committed misdemeanor in defendant’s presence"
+        text:
+          - "The person arrested committed or attempted to commit "
+          - { field: "text.misdemeanor", hint: "insert specific misdemeanor or infraction" }
+          - " in the defendant’s presence"
+        end: "."
+  - - opt:
+        - "Someone has "
+        - { em: "reasonable cause" }
+        - " if he or she knows facts that would persuade someone of reasonable caution that the person to be arrested has committed a crime."
+      if: reasonable_cause_def
+  - "The People have the burden of proving beyond a reasonable doubt that the defendant was not making a lawful citizen’s arrest. If the People have not met this burden, you must find the defendant not guilty of kidnapping."

@@ -1,0 +1,119 @@
+# CALCRIM No. 1215. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1215"
+title: "Kidnapping (Pen. Code, § 207(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2010, April 2020, October 2021, March 2022, October 2025*"
+  body_sha256: "08e38d4de9f6a793dfa4f7d3f435e1518e9005370bd8b69b2b43a653a3b8086d"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 207(a)”?"
+  - id: made_other_person_move
+    type: boolean
+    prompt: "Include “or made the other person move”?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The defendant did not actually and reasonably bel…”)?"
+  - id: in_order_consent_person
+    type: boolean
+    prompt: "Include “In order to consent, a person must act freely and voluntarily and kno…”?"
+  - id: whether_distance_other_person
+    type: boolean
+    prompt: "Include “whether the distance the other person was moved was beyond that merel…”?"
+  - id: physical_psychological
+    type: boolean
+    prompt: "Include “physical or psychological”?"
+  - id: thus_in_addition_considering
+    type: boolean
+    prompt: "Include “Thus, in addition to considering the actual distance moved, you may a…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of kidnapping if (he/she) reasonably and…”?"
+  - id: consent_may_be_withdrawn
+    type: boolean
+    prompt: "Include “Consent may be withdrawn. If, at first, a person agreed to go with th…”?"
+  - id: defendant_is_not_guilty_2
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant is not guilty of kidnapping if the other pers…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with kidnapping "
+    - opt: [ "in violation of Penal Code section 207", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant took, held, or detained another person by using force or by instilling reasonable fear"
+        end: ";"
+      - n: "2"
+        text:
+          - "Using that force or fear, the defendant moved the other person "
+          - { opt: [ "or made the other person move" ], if: made_other_person_move }
+          - " a substantial distance"
+        end: ";"
+      - n: "3"
+        text: [ "The other person did not consent to the movement" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 4 when instructing on reasonable belief in consent."
+        governs: [ element_4 ]
+      - n: "4"
+        text:
+          - "The defendant did not actually and reasonably believe that the other person consented to the movement"
+        end: "."
+        and: "[AND]"
+        if: element_4
+        andOutside: true
+  - - opt:
+        - "In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: in_order_consent_person
+  - - { em: "Substantial distance" }
+    - " means more than a slight or trivial distance. In deciding whether the distance was substantial, you must consider all the circumstances relating to the movement. "
+    - opt:
+        - "Thus, in addition to considering the actual distance moved, you may also consider other factors such as "
+        - opt:
+            - "whether the distance the other person was moved was beyond that merely incidental to the commission of "
+            - { field: "text.associated_crime", hint: "insert associated crime" }
+          if: whether_distance_other_person
+        - ", whether the movement increased the risk of "
+        - { opt: [ "physical or psychological" ], if: physical_psychological }
+        - " harm, increased the danger of a foreseeable escape attempt, or gave the attacker a greater opportunity to commit additional crimes, or decreased the likelihood of detection."
+      if: thus_in_addition_considering
+  - { note: "Defense: Good Faith Belief in Consent" }
+  - - opt:
+        - "The defendant is not guilty of kidnapping if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the other person consented to the movement. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe that the other person consented to the movement. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty
+  - { note: "Defense: Consent Given", governs: [ defendant_is_not_guilty_2 ] }
+  - opt:
+      - - "The defendant is not guilty of kidnapping if the other person consented to go with the defendant. The other person consented if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - "("
+        - "1"
+        - ")"
+        - " freely and voluntarily agreed to go with or be moved by the defendant, "
+        - "("
+        - "2"
+        - ")"
+        - " was aware of the movement, and "
+        - "("
+        - "3"
+        - ")"
+        - " had sufficient maturity and understanding to choose to go with the defendant. The People have the burden of proving beyond a reasonable doubt that the other person did not consent to go with the defendant. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      - - opt:
+            - "Consent may be withdrawn. If, at first, a person agreed to go with the defendant, that consent ended if the person changed his or her mind and no longer freely and voluntarily agreed to go with or be moved by the defendant. The defendant is guilty of kidnapping if after the other person withdrew consent, the defendant committed the crime as I have defined it."
+          if: consent_may_be_withdrawn
+    if: defendant_is_not_guilty_2

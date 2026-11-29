@@ -1,0 +1,218 @@
+# CALCRIM No. 1143. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1143"
+title: "Obscene Live Conduct (Pen. Code, § 311.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "64bcea505ec3f59dfac9859fe953e4824b5d86f62f1ba7fb3de3d6d529e97d8b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: engaging_participating_in
+    type: multi
+    options:
+      - { id: o1, label: "engaging or participating in" }
+      - { id: o2, label: managing }
+      - { id: o3, label: producing }
+      - { id: o4, label: sponsoring }
+      - { id: o5, label: "presenting or showing" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 311.6”?"
+  - id: engaged_participated_in
+    type: multi
+    options:
+      - { id: o1, label: "engaged or participated in" }
+      - { id: o2, label: managed }
+      - { id: o3, label: produced }
+      - { id: o4, label: sponsored }
+      - { id: o5, label: "presented or showed" }
+    prompt: "Which apply? (one or more)"
+  - id: segment_public
+    type: boolean
+    prompt: "Include “, or a segment of the public,”?"
+  - id: public_place
+    type: multi
+    options:
+      - { id: o1, label: "a public place" }
+      - id: o2
+        label: "a place open to the public[, or a segment of the public,] or to public view"
+    prompt: "Which apply? (one or more)"
+  - id: dancing
+    type: multi
+    options:
+      - { id: o1, label: dancing }
+      - { id: o2, label: acting }
+      - { id: o3, label: simulating }
+      - { id: o4, label: pantomiming }
+      - { id: o5, label: singing }
+      - { id: o6, label: speaking }
+    prompt: "Which apply? (one or more)"
+  - id: including_but_not_limited
+    type: boolean
+    prompt: "Include “, including but not limited to (dancing[,]/[or] acting[,]/[or] simula…”?"
+  - id: you_may_consider_evidence
+    type: boolean
+    prompt: "Include “You may consider evidence of local community standards in deciding wh…”?"
+  - id: depiction_nudity_by_itself
+    type: boolean
+    prompt: "Include “The depiction of nudity, by itself, does not make conduct obscene. In…”?"
+  - id: depiction_sexual_activity_by
+    type: boolean
+    prompt: "Include “The depiction of sexual activity, by itself, does not make conduct ob…”?"
+  - id: person_accused_committing_this
+    type: boolean
+    prompt: "Include “A person accused of committing this crime can be an individual, partn…”?"
+  - id: production
+    type: multi
+    options:
+      - { id: o1, label: production }
+      - { id: o2, label: presentation }
+      - { id: o3, label: advertising }
+      - { id: o4, label: showing }
+    prompt: "Which apply? (one or more)"
+  - id: in_deciding_conduct_character
+    type: boolean
+    prompt: "Include “In deciding the conduct’s character and whether it lacks serious lite…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: in_deciding_whether_conduct
+    type: boolean
+    prompt: "Include “In deciding whether the conduct lacks serious literary, artistic, pol…”?"
+  - id: in_deciding_whether_according
+    type: boolean
+    prompt: "Include “In deciding whether, according to contemporary statewide standards, t…”?"
+  - id: if_it_appears_from
+    type: boolean
+    prompt: "Include “If it appears from the character of the conduct or the circumstances…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) was engaging in…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: engaging_participating_in
+      options:
+        - [ "engaging or participating in", { sep: "," } ]
+        - [ { sep: or }, " managing", { sep: "," } ]
+        - [ { sep: or }, " producing", { sep: "," } ]
+        - [ { sep: or }, " sponsoring", { sep: "," } ]
+        - [ { sep: or }, " presenting or showing" ]
+    - " obscene live conduct "
+    - { opt: [ "in violation of Penal Code section 311.6" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: engaged_participated_in
+            options:
+              - [ "engaged or participated in", { sep: "," } ]
+              - [ { sep: or }, " managed", { sep: "," } ]
+              - [ { sep: or }, " produced", { sep: "," } ]
+              - [ { sep: or }, " sponsored", { sep: "," } ]
+              - [ { sep: or }, " presented or showed" ]
+          - " obscene live conduct"
+        end: ";"
+      - { n: "2", text: [ "The defendant knew of the character of the conduct" ], end: ";" }
+      - n: "3"
+        text:
+          - "The obscene live conduct occurred in front of an audience of at least one person in "
+          - any: public_place
+            options:
+              - [ "a public place" ]
+              - - { sep: or }
+                - " a place open to the public"
+                - { opt: [ ", or a segment of the public," ], if: segment_public }
+                - " or to public view"
+        end: "."
+        and: "AND"
+  - - { em: "Live conduct" }
+    - " means physical activity by a person acting alone or with someone else"
+    - opt:
+        - ", including but not limited to "
+        - any: dancing
+          options:
+            - [ dancing, { sep: "," } ]
+            - [ { sep: or }, " acting", { sep: "," } ]
+            - [ { sep: or }, " simulating", { sep: "," } ]
+            - [ { sep: or }, " pantomiming", { sep: "," } ]
+            - [ { sep: or }, " singing", { sep: "," } ]
+            - [ { sep: or }, " speaking" ]
+      if: including_but_not_limited
+    - "."
+  - - "You must decide whether the conduct at issue in this case meets the definition of obscene live conduct. Live conduct, when considered as a whole, is "
+    - { em: obscene }
+    - " if:"
+  - elements:
+      - n: "1"
+        text: [ "It shows or describes sexual conduct in an obviously offensive way" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "A reasonable person would conclude that it lacks serious literary, artistic, political, or scientific value"
+        end: ";"
+      - n: "3"
+        text:
+          - "An average adult person applying contemporary statewide standards would conclude it appeals to a prurient interest"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "prurient interest" }
+    - " is a shameful or morbid interest in nudity, sex, or excretion."
+  - - { em: "Applying contemporary statewide standards" }
+    - " means using present-day standards and determining the effect of the conduct on all those whom it is likely to reach within the state, in other words, its impact on the average adult person in the statewide community. The "
+    - { em: "average adult person" }
+    - " is a hypothetical person who represents the entire community, including both men and women, religious and nonreligious people, and adults of varying ages, educational and economic levels, races, ethnicities, and points of view. The term "
+    - { em: "contemporary statewide standards" }
+    - " means what is acceptable to the statewide community as a whole, not what some person or persons may believe the community should accept. The test you must apply is not what you find offensive based on your own personal, social, or moral views. Instead, you must make an objective determination of what would offend the statewide community as a whole."
+  - - opt:
+        - "You may consider evidence of local community standards in deciding what the contemporary statewide standards are. However, you may not use the standards of a specific local community, by themselves, to establish the contemporary statewide standards."
+      if: you_may_consider_evidence
+  - - "The conduct is not obscene unless a reasonable person would conclude that, taken as a whole, it lacks serious literary, artistic, political, or scientific value. When deciding whether the conduct is obscene, do not weigh the value of the conduct against its prurient appeal."
+  - - opt:
+        - "The depiction of nudity, by itself, does not make conduct obscene. In order for conduct involving nudity to be obscene, it must depict sexual activity and must meet the requirements for obscenity listed above."
+      if: depiction_nudity_by_itself
+  - - opt:
+        - "The depiction of sexual activity, by itself, does not make conduct obscene. In order for conduct depicting sexual activity to be obscene, it must meet the requirements for obscenity listed above."
+      if: depiction_sexual_activity_by
+  - - "The People must prove that the defendant knew the character of the conduct but do not need to prove that the defendant knew whether the conduct met the definition of obscene."
+  - - opt:
+        - "A "
+        - { em: person }
+        - " accused of committing this crime can be an individual, partnership, firm, association, corporation, limited liability company, or other legal entity."
+      if: person_accused_committing_this
+  - - opt:
+        - "In deciding the conduct’s character and whether it lacks serious literary, artistic, political, or scientific value, consider whether the circumstances of its "
+        - any: production
+          options:
+            - [ production, { sep: "," } ]
+            - [ { sep: or }, " presentation", { sep: "," } ]
+            - [ { sep: or }, " advertising", { sep: "," } ]
+            - [ { sep: or }, " showing" ]
+        - " indicate that the conduct was being commercially exploited because of its prurient appeal. You must decide the weight, if any, to give this evidence."
+      if: in_deciding_conduct_character
+  - - opt:
+        - "In deciding whether the conduct lacks serious literary, artistic, political, or scientific value, you may "
+        - { opt: [ also ], if: also }
+        - " consider whether the defendant knew that the conduct showed persons under 16 years old engaging in sexual activities. You must decide the weight, if any, to give this evidence."
+      if: in_deciding_whether_conduct
+  - - opt:
+        - "In deciding whether, according to contemporary statewide standards, the conduct appeals to a prurient interest, you may consider whether similar conduct is openly shown in the statewide community. You must decide the weight, if any, to give this evidence."
+      if: in_deciding_whether_according
+  - - opt:
+        - "If it appears from the character of the conduct or the circumstances of its presentation or showing that it is designed for a clearly defined deviant sexual group, the appeal of the conduct must be judged based on its intended audience."
+      if: if_it_appears_from
+  - { note: "Defense: Legitimate Scientific or Educational Purpose" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " engaging in legitimate medical, scientific, or educational activities. The People have the burden of proving beyond a reasonable doubt that the defendant was not acting for a legitimate medical, scientific or educational purpose. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty

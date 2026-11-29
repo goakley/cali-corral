@@ -1,0 +1,95 @@
+# CALCRIM No. 1112. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1112"
+title: "Lewd or Lascivious Act: Child 14 or 15 Years (Pen. Code, § 288(c)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2012, August 2014"
+  body_sha256: c3c93ac27cd4b2660ddc9998674787d61f68c896a52c424b83c2441279b14eff
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 288(c)(1)”?"
+  - id: element_1_alternative
+    type: multi
+    options:
+      - { id: o1, label: "1A—defendant touched child" }
+      - { id: o2, label: "1B—child touched defendant" }
+    prompt: "Which alternative for element 1?"
+  - id: q_14_15
+    type: choice
+    options: [ { id: o1, label: "14" }, { id: o2, label: "15" } ]
+    prompt: "Choose one"
+  - id: actually_arousing_appealing_gratifying
+    type: boolean
+    prompt: "Include “Actually arousing, appealing to, or gratifying the lust, passions, or…”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the child may have consented to the act.”?"
+  - id: in_determining_whether_person
+    type: boolean
+    prompt: "Include “In determining whether a person is at least 10 years older than a chi…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with a lewd or lascivious act on a 14- or 15-year-old child who was at least 10 years younger than the defendant "
+    - opt: [ "in violation of Penal Code section 288", "(", c, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—defendant touched child"
+            elements:
+              - n: "1A"
+                text:
+                  - "The defendant willfully touched any part of a child’s body either on the bare skin or through the clothing"
+                end: ";"
+          - note: "Alternative 1B—child touched defendant"
+            elements:
+              - n: "1B"
+                text:
+                  - "The defendant willfully caused a child to touch "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " own body, the defendant’s body, or the body of someone else, either on the bare skin or through the clothing"
+                end: ";"
+        or: "[OR]"
+      - n: "2"
+        text:
+          - "The defendant committed the act with the intent of arousing, appealing to, or gratifying the lust, passions, or sexual desires of "
+          - { pronoun: defendant, forms: [ himself, herself ] }
+          - " or the child"
+        end: ";"
+      - n: "3"
+        text:
+          - "The child was "
+          - { choice: q_14_15, options: [ [ "14" ], [ "15" ] ] }
+          - " years old at the time of the act"
+        end: ";"
+      - n: "4"
+        text: [ "When the defendant acted, the child was at least 10 years younger than the defendant" ]
+        end: "."
+        and: "AND"
+  - [ "The touching need not be done in a lewd or sexual manner." ]
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "Actually arousing, appealing to, or gratifying the lust, passions, or sexual desires of the perpetrator or the child is not required."
+      if: actually_arousing_appealing_gratifying
+  - - opt: [ "It is not a defense that the child may have consented to the act." ]
+      if: it_is_not_defense
+  - - opt:
+        - "In determining whether a person is at least 10 years older than a child, measure from the person’s birthdate to the child’s birthdate."
+      if: in_determining_whether_person
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

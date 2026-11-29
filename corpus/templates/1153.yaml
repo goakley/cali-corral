@@ -1,0 +1,33 @@
+# CALCRIM No. 1153. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1153"
+title: "Prostitution: Engaging in Act (Pen. Code, § 647(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "0df7ba750ff1b49656822761a4922cac120940b06a1aa93fc4f1b44d5e76fdae"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 647(b)”?"
+  - { id: other_compensation, type: boolean, prompt: "Include “or other compensation”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with engaging in an act of prostitution "
+    - opt: [ "in violation of Penal Code section 647", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - - "To prove that the defendant is guilty of this crime, the People must prove that the defendant willfully engaged in sexual intercourse or a lewd act with someone else in exchange for money "
+    - { opt: [ "or other compensation" ], if: other_compensation }
+    - "."
+  - - "A "
+    - { em: "lewd act" }
+    - " means touching the genitals, buttocks, or female breast of either the prostitute or customer with some part of the other person’s body for the purpose of sexual arousal or gratification of either person."
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."

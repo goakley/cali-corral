@@ -1,0 +1,38 @@
+# CALCRIM No. 1225. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1225"
+title: "Defense to Kidnapping: Protecting Child From Imminent Harm (Pen. Code, § 207(f)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008"
+  body_sha256: "581e27a0fe6835cc867a56ac450d8e3ade45151e525293e6fff1dbd821c78699"
+review: "machine-checked"
+questions:
+  - id: took_stole_enticed_away
+    type: choice
+    options:
+      - { id: o1, label: took }
+      - { id: o2, label: stole }
+      - { id: o3, label: "enticed away" }
+      - { id: o4, label: detained }
+      - { id: o5, label: concealed }
+      - { id: o6, label: harbored }
+    prompt: "Choose one"
+  - id: people_have_burden_proving
+    type: boolean
+    prompt: "Include “The People have the burden of proving beyond a reasonable doubt that…”?"
+body:
+  - - "The defendant is not guilty of kidnapping if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - choice: took_stole_enticed_away
+      options: [ [ took ], [ stole ], [ "enticed away" ], [ detained ], [ concealed ], [ harbored ] ]
+    - " a child under the age of 14 years to protect that child from danger of imminent harm."
+  - - "An "
+    - { em: "imminent harm" }
+    - " is an immediate and present threat of harm. Belief in future harm is not sufficient, no matter how great or how likely the harm is believed to be. The defendant must have believed that the child was in imminent danger."
+  - - opt:
+        - "The People have the burden of proving beyond a reasonable doubt that the defendant did not act to protect the child from the danger of imminent harm. If the People have not met this burden, you must find the defendant not guilty of kidnapping."
+      if: people_have_burden_proving

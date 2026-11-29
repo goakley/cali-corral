@@ -1,0 +1,238 @@
+# CALCRIM No. 1203. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1203"
+title: "Kidnapping: For Robbery, Rape, or Other Sex Offenses (Pen. Code, § 209(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, April 2008, February 2013, August 2013, April 2020, March 2022"
+  body_sha256: "8af67d26159bf16742e7b00e81a4534aa80524d2f8d3cdd3c4659f518a908e08"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: robbery_rape_oral_copulation
+    type: choice
+    options:
+      - { id: o1, label: robbery }
+      - { id: o2, label: rape }
+      - { id: o3, label: "oral copulation" }
+      - { id: o4, label: sodomy }
+      - { id: o5, label: "sexual penetration" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 209(b)”?"
+  - id: robbery
+    type: multi
+    options:
+      - { id: o1, label: robbery }
+      - { id: o2, label: rape }
+      - { id: o3, label: "oral copulation" }
+      - { id: o4, label: sodomy }
+      - { id: o5, label: "sexual penetration" }
+      - { id: o6, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: made_other_person_move
+    type: boolean
+    prompt: "Include “or made the other person move”?"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“The defendant did not actually and reasonably bel…”)?"
+  - id: physical_psychological
+    type: boolean
+    prompt: "Include “physical or psychological”?"
+  - id: in_order_consent_person
+    type: boolean
+    prompt: "Include “In order to consent, a person must act freely and voluntarily and kno…”?"
+  - id: robbery_2
+    type: multi
+    options:
+      - { id: o1, label: robbery }
+      - { id: o2, label: rape }
+      - { id: o3, label: "oral copulation" }
+      - { id: o4, label: sodomy }
+      - { id: o5, label: "sexual penetration" }
+    prompt: "Which apply? (one or more)"
+  - id: be_guilty_kidnapping_for
+    type: boolean
+    prompt: "Include “To be guilty of kidnapping for the purpose of (robbery/[or] rape/[or]…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of kidnapping if (he/she) reasonably and…”?"
+  - id: defendant_is_not_guilty_2
+    type: boolean
+    prompt: "Include “The defendant is not guilty of kidnapping if the other person consent…”?"
+  - id: consent_may_be_withdrawn
+    type: boolean
+    prompt: "Include “Consent may be withdrawn. If, at first, a person agreed to go with th…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with kidnapping for the purpose of "
+    - choice: robbery_rape_oral_copulation
+      options: [ [ robbery ], [ rape ], [ "oral copulation" ], [ sodomy ], [ "sexual penetration" ] ]
+    - " "
+    - opt: [ "in violation of Penal Code section 209", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intended to commit "
+          - any: robbery
+            options:
+              - [ robbery ]
+              - [ { sep: or }, " rape" ]
+              - [ { sep: or }, " oral copulation" ]
+              - [ { sep: or }, " sodomy" ]
+              - [ { sep: or }, " sexual penetration" ]
+              - - { sep: or }
+                - " "
+                - field: "text.other_offense_specified_in"
+                  hint: "insert other offense specified in statute"
+        end: ";"
+      - n: "2"
+        text:
+          - "Acting with that intent, the defendant took, held, or detained another person by using force or by instilling a reasonable fear"
+        end: ";"
+      - n: "3"
+        text:
+          - "Using that force or fear, the defendant moved the other person "
+          - { opt: [ "or made the other person move" ], if: made_other_person_move }
+          - " a substantial distance"
+        end: ";"
+      - n: "4"
+        text:
+          - "The other person was moved or made to move a distance beyond that merely incidental to the commission of a "
+          - any: robbery
+            options:
+              - [ robbery ]
+              - [ { sep: or }, " rape" ]
+              - [ { sep: or }, " oral copulation" ]
+              - [ { sep: or }, " sodomy" ]
+              - [ { sep: or }, " sexual penetration" ]
+              - - { sep: or }
+                - " "
+                - field: "text.other_offense_specified_in"
+                  hint: "insert other offense specified in statute"
+        end: ";"
+      - n: "5"
+        text:
+          - "When that movement began, the defendant already intended to commit "
+          - any: robbery
+            options:
+              - [ robbery ]
+              - [ { sep: or }, " rape" ]
+              - [ { sep: or }, " oral copulation" ]
+              - [ { sep: or }, " sodomy" ]
+              - [ { sep: or }, " sexual penetration" ]
+              - - { sep: or }
+                - " "
+                - field: "text.other_offense_specified_in"
+                  hint: "insert other offense specified in statute"
+        end: ";"
+      - n: "6"
+        text: [ "The other person did not consent to the movement" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 7 if instructing on reasonable belief in consent."
+        governs: [ element_7 ]
+      - n: "7"
+        text:
+          - "The defendant did not actually and reasonably believe that the other person consented to the movement"
+        end: "."
+        and: "AND"
+        if: element_7
+  - - "As used here, "
+    - { em: "substantial distance" }
+    - " means more than a slight or trivial distance. The movement must have increased the risk of "
+    - { opt: [ "physical or psychological" ], if: physical_psychological }
+    - " harm to the person beyond that necessarily present in the "
+    - any: robbery
+      options:
+        - [ robbery ]
+        - [ { sep: or }, " rape" ]
+        - [ { sep: or }, " oral copulation" ]
+        - [ { sep: or }, " sodomy" ]
+        - [ { sep: or }, " sexual penetration" ]
+        - - { sep: or }
+          - " "
+          - field: "text.other_offense_specified_in"
+            hint: "insert other offense specified in statute"
+    - ". In deciding whether the movement was sufficient, consider all the circumstances relating to the movement."
+  - - opt:
+        - "In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: in_order_consent_person
+  - - opt:
+        - "To be guilty of kidnapping for the purpose of "
+        - any: robbery_2
+          options:
+            - [ robbery ]
+            - [ { sep: or }, " rape" ]
+            - [ { sep: or }, " oral copulation" ]
+            - [ { sep: or }, " sodomy" ]
+            - [ { sep: or }, " sexual penetration" ]
+        - ", the defendant does not actually have to commit the "
+        - any: robbery
+          options:
+            - [ robbery ]
+            - [ { sep: or }, " rape" ]
+            - [ { sep: or }, " oral copulation" ]
+            - [ { sep: or }, " sodomy" ]
+            - [ { sep: or }, " sexual penetration" ]
+            - - { sep: or }
+              - " "
+              - field: "text.other_offense_specified_in"
+                hint: "insert other offense specified in statute"
+        - "."
+      if: be_guilty_kidnapping_for
+  - - "To decide whether the defendant intended to commit "
+    - any: robbery
+      options:
+        - [ robbery ]
+        - [ { sep: or }, " rape" ]
+        - [ { sep: or }, " oral copulation" ]
+        - [ { sep: or }, " sodomy" ]
+        - [ { sep: or }, " sexual penetration" ]
+        - - { sep: or }
+          - " "
+          - field: "text.other_offense_specified_in"
+            hint: "insert other offense specified in statute"
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on that crime."
+  - { note: "Defense: Good Faith Belief in Consent" }
+  - - opt:
+        - "The defendant is not guilty of kidnapping if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the other person consented to the movement. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe that the other person consented to the movement. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty
+  - { note: "Defense: Consent Given" }
+  - - opt:
+        - "The defendant is not guilty of kidnapping if the other person consented to go with the defendant. The other person consented if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - "("
+        - "1"
+        - ")"
+        - " freely and voluntarily agreed to go with or be moved by the defendant, "
+        - "("
+        - "2"
+        - ")"
+        - " was aware of the movement, and "
+        - "("
+        - "3"
+        - ")"
+        - " had sufficient mental capacity to choose to go with the defendant. The People have the burden of proving beyond a reasonable doubt that the other person did not consent to go with the defendant. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty_2
+  - - opt:
+        - "Consent may be withdrawn. If, at first, a person agreed to go with the defendant, that consent ended if the person changed his or her mind and no longer freely and voluntarily agreed to go with or be moved by the defendant. The defendant is guilty of kidnapping if after the other person withdrew consent, the defendant committed the crime as I have defined it."
+      if: consent_may_be_withdrawn

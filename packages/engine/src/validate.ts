@@ -134,6 +134,22 @@ export function semanticIssues(t: Template): ValidationIssue[] {
     }
   }
 
+  function checkAlts(
+    b: { alts: string; options: { text: Inline[] | string }[] },
+    path: string,
+  ): void {
+    used.add(b.alts);
+    const q = questions.get(b.alts);
+    if (!q) add(path, `unknown question "${b.alts}"`);
+    else if (q.type !== "multi") add(path, `"${b.alts}" must be a multi question`);
+    else if (q.options.length !== b.options.length)
+      add(
+        path,
+        `"${b.alts}" has ${q.options.length} options but there are ${b.options.length} paragraphs`,
+      );
+    b.options.forEach((o, k) => walkInlines(o.text, `${path}/options/${k}/text`, false));
+  }
+
   function checkRole(role: string, path: string): void {
     if (!roles.has(role)) add(path, `unknown person role "${role}" (declare it under people)`);
   }
@@ -248,6 +264,10 @@ export function semanticIssues(t: Template): ValidationIssue[] {
         checkUnbalanced(b, p);
         return walkBlocks(b.opt, `${p}/opt`);
       }
+      if ("alts" in b) {
+        checkAlts(b, p);
+        return;
+      }
       if ("elements" in b) {
         b.elements.forEach((it, j) => {
           const ep = `${p}/elements/${j}`;
@@ -260,6 +280,7 @@ export function semanticIssues(t: Template): ValidationIssue[] {
             if (it.andOutside && (it.if === undefined || it.and === undefined))
               add(ep, "andOutside needs an optional element with a conjunction");
             if (it.strayOpen) checkErratum(it.strayOpen, `${ep}/strayOpen`, true);
+            if (it.paras) checkAlts(it.paras, `${ep}/paras`);
             if (it.continuation) {
               const c = it.continuation;
               used.add(c.alt);

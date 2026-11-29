@@ -1,0 +1,68 @@
+# CALCRIM No. 1181. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1181"
+title: "Sexual Abuse of Animal (Pen. Code, § 286.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2022"
+  body_sha256: "7ea790b953480ca406ddd20dcfaefbc6ef111dcd962f4e85226333835799724c"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 286.5”?"
+  - id: animal_means_any_nonhuman
+    type: boolean
+    prompt: "Include “Animal means any nonhuman creature, whether alive or dead.”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this offense if (he/she) was a license…”?"
+  - id: defendant_is_not_guilty_2
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this offense if (he/she) was a certifi…”?"
+  - id: defendant_is_not_guilty_3
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this offense if (he/she) performed any…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual abuse of an animal "
+    - { opt: [ "in violation of Penal Code section 286.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant had sexual contact with an animal" ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant did so with the intent of sexual arousal or gratification, abuse, or financial gain"
+        end: "."
+        and: "AND"
+  - - { em: "Sexual contact" }
+    - " means any act between a person and an animal involving contact between the sex organs or anus of one and the mouth, sex organs, or anus of the other, or, without a bona fide veterinary or animal husbandry purpose, the insertion, however slight, of any part of the body of a person or any object into the vaginal or anal opening of an animal, or the insertion of any part of the body of an animal into the vaginal or anal opening of a person."
+  - - opt: [ { em: "Animal" }, " means any nonhuman creature, whether alive or dead." ]
+      if: animal_means_any_nonhuman
+  - { note: "Defense: Veterinarian" }
+  - - opt:
+        - "The defendant is not guilty of this offense if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " a licensed veterinarian who performed a lawful and accepted practice related to veterinary medicine. The People have the burden of proving beyond a reasonable doubt that the defendant was not a veterinarian who performed a lawful and accepted practice. If the People have not met this burden, you must find the defendant not guilty of this offense."
+      if: defendant_is_not_guilty
+  - { note: "Defense: Veterinary Technician" }
+  - - opt:
+        - "The defendant is not guilty of this offense if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " a certified veterinary technician who, under the guidance of a licensed veterinarian, performed a lawful and accepted practice related to veterinary medicine. The People have the burden of proving beyond a reasonable doubt that the defendant was not a veterinary technician who performed a lawful and accepted practice under the guidance of a licensed veterinarian. If the People have not met this burden, you must find the defendant not guilty of this offense."
+      if: defendant_is_not_guilty_2
+  - { note: "Defense: Conduct Authorized" }
+  - - opt:
+        - "The defendant is not guilty of this offense if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " performed any artificial insemination of animals for reproductive purposes, any accepted animal husbandry practices such as raising, breeding, or assisting with the birthing process of animals or any other practice that provides care for an animal, or to any generally accepted practices related to the judging of breed conformation. The People have the burden of proving beyond a reasonable doubt that the defendant was not authorized to perform the act. If the People have not met this burden, you must find the defendant not guilty of this offense."
+      if: defendant_is_not_guilty_3
