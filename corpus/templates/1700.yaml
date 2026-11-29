@@ -130,7 +130,7 @@ body:
               - [ "room within the building" ]
               - [ "locked vehicle" ]
               - [ structure ]
-              - [ { note: "insert other statutory target" } ]
+              - [ { field: "text.other_statutory_target", hint: "insert other statutory target", noBlank: true } ]
           - ", "
           - { pronoun: defendant, forms: [ he, she ] }
           - " intended to commit "
