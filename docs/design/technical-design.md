@@ -225,7 +225,7 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - `n` is the printed label (`1`, `1A`, `(4/5)`, `a`); jury numbering is computed.
 - `end` is the printed end punctuation (`;`, `.`, `(;/.)`, `:` or none); `and` the printed conjunction paragraph (`AND`, `[AND]`, `OR`, `[OR]`). For an optional element the conjunction prints inside its brackets (`[AND` … `3. …]`), or with `andOutside: true` as its own line before them (`[AND]` then `[3. …]`).
 - Where the number sits (rendering rule 11; the number is always shown): `label: outside` for "1. [text]", `label: bracketed` for "[1.] text" or "[1.] [text]", `label: with-and` for "[AND" / "2.] text" (the conjunction then behaves as bracketed). `strayOpen: <erratum>` prints a stray "[" before the number. `note` prints a drafter note between the conjunction line and the element. `end` may also be `(./;)`; `and` may also be `BUT`.
-- Groups: `sequential: true` numbers alternatives given together one after another, keeping their printed letters (540B: 5A/5B, then 6A/6B). Elements after the first in an alternative may print a conjunction ("5A. …; AND 5B. …"), always shown.
+- Groups: `sequential: true` numbers alternatives given together one after another, keeping their printed letters (540B: 5A/5B, then 6A/6B). In a lettered list the printed letters are kept as printed (2044: "B(1)", "B(2)"). Elements after the first in an alternative may print a conjunction ("5A. …; AND 5B. …"), always shown.
 - `prefix: "B"` numbers a nested list B1., B2., … (507).
 - `span: start | middle | end` puts one printed bracket around several consecutive optional elements with the same condition ("[3. …" / "4. …" / "5. …]", 640–642); numbering continues from the list.
 - `continuation: {alt, options: [{note?, text}]}` holds alternatives that finish an element's sentence, each printed as its own bracketed paragraph after a note (1000: "3. The defendant accomplished the intercourse by" / "<Alternative 3A—…>" / "[force, violence, …]"). Jury text joins the chosen one onto the element.
@@ -235,7 +235,7 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - `end: "(;/)"` (948) gives ";" before another element and nothing when last, as printed.
 - Blocks that carry an erratum are exempt from the doubled-punctuation and list-end checks, so a recorded misprint is reproduced as printed (1002's "not guilty.].").
 - A field may carry `possessive: "’s"` for "______’s <insert name of decedent>"; jury text is the value plus "’s".
-- `conj` sets the list's conjunction (default `AND`); `style: alpha` letters a sub-list; `plain: true` marks a numbered list of complete sentences (verdict-form directions) whose printed punctuation is kept and which gets no conjunction.
+- `conj` sets the list's conjunction (default `AND`); `style: alpha` (or `upper`) letters a sub-list, keeping each printed letter even when earlier items are left out (2044); only a label printed as a choice of letters, "(A/B)", is computed from the items given (1804); `plain: true` marks a numbered list of complete sentences (verdict-form directions) whose printed punctuation is kept and which gets no conjunction.
 
 ### 4.7 Errata and links to other instructions
 

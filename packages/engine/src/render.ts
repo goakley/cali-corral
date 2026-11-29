@@ -395,11 +395,9 @@ function renderElements(
         ? `(${number})`
         : prefix !== undefined
           ? `${prefix}${number}`
-          : style === "alpha"
-            ? String.fromCharCode(96 + number)
-            : style === "upper"
-              ? String.fromCharCode(64 + number)
-              : undefined);
+          : style === "alpha" || style === "upper"
+            ? letterLabel(style, number, e.n)
+            : undefined);
     if (l !== undefined) b.label = l;
     if (style === "paren") b.keepCase = true;
     out.push(b);
@@ -465,7 +463,14 @@ function renderElements(
       if (j > 0) out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.or ?? "OR") }] });
       g.options[oi]!.elements.forEach((e, k) => {
         inner(e, k);
-        push(e, n, isFinal(oi, k), `${n}${e.n.replace(/^\d+/, "")}`);
+        push(
+          e,
+          n,
+          isFinal(oi, k),
+          style === "alpha" || style === "upper"
+            ? letterLabel(style, n, e.n)
+            : `${n}${e.n.replace(/^\d+/, "")}`,
+        );
       });
     });
   });
@@ -473,16 +478,26 @@ function renderElements(
 }
 
 /**
- * Label of an element in a sequential group: the computed number or letter
- * with the printed sub-label kept. "(5A/6A)" → "6A" (540B); in a lettered
- * list, "B(2)" → "A(2)" when B's alternative is the first given (2044).
+ * Label of an element in a sequential group: the computed number with the
+ * printed letters kept, "(5A/6A)" → "6A" (540B). Lettered lists keep their
+ * printed letters (letterLabel).
  */
 function sequentialLabel(style: string, n: number, printed: string): string {
-  if (style === "upper" || style === "alpha")
-    return (
-      String.fromCharCode((style === "upper" ? 64 : 96) + n) + printed.replace(/^[A-Za-z]/, "")
-    );
+  if (style === "upper" || style === "alpha") return letterLabel(style, n, printed);
   return `${n}${/([A-Z]+)\)?$/.exec(printed)?.[1] ?? ""}`;
+}
+
+/**
+ * Label of an item in a lettered list. A letter CALCRIM prints is kept as
+ * printed, even when items before it are left out: 2044's "B(1)" stays
+ * "B(1)" without A (owner, 2026-11-29). Only a label printed as a choice of
+ * letters, "(A/B)" or "(A/B/C)" (1804), is worked out from the items given:
+ * the nth item given gets the nth letter.
+ */
+function letterLabel(style: "alpha" | "upper", n: number, printed: string): string {
+  const m = /^\([A-Za-z](?:\/[A-Za-z])+\)(.*)$/.exec(printed);
+  if (!m) return printed;
+  return String.fromCharCode((style === "upper" ? 64 : 96) + n) + m[1];
 }
 
 /**

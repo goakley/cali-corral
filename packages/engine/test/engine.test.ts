@@ -118,7 +118,7 @@ describe("conditions", () => {
       "1. One;\n\nAND\n\n2. Two:\n\nA. Sub a;\n\nAND\n\nB. Sub b.",
     );
   });
-  it("letters sequential alternatives in a lettered list, keeping sub-labels (2044)", () => {
+  it("keeps printed letters in a lettered list even when earlier items are left out (2044)", () => {
     const t = tpl(
       [
         {
@@ -151,10 +151,27 @@ describe("conditions", () => {
       "AND",
       "B(2). Bb two(./;)]",
     ]);
-    expect(jury(t, { answers: { acts: ["b"] } })).toBe("A(1). Bb one;\n\nAND\n\nA(2). Bb two.");
+    expect(jury(t, { answers: { acts: ["b"] } })).toBe("B(1). Bb one;\n\nAND\n\nB(2). Bb two.");
     expect(jury(t, { answers: { acts: ["a", "b"] } })).toBe(
       "A. Aa;\n\nOR\n\nB(1). Bb one;\n\nAND\n\nB(2). Bb two.",
     );
+  });
+  it('works out a letter printed as a choice of letters, "(A/B)" (1804)', () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "A", text: "Aa", end: "(;/.)", if: "a" },
+            { n: "(A/B)", text: "Bb", end: "(;/.)", and: "[OR]", if: "b", andOutside: true },
+            { n: "C", text: "Cc", end: ".", and: "[OR]", if: "c", andOutside: true },
+          ],
+          style: "upper",
+        },
+      ],
+      [bool("a"), bool("b"), bool("c")],
+    );
+    expect(jury(t, { answers: { a: false, b: true, c: true } })).toBe("A. Bb;\n\nOR\n\nC. Cc.");
+    expect(jury(t, { answers: { a: true, b: true, c: false } })).toBe("A. Aa;\n\nOR\n\nB. Bb.");
   });
   it("rejects malformed expressions", () => {
     expect(() => parseCondition("a &")).toThrow(ConditionError);

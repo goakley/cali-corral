@@ -303,7 +303,8 @@ export interface ElementGroup extends Unbalanced {
   /**
    * Alternatives given together are numbered in sequence, each taking its own
    * number with its printed letters: 5A/5B, then 6A/6B (540B; rule 11). Used
-   * where CALCRIM prints labels such as "(5A/6A)".
+   * where CALCRIM prints labels such as "(5A/6A)". In a lettered list the
+   * printed letters are kept as printed (2044: "B(1)" stays "B(1)").
    */
   sequential?: true;
   /**

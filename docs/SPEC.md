@@ -319,6 +319,7 @@ Some official markup doesn't fully determine the jury text. The engine resolves 
 11. **Element numbers** (attorney review, 2026-11-28):
     - Every element that CALCRIM prints with a number keeps a number in jury text, even when it is the only element given. A number printed in brackets ("[1.]", "[(1/2).]") is shown too.
     - Numbers run in sequence and never skip. Alternatives given together are numbered one after another: in 540B, 5A and 5B, then 6A and 6B, then 7A and 7B.
+    - Letters CALCRIM prints are kept as printed, even when items before them are left out: in 2044, with alternative A not given, the next items are still "B(1)" and "B(2)" (owner, 2026-11-29). Only a label printed as a choice of letters, such as 1804's "(A/B)" or "(A/B/C)", is worked out from the items given: the first item given is A, the second B, and so on.
     - Text printed outside brackets is never dropped. In 560, "1. [That goes beyond …;]" / "[AND" / "2.] Whose natural …" with the bracketed part left out reads "1. Whose natural and probable consequences …": the printed "1." numbers the item that remains.
 
 **A practicing attorney reviewed and approved rules 1–10 on 2026-11-22**, including the refinement in rule 3, **and rule 11 on 2026-11-28** (technical design §12). This is the rendering-rules part of Gate 0. Any change to a rule needs the same sign-off again, and every affected render is regenerated.
