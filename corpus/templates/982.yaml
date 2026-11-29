@@ -1,0 +1,141 @@
+# CALCRIM No. 982. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "982"
+title: "Brandishing Firearm or Deadly Weapon to Resist Arrest (Pen. Code, § 417.8)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, February 2013, September 2019, September 2020, March 2022, October 2025"
+  body_sha256: "9ccf50c18a1c886e57502efc522617ce924b88209aae23a0fee617f74156447a"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: firearm_deadly_weapon
+    type: choice
+    options: [ { id: o1, label: firearm }, { id: o2, label: "deadly weapon" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 417.8”?"
+  - id: him_her_someone_else
+    type: choice
+    options: [ { id: o1, label: "him/her" }, { id: o2, label: "someone else" } ]
+    prompt: "Choose one"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: that_is_inherently_deadly
+    type: boolean
+    prompt: "Include “that is inherently deadly or one”?"
+  - id: deadly_weapon_is_any
+    type: boolean
+    prompt: "Include “A deadly weapon is any object, instrument, or weapon [that is inheren…”?"
+  - id: object_is_inherently_deadly
+    type: boolean
+    prompt: "Include “An object is inherently deadly if it is deadly or dangerous in the or…”?"
+  - id: in_deciding_whether_object
+    type: boolean
+    prompt: "Include “In deciding whether an object is a deadly weapon, consider all the su…”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: firearm
+    type: multi
+    options:
+      - { id: o1, label: firearm }
+      - { id: o2, label: "deadly weapon" }
+      - { id: o3, label: "great bodily injury" }
+    prompt: "Which apply? (one or more)"
+  - id: term_s_firearm_deadly
+    type: boolean
+    prompt: "Include “The term[s] (firearm[,]/deadly weapon[,]/[and] great bodily injury) (…”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with brandishing a "
+    - { choice: firearm_deadly_weapon, options: [ [ firearm ], [ "deadly weapon" ] ] }
+    - " to resist arrest or detention "
+    - { opt: [ "in violation of Penal Code section 417.8" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant drew or exhibited a "
+          - { choice: firearm_deadly_weapon, options: [ [ firearm ], [ "deadly weapon" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant drew or exhibited the "
+          - { choice: firearm_deadly_weapon, options: [ [ firearm ], [ "deadly weapon" ] ] }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to resist arrest or to prevent a peace officer from arresting or detaining "
+          - choice: him_her_someone_else
+            options: [ [ { pronoun: defendant, forms: [ him, her ], bare: true } ], [ "someone else" ] ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "A "
+        - { em: "deadly weapon" }
+        - " is any object, instrument, or weapon "
+        - { opt: [ "that is inherently deadly or one" ], if: that_is_inherently_deadly }
+        - " that is used in such a way that it is capable of causing and likely to cause death or great bodily injury."
+      if: deadly_weapon_is_any
+  - - opt:
+        - "An object is "
+        - { em: "inherently deadly" }
+        - " if it is deadly or dangerous in the ordinary use for which it was designed."
+      if: object_is_inherently_deadly
+  - - opt:
+        - "In deciding whether an object is a deadly weapon, consider all the surrounding circumstances."
+      if: in_deciding_whether_object
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: firearm
+          options:
+            - [ { em: firearm }, { sep: "," } ]
+            - [ { em: "deadly weapon" }, { sep: "," } ]
+            - [ { sep: and }, " ", { em: "great bodily injury" } ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_firearm_deadly
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+people: { officer: { label: "Officer", uses: [ agency ] } }

@@ -1,0 +1,90 @@
+# CALCRIM No. 1035. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1035"
+title: "Sodomy of a Disabled Person in a Mental Hospital (Pen. Code, § 286(h))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: dc46f69d427bc0706e06bf92d4712959d2441c6887a6b2621e68b151886f5f09
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 286(h)”?"
+  - id: mental_disorder_developmental_physical
+    type: choice
+    options:
+      - { id: o1, label: "mental disorder" }
+      - { id: o2, label: "developmental or physical disability" }
+    prompt: "Choose one"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+  - id: state_hospital_mental_health
+    type: choice
+    options: [ { id: o1, label: "state hospital" }, { id: o2, label: "mental health facility" } ]
+    prompt: "Choose one"
+  - id: is_state_hospital_mental
+    type: boolean
+    prompt: "Include “___ is a (state hospital/mental health facility).”?"
+  - id: state_hospital_other_mental
+    type: boolean
+    prompt: "Include “A state hospital or other mental health facility includes a state hos…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sodomy of a mentally or physically disabled person in a mental hospital "
+    - opt: [ "in violation of Penal Code section 286", "(", h, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of sodomy with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The other person had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " from legally consenting"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew or reasonably should have known that the other person had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " from legally consenting"
+        end: ";"
+      - n: "4"
+        text:
+          - "At the time of the act, both people were confined in a state hospital or other mental health facility"
+        end: "."
+        and: "AND"
+  - - { em: "Sodomy" }
+    - " is any penetration, no matter how slight, of the anus of one person by the penis of another person. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+  - - "A person is "
+    - { em: "prevented from legally consenting" }
+    - " if he or she is unable to understand the act, its nature, and probable consequences."
+  - - opt:
+        - field: "text.if_appropriate_insert_name"
+          hint: "If appropriate, insert name of facility"
+        - " is a "
+        - choice: state_hospital_mental_health
+          options: [ [ "state hospital" ], [ "mental health facility" ] ]
+        - "."
+      if: is_state_hospital_mental
+    - " "
+    - opt:
+        - "A "
+        - { em: "state hospital or other mental health facility" }
+        - " includes a state hospital for the care and treatment of the mentally disordered or any other public or private facility approved by a county mental health director for the care and treatment of the mentally disordered."
+      if: state_hospital_other_mental

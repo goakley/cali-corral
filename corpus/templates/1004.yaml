@@ -1,0 +1,59 @@
+# CALCRIM No. 1004. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1004"
+title: "Rape of a Disabled Woman (Pen. Code, § 261(a)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2012, March 2022"
+  body_sha256: "6d89d54cd38ae817579dd52cd6844aa07d01c0eee8bd2c0aded46d7b3482a503"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 261(a)(1)”?"
+  - id: mental_disorder_developmental_physical
+    type: choice
+    options:
+      - { id: o1, label: "mental disorder" }
+      - { id: o2, label: "developmental or physical disability" }
+    prompt: "Choose one"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with raping a mentally or physically disabled woman "
+    - opt: [ "in violation of Penal Code section 261", "(", a, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant had sexual intercourse with a woman" ], end: ";" }
+      - n: "2"
+        text: [ "He and the woman were not married to each other at the time of the intercourse" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The woman had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented her from legally consenting"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew or reasonably should have known that the woman had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented her from legally consenting"
+        end: "."
+        and: "AND"
+  - - { em: "Sexual intercourse" }
+    - " means any penetration, no matter how slight, of the vagina or genitalia by the penis. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+  - - "A woman is "
+    - { em: "prevented from legally consenting" }
+    - " if she is unable to understand the act, its nature, and possible consequences."

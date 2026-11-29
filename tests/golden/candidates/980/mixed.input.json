@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "element_3": true,
+    "in_self_defense": [
+      "o2"
+    ],
+    "passenger_vehicle_motorcycle_motor": "o5",
+    "motor_vehicle_includes_passenger": false,
+    "motor_vehicle_is_proceeding": true,
+    "firearm_is_any_device": false,
+    "firearm": "o1",
+    "term_s_firearm_is": false,
+    "it_is_not_required": true,
+    "term_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_term": "example other term",
+    "other_type_motor_vehicle": "example other type motor vehicle"
+  }
+}

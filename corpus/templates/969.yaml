@@ -1,0 +1,90 @@
+# CALCRIM No. 969. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "969"
+title: "Permitting Someone to Shoot From Vehicle (Pen. Code, § 26100(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, March 2024*"
+  body_sha256: "39b0d0999b30234f7aa4998ea0d26bf7b58ff87613695dcd1e6f0a146999b0ec"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 26100(b)”?"
+  - id: driver
+    type: multi
+    options: [ { id: o1, label: driver }, { id: o2, label: owner } ]
+    prompt: "Which apply? (one or more)"
+  - id: vehicle_owner_who_permits
+    type: boolean
+    prompt: "Include “A vehicle owner who permits someone else to shoot a firearm from the…”?"
+  - id: vehicle_is_device_by
+    type: boolean
+    prompt: "Include “A vehicle is a device by which people or things may be moved on a roa…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: firearm
+    type: choice
+    options: [ { id: o1, label: firearm }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: term_s_firearm_is
+    type: boolean
+    prompt: "Include “The term[s] (firearm/___) (is/are) defined in another instruction to…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with permitting someone to shoot from a vehicle "
+    - opt: [ "in violation of Penal Code section 26100", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was the "
+          - { any: driver, options: [ [ driver ], [ { sep: or }, " owner" ] ] }
+          - " of a vehicle"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant permitted someone to shoot a firearm from the vehicle" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " permitting someone to shoot a firearm from the vehicle"
+        end: ";"
+      - n: "4"
+        text: [ "The other person shot the firearm from the vehicle" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A vehicle owner who permits someone else to shoot a firearm from the vehicle is guilty even if the owner is not in the vehicle when the shooting happens."
+      if: vehicle_owner_who_permits
+  - - opt:
+        - "A "
+        - { em: vehicle }
+        - " is a device by which people or things may be moved on a road or highway. A vehicle does not include a device that is moved only by human power or used only on stationary rails or tracks."
+      if: vehicle_is_device_by
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - choice: firearm
+          options: [ [ { em: firearm } ], [ { field: "text.other_term", hint: "insert other term" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_firearm_is

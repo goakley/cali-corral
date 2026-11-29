@@ -1,0 +1,45 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "accomplice": true,
+    "someone_else": true,
+    "caused_touch_his": [
+      "o1",
+      "o2"
+    ],
+    "element_2_alternative": "o2",
+    "or": true,
+    "person_does_not_unlawfully": true,
+    "touching_is_done_against": true,
+    "aid_facilitate_promote": [
+      "o1",
+      "o2"
+    ],
+    "person_is_accomplice_if": true,
+    "actually_reasonably_believed_that": true,
+    "defendant_is_not_guilty": true
+  },
+  "people": {
+    "complaining_witness": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    },
+    "third_person": {
+      "name": "Riley Placeholder",
+      "title": "highway patrol officer",
+      "agency": "the Department of Fish and Wildlife",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

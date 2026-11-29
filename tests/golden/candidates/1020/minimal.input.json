@@ -1,0 +1,22 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation_penal_code": false,
+    "mental_disorder_developmental_physical": "o1",
+    "state_hospital_mental_health": "o1",
+    "is_state_hospital_mental": false,
+    "state_hospital_other_mental": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_facility": "example name facility"
+  }
+}

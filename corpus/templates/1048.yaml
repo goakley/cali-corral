@@ -1,0 +1,138 @@
+# CALCRIM No. 1048. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1048"
+title: "Sexual Penetration of an Unconscious Person (Pen. Code, § 289(d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2020"
+  body_sha256: "0d4d1c3678a864211b82e640cfb022230cd52f9097eec1e311f224205e1c4607"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 289(d)”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: foreign_object
+    type: multi
+    options:
+      - { id: o1, label: "foreign object" }
+      - { id: o2, label: substance }
+      - { id: o3, label: instrument }
+      - { id: o4, label: device }
+      - { id: o5, label: "unknown object" }
+    prompt: "Which apply? (one or more)"
+  - id: penetration_however_slight
+    type: multi
+    options:
+      - id: o1
+        label: "penetration, however slight, of the genital or anal opening of the other person"
+      - id: o2
+        label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
+      - id: o3
+        label: "causing the other person to penetrate, however slightly, his or her own genital…"
+    prompt: "Which apply? (one or more)"
+  - id: unconscious_asleep
+    type: multi
+    options:
+      - { id: o1, label: "unconscious or asleep" }
+      - { id: o2, label: "not aware that the act is occurring" }
+      - id: o3
+        label: "not aware of the essential characteristics of the act because the perpetrator t…"
+      - id: o4
+        label: "not aware of the essential characteristics of the act because the perpetrator f…"
+    prompt: "Which apply? (one or more)"
+  - id: foreign_object_substance_instrument
+    type: boolean
+    prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"
+  - id: unknown_object_includes_any
+    type: boolean
+    prompt: "Include “An unknown object includes any foreign object, substance, instrument,…”?"
+  - id: penetration_for_sexual_abuse
+    type: boolean
+    prompt: "Include “Penetration for sexual abuse means penetration for the purpose of cau…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual penetration of a person who was unconscious of the nature of the act "
+    - opt: [ "in violation of Penal Code section 289", "(", d, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of sexual penetration with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The penetration was accomplished by using "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: foreign_object
+            options:
+              - [ "foreign object", { sep: "," } ]
+              - [ { sep: or }, " substance", { sep: "," } ]
+              - [ { sep: or }, " instrument", { sep: "," } ]
+              - [ { sep: or }, " device", { sep: "," } ]
+              - [ { sep: or }, " unknown object" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The other person was unable to resist because "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " unconscious of the nature of the act"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew that the other person was unable to resist because "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " unconscious of the nature of the act"
+        end: "."
+        and: "AND"
+  - - { em: "Sexual penetration" }
+    - " means "
+    - any: penetration_however_slight
+      options:
+        - [ "penetration, however slight, of the genital or anal opening of the other person" ]
+        - - { sep: or }
+          - " causing the other person to penetrate, however slightly, the defendant’s or someone else’s genital or anal opening"
+        - - { sep: or }
+          - " causing the other person to penetrate, however slightly, his or her own genital or anal opening"
+    - " for the purpose of sexual abuse, arousal, or gratification."
+  - - "A person is "
+    - { em: "unconscious of the nature of the act" }
+    - " if he or she is "
+    - any: unconscious_asleep
+      options:
+        - [ "unconscious or asleep" ]
+        - [ { sep: or }, " not aware that the act is occurring" ]
+        - - { sep: or }
+          - " not aware of the essential characteristics of the act because the perpetrator tricked, lied to, or concealed information from the person"
+        - - { sep: or }
+          - " not aware of the essential characteristics of the act because the perpetrator fraudulently represented that the sexual penetration served a professional purpose when it served no professional purpose"
+    - "."
+  - - opt:
+        - "A "
+        - { em: "foreign object, substance, instrument, or device" }
+        - " includes any part of the body except a sexual organ."
+      if: foreign_object_substance_instrument
+    - " "
+    - opt:
+        - "An "
+        - { em: "unknown object" }
+        - " includes any foreign object, substance, instrument, or device, or any part of the body, including a penis, if it is not known what object penetrated the opening."
+      if: unknown_object_includes_any
+  - - opt:
+        - "Penetration for "
+        - { em: "sexual abuse" }
+        - " means penetration for the purpose of causing pain, injury, or discomfort."
+      if: penetration_for_sexual_abuse

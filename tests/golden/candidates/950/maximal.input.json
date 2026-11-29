@@ -1,0 +1,32 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "alternate_juror": true,
+    "unlawfully": true,
+    "element_4": true,
+    "in_self_defense": [
+      "o1",
+      "o2"
+    ],
+    "someone_else": true,
+    "by_causing_object": [
+      "o1",
+      "o2"
+    ],
+    "touching_can_be_done": true,
+    "touching_may_have_taken": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name": "example name"
+  }
+}

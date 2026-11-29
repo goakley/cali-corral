@@ -851,3 +851,62 @@ describe("one bracket around several optional elements", () => {
     expect(jury(t, { answers: { s: false } })).toBe("1. First.");
   });
 });
+
+describe("alternatives that finish an element's sentence", () => {
+  it("prints them as bracketed paragraphs and joins the chosen one in jury text", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: ";" },
+            {
+              n: "2",
+              and: "AND",
+              text: "The defendant accomplished it by",
+              end: "",
+              continuation: {
+                alt: "how",
+                options: [
+                  { note: "Alternative 2A—force", text: "force." },
+                  { note: "Alternative 2B—threats", text: "threats." },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+      [choiceQ("how", "force", "threats")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. One;",
+      "AND",
+      "2. The defendant accomplished it by",
+      "<Alternative 2A—force>",
+      "[force.]",
+      "<Alternative 2B—threats>",
+      "[threats.]",
+    ]);
+    expect(jury(t, { answers: { how: "threats" } })).toBe(
+      "1. One;\n\nAND\n\n2. The defendant accomplished it by threats.",
+    );
+  });
+});
+
+describe("the (;/) ending", () => {
+  it("gives ';' before another element and nothing when last, as printed", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: "(;/)" },
+            { n: "2", text: "Two", end: ".", if: "b", and: "AND" },
+          ],
+        },
+      ],
+      [bool("b")],
+    );
+    expect(jury(t, { answers: { b: true } })).toBe("1. One;\n\nAND\n\n2. Two.");
+    expect(jury(t, { answers: { b: false } })).toBe("1. One");
+  });
+});

@@ -1,0 +1,69 @@
+# CALCRIM No. 1018. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1018"
+title: "Oral Copulation of an Unconscious Person (Pen. Code, § 287(a), (f))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015"
+  body_sha256: ca9ac1bd9480cb371e25aa2b62d1f5d476c848d85591aa2547fb71f5efdb1e58
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 287(f)”?"
+  - id: unconscious_asleep
+    type: multi
+    options:
+      - { id: o1, label: "unconscious or asleep" }
+      - { id: o2, label: "not aware that the act is occurring" }
+      - id: o3
+        label: "not aware of the essential characteristics of the act because the perpetrator t…"
+      - id: o4
+        label: "not aware of the essential characteristics of the act because the perpetrator f…"
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with oral copulation of a person who was unconscious of the nature of the act "
+    - opt: [ "in violation of Penal Code section 287", "(", f, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of oral copulation with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The other person was unable to resist because "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " unconscious of the nature of the act"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that the other person was unable to resist because "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " unconscious of the nature of the act"
+        end: "."
+        and: "AND"
+  - - { em: "Oral copulation" }
+    - " is any contact, no matter how slight, between the mouth of one person and the sexual organ or anus of another person. Penetration is not required."
+  - - "A person is "
+    - { em: "unconscious of the nature of the act" }
+    - " if he or she is "
+    - any: unconscious_asleep
+      options:
+        - [ "unconscious or asleep" ]
+        - [ { sep: or }, " not aware that the act is occurring" ]
+        - - { sep: or }
+          - " not aware of the essential characteristics of the act because the perpetrator tricked, lied to, or concealed information from the person"
+        - - { sep: or }
+          - " not aware of the essential characteristics of the act because the perpetrator fraudulently represented that the oral copulation served a professional purpose when it served no professional purpose"
+    - "."

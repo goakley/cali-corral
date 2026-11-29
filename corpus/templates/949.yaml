@@ -1,0 +1,159 @@
+# CALCRIM No. 949. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "949"
+title: "Battery Against School Employee (Pen. Code, §§ 242, 243.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2025"
+  body_sha256: bc061d686ee5fe026b64a564a87b1b4b4e552e09101c7cc0adeaedb63e7a02f4
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 243.6”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: element_3_alternative
+    type: choice
+    options: [ { id: o1, label: "3A—performing duties" }, { id: o2, label: "3B—retaliation" } ]
+    prompt: "Which alternative for element 3?"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“___ suffered injury as a result of the force used”)?"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: slightest_touching_can_be
+    type: boolean
+    prompt: "Include “The slightest touching can be enough if it is done in a rude or angry…”?"
+  - id: touching_does_not_have
+    type: boolean
+    prompt: "Include “The touching does not have to cause pain or injury of any kind.”?"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the touching occurred off campus or outside…”?"
+  - id: injury_is_any_physical
+    type: boolean
+    prompt: "Include “An injury is any physical injury that requires professional medical t…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with battery against a school employee "
+    - { opt: [ "in violation of Penal Code section 243.6" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ { field: "text.name", hint: "Insert name" }, " was a school employee" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant willfully "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " touched "
+          - { field: "text.name", hint: "insert name" }
+          - " in a harmful or offensive manner"
+        end: ";"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—performing duties"
+            elements:
+              - n: "3"
+                text:
+                  - "When the defendant acted, "
+                  - { field: "text.name", hint: "insert name" }
+                  - " was performing "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " duties as a school employee"
+                end: ";"
+          - note: "Alternative 3B—retaliation"
+            elements:
+              - n: "3"
+                text:
+                  - "When the defendant acted, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " "
+                  - { agree: defendant, sg: was, pl: were }
+                  - " retaliating against "
+                  - { field: "text.name", hint: "insert name" }
+                  - " because of something "
+                  - { field: "text.name", hint: "insert name" }
+                  - " had done while performing "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " duties as a school employee"
+                end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, that "
+          - { field: "text.name", hint: "insert name" }
+          - " was a school employee"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 when the defendant is charged with felony battery based on injury."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - { field: "text.name", hint: "insert name" }
+          - " suffered injury as a result of the force used"
+        end: "(;/.)"
+        and: "[AND]"
+        if: element_5
+        andOutside: true
+      - note: "Give element 6 when instructing on self-defense or defense of another."
+        governs: [ element_6 ]
+      - n: "6"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_6
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "Making contact with another person, including through his or her clothing, is enough to commit a battery. "
+    - opt: [ "The slightest touching can be enough if it is done in a rude or angry way." ]
+      if: slightest_touching_can_be
+    - " "
+    - opt: [ "The touching does not have to cause pain or injury of any kind." ]
+      if: touching_does_not_have
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt:
+        - "It is not a defense that the touching occurred off campus or outside regular school hours."
+      if: it_is_not_defense
+  - - "A "
+    - { em: "school employee" }
+    - " is any person employed as a permanent or probationary certificated or classified employee of a school district on a part-time or full-time basis, including a substitute teacher, student teacher, or school board member."
+  - - opt:
+        - "An "
+        - { em: injury }
+        - " is any physical injury that requires professional medical treatment. The question whether an injury requires such treatment cannot be answered simply by deciding whether or not a person sought or received treatment. You may consider those facts, but you must decide this question based on the nature, extent, and seriousness of the injury itself."
+      if: injury_is_any_physical

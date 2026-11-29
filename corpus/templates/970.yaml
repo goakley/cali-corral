@@ -1,0 +1,111 @@
+# CALCRIM No. 970. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "970"
+title: "Shooting Firearm or BB Device in Grossly Negligent Manner (Pen. Code, § 246.3)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, February 2012, September 2019, September 2020, October 2025"
+  body_sha256: "42e40f7c637d431f0a990787bca433b6a8a2b460d87d5c19d57599c85c417d9d"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: firearm_bb_device
+    type: choice
+    options: [ { id: o1, label: firearm }, { id: o2, label: "BB Device" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 246.3”?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: bb_device_is_any
+    type: boolean
+    prompt: "Include “A BB device is any instrument that expels a projectile, such as a BB…”?"
+  - id: great_bodily_injury
+    type: multi
+    options: [ { id: o1, label: "great bodily injury" }, { id: o2, label: firearm } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_great_bodily
+    type: boolean
+    prompt: "Include “The term[s] (great bodily injury/[and] firearm) (is/are) defined in a…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with shooting a "
+    - { choice: firearm_bb_device, options: [ [ firearm ], [ "BB Device" ] ] }
+    - " in a grossly negligent manner "
+    - { opt: [ "in violation of Penal Code section 246.3" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intentionally shot a "
+          - { choice: firearm_bb_device, options: [ [ firearm ], [ "BB device" ] ] }
+        end: ";"
+      - { n: "2", text: [ "The defendant did the shooting with gross negligence" ], end: ";" }
+      - n: "3"
+        text: [ "The shooting could have resulted in the injury or death of a person" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 4 when instructing on self-defense or defense of another."
+        governs: [ element_4 ]
+      - n: "4"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_4
+  - - { em: "Gross negligence" }
+    - " involves more than ordinary carelessness, inattention, or mistake in judgment. A person acts with gross negligence when:"
+  - elements:
+      - n: "1"
+        text:
+          - "He or she acts in a reckless way that creates a high risk of death or great bodily injury"
+        end: "."
+      - n: "2"
+        text: [ "A reasonable person would have known that acting in that way would create such a risk" ]
+        end: "."
+        and: "AND"
+    plain: true
+  - - "In other words, a person acts with gross negligence when the way he or she acts is so different from the way an ordinarily careful person would act in the same situation that his or her act amounts to disregard for human life or indifference to the consequences of that act."
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "A "
+        - { em: "BB device" }
+        - " is any instrument that expels a projectile, such as a BB or a pellet, through the force of air pressure, gas pressure, or spring action."
+      if: bb_device_is_any
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: great_bodily_injury
+          options: [ [ { em: "great bodily injury" } ], [ { sep: and }, " ", { em: firearm } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_great_bodily

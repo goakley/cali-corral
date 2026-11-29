@@ -1,0 +1,36 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "unlawfully": true,
+    "element_4": true,
+    "in_self_defense": [
+      "o1",
+      "o2"
+    ],
+    "someone_else": true,
+    "by_causing_object": [
+      "o1",
+      "o2"
+    ],
+    "touching_can_be_done": true
+  },
+  "people": {
+    "complaining_witness": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_e_g_private": "example description e g private"
+  }
+}

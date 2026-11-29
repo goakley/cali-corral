@@ -1,0 +1,81 @@
+# CALCRIM No. 1037. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1037"
+title: "Sodomy While in Custody (Pen. Code, § 286(e))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016"
+  body_sha256: e341af11e63aaac2209c579ba5cbd1e8223c9c37296a9374e012414c363dfcc5
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: state_prison_local_detention
+    type: choice
+    options: [ { id: o1, label: "state prison" }, { id: o2, label: "a local detention facility" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 286(e)”?"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+  - id: is_state_prison_local
+    type: boolean
+    prompt: "Include “___ is a (state prison/local detention facility).”?"
+  - id: state_prison_is_any
+    type: boolean
+    prompt: "Include “A state prison is any prison or institution maintained by the Departm…”?"
+  - id: both_adults_minors
+    type: boolean
+    prompt: "Include “or both adults and minors”?"
+  - id: local_detention_facility_includes
+    type: boolean
+    prompt: "Include “A local detention facility includes any city, county, or regional jai…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sodomy while he was confined in "
+    - choice: state_prison_local_detention
+      options: [ [ "state prison" ], [ "a local detention facility" ] ]
+    - " "
+    - opt: [ "in violation of Penal Code section 286", "(", e, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant participated in an act of sodomy with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "At the time of the act, the defendant was confined in "
+          - choice: state_prison_local_detention
+            options: [ [ "state prison" ], [ "a local detention facility" ] ]
+        end: "."
+        and: "AND"
+  - - { em: "Sodomy" }
+    - " is any penetration, no matter how slight, of the anus of one person by the penis of another person. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+  - - opt:
+        - { field: "text.name_facility", hint: "Insert name of facility" }
+        - " is a "
+        - choice: state_prison_local_detention
+          options: [ [ "state prison" ], [ "local detention facility" ] ]
+        - "."
+      if: is_state_prison_local
+    - " "
+    - opt:
+        - "A "
+        - { em: "state prison" }
+        - " is any prison or institution maintained by the Department of Corrections and Rehabilitation."
+      if: state_prison_is_any
+    - " "
+    - opt:
+        - "A "
+        - { em: "local detention facility" }
+        - " includes any city, county, or regional jail or other facility used to confine adults "
+        - { opt: [ "or both adults and minors" ], if: both_adults_minors }
+        - "."
+      if: local_detention_facility_includes

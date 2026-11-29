@@ -1,0 +1,61 @@
+# CALCRIM No. 937. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "937"
+title: "Sexual Battery: By Fraudulent Representation (Pen. Code, §§ 242, 243.4(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, March 2017"
+  body_sha256: "404743d9469a40ea8c357f6181dc3ba9207d3d69111e3e27e0a38239b0d804ba"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 243.4(c)”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual battery by fraudulent representation "
+    - opt: [ "in violation of Penal Code section 243.4", "(", c, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant touched an intimate part of "
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " body"
+        end: ";"
+      - n: "2"
+        text:
+          - "The touching was done for the specific purpose of sexual arousal, sexual gratification, or sexual abuse"
+        end: ";"
+      - n: "3"
+        text: [ "The defendant fraudulently represented that the touching served a professional purpose" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The person touched was not conscious of the sexual nature of the act because of the fraudulent representation"
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "intimate part" }
+    - " is a female’s breast or the anus, groin, sexual organ or buttocks of anyone."
+  - - "Contact must have been made with "
+    - field: "complaining_witness.name"
+      hint: "insert name of complaining witness"
+      possessive: "’s"
+    - " bare skin. This means that the defendant must have touched the bare skin of "
+    - field: "complaining_witness.name"
+      hint: "insert name of complaining witness"
+      possessive: "’s"
+    - " intimate part either directly or through the defendant’s clothing."
+  - - "A person is "
+    - { em: "not conscious of the sexual nature of the act" }
+    - " if he or she is not aware of the essential characteristics of the act because the perpetrator fraudulently represented that the touching served a professional purpose when it did not."
+people: { complaining_witness: { label: "Complaining witness", uses: [ name ] } }

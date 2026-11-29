@@ -1,0 +1,233 @@
+# CALCRIM No. 1045. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1045"
+title: "Sexual Penetration by Force, Fear, or Threats (Pen. Code, § 289(a)(1) & (2), (g))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016, April 2020, October 2021, March 2022, February 2026"
+  body_sha256: "9bd2df45568eea511e9d714589fdd22c70ef4dc0ad868f9df59e8ec230d35ac6"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 289”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: foreign_object
+    type: multi
+    options:
+      - { id: o1, label: "foreign object" }
+      - { id: o2, label: substance }
+      - { id: o3, label: instrument }
+      - { id: o4, label: device }
+      - { id: o5, label: "unknown object" }
+    prompt: "Which apply? (one or more)"
+  - id: by_force_violence_duress
+    type: boolean
+    prompt: "Include “by force, violence, duress, menace, or fear of immediate and unlawful…”?"
+  - id: by_threatening_retaliate_against
+    type: boolean
+    prompt: "Include “by threatening to retaliate against someone when there was a reasonab…”?"
+  - id: by_threatening_use_authority
+    type: boolean
+    prompt: "Include “by threatening to use the authority of a public office to incarcerate…”?"
+  - id: penetration_however_slight
+    type: multi
+    options:
+      - id: o1
+        label: "penetration, however slight, of the genital or anal opening of the other person"
+      - id: o2
+        label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
+      - id: o3
+        label: "causing the other person to penetrate, however slightly, his or her own genital…"
+    prompt: "Which apply? (one or more)"
+  - id: foreign_object_substance_instrument
+    type: boolean
+    prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"
+  - id: unknown_object_includes_any
+    type: boolean
+    prompt: "Include “An unknown object includes any foreign object, substance, instrument,…”?"
+  - id: penetration_for_sexual_abuse
+    type: boolean
+    prompt: "Include “Penetration for sexual abuse means penetration for the purpose of cau…”?"
+  - id: consent_person_must_know
+    type: boolean
+    prompt: "Include “To consent, a person must know the nature of the act or transaction i…”?"
+  - id: dated_were_married_had
+    type: choice
+    options:
+      - { id: o1, label: dated }
+      - { id: o2, label: "were married" }
+      - { id: o3, label: "had been married" }
+    prompt: "Choose one"
+  - id: evidence_that_defendant_other
+    type: boolean
+    prompt: "Include “Evidence that the defendant and the other person (dated/were married/…”?"
+  - id: requested_suggested_communicated
+    type: choice
+    options:
+      - { id: o1, label: requested }
+      - { id: o2, label: suggested }
+      - { id: o3, label: communicated }
+    prompt: "Choose one"
+  - id: evidence_that_other_person
+    type: boolean
+    prompt: "Include “Evidence that the other person (requested/suggested/communicated) tha…”?"
+  - id: act_is_accomplished_by
+    type: boolean
+    prompt: "Include “An act is accomplished by force if a person uses enough physical forc…”?"
+  - { id: submit, type: boolean, prompt: "Include “or submit to”?" }
+  - id: duress_means_direct_implied
+    type: boolean
+    prompt: "Include “Duress means a direct or implied threat of force, violence, danger, h…”?"
+  - id: retribution_is_form_payback
+    type: boolean
+    prompt: "Include “Retribution is a form of payback or revenge.”?"
+  - id: menace_means_threat_statement
+    type: boolean
+    prompt: "Include “Menace means a threat, statement, or act showing an intent to injure…”?"
+  - id: he_she_is_actually
+    type: boolean
+    prompt: "Include “or (he/she) is actually but unreasonably afraid and the defendant kno…”?"
+  - id: act_is_accomplished_by_2
+    type: boolean
+    prompt: "Include “An act is accomplished by fear if the other person is actually and re…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of forcible sexual penetration if (he/she…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual penetration by force "
+    - { opt: [ "in violation of Penal Code section 289" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of sexual penetration with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The penetration was accomplished by using "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: foreign_object
+            options:
+              - [ "foreign object", { sep: "," } ]
+              - [ { sep: or }, " substance", { sep: "," } ]
+              - [ { sep: or }, " instrument", { sep: "," } ]
+              - [ { sep: or }, " device", { sep: "," } ]
+              - [ { sep: or }, " unknown object" ]
+        end: ";"
+      - { n: "3", text: [ "The other person did not consent to the act" ], end: ";" }
+      - { n: "4", text: [ "The defendant accomplished the act" ], end: ":", and: "AND" }
+      - { note: "Alternative 4A—force or fear" }
+  - - opt:
+        - "by force, violence, duress, menace, or fear of immediate and unlawful bodily injury to another person."
+      if: by_force_violence_duress
+  - { note: "Alternative 4B—future threats of bodily harm" }
+  - - opt:
+        - "by threatening to retaliate against someone when there was a reasonable possibility that the defendant would carry out the threat. A "
+        - { em: "threat to retaliate" }
+        - " is a threat to kidnap, unlawfully restrain or confine, or inflict extreme pain, serious bodily injury, or death."
+      if: by_threatening_retaliate_against
+  - { note: "Alternative 4C—threat of official action" }
+  - - opt:
+        - "by threatening to use the authority of a public office to incarcerate, arrest, or deport someone. A "
+        - { em: "public official" }
+        - " is a person employed by a government agency who has authority to incarcerate, arrest, or deport. The other person must have reasonably believed that the defendant was a public official even if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " not."
+      if: by_threatening_use_authority
+  - - { em: "Sexual penetration" }
+    - " means "
+    - any: penetration_however_slight
+      options:
+        - [ "penetration, however slight, of the genital or anal opening of the other person" ]
+        - - { sep: or }
+          - " causing the other person to penetrate, however slightly, the defendant’s or someone else’s genital or anal opening"
+        - - { sep: or }
+          - " causing the other person to penetrate, however slightly, his or her own genital or anal opening"
+    - " for the purpose of sexual abuse, arousal, or gratification."
+  - - opt:
+        - "A "
+        - { em: "foreign object, substance, instrument, or device" }
+        - " includes any part of the body except a sexual organ."
+      if: foreign_object_substance_instrument
+    - " "
+    - opt:
+        - "An "
+        - { em: "unknown object" }
+        - " includes any foreign object, substance, instrument, or device, or any part of the body, including a penis, if it is not known what object penetrated the opening."
+      if: unknown_object_includes_any
+  - - opt:
+        - "Penetration for "
+        - { em: "sexual abuse" }
+        - " means penetration for the purpose of causing pain, injury, or discomfort."
+      if: penetration_for_sexual_abuse
+  - - opt:
+        - "To "
+        - { em: "consent," }
+        - " a person must know the nature of the act or transaction involved, act freely and voluntarily, and positively cooperate by act or attitude."
+      if: consent_person_must_know
+  - - opt:
+        - "Evidence that the defendant and the other person "
+        - choice: dated_were_married_had
+          options: [ [ dated ], [ "were married" ], [ "had been married" ] ]
+        - " is not enough by itself to constitute consent."
+      if: evidence_that_defendant_other
+  - - opt:
+        - "Evidence that the other person "
+        - choice: requested_suggested_communicated
+          options: [ [ requested ], [ suggested ], [ communicated ] ]
+        - " that the defendant use a condom or other birth control device is not enough by itself to constitute consent."
+      if: evidence_that_other_person
+  - - opt:
+        - "An act is "
+        - { em: "accomplished by force" }
+        - " if a person uses enough physical force to overcome the other person’s will."
+      if: act_is_accomplished_by
+  - - opt:
+        - { em: "Duress" }
+        - " means a direct or implied threat of force, violence, danger, hardship, or retribution that is enough to cause a reasonable person of ordinary sensitivity to do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " something that he or she would not otherwise do "
+        - { opt: [ "or submit to" ], if: submit }
+        - ". When deciding whether the act was accomplished by duress, consider all the circumstances, including the age of the other person and "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " relationship to the defendant."
+      if: duress_means_direct_implied
+  - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]
+      if: retribution_is_form_payback
+  - - opt:
+        - { em: "Menace" }
+        - " means a threat, statement, or act showing an intent to injure someone."
+      if: menace_means_threat_statement
+  - - opt:
+        - "An act is "
+        - { em: "accomplished by fear" }
+        - " if the other person is actually and reasonably afraid "
+        - opt:
+            - "or "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " "
+            - { agree: defendant, sg: is, pl: are }
+            - " actually but unreasonably afraid and the defendant knows of "
+            - { pronoun: defendant, forms: [ his, her ] }
+            - " fear and takes advantage of it"
+          if: he_she_is_actually
+        - "."
+      if: act_is_accomplished_by_2
+  - { note: "Defense: Reasonable Belief in Consent" }
+  - - opt:
+        - "The defendant is not guilty of forcible sexual penetration if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " actually and reasonably believed that the other person consented to the act. The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe that the other person consented. If the People have not met this burden, you must find the defendant not guilty."
+      if: defendant_is_not_guilty

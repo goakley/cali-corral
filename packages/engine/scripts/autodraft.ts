@@ -326,7 +326,7 @@ function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" {
   if (/^[A-H]\d$/.test(n)) return "prefixed";
   return /^[a-h]$/.test(n) ? "alpha" : /^[A-H]$/.test(n) ? "upper" : "number";
 }
-const END_RE = /(\(;\/\.\)|\(\.\/;\)|[;.:])$/;
+const END_RE = /(\(;\/\.\)|\(\.\/;\)|\(;\/\)|[;.:])$/;
 const CONJ = new Set(["AND", "[AND]", "OR", "[OR]", "BUT"]);
 const ALT_NOTE = /^<Alternative [^<>]*>$/;
 
@@ -384,6 +384,33 @@ function draft(rec: ExtractedRecord): Template {
     const e = parseElement(`${m[1]}. ${rest}`, cond, and);
     e.label = m === bracketed ? "bracketed" : m === withAnd ? "with-and" : "outside";
     return e;
+  }
+
+  /**
+   * An element whose sentence ends mid-phrase ("…accomplished the intercourse
+   * by") followed by alternatives that finish it, each "<Alternative …>" then
+   * "[force, violence, …]": attach them and return the next paragraph index.
+   */
+  function continuation(e: Element, at: number): number {
+    const last = toInlines(e.text).at(-1);
+    if (e.end !== "" || typeof last !== "string" || /[.;:,?)\]]\s*$/.test(last)) return at;
+    const opts: { note?: string; text: Inline[] }[] = [];
+    let p = at;
+    while (p < paras.length) {
+      let note: string | undefined;
+      let k = p;
+      if (ALT_NOTE.test(paras[k] ?? "")) note = paras[k++]!.slice(1, -1);
+      const b = paras[k];
+      if (!b || !/^\[[a-z]/.test(b) || !wholeBracket(b)) break;
+      opts.push({ ...(note !== undefined ? { note } : {}), text: d.inline(b.slice(1, -1)) });
+      p = k + 1;
+    }
+    if (opts.length < 2) return at;
+    const labels = opts.map((o, i) =>
+      (o.note ?? `alternative ${i + 1}`).replace(/^Alternative\s*/, ""),
+    );
+    e.continuation = { alt: d.q("choice", labels), options: opts };
+    return p;
   }
 
   function parseElement(text: string, cond?: string, and?: string): Element {
@@ -653,8 +680,12 @@ function draft(rec: ExtractedRecord): Template {
             const e = parseElement(next.slice(1, -1), d.q("boolean"), s);
             e.andOutside = true;
             list.push(e);
-          } else if (EL_RE.test(next)) list.push(parseElement(next, undefined, s));
-          else throw new DraftError("elements", "conjunction not followed by an element");
+          } else if (EL_RE.test(next)) {
+            const e = parseElement(next, undefined, s);
+            list.push(e);
+            p = continuation(e, p + 2);
+            continue;
+          } else throw new DraftError("elements", "conjunction not followed by an element");
           p += 2;
           continue;
         }
@@ -685,7 +716,12 @@ function draft(rec: ExtractedRecord): Template {
         }
         if (s.startsWith("[") && s.endsWith("]") && bracketSpan(paras, p) === p) {
           list.push(parseElement(s.slice(1, -1), d.q("boolean")));
-        } else list.push(parseElement(s));
+        } else {
+          const e = parseElement(s);
+          list.push(e);
+          p = continuation(e, p + 1);
+          continue;
+        }
         p++;
         continue;
       }

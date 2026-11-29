@@ -1,0 +1,192 @@
+# CALCRIM No. 935. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "935"
+title: "Sexual Battery: Felony (Pen. Code, §§ 242, 243.4(a) & (d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2016"
+  body_sha256: "1052f1be881fe827e4fe8bf7f409a8f284a8982bcefa4097d3cf340ea56b359e"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 243.4”?"
+  - { id: accomplice, type: boolean, prompt: "Include “or an accomplice”?" }
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: caused_touch_his
+    type: multi
+    options:
+      - { id: o1, label: "caused ___ to touch (his/her) own intimate part" }
+      - { id: o2, label: "caused ___ to touch the intimate part of defendant [or someone else]" }
+    prompt: "Which apply? (one or more)"
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—defendant touched" }
+      - { id: o2, label: "2B—caused complaining witness to touch" }
+    prompt: "Which alternative for element 2?"
+  - { id: or, type: boolean, prompt: "Include “or ___’s”?" }
+  - id: person_does_not_unlawfully
+    type: boolean
+    prompt: "Include “A person does not unlawfully restrain someone if he or she only uses…”?"
+  - id: touching_is_done_against
+    type: boolean
+    prompt: "Include “A touching is done against a person’s will if that person does not co…”?"
+  - id: aid_facilitate_promote
+    type: multi
+    options:
+      - id: o1
+        label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
+      - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
+    prompt: "Which apply? (one or more)"
+  - id: person_is_accomplice_if
+    type: boolean
+    prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"
+  - id: actually_reasonably_believed_that
+    type: boolean
+    prompt: "Include “and actually and reasonably believed that (he/she) consented througho…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of sexual battery if (he/she) actually an…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual battery "
+    - { opt: [ "in violation of Penal Code section 243.4" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ "or an accomplice" ], if: accomplice }
+          - " unlawfully restrained "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—defendant touched"
+            elements:
+              - n: "2"
+                text:
+                  - "While "
+                  - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                  - " was restrained, the defendant touched an intimate part of "
+                  - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                end: ";"
+          - note: "Alternative 2B—caused complaining witness to touch"
+            elements:
+              - n: "2"
+                text:
+                  - "While "
+                  - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                  - " was restrained, the defendant "
+                  - any: caused_touch_his
+                    options:
+                      - - "caused "
+                        - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                        - " to touch "
+                        - { pronoun: complaining_witness, forms: [ his, her ] }
+                        - " own intimate part"
+                      - - { sep: or }
+                        - " caused "
+                        - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                        - " to touch the intimate part of defendant "
+                        - { opt: [ "or someone else" ], if: someone_else }
+                end: ";"
+      - n: "3"
+        text:
+          - "The touching was done against "
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " will"
+        end: ";"
+      - n: "4"
+        text:
+          - "The touching was done for the specific purpose of sexual arousal, sexual gratification, or sexual abuse"
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "intimate part" }
+    - " is a female’s breast or the anus, groin, sexual organ or buttocks of anyone."
+  - - "Contact must have been made with "
+    - field: "complaining_witness.name"
+      hint: "insert name of complaining witness"
+      possessive: "’s"
+    - " bare skin. This means that:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant must have touched the bare skin of "
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " intimate part"
+        end: ";"
+      - n: "2"
+        text:
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " bare skin must have touched the defendant’s "
+          - opt:
+              - "or "
+              - field: "third_person.name"
+                hint: "insert name or description of third person"
+                possessive: "’s"
+            if: or
+          - " intimate part either directly or through "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " clothing"
+        end: "."
+        and: "OR"
+  - - "Someone is "
+    - { em: "unlawfully restrained" }
+    - " when his or her liberty is controlled by words, acts, or authority of another and the restraint is against his or her will. Unlawful restraint requires more than just the physical force necessary to accomplish the sexual touching. "
+    - opt:
+        - "A person does not unlawfully restrain someone if he or she only uses lawful authority for a lawful purpose."
+      if: person_does_not_unlawfully
+  - - opt:
+        - "A touching is done "
+        - { em: "against a person’s will" }
+        - " if that person does not consent to it. To "
+        - { em: "consent," }
+        - " a person must act freely and voluntarily and know the nature of the touching."
+      if: touching_is_done_against
+  - opt:
+      - - "A person is an "
+        - { em: accomplice }
+        - " if he or she is subject to prosecution for the identical crime charged against the defendant. Someone is subject to prosecution if he or she personally committed the crime or if:"
+      - elements:
+          - n: "1"
+            text: [ "He or she knew of the criminal purpose of the person who committed the crime" ]
+            end: ";"
+          - n: "2"
+            text:
+              - "He or she intended to, and did in fact, "
+              - any: aid_facilitate_promote
+                options:
+                  - [ "aid, facilitate, promote, encourage, or instigate the commission of the crime" ]
+                  - [ { sep: or }, " participate in a criminal conspiracy to commit the crime" ]
+            end: "."
+            and: "AND"
+    if: person_is_accomplice_if
+  - { note: "Defense: Reasonable Belief in Consent" }
+  - - opt:
+        - "The defendant is not guilty of sexual battery if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " actually and reasonably, even if mistakenly, believed that the other person consented to the touching "
+        - opt:
+            - "and actually and reasonably believed that "
+            - { pronoun: complaining_witness, forms: [ he, she ] }
+            - " consented throughout the act of touching"
+          if: actually_reasonably_believed_that
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe that the other person consented. If the People have not met this burden, you must find the defendant not guilty."
+      if: defendant_is_not_guilty
+people:
+  complaining_witness: { label: "Complaining witness", uses: [ name ] }
+  third_person: { label: "Third person", uses: [ name ] }

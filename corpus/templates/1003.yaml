@@ -1,0 +1,63 @@
+# CALCRIM No. 1003. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1003"
+title: "Rape of Unconscious Person (Pen. Code, § 261(a)(4))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2012, August 2013, March 2022, October 2026"
+  body_sha256: eec5df70cb5ae51dadc73c686ff462da12ccdbb60bb648a259ac11c84b08b0fb
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+  - id: unconscious_asleep
+    type: multi
+    options:
+      - { id: o1, label: "unconscious or asleep" }
+      - { id: o2, label: "not aware that the act is occurring" }
+      - id: o3
+        label: "not aware of the essential characteristics of the act because the perpetrator t…"
+      - id: o4
+        label: "not aware of the essential characteristics of the act because the perpetrator f…"
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with raping a person who was unconscious of the nature of the act "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant had sexual intercourse with a person" ], end: ";" }
+      - n: "2"
+        text:
+          - "The person was unable to resist because the person was unconscious of the nature of the act"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that the person was unable to resist because the person was unconscious of the nature of the act"
+        end: "."
+        and: "AND"
+  - - { em: "Sexual intercourse" }
+    - " means any penetration, no matter how slight, of the vagina or genitalia by the penis. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+  - - "A person is "
+    - { em: "unconscious of the nature of the act" }
+    - " if the person is "
+    - any: unconscious_asleep
+      options:
+        - [ "unconscious or asleep" ]
+        - [ { sep: or }, " not aware that the act is occurring" ]
+        - - { sep: or }
+          - " not aware of the essential characteristics of the act because the perpetrator tricked, lied to, or concealed information from the person"
+        - - { sep: or }
+          - " not aware of the essential characteristics of the act because the perpetrator fraudulently represented that the sexual penetration served a professional purpose when it served no professional purpose"
+    - "."

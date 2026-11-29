@@ -609,7 +609,7 @@
           "$ref": "#/$defs/content"
         },
         "end": {
-          "enum": [";", ".", "(;/.)", "(./;)", ":", ""]
+          "enum": [";", ".", "(;/.)", "(./;)", "(;/)", ":", ""]
         },
         "and": {
           "enum": ["AND", "[AND]", "OR", "[OR]", "BUT"]
@@ -637,6 +637,33 @@
         },
         "span": {
           "enum": ["start", "middle", "end"]
+        },
+        "continuation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["alt", "options"],
+          "properties": {
+            "alt": {
+              "$ref": "#/$defs/id"
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["text"],
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "$ref": "#/$defs/content"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

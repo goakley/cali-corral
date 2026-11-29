@@ -1,0 +1,63 @@
+# CALCRIM No. 984. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "984"
+title: "Brandishing Firearm: Misdemeanor—Public Place (Pen. Code, § 417(a)(2)(A))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, March 2019"
+  body_sha256: "77215b5a8d3e34618d01077feef747a218d989aeec46db4e4f641c3b29cf3cc5"
+review: "machine-checked"
+questions:
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 417(a)(2)(A)”?"
+  - id: in_public_place
+    type: multi
+    options:
+      - { id: o1, label: "in a public place in an incorporated city" }
+      - { id: o2, label: "on a public street" }
+    prompt: "Which apply? (one or more)"
+  - id: firearm_capable_being_concealed
+    type: boolean
+    prompt: "Include “A firearm capable of being concealed on the person also includes any…”?"
+  - id: as_used_here_public
+    type: boolean
+    prompt: "Include “As used here, a public place is a place that is open and accessible t…”?"
+body:
+  - - "If you find the defendant guilty of brandishing a firearm, you must then decide whether the People have proved the additional allegation that the defendant brandished a firearm that was capable of being concealed on the person while in a public place "
+    - opt: [ "in violation of Penal Code section 417", "(", a, ")", "(", "2", ")", "(", "A", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant drew or exhibited a firearm that was capable of being concealed on the person"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " "
+          - any: in_public_place
+            options: [ [ "in a public place in an incorporated city" ], [ { sep: or }, " on a public street" ] ]
+        end: "."
+        and: "AND"
+  - - "A firearm "
+    - { em: "capable of being concealed on the person" }
+    - " is a firearm that has a barrel less than 16 inches in length. "
+    - opt:
+        - "A firearm "
+        - { em: "capable of being concealed on the person" }
+        - " also includes any device that has a barrel 16 inches or more in length that is designed to be interchanged with a barrel less than 16 inches in length."
+      if: firearm_capable_being_concealed
+  - - opt:
+        - "As used here, a "
+        - { em: "public place" }
+        - " is a place that is open and accessible to anyone who wishes to go there."
+      if: as_used_here_public
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

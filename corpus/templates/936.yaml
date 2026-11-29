@@ -1,0 +1,153 @@
+# CALCRIM No. 936. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "936"
+title: "Sexual Battery on Institutionalized Victim (Pen. Code, §§ 242, 243.4(b) & (d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "7c15f4f8a865be81c204d1c7bff5428dd1c09be80c64b39d7430c0d5b80fd987"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 243.4”?"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: caused_touch_his
+    type: multi
+    options:
+      - { id: o1, label: "caused ___ to touch (his/her) own intimate part" }
+      - { id: o2, label: "caused ___ to touch the intimate part of defendant [or someone else]" }
+    prompt: "Which apply? (one or more)"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—defendant touched" }
+      - { id: o2, label: "1B—caused complaining witness to touch" }
+    prompt: "Which alternative for element 1?"
+  - { id: or, type: boolean, prompt: "Include “or ___’s”?" }
+  - id: someone_is_institutionalized_if
+    type: boolean
+    prompt: "Include “Someone is institutionalized if he or she is a patient in a hospital,…”?"
+  - id: someone_is_seriously_disabled
+    type: boolean
+    prompt: "Include “Someone is seriously disabled if he or she has severe physical or sen…”?"
+  - id: someone_is_medically_incapacitated
+    type: boolean
+    prompt: "Include “Someone is medically incapacitated if he or she is incapacitated beca…”?"
+  - id: act_is_done_against
+    type: boolean
+    prompt: "Include “An act is done against a person’s will if that person does not consen…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual battery "
+    - { opt: [ "in violation of Penal Code section 243.4" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—defendant touched"
+            elements:
+              - n: "1"
+                text:
+                  - "While "
+                  - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                  - " was institutionalized for medical treatment and was seriously disabled or medically incapacitated, the defendant touched an intimate part of "
+                  - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                end: ";"
+          - note: "Alternative 1B—caused complaining witness to touch"
+            elements:
+              - n: "1"
+                text:
+                  - "While "
+                  - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                  - " was institutionalized for medical treatment and was seriously disabled or medically incapacitated, the defendant "
+                  - any: caused_touch_his
+                    options:
+                      - - "caused "
+                        - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                        - " to touch "
+                        - { pronoun: complaining_witness, forms: [ his, her ] }
+                        - " own intimate part"
+                      - - { sep: or }
+                        - " caused "
+                        - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+                        - " to touch the intimate part of defendant "
+                        - { opt: [ "or someone else" ], if: someone_else }
+                end: ";"
+      - n: "2"
+        text:
+          - "The touching was done against "
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " will"
+        end: ";"
+      - n: "3"
+        text:
+          - "The touching was done for the specific purpose of sexual arousal, sexual gratification, or sexual abuse"
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "intimate part" }
+    - " is a female’s breast or the anus, groin, sexual organ or buttocks of anyone."
+  - - "Contact must have been made with "
+    - field: "complaining_witness.name"
+      hint: "insert name of complaining witness"
+      possessive: "’s"
+    - " bare skin. This means that:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant must have touched the bare skin of "
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " intimate part"
+        end: ";"
+      - n: "2"
+        text:
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " bare skin must have touched the defendant’s "
+          - opt:
+              - "or "
+              - field: "third_person.name"
+                hint: "insert name or description of third person"
+                possessive: "’s"
+            if: or
+          - " intimate part either directly or through "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " clothing"
+        end: "."
+        and: "OR"
+  - - opt:
+        - "Someone is "
+        - { em: institutionalized }
+        - " if he or she is a patient in a hospital, medical treatment facility, nursing home, acute care facility, or mental hospital."
+      if: someone_is_institutionalized_if
+  - - opt:
+        - "Someone is "
+        - { em: "seriously disabled" }
+        - " if he or she has severe physical or sensory disabilities."
+      if: someone_is_seriously_disabled
+  - - opt:
+        - "Someone is "
+        - { em: "medically incapacitated" }
+        - " if he or she is incapacitated because of prescribed sedatives, anesthesia, or other medication."
+      if: someone_is_medically_incapacitated
+  - - opt:
+        - "An act is done "
+        - { em: "against a person’s will" }
+        - " if that person does not consent to the act. In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: act_is_done_against
+people:
+  complaining_witness: { label: "Complaining witness", uses: [ name ] }
+  third_person: { label: "Third person", uses: [ name ] }

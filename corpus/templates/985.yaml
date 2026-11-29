@@ -1,0 +1,71 @@
+# CALCRIM No. 985. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "985"
+title: "Brandishing Imitation Firearm (Pen. Code, § 417.4)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, February 2016, September 2017"
+  body_sha256: "608ecf1b9eacba9f40baec829cc8b940f959553251a20b9a373fc3829bc42f50"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 417.4”?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“When the defendant drew or exhibited the imitatio…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: toy_gun_replica_firearm
+    type: boolean
+    prompt: "Include “, or a toy gun, replica of a firearm, gun-shaped phone case, or BB de…”?"
+  - id: bb_device_is_instrument
+    type: boolean
+    prompt: "Include “A BB device is an instrument that expels a projectile, such as a BB o…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with brandishing an imitation firearm "
+    - { opt: [ "in violation of Penal Code section 417.4" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant drew or exhibited an imitation firearm in a threatening manner against another person"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant’s act caused someone to fear bodily harm to himself or herself or someone else"
+        end: ";"
+      - { n: "3", text: [ "That fear of harm was reasonable" ], end: "(;/.)", and: "[AND]" }
+      - note: "Give element 4 when instructing on self-defense or defense of another."
+        governs: [ element_4 ]
+      - n: "4"
+        text:
+          - "When the defendant drew or exhibited the imitation firearm, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " not acting "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_4
+  - - "An "
+    - { em: "imitation firearm" }
+    - " is a device"
+    - opt: [ ", or a toy gun, replica of a firearm, gun-shaped phone case, or BB device," ]
+      if: toy_gun_replica_firearm
+    - " that is so substantially similar to a real firearm in color and overall appearance that a reasonable person would believe that it is a real firearm. "
+    - opt:
+        - "A "
+        - { em: "BB device" }
+        - " is an instrument that expels a projectile, such as a BB or other pellet, either 6 millimeters or 8 millimeters in caliber, through the force of air pressure, gas pressure, or spring action, or any spot marker gun that expels a projectile 10 millimeters or less in caliber."
+      if: bb_device_is_instrument

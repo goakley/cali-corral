@@ -1,0 +1,162 @@
+# CALCRIM No. 1015. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1015"
+title: "Oral Copulation by Force, Fear, or Threats (Pen. Code, § 287(c)(2) & (3), (k))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, October 2021, March 2022, February 2026"
+  body_sha256: d9b1abd7f0b982ede96529fd4217b5012823a869d2852dc52d66af86a54a5fcf
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 287”?"
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—force or fear" }
+      - { id: o2, label: "3B—future threats of bodily harm" }
+      - { id: o3, label: "3C—threat of official action" }
+    prompt: "Which alternative completes element 3?"
+  - id: consent_person_must_know
+    type: boolean
+    prompt: "Include “To consent, a person must know the nature of the act or transaction i…”?"
+  - id: dated_were_married_had
+    type: choice
+    options:
+      - { id: o1, label: dated }
+      - { id: o2, label: "were married" }
+      - { id: o3, label: "had been married" }
+    prompt: "Choose one"
+  - id: evidence_that_defendant_person
+    type: boolean
+    prompt: "Include “Evidence that the defendant and the person (dated/were married/had be…”?"
+  - id: requested_suggested_communicated
+    type: choice
+    options:
+      - { id: o1, label: requested }
+      - { id: o2, label: suggested }
+      - { id: o3, label: communicated }
+    prompt: "Choose one"
+  - id: evidence_that_person_requested
+    type: boolean
+    prompt: "Include “Evidence that the person (requested/suggested/communicated) that the…”?"
+  - id: act_is_accomplished_by
+    type: boolean
+    prompt: "Include “An act is accomplished by force if a person uses enough physical forc…”?"
+  - { id: submit, type: boolean, prompt: "Include “or submit to”?" }
+  - id: duress_means_direct_implied
+    type: boolean
+    prompt: "Include “Duress means a direct or implied threat of force, violence, danger, h…”?"
+  - id: retribution_is_form_payback
+    type: boolean
+    prompt: "Include “Retribution is a form of payback or revenge.”?"
+  - id: menace_means_threat_statement
+    type: boolean
+    prompt: "Include “Menace means a threat, statement, or act showing an intent to injure…”?"
+  - id: he_she_is_actually
+    type: boolean
+    prompt: "Include “or (he/she) is actually but unreasonably afraid and the defendant kno…”?"
+  - id: act_is_accomplished_by_2
+    type: boolean
+    prompt: "Include “An act is accomplished by fear if the other person is actually and re…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of forcible oral copulation if he or she…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with oral copulation by force "
+    - { opt: [ "in violation of Penal Code section 287" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of oral copulation with someone else" ]
+        end: ";"
+      - { n: "2", text: [ "The other person did not consent to the act" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant accomplished the act by" ]
+        end: ""
+        and: "AND"
+        continuation:
+          alt: element_3_alternative
+          options:
+            - note: "Alternative 3A—force or fear"
+              text:
+                - "force, violence, duress, menace, or fear of immediate and unlawful bodily injury to someone."
+            - note: "Alternative 3B—future threats of bodily harm"
+              text:
+                - "threatening to retaliate against someone when there was a reasonable possibility that the threat would be carried out. A "
+                - { em: "threat to retaliate" }
+                - " is a threat to kidnap, unlawfully restrain or confine, or inflict extreme pain, serious bodily injury, or death."
+            - note: "Alternative 3C—threat of official action"
+              text:
+                - "threatening to use the authority of a public office to incarcerate, arrest, or deport someone. A "
+                - { em: "public official" }
+                - " is a person employed by a government agency who has the authority to incarcerate, arrest, or deport. The other person must have reasonably believed that the defendant was a public official even if "
+                - { pronoun: defendant, forms: [ he, she ] }
+                - " "
+                - { agree: defendant, sg: was, pl: were }
+                - " not."
+  - - { em: "Oral copulation" }
+    - " is any contact, no matter how slight, between the mouth of one person and the sexual organ or anus of another person. Penetration is not required."
+  - - opt:
+        - "To "
+        - { em: "consent," }
+        - " a person must know the nature of the act or transaction involved, act freely and voluntarily, and positively cooperate by act or attitude."
+      if: consent_person_must_know
+  - - opt:
+        - "Evidence that the defendant and the person "
+        - choice: dated_were_married_had
+          options: [ [ dated ], [ "were married" ], [ "had been married" ] ]
+        - " is not enough by itself to constitute consent."
+      if: evidence_that_defendant_person
+  - - opt:
+        - "Evidence that the person "
+        - choice: requested_suggested_communicated
+          options: [ [ requested ], [ suggested ], [ communicated ] ]
+        - " that the defendant use a condom or other birth control device is not enough by itself to constitute consent."
+      if: evidence_that_person_requested
+  - - opt:
+        - "An act is "
+        - { em: "accomplished by force" }
+        - " if a person uses enough physical force to overcome the other person’s will."
+      if: act_is_accomplished_by
+  - - opt:
+        - { em: "Duress" }
+        - " means a direct or implied threat of force, violence, danger, hardship, or retribution that causes a reasonable person to do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " something that he or she would not otherwise do "
+        - { opt: [ "or submit to" ], if: submit }
+        - ". When deciding whether the act was accomplished by duress, consider all the circumstances, including the age of the other person and "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " relationship to the defendant."
+      if: duress_means_direct_implied
+  - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]
+      if: retribution_is_form_payback
+  - - opt:
+        - { em: "Menace" }
+        - " means a threat, statement, or act showing an intent to injure someone."
+      if: menace_means_threat_statement
+  - - opt:
+        - "An act is "
+        - { em: "accomplished by fear" }
+        - " if the other person is actually and reasonably afraid "
+        - opt:
+            - "or "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " "
+            - { agree: defendant, sg: is, pl: are }
+            - " actually but unreasonably afraid and the defendant knows of "
+            - { pronoun: defendant, forms: [ his, her ] }
+            - " fear and takes advantage of it"
+          if: he_she_is_actually
+        - "."
+      if: act_is_accomplished_by_2
+  - - opt:
+        - "The defendant is not guilty of forcible oral copulation if he or she actually and reasonably believed that the other person consented to the act. The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe that the person consented. If the People have not met this burden, you must find the defendant not guilty."
+      if: defendant_is_not_guilty

@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "in_count": true,
+    "firearm_bb_device": "o2",
+    "in_violation_penal_code": true,
+    "element_4": true,
+    "in_self_defense": [
+      "o1",
+      "o2"
+    ],
+    "great_bodily_injury_means": true,
+    "firearm_is_any_device": true,
+    "bb_device_is_any": true,
+    "great_bodily_injury": [
+      "o1",
+      "o2"
+    ],
+    "term_s_great_bodily": true,
+    "term_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

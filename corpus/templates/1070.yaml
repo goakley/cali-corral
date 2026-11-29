@@ -1,0 +1,69 @@
+# CALCRIM No. 1070. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1070"
+title: "Unlawful Sexual Intercourse: Defendant 21 or Older (Pen. Code, § 261.5(a) & (d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008"
+  body_sha256: a73a08e7af9c7341fcff7aa530d3b9133259fbe19bdcc454eeac6aee091b9628
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 261.5(d)”?"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the other person may have consented to the i…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with having unlawful sexual intercourse with a person who was under the age of 16 years at a time after the defendant had reached "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " 21st birthday "
+    - opt: [ "in violation of Penal Code section 261.5", "(", d, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant had sexual intercourse with another person" ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant and the other person were not married to each other at the time of the intercourse"
+        end: ";"
+      - n: "3"
+        text: [ "The defendant was at least 21 years old at the time of the intercourse" ]
+        end: ";"
+      - n: "4"
+        text: [ "The other person was under the age of 16 years at the time of the intercourse" ]
+        end: "."
+        and: "AND"
+  - - { em: "Sexual intercourse" }
+    - " means any penetration, no matter how slight, of the vagina or genitalia by the penis. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+  - - opt: [ "It is not a defense that the other person may have consented to the intercourse." ]
+      if: it_is_not_defense
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - { note: "Defense: Good Faith Belief 18 or Over" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the other person was age 18 or older. In order for reasonable and actual belief to excuse the defendant’s behavior, there must be evidence tending to show that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the other person was age 18 or older. If you have a reasonable doubt about whether the defendant reasonably and actually believed that the other person was age 18 or older, you must find "
+        - { pronoun: defendant, forms: [ him, her ] }
+        - " not guilty."
+      if: defendant_is_not_guilty

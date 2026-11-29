@@ -1,0 +1,104 @@
+# CALCRIM No. 1002. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1002"
+title: "Rape of Intoxicated Person (Pen. Code, § 261(a)(3))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2012, March 2018, March 2022, October 2026"
+  body_sha256: "355d5e89f4211bc1278c3688cffa93c0564c790b02a80e87d5d160a5f160a6c1"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "A second period is printed after the closing bracket (“…not guilty.].”), so the paragraph ends “not guilty..”. Reproduced as printed."
+    evidence: "calcrim-2026, CALCRIM 1002"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: intoxicating_anesthetic_controlled
+    type: choice
+    options:
+      - { id: o1, label: intoxicating }
+      - { id: o2, label: anesthetic }
+      - { id: o3, label: controlled }
+    prompt: "Choose one"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: is_are_controlled_substance
+    type: boolean
+    prompt: "Include “___ (is/are) [a] controlled substance[s].”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if the defendant actually a…”?"
+  - { id: substance_plural, type: boolean, prompt: "Include the “s” in “substance[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with raping a person while the person was intoxicated "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant had sexual intercourse with a person" ], end: ";" }
+      - n: "2"
+        text:
+          - "The effect of "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: intoxicating_anesthetic_controlled
+            options: [ [ intoxicating ], [ anesthetic ], [ controlled ] ]
+          - " substance prevented the person from resisting"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew or reasonably should have known that the effect of "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: intoxicating_anesthetic_controlled
+            options: [ [ intoxicating ], [ anesthetic ], [ controlled ] ]
+          - " substance prevented the person from resisting"
+        end: "."
+        and: "AND"
+  - - { em: "Sexual intercourse" }
+    - " means any penetration, no matter how slight, of the vagina or genitalia by the penis. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+  - - "A person is "
+    - { em: "prevented from resisting" }
+    - " if the person is so intoxicated that the person cannot give legal consent. In order to give legal consent, a person must be able to exercise reasonable judgment. In other words, the person must be able to understand and weigh the physical nature of the act, its moral character, and probable consequences. Legal consent is consent given freely and voluntarily by someone who knows the nature of the act involved."
+  - - opt:
+        - field: "text.if_appropriate_insert_controlled"
+          hint: "If appropriate, insert controlled substance"
+        - " "
+        - { choice: is_are, options: [ [ is ], [ are ] ] }
+        - " "
+        - { opt: [ a ], if: a }
+        - " controlled substance"
+        - { opt: [ s ], if: substance_plural }
+        - "."
+      if: is_are_controlled_substance
+  - { note: "Defense: Reasonable Belief Capable of Consent" }
+  - - opt:
+        - "The defendant is not guilty of this crime if the defendant actually and reasonably believed that the person was capable of consenting to sexual intercourse, even if that belief was wrong. The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe that the person was capable of consenting. If the People have not met this burden, you must find the defendant not guilty."
+      if: defendant_is_not_guilty
+    - { erratum: e1 }
+    - "."

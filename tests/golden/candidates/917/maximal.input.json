@@ -1,0 +1,29 @@
+{
+  "answers": {
+    "threat_paragraph": true,
+    "threatened_harm": [
+      "immediate_harm",
+      "great_bodily_injury",
+      "trespass_land",
+      "trespass_goods"
+    ],
+    "unlawful_touching": true,
+    "defense_kind": [
+      "self",
+      "others"
+    ]
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "person_threatened": "example person threatened",
+    "speaker": "example speaker"
+  }
+}

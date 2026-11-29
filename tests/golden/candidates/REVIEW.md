@@ -218,8 +218,83 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [877](review/800.md) | Assault With Caustic Chemicals (Pen. Code, § 244) | machine-checked |
 | [890](review/800.md) | Assault With Intent to Commit Specified Crimes [While Committing First Degree Burglary] (Pen. Code, § 220(a), (b)) | machine-checked |
 | [891](review/800.md) | Assault With Intent to Commit Mayhem (Pen. Code, § 220(a)) | machine-checked |
+| [900](review/900.md) | Assault on Firefighter, Peace Officer or Other Specified Victim (Pen. Code, §§ 240, 241) | machine-checked |
+| [901](review/900.md) | Assault on Custodial Officer (Pen. Code, §§ 240, 241.1) | machine-checked |
+| [902](review/900.md) | Assault on Military Personnel (Pen. Code, §§ 240, 241.8) | machine-checked |
+| [903](review/900.md) | Assault on School District Peace Officer (Pen. Code, §§ 240, 241.4) | machine-checked |
+| [904](review/900.md) | Assault on School Employee (Pen. Code, §§ 240, 241.6) | machine-checked |
+| [905](review/900.md) | Assault on Juror (Pen. Code, §§ 240, 241.7) | machine-checked |
+| [906](review/900.md) | Assault Committed on School or Park Property (Pen. Code, §§ 240, 241.2) | machine-checked |
+| [907](review/900.md) | Assault Committed on Public Transportation Provider’s Property or Vehicle (Pen. Code, §§ 240, 241.3) | machine-checked |
+| [908](review/900.md) | Assault Under Color of Authority (Pen. Code, § 149) | machine-checked |
+| [915](review/900.md) | Simple Assault (Pen. Code, § 240) | machine-checked |
+| [916](review/900.md) | Assault by Conditional Threat | machine-checked |
+| [917](review/900.md) | Insulting Words Are Not a Defense | machine-checked |
+| [925](review/900.md) | Battery Causing Serious Bodily Injury (Pen. Code, §§ 242, 243(d)) | machine-checked |
 | [926](review/900.md) | Battery Against Specified Victim Not a Peace Officer (Pen. Code, §§ 242, 243(b)–(c)(1)) | approved |
+| [935](review/900.md) | Sexual Battery: Felony (Pen. Code, §§ 242, 243.4(a) & (d)) | machine-checked |
+| [936](review/900.md) | Sexual Battery on Institutionalized Victim (Pen. Code, §§ 242, 243.4(b) & (d)) | machine-checked |
+| [937](review/900.md) | Sexual Battery: By Fraudulent Representation (Pen. Code, §§ 242, 243.4(c)) | machine-checked |
+| [938](review/900.md) | Sexual Battery: Misdemeanor (Pen. Code, § 243.4(e)(1)) | machine-checked |
 | [945](review/900.md) | Battery Against Peace Officer (Pen. Code, §§ 242, 243(b), (c)(2)) | approved |
+| [946](review/900.md) | Battery Against Custodial Officer (Pen. Code, §§ 242, 243.1) | machine-checked |
+| [947](review/900.md) | Simple Battery Against Military Personnel (Pen. Code, §§ 242, 243.10) | machine-checked |
+| [948](review/900.md) | Battery Against Transportation Personnel or Passenger (Pen. Code, §§ 242, 243.3) | machine-checked |
+| [949](review/900.md) | Battery Against School Employee (Pen. Code, §§ 242, 243.6) | machine-checked |
+| [950](review/900.md) | Battery Against a Juror (Pen. Code, §§ 242, 243.7) | machine-checked |
+| [951](review/900.md) | Battery Committed on School, Park, or Hospital Property (Pen. Code, §§ 242, 243.2) | machine-checked |
+| [960](review/900.md) | Simple Battery (Pen. Code, § 242) | machine-checked |
+| [965](review/900.md) | Shooting at Inhabited House or Occupied Motor Vehicle (Pen. Code, § 246) | machine-checked |
+| [966](review/900.md) | Shooting at Uninhabited House or Unoccupied Motor Vehicle (Pen. Code, § 247(b)) | machine-checked |
+| [967](review/900.md) | Shooting at Unoccupied Aircraft (Pen. Code, § 247(a)) | machine-checked |
+| [968](review/900.md) | Shooting From Motor Vehicle (Pen. Code, § 26100(c) & (d)) | machine-checked |
+| [969](review/900.md) | Permitting Someone to Shoot From Vehicle (Pen. Code, § 26100(b)) | machine-checked |
+| [970](review/900.md) | Shooting Firearm or BB Device in Grossly Negligent Manner (Pen. Code, § 246.3) | machine-checked |
+| [980](review/900.md) | Brandishing Firearm in Presence of Occupant of Motor Vehicle (Pen. Code, § 417.3) | machine-checked |
+| [981](review/900.md) | Brandishing Firearm in Presence of Peace Officer (Pen. Code, § 417(c) & (e)) | machine-checked |
+| [982](review/900.md) | Brandishing Firearm or Deadly Weapon to Resist Arrest (Pen. Code, § 417.8) | machine-checked |
+| [983](review/900.md) | Brandishing Firearm or Deadly Weapon: Misdemeanor (Pen. Code, § 417(a)(1) & (2)) | machine-checked |
+| [984](review/900.md) | Brandishing Firearm: Misdemeanor—Public Place (Pen. Code, § 417(a)(2)(A)) | machine-checked |
+| [985](review/900.md) | Brandishing Imitation Firearm (Pen. Code, § 417.4) | machine-checked |
+| [1000](review/1000.md) | Rape by Force, Fear, or Threats (Pen. Code, § 261(a)(2), (6) & (7)) | machine-checked |
+| [1001](review/1000.md) | Rape in Concert (Pen. Code, § 264.1) | machine-checked |
+| [1002](review/1000.md) | Rape of Intoxicated Person (Pen. Code, § 261(a)(3)) | machine-checked |
+| [1003](review/1000.md) | Rape of Unconscious Person (Pen. Code, § 261(a)(4)) | machine-checked |
+| [1004](review/1000.md) | Rape of a Disabled Woman (Pen. Code, § 261(a)(1)) | machine-checked |
+| [1005](review/1000.md) | Rape by Fraud (Pen. Code, § 261(a)(5)) | machine-checked |
+| [1015](review/1000.md) | Oral Copulation by Force, Fear, or Threats (Pen. Code, § 287(c)(2) & (3), (k)) | machine-checked |
+| [1016](review/1000.md) | Oral Copulation in Concert (Pen. Code, § 287(d)) | machine-checked |
+| [1017](review/1000.md) | Oral Copulation of an Intoxicated Person (Pen. Code, § 287(a), (i)) | machine-checked |
+| [1018](review/1000.md) | Oral Copulation of an Unconscious Person (Pen. Code, § 287(a), (f)) | machine-checked |
+| [1019](review/1000.md) | Oral Copulation of a Disabled Person (Pen. Code, § 287(a), (g)) | machine-checked |
+| [1020](review/1000.md) | Oral Copulation of a Disabled Person in a Mental Hospital (Pen. Code, § 287(a), (h)) | machine-checked |
+| [1021](review/1000.md) | Oral Copulation by Fraud (Pen. Code, § 287(a), (j)) | machine-checked |
+| [1022](review/1000.md) | Oral Copulation While in Custody (Pen. Code, § 287(a), (e)) | machine-checked |
+| [1030](review/1000.md) | Sodomy by Force, Fear, or Threats (Pen. Code, § 286(c)(2) & (3), (k)) | machine-checked |
+| [1031](review/1000.md) | Sodomy in Concert (Pen. Code, § 286(d)) | machine-checked |
+| [1032](review/1000.md) | Sodomy of an Intoxicated Person (Pen. Code, § 286(i)) | machine-checked |
+| [1033](review/1000.md) | Sodomy of an Unconscious Person (Pen. Code, § 286(f)) | machine-checked |
+| [1034](review/1000.md) | Sodomy of a Disabled Person (Pen. Code, § 286(g)) | machine-checked |
+| [1035](review/1000.md) | Sodomy of a Disabled Person in a Mental Hospital (Pen. Code, § 286(h)) | machine-checked |
+| [1036](review/1000.md) | Sodomy by Fraud (Pen. Code, § 286(j)) | machine-checked |
+| [1037](review/1000.md) | Sodomy While in Custody (Pen. Code, § 286(e)) | machine-checked |
+| [1045](review/1000.md) | Sexual Penetration by Force, Fear, or Threats (Pen. Code, § 289(a)(1) & (2), (g)) | machine-checked |
+| [1046](review/1000.md) | Sexual Penetration in Concert (Pen. Code, §§ 264.1, 289(a)(1)) | machine-checked |
+| [1047](review/1000.md) | Sexual Penetration of an Intoxicated Person (Pen. Code, § 289(e)) | machine-checked |
+| [1048](review/1000.md) | Sexual Penetration of an Unconscious Person (Pen. Code, § 289(d)) | machine-checked |
+| [1049](review/1000.md) | Sexual Penetration of a Disabled Person (Pen. Code, § 289(b)) | machine-checked |
+| [1050](review/1000.md) | Sexual Penetration of a Disabled Person in a Mental Hospital (Pen. Code, § 289(c)) | machine-checked |
+| [1051](review/1000.md) | Sexual Penetration by Fraud (Pen. Code, § 289(f)) | machine-checked |
+| [1060](review/1000.md) | Lewd or Lascivious Act: Dependent Person (Pen. Code, § 288(b)(2) & (c)(2)) | machine-checked |
+| [1070](review/1000.md) | Unlawful Sexual Intercourse: Defendant 21 or Older (Pen. Code, § 261.5(a) & (d)) | machine-checked |
+| [1071](review/1000.md) | Unlawful Sexual Intercourse: Minor More Than Three Years Younger (Pen. Code, § 261.5(a) & (c)) | machine-checked |
+| [1072](review/1000.md) | Misdemeanor Unlawful Sexual Intercourse: Minor Within Three Years of Defendant’s Age (Pen. Code, § 261.5(a) & (b)) | machine-checked |
+| [1080](review/1000.md) | Oral Copulation With Person Under 14 (Pen. Code, § 287(c)(1)) | machine-checked |
+| [1081](review/1000.md) | Oral Copulation With Minor: Defendant 21 or Older (Pen. Code, § 287(b)(2)) | machine-checked |
+| [1082](review/1000.md) | Oral Copulation With Person Under 18 (Pen. Code, § 287(b)(1)) | machine-checked |
+| [1090](review/1000.md) | Sodomy With Person Under 14 (Pen. Code, § 286(c)(1)) | machine-checked |
+| [1091](review/1000.md) | Sodomy With Minor: Defendant 21 or Older (Pen. Code, § 286(b)(2)) | machine-checked |
+| [1092](review/1000.md) | Sodomy With Person Under 18 (Pen. Code, § 286(b)(1)) | machine-checked |
 | [1800](review/1800.md) | Theft by Larceny (Pen. Code, § 484) | approved |
 | [2652](review/2600.md) | Resisting an Executive Officer in Performance of Duty (Pen. Code, § 69) | machine-checked |
 | [2670](review/2600.md) | Lawful Performance: Peace Officer | machine-checked |

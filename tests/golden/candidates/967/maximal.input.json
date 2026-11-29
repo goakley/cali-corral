@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "element_3": true,
+    "in_self_defense": [
+      "o1",
+      "o2"
+    ],
+    "aircraft_is_airplane_other": true,
+    "firearm_is_any_device": true,
+    "firearm": "o2",
+    "term_s_firearm_is": true,
+    "term_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_term": "example other term"
+  }
+}

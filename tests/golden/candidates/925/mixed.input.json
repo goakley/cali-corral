@@ -1,0 +1,38 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "unlawfully": true,
+    "element_3": false,
+    "in_self_defense": [
+      "o1",
+      "o3"
+    ],
+    "but_is_not_limited": false,
+    "loss_consciousness": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "serious_bodily_injury_means": false,
+    "is_serious_bodily_injury": true,
+    "someone_else": false,
+    "by_causing_object": [
+      "o1"
+    ],
+    "touching_can_be_done": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_injury_when_appropriate": "example description injury when appropriate",
+    "name": "example name"
+  }
+}

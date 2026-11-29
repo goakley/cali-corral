@@ -1,0 +1,172 @@
+# CALCRIM No. 1060. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1060"
+title: "Lewd or Lascivious Act: Dependent Person (Pen. Code, § 288(b)(2) & (c)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013, September 2017, March 2022, September 2022"
+  body_sha256: "01d6e44a25dbf6a77ede083d5a63b25d58c73a4e17d4a2e66421bfd08c3bfae0"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: by_force_fear, type: boolean, prompt: "Include “by force or fear”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 288”?"
+  - id: committed_conspired_commit_aided
+    type: choice
+    options:
+      - { id: o1, label: committed }
+      - { id: o2, label: "conspired to commit" }
+      - { id: o3, label: "aided and abetted" }
+      - { id: o4, label: facilitated }
+    prompt: "Choose one"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“In (committing/conspiring to commit/aiding and ab…”)?"
+  - id: committing_conspiring_commit_aiding
+    type: choice
+    options:
+      - { id: o1, label: committing }
+      - { id: o2, label: "conspiring to commit" }
+      - { id: o3, label: "aiding and abetting" }
+      - { id: o4, label: facilitating }
+    prompt: "Choose one"
+  - id: lewd_lascivious_act_includes
+    type: boolean
+    prompt: "Include “A lewd or lascivious act includes causing someone to touch his or her…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.specific_facility_from_pen"
+    prompt: "Choose one"
+  - id: actually_arousing_appealing_gratifying
+    type: boolean
+    prompt: "Include “Actually arousing, appealing to, or gratifying the lust, passions, or…”?"
+  - id: force_used_must_be
+    type: boolean
+    prompt: "Include “The force used must be substantially different from or substantially…”?"
+  - { id: submit, type: boolean, prompt: "Include “or submit to”?" }
+  - id: duress_is_direct_implied
+    type: boolean
+    prompt: "Include “Duress is a direct or implied threat of force, violence, danger, hard…”?"
+  - id: retribution_is_form_payback
+    type: boolean
+    prompt: "Include “Retribution is a form of payback or revenge.”?"
+  - id: menace_means_threat_statement
+    type: boolean
+    prompt: "Include “Menace means a threat, statement, or act showing an intent to injure…”?"
+  - id: he_she_is_actually
+    type: boolean
+    prompt: "Include “or (he/she) is actually but unreasonably afraid and the defendant kno…”?"
+  - id: act_is_accomplished_by
+    type: boolean
+    prompt: "Include “An act is accomplished by fear if the dependent person is actually an…”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the dependent person may have consented to t…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with a lewd or lascivious act on a dependent person "
+    - { opt: [ "by force or fear" ], if: by_force_fear }
+    - " "
+    - { opt: [ "in violation of Penal Code section 288" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant was a caretaker of a dependent person" ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant willfully "
+          - choice: committed_conspired_commit_aided
+            options: [ [ committed ], [ "conspired to commit" ], [ "aided and abetted" ], [ facilitated ] ]
+          - " a lewd or lascivious act on a person"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant "
+          - choice: committed_conspired_commit_aided
+            options: [ [ committed ], [ "conspired to commit" ], [ "aided and abetted" ], [ facilitated ] ]
+          - " the act with the intent of arousing, appealing to, or gratifying the lust, passions, or sexual desires of "
+          - { pronoun: defendant, forms: [ himself, herself ] }
+          - " or the dependent person"
+        end: "(;/.)"
+        and: "[AND]"
+      - { note: "Give element 4 when instructing on force or violence", governs: [ element_4 ] }
+      - n: "4"
+        text:
+          - "In "
+          - choice: committing_conspiring_commit_aiding
+            options: [ [ committing ], [ "conspiring to commit" ], [ "aiding and abetting" ], [ facilitating ] ]
+          - " the act, the defendant used force, violence, duress, menace, or fear of immediate and unlawful bodily injury to the dependent person or someone else"
+        end: "."
+        and: "AND"
+        if: element_4
+  - - "A "
+    - { em: "lewd or lascivious act" }
+    - " is any touching of a person with the intent to sexually arouse the perpetrator or the other person. A "
+    - { em: "lewd or lascivious act" }
+    - " includes touching any part of the person’s body, either on the bare skin or through the clothes the person is wearing. "
+    - opt:
+        - "A "
+        - { em: "lewd or lascivious act" }
+        - " includes causing someone to touch his or her own body or someone else’s body at the instigation of the perpetrator who has the required intent."
+      if: lewd_lascivious_act_includes
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "A "
+    - { em: caretaker }
+    - " is an owner, operator, administrator, employee, independent contractor, agent, or volunteer of a public or private facility, including "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - field: "text.specific_facility_from_pen"
+      hint: "insert specific facility from Pen. Code, § 288(f)(1)"
+    - ", that provides care for dependent persons or for those aged 65 or older."
+  - - "A "
+    - { em: "dependent person" }
+    - " is someone who has physical or mental impairments that substantially restrict his or her ability to carry out normal activities or to protect his or her rights. This definition includes, but is not limited to, those who have developmental disabilities or whose physical or mental abilities have been significantly diminished by age."
+  - - opt:
+        - "Actually arousing, appealing to, or gratifying the lust, passions, or sexual desires of the perpetrator or dependent person is not required."
+      if: actually_arousing_appealing_gratifying
+  - - opt:
+        - "The "
+        - { em: force }
+        - " used must be substantially different from or substantially greater than the force needed to accomplish the lewd and lascivious act itself."
+      if: force_used_must_be
+  - - opt:
+        - { em: "Duress" }
+        - " is a direct or implied threat of force, violence, danger, hardship, or retribution that causes a reasonable person to do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " something that he or she would not do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " otherwise. When deciding whether the act was accomplished by duress, consider all the circumstances, including the age of the dependent person and "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " relationship to the defendant."
+      if: duress_is_direct_implied
+  - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]
+      if: retribution_is_form_payback
+  - - opt:
+        - { em: "Menace" }
+        - " means a threat, statement, or act showing an intent to injure someone."
+      if: menace_means_threat_statement
+  - - opt:
+        - "An act is accomplished by "
+        - { em: fear }
+        - " if the dependent person is actually and reasonably afraid "
+        - opt:
+            - "or "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " "
+            - { agree: defendant, sg: is, pl: are }
+            - " actually but unreasonably afraid and the defendant knows of "
+            - { pronoun: defendant, forms: [ his, her ] }
+            - " fear and takes advantage of it"
+          if: he_she_is_actually
+        - "."
+      if: act_is_accomplished_by
+  - - opt: [ "It is not a defense that the dependent person may have consented to the act." ]
+      if: it_is_not_defense

@@ -1,0 +1,96 @@
+# CALCRIM No. 1016. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1016"
+title: "Oral Copulation in Concert (Pen. Code, § 287(d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2021, March 2022"
+  body_sha256: "4b913b0bc12faa1e12ec4a78a7bf41d6d07f55b8521ff67c9a2af1a327dc9aec"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “___”?" }
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: with, type: boolean, prompt: "Include “with ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 287(d)”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“The defendant personally committed oral copulatio…”)?"
+  - id: element_1_2
+    type: boolean
+    prompt: "Include element (1/2) (“The defendant voluntarily aided and abetted someo…”)?"
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: prove_crime_oral_copulation
+    type: boolean
+    prompt: "Include “To prove the crime of oral copulation in concert, the People do not h…”?"
+body:
+  - - "The defendant"
+    - { opt: [ s ], if: "@multiple_defendants" }
+    - " "
+    - opt:
+        - field: "text.name_s_if_not"
+          hint: "insert name[s] if not all defendants in trial charged with this count"
+      if: choice
+    - " "
+    - { when: [ "!@multiple_defendants", "@multiple_defendants" ], options: [ is, are ] }
+    - " charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with committing oral copulation by acting in concert "
+    - opt:
+        - "with "
+        - field: "text.name_s_description_s"
+          hint: "insert name[s] or description[s] of uncharged participant[s]"
+      if: with
+    - " "
+    - opt: [ "in violation of Penal Code section 287", "(", d, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that a defendant is guilty of this crime, the People must prove that:" ]
+  - { note: "Alternative A—defendant committed oral copulation" }
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant personally committed oral copulation and voluntarily acted with someone else who aided and abetted its commission"
+        end: "(;/.)"
+        if: element_1
+        label: bracketed
+      - n: "(1/2)"
+        text:
+          - "The defendant voluntarily aided and abetted someone else who personally committed oral copulation"
+        end: "."
+        and: "[OR]"
+        if: element_1_2
+        label: bracketed
+        note: "Alternative B—defendant aided and abetted"
+  - - "To decide whether the defendant"
+    - { opt: [ s ], if: "@multiple_defendants" }
+    - " "
+    - opt:
+        - "or "
+        - field: "text.name_s_description_s"
+          hint: "insert name[s] or description[s] of uncharged participant[s]"
+      if: or
+    - " committed oral copulation, please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on that crime. To decide whether the defendant"
+    - { opt: [ s ], if: "@multiple_defendants" }
+    - " "
+    - opt:
+        - "or "
+        - field: "text.name_s_description_s"
+          hint: "insert name[s] or description[s] of uncharged participant[s]"
+      if: or
+    - " aided and abetted oral copulation, please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on aiding and abetting. You must apply those instructions when you decide whether the People have proved oral copulation in concert."
+  - note: "MAKE CERTAIN THAT ALL APPROPRIATE INSTRUCTIONS ON ORAL COPULATION AND AIDING AND ABETTING ARE GIVEN."
+  - - opt:
+        - "To prove the crime of oral copulation in concert, the People do not have to prove a prearranged plan or scheme to commit oral copulation."
+      if: prove_crime_oral_copulation

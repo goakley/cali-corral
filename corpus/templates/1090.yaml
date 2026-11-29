@@ -1,0 +1,50 @@
+# CALCRIM No. 1090. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1090"
+title: "Sodomy With Person Under 14 (Pen. Code, § 286(c)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: d5945e3281d2af5de7221e02c1edaf4de4fb09751ffb092cfa65601c4e2ccfc8
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 286(c)(1)”?"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the other person may have consented to the a…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sodomy with a person who was under the age of 14 years and at least 10 years younger than the defendant "
+    - opt: [ "in violation of Penal Code section 286", "(", c, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant participated in an act of sodomy with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "At the time of the act, the other person was under the age of 14 years and was at least 10 years younger than the defendant"
+        end: "."
+        and: "AND"
+  - - { em: "Sodomy" }
+    - " is any penetration, no matter how slight, of the anus of one person by the penis of another person. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+  - - opt: [ "It is not a defense that the other person may have consented to the act." ]
+      if: it_is_not_defense
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

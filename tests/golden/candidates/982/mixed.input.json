@@ -1,0 +1,40 @@
+{
+  "answers": {
+    "in_count": true,
+    "firearm_deadly_weapon": "o2",
+    "in_violation_penal_code": true,
+    "him_her_someone_else": "o2",
+    "firearm_is_any_device": true,
+    "that_is_inherently_deadly": false,
+    "deadly_weapon_is_any": true,
+    "object_is_inherently_deadly": false,
+    "in_deciding_whether_object": true,
+    "great_bodily_injury_means": false,
+    "firearm": [
+      "o1",
+      "o3"
+    ],
+    "term_s_firearm_deadly": false,
+    "person_who_is_employed": true,
+    "person_employed_by_is": false,
+    "term_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_facts_necessary_make": "example description facts necessary make"
+  }
+}

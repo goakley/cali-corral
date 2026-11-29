@@ -1,0 +1,77 @@
+# CALCRIM No. 960. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "960"
+title: "Simple Battery (Pen. Code, § 242)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2013, February 2014, March 2017, September 2024"
+  body_sha256: f90216507d14f7c260030837674ea0ca62961fb1cd5f0a650ae2266af767b04c
+review: "machine-checked"
+questions:
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 242”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options:
+      - { id: o1, label: "in self-defense" }
+      - { id: o2, label: "in defense of someone else" }
+      - { id: o3, label: "while reasonably disciplining a child" }
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+body:
+  - - "The defendant is charged with battery "
+    - { opt: [ "in violation of Penal Code section 242" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " touched "
+          - { field: "text.name", hint: "insert name" }
+          - " in a harmful or offensive manner"
+        end: "(;/.)"
+      - note: "Give element 2 when instructing on self-defense, defense of another, or reasonable discipline."
+        governs: [ element_2 ]
+      - n: "2"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options:
+              - [ "in self-defense" ]
+              - [ { sep: or }, " in defense of someone else" ]
+              - [ { sep: or }, " while reasonably disciplining a child" ]
+        end: "."
+        and: "AND"
+        if: element_2
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The slightest touching can be enough to commit a battery if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done

@@ -1,0 +1,163 @@
+# CALCRIM No. 904. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "904"
+title: "Assault on School Employee (Pen. Code, §§ 240, 241.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2017, February 2025"
+  body_sha256: f5bdf3f7fc1b7b5b2d02390d760b268bf9d08ffda100686da68da6076626c321
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 241.6”?"
+  - id: that_he_she_was
+    type: boolean
+    prompt: "Include “and that (he/she) was performing (his/her) duties as a school employee”?"
+  - id: the_or_the
+    type: choice
+    options: [ { id: o1, label: "The" }, { id: o2, label: the } ]
+    prompt: "Choose one"
+  - id: when_defendant_acted
+    type: multi
+    options:
+      - id: o1
+        label: "When the defendant acted, the person assaulted was performing (his/her) duties"
+      - id: o2
+        label: "(The/the) defendant acted in retaliation for something the school employee had…"
+    prompt: "Which apply? (one or more)"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+  - id: voluntary_intoxication_is_not
+    type: boolean
+    prompt: "Include “Voluntary intoxication is not a defense to assault.”?"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that an assault took place off campus or outside…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assault on a school employee "
+    - { opt: [ "in violation of Penal Code section 241.6" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant did an act that by its nature would directly and probably result in the application of force to a person"
+        end: ";"
+      - { n: "2", text: [ "The defendant did that act willfully" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force to a person"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, that the person assaulted was a school employee "
+          - opt:
+              - "and that "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: was, pl: were }
+              - " performing "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " duties as a school employee"
+            if: that_he_she_was
+        end: ";"
+      - n: "6"
+        text:
+          - any: when_defendant_acted
+            options:
+              - - "When the defendant acted, the person assaulted was performing "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " duties"
+                - { sep: "," }
+              - - { sep: or }
+                - " "
+                - { choice: the_or_the, options: [ [ "The" ], [ the ] ] }
+                - " defendant acted in retaliation for something the school employee had done in the course of "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " duties"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 7 when instructing on self-defense or defense of another."
+        governs: [ element_7 ]
+      - n: "7"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_7
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - "The People are not required to prove that the defendant actually intended to use force against someone when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted."
+  - - "No one needs to actually have been injured by defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."
+  - - opt: [ "Voluntary intoxication is not a defense to assault." ]
+      if: voluntary_intoxication_is_not
+  - - "A "
+    - { em: "school employee" }
+    - " is any person employed as a permanent or probationary certificated or classified employee of a school district on a part-time or full-time basis, including a substitute teacher, student teacher, or school board member."
+  - - opt: [ "It is not a defense that an assault took place off campus or outside of school hours." ]
+      if: it_is_not_defense

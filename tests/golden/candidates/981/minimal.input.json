@@ -1,0 +1,37 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation_penal_code": false,
+    "element_5": false,
+    "in_self_defense": [
+      "o1"
+    ],
+    "firearm_is_any_device": false,
+    "term_firearm_is_defined": false,
+    "it_is_not_required": false,
+    "person_who_is_employed": false,
+    "person_employed_by_is": false,
+    "duties_include": false,
+    "action_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_facts_necessary_make": "example description facts necessary make",
+    "job_duties": "example job duties",
+    "title_officer": "example title officer"
+  }
+}

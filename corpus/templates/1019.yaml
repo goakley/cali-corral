@@ -1,0 +1,58 @@
+# CALCRIM No. 1019. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1019"
+title: "Oral Copulation of a Disabled Person (Pen. Code, § 287(a), (g))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2012"
+  body_sha256: "6aee481879096944199d6ed7b8ea40881636d11938b24b8c8c327efec3c631b5"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 287(g)”?"
+  - id: mental_disorder_developmental_physical
+    type: choice
+    options:
+      - { id: o1, label: "mental disorder" }
+      - { id: o2, label: "developmental or physical disability" }
+    prompt: "Choose one"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with oral copulation of a mentally or physically disabled person "
+    - opt: [ "in violation of Penal Code section 287", "(", g, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of oral copulation with someone else" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The other person had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " from legally consenting"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew or reasonably should have known that the other person had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " from legally consenting"
+        end: "."
+        and: "AND"
+  - - { em: "Oral copulation" }
+    - " is any contact, no matter how slight, between the mouth of one person and the sexual organ or anus of another person. Penetration is not required."
+  - - "A person is "
+    - { em: "prevented from legally consenting" }
+    - " if he or she is unable to understand the act, its nature, and possible consequences."

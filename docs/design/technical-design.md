@@ -227,6 +227,9 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - Groups: `sequential: true` numbers alternatives given together one after another, keeping their printed letters (540B: 5A/5B, then 6A/6B). Elements after the first in an alternative may print a conjunction ("5A. …; AND 5B. …"), always shown.
 - `prefix: "B"` numbers a nested list B1., B2., … (507).
 - `span: start | middle | end` puts one printed bracket around several consecutive optional elements with the same condition ("[3. …" / "4. …" / "5. …]", 640–642); numbering continues from the list.
+- `continuation: {alt, options: [{note?, text}]}` holds alternatives that finish an element's sentence, each printed as its own bracketed paragraph after a note (1000: "3. The defendant accomplished the intercourse by" / "<Alternative 3A—…>" / "[force, violence, …]"). Jury text joins the chosen one onto the element.
+- `end: "(;/)"` (948) gives ";" before another element and nothing when last, as printed.
+- Blocks that carry an erratum are exempt from the doubled-punctuation and list-end checks, so a recorded misprint is reproduced as printed (1002's "not guilty.].").
 - A field may carry `possessive: "’s"` for "______’s <insert name of decedent>"; jury text is the value plus "’s".
 - `conj` sets the list's conjunction (default `AND`); `style: alpha` letters a sub-list; `plain: true` marks a numbered list of complete sentences (verdict-form directions) whose printed punctuation is kept and which gets no conjunction.
 

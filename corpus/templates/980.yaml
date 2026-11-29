@@ -1,0 +1,119 @@
+# CALCRIM No. 980. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "980"
+title: "Brandishing Firearm in Presence of Occupant of Motor Vehicle (Pen. Code, § 417.3)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: da4750aa906c3a123b44d42c86bb35987ef1ebdd44692590df538b2eae424c6e
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 417.3”?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: passenger_vehicle_motorcycle_motor
+    type: choice
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: "motor scooter" }
+      - { id: o4, label: bus }
+      - { id: o5, label: "school bus" }
+      - { id: o6, label: "commercial vehicle" }
+      - { id: o7, label: "truck tractor and trailer" }
+      - { id: o8, label: "___" }
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_passenger
+    type: boolean
+    prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
+  - id: motor_vehicle_is_proceeding
+    type: boolean
+    prompt: "Include “A motor vehicle is proceeding on a public street or highway if it is…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: firearm
+    type: choice
+    options: [ { id: o1, label: firearm }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: term_s_firearm_is
+    type: boolean
+    prompt: "Include “The term[s] (firearm/___) (is/are) defined in another instruction to…”?"
+  - id: it_is_not_required
+    type: boolean
+    prompt: "Include “It is not required that the firearm be loaded.”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with brandishing a firearm in the presence of someone in a motor vehicle "
+    - { opt: [ "in violation of Penal Code section 417.3" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant drew or exhibited a firearm in the presence of another person who was in a motor vehicle that was being driven on a public street or highway"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant drew or exhibited the firearm against the other person in a threatening manner that would cause a reasonable person to fear bodily harm"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on self-defense or defense of another."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes a "
+        - choice: passenger_vehicle_motorcycle_motor
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ "motor scooter" ]
+            - [ bus ]
+            - [ "school bus" ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor and trailer" ]
+            - [ { field: "text.other_type_motor_vehicle", hint: "insert other type of motor vehicle" } ]
+        - "."
+      if: motor_vehicle_includes_passenger
+  - - opt:
+        - "A motor vehicle is "
+        - { em: proceeding }
+        - " on a public street or highway if it is moving on a street or highway with its engine running and propelling the vehicle."
+      if: motor_vehicle_is_proceeding
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - choice: firearm
+          options: [ [ { em: firearm } ], [ { field: "text.other_term", hint: "insert other term" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_firearm_is
+  - [ { opt: [ "It is not required that the firearm be loaded." ], if: it_is_not_required } ]

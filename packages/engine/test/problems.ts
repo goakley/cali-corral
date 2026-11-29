@@ -176,7 +176,11 @@ export function renderProblems(
   if (r.missingFields.length) problems.push(`missing: ${r.missingFields.join(", ")}`);
   for (const b of r.blocks) {
     const text = b.runs.map((x) => x.text).join("");
-    for (const pr of textProblems(text)) problems.push(`${pr}: ${JSON.stringify(text)}`);
+    for (const pr of textProblems(text)) {
+      // A recorded misprint is reproduced as printed (1002's "not guilty.].").
+      if (pr === "doubled punctuation" && b.errata?.length) continue;
+      problems.push(`${pr}: ${JSON.stringify(text)}`);
+    }
     if (b.kind !== "conj" && !/^(?:\([0-9a-z]{1,3}\) )?[\p{Lu}\p{N}“"‘]/u.test(text)) {
       problems.push(`block does not start with a capital: ${JSON.stringify(text.slice(0, 40))}`);
     }
@@ -190,7 +194,9 @@ export function renderProblems(
     // A sub-list's last item continues its parent list ("…; or" then the next element).
     if (next && next.kind === "element" && next.depth < b.depth) return;
     const text = b.runs.map((x) => x.text).join("");
-    if (!/[.:?]$/.test(text)) problems.push(`element list does not end with a period: ${text}`);
+    // A block that carries an erratum ends as printed, flaws included.
+    if (!/[.:?]$/.test(text) && !b.errata?.length)
+      problems.push(`element list does not end with a period: ${text}`);
   });
   problems.push(...markupProblems(t, input));
   if (Object.values(input.people).some((x) => x.pronouns === "they"))

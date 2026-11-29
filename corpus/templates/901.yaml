@@ -1,0 +1,155 @@
+# CALCRIM No. 901. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "901"
+title: "Assault on Custodial Officer (Pen. Code, §§ 240, 241.1)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2011, February 2025"
+  body_sha256: "03f889ed5dea3f7eb13bb7a71578b6f23fcf91ffe597572ee6a3781b1bfcf835"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 241.1”?"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+  - id: voluntary_intoxication_is_not
+    type: boolean
+    prompt: "Include “Voluntary intoxication is not a defense to assault.”?"
+  - id: county_jail_city_jail_2
+    type: choice
+    options:
+      - { id: o1, label: "county jail" }
+      - { id: o2, label: "city jail" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: county_jail_city_jail
+    type: boolean
+    prompt: "Include “A (county jail/city jail/___) is a local detention facility.”?"
+  - id: custodial_officer_is_not
+    type: boolean
+    prompt: "Include “A custodial officer is not a peace officer.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assault on a custodial officer "
+    - { opt: [ "in violation of Penal Code section 241.1" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant did an act that by its nature would directly and probably result in the application of force to a person"
+        end: ";"
+      - { n: "2", text: [ "The defendant did that act willfully" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force to a person"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant acted, the person assaulted was lawfully performing "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties as a custodial officer"
+        end: ";"
+      - n: "6"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, both that the person assaulted was a custodial officer and that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " performing "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties as a custodial officer"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 7 when instructing on self-defense or defense of another"
+        governs: [ element_7 ]
+      - n: "7"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_7
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - "The People are not required to prove that the defendant actually intended to use force against someone when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted."
+  - - "No one needs to actually have been injured by the defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."
+  - - opt: [ "Voluntary intoxication is not a defense to assault." ]
+      if: voluntary_intoxication_is_not
+  - - "A "
+    - { em: "custodial officer" }
+    - " is someone who works for a law enforcement agency of a city or county, is responsible for maintaining custody of prisoners, and helps operate a local detention facility. "
+    - opt:
+        - "A "
+        - choice: county_jail_city_jail_2
+          options:
+            - [ "county jail" ]
+            - [ "city jail" ]
+            - [ { field: "text.other_detention_facility", hint: "insert other detention facility" } ]
+        - " is a local detention facility."
+      if: county_jail_city_jail
+    - " "
+    - { opt: [ "A custodial officer is not a peace officer." ], if: custodial_officer_is_not }

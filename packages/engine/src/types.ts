@@ -311,6 +311,14 @@ export interface Element extends Unbalanced {
    * "]", "middle" neither. All share the same `if`.
    */
   span?: "start" | "middle" | "end";
+  /**
+   * Alternatives that finish the element's sentence, each printed as its own
+   * bracketed paragraph after a note ("3. The defendant accomplished the
+   * intercourse by" / "<Alternative 3A—force or fear>" / "[force, violence, …]").
+   * `alt` names a choice question; jury text joins the chosen alternative onto
+   * the element's sentence.
+   */
+  continuation?: { alt: string; options: { note?: string; text: Inline[] | string }[] };
   /** Erratum id: the official text prints a stray "[" before this element's number. */
   strayOpen?: string;
   /**

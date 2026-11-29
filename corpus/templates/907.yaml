@@ -1,0 +1,172 @@
+# CALCRIM No. 907. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "907"
+title: "Assault Committed on Public Transportation Provider’s Property or Vehicle (Pen. Code, §§ 240, 241.3)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2025"
+  body_sha256: "0de7ff215065a2e39b4fc1b47beb0119cc9bcf0ed81ad34e979842029e290787"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: property_vehicle
+    type: choice
+    options: [ { id: o1, label: property }, { id: o2, label: vehicle } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 241.3”?"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+  - id: voluntary_intoxication_is_not
+    type: boolean
+    prompt: "Include “Voluntary intoxication is not a defense to assault.”?"
+  - id: bus
+    type: multi
+    options:
+      - { id: o1, label: bus }
+      - { id: o2, label: taxicab }
+      - { id: o3, label: streetcar }
+      - { id: o4, label: "cable car" }
+      - { id: o5, label: "trackless trolley" }
+      - { id: o6, label: "school bus" }
+      - { id: o7, label: "other motor vehicle" }
+    prompt: "Which apply? (one or more)"
+  - id: money_hire
+    type: choice
+    options: [ { id: o1, label: money }, { id: o2, label: hire } ]
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_vehicle
+    type: boolean
+    prompt: "Include “A motor vehicle includes a vehicle that runs on stationary rails or o…”?"
+  - id: property_transportation_provider_includes
+    type: boolean
+    prompt: "Include “The property of the transportation provider includes the entire stati…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assaulting a person on a public transportation provider’s "
+    - { choice: property_vehicle, options: [ [ property ], [ vehicle ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 241.3" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant did an act that by its nature would directly and probably result in the application of force to a person"
+        end: ";"
+      - { n: "2", text: [ "The defendant did that act willfully" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force to a person"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " on "
+          - choice: property_vehicle
+            options:
+              - [ "the property of a public transportation provider" ]
+              - [ "a motor vehicle of a public transportation provider" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 6 when instructing on self-defense or defense of another."
+        governs: [ element_6 ]
+      - n: "6"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_6
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - "The People are not required to prove that the defendant actually intended to use force against someone when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted."
+  - - "No one needs to actually have been injured by the defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."
+  - - opt: [ "Voluntary intoxication is not a defense to assault." ]
+      if: voluntary_intoxication_is_not
+  - - "A "
+    - { em: "public transportation provider" }
+    - " is a public or private operator of a "
+    - any: bus
+      options:
+        - [ bus ]
+        - [ taxicab ]
+        - [ streetcar ]
+        - [ "cable car" ]
+        - [ "trackless trolley" ]
+        - [ "school bus" ]
+        - [ { sep: or }, " other motor vehicle" ]
+    - " that transports people for "
+    - { choice: money_hire, options: [ [ money ], [ hire ] ] }
+    - "."
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes a vehicle that runs on stationary rails or on a track or rail suspended in the air."
+      if: motor_vehicle_includes_vehicle
+  - - opt:
+        - "The property of the transportation provider includes the entire station where public transportation is available and the parking lot reserved for those who use the system."
+      if: property_transportation_provider_includes

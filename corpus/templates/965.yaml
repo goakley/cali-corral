@@ -1,0 +1,222 @@
+# CALCRIM No. 965. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "965"
+title: "Shooting at Inhabited House or Occupied Motor Vehicle (Pen. Code, § 246)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, August 2012, September 2017, February 2026"
+  body_sha256: e4040c05616f58f431979f4ac4ea01d438cafea27917dcbdcc85d336065d96e3
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: inhabited_house_inhabited_house
+    type: choice
+    options:
+      - { id: o1, label: "inhabited house" }
+      - { id: o2, label: "inhabited house car" }
+      - { id: o3, label: "inhabited camper" }
+      - { id: o4, label: "occupied building" }
+      - { id: o5, label: "occupied motor vehicle" }
+      - { id: o6, label: "occupied aircraft" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 246”?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: house_house_car_camper_2
+    type: choice
+    options: [ { id: o1, label: house }, { id: o2, label: "house car" }, { id: o3, label: camper } ]
+    prompt: "Choose one"
+  - id: house_house_car_camper
+    type: boolean
+    prompt: "Include “A (house/house car/camper) is inhabited if someone uses it as a dwell…”?"
+  - id: house_house_car_camper_3
+    type: boolean
+    prompt: "Include “A (house/house car/camper) is inhabited if someone used it as a dwell…”?"
+  - id: house_house_car_camper_4
+    type: boolean
+    prompt: "Include “A (house/house car/camper) is not inhabited if the former residents h…”?"
+  - id: structure_garage_office
+    type: choice
+    options:
+      - { id: o1, label: structure }
+      - { id: o2, label: garage }
+      - { id: o3, label: office }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: house_includes_any_structure
+    type: boolean
+    prompt: "Include “A house includes any (structure/garage/office/___) that is attached t…”?"
+  - id: passenger_vehicle_motorcycle_motor
+    type: choice
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: "motor scooter" }
+      - { id: o4, label: bus }
+      - { id: o5, label: "school bus" }
+      - { id: o6, label: "commercial vehicle" }
+      - { id: o7, label: "truck tractor and trailer" }
+      - { id: o8, label: "___" }
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_passenger
+    type: boolean
+    prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
+  - id: house_car_is_motor
+    type: boolean
+    prompt: "Include “A house car is a motor vehicle originally designed, or permanently al…”?"
+  - id: camper_is_structure_designed
+    type: boolean
+    prompt: "Include “A camper is a structure designed to be mounted upon a motor vehicle a…”?"
+  - id: aircraft_is_airplane_other
+    type: boolean
+    prompt: "Include “An aircraft is an airplane or other craft intended for and capable of…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: firearm
+    type: choice
+    options: [ { id: o1, label: firearm }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: term_s_firearm_is
+    type: boolean
+    prompt: "Include “The term[s] (firearm/___) (is/are) defined in another instruction to…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with shooting at an "
+    - choice: inhabited_house_inhabited_house
+      options:
+        - [ "inhabited house" ]
+        - [ "inhabited house car" ]
+        - [ "inhabited camper" ]
+        - [ "occupied building" ]
+        - [ "occupied motor vehicle" ]
+        - [ "occupied aircraft" ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 246" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant willfully and maliciously shot a firearm" ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant shot the firearm at an "
+          - choice: inhabited_house_inhabited_house
+            options:
+              - [ "inhabited house" ]
+              - [ "inhabited house car" ]
+              - [ "inhabited camper" ]
+              - [ "occupied building" ]
+              - [ "occupied motor vehicle" ]
+              - [ "occupied aircraft" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on self-defense or defense of another."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to disturb, annoy, or injure someone else."
+  - - opt:
+        - "A "
+        - choice: house_house_car_camper_2
+          options: [ [ house ], [ "house car" ], [ camper ] ]
+          link: { q: inhabited_house_inhabited_house, map: [ o1, o2, o3 ] }
+        - " is "
+        - { em: inhabited }
+        - " if someone uses it as a dwelling, whether or not someone is inside at the time of the alleged shooting."
+      if: house_house_car_camper
+  - - opt:
+        - "A "
+        - choice: house_house_car_camper_2
+          options: [ [ house ], [ "house car" ], [ camper ] ]
+          link: { q: inhabited_house_inhabited_house, map: [ o1, o2, o3 ] }
+        - " is "
+        - { em: inhabited }
+        - " if someone used it as a dwelling and left only because a natural or other disaster caused him or her to leave."
+      if: house_house_car_camper_3
+  - - opt:
+        - "A "
+        - choice: house_house_car_camper_2
+          options: [ [ house ], [ "house car" ], [ camper ] ]
+          link: { q: inhabited_house_inhabited_house, map: [ o1, o2, o3 ] }
+        - " is not "
+        - { em: inhabited }
+        - " if the former residents have moved out and do not intend to return, even if some personal property remains inside."
+      if: house_house_car_camper_4
+  - - opt:
+        - "A house includes any "
+        - choice: structure_garage_office
+          options:
+            - [ structure ]
+            - [ garage ]
+            - [ office ]
+            - [ { field: "text.other_structure", hint: "insert other structure" } ]
+        - " that is attached to the house and functionally connected with it."
+      if: house_includes_any_structure
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes a "
+        - choice: passenger_vehicle_motorcycle_motor
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ "motor scooter" ]
+            - [ bus ]
+            - [ "school bus" ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor and trailer" ]
+            - [ { field: "text.other_type_motor_vehicle", hint: "insert other type of motor vehicle" } ]
+        - "."
+      if: motor_vehicle_includes_passenger
+  - - opt:
+        - "A "
+        - { em: "house car" }
+        - " is a motor vehicle originally designed, or permanently altered, and equipped for human habitation, or to which a camper has been permanently attached."
+      if: house_car_is_motor
+  - - opt:
+        - "A "
+        - { em: camper }
+        - " is a structure designed to be mounted upon a motor vehicle and to provide facilities for human habitation or camping purposes."
+      if: camper_is_structure_designed
+  - - opt:
+        - "An "
+        - { em: aircraft }
+        - " is an airplane or other craft intended for and capable of transporting persons through the air."
+      if: aircraft_is_airplane_other
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - choice: firearm
+          options: [ [ { em: firearm } ], [ { field: "text.other_term", hint: "insert other term" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_firearm_is

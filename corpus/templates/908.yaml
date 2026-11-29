@@ -1,0 +1,319 @@
+# CALCRIM No. 908. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "908"
+title: "Assault Under Color of Authority (Pen. Code, § 149)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New September 2022; Revised March 2023, February 2025"
+  body_sha256: cc993507a05dd0957530ca20d3fc23c5c4c72a40761768e4bfc724edf8f3c746
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: assaulting
+    type: multi
+    options: [ { id: o1, label: assaulting }, { id: o2, label: beating } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 149”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: did_act_that_by
+    type: choice
+    options:
+      - id: o1
+        label: "did an act that by its nature would directly and probably result in the applica…"
+      - { id: o2, label: "touched ___ in a harmful or offensive manner" }
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“When the defendant did the act, (he/she) was awar…”)?"
+  - id: did_act_touched_in
+    type: choice
+    options:
+      - { id: o1, label: "did the act" }
+      - { id: o2, label: "touched ___ in a harmful or offensive manner" }
+    prompt: "Choose one"
+  - id: element_5
+    type: boolean
+    prompt: "Include element (5/7) (“When the defendant (did the act/touched ___), (he…”)?"
+  - id: self_defense
+    type: multi
+    options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: officer_is_public_officer
+    type: boolean
+    prompt: "Include “An officer of ___ is a public officer.”?"
+  - id: person_employed_as_police
+    type: boolean
+    prompt: "Include “A person employed as a police officer by ___ is a peace officer. A pe…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_peace_public_officer"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - id: no_one_needs_actually
+    type: boolean
+    prompt: "Include “No one needs to actually have been injured by the defendant’s act. Bu…”?"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: special_rules_control_use
+    type: boolean
+    prompt: "Include “Special rules control the use of force by a peace officer.”?"
+  - id: peace_officer_may_use
+    type: boolean
+    prompt: "Include “A peace officer may use reasonable nondeadly force to arrest or detai…”?"
+  - id: peace_officer_may_use_2
+    type: boolean
+    prompt: "Give the paragraph beginning “A peace officer may use deadly force if (he/she):”?"
+  - id: deadly_force_means_any
+    type: boolean
+    prompt: "Include “Deadly force means any use of force that creates a substantial risk o…”?"
+  - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
+  - id: loss_consciousness
+    type: multi
+    options:
+      - { id: o1, label: "loss of consciousness" }
+      - { id: o2, label: concussion }
+      - id: o3
+        label: "bone fracture protracted loss or impairment of function of any bodily member or…"
+      - { id: o4, label: "a wound requiring extensive suturing" }
+      - { id: o5, label: "serious disfigurement" }
+    prompt: "Which apply? (one or more)"
+  - id: serious_bodily_injury_means
+    type: boolean
+    prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
+  - id: threat_death_serious_bodily
+    type: boolean
+    prompt: "Include “A threat of death or serious bodily injury is imminent when, based on…”?"
+  - id: peace_officer_who_makes
+    type: boolean
+    prompt: "Include “A peace officer who makes or attempts to make an arrest need not retr…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: assaulting, options: [ [ assaulting ], [ { sep: or }, " beating" ] ] }
+    - " a person under color of authority and without lawful necessity "
+    - { opt: [ "in violation of Penal Code section 149" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant was a ", { em: "public officer" } ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant willfully "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " "
+          - choice: did_act_that_by
+            options:
+              - - "did an act that by its nature would directly and probably result in the application of force to "
+                - { field: "victim.name", hint: "insert name of alleged victim" }
+              - - "touched "
+                - { field: "victim.name", hint: "insert name of alleged victim" }
+                - " in a harmful or offensive manner"
+        end: ";"
+      - { note: "instruct with elements 3 and 4 for assault", governs: [ element_3 ] }
+      - n: "3"
+        text:
+          - "When the defendant did the act, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+        if: element_3
+        span: start
+      - n: "4"
+        text:
+          - "When the defendant did the act, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force to a person"
+        end: ";"
+        if: element_3
+        span: end
+      - n: "(3/5)"
+        text:
+          - "When the defendant "
+          - choice: did_act_touched_in
+            options:
+              - [ "did the act" ]
+              - - "touched "
+                - { field: "victim.name", hint: "insert name of alleged victim" }
+                - " in a harmful or offensive manner"
+          - ", the defendant was performing or purporting to perform "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties as a "
+          - { em: "public officer" }
+        end: ";"
+      - n: "(4/6)"
+        text:
+          - "When the defendant "
+          - choice: did_act_touched_in
+            options:
+              - [ "did the act" ]
+              - [ "touched ", { field: "victim.name", hint: "insert name of alleged victim" } ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " acted "
+          - { em: "without lawful necessity" }
+        end: "(;/.)"
+        and: "[AND]"
+      - n: "(5/7)"
+        text:
+          - "When the defendant "
+          - choice: did_act_touched_in
+            options:
+              - [ "did the act" ]
+              - [ "touched ", { field: "victim.name", hint: "insert name of alleged victim" } ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did not act in "
+          - any: self_defense
+            options: [ [ "self-defense" ], [ { sep: or }, " defense of someone else" ] ]
+        end: "."
+        and: "[AND]"
+        if: element_5
+        andOutside: true
+  - - opt:
+        - "An officer of "
+        - field: "text.name_state_local_government"
+          hint: "insert name of state or local government agency that employs public officer"
+        - " is a "
+        - { em: "public officer" }
+        - "."
+      if: officer_is_public_officer
+  - - opt:
+        - "A person employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a peace officer. A peace officer is a "
+        - { em: "public officer" }
+        - "."
+      if: person_employed_as_police
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - field: "text.title_peace_public_officer"
+          hint: "insert title of peace or public officer"
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "No one needs to actually have been injured by the defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault."
+      if: no_one_needs_actually
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - { em: "Without lawful necessity" }
+    - " means more force than was reasonably necessary under the circumstances."
+  - - { em: "Under color of authority" }
+    - " means clothed in the authority of law or when acting under pretense of law."
+  - - opt: [ "Special rules control the use of force by a peace officer." ]
+      if: special_rules_control_use
+  - - opt:
+        - "A peace officer may use reasonable nondeadly force to arrest or detain someone, to prevent escape, to overcome resistance, or in self-defense."
+      if: peace_officer_may_use
+  - opt:
+      - - "A peace officer may use deadly force if "
+        - { pronoun: officer, forms: [ he, she ] }
+        - ":"
+      - elements:
+          - n: "1"
+            text:
+              - "Reasonably believed, based on the totality of the circumstances, that the force was necessary to defend against an imminent threat of death or serious bodily injury to the officer or another person"
+            end: ";"
+          - n: "2"
+            text: [ "Reasonably believed, based on the totality of the circumstances, that" ]
+            end: ":"
+            and: "OR"
+      - elements:
+          - { n: a, text: [ { note: "insert name of fleeing felon" }, " was fleeing" ], end: ";" }
+          - n: b
+            text:
+              - "The force was necessary to arrest or detain "
+              - { field: "fleeing_felon.name", hint: "insert name of fleeing felon" }
+              - " for the crime of "
+              - { field: "text.name_felony", hint: "insert name of felony" }
+            end: ";"
+          - n: c
+            text:
+              - "The commission of the crime of "
+              - { field: "text.name_felony", hint: "insert name of felony" }
+              - " created a risk of or resulted in death or serious bodily injury to another person"
+            end: ";"
+          - n: d
+            text:
+              - { field: "fleeing_felon.name", hint: "insert name of fleeing felon" }
+              - " would cause death or serious bodily injury to another person unless immediately arrested or detained"
+            end: "."
+            and: "AND"
+        style: alpha
+    if: peace_officer_may_use_2
+  - - opt:
+        - { em: "Deadly force" }
+        - " means any use of force that creates a substantial risk of causing death or serious bodily injury. Deadly force includes, but is not limited to, the discharge of a firearm."
+      if: deadly_force_means_any
+  - - opt:
+        - "A "
+        - { em: "serious bodily injury" }
+        - " means a serious impairment of physical condition. Such an injury may include"
+        - { opt: [ ", but is not limited to" ], if: but_is_not_limited }
+        - ": "
+        - any: loss_consciousness
+          options:
+            - [ "loss of consciousness" ]
+            - [ concussion ]
+            - [ "bone fracture protracted loss or impairment of function of any bodily member or organ" ]
+            - [ "a wound requiring extensive suturing" ]
+            - [ { sep: and }, " serious disfigurement" ]
+        - "."
+      if: serious_bodily_injury_means
+  - - opt:
+        - "A threat of death or serious bodily injury is "
+        - { em: imminent }
+        - " when, based on the totality of the circumstances, a reasonable officer in the same situation would believe that a person has the present ability, opportunity, and apparent intent to immediately cause death or serious bodily injury to the peace officer or to another person. An imminent harm is not merely a fear of future harm, no matter how great the fear and no matter how great the likelihood of the harm, but is one that, from appearances, must be instantly confronted and addressed."
+      if: threat_death_serious_bodily
+  - - { em: "Totality of the circumstances" }
+    - " means all facts known to the defendant at the time, including the conduct of the defendant and "
+    - { field: "victim.name", hint: "insert name of alleged victim" }
+    - " leading up to the use of deadly force."
+  - - opt:
+        - "A peace officer who makes or attempts to make an arrest need not retreat or stop because the person being arrested is resisting or threatening to resist. A peace officer does not lose "
+        - { pronoun: officer, forms: [ his, her ] }
+        - " right to self-defense by using objectively reasonable force to arrest or to prevent escape or to overcome resistance."
+      if: peace_officer_who_makes
+people:
+  victim: { label: "Victim", uses: [ name ] }
+  officer: { label: "Officer", uses: [ agency ] }
+  fleeing_felon: { label: "Fleeing felon", uses: [ name ] }

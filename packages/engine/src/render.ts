@@ -255,6 +255,8 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
 const COMPUTED_ENDS = new Set([";", ".", "(;/.)", "(./;)"]);
 
 export function computeEnd(printed: string, isLast: boolean): string {
+  // "(;/)" (948) offers ";" or nothing: nothing when last, as printed.
+  if (printed === "(;/)") return isLast ? "" : ";";
   return COMPUTED_ENDS.has(printed) ? (isLast ? "." : ";") : printed;
 }
 
@@ -315,6 +317,22 @@ function renderElements(
   const push = (e: Element, number: number, last: boolean, label?: string): void => {
     noteUnbalanced(e, ctx);
     const runs = inlines(e.text, ctx, undefined, undefined);
+    if (e.continuation) {
+      const c = e.continuation;
+      ctx.consulted.add(c.alt);
+      const qd = ctx.questions.get(c.alt);
+      const ans = ctx.input.answers[c.alt];
+      const idx =
+        qd?.type === "choice" && typeof ans === "string"
+          ? qd.options.findIndex((o) => o.id === ans)
+          : -1;
+      if (idx < 0 || idx >= c.options.length) ctx.unanswered.add(c.alt);
+      else
+        runs.push(
+          { text: " " },
+          ...inlines(c.options[idx]!.text, ctx, { question: c.alt }, undefined),
+        );
+    }
     const end = plain ? e.end : computeEnd(e.end, last);
     if (end) runs.push({ text: end });
     const b: RenderedBlock = { kind: "element", depth, number, runs };

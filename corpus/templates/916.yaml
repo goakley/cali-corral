@@ -1,0 +1,96 @@
+# CALCRIM No. 916. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "916"
+title: "Assault by Conditional Threat"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2025"
+  body_sha256: "91ff0d56edc5bc41f7844571913b9ab22b9e51330e6367135f4660e181ef60fe"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assault committed by a conditional threat to use force."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully threatened to use force on another person unless that person immediately did an act that the defendant demanded"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant intended to use force immediately to compel the other person to do the act"
+        end: ";"
+      - n: "3"
+        text: [ "The defendant had no right to demand that the other person do the act" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant made the threat, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to use force on the other person"
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant placed "
+          - { pronoun: defendant, forms: [ himself, herself ] }
+          - " in a position to compel performance of the act "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " demanded and took all steps necessary to carry out "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " intention"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 6 when instructing on self-defense or defense of another."
+        governs: [ element_6 ]
+      - n: "6"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_6
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "The term "
+    - { em: "use force" }
+    - " means to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. It is enough if the touching makes contact with the person, including through his or her clothing. The touching need not cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - "No one needs to actually have been injured by defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."

@@ -1,0 +1,127 @@
+# CALCRIM No. 1049. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1049"
+title: "Sexual Penetration of a Disabled Person (Pen. Code, § 289(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2020"
+  body_sha256: "2ace3563a33e10849b1b9e1ff847a6d5c9a8e1d271da1157f8b4f9eba2cc33e1"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 289(b)”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: foreign_object
+    type: multi
+    options:
+      - { id: o1, label: "foreign object" }
+      - { id: o2, label: substance }
+      - { id: o3, label: instrument }
+      - { id: o4, label: device }
+      - { id: o5, label: "unknown object" }
+    prompt: "Which apply? (one or more)"
+  - id: mental_disorder_developmental_physical
+    type: choice
+    options:
+      - { id: o1, label: "mental disorder" }
+      - { id: o2, label: "developmental or physical disability" }
+    prompt: "Choose one"
+  - id: penetration_however_slight
+    type: multi
+    options:
+      - id: o1
+        label: "penetration, however slight, of the genital or anal opening of the other person"
+      - id: o2
+        label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
+      - id: o3
+        label: "causing the other person to penetrate, however slightly, his or her own genital…"
+    prompt: "Which apply? (one or more)"
+  - id: foreign_object_substance_instrument
+    type: boolean
+    prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"
+  - id: unknown_object_includes_any
+    type: boolean
+    prompt: "Include “An unknown object includes any foreign object, substance, instrument,…”?"
+  - id: penetration_for_sexual_abuse
+    type: boolean
+    prompt: "Include “Penetration for sexual abuse means penetration for the purpose of cau…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual penetration of a mentally or physically disabled person "
+    - opt: [ "in violation of Penal Code section 289", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of sexual penetration with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The penetration was accomplished by using "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: foreign_object
+            options:
+              - [ "foreign object", { sep: "," } ]
+              - [ { sep: or }, " substance", { sep: "," } ]
+              - [ { sep: or }, " instrument", { sep: "," } ]
+              - [ { sep: or }, " device", { sep: "," } ]
+              - [ { sep: or }, " unknown object" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The other person had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " from legally consenting"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew or reasonably should have known that the other person had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " from legally consenting"
+        end: "."
+        and: "AND"
+  - - { em: "Sexual penetration" }
+    - " means "
+    - any: penetration_however_slight
+      options:
+        - [ "penetration, however slight, of the genital or anal opening of the other person" ]
+        - - { sep: or }
+          - " causing the other person to penetrate, however slightly, the defendant’s or someone else’s genital or anal opening"
+        - - { sep: or }
+          - " causing the other person to penetrate, however slightly, his or her own genital or anal opening"
+    - " for the purpose of sexual abuse, arousal, or gratification."
+  - - "A person is "
+    - { em: "prevented from legally consenting" }
+    - " if he or she is unable to understand the act, its nature, and probable consequences."
+  - - opt:
+        - "A "
+        - { em: "foreign object, substance, instrument, or device" }
+        - " includes any part of the body except a sexual organ."
+      if: foreign_object_substance_instrument
+    - " "
+    - opt:
+        - "An "
+        - { em: "unknown object" }
+        - " includes any foreign object, substance, instrument, or device, or any part of the body, including a penis, if it is not known what object was used to accomplish the penetration."
+      if: unknown_object_includes_any
+  - - opt:
+        - "Penetration for "
+        - { em: "sexual abuse" }
+        - " means penetration for the purpose of causing pain, injury, or discomfort."
+      if: penetration_for_sexual_abuse

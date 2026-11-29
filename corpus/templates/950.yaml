@@ -1,0 +1,92 @@
+# CALCRIM No. 950. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "950"
+title: "Battery Against a Juror (Pen. Code, §§ 242, 243.7)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2025"
+  body_sha256: "559de22087b7012af83bd7aba344331a28cc4201133a790ee4afc35382589e57"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 243.7”?"
+  - { id: alternate_juror, type: boolean, prompt: "Include “or alternate juror”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: touching_may_have_taken
+    type: boolean
+    prompt: "Include “The touching may have taken place either while the case was pending o…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with battery against a juror "
+    - { opt: [ "in violation of Penal Code section 243.7" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant was a party to a case for which a jury had been selected" ]
+        end: ";"
+      - n: "2"
+        text:
+          - { field: "text.name", hint: "insert name" }
+          - " had been sworn as a juror "
+          - { opt: [ "or alternate juror" ], if: alternate_juror }
+          - " to decide that case"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant willfully "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " touched "
+          - { field: "text.name", hint: "insert name" }
+          - " in a harmful or offensive manner"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 4 when instructing on self-defense or defense of another."
+        governs: [ element_4 ]
+      - n: "4"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_4
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The slightest touching can be enough to commit a battery if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt:
+        - "The touching may have taken place either while the case was pending or after it was concluded."
+      if: touching_may_have_taken

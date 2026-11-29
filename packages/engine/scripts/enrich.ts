@@ -318,7 +318,9 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
           continue;
         }
         if ("pronoun" in x) {
-          const who = subject();
+          // A bare pronoun opening "(he/she/[or] someone else)" is the
+          // defendant-or-someone-else pattern (3470): never retargeted.
+          const who = x.bare ? "defendant" : subject();
           if (who !== "defendant") x.pronoun = who;
           if (roleWords.length) guessedTargets++;
           if (/^he$/i.test(x.forms[0]!)) {
@@ -395,9 +397,9 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
           }
         }
         if ("opt" in x && /^(s|es|’s|s’)$/.test(plainText(x.opt))) pluralConds.push(x.if);
-        if ("options" in x) {
-          // People named inside alternatives are possibilities, not the
-          // person a later pronoun refers to.
+        if ("options" in x || ("opt" in x && /^\s*or\b/.test(plainText(x.opt)))) {
+          // People named inside alternatives ("(… / ______)", "[or ______’s]")
+          // are possibilities, not the person a later pronoun refers to.
           const saved = mentions.slice();
           forChildren(x, visit);
           mentions = saved;
@@ -615,6 +617,18 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
                 `Include element ${it.n} (“${clip(plainText(it.text), 50)}”)?`,
               );
             nameInlines(toInlines(it.text));
+            if (it.continuation) {
+              const labels = it.continuation.options.map((o) =>
+                (o.note ?? "").replace(/^Alternative\s*/, ""),
+              );
+              name(
+                it.continuation.alt,
+                `element_${slug(it.n, 1).replace(/^q_/, "")}_alternative`,
+                `Which alternative completes element ${it.n}?`,
+                labels,
+              );
+              for (const o of it.continuation.options) nameInlines(toInlines(o.text));
+            }
           } else if (isGroup(it)) {
             const labels = it.options.map((o) => (o.note ?? "").replace(/^Alternative\s*/, ""));
             const n = it.options[0]?.elements[0]?.n.replace(/\D.*$/, "") ?? "";
@@ -852,6 +866,11 @@ function walkParagraphs(bs: Block[], f: (xs: Inline[]) => void): void {
         const arr = toInlines(e.text);
         f(arr);
         e.text = arr;
+        for (const c of e.continuation?.options ?? []) {
+          const ca = toInlines(c.text);
+          f(ca);
+          c.text = ca;
+        }
       };
       for (const it of b.elements) {
         if (isElement(it)) el(it);
@@ -891,6 +910,7 @@ function rewriteRefs(bs: Block[], map: (q: string) => string): void {
       else if ("elements" in b) {
         for (const it of b.elements) {
           if (isElement(it) && it.if !== undefined) it.if = cond(it.if);
+          if (isElement(it) && it.continuation) it.continuation.alt = map(it.continuation.alt);
           if (isGroup(it)) {
             it.alt = map(it.alt);
             if (it.if !== undefined) it.if = cond(it.if);
@@ -929,6 +949,7 @@ function collectRefs(bs: Block[]): Set<string> {
       } else if ("elements" in b) {
         for (const it of b.elements) {
           if (isElement(it) && it.if !== undefined) cond(it.if);
+          if (isElement(it) && it.continuation) out.add(it.continuation.alt);
           if (isGroup(it)) {
             out.add(it.alt);
             if (it.if !== undefined) cond(it.if);

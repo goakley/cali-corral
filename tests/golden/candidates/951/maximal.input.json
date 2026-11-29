@@ -1,0 +1,39 @@
+{
+  "answers": {
+    "in_count": true,
+    "school_property_park_property": "o3",
+    "in_violation_penal_code": true,
+    "unlawfully": true,
+    "school_property_park_property_2": "o3",
+    "element_3": true,
+    "in_self_defense": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "someone_else": true,
+    "by_causing_object": [
+      "o1",
+      "o2"
+    ],
+    "touching_can_be_done": true,
+    "any_branch_thereof": true,
+    "elementary_school_junior_high": "o11",
+    "school_is_any_elementary": true,
+    "park_is_any_publicly": true,
+    "licensed_specifically_exempt_from": "o2",
+    "hospital_is_any_facility": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name": "example name"
+  }
+}

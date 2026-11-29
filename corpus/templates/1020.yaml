@@ -1,0 +1,87 @@
+# CALCRIM No. 1020. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1020"
+title: "Oral Copulation of a Disabled Person in a Mental Hospital (Pen. Code, § 287(a), (h))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "5e20c33399b9988811e7505df3381dcd42bad720134f6804a61ce0d4357f8bf4"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 287(h)”?"
+  - id: mental_disorder_developmental_physical
+    type: choice
+    options:
+      - { id: o1, label: "mental disorder" }
+      - { id: o2, label: "developmental or physical disability" }
+    prompt: "Choose one"
+  - id: state_hospital_mental_health
+    type: choice
+    options: [ { id: o1, label: "state hospital" }, { id: o2, label: "mental health facility" } ]
+    prompt: "Choose one"
+  - id: is_state_hospital_mental
+    type: boolean
+    prompt: "Include “___ is a (state hospital/mental health facility).”?"
+  - id: state_hospital_other_mental
+    type: boolean
+    prompt: "Include “A state hospital or other mental health facility includes a state hos…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with oral copulation of a mentally or physically disabled person in a mental hospital "
+    - opt: [ "in violation of Penal Code section 287", "(", h, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of oral copulation with someone else" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The other person had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " from legally consenting"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew or reasonably should have known that the other person had a "
+          - choice: mental_disorder_developmental_physical
+            options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
+          - " that prevented "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " from legally consenting"
+        end: ";"
+      - n: "4"
+        text:
+          - "At the time of the act, both people were confined in a state hospital or other mental health facility"
+        end: "."
+        and: "AND"
+  - - { em: "Oral copulation" }
+    - " is any contact, no matter how slight, between the mouth of one person and the sexual organ or anus of another person. Penetration is not required."
+  - - "A person is "
+    - { em: "incapable of giving legal consent" }
+    - " if he or she is unable to understand the act, its nature, and possible consequences."
+  - - opt:
+        - { field: "text.name_facility", hint: "Insert name of facility" }
+        - " is a "
+        - choice: state_hospital_mental_health
+          options: [ [ "state hospital" ], [ "mental health facility" ] ]
+        - "."
+      if: is_state_hospital_mental
+    - " "
+    - opt:
+        - "A "
+        - { em: "state hospital" }
+        - " or "
+        - { em: "other mental health facility" }
+        - " includes a state hospital for the care and treatment of the mentally disordered or any other public or private facility approved by a county mental health director for the care and treatment of the mentally disordered."
+      if: state_hospital_other_mental

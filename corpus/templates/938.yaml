@@ -1,0 +1,100 @@
+# CALCRIM No. 938. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "938"
+title: "Sexual Battery: Misdemeanor (Pen. Code, § 243.4(e)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2016, September 2017, September 2024"
+  body_sha256: "45c9d4399ed3aeb6c6254a30273b36250f377a4e4d81bd8edc0880751ebdf7ab"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 243.4(e)(1)”?"
+  - id: act_is_done_against
+    type: boolean
+    prompt: "Include “An act is done against a person’s will if that person does not consen…”?"
+  - id: insult_humiliate_intimidate
+    type: multi
+    options:
+      - { id: o1, label: "to insult, humiliate, or intimidate that person for a sexual purpose" }
+      - { id: o2, label: "to physically harm the person for a sexual purpose" }
+    prompt: "Which apply? (one or more)"
+  - id: sexual_abuse_includes_touching
+    type: boolean
+    prompt: "Include “Sexual abuse includes touching a person’s intimate part[s] (to insult…”?"
+  - id: actually_reasonably_believed_that
+    type: boolean
+    prompt: "Include “and actually and reasonably believed that (he/she) consented througho…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of sexual battery if (he/she) actually an…”?"
+  - { id: part_plural, type: boolean, prompt: "Include the “s” in “part[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual battery "
+    - opt: [ "in violation of Penal Code section 243.4", "(", e, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant touched an intimate part of "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The touching was done against "
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " will"
+        end: ";"
+      - n: "3"
+        text:
+          - "The touching was done for the specific purpose of sexual arousal, sexual gratification, or sexual abuse"
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "intimate part" }
+    - " is a female’s breast or the anus, groin, sexual organ, or buttocks of anyone."
+  - - { em: "Touching" }
+    - ", as used here, means making physical contact with another person. "
+    - { em: "Touching" }
+    - " includes contact made through the clothing."
+  - - opt:
+        - "An act is done "
+        - { em: "against a person’s will" }
+        - " if that person does not consent to the act. In order to "
+        - { em: consent }
+        - ", a person must act freely and voluntarily and know the nature of the act."
+      if: act_is_done_against
+  - - opt:
+        - { em: "Sexual abuse" }
+        - " includes touching a person’s intimate part"
+        - { opt: [ s ], if: part_plural }
+        - " "
+        - any: insult_humiliate_intimidate
+          options:
+            - [ "to insult, humiliate, or intimidate that person for a sexual purpose" ]
+            - [ { sep: or }, " to physically harm the person for a sexual purpose" ]
+        - "."
+      if: sexual_abuse_includes_touching
+  - { note: "Defense: Reasonable Belief in Consent" }
+  - - opt:
+        - "The defendant is not guilty of sexual battery if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " actually and reasonably believed that the other person consented to the touching "
+        - opt:
+            - "and actually and reasonably believed that "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " consented throughout the act of touching"
+          if: actually_reasonably_believed_that
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe that the other person consented. If the People have not met this burden, you must find the defendant not guilty."
+      if: defendant_is_not_guilty
+people: { complaining_witness: { label: "Complaining witness", uses: [ name ] } }

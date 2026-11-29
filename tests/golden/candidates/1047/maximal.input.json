@@ -1,0 +1,41 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "a_or_an": "o2",
+    "foreign_object": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+    ],
+    "a_or_an_2": "o2",
+    "intoxicating_anesthetic_controlled": "o3",
+    "penetration_however_slight": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "is_are": "o2",
+    "a": true,
+    "is_are_controlled_substance": true,
+    "foreign_object_substance_instrument": true,
+    "unknown_object_includes_any": true,
+    "penetration_for_sexual_abuse": true,
+    "defendant_is_not_guilty": true,
+    "substance_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "if_appropriate_insert_controlled": "example if appropriate insert controlled"
+  }
+}

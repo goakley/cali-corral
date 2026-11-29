@@ -100,6 +100,14 @@ function elementItem(it: ElementItem): string[] {
 }
 
 function element(e: Element): string[] {
+  const cont = (e.continuation?.options ?? []).flatMap((o) => [
+    ...(o.note !== undefined ? [`<${o.note}>`] : []),
+    `[${inlines(o.text)}]`,
+  ]);
+  return [...elementLines(e), ...cont];
+}
+
+function elementLines(e: Element): string[] {
   const body = `${inlines(e.text)}${e.end}`;
   const stray = e.strayOpen ? "[" : "";
   const note = e.note !== undefined ? [`<${e.note}>`] : [];

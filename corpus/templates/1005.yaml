@@ -1,0 +1,46 @@
+# CALCRIM No. 1005. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1005"
+title: "Rape by Fraud (Pen. Code, § 261(a)(5))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2015, March 2022"
+  body_sha256: "0eab6e4d1e1fce623a51f0bf07804cba1455b1b69e0e7873fad2f02f63aba940"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 261(a)(5)”?"
+  - id: used_artifice_pretense
+    type: boolean
+    prompt: "Include “used an artifice or pretense,”?"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with rape by fraud "
+    - opt: [ "in violation of Penal Code section 261", "(", a, ")", "(", "5", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant had sexual intercourse with a woman" ], end: ";" }
+      - n: "2"
+        text:
+          - "The woman submitted to the intercourse because she believed the defendant was someone she knew, other than the defendant"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant tricked her, lied to her, "
+          - { opt: [ "used an artifice or pretense," ], if: used_artifice_pretense }
+          - " or concealed information from her, intending to make her believe he was someone she knew, while intending to hide his own identity"
+        end: "."
+        and: "AND"
+  - - { em: "Sexual intercourse" }
+    - " means any penetration, no matter how slight, of the vagina or genitalia by the penis. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }

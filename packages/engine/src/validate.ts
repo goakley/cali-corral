@@ -260,6 +260,22 @@ export function semanticIssues(t: Template): ValidationIssue[] {
             if (it.andOutside && (it.if === undefined || it.and === undefined))
               add(ep, "andOutside needs an optional element with a conjunction");
             if (it.strayOpen) checkErratum(it.strayOpen, `${ep}/strayOpen`, true);
+            if (it.continuation) {
+              const c = it.continuation;
+              used.add(c.alt);
+              const q = questions.get(c.alt);
+              if (!q) add(`${ep}/continuation`, `unknown question "${c.alt}"`);
+              else if (q.type !== "choice")
+                add(`${ep}/continuation`, `"${c.alt}" must be a choice question`);
+              else if (q.options.length !== c.options.length)
+                add(
+                  `${ep}/continuation`,
+                  `"${c.alt}" has ${q.options.length} options but the element has ${c.options.length}`,
+                );
+              c.options.forEach((o, k) =>
+                walkInlines(o.text, `${ep}/continuation/options/${k}/text`, false),
+              );
+            }
             if (it.span !== undefined) {
               if (it.if === undefined) add(ep, "an element sharing a bracket must be optional");
               const prev = b.elements.slice(0, j).reverse().find(isElement);

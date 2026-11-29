@@ -1,0 +1,59 @@
+# CALCRIM No. 917. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "917"
+title: "Insulting Words Are Not a Defense"
+source:
+  file: calcrim-2026
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "95d44ef6ff5eed0937ef49b9bbe276604eb4224a3966f075a49dc299d866e96f"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The list of threatened harms (“immediate harm [or an unlawful touching]/[or] great bodily injury/[or] trespass on land/[or] trespass against goods]”) has no opening parenthesis and ends with “]”, which closes nothing. Treated as a list of alternatives; the stray “]” is not shown."
+    evidence: "calcrim-2026, CALCRIM 917"
+    status: proposed
+questions:
+  - id: threat_paragraph
+    type: boolean
+    prompt: "Give the paragraph on words or acts that threatened harm?"
+  - id: threatened_harm
+    type: multi
+    prompt: "What was threatened? (one or more)"
+    options:
+      - { id: immediate_harm, label: "immediate harm" }
+      - { id: great_bodily_injury, label: "great bodily injury" }
+      - { id: trespass_land, label: "trespass on land" }
+      - { id: trespass_goods, label: "trespass against goods" }
+  - { id: unlawful_touching, type: boolean, prompt: "Include “or an unlawful touching” after “immediate harm”?" }
+  - id: defense_kind
+    type: multi
+    prompt: "Which defenses?"
+    options:
+      - { id: self, label: "self-defense" }
+      - { id: others, label: "defense of others" }
+body:
+  - "Words, no matter how offensive, and acts that are not threatening, are not enough to justify an assault or battery."
+  - - opt:
+        - "However, if you conclude that "
+        - { field: "text.speaker", hint: "insert name" }
+        - " spoke or acted in a way that threatened "
+        - { field: "text.person_threatened", hint: "insert name of defendant or third party allegedly threatened" }
+        - " with "
+        - any: threatened_harm
+          bare: true
+          options:
+            - [ "immediate harm ", { opt: [ "or an unlawful touching" ], if: unlawful_touching } ]
+            - [ { sep: or }, " great bodily injury" ]
+            - [ { sep: or }, " trespass on land" ]
+            - [ { sep: or }, " trespass against goods" ]
+        - { erratum: e1, printed: "]" }
+        - ", you may consider that evidence in deciding whether "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - " acted in "
+        - any: defense_kind
+          options: [ [ "self-defense" ], [ { sep: or }, " defense of others" ] ]
+        - "."
+      if: threat_paragraph

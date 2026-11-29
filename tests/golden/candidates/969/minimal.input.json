@@ -1,0 +1,27 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation_penal_code": false,
+    "driver": [
+      "o1"
+    ],
+    "vehicle_owner_who_permits": false,
+    "vehicle_is_device_by": false,
+    "firearm_is_any_device": false,
+    "firearm": "o1",
+    "term_s_firearm_is": false,
+    "term_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_term": "example other term"
+  }
+}

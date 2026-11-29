@@ -1,0 +1,221 @@
+# CALCRIM No. 1000. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1000"
+title: "Rape by Force, Fear, or Threats (Pen. Code, § 261(a)(2), (6) & (7))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013, February 2014, March 2022, February 2026"
+  body_sha256: "151fa6ac7890acd04109262e5d0d72689af0651dfe844c04a8e1bd08b1a68908"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 261(a)”?"
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—force or fear" }
+      - { id: o2, label: "3B—future threats of bodily harm" }
+      - { id: o3, label: "3C—threat of official action" }
+    prompt: "Which alternative completes element 3?"
+  - id: ejaculation_is_not_required
+    type: boolean
+    prompt: "Include “Ejaculation is not required.”?"
+  - id: consent_person_must_know
+    type: boolean
+    prompt: "Include “To consent, a person must know the nature of the act or transaction i…”?"
+  - id: person_who_initially_consents
+    type: boolean
+    prompt: "Give the paragraph beginning “A person who initially consents to an act of intercourse ma…”?"
+  - id: it_is_not_required
+    type: boolean
+    prompt: "Include “It is not required that (he/she) physically resist or fight back in o…”?"
+  - id: dated_were_married_had
+    type: choice
+    options:
+      - { id: o1, label: dated }
+      - { id: o2, label: "were married" }
+      - { id: o3, label: "had been married" }
+    prompt: "Choose one"
+  - id: evidence_that_defendant_other
+    type: boolean
+    prompt: "Include “Evidence that the defendant and the other person (dated/were married/…”?"
+  - id: requested_suggested_communicated
+    type: choice
+    options:
+      - { id: o1, label: requested }
+      - { id: o2, label: suggested }
+      - { id: o3, label: communicated }
+    prompt: "Choose one"
+  - id: evidence_that_other_person
+    type: boolean
+    prompt: "Include “Evidence that the other person (requested/suggested/communicated) tha…”?"
+  - id: intercourse_is_accomplished_by
+    type: boolean
+    prompt: "Include “Intercourse is accomplished by force if a person uses enough physical…”?"
+  - { id: submit, type: boolean, prompt: "Include “or submit to”?" }
+  - id: duress_means_direct_implied
+    type: boolean
+    prompt: "Include “Duress means a direct or implied threat of force, violence, danger, o…”?"
+  - id: retribution_is_form_payback
+    type: boolean
+    prompt: "Include “Retribution is a form of payback or revenge.”?"
+  - id: menace_means_threat_statement
+    type: boolean
+    prompt: "Include “Menace means a threat, statement, or act showing an intent to injure…”?"
+  - id: is_actually_but_unreasonably
+    type: boolean
+    prompt: "Include “or is actually but unreasonably afraid and the defendant knows of the…”?"
+  - id: intercourse_is_accomplished_by_2
+    type: boolean
+    prompt: "Include “Intercourse is accomplished by fear if the other person is actually a…”?"
+  - id: other_person_must_be
+    type: boolean
+    prompt: "Include “The other person must be alive at the time of the sexual intercourse…”?"
+  - id: actually_reasonably_believed_that
+    type: boolean
+    prompt: "Include “and actually and reasonably believed that (he/she) consented througho…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of rape if he actually and reasonably bel…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with rape by force "
+    - opt: [ "in violation of Penal Code section 261", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant had sexual intercourse with another person" ], end: ";" }
+      - { n: "2", text: [ "The other person did not consent to the intercourse" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant accomplished the intercourse by" ]
+        end: ""
+        and: "AND"
+        continuation:
+          alt: element_3_alternative
+          options:
+            - note: "Alternative 3A—force or fear"
+              text:
+                - "force, violence, duress, menace, or fear of immediate and unlawful bodily injury to the person or to someone else."
+            - note: "Alternative 3B—future threats of bodily harm"
+              text:
+                - "threatening to retaliate in the future against the person or someone else when there was a reasonable possibility that the defendant would carry out the threat. A "
+                - { em: "threat to retaliate" }
+                - " is a threat to kidnap, falsely imprison, or inflict extreme pain, serious bodily injury, or death."
+            - note: "Alternative 3C—threat of official action"
+              text:
+                - "threatening to use the authority of a public office to incarcerate, arrest, or deport someone. A "
+                - { em: "public official" }
+                - " is a person employed by federal, state, or local government who has authority to incarcerate, arrest, or deport. "
+                - { field: "victim.name", hint: "insert name of alleged victim" }
+                - " must have reasonably believed that the defendant was a public official even if the defendant was not."
+  - - { em: "Sexual intercourse" }
+    - " means any penetration, no matter how slight, of the vagina or genitalia by the penis. "
+    - { opt: [ "Ejaculation is not required." ], if: ejaculation_is_not_required }
+  - - opt:
+        - "To "
+        - { em: "consent," }
+        - " a person must know the nature of the act or transaction involved, act freely and voluntarily, and positively cooperate by act or attitude."
+      if: consent_person_must_know
+  - opt:
+      - - "A person who initially consents to an act of intercourse may change "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " mind during the act. If "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: does, pl: do }
+        - " so, under the law, the act of intercourse is then committed without "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " consent if:"
+      - elements:
+          - n: "1"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " communicated through words or acts to the defendant that "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " no longer consented to the act of intercourse"
+            end: ";"
+          - n: "2"
+            text:
+              - "A reasonable person would have understood that "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " words or acts expressed "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " lack of consent"
+            end: ";"
+          - n: "3"
+            text:
+              - "The defendant forcibly continued the act of intercourse despite "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " objection"
+            end: "."
+            and: "AND"
+    if: person_who_initially_consents
+  - - opt:
+        - "It is not required that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " physically resist or fight back in order to communicate "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " lack of consent."
+      if: it_is_not_required
+  - - opt:
+        - "Evidence that the defendant and the other person "
+        - choice: dated_were_married_had
+          options: [ [ dated ], [ "were married" ], [ "had been married" ] ]
+        - " is not enough by itself to constitute consent."
+      if: evidence_that_defendant_other
+  - - opt:
+        - "Evidence that the other person "
+        - choice: requested_suggested_communicated
+          options: [ [ requested ], [ suggested ], [ communicated ] ]
+        - " that the defendant use a condom or other birth control device is not enough by itself to constitute consent."
+      if: evidence_that_other_person
+  - - opt:
+        - "Intercourse is "
+        - { em: "accomplished by force" }
+        - " if a person uses enough physical force to overcome the other person’s will."
+      if: intercourse_is_accomplished_by
+  - - opt:
+        - { em: "Duress" }
+        - " means a direct or implied threat of force, violence, danger, or retribution that would cause a reasonable person to do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " something that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " would not do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " otherwise. When deciding whether the act was accomplished by duress, consider all the circumstances, including the other person’s age and relationship to the defendant."
+      if: duress_means_direct_implied
+  - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]
+      if: retribution_is_form_payback
+  - - opt:
+        - { em: "Menace" }
+        - " means a threat, statement, or act showing an intent to injure someone."
+      if: menace_means_threat_statement
+  - - opt:
+        - "Intercourse is "
+        - { em: "accomplished by fear" }
+        - " if the other person is actually and reasonably afraid "
+        - opt:
+            - "or is actually but unreasonably afraid and the defendant knows of the other person’s fear and takes advantage of it"
+          if: is_actually_but_unreasonably
+        - "."
+      if: intercourse_is_accomplished_by_2
+  - - opt:
+        - "The other person must be alive at the time of the sexual intercourse for the crime of rape to occur."
+      if: other_person_must_be
+  - { note: "Defense: Reasonable Belief in Consent" }
+  - - opt:
+        - "The defendant is not guilty of rape if he actually and reasonably believed that the other person consented to the intercourse "
+        - opt:
+            - "and actually and reasonably believed that "
+            - { pronoun: defendant, forms: [ he, she ] }
+            - " consented throughout the act of intercourse"
+          if: actually_reasonably_believed_that
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe that the other person consented. If the People have not met this burden, you must find the defendant not guilty."
+      if: defendant_is_not_guilty
+people: { victim: { label: "Victim", uses: [ name ] } }

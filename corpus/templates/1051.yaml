@@ -1,0 +1,138 @@
+# CALCRIM No. 1051. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1051"
+title: "Sexual Penetration by Fraud (Pen. Code, § 289(f))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2015, April 2020, September 2022"
+  body_sha256: "872cfc02f62e336778689fce0cc9f51f86128d8ae3cb6d21482742375d185a08"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 289(f)”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: foreign_object
+    type: multi
+    options:
+      - { id: o1, label: "foreign object" }
+      - { id: o2, label: substance }
+      - { id: o3, label: instrument }
+      - { id: o4, label: device }
+      - { id: o5, label: "unknown object" }
+    prompt: "Which apply? (one or more)"
+  - id: committing_act_causing_act
+    type: choice
+    options:
+      - { id: o1, label: "committing the act" }
+      - { id: o2, label: "causing the act to be committed" }
+    prompt: "Choose one"
+  - id: used_artifice_pretense
+    type: boolean
+    prompt: "Include “used an artifice or pretense,”?"
+  - id: penetration_however_slight
+    type: multi
+    options:
+      - id: o1
+        label: "penetration, however slight, of the genital or anal opening of the other person"
+      - id: o2
+        label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
+      - id: o3
+        label: "causing the other person to penetrate, however slightly, his or her own genital…"
+    prompt: "Which apply? (one or more)"
+  - id: foreign_object_substance_instrument
+    type: boolean
+    prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"
+  - id: unknown_object_includes_any
+    type: boolean
+    prompt: "Include “An unknown object includes any foreign object, substance, instrument,…”?"
+  - id: penetration_for_sexual_abuse
+    type: boolean
+    prompt: "Include “Penetration for sexual abuse means penetration for the purpose of cau…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with sexual penetration by fraud "
+    - opt: [ "in violation of Penal Code section 289", "(", f, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant committed an act of sexual penetration with another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "At the time of the act, the defendant and the other person were not married to each other"
+        end: ";"
+      - n: "3"
+        text:
+          - "The penetration was accomplished by using "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: foreign_object
+            options:
+              - [ "foreign object", { sep: "," } ]
+              - [ { sep: or }, " substance", { sep: "," } ]
+              - [ { sep: or }, " instrument", { sep: "," } ]
+              - [ { sep: or }, " device", { sep: "," } ]
+              - [ { sep: or }, " unknown object" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The other person submitted to the act because "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " believed the person "
+          - choice: committing_act_causing_act
+            options: [ [ "committing the act" ], [ "causing the act to be committed" ] ]
+          - " was someone "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, other than the defendant"
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant tricked, lied, "
+          - { opt: [ "used an artifice or pretense," ], if: used_artifice_pretense }
+          - " or concealed information, intending to make the other person believe that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " someone "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, while intending to hide "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " own identity"
+        end: "."
+        and: "AND"
+  - - { em: "Sexual penetration" }
+    - " means "
+    - any: penetration_however_slight
+      options:
+        - [ "penetration, however slight, of the genital or anal opening of the other person" ]
+        - - { sep: or }
+          - " causing the other person to penetrate, however slightly, the defendant’s or someone else’s genital or anal opening"
+        - - { sep: or }
+          - " causing the other person to penetrate, however slightly, his or her own genital or anal opening"
+    - " for the purpose of sexual abuse, arousal, or gratification."
+  - - opt:
+        - "A "
+        - { em: "foreign object, substance, instrument, or device" }
+        - " includes any part of the body except a sexual organ."
+      if: foreign_object_substance_instrument
+    - " "
+    - opt:
+        - "An "
+        - { em: "unknown object" }
+        - " includes any foreign object, substance, instrument, or device, or any part of the body, including a penis, if it is not known what object was used to accomplish the penetration."
+      if: unknown_object_includes_any
+  - - opt:
+        - "Penetration for "
+        - { em: "sexual abuse" }
+        - " means penetration for the purpose of causing pain, injury, or discomfort."
+      if: penetration_for_sexual_abuse

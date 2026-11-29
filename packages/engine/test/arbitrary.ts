@@ -45,7 +45,11 @@ export function needs(t: Template): TemplateNeeds {
       else if ("p" in b) inl(b.p);
       else if ("bullet" in b) inl(b.bullet);
       else if ("opt" in b) blk(b.opt);
-      else if ("elements" in b) allElements(b.elements).forEach((e) => inl(e.text));
+      else if ("elements" in b)
+        allElements(b.elements).forEach((e) => {
+          inl(e.text);
+          e.continuation?.options.forEach((o) => inl(o.text));
+        });
     }
   };
   blk(t.body);

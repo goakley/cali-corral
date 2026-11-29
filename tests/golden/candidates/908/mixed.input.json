@@ -1,0 +1,73 @@
+{
+  "answers": {
+    "in_count": true,
+    "assaulting": [
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "unlawfully": false,
+    "did_act_that_by": "o1",
+    "element_3": false,
+    "did_act_touched_in": "o1",
+    "element_5": false,
+    "self_defense": [
+      "o1"
+    ],
+    "officer_is_public_officer": false,
+    "person_employed_as_police": true,
+    "a_or_an": "o2",
+    "duties_include": true,
+    "no_one_needs_actually": false,
+    "someone_else": true,
+    "by_causing_object": [
+      "o2"
+    ],
+    "touching_can_be_done": true,
+    "special_rules_control_use": false,
+    "peace_officer_may_use": true,
+    "peace_officer_may_use_2": false,
+    "deadly_force_means_any": true,
+    "but_is_not_limited": false,
+    "loss_consciousness": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "serious_bodily_injury_means": false,
+    "threat_death_serious_bodily": true,
+    "peace_officer_who_makes": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "fleeing_felon": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    },
+    "officer": {
+      "name": "Riley Placeholder",
+      "title": "highway patrol officer",
+      "agency": "the Department of Fish and Wildlife",
+      "pronouns": "she"
+    },
+    "victim": {
+      "name": "Casey Testcase",
+      "title": "game warden",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "job_duties": "example job duties",
+    "name_felony": "example name felony",
+    "name_state_local_government": "example name state local government",
+    "title_peace_public_officer": "example title peace public officer"
+  }
+}

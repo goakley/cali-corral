@@ -1,0 +1,120 @@
+# CALCRIM No. 981. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "981"
+title: "Brandishing Firearm in Presence of Peace Officer (Pen. Code, § 417(c) & (e))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2011, February 2012"
+  body_sha256: "6896a05effd5d73afcf541cedb79b86e723fe0d1c87f3dc926fb25bf02db06cd"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 417”?"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction to which you shoul…”?"
+  - id: it_is_not_required
+    type: boolean
+    prompt: "Include “It is not required that the firearm be loaded.”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of a ___ include ___.”?"
+  - { id: action_plural, type: boolean, prompt: "Include the “s” in “action[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with brandishing a firearm in the presence of a peace officer "
+    - { opt: [ "in violation of Penal Code section 417" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant drew or exhibited a firearm in the immediate presence of a peace officer" ]
+        end: ";"
+      - n: "2"
+        text: [ "The defendant drew or exhibited the firearm in a rude, angry, or threatening manner" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, the officer was lawfully performing "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, from the person’s uniform or other identifying action"
+          - { opt: [ s ], if: action_plural }
+          - " that the person was a peace officer who was performing "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 when instructing on self-defense or defense of another."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_5
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "The term "
+        - { em: firearm }
+        - " is defined in another instruction to which you should refer."
+      if: term_firearm_is_defined
+  - [ { opt: [ "It is not required that the firearm be loaded." ], if: it_is_not_required } ]
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "The duties of a "
+        - { field: "text.title_officer", hint: "insert title of officer" }
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+people: { officer: { label: "Officer", uses: [ agency ] } }
