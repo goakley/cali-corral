@@ -12,9 +12,9 @@ review: "machine-checked"
 errata:
   - id: e1
     kind: punctuation
-    note: "A second period is printed after the closing bracket (“…not guilty.].”), so the paragraph ends “not guilty..”. Reproduced as printed."
-    evidence: "calcrim-2026, CALCRIM 1002"
-    status: proposed
+    note: "The October 2026 supplement prints a second, non-bold period after the closing bracket (“…not guilty.].”), so the paragraph ends “not guilty..”. The 2026 edition’s version ends “guilty.]” with no extra period. Reproduced as printed."
+    evidence: "CALCRIM 2026 supplement, PDF p. 44, last line of the paragraph on belief in capacity to consent (checked against the rendered page and glyphs; compare 2026 edition PDF p. 820)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
