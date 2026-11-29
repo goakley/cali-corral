@@ -1,0 +1,128 @@
+# CALCRIM No. 1304. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1304"
+title: "Cross Burning and Religious Symbol Desecration (Pen. Code, § 11411(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2006"
+  body_sha256: f9c5e98d5cce1d46cc5ecf3124cac897af10cbdc1fe56f331c688b5ceccf064e
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: terrorism_by_cross_burning
+    type: choice
+    options:
+      - { id: o1, label: "terrorism by cross burning" }
+      - { id: o2, label: "terrorism by religious symbol desecration" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 11411(c)”?"
+  - id: with_reckless_disregard_risk
+    type: boolean
+    prompt: "Include “or with reckless disregard of the risk of terrorizing the owner or oc…”?"
+  - id: element_1_alternative
+    type: choice
+    options: [ { id: o1, label: "A—Private Property" }, { id: o2, label: "B—School Grounds" } ]
+    prompt: "Which alternative for element 1?"
+  - id: person_acts_with_reckless
+    type: boolean
+    prompt: "Include “A person acts with reckless disregard when (1) he or she knows there…”?"
+  - id: person_acts_with_reckless_2
+    type: boolean
+    prompt: "Include “A person acts with reckless disregard when (1) he or she does an act…”?"
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: terrorism_by_cross_burning
+      options: [ [ "terrorism by cross burning" ], [ "terrorism by religious symbol desecration" ] ]
+    - " "
+    - opt: [ "in violation of Penal Code section 11411", "(", c, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative A—Private Property"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant burned or desecrated a religious symbol on the private property of another person"
+                end: ";"
+              - n: "2"
+                text:
+                  - "The defendant knew the object that he or she burned or desecrated was a religious symbol"
+                end: ";"
+              - n: "3"
+                text:
+                  - "The defendant did not have authorization to burn or desecrate the religious symbol on the property; and"
+                end: ""
+              - n: "4"
+                text:
+                  - "The defendant committed "
+                  - { when: [ "!act_plural", act_plural ], options: [ this, these ] }
+                  - " act"
+                  - { opt: [ s ], if: act_plural }
+                  - " with the intent to terrorize the owner or occupant of the property "
+                  - opt:
+                      - "or with reckless disregard of the risk of terrorizing the owner or occupant of the property"
+                    if: with_reckless_disregard_risk
+                end: "."
+          - note: "Alternative B—School Grounds"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant burned or desecrated a religious symbol on the property of a primary school, junior high school, middle school, or high school"
+                end: ";"
+              - n: "2"
+                text:
+                  - "The defendant knew the object that he or she burned or desecrated was a religious symbol; and"
+                end: ""
+              - n: "3"
+                text:
+                  - "The defendant committed "
+                  - { when: [ "!act_plural", act_plural ], options: [ this, these ] }
+                  - " act"
+                  - { opt: [ s ], if: act_plural }
+                  - " with the intent to terrorize someone who attends the school, works at the school or is associated with the school"
+                end: "."
+        bare: true
+  - - { em: "To terrorize" }
+    - " means to cause a person of ordinary emotions and sensibilities to fear for his or her personal safety."
+  - { note: "Alternative A—Reckless Disregard: General Definition" }
+  - - opt:
+        - "A person acts with "
+        - { em: "reckless disregard" }
+        - " when "
+        - "("
+        - "1"
+        - ")"
+        - " he or she knows there is a substantial and unjustifiable risk that his or her act will terrorize the owner or occupant, "
+        - "("
+        - "2"
+        - ")"
+        - " he or she ignores that risk, and "
+        - "("
+        - "3"
+        - ")"
+        - " ignoring the risk is a gross deviation from what a reasonable person would have done in the same situation."
+      if: person_acts_with_reckless
+  - { note: "Alternative B—Reckless Disregard: Voluntary Intoxication" }
+  - - opt:
+        - "A person acts with "
+        - { em: "reckless disregard" }
+        - " when "
+        - "("
+        - "1"
+        - ")"
+        - " he or she does an act that presents a substantial and unjustifiable risk of terrorizing the owner or occupant, but "
+        - "("
+        - "2"
+        - ")"
+        - " he or she is unaware of the risk because he or she is voluntarily intoxicated. Intoxication is voluntary if the defendant willingly used any intoxicating drink, drug, or other substance knowing that it could produce an intoxicating effect."
+      if: person_acts_with_reckless_2

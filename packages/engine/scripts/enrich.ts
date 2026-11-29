@@ -586,6 +586,12 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
           "Which apply? (one or more)",
           optionLabels(x.options),
         );
+        if (x.punct)
+          name(
+            resolve(x.punct),
+            "series_separator",
+            "Separate the items with commas or semicolons?",
+          );
       } else if ("choice" in x && x.choice !== undefined) {
         name(
           resolve(x.choice),
@@ -603,7 +609,15 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
       if (Array.isArray(b)) nameInlines(b);
       else if ("p" in b) nameInlines(toInlines(b.p));
       else if ("bullet" in b) nameInlines(toInlines(b.bullet));
-      else if ("opt" in b) {
+      else if ("alts" in b) {
+        name(
+          b.alts,
+          slug(plainText(b.options[0]!.text), 3),
+          "Which apply? (one or more)",
+          b.options.map((o) => clip(o.note ?? plainText(o.text), 80)),
+        );
+        for (const o of b.options) nameInlines(toInlines(o.text));
+      } else if ("opt" in b) {
         const first = firstText(b.opt);
         name(resolve(b.if), slug(first, 4), `Give the paragraph beginning “${clip(first, 60)}”?`);
         nameBlocks(b.opt);
@@ -861,12 +875,18 @@ function walkParagraphs(bs: Block[], f: (xs: Inline[]) => void): void {
       f(arr);
       b.bullet = arr;
     } else if ("opt" in b) walkParagraphs(b.opt, f);
-    else if ("elements" in b) {
+    else if ("alts" in b) {
+      for (const o of b.options) {
+        const arr = toInlines(o.text);
+        f(arr);
+        o.text = arr;
+      }
+    } else if ("elements" in b) {
       const el = (e: Element): void => {
         const arr = toInlines(e.text);
         f(arr);
         e.text = arr;
-        for (const c of e.continuation?.options ?? []) {
+        for (const c of [...(e.continuation?.options ?? []), ...(e.paras?.options ?? [])]) {
           const ca = toInlines(c.text);
           f(ca);
           c.text = ca;
@@ -894,6 +914,7 @@ function rewriteRefs(bs: Block[], map: (q: string) => string): void {
       if ("choice" in x && x.choice !== undefined) x.choice = map(x.choice);
       if ("link" in x && x.link) x.link.q = map(x.link.q);
       if ("any" in x) x.any = map(x.any);
+      if ("any" in x && x.punct) x.punct = map(x.punct);
       if ("when" in x && x.when) x.when = x.when.map(cond);
       if ("agree" in x && x.onlyIf) x.onlyIf = cond(x.onlyIf);
       if ("note" in x && x.governs) x.governs = x.governs.map(map);
@@ -907,10 +928,12 @@ function rewriteRefs(bs: Block[], map: (q: string) => string): void {
         b.if = cond(b.if);
         blocks(b.opt);
       } else if ("note" in b && b.governs) b.governs = b.governs.map(map);
+      else if ("alts" in b) b.alts = map(b.alts);
       else if ("elements" in b) {
         for (const it of b.elements) {
           if (isElement(it) && it.if !== undefined) it.if = cond(it.if);
           if (isElement(it) && it.continuation) it.continuation.alt = map(it.continuation.alt);
+          if (isElement(it) && it.paras) it.paras.alts = map(it.paras.alts);
           if (isGroup(it)) {
             it.alt = map(it.alt);
             if (it.if !== undefined) it.if = cond(it.if);
@@ -935,6 +958,7 @@ function collectRefs(bs: Block[]): Set<string> {
       if ("choice" in x && x.choice !== undefined) out.add(x.choice);
       if ("link" in x && x.link) out.add(x.link.q);
       if ("any" in x) out.add(x.any);
+      if ("any" in x && x.punct) out.add(x.punct);
       if ("when" in x && x.when) x.when.forEach(cond);
       if ("agree" in x && x.onlyIf) cond(x.onlyIf);
       forChildren(x, c);
@@ -946,10 +970,12 @@ function collectRefs(bs: Block[]): Set<string> {
       if ("opt" in b) {
         cond(b.if);
         blocks(b.opt);
-      } else if ("elements" in b) {
+      } else if ("alts" in b) out.add(b.alts);
+      else if ("elements" in b) {
         for (const it of b.elements) {
           if (isElement(it) && it.if !== undefined) cond(it.if);
           if (isElement(it) && it.continuation) out.add(it.continuation.alt);
+          if (isElement(it) && it.paras) out.add(it.paras.alts);
           if (isGroup(it)) {
             out.add(it.alt);
             if (it.if !== undefined) cond(it.if);

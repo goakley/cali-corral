@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "crime_s": [
+      "o1",
+      "o3"
+    ],
+    "himself_herself": [
+      "o2"
+    ],
+    "defendant_acted_with": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "you_may_also_consider": false,
+    "crime_plural": true,
+    "enhancement_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_reason_court_admitted": "example other reason court admitted"
+  }
+}

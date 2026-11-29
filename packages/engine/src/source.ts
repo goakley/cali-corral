@@ -91,7 +91,7 @@ function elementItem(it: ElementItem): string[] {
     const lines = it.options.flatMap((o, i) => [
       ...(i > 0 && it.or !== undefined ? [it.or] : []),
       ...(o.note !== undefined ? [`<${o.note}>`] : []),
-      ...bracket(o.elements.flatMap(element), o),
+      ...(it.bare ? o.elements.flatMap(element) : bracket(o.elements.flatMap(element), o)),
     ]);
     if (it.if !== undefined && it.andOutside && it.and !== undefined)
       return [it.and, ...bracket(lines, it)];
@@ -113,7 +113,7 @@ function altParagraphs(b: AltParagraphsBlock, label?: string): string[] {
   return b.options.flatMap((o, k) => [
     ...(k > 0 ? [b.or] : []),
     ...(o.note !== undefined ? [`<${o.note}>`] : []),
-    `${k === 0 && label !== undefined ? `${label}. ` : ""}[${inlines(o.text)}${o.end}]`,
+    `${b.bulleted ? "• " : ""}${k === 0 && label !== undefined ? `${label}. ` : ""}[${inlines(o.text)}${o.end}]`,
   ]);
 }
 

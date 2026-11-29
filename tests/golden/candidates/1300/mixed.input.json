@@ -1,0 +1,42 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "orally_in_writing_by": "o3",
+    "intended_that_it_be": false,
+    "for_safety_his_her": true,
+    "intend_have_someone_else": false,
+    "immediate_ability_carry_out": true,
+    "electronic_communication_device_includes": false,
+    "who_regularly_lived_there": true,
+    "immediate_family_means_any": false,
+    "state_administrative_law": true,
+    "federally_recognized_indian_tribe": false,
+    "state_constitutional_officer": [
+      "o1",
+      "o3"
+    ],
+    "the_or_a": "o2",
+    "state_constitutional_officer_is": true,
+    "if_you_find_defendant": false
+  },
+  "people": {
+    "complaining_witness": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_e_g_governor": "example description e g governor",
+    "name_complaining_witness_member": "example name complaining witness member"
+  }
+}

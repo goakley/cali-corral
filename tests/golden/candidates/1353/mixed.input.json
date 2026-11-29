@@ -1,0 +1,53 @@
+{
+  "answers": {
+    "mental": [
+      "o1"
+    ],
+    "mental_retardation": [
+      "o2",
+      "o4"
+    ],
+    "person_has_mental_disability": true,
+    "disease": [
+      "o2"
+    ],
+    "physiological_disease_disorder": [
+      "o1",
+      "o3"
+    ],
+    "neurological": [
+      "o2",
+      "o4",
+      "o6",
+      "o8",
+      "o10",
+      "o12"
+    ],
+    "series_separator": "o1",
+    "person_has_physical_disability": false,
+    "however_if_mitigating_measure": true,
+    "in_deciding_whether_disease": false,
+    "mental_psychological_condition": [
+      "o1"
+    ],
+    "person_has_disability_if": false,
+    "person_has_disability_if_2": true,
+    "sexual_behavior_disorders": [
+      "o2",
+      "o4"
+    ],
+    "disability_does_not_include": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_other_condition_not": "example description other condition not"
+  }
+}

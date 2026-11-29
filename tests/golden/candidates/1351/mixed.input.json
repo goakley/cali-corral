@@ -1,0 +1,50 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "specific_group_people": true,
+    "injure_intimidate_oppress": false,
+    "privilege": true,
+    "this_one_more_these": "o2",
+    "disability": [
+      "o1",
+      "o3",
+      "o5",
+      "o7"
+    ],
+    "term_disability_is_explained": false,
+    "gender_as_used_here": true,
+    "nationality_as_used_here": false,
+    "race_ethnicity_includes_ancestry": true,
+    "religion_as_used_here": false,
+    "sexual_orientation_means_heterosexuality": true,
+    "s": false,
+    "adjacent": true,
+    "advocacy_for": [
+      "o2"
+    ],
+    "person": [
+      "o1",
+      "o3",
+      "o5",
+      "o7",
+      "o9",
+      "o11"
+    ],
+    "that_one_more_those": "o2",
+    "association_with_person_group": true,
+    "characteristic_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "describe_right_allegedly_infringed": "example describe right allegedly infringed"
+  }
+}

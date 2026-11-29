@@ -349,6 +349,22 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [1250](review/1200.md) | Child Abduction: No Right to Custody (Pen. Code, §§ 277, 278) | machine-checked |
 | [1251](review/1200.md) | Child Abduction: By Depriving Right to Custody or Visitation (Pen. Code, §§ 277, 278.5) | machine-checked |
 | [1252](review/1200.md) | Defense to Child Abduction: Protection From Immediate Injury (Pen. Code, § 278.7(a) and (b)) | machine-checked |
+| [1300](review/1300.md) | Criminal Threat (Pen. Code, § 422) | machine-checked |
+| [1301](review/1300.md) | Stalking (Pen. Code, § 646.9(a), (e)–(h)) | machine-checked |
+| [1302](review/1300.md) | Terrorizing by Destructive Device, Explosive, or Arson (Pen. Code, § 11413) | machine-checked |
+| [1303](review/1300.md) | Terrorism by Symbol (Pen. Code, § 11411(a) & (b)) | machine-checked |
+| [1304](review/1300.md) | Cross Burning and Religious Symbol Desecration (Pen. Code, § 11411(c)) | machine-checked |
+| [1305](review/1300.md) | Obstructing Religion by Threat (Pen. Code, § 11412) | machine-checked |
+| [1350](review/1300.md) | Hate Crime: Misdemeanor Interference With Civil Rights by Force (Pen. Code, § 422.6(a)) | machine-checked |
+| [1351](review/1300.md) | Hate Crime: Misdemeanor Interference With Civil Rights by Threat (Pen. Code, § 422.6(a) & (c)) | machine-checked |
+| [1352](review/1300.md) | Hate Crime: Misdemeanor Interference With Civil Rights by Damaging Property (Pen. Code, § 422.6(b)) | machine-checked |
+| [1353](review/1300.md) | Hate Crime: Disability Defined | machine-checked |
+| [1354](review/1300.md) | Hate Crime Allegation: Felony (Pen. Code, § 422.75(a)–(c)) | machine-checked |
+| [1355](review/1300.md) | Hate Crime Allegation: Misdemeanor (Pen. Code, § 422.7) | machine-checked |
+| [1400](review/1400.md) | Active Participation in Criminal Street Gang (Pen. Code, § 186.22(a)) | machine-checked |
+| [1401](review/1400.md) | Felony or Misdemeanor Committed for Benefit of Criminal Street Gang (Pen. Code, § 186.22(b)(1) (Felony) and § 186.22(d) (Felony or Misdemeanor)) | machine-checked |
+| [1402](review/1400.md) | Gang-Related Firearm Enhancement (Pen. Code, § 12022.53) | machine-checked |
+| [1403](review/1400.md) | Limited Purpose of Evidence of Gang Activity | machine-checked |
 | [1701](review/1700.md) | Burglary: Degrees (Pen. Code, § 460) | machine-checked |
 | [1800](review/1800.md) | Theft by Larceny (Pen. Code, § 484) | approved |
 | [2652](review/2600.md) | Resisting an Executive Officer in Performance of Duty (Pen. Code, § 69) | machine-checked |

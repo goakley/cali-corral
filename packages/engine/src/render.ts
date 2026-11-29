@@ -457,6 +457,10 @@ function altParagraphRuns(
     const runs = inlines(o.text, ctx, { question: b.alts }, undefined);
     const end = computeEnd(o.end, last && k === sel.length - 1);
     if (end) runs.push({ text: end });
+    if (b.bulleted) {
+      out.push({ kind: "bullet", depth: 1, runs });
+      return;
+    }
     if (k === 0 && first) {
       const blk: RenderedBlock = { kind: "element", depth, number: first.number, runs };
       if (first.label !== undefined) blk.label = first.label;
@@ -632,13 +636,26 @@ function anyNode(n: AnyNode, ctx: Ctx): Run[] {
     .map((opt, i) => (ans.includes(opt.id) ? i : -1))
     .filter((i) => i >= 0 && i < n.options.length);
   const allSeps = n.options.flatMap(sepsOf);
-  const hasComma = allSeps.some((x) => COMMA_SEP.test(x));
-  const comma = (allSeps.find((x) => COMMA_SEP.test(x)) ?? ",").trim();
-  const seriesWord = allSeps.find((x) => !COMMA_SEP.test(x));
+  // "[(,/;)]" connectors: the separator is chosen by the punct question.
+  let chosen: string | undefined;
+  if (n.punct !== undefined && allSeps.includes("(,/;)")) {
+    ctx.consulted.add(n.punct);
+    const pa = ctx.input.answers[n.punct];
+    const pq = ctx.questions.get(n.punct);
+    const pi =
+      pq?.type === "choice" && typeof pa === "string"
+        ? pq.options.findIndex((o) => o.id === pa)
+        : -1;
+    if (pi < 0) ctx.unanswered.add(n.punct);
+    chosen = pi === 1 ? ";" : ",";
+  }
+  const hasComma = chosen !== undefined || allSeps.some((x) => COMMA_SEP.test(x));
+  const comma = chosen ?? (allSeps.find((x) => COMMA_SEP.test(x)) ?? ",").trim();
+  const seriesWord = allSeps.find((x) => !COMMA_SEP.test(x) && x !== "(,/;)");
   const runs: Run[] = [];
   selected.forEach((i, rank) => {
     const opt = n.options[i]!;
-    const word = sepsOf(opt).find((x) => !COMMA_SEP.test(x)) ?? seriesWord;
+    const word = sepsOf(opt).find((x) => !COMMA_SEP.test(x) && x !== "(,/;)") ?? seriesWord;
     const count = selected.length;
     if (rank > 0) {
       runs.push(textRun(" ", origin));

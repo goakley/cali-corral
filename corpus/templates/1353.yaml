@@ -1,0 +1,215 @@
+# CALCRIM No. 1353. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1353"
+title: "Hate Crime: Disability Defined"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "9b2f9e3cf3ef06272fa2f98a8c854287a1b378a26fc396a698b0caace45821f8"
+review: "machine-checked"
+questions:
+  - id: mental
+    type: multi
+    options: [ { id: o1, label: mental }, { id: o2, label: physical } ]
+    prompt: "Which apply? (one or more)"
+  - id: mental_retardation
+    type: multi
+    options:
+      - { id: o1, label: "mental retardation" }
+      - { id: o2, label: "organic brain syndrome" }
+      - { id: o3, label: "emotional or mental illness" }
+      - { id: o4, label: "specific learning disabilities" }
+    prompt: "Which apply? (one or more)"
+  - id: person_has_mental_disability
+    type: boolean
+    prompt: "Include “A person has a mental disability if he or she has a mental or psychol…”?"
+  - id: disease
+    type: multi
+    options:
+      - { id: o1, label: disease }
+      - { id: o2, label: disorder }
+      - { id: o3, label: condition }
+    prompt: "Which apply? (one or more)"
+  - id: physiological_disease_disorder
+    type: multi
+    options:
+      - { id: o1, label: "a physiological (disease[,]/[or] disorder[,]/[or] condition)" }
+      - { id: o2, label: "a cosmetic disfigurement" }
+      - { id: o3, label: "an anatomical loss" }
+    prompt: "Which apply? (one or more)"
+  - id: neurological
+    type: multi
+    options:
+      - { id: o1, label: neurological }
+      - { id: o2, label: immunological }
+      - { id: o3, label: musculoskeletal }
+      - { id: o4, label: "sensory, primarily the special sense organs" }
+      - { id: o5, label: "respiratory, including speech organs" }
+      - { id: o6, label: cardiovascular }
+      - { id: o7, label: reproductive }
+      - { id: o8, label: digestive }
+      - { id: o9, label: genitourinary }
+      - { id: o10, label: "hemic and lymphatic" }
+      - { id: o11, label: skin }
+      - { id: o12, label: endocrine }
+    prompt: "Which apply? (one or more)"
+  - id: series_separator
+    type: choice
+    options: [ { id: o1, label: "," }, { id: o2, label: ";" } ]
+    prompt: "Separate the items with commas or semicolons?"
+  - id: person_has_physical_disability
+    type: boolean
+    prompt: "Give the paragraph beginning “A person has a physical disability if he or she has (a phys…”?"
+  - id: however_if_mitigating_measure
+    type: boolean
+    prompt: "Include “However, if a mitigating measure itself limits a major life activity,…”?"
+  - id: in_deciding_whether_disease
+    type: boolean
+    prompt: "Include “In deciding whether a (disease[,]/[or] disorder[,]/[or] condition) li…”?"
+  - id: mental_psychological_condition
+    type: multi
+    options:
+      - { id: o1, label: "mental or psychological condition" }
+      - { id: o2, label: "health impairment" }
+    prompt: "Which apply? (one or more)"
+  - id: person_has_disability_if
+    type: boolean
+    prompt: "Include “A person has a disability if he or she has a (mental or psychological…”?"
+  - id: person_has_disability_if_2
+    type: boolean
+    prompt: "Include “A person has a disability if ___.”?"
+  - id: sexual_behavior_disorders
+    type: multi
+    options:
+      - { id: o1, label: "sexual behavior disorders" }
+      - { id: o2, label: "compulsive gambling" }
+      - { id: o3, label: kleptomania }
+      - { id: o4, label: pyromania }
+      - id: o5
+        label: "psychoactive substance—use disorders resulting from the current unlawful use of…"
+    prompt: "Which apply? (one or more)"
+  - id: disability_does_not_include
+    type: boolean
+    prompt: "Include “Disability does not include (sexual behavior disorders[,]/[or] compul…”?"
+body:
+  - - "The term "
+    - { em: disability }
+    - " includes a "
+    - { any: mental, options: [ [ mental ], [ { sep: or }, " physical" ] ] }
+    - " disability."
+  - { note: "Alternative A—mental disability" }
+  - - opt:
+        - "A person has a "
+        - { em: "mental disability" }
+        - " if he or she has a mental or psychological condition that limits a major life activity. The term "
+        - { em: "mental disability" }
+        - " includes "
+        - any: mental_retardation
+          options:
+            - [ "mental retardation", { sep: "," } ]
+            - [ { sep: and }, " organic brain syndrome", { sep: "," } ]
+            - [ { sep: and }, " emotional or mental illness", { sep: "," } ]
+            - [ { sep: and }, " specific learning disabilities" ]
+        - "."
+      if: person_has_mental_disability
+  - { note: "Alternative B—physical disability", governs: [ person_has_physical_disability ] }
+  - opt:
+      - - "A person has a "
+        - { em: "physical disability" }
+        - " if he or she has "
+        - any: physiological_disease_disorder
+          options:
+            - - "a physiological "
+              - any: disease
+                options:
+                  - [ disease, { sep: "," } ]
+                  - [ { sep: or }, " disorder", { sep: "," } ]
+                  - [ { sep: or }, " condition" ]
+              - { sep: ";" }
+            - [ { sep: or }, " a cosmetic disfigurement", { sep: ";" } ]
+            - [ { sep: or }, " an anatomical loss" ]
+        - " that:"
+      - elements:
+          - n: "1"
+            text:
+              - "Affects one or more of the following body systems: "
+              - any: neurological
+                options:
+                  - [ neurological, { sep: "(,/;)" } ]
+                  - [ immunological, { sep: "(,/;)" } ]
+                  - [ musculoskeletal, { sep: "(,/;)" } ]
+                  - [ "sensory, primarily the special sense organs", { sep: "(,/;)" } ]
+                  - [ "respiratory, including speech organs", { sep: "(,/;)" } ]
+                  - [ cardiovascular, { sep: "(,/;)" } ]
+                  - [ reproductive, { sep: "(,/;)" } ]
+                  - [ digestive, { sep: "(,/;)" } ]
+                  - [ genitourinary, { sep: "(,/;)" } ]
+                  - [ "hemic and lymphatic", { sep: "(,/;)" } ]
+                  - [ skin, { sep: "(,/;)" } ]
+                  - [ { sep: or }, " endocrine" ]
+                punct: series_separator
+            end: ";"
+          - { n: "2", text: [ "Limits a major life activity" ], end: ".", and: "AND" }
+    if: person_has_physical_disability
+  - - { em: "Major life activities" }
+    - " include physical, mental, and social activities, including but not limited to working."
+  - - "A "
+    - any: disease
+      options:
+        - [ disease, { sep: "," } ]
+        - [ { sep: or }, " disorder", { sep: "," } ]
+        - [ { sep: or }, " condition" ]
+    - " "
+    - { em: limits }
+    - " a major life activity if it makes participation in the major life activity difficult."
+  - - opt:
+        - "In deciding whether a "
+        - any: disease
+          options:
+            - [ disease, { sep: "," } ]
+            - [ { sep: or }, " disorder", { sep: "," } ]
+            - [ { sep: or }, " condition" ]
+        - " "
+        - { em: limits }
+        - " a major life activity, do not consider whether the limitation can be overcome with medications, assistive devices, reasonable accommodations, or other mitigating measures. "
+        - opt:
+            - "However, if a mitigating measure itself limits a major life activity, you may consider this as evidence that the "
+            - any: disease
+              options:
+                - [ disease, { sep: "," } ]
+                - [ { sep: or }, " disorder", { sep: "," } ]
+                - [ { sep: or }, " condition" ]
+            - " limits a major life activity."
+          if: however_if_mitigating_measure
+      if: in_deciding_whether_disease
+  - - opt:
+        - "A person has a "
+        - { em: disability }
+        - " if he or she has a "
+        - any: mental_psychological_condition
+          options: [ [ "mental or psychological condition" ], [ { sep: or }, " health impairment" ] ]
+        - " that requires special education or related services."
+      if: person_has_disability_if
+  - - opt:
+        - "A person has a "
+        - { em: disability }
+        - " if "
+        - field: "text.description_other_condition_not"
+          hint: "insert description of other condition not covered by the foregoing but included in Americans With Disabilities Act (ADA) of 1990"
+        - "."
+      if: person_has_disability_if_2
+  - - opt:
+        - { em: "Disability" }
+        - " does not include "
+        - any: sexual_behavior_disorders
+          options:
+            - [ "sexual behavior disorders", { sep: "," } ]
+            - [ { sep: or }, " compulsive gambling", { sep: "," } ]
+            - [ { sep: or }, " kleptomania", { sep: "," } ]
+            - [ { sep: or }, " pyromania", { sep: "," } ]
+            - - { sep: or }
+              - " psychoactive substance—use disorders resulting from the current unlawful use of controlled substances or other drugs"
+        - "."
+      if: disability_does_not_include

@@ -1,0 +1,105 @@
+# CALCRIM No. 1303. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1303"
+title: "Terrorism by Symbol (Pen. Code, § 11411(a) & (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2006"
+  body_sha256: a77b4c0aebc9bc6651e2484ff2e98a7e2881afd1e53531a79d5b4a90681acaf9
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Element 3 is printed with “.” although the optional element 4 can follow it. Rule 3 uses “;” when element 4 is given."
+    evidence: "calcrim-2026, CALCRIM 1303"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 11411”?"
+  - id: with_reckless_disregard_risk
+    type: boolean
+    prompt: "Include “or with reckless disregard of the risk of terrorizing the owner or oc…”?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The defendant committed these acts on two or more…”)?"
+  - id: person_acts_with_reckless
+    type: boolean
+    prompt: "Include “A person acts with reckless disregard when (1) he or she knows there…”?"
+  - id: person_acts_with_reckless_2
+    type: boolean
+    prompt: "Include “A person acts with reckless disregard when (1) he or she does an act…”?"
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with terrorizing by use of a symbol "
+    - { opt: [ "in violation of Penal Code section 11411" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant placed or displayed a sign, mark, symbol, emblem, or physical impression on the private property of another person"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant did not have authorization to place or display the sign, symbol, emblem or physical impression on the property"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant committed "
+          - { when: [ "!act_plural", act_plural ], options: [ this, these ] }
+          - " act"
+          - { opt: [ s ], if: act_plural }
+          - " with the intent to terrorize the owner or occupant of the property "
+          - opt:
+              - "or with reckless disregard of the risk of terrorizing the owner or occupant of the property"
+            if: with_reckless_disregard_risk
+          - { erratum: e1 }
+        end: "."
+        and: "[AND]"
+      - note: "Include the fourth element in Penal Code section 11411(b) prosecutions."
+        governs: [ element_4 ]
+      - n: "4"
+        text: [ "The defendant committed these acts on two or more occasions" ]
+        end: "."
+        and: "AND"
+        if: element_4
+  - - { em: "To terrorize" }
+    - " means to cause a person of ordinary emotions and sensibilities to fear for his or her personal safety."
+  - { note: "Alternative A—Reckless Disregard: General Definition" }
+  - - opt:
+        - "A person acts with "
+        - { em: "reckless disregard" }
+        - " when "
+        - "("
+        - "1"
+        - ")"
+        - " he or she knows there is a substantial and unjustifiable risk that his or her act will terrorize the owner or occupant, "
+        - "("
+        - "2"
+        - ")"
+        - " he or she ignores that risk, and "
+        - "("
+        - "3"
+        - ")"
+        - " ignoring the risk is a gross deviation from what a reasonable person would have done in the same situation."
+      if: person_acts_with_reckless
+  - { note: "Alternative B—Reckless Disregard: Voluntary Intoxication" }
+  - - opt:
+        - "A person acts with "
+        - { em: "reckless disregard" }
+        - " when "
+        - "("
+        - "1"
+        - ")"
+        - " he or she does an act that presents a substantial and unjustifiable risk of terrorizing the owner or occupant, and "
+        - "("
+        - "2"
+        - ")"
+        - " he or she is unaware of the risk because he or she is voluntarily intoxicated. Intoxication is voluntary if the defendant willingly used any intoxicating drink, drug, or other substance knowing that it could produce an intoxicating effect."
+      if: person_acts_with_reckless_2

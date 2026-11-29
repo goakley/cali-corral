@@ -1,0 +1,303 @@
+# CALCRIM No. 1401. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1401"
+title: "Felony or Misdemeanor Committed for Benefit of Criminal Street Gang (Pen. Code, § 186.22(b)(1) (Felony) and § 186.22(d) (Felony or Misdemeanor))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, April 2008, December 2008, August 2012, February 2013, August 2013, February 2014, February 2016, March 2022, March 2023, September 2024, October 2026*"
+  body_sha256: a04951b556ba2186e7153bfcc45a2871a13518dd4819eac3211943c70e2e3d72
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: that_those_crime_s
+    type: choice
+    options: [ { id: o1, label: that }, { id: o2, label: "those crime[s]" } ]
+    prompt: "Choose one"
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those crime[s])”?"
+  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: lesser_offense_s
+    type: boolean
+    prompt: "Include “or the lesser offense[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: for_benefit
+    type: multi
+    options:
+      - { id: o1, label: "for the benefit of" }
+      - { id: o2, label: "at the direction of" }
+      - { id: o3, label: "in association with" }
+    prompt: "Which apply? (one or more)"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: was_were
+    type: choice
+    options: [ { id: o1, label: was }, { id: o2, label: were } ]
+    prompt: "Choose one"
+  - id: elementary
+    type: multi
+    options:
+      - { id: o1, label: elementary }
+      - { id: o2, label: vocational }
+      - { id: o3, label: "junior high" }
+      - { id: o4, label: middle }
+      - { id: o5, label: high }
+    prompt: "Which apply? (one or more)"
+  - id: you_must_also_decide
+    type: boolean
+    prompt: "Include “You must also decide whether the crime[s] charged in Count[s] ___ (wa…”?"
+  - id: committed
+    type: multi
+    options: [ { id: o1, label: committed }, { id: o2, label: "attempted to commit" } ]
+    prompt: "Which apply? (one or more)"
+  - id: criminal_street_gang_is
+    type: boolean
+    prompt: "Include “A criminal street gang is defined in another instruction to which you…”?"
+  - id: criminal_street_gang_is_2
+    type: boolean
+    prompt: "Give the paragraph beginning “A criminal street gang is an ongoing organized association…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: decide_whether_organized_association
+    type: boolean
+    prompt: "Include “To decide whether the organized association or group has, as one of i…”?"
+  - { id: the, type: boolean, prompt: "Include “The”?" }
+  - id: having_having
+    type: choice
+    options: [ { id: o1, label: "Having" }, { id: o2, label: having } ]
+    prompt: "Choose one"
+  - id: commission
+    type: multi
+    options:
+      - { id: o1, label: "commission of" }
+      - { id: o2, label: "attempted commission of" }
+      - { id: o3, label: "conspiracy to commit" }
+      - { id: o4, label: "solicitation to commit" }
+      - { id: o5, label: "conviction of" }
+      - { id: o6, label: "(Having/having) a juvenile petition sustained for commission of" }
+    prompt: "Which apply? (one or more)"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: one_more_following_crimes
+    type: boolean
+    prompt: "Include “one or more of the following crimes”?"
+  - id: any_combination_two
+    type: multi
+    options:
+      - { id: o1, label: "any combination of two or more of the following crimes" }
+      - id: o2
+        label: "[or] two or more occurrences of [one or more of the following crimes]:"
+    prompt: "Which apply? (one or more)"
+  - { id: defendant, type: boolean, prompt: "Include “or the defendant”?" }
+  - id: decide_whether_member_gang
+    type: boolean
+    prompt: "Include “To decide whether a member of the gang [or the defendant] committed _…”?"
+  - id: people_need_not_prove
+    type: boolean
+    prompt: "Include “The People need not prove that the defendant is an active or current…”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of a crime in this case, you may con…”?"
+  - id: you_may_not_consider
+    type: boolean
+    prompt: "Include “You may not consider evidence of the charged offense[s] in deciding w…”?"
+  - id: you_may_not_find
+    type: boolean
+    prompt: "Include “You may not find that there was a pattern of criminal gang activity u…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - choice: that_those_crime_s
+          options: [ [ that ], [ "those crime", { opt: [ s ], if: crime_plural } ] ]
+      if: attempting_commit_that_those
+    - { opt: [ "," ], if: choice_2 }
+    - opt:
+        - "or the lesser offense"
+        - { opt: [ s ], if: offense_plural }
+        - " of "
+        - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+      if: lesser_offense_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant committed that crime "
+    - any: for_benefit
+      options:
+        - [ "for the benefit of", { sep: "," } ]
+        - [ "at the direction of", { sep: "," } ]
+        - [ { sep: or }, " in association with" ]
+    - " a criminal street gang. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - opt:
+        - "You must also decide whether the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged in Count"
+        - { opt: [ s ], if: count_plural }
+        - " "
+        - { field: "text.f3" }
+        - " "
+        - { choice: was_were, options: [ [ was ], [ were ] ] }
+        - " committed on the grounds of, or within 1,000 feet of a public or private "
+        - any: elementary
+          options:
+            - [ elementary ]
+            - [ { sep: or }, " vocational" ]
+            - [ { sep: or }, " junior high" ]
+            - [ { sep: or }, " middle" ]
+            - [ { sep: or }, " high" ]
+        - " school open to or being used by minors for classes or school-related programs at the time."
+      if: you_must_also_decide
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: committed, options: [ [ committed ], [ { sep: or }, " attempted to commit" ] ] }
+          - " the crime "
+          - any: for_benefit
+            options:
+              - [ "for the benefit of", { sep: "," } ]
+              - [ "at the direction of", { sep: "," } ]
+              - [ { sep: or }, " in association with" ]
+          - " a criminal street gang"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant intended to assist, further, or promote criminal conduct by gang members" ]
+        end: "."
+        and: "AND"
+  - - "To benefit, promote, further, or assist means to provide a common benefit to members of a gang where the common benefit is more than reputational. Examples of a common benefit that are more than reputational may include, but are not limited to, financial gain or motivation, retaliation, targeting a perceived or actual gang rival, or intimidation or silencing of a potential current or previous witness or informant."
+  - { note: "If criminal street gang has already been defined" }
+  - - opt: [ "A criminal street gang is defined in another instruction to which you should refer." ]
+      if: criminal_street_gang_is
+  - note: "If criminal street gang has not already been defined in another instruction"
+    governs: [ criminal_street_gang_is_2 ]
+  - opt:
+      - - "A "
+        - { em: "criminal street gang" }
+        - " is an ongoing organized association or group of three or more persons, whether formal or informal:"
+      - elements:
+          - { n: "1", text: [ "That has a common name or common identifying sign or symbol" ], end: ";" }
+          - n: "2"
+            text:
+              - "That has, as one or more of its primary activities, the commission of "
+              - field: "text.one_more_crimes_listed"
+                hint: "insert one or more crimes listed in Pen. Code, § 186.22(e)(1)"
+            end: ";"
+          - n: "3"
+            text:
+              - "Whose members collectively engage in or have engaged in a pattern of criminal gang activity"
+            end: "."
+            and: "AND"
+      - - "In order to qualify as a "
+        - { em: primary }
+        - " activity, the crime must be one of the group’s chief or principal activities rather than an occasional act committed by one or more persons who happen to be members of the group."
+    if: criminal_street_gang_is_2
+  - note: "Give this paragraph only when the conduct that establishes the pattern of criminal gang activity, i.e., predicate offenses, has not resulted in a conviction or sustained juvenile petition."
+  - - opt:
+        - "To decide whether the organized association or group has, as one of its primary activities, the commission of "
+        - field: "text.felony_felonies_from_pen"
+          hint: "insert felony or felonies from Pen. Code, § 186.22(e)(1)"
+        - ", please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+      if: decide_whether_organized_association
+  - [ "A ", { em: "pattern of criminal gang activity" }, ", as used here, means:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { opt: [ "The" ], if: the }
+          - " "
+          - any: commission
+            options:
+              - [ "commission of", { sep: "," } ]
+              - [ { sep: or }, " attempted commission of", { sep: "," } ]
+              - [ { sep: or }, " conspiracy to commit", { sep: "," } ]
+              - [ { sep: or }, " solicitation to commit", { sep: "," } ]
+              - [ { sep: or }, " conviction of", { sep: "," } ]
+              - - { sep: or }
+                - " "
+                - { choice: having_having, options: [ [ "Having" ], [ having ] ] }
+                - " a juvenile petition sustained for commission of"
+          - " "
+          - any: any_combination_two
+            options:
+              - [ "any combination of two or more of the following crimes" ]
+              - - { sep: "," }
+                - { opt: [ or ], if: or }
+                - " two or more occurrences of "
+                - { opt: [ "one or more of the following crimes" ], if: one_more_following_crimes }
+                - ":"
+          - " "
+          - field: "text.one_more_crimes_listed"
+            hint: "insert one or more crimes listed in Pen. Code, § 186.22(e)(1)"
+        end: ";"
+      - n: "2"
+        text: [ "At least one of those crimes was committed after September 26, 1988" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The most recent crime occurred within three years of one of the earlier crimes and within three years of the date of the charged offense"
+        end: ";"
+      - n: "4"
+        text:
+          - "The crimes were committed on separate occasions or were personally committed by two or more members"
+        end: ";"
+      - { n: "5", text: [ "The crimes commonly benefitted a criminal street gang" ], end: ";" }
+      - n: "6"
+        text: [ "The common benefit from the crimes was more than reputational" ]
+        end: "."
+        and: "AND"
+  - - "As used here, members "
+    - { em: "collectively engage in or have engaged in" }
+    - " a pattern of criminal gang activity when the crimes that make up the pattern of criminal gang activity can be connected to the gang as a whole. Collective engagement requires a connection between the crimes and the gang’s organizational structure or manner of governance, its primary activities, or its common goals and principles."
+  - note: "Give this paragraph only when the conduct that establishes the pattern of criminal gang activity, i.e., predicate offenses, has not resulted in a conviction or sustained juvenile petition."
+  - - opt:
+        - "To decide whether a member of the gang "
+        - { opt: [ "or the defendant" ], if: defendant }
+        - " committed "
+        - field: "text.felony_felonies_from_pen"
+          hint: "insert felony or felonies from Pen. Code, § 186.22(e)(1)"
+        - ", please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+      if: decide_whether_member_gang
+  - - opt:
+        - "The People need not prove that the defendant is an active or current member of the alleged criminal street gang."
+      if: people_need_not_prove
+  - - opt:
+        - "If you find the defendant guilty of a crime in this case, you may consider that crime in deciding whether one of the group’s primary activities was commission of that crime."
+      if: if_you_find_defendant
+  - - opt:
+        - "You may not consider evidence of the charged offense"
+        - { opt: [ s ], if: offense_plural }
+        - " in deciding whether a pattern of criminal gang activity has been established."
+      if: you_may_not_consider
+  - - opt:
+        - "You may not find that there was a pattern of criminal gang activity unless all of you agree that two or more crimes that satisfy these requirements were committed, but you do not have to all agree on which crimes were committed."
+      if: you_may_not_find
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

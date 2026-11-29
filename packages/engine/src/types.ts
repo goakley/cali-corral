@@ -110,6 +110,11 @@ export interface AnyNode extends Unbalanced {
   options: (Inline[] | string)[];
   /** Printed without parentheses, inside brackets: `[a/[or] b]`. */
   bare?: true;
+  /**
+   * For series connectors printed "[(,/;)]": the choice question (options ","
+   * and ";") that picks the separator (1353).
+   */
+  punct?: string;
 }
 
 /**
@@ -195,6 +200,8 @@ export interface AltParagraphsBlock {
   alts: string;
   or: string;
   options: AltParagraph[];
+  /** Each alternative is a bullet printed before its bracket: "• […]" (1403). */
+  bulleted?: true;
 }
 
 export interface AltParagraph {
@@ -292,6 +299,11 @@ export interface ElementGroup extends Unbalanced {
    * where CALCRIM prints labels such as "(5A/6A)".
    */
   sequential?: true;
+  /**
+   * The alternatives are printed without brackets, each under its note
+   * (1304: "<Alternative A…>" / "1. …" … "<Alternative B…>" / "1. …").
+   */
+  bare?: true;
 }
 
 export interface ElementAlternative extends Unbalanced {

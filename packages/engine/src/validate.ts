@@ -174,6 +174,15 @@ export function semanticIssues(t: Template): ValidationIssue[] {
     }
     if ("any" in n) {
       checkUnbalanced(n, path);
+      if (n.punct !== undefined) {
+        used.add(n.punct);
+        const pq = questions.get(n.punct);
+        if (pq?.type !== "choice" || pq.options.length !== 2)
+          add(
+            `${path}/punct`,
+            `"${n.punct}" must be a choice question with options for "," and ";"`,
+          );
+      }
       used.add(n.any);
       const q = questions.get(n.any);
       if (!q) add(path, `unknown question "${n.any}"`);

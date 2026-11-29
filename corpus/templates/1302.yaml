@@ -1,0 +1,233 @@
+# CALCRIM No. 1302. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1302"
+title: "Terrorizing by Destructive Device, Explosive, or Arson (Pen. Code, § 11413)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "85ec5d672f663fac182eafa4c2f93f7f5816c6804f3490956625cdbcfb347b10"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: destructive_device
+    type: multi
+    options: [ { id: o1, label: "destructive device" }, { id: o2, label: explosive } ]
+    prompt: "Which apply? (one or more)"
+  - id: use_destructive_device_explosive
+    type: choice
+    options:
+      - { id: o1, label: "use of (a/an) (destructive device/[or] explosive)" }
+      - { id: o2, label: "committing arson" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 11413”?"
+  - id: attempted_explode_ignite
+    type: boolean
+    prompt: "Include “or attempted to explode or ignite”?"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: element_1_alternative
+    type: choice
+    options: [ { id: o1, label: "1A—destructive device or explosive" }, { id: o2, label: "1B—arson" } ]
+    prompt: "Which alternative for element 1?"
+  - { id: attempted_use, type: boolean, prompt: "Include “or attempted to use”?" }
+  - id: device
+    type: multi
+    options: [ { id: o1, label: device }, { id: o2, label: explosive } ]
+    prompt: "Which apply? (one or more)"
+  - id: used_attempted_use_device
+    type: choice
+    options:
+      - { id: o1, label: "used [or attempted to use] the (device/[or] explosive)" }
+      - { id: o2, label: "committed the arson" }
+    prompt: "Choose one"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: exploded_ignited_attempted_explode
+    type: choice
+    options:
+      - id: o1
+        label: "exploded or ignited [or attempted to explode or ignite] (a/an) (destructive dev…"
+      - { id: o2, label: "committed arson" }
+    prompt: "Choose one"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - { id: is_explosive, type: boolean, prompt: "Include “___ is an explosive.”?" }
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: explosive
+    type: multi
+    options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_explosive_destructive
+    type: boolean
+    prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
+  - id: judicial_officer_means_magistrate
+    type: boolean
+    prompt: "Include “Judicial officer means a magistrate, judge, justice, commissioner, or…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with terrorizing by "
+    - choice: use_destructive_device_explosive
+      options:
+        - - "use of "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: destructive_device
+            options: [ [ "destructive device" ], [ { sep: or }, " explosive" ] ]
+        - [ "committing arson" ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 11413" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—destructive device or explosive"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant exploded or ignited "
+                  - { opt: [ "or attempted to explode or ignite" ], if: attempted_explode_ignite }
+                  - " "
+                  - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+                  - " "
+                  - any: destructive_device
+                    options: [ [ "destructive device" ], [ { sep: or }, " explosive" ] ]
+                end: ";"
+          - note: "Alternative 1B—arson"
+            elements: [ { n: "1", text: [ "The defendant committed arson" ], end: ";" } ]
+      - n: "2"
+        text:
+          - "The defendant "
+          - choice: used_attempted_use_device
+            options:
+              - - "used "
+                - { opt: [ "or attempted to use" ], if: attempted_use }
+                - " the "
+                - { any: device, options: [ [ device ], [ { sep: or }, " explosive" ] ] }
+              - [ "committed the arson" ]
+          - " in or around "
+          - field: "text.one_more_places_listed"
+            hint: "insert one or more of the places listed in Pen. Code, § 11413(b)"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant committed these acts with the intent to terrorize someone else or with reckless disregard of terrorizing someone else"
+        end: "."
+        and: "AND"
+  - - { em: "To terrorize" }
+    - " means to cause a person of ordinary emotions and sensibilities to fear for his or her personal safety."
+  - - "A person acts with "
+    - { em: "reckless disregard" }
+    - " when "
+    - "("
+    - "1"
+    - ")"
+    - " he or she is aware that his or her actions present a substantial and unjustifiable risk, "
+    - "("
+    - "2"
+    - ")"
+    - " he or she ignores that risk, and "
+    - "("
+    - "3"
+    - ")"
+    - " the person’s behavior is grossly different from what a reasonable person would have done in the same situation."
+  - - "To decide whether the defendant "
+    - choice: exploded_ignited_attempted_explode
+      options:
+        - - "exploded or ignited "
+          - { opt: [ "or attempted to explode or ignite" ], if: attempted_explode_ignite }
+          - " "
+          - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: destructive_device
+            options: [ [ "destructive device" ], [ { sep: or }, " explosive" ] ]
+        - [ "committed arson" ]
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 12000"
+        - " is an "
+        - { em: explosive }
+        - "."
+      if: is_explosive
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_from_pen_code"
+          hint: "insert definition from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a "
+        - { em: "destructive device" }
+        - "."
+      if: is_destructive_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: explosive
+          options: [ [ { em: explosive } ], [ { sep: and }, " ", { em: "destructive device" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction."
+      if: term_s_explosive_destructive
+  - - opt:
+        - { em: "Judicial officer" }
+        - " means a magistrate, judge, justice, commissioner, or referee of a state or federal court located in this state, or a person appointed by a court to serve in one of these capacities."
+      if: judicial_officer_means_magistrate

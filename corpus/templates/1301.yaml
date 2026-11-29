@@ -1,0 +1,196 @@
+# CALCRIM No. 1301. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1301"
+title: "Stalking (Pen. Code, § 646.9(a), (e)–(h))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2010, March 2017, September 2024,* October 2025"
+  body_sha256: ce64d5f46bb4e49202f5e2bfddcf4eea0db82c6f751eafa9f0f183ac87eb1135
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The court-order alternatives close their parenthesis before the blank (“(temporary restraining order/injunction/<describe other court order>) ______) prohibiting”), leaving a second “)”. Treated as one list whose last option is the blank; the early “)” is not shown. “a/an” is printed without parentheses and is treated as a choice."
+    evidence: "calcrim-2026, CALCRIM 1301"
+    status: proposed
+questions:
+  - id: order_article
+    type: choice
+    prompt: "“a” or “an” before the kind of court order"
+    options: [ { id: a, label: a }, { id: an, label: an } ]
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 646.9”?"
+  - id: for_safety_his_her
+    type: boolean
+    prompt: "Include “or for the safety of (his/her) immediate family”?"
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s]___”?" }
+  - id: temporary_restraining_order_injunction
+    type: choice
+    options:
+      - { id: o1, label: "temporary restraining order" }
+      - { id: o2, label: injunction }
+      - { id: o3, label: "option 3" }
+    prompt: "Choose one"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “If you find the defendant guilty of stalking [in Count[s]__…”?"
+  - id: for_safety_his_her_2
+    type: boolean
+    prompt: "Include “or for the safety of his or her immediate family”?"
+  - id: target_immediate_family
+    type: boolean
+    prompt: "Include “or to the target’s immediate family”?"
+  - id: person_makes_credible_threat
+    type: boolean
+    prompt: "Include “A person makes a credible threat when the maker of the threat conscio…”?"
+  - id: person_is_not_guilty
+    type: boolean
+    prompt: "Include “A person is not guilty of stalking if (his/her) conduct is constituti…”?"
+  - id: repeatedly_means_more_than
+    type: boolean
+    prompt: "Include “Repeatedly means more than once.”?"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that a person who makes a threat inte…”?"
+  - id: someone_who_makes_threat
+    type: boolean
+    prompt: "Include “Someone who makes a threat while in prison or jail may still be guilt…”?"
+  - id: threat_may_be_made
+    type: boolean
+    prompt: "Include “A threat may be made electronically by using a telephone, cellular te…”?"
+  - id: who_regularly_lived_there
+    type: boolean
+    prompt: "Include “or who regularly lived there within the prior six months”?"
+  - id: immediate_family_means_any
+    type: boolean
+    prompt: "Include “Immediate family means (a) any spouse, parents, and children; (b) any…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: restraining_order_injunction
+    type: choice
+    options:
+      - { id: o1, label: "restraining order" }
+      - { id: o2, label: injunction }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: terms_conditions_restraining_order
+    type: boolean
+    prompt: "Include “The terms and conditions of (a/an) (restraining order/injunction/___)…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with stalking "
+    - { opt: [ "in violation of Penal Code section 646.9" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully and maliciously harassed or willfully, maliciously, and repeatedly followed another person"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant made a credible threat with the intent to place the other person in reasonable fear for "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " safety "
+          - opt:
+              - "or for the safety of "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " immediate family"
+            if: for_safety_his_her
+        end: "."
+        and: "AND"
+      - note: "If a court order prohibiting defendant’s contact with the threatened person was in effect at the time of the charged conduct, give the following two paragraphs."
+  - opt:
+      - - "If you find the defendant guilty of stalking "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, { field: "text.f2" } ]
+          if: in_count_s
+        - ", you must then decide whether the People have proved that "
+        - { choice: order_article, bare: true, options: [ [ a ], [ an ] ] }
+        - " "
+        - choice: temporary_restraining_order_injunction
+          options:
+            - [ "temporary restraining order" ]
+            - [ injunction ]
+            - [ { note: "describe other court order" }, { erratum: e1, printed: ")" }, " ", { field: "text.other_court_order" } ]
+        - " prohibiting the defendant from engaging in this conduct against the threatened person was in effect at the time of the conduct."
+      - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."
+    if: if_you_find_defendant
+  - - "A "
+    - { em: "credible threat" }
+    - " is one that causes the target of the threat to reasonably fear for his or her safety "
+    - { opt: [ "or for the safety of his or her immediate family" ], if: for_safety_his_her_2 }
+    - " and one that the maker of the threat appears to be able to carry out."
+  - - opt:
+        - "A person makes a "
+        - { em: "credible threat" }
+        - " when the maker of the threat consciously disregards a substantial risk that the target of the threat would view the communication as threatening harm to the target "
+        - { opt: [ "or to the target’s immediate family" ], if: target_immediate_family }
+        - " and it is reasonably foreseeable that the target would become aware of the threat."
+      if: person_makes_credible_threat
+  - - "A "
+    - { em: "credible threat" }
+    - " may be made orally, in writing, or electronically or may be implied by a pattern of conduct or a combination of statements and conduct."
+  - - { em: "Harassing" }
+    - " means engaging in a knowing and willful course of conduct directed at a specific person that seriously annoys, alarms, torments, or terrorizes the person and that serves no legitimate purpose."
+  - - "A course of conduct means two or more acts occurring over a period of time, however short, demonstrating a continuous purpose."
+  - - opt:
+        - "A person is not guilty of stalking if "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " conduct is constitutionally protected activity. "
+        - field: "text.describe_type_activity_see"
+          hint: "Describe type of activity; see Bench Notes below"
+        - " is constitutionally protected activity."
+      if: person_is_not_guilty
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to disturb, annoy, or injure someone else."
+  - [ { opt: [ { em: "Repeatedly" }, " means more than once." ], if: repeatedly_means_more_than } ]
+  - - opt:
+        - "The People do not have to prove that a person who makes a threat intends to actually carry it out."
+      if: people_do_not_have
+  - - opt: [ "Someone who makes a threat while in prison or jail may still be guilty of stalking." ]
+      if: someone_who_makes_threat
+  - - opt:
+        - "A threat may be made electronically by using a telephone, cellular telephone, pager, computer, video recorder, fax machine, or other similar electronic communication device."
+      if: threat_may_be_made
+  - - opt:
+        - { em: "Immediate family" }
+        - " means "
+        - "("
+        - a
+        - ")"
+        - " any spouse, parents, and children; "
+        - "("
+        - b
+        - ")"
+        - " any grandchildren, grandparents, brothers, and sisters related by blood or marriage; or "
+        - "("
+        - c
+        - ")"
+        - " any person who regularly lives in the other person’s household "
+        - opt: [ "or who regularly lived there within the prior six months" ]
+          if: who_regularly_lived_there
+        - "."
+      if: immediate_family_means_any
+  - - opt:
+        - "The terms and conditions of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - choice: restraining_order_injunction
+          options:
+            - [ "restraining order" ]
+            - [ injunction ]
+            - [ { field: "text.describe_other_court_order", hint: "describe other court order" } ]
+        - " remain enforceable despite the parties’ actions, and may only be changed by court order."
+      if: terms_conditions_restraining_order

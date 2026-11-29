@@ -1,0 +1,86 @@
+# CALCRIM No. 1403. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1403"
+title: "Limited Purpose of Evidence of Gang Activity"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2022"
+  body_sha256: "7531f493ff359837410ee0932860864fe23497c433d43cff2954857a01846376"
+review: "machine-checked"
+questions:
+  - id: crime_s
+    type: multi
+    options:
+      - { id: o1, label: "crime[s]" }
+      - { id: o2, label: "enhancement[s]" }
+      - { id: o3, label: "special circumstance allegations" }
+    prompt: "Which apply? (one or more)"
+  - id: himself_herself
+    type: multi
+    options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: defendant_acted_with
+    type: multi
+    options:
+      - id: o1
+        label: "The defendant acted with the intent, purpose, and knowledge that are required t…"
+      - { id: o2, label: "The defendant had a motive to commit the crime[s] charged" }
+      - id: o3
+        label: "The defendant actually believed in the need to defend (himself/herself/[or] som…"
+      - { id: o4, label: "The defendant acted in the heat of passion" }
+      - { id: o5, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: you_may_also_consider
+    type: boolean
+    prompt: "Include “You may also consider this evidence when you evaluate the credibility…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - id: enhancement_plural
+    type: boolean
+    prompt: "Include the “s” in “enhancement[s]”?"
+body:
+  - - "You may consider evidence of gang activity only for the limited purpose of deciding whether:"
+  - alts: defendant_acted_with
+    or: "[OR]"
+    options:
+      - text:
+          - "The defendant acted with the intent, purpose, and knowledge that are required to prove the gang-related "
+          - any: crime_s
+            options:
+              - [ crime, { opt: [ s ], if: crime_plural } ]
+              - [ { sep: and }, " enhancement", { opt: [ s ], if: enhancement_plural } ]
+              - [ { sep: and }, " special circumstance allegations" ]
+          - " charged"
+        end: "(;/.)"
+      - text:
+          - "The defendant had a motive to commit the crime"
+          - { opt: [ s ], if: crime_plural }
+          - " charged"
+        end: "(;/.)"
+      - text:
+          - "The defendant actually believed in the need to defend "
+          - any: himself_herself
+            options:
+              - [ { pronoun: defendant, forms: [ himself, herself ], bare: true } ]
+              - [ { sep: or }, " someone else" ]
+          - " and acted under fear of imminent death or great bodily injury to "
+          - any: himself_herself
+            options:
+              - [ { pronoun: defendant, forms: [ himself, herself ], bare: true } ]
+              - [ { sep: or }, " someone else" ]
+        end: "(;/.)"
+      - { text: [ "The defendant acted in the heat of passion" ], end: "(;/.)" }
+      - text:
+          - field: "text.other_reason_court_admitted"
+            hint: "insert other reason court admitted gang evidence"
+        end: "."
+    bulleted: true
+  - - opt:
+        - "You may also consider this evidence when you evaluate the credibility or believability of a witness and when you consider the facts and information relied on by an expert witness in reaching his or her opinion."
+      if: you_may_also_consider
+  - - "You may not consider this evidence for any other purpose. You may not conclude from this evidence that the defendant is a person of bad character or that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: has, pl: have }
+    - " a disposition to commit crime."

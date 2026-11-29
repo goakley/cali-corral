@@ -1,0 +1,66 @@
+# CALCRIM No. 1305. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1305"
+title: "Obstructing Religion by Threat (Pen. Code, § 11412)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2006"
+  body_sha256: "8c82e397f0bef8dd9206d54bf5beeade77490edbebab4ce369221c6a9294ca79"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 11412”?"
+  - id: exercising_his_her_religion
+    type: choice
+    options:
+      - { id: o1, label: "exercising his or her religion" }
+      - { id: o2, label: "engaging in a religious service" }
+    prompt: "Choose one"
+  - id: element_4_alternative
+    type: choice
+    options: [ { id: o1, label: "A—Exercising religion" }, { id: o2, label: "B—Religious service" } ]
+    prompt: "Which alternative for element 4?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with obstructing religion by threat "
+    - { opt: [ "in violation of Penal Code section 11412" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant caused or attempted to cause a person to refrain from "
+          - choice: exercising_his_her_religion
+            options: [ [ "exercising his or her religion" ], [ "engaging in a religious service" ] ]
+          - " by threatening to inflict an unlawful injury upon that person or upon property"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant directly communicated the threat to that person" ]
+        end: ";"
+      - n: "3"
+        text: [ "The person reasonably believed the threat could be carried out; and" ]
+        end: ""
+      - alt: element_4_alternative
+        options:
+          - note: "Alternative A—Exercising religion"
+            elements:
+              - n: "4"
+                text:
+                  - "At the time the defendant made the threat, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to cause the person to refrain from exercising his or her religion"
+                end: "."
+          - note: "Alternative B—Religious service"
+            elements:
+              - n: "4"
+                text:
+                  - "At the time the defendant made the threat, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to cause the person to refrain from engaging in a religious service"
+                end: "."
+        bare: true

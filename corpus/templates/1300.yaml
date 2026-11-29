@@ -1,0 +1,189 @@
+# CALCRIM No. 1300. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1300"
+title: "Criminal Threat (Pen. Code, § 422)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, February 2015, February 2016, March 2018, September 2020, September 2022, October 2025, February 2026"
+  body_sha256: d3c977d53759a67a66301a21a027107eef29fd64919abced9a0056dca3edf3d4
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 422”?"
+  - id: orally_in_writing_by
+    type: choice
+    options:
+      - { id: o1, label: orally }
+      - { id: o2, label: "in writing" }
+      - { id: o3, label: "by electronic communication device" }
+    prompt: "Choose one"
+  - id: intended_that_it_be
+    type: boolean
+    prompt: "Include “and intended that it be communicated to ___”?"
+  - id: for_safety_his_her
+    type: boolean
+    prompt: "Include “or for the safety of (his/her) immediate family”?"
+  - id: intend_have_someone_else
+    type: boolean
+    prompt: "Include “or intend to have someone else do so”?"
+  - id: immediate_ability_carry_out
+    type: boolean
+    prompt: "Include “An immediate ability to carry out the threat is not required.”?"
+  - id: electronic_communication_device_includes
+    type: boolean
+    prompt: "Include “An electronic communication device includes, but is not limited to: a…”?"
+  - id: who_regularly_lived_there
+    type: boolean
+    prompt: "Include “or who regularly lived there within the prior six months”?"
+  - id: immediate_family_means_any
+    type: boolean
+    prompt: "Include “Immediate family means (a) any spouse, parents, and children; (b) any…”?"
+  - id: state_administrative_law
+    type: boolean
+    prompt: "Include “state administrative law”?"
+  - id: federally_recognized_indian_tribe
+    type: boolean
+    prompt: "Include “of a federally recognized Indian tribe”?"
+  - id: state_constitutional_officer
+    type: multi
+    options:
+      - { id: o1, label: "state constitutional officer" }
+      - { id: o2, label: "member of the legislature" }
+      - id: o3
+        label: "[state administrative law] judge [of a federally recognized Indian tribe]"
+      - { id: o4, label: "court commissioner" }
+    prompt: "Which apply? (one or more)"
+  - id: the_or_a
+    type: choice
+    options: [ { id: o1, label: "The" }, { id: o2, label: "A" } ]
+    prompt: "Choose one"
+  - id: state_constitutional_officer_is
+    type: boolean
+    prompt: "Include “A state constitutional officer is an elected or appointed official wh…”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “If you find the defendant guilty of having made a criminal…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with having made a criminal threat "
+    - { opt: [ "in violation of Penal Code section 422" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully threatened to unlawfully kill or unlawfully cause great bodily injury to "
+          - field: "text.name_complaining_witness_member"
+            hint: "insert name of complaining witness or member[s] of complaining witness’s immediate family"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant made the threat "
+          - choice: orally_in_writing_by
+            options: [ [ orally ], [ "in writing" ], [ "by electronic communication device" ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant intended that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " statement be understood as a threat "
+          - opt:
+              - "and intended that it be communicated to "
+              - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+            if: intended_that_it_be
+        end: ";"
+      - n: "4"
+        text:
+          - "Under the circumstances, the threat was so clear, immediate, unconditional, and specific that it communicated to "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+          - " a serious intention and the immediate prospect that the threat would be carried out"
+        end: ";"
+      - n: "5"
+        text:
+          - "The threat actually caused "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+          - " to be in sustained fear for "
+          - { pronoun: complaining_witness, forms: [ his, her ] }
+          - " own safety "
+          - opt:
+              - "or for the safety of "
+              - { pronoun: complaining_witness, forms: [ his, her ] }
+              - " immediate family"
+            if: for_safety_his_her
+        end: ";"
+      - n: "6"
+        text:
+          - field: "complaining_witness.name"
+            hint: "insert name of complaining witness"
+            possessive: "’s"
+          - " fear was reasonable under the circumstances"
+        end: "."
+        and: "[AND]"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "In deciding whether a threat was sufficiently clear, immediate, unconditional, and specific, consider the words themselves, as well as the surrounding circumstances."
+  - - "Someone who intends that a statement be understood as a threat does not have to actually intend to carry out the threatened act "
+    - { opt: [ "or intend to have someone else do so" ], if: intend_have_someone_else }
+    - "."
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - { em: "Sustained fear" }
+    - " means fear for a period of time that is more than momentary, fleeting, or transitory."
+  - - opt: [ "An immediate ability to carry out the threat is not required." ]
+      if: immediate_ability_carry_out
+  - - opt:
+        - "An "
+        - { em: "electronic communication device" }
+        - " includes, but is not limited to: a telephone, cellular telephone, pager, computer, video recorder, or fax machine."
+      if: electronic_communication_device_includes
+  - - opt:
+        - { em: "Immediate family" }
+        - " means "
+        - "("
+        - a
+        - ")"
+        - " any spouse, parents, and children; "
+        - "("
+        - b
+        - ")"
+        - " any grandchildren, grandparents, brothers and sisters related by blood or marriage; or "
+        - "("
+        - c
+        - ")"
+        - " any person who regularly lives in the other person’s household "
+        - opt: [ "or who regularly lived there within the prior six months" ]
+          if: who_regularly_lived_there
+        - "."
+      if: immediate_family_means_any
+  - { note: "sentencing factor under Pen. Code, § 422(b)", governs: [ if_you_find_defendant ] }
+  - opt:
+      - - "If you find the defendant guilty of having made a criminal threat, you must then decide whether the People have proved the additional allegation that the defendant willfully threatened to commit a crime that would result in the death or great bodily injury of a person whom the defendant knew was a "
+        - any: state_constitutional_officer
+          options:
+            - [ "state constitutional officer", { sep: "," } ]
+            - [ "member of the legislature", { sep: "," } ]
+            - - { opt: [ "state administrative law" ], if: state_administrative_law }
+              - " judge "
+              - opt: [ "of a federally recognized Indian tribe" ]
+                if: federally_recognized_indian_tribe
+            - [ { sep: or }, " court commissioner" ]
+        - "."
+      - - opt:
+            - "A "
+            - { em: "state constitutional officer" }
+            - " is an elected or appointed official who occupies a position established by the California constitution. "
+            - { choice: the_or_a, options: [ [ "The" ], [ "A" ] ] }
+            - " "
+            - field: "text.description_e_g_governor"
+              hint: "insert description, e.g., governor, attorney general, etc."
+            - " is a state constitutional officer."
+          if: state_constitutional_officer_is
+      - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+    if: if_you_find_defendant
+people: { complaining_witness: { label: "Complaining witness", uses: [ name ] } }

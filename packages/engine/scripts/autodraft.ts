@@ -23,6 +23,9 @@ import { renderSource } from "../src/source.ts";
 import { theyForm } from "../src/pronouns.ts";
 import type {
   Block,
+  AltParagraph,
+  AltParagraphsBlock,
+  AnyNode,
   Element,
   ElementGroup,
   ElementItem,
@@ -271,6 +274,7 @@ class Drafter {
     }
     // Connectors: an option that starts with [or]/[and]/... or ends with [,]
     let usesSep = false;
+    let usesPunct = false;
     const opts = alts.map((a) => {
       const out: Inline[] = [];
       // First and last positions, ignoring whitespace-only text ("infraction[,] /").
@@ -280,6 +284,26 @@ class Drafter {
       let lastK = a.length - 1;
       while (lastK > 0 && blank(a[lastK])) lastK--;
       a.forEach((x, k) => {
+        // "[(,/;)]": a series separator the drafter picks (1353)
+        if (
+          typeof x === "object" &&
+          "opt" in x &&
+          Array.isArray(x.opt) &&
+          x.opt.length === 1 &&
+          typeof x.opt[0] === "object" &&
+          "choice" in x.opt[0] &&
+          x.opt[0].choice !== undefined &&
+          x.opt[0].options.map((o) => (typeof o === "string" ? o : o.join(""))).join("/") ===
+            ",/;" &&
+          (k === first || k === lastK)
+        ) {
+          this.dropQuestion(x.if);
+          this.dropQuestion(x.opt[0].choice);
+          usesSep = true;
+          usesPunct = true;
+          out.push({ sep: "(,/;)" });
+          return;
+        }
         if (
           typeof x === "object" &&
           "opt" in x &&
@@ -307,7 +331,11 @@ class Drafter {
             .join("")
             .trim(),
     );
-    if (usesSep) return { any: this.q("multi", labels), options: opts };
+    if (usesSep) {
+      const node: AnyNode = { any: this.q("multi", labels), options: opts };
+      if (usesPunct) node.punct = this.q("choice", [",", ";"]);
+      return node;
+    }
     return { choice: this.q("choice", labels), options: opts };
   }
 
@@ -414,6 +442,50 @@ function draft(rec: ExtractedRecord): Template {
     return p;
   }
 
+  function altParagraphs(
+    start: number,
+    hi: number,
+  ): { block: AltParagraphsBlock; next: number } | null {
+    const restore = d.snapshot();
+    const options: AltParagraph[] = [];
+    let or: string | undefined;
+    let bulleted: boolean | undefined;
+    let p = start;
+    for (;;) {
+      let note: string | undefined;
+      if (/^<[^<>]*>$/.test(paras[p] ?? "") && p + 1 < hi) note = paras[p++]!.slice(1, -1);
+      const line = paras[p] ?? "";
+      const isBullet = line.startsWith("• [");
+      const body = isBullet ? line.slice(2) : line;
+      if (p >= hi || !wholeBracket(body) || EL_RE.test(body.slice(1)) || /^\[•/.test(body)) break;
+      if (bulleted !== undefined && bulleted !== isBullet) break;
+      bulleted = isBullet;
+      let inner = body.slice(1, -1);
+      const em = END_RE.exec(inner);
+      const end = em ? em[1]! : "";
+      if (em) inner = inner.slice(0, -end.length);
+      options.push({ ...(note !== undefined ? { note } : {}), text: d.inline(inner), end });
+      p++;
+      const conj = paras[p];
+      if (conj && CONJ.has(conj) && (or === undefined || or === conj) && p + 1 < hi) {
+        or = conj;
+        p++;
+        continue;
+      }
+      break;
+    }
+    // Needs at least two alternatives joined by a conjunction, and the run
+    // must not end on a dangling conjunction.
+    if (options.length < 2 || or === undefined || CONJ.has(paras[p - 1] ?? "")) {
+      restore();
+      return null;
+    }
+    const labels = options.map((o, i) => o.note ?? `alternative ${i + 1}`);
+    const block: AltParagraphsBlock = { alts: d.q("multi", labels), or, options };
+    if (bulleted) block.bulleted = true;
+    return { block, next: p };
+  }
+
   function parseElement(text: string, cond?: string, and?: string): Element {
     const m = EL_RE.exec(text);
     if (!m) throw new DraftError("elements", `not an element: ${text.slice(0, 40)}`);
@@ -448,6 +520,7 @@ function draft(rec: ExtractedRecord): Template {
     const options: ElementGroup["options"] = [];
     let or: string | undefined;
     let p = start;
+    let bare: boolean | undefined;
     for (;;) {
       let note: string | undefined;
       if (ALT_NOTE.test(paras[p] ?? "")) {
@@ -455,6 +528,24 @@ function draft(rec: ExtractedRecord): Template {
         p++;
       }
       const first = paras[p];
+      // Unbracketed alternatives (1304, 1305): elements up to the next note.
+      if (note !== undefined && first && EL_RE.test(first) && bare !== false) {
+        const els: Element[] = [];
+        while (p < hi && EL_RE.test(paras[p] ?? "")) {
+          try {
+            els.push(parseElement(paras[p]!));
+          } catch {
+            return null;
+          }
+          p++;
+        }
+        options.push({ note, elements: els });
+        bare = true;
+        if (p < hi && ALT_NOTE.test(paras[p] ?? "")) continue;
+        break;
+      }
+      if (bare) return null;
+      bare = false;
       if (p >= hi || !first || !/^\[(\d+[A-Z]?(?:i{1,3}v?)?|[a-h])\. /.test(first)) return null;
       let close: number;
       try {
@@ -495,6 +586,7 @@ function draft(rec: ExtractedRecord): Template {
     );
     const alt = d.q(or ? "multi" : "choice", labels);
     const group: ElementGroup = { alt, options };
+    if (bare) group.bare = true;
     if (or !== undefined) group.or = or as NonNullable<ElementGroup["or"]>;
     return { group, next: p };
   }
@@ -538,7 +630,7 @@ function draft(rec: ExtractedRecord): Template {
         // A numbered list of complete sentences (every item ends with "." or
         // "?") is a list of directions, not elements of a crime.
         const els = run.filter(isElement);
-        if (!els.length) {
+        if (!els.length && !run.some(isGroup)) {
           out.push(...(run as Block[]));
           continue;
         }
@@ -549,12 +641,12 @@ function draft(rec: ExtractedRecord): Template {
             (e) =>
               e.end === "." || (e.end === "" && /\?$/.test(String(toInlines(e.text).at(-1) ?? ""))),
           );
-        const style = labelStyle(els[0]!.n);
+        const style = els.length ? labelStyle(els[0]!.n) : "number";
         out.push({
           elements: run,
           ...(plain ? { plain: true as const } : {}),
           ...(style === "alpha" || style === "upper" || style === "paren" ? { style } : {}),
-          ...(style === "prefixed" ? { prefix: els[0]!.n[0]! } : {}),
+          ...(style === "prefixed" && els[0] ? { prefix: els[0].n[0]! } : {}),
         });
       }
       list = null;
@@ -745,6 +837,15 @@ function draft(rec: ExtractedRecord): Template {
         continue;
       }
       closeList();
+      // Alternative paragraphs: [<note>] "[…]" or "• […]", joined by "[OR]".
+      {
+        const alts = altParagraphs(p, hi);
+        if (alts) {
+          out.push(alts.block);
+          p = alts.next;
+          continue;
+        }
+      }
       if (/^<[^<>]*>$/.test(s)) {
         out.push({ note: s.slice(1, -1) });
         p++;

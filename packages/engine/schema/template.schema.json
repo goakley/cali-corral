@@ -340,6 +340,9 @@
             },
             "bare": {
               "const": true
+            },
+            "punct": {
+              "$ref": "#/$defs/id"
             }
           }
         },
@@ -597,6 +600,9 @@
         },
         "sequential": {
           "const": true
+        },
+        "bare": {
+          "const": true
         }
       }
     },
@@ -703,6 +709,9 @@
               }
             }
           }
+        },
+        "bulleted": {
+          "const": true
         }
       }
     }

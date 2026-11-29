@@ -910,3 +910,88 @@ describe("the (;/) ending", () => {
     expect(jury(t, { answers: { b: false } })).toBe("1. One");
   });
 });
+
+describe("unbracketed alternative groups, bulleted alternatives, chosen separators", () => {
+  it("prints alternatives without brackets and numbers the chosen one (1304)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            {
+              alt: "where",
+              bare: true,
+              options: [
+                {
+                  note: "Alternative A—Private Property",
+                  elements: [{ n: "1", text: "On private property", end: "." }],
+                },
+                {
+                  note: "Alternative B—School Grounds",
+                  elements: [{ n: "1", text: "On school grounds", end: "." }],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      [choiceQ("where", "private", "school")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "<Alternative A—Private Property>",
+      "1. On private property.",
+      "<Alternative B—School Grounds>",
+      "1. On school grounds.",
+    ]);
+    expect(jury(t, { answers: { where: "school" } })).toBe("1. On school grounds.");
+  });
+
+  it("prints bulleted alternative paragraphs with [OR] and computes their ends (1403)", () => {
+    const t = tpl(
+      [
+        {
+          alts: "why",
+          or: "[OR]",
+          bulleted: true,
+          options: [
+            { text: "Intent", end: "(;/.)" },
+            { text: "Motive", end: "." },
+          ],
+        },
+      ],
+      [multiQ("why", "intent", "motive")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["• [Intent(;/.)]", "[OR]", "• [Motive.]"]);
+    expect(jury(t, { answers: { why: ["intent", "motive"] } })).toBe(
+      "• Intent;\n\nOR\n\n• Motive.",
+    );
+  });
+
+  it("uses the chosen separator for [(,/;)] connectors (1353)", () => {
+    const t = tpl(
+      [
+        [
+          "Systems: ",
+          {
+            any: "sys",
+            punct: "sep",
+            options: [
+              ["a", { sep: "(,/;)" }],
+              ["b", { sep: "(,/;)" }],
+              [{ sep: "or" }, " c"],
+            ],
+          },
+          ".",
+        ],
+      ],
+      [multiQ("sys", "a", "b", "c"), choiceQ("sep", "comma", "semicolon")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["Systems: (a[(,/;)]/b[(,/;)]/[or] c)."]);
+    expect(jury(t, { answers: { sys: ["a", "b", "c"], sep: "semicolon" } })).toBe(
+      "Systems: a; b; or c.",
+    );
+    expect(jury(t, { answers: { sys: ["a", "c"], sep: "comma" } })).toBe("Systems: a or c.");
+  });
+});
