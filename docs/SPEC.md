@@ -315,7 +315,12 @@ Some official markup doesn't fully determine the jury text. The engine resolves 
 
 10. **Commas around omitted text.** When CALCRIM prints a comma both before and after an optional phrase ("of ______), [or to find … true], that person") and the phrase is left out, the second comma is dropped, so the jury text reads "of battery, that person" rather than "of battery,, that person". This happens only when omitted text lay between the two commas. A comma pair CALCRIM prints itself is kept. (Added 2026-11-22 during drafting; needed by 28 instructions; approved by the reviewing attorney, 2026-11-22.)
 
-**A practicing attorney reviewed and approved rules 1–10 on 2026-11-22**, including the refinement in rule 3 (technical design §12). This is the rendering-rules part of Gate 0. Any change to a rule needs the same sign-off again, and every affected render is regenerated.
+11. **Element numbers** (attorney review, 2026-11-28):
+    - Every element that CALCRIM prints with a number keeps a number in jury text, even when it is the only element given. A number printed in brackets ("[1.]", "[(1/2).]") is shown too.
+    - Numbers run in sequence and never skip. Alternatives given together are numbered one after another: in 540B, 5A and 5B, then 6A and 6B, then 7A and 7B.
+    - Text printed outside brackets is never dropped. In 560, "1. [That goes beyond …;]" / "[AND" / "2.] Whose natural …" with the bracketed part left out reads "1. Whose natural and probable consequences …": the printed "1." numbers the item that remains.
+
+**A practicing attorney reviewed and approved rules 1–10 on 2026-11-22**, including the refinement in rule 3, **and rule 11 on 2026-11-28** (technical design §12). This is the rendering-rules part of Gate 0. Any change to a rule needs the same sign-off again, and every affected render is regenerated.
 
 ### Verification
 
