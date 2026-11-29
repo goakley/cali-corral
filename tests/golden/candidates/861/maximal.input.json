@@ -1,0 +1,58 @@
+{
+  "answers": {
+    "in_count": true,
+    "stun_gun": [
+      "o1",
+      "o2"
+    ],
+    "firefighter_peace_officer": "o2",
+    "in_violation_penal_code": true,
+    "element_7": true,
+    "in_self_defense": [
+      "o1",
+      "o2"
+    ],
+    "stun_gun_is_anything": true,
+    "is_less_lethal_weapon": true,
+    "is_less_lethal_ammunition": true,
+    "less_lethal_weapon_is": true,
+    "less_lethal_ammunition_is": true,
+    "someone_else": true,
+    "by_causing_object": [
+      "o1",
+      "o2"
+    ],
+    "touching_can_be_done": true,
+    "people_are_not_required": true,
+    "if_so_what_kind": true,
+    "voluntary_intoxication_is_not": true,
+    "person_who_is_employed": true,
+    "person_employed_by_is": true,
+    "duties_include": true,
+    "fire_department_fire_protection": "o2",
+    "governmentally_operated_fire_department": "o3",
+    "firefighter_includes_anyone_who": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_facts_necessary_make": "example description facts necessary make",
+    "f2": "example f2",
+    "f3": "example f3",
+    "job_duties": "example job duties",
+    "title_officer": "example title officer"
+  }
+}

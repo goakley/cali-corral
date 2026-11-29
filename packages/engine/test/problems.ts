@@ -9,8 +9,10 @@ import {
   type RenderResult,
 } from "../src/render.ts";
 import type { Block, Element, ElementItem, RenderInput, Template } from "../src/types.ts";
+import { toInlines } from "../src/walk.ts";
 
-const ALLOWED_SLASH = /\b(and\/or)\b/gi;
+/** Slashes CALCRIM prints as literal text, outside any alternative. */
+const ALLOWED_SLASH = /\b(and\/or|social\/interpersonal)\b/gi;
 
 /** Problems in one rendered block's text. */
 export function textProblems(text: string): string[] {
@@ -137,6 +139,9 @@ export function markupProblems(t: Template, input: RenderInput): string[] {
         x.kind === "element" ? [x.e] : x.selected.flatMap((k) => x.g.options[k]!.elements);
       // In a group, only the final element of the final alternative can end the list.
       els.forEach((e, k) => {
+        // An element whose printed punctuation is recorded as a misprint
+        // (an erratum anchored in it) follows rule 3 without this check.
+        if (toInlines(e.text).some((x) => typeof x === "object" && "erratum" in x)) return;
         const end = computeEnd(e.end, last && k === els.length - 1);
         if (e.end === ";" && end !== ";")
           p.push(`element ${e.n}: printed ";" but it is the last element`);
@@ -172,7 +177,7 @@ export function renderProblems(
   for (const b of r.blocks) {
     const text = b.runs.map((x) => x.text).join("");
     for (const pr of textProblems(text)) problems.push(`${pr}: ${JSON.stringify(text)}`);
-    if (b.kind !== "conj" && !/^[\p{Lu}\p{N}“"‘]/u.test(text)) {
+    if (b.kind !== "conj" && !/^(?:\([0-9a-z]{1,3}\) )?[\p{Lu}\p{N}“"‘]/u.test(text)) {
       problems.push(`block does not start with a capital: ${JSON.stringify(text.slice(0, 40))}`);
     }
   }

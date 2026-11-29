@@ -100,6 +100,24 @@ function hasVisibleText(b: RenderedBlock): boolean {
  * first letter. Only letter case changes, never wording.
  */
 function capitalizeFirst(parts: string[]): string[] {
+  // A leading list label such as "(a) " is a label, not a word: leave it.
+  const label = /^\s*\([0-9a-z]{1,3}\)\s/.exec(parts.join(""));
+  if (label) {
+    let skip = label[0].length;
+    const rest = parts.map((s) => {
+      const cut = Math.min(skip, s.length);
+      skip -= cut;
+      return s.slice(cut);
+    });
+    const done = capitalizeFirst(rest);
+    let left = label[0].length;
+    parts.forEach((s, i) => {
+      const cut = Math.min(left, s.length);
+      left -= cut;
+      parts[i] = s.slice(0, cut) + done[i]!;
+    });
+    return parts;
+  }
   for (let i = 0; i < parts.length; i++) {
     const s = parts[i]!;
     const m = /\p{L}/u.exec(s);
@@ -405,7 +423,10 @@ function node(
   sep: SepState | undefined,
 ): Run[] {
   if ("em" in n) return inlines(n.em, ctx, origin, sep).map((r) => ({ ...r, em: true as const }));
-  if ("field" in n) return [field(n.field, ctx)];
+  if ("field" in n) {
+    const r = field(n.field, ctx);
+    return n.possessive ? [r, textRun(n.possessive, r.origin)] : [r];
+  }
   if ("opt" in n) {
     if (!cond(n.if, ctx)) return [GAP];
     noteUnbalanced(n, ctx);
@@ -503,7 +524,7 @@ function choice(
   return inlines(n.options[idx]!, ctx, o, sep);
 }
 
-const COMMA_SEP = /^[,;]$/;
+const COMMA_SEP = /^\s*[,;]\s*$/;
 
 function sepsOf(o: Inline[] | string): string[] {
   return toInlines(o).flatMap((x) => (typeof x === "object" && "sep" in x ? [x.sep] : []));
@@ -538,7 +559,7 @@ function anyNode(n: AnyNode, ctx: Ctx): Run[] {
     .filter((i) => i >= 0 && i < n.options.length);
   const allSeps = n.options.flatMap(sepsOf);
   const hasComma = allSeps.some((x) => COMMA_SEP.test(x));
-  const comma = allSeps.find((x) => COMMA_SEP.test(x)) ?? ",";
+  const comma = (allSeps.find((x) => COMMA_SEP.test(x)) ?? ",").trim();
   const seriesWord = allSeps.find((x) => !COMMA_SEP.test(x));
   const runs: Run[] = [];
   selected.forEach((i, rank) => {

@@ -1,0 +1,53 @@
+# CALCRIM No. 765. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "765"
+title: "Death Penalty: Conviction for Other Felony Crimes"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "036596b7947dd08398b7730cec0cb3ede27cb8b0b31923f18c751d505c705bd6"
+review: "machine-checked"
+questions:
+  - id: defendant
+    type: choice
+    options: [ { id: o1, label: "the defendant" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: the_or_an
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: except_for_alleged_criminal
+    type: boolean
+    prompt: "Include “except for the alleged criminal activity I discussed in the previous…”?"
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - - "The People allege as an aggravating circumstance that "
+    - choice: defendant
+      options: [ [ "the defendant" ], [ { field: "defendant.name", hint: "insert name of defendant" } ] ]
+    - " was convicted of "
+    - { field: "text.name_felony_conviction", hint: "insert name of felony conviction" }
+    - " on "
+    - { field: "text.date_conviction", hint: "insert date of conviction" }
+    - ". "
+    - { note: "Repeat for each felony conviction alleged." }
+  - - "The People must prove "
+    - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+    - " allegation"
+    - { opt: [ s ], if: allegation_plural }
+    - " beyond a reasonable doubt. If you have a reasonable doubt whether "
+    - choice: defendant
+      options: [ [ "the defendant" ], [ { field: "defendant.name", hint: "insert name of defendant" } ] ]
+    - " was convicted of "
+    - { choice: the_or_an, options: [ [ the ], [ an ] ] }
+    - " alleged crime, you must completely disregard any evidence of that crime. If the People have proved that "
+    - choice: defendant
+      options: [ [ "the defendant" ], [ { field: "defendant.name", hint: "insert name of defendant" } ] ]
+    - " was convicted of "
+    - { choice: the_or_an, options: [ [ the ], [ an ] ] }
+    - " alleged prior crime, you may consider the fact of that prior conviction as an aggravating circumstance."
+  - - "You may not consider any other evidence of alleged criminal activity as an aggravating circumstance "
+    - opt: [ "except for the alleged criminal activity I discussed in the previous instruction" ]
+      if: except_for_alleged_criminal
+    - "."

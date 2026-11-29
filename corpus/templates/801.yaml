@@ -1,0 +1,95 @@
+# CALCRIM No. 801. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "801"
+title: "Mayhem (Pen. Code, § 203)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, February 2014, March 2017"
+  body_sha256: "682950dae540ab168d219b1229e17a2f0263c469f7a6ef987d03e1d95b2b787c"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 203”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Removed a part of someone’s body”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“Disabled or made useless a part of someone’s body…”)?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“Permanently disfigured someone”)?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“Cut or disabled someone’s tongue”)?"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“Slit someone’s (nose[, ]/ear[,]/[or] lip)”)?"
+  - id: nose
+    type: multi
+    options: [ { id: o1, label: nose }, { id: o2, label: ear }, { id: o3, label: lip } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“Put out someone’s eye or injured someone’s eye in…”)?"
+  - id: disfiguring_injury_may_be
+    type: boolean
+    prompt: "Include “A disfiguring injury may be permanent even if it can be repaired by m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with mayhem "
+    - { opt: [ "in violation of Penal Code section 203" ], if: in_violation_penal_code }
+    - "."
+  - - "To prove that the defendant is guilty of mayhem, the People must prove that the defendant unlawfully and maliciously:"
+  - elements:
+      - { n: "1", text: [ "Removed a part of someone’s body" ], end: "(;/.)", if: element_1 }
+      - n: "2"
+        text:
+          - "Disabled or made useless a part of someone’s body and the disability was more than slight or temporary"
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_2
+        andOutside: true
+      - n: "3"
+        text: [ "Permanently disfigured someone" ]
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_3
+        andOutside: true
+      - n: "4"
+        text: [ "Cut or disabled someone’s tongue" ]
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_4
+        andOutside: true
+      - n: "5"
+        text:
+          - "Slit someone’s "
+          - { any: nose, options: [ [ nose, { sep: ", " } ], [ ear, { sep: "," } ], [ { sep: or }, " lip" ] ] }
+          - " "
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_5
+        andOutside: true
+      - n: "6"
+        text:
+          - "Put out someone’s eye or injured someone’s eye in a way that so significantly reduced "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " ability to see that the eye was useless for the purpose of ordinary sight"
+        end: "."
+        and: "[OR]"
+        if: element_6
+        andOutside: true
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."
+  - - opt:
+        - "A disfiguring injury may be "
+        - { em: permanent }
+        - " even if it can be repaired by medical procedures."
+      if: disfiguring_injury_may_be

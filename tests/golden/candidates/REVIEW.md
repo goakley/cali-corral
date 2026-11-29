@@ -141,7 +141,83 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [593](review/500.md) | Misdemeanor Vehicular Manslaughter (Pen. Code, § 192(c)(2)) | machine-checked |
 | [594](review/500.md) | Vehicular Manslaughter: Collision for Financial Gain (Pen. Code, § 192(c)(3)) | machine-checked |
 | [595](review/500.md) | Vehicular Manslaughter: Speeding Laws Defined | machine-checked |
+| [600](review/600.md) | Attempted Murder (Pen. Code, §§ 21a, 663, 664) | machine-checked |
+| [601](review/600.md) | Attempted Murder: Deliberation and Premeditation (Pen. Code, §§ 21a, 189, 664(a)) | machine-checked |
+| [602](review/600.md) | Attempted Murder: Peace Officer, Firefighter, Custodial Officer, or Custody Assistant (Pen. Code, §§ 21a, 664(e)) | machine-checked |
+| [603](review/600.md) | Attempted Voluntary Manslaughter: Heat of Passion—Lesser Included Offense (Pen. Code, §§ 21a, 192, 664) | machine-checked |
+| [604](review/600.md) | Attempted Voluntary Manslaughter: Imperfect Self-Defense—Lesser Included Offense (Pen. Code, §§ 21a, 192, 664) | machine-checked |
+| [620](review/600.md) | Causation: Special Issues | machine-checked |
+| [625](review/600.md) | Voluntary Intoxication: Effects on Homicide Crimes (Pen. Code, § 29.4) | machine-checked |
+| [626](review/600.md) | Voluntary Intoxication Causing Unconsciousness: Effects on Homicide Crimes (Pen. Code, § 29.4) | machine-checked |
+| [627](review/600.md) | Hallucination: Effect on Premeditation | machine-checked |
+| [640](review/600.md) | Deliberations and Completion of Verdict Forms: For Use When Defendant Is Charged With First Degree Murder and Jury Is Given Not Guilty Forms for Each Level of Homicide | machine-checked |
+| [641](review/600.md) | Deliberations and Completion of Verdict Forms: For Use When Defendant Is Charged With First Degree Murder and Jury Is Given Only One Not Guilty Verdict Form for Each Count; Not to Be Used When Both Voluntary and Involuntary Manslaughter Are Lesser Included Offenses | machine-checked |
+| [642](review/600.md) | Deliberations and Completion of Verdict Forms: For Use When Defendant Is Charged With Second Degree Murder and Jury Is Given Not Guilty Forms for Each Level of Homicide | machine-checked |
+| [643](review/600.md) | Deliberations and Completion of Verdict Forms: For Use When Defendant Is Charged With Second Degree Murder and Jury Is Given Only One Not Guilty Verdict Form for Each Count; Not to Be Used When Both Voluntary and Involuntary Manslaughter Are Lesser Included Offenses | machine-checked |
+| [700](review/700.md) | Special Circumstances: Introduction (Pen. Code, § 190.2) | machine-checked |
+| [701](review/700.md) | Special Circumstances: Intent Requirement for Accomplice Before June 6, 1990 | machine-checked |
+| [702](review/700.md) | Special Circumstances: Intent Requirement for Accomplice After June 5, 1990—Other Than Felony Murder (Pen. Code, § 190.2(c)) | machine-checked |
+| [703](review/700.md) | Special Circumstances: Intent Requirement for Accomplice After June 5, 1990—Felony Murder (Pen. Code, § 190.2(d)) | machine-checked |
+| [704](review/700.md) | Special Circumstances: Circumstantial Evidence—Sufficiency | machine-checked |
+| [705](review/700.md) | Special Circumstances: Circumstantial Evidence—Intent or Mental State | machine-checked |
+| [706](review/700.md) | Special Circumstances: Jury May Not Consider Punishment | machine-checked |
+| [707](review/700.md) | Special Circumstances: Accomplice Testimony Must Be Corroborated—Dispute Whether Witness Is Accomplice (Pen. Code, § 1111) | machine-checked |
+| [708](review/700.md) | Special Circumstances: Accomplice Testimony Must Be Corroborated—No Dispute Whether Witness Is Accomplice (Pen. Code, § 1111) | machine-checked |
+| [720](review/700.md) | Special Circumstances: Financial Gain (Pen. Code, § 190.2(a)(1)) | machine-checked |
+| [721](review/700.md) | Special Circumstances: Multiple Murder Convictions (Same Case) (Pen. Code, § 190.2(a)(3)) | machine-checked |
+| [722](review/700.md) | Special Circumstances: By Means of Destructive Device (Pen. Code, § 190.2(a)(4) & (6)) | machine-checked |
+| [723](review/700.md) | Special Circumstances: Murder to Prevent Arrest or Complete Escape (Pen. Code, § 190.2(a)(5)) | machine-checked |
+| [724](review/700.md) | Special Circumstances: Murder of Peace Officer, Federal Officer, or Firefighter (Pen. Code, § 190.2(a)(7), (8) & (9)) | machine-checked |
+| [725](review/700.md) | Special Circumstances: Murder of Witness (Pen. Code, § 190.2(a)(10)) | machine-checked |
+| [726](review/700.md) | Special Circumstances: Murder of Judge, Prosecutor, Government Official, or Juror (Pen. Code, § 190.2(a)(11), (12), (13) & (20)) | machine-checked |
+| [727](review/700.md) | Special Circumstances: Lying in Wait—Before March 8, 2000 (Former Pen. Code, § 190.2(a)(15)) | machine-checked |
+| [728](review/700.md) | Special Circumstances: Lying in Wait—After March 7, 2000 (Pen. Code, § 190.2(a)(15)) | machine-checked |
+| [729](review/700.md) | Special Circumstances: Murder Because of Race, Religion, or Nationality (Pen. Code, § 190.2(a)(16)) | machine-checked |
+| [730](review/700.md) | Special Circumstances: Murder in Commission of Felony (Pen. Code, § 190.2(a)(17)) | machine-checked |
+| [731](review/700.md) | Special Circumstances: Murder in Commission of Felony—Kidnapping With Intent to Kill After March 8, 2000 (Pen. Code, § 190.2(a)(17)) | machine-checked |
+| [732](review/700.md) | Special Circumstances: Murder in Commission of Felony—Arson With Intent to Kill (Pen. Code, § 190.2(a)(17)) | machine-checked |
+| [733](review/700.md) | Special Circumstances: Murder With Torture (Pen. Code, § 190.2(a)(18)) | machine-checked |
+| [734](review/700.md) | Special Circumstances: Murder by Poison (Pen. Code, § 190.2(a)(19)) | machine-checked |
+| [735](review/700.md) | Special Circumstances: Discharge From Vehicle (Pen. Code, § 190.2(a)(21)) | machine-checked |
+| [736](review/700.md) | Special Circumstances: Killing by Street Gang Member (Pen. Code, § 190.2(a)(22)) | machine-checked |
+| [737](review/700.md) | Special Circumstances: Murder of Transportation Worker (Pen. Code, § 190.25) | machine-checked |
+| [750](review/700.md) | Special Circumstances: Prior Murder Conviction (Pen. Code, § 190.2(a)(2))—Trial on Prior Murder (Pen. Code, § 190.1(a) & (b)) | machine-checked |
+| [751](review/700.md) | Second Degree Murder With Prior Prison for Murder (Pen. Code, § 190.05) | machine-checked |
+| [760](review/700.md) | Death Penalty: Introduction to Penalty Phase | machine-checked |
+| [761](review/700.md) | Death Penalty: Duty of Jury | machine-checked |
+| [763](review/700.md) | Death Penalty: Factors to Consider—Not Identified as Aggravating or Mitigating (Pen. Code, § 190.3) | machine-checked |
+| [764](review/700.md) | Death Penalty: Evidence of Other Violent Crimes | machine-checked |
+| [765](review/700.md) | Death Penalty: Conviction for Other Felony Crimes | machine-checked |
+| [766](review/700.md) | Death Penalty: Weighing Process | machine-checked |
+| [767](review/700.md) | Jurors’ Responsibility During Deliberation in Death Penalty Case | machine-checked |
+| [768](review/700.md) | Penalty Trial: Pre-Deliberation Instructions | machine-checked |
+| [775](review/700.md) | Death Penalty: Intellectual Disability (Pen. Code, § 1376) | machine-checked |
+| [800](review/800.md) | Aggravated Mayhem (Pen. Code, § 205) | machine-checked |
+| [801](review/800.md) | Mayhem (Pen. Code, § 203) | machine-checked |
+| [810](review/800.md) | Torture (Pen. Code, § 206) | machine-checked |
+| [820](review/800.md) | Assault Causing Death of Child (Pen. Code, § 273ab(a)) | machine-checked |
+| [821](review/800.md) | Child Abuse Under Circumstances or Conditions Likely to Produce Great Bodily Harm or Death (Pen. Code, § 273a(a)) | machine-checked |
+| [822](review/800.md) | Inflicting Physical Punishment on Child (Pen. Code, § 273d(a)) | machine-checked |
+| [823](review/800.md) | Child Abuse (Misdemeanor) (Pen. Code, § 273a(b)) | machine-checked |
+| [830](review/800.md) | Abuse of Elder or Dependent Adult Likely to Produce Great Bodily Harm or Death (Pen. Code, § 368(b)(1)) | machine-checked |
+| [831](review/800.md) | Abuse of Elder or Dependent Adult (Pen. Code, § 368(c)) | machine-checked |
+| [840](review/800.md) | Inflicting Injury on Spouse, Cohabitant, or Fellow Parent Resulting in Traumatic Condition (Pen. Code, § 273.5(a)) | machine-checked |
+| [841](review/800.md) | Simple Battery: Against Spouse, Cohabitant, or Fellow Parent (Pen. Code, § 243(e)(1)) | machine-checked |
+| [850](review/800.md) | Expert Testimony on Intimate Partner Battering Victims | machine-checked |
+| [851](review/800.md) | Testimony on Intimate Partner Battering and Its Effects: Offered by the Defense | machine-checked |
+| [852A](review/800.md) | Evidence of Uncharged Domestic Violence | machine-checked |
+| [852B](review/800.md) | Evidence of Charged Domestic Violence | machine-checked |
+| [853A](review/800.md) | Evidence of Uncharged Abuse of Elder or Dependent Person | machine-checked |
+| [853B](review/800.md) | Evidence of Charged Abuse of Elder or Dependent Person | machine-checked |
 | [860](review/800.md) | Assault on Firefighter or Peace Officer With Deadly Weapon or Force Likely to Produce Great Bodily Injury (Pen. Code, §§ 240, 245(c) & (d)) | approved |
+| [861](review/800.md) | Assault on Firefighter or Peace Officer With Stun Gun or Less Lethal Weapon (Pen. Code, §§ 240, 244.5(c)) | machine-checked |
+| [862](review/800.md) | Assault on Custodial Officer With Deadly Weapon or Force Likely to Produce Great Bodily Injury (Pen. Code, §§ 240, 245, 245.3) | machine-checked |
+| [863](review/800.md) | Assault on Transportation Personnel or Passenger With Deadly Weapon or Force Likely to Produce Great Bodily Injury (Pen. Code, §§ 240, 245, 245.2) | machine-checked |
+| [875](review/800.md) | Assault With Deadly Weapon or Force Likely to Produce Great Bodily Injury (Pen. Code, §§ 240, 245(a)(1)–(4), (b)) | machine-checked |
+| [876](review/800.md) | Assault With Stun Gun or Less Lethal Weapon (Pen. Code, §§ 240, 244.5(b)) | machine-checked |
+| [877](review/800.md) | Assault With Caustic Chemicals (Pen. Code, § 244) | machine-checked |
+| [890](review/800.md) | Assault With Intent to Commit Specified Crimes [While Committing First Degree Burglary] (Pen. Code, § 220(a), (b)) | machine-checked |
+| [891](review/800.md) | Assault With Intent to Commit Mayhem (Pen. Code, § 220(a)) | machine-checked |
 | [926](review/900.md) | Battery Against Specified Victim Not a Peace Officer (Pen. Code, §§ 242, 243(b)–(c)(1)) | approved |
 | [945](review/900.md) | Battery Against Peace Officer (Pen. Code, §§ 242, 243(b), (c)(2)) | approved |
 | [1800](review/1800.md) | Theft by Larceny (Pen. Code, § 484) | approved |

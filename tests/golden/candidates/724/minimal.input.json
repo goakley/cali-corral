@@ -1,0 +1,42 @@
+{
+  "answers": {
+    "peace_officer_federal_law": "o1",
+    "in_violation_penal_code": false,
+    "lawfully_performing_his_her": false,
+    "element_3_alternative": "o1",
+    "person_who_is_employed": false,
+    "person_employed_by_is": false,
+    "a_or_an": "o2",
+    "duties_include": false,
+    "fire_department_fire_protection": "o1",
+    "governmentally_operated_fire_department": "o1",
+    "firefighter_includes_anyone_who": false,
+    "unlawfully_arresting_detaining": [
+      "o1"
+    ],
+    "when_arrest_detention": [
+      "o1"
+    ],
+    "peace_officer_is_not": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_facts_necessary_make": "example description facts necessary make",
+    "job_duties": "example job duties",
+    "title_peace_officer": "example title peace officer"
+  }
+}

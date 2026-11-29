@@ -1,0 +1,287 @@
+# CALCRIM No. 602. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "602"
+title: "Attempted Murder: Peace Officer, Firefighter, Custodial Officer, or Custody Assistant (Pen. Code, §§ 21a, 664(e))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007"
+  body_sha256: "8e9ef9aa955c977869c773aa10889e51ed394bddd6465b0fc9feec3820fe8d1d"
+review: "machine-checked"
+questions:
+  - { id: under_count, type: boolean, prompt: "Include “under Count ___”?" }
+  - id: peace_officer_firefighter_custodial
+    type: choice
+    options:
+      - { id: o1, label: "peace officer" }
+      - { id: o2, label: firefighter }
+      - { id: o3, label: "custodial officer" }
+    prompt: "Choose one"
+  - id: peace_officer_firefighter_custodial_2
+    type: choice
+    options:
+      - { id: o1, label: "peace officer" }
+      - { id: o2, label: firefighter }
+      - { id: o3, label: "custodial officer" }
+      - { id: o4, label: "custody assistant" }
+      - { id: o5, label: "nonsworn uniformed employee of a sheriff’s department" }
+    prompt: "Choose one"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_peace_officer_firefighter"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - id: fire_department_fire_protection
+    type: choice
+    options:
+      - { id: o1, label: "fire department" }
+      - { id: o2, label: "fire protection or firefighting agency" }
+    prompt: "Choose one"
+  - id: governmentally_operated_fire_department
+    type: choice
+    options:
+      - id: o1
+        label: "governmentally operated (fire department/fire protection or firefighting agency…"
+      - { id: o2, label: "federal fire department" }
+      - { id: o3, label: "federal fire protection or firefighting agency" }
+    prompt: "Choose one"
+  - id: firefighter_includes_anyone_who
+    type: boolean
+    prompt: "Include “A firefighter includes anyone who is an officer, employee, or member…”?"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    prompt: "Choose one"
+  - { id: a_an, type: boolean, prompt: "Include “A/An”?" }
+  - id: county_jail_city_jail_2
+    type: choice
+    options:
+      - { id: o1, label: "county jail" }
+      - { id: o2, label: "city jail" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: county_jail_city_jail
+    type: boolean
+    prompt: "Include “[A/An] (county jail/city jail/___) is a local detention facility.”?"
+  - id: custodial_officer_is_not
+    type: boolean
+    prompt: "Include “A custodial officer is not a peace officer.”?"
+  - id: custodial_officer_is_someone
+    type: boolean
+    prompt: "Give the paragraph beginning “A custodial officer is someone who works for a law enforcem…”?"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: correctional_officer_jailer
+    type: choice
+    options:
+      - { id: o1, label: "correctional officer" }
+      - { id: o2, label: jailer }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: person_designated_as_correctional
+    type: boolean
+    prompt: "Include “A person designated as (a/an) (correctional officer/jailer/___) emplo…”?"
+  - id: custody_assistant_is_person
+    type: boolean
+    prompt: "Include “A custody assistant is a person who is a full-time, non-peace officer…”?"
+  - id: prison_jail_camp_other_2
+    type: choice
+    options:
+      - id: o1
+        label: "A prison, jail, camp, or other correctional facility used for the confinement o…"
+      - { id: o2, label: "___ is a detention facility for the purpose of this definition." }
+    prompt: "Choose one"
+  - id: prison_jail_camp_other
+    type: boolean
+    prompt: "Include “A prison, jail, camp, or other correctional facility used for the con…”?"
+  - id: for_purpose_this_instruction
+    type: boolean
+    prompt: "Include “For the purpose of this instruction, a nonsworn uniformed employee of…”?"
+  - id: unlawfully_arresting_detaining
+    type: multi
+    options:
+      - { id: o1, label: "unlawfully arresting or detaining someone" }
+      - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
+    prompt: "Which apply? (one or more)"
+  - id: when_arrest_detention
+    type: multi
+    options:
+      - { id: o1, label: "when an arrest or detention is unlawful" }
+      - { id: o2, label: "when force is unreasonable or excessive" }
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_is_not
+    type: boolean
+    prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"
+  - id: custodial_officer_is_not_2
+    type: boolean
+    prompt: "Include “A custodial officer is not lawfully performing his or her duties if h…”?"
+body:
+  - - "If you find the defendant guilty of attempted murder "
+    - { opt: [ "under Count ", { field: count } ], if: under_count }
+    - ", you must then decide whether the People have proved the additional allegation that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " attempted to murder a "
+    - choice: peace_officer_firefighter_custodial
+      options: [ [ "peace officer" ], [ firefighter ], [ "custodial officer" ] ]
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a "
+          - choice: peace_officer_firefighter_custodial_2
+            options:
+              - [ "peace officer" ]
+              - [ firefighter ]
+              - [ "custodial officer" ]
+              - [ "custody assistant" ]
+              - [ "nonsworn uniformed employee of a sheriff’s department" ]
+          - " lawfully performing "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties as a "
+          - choice: peace_officer_firefighter_custodial_2
+            options:
+              - [ "peace officer" ]
+              - [ firefighter ]
+              - [ "custodial officer" ]
+              - [ "custody assistant" ]
+              - [ "nonsworn uniformed employee of a sheriff’s department" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant attempted the murder, the defendant knew, or reasonably should have known, that "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a "
+          - choice: peace_officer_firefighter_custodial_2
+            options:
+              - [ "peace officer" ]
+              - [ firefighter ]
+              - [ "custodial officer" ]
+              - [ "custody assistant" ]
+              - [ "nonsworn uniformed employee of a sheriff’s department" ]
+          - " who was performing "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g, “designated by the director of the agency as a peace officer”"
+        - ". "
+      if: person_employed_by_is
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - field: "text.title_peace_officer_firefighter"
+          hint: "insert title of peace officer, firefighter, custodial officer, custody assistant or nonsworn uniformed employee of a sheriff’s department"
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - ". "
+      if: duties_include
+  - - opt:
+        - "A "
+        - { em: firefighter }
+        - " includes anyone who is an officer, employee, or member of a "
+        - choice: governmentally_operated_fire_department
+          options:
+            - - "governmentally operated "
+              - choice: fire_department_fire_protection
+                options: [ [ "fire department" ], [ "fire protection or firefighting agency" ] ]
+                link: { q: governmentally_operated_fire_department, map: [ o1, o3 ] }
+              - " in this state"
+            - [ "federal fire department" ]
+            - [ "federal fire protection or firefighting agency" ]
+        - ", whether or not he or she is paid for his or her services."
+      if: firefighter_includes_anyone_who
+  - opt:
+      - - "A "
+        - { em: "custodial officer" }
+        - " is someone who works for a law enforcement agency of a city or county, is responsible for maintaining custody of prisoners, and helps operate a local detention facility. "
+        - opt:
+            - { opt: [ { choice: a_or_an_2, options: [ [ "A" ], [ "An" ] ], bare: true } ], if: a_an }
+            - " "
+            - choice: county_jail_city_jail_2
+              options:
+                - [ "county jail" ]
+                - [ "city jail" ]
+                - [ { field: "text.other_detention_facility", hint: "insert other detention facility" } ]
+            - " is a local detention facility."
+          if: county_jail_city_jail
+      - [ { opt: [ "A custodial officer is not a peace officer." ], if: custodial_officer_is_not } ]
+    if: custodial_officer_is_someone
+  - note: "If the custodial officer is employed by a law enforcement agency of San Diego County, Fresno County, Kern County, Stanislaus County, Riverside County, Santa Clara County, or a county having a population of 425,000 or less, give the following sentence in place of the definition above."
+  - - opt:
+        - "A person designated as "
+        - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+        - " "
+        - choice: correctional_officer_jailer
+          options:
+            - [ "correctional officer" ]
+            - [ jailer ]
+            - [ { field: "text.similar_title", hint: "insert similar title" } ]
+        - " employed by the county of "
+        - field: "text.name_county_designated_by"
+          hint: "insert name of county designated by Penal Code section 831.5(a)"
+        - " is a custodial officer."
+      if: person_designated_as_correctional
+  - - opt:
+        - "A custody assistant is a person who is a full-time, non-peace officer employee of the county sheriff’s department who assists peace officer personnel in maintaining order and security in a custody detention, court detention, or station jail facility of the sheriff’s department."
+      if: custody_assistant_is_person
+  - - opt:
+        - "For the purpose of this instruction, a nonsworn uniformed employee of a sheriff’s department is someone whose job includes the care or control of inmates in a detention facility. "
+        - opt:
+            - choice: prison_jail_camp_other_2
+              options:
+                - - "A prison, jail, camp, or other correctional facility used for the confinement of adults or both adults and minors"
+                - - field: "text.other_applicable_definition_from"
+                    hint: "insert other applicable definition from Penal Code section 289.6(c)"
+                  - " is a detention facility for the purpose of this definition."
+              bare: true
+          if: prison_jail_camp_other
+      if: for_purpose_this_instruction
+  - note: "When lawful performance is an issue, give the following paragraph and Instruction 2670, Lawful Performance: Peace Officer."
+  - - opt:
+        - "A peace officer is not lawfully performing his or her duties if he or she is "
+        - any: unlawfully_arresting_detaining
+          options:
+            - [ "unlawfully arresting or detaining someone" ]
+            - [ { sep: or }, " using unreasonable or excessive force in his or her duties" ]
+        - ". Instruction 2670 explains "
+        - any: when_arrest_detention
+          options:
+            - [ "when an arrest or detention is unlawful" ]
+            - [ { sep: and }, " when force is unreasonable or excessive" ]
+        - "."
+      if: peace_officer_is_not
+  - note: "When lawful performance is an issue, give the following paragraph and Instruction 2671, Lawful Performance: Custodial Officer."
+  - - opt:
+        - "A custodial officer is not lawfully performing his or her duties if he or she is using unreasonable or excessive force in his or her duties. Instruction 2671 explains when force is unreasonable or excessive."
+      if: custodial_officer_is_not_2
+people: { officer: { label: "Officer", uses: [ name, agency ] } }

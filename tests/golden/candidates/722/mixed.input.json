@@ -1,0 +1,42 @@
+{
+  "answers": {
+    "a_or_an": "o1",
+    "bomb": [
+      "o2"
+    ],
+    "in_violation": true,
+    "a_or_an_2": "o2",
+    "a_or_an_3": "o1",
+    "place": [
+      "o2",
+      "o4"
+    ],
+    "mailed_delivered": [
+      "o1",
+      "o3"
+    ],
+    "element_2_alternative": "o2",
+    "explosive_is_any_substance": true,
+    "explosive_is_also_any": false,
+    "is_explosive": true,
+    "destructive_device_is": false,
+    "is_destructive_device": true,
+    "a_or_an_4": "o2",
+    "for_purpose_this_special": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s",
+    "definition_supported_by_evidence": "example definition supported by evidence",
+    "type_destructive_device_from": "example type destructive device from",
+    "type_explosive_from_health": "example type explosive from health"
+  }
+}

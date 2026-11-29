@@ -57,7 +57,7 @@ type Tok =
   | { t: "(" }
   | { t: ")" }
   | { t: "/" }
-  | { t: "blank"; hint?: string }
+  | { t: "blank"; hint?: string; possessive?: string }
   | { t: "note"; v: string }
   | { t: "em"; v: string };
 
@@ -74,9 +74,12 @@ function tokenize(s: string): Tok[] {
     if (s.startsWith("______", i)) {
       flush();
       i += 6;
+      // "______’s <insert name …>": a possessive between the blank and its hint
+      const poss = /^(’s|'s|’)(?= <)/.exec(s.slice(i))?.[1];
+      if (poss) i += poss.length;
       if (s.startsWith(" <", i)) {
         const end = matchAngle(s, i + 1);
-        out.push({ t: "blank", hint: s.slice(i + 2, end) });
+        out.push({ t: "blank", hint: s.slice(i + 2, end), ...(poss ? { possessive: poss } : {}) });
         i = end + 1;
       } else out.push({ t: "blank" });
       continue;
@@ -121,7 +124,7 @@ function matchAngle(s: string, start: number): number {
 /** Marks an option that is a bound pronoun (removed before output). */
 const PRONOUN_MARK = "\u0000pronoun";
 const PRONOUN_PAIRS = new Set(["he/she", "him/her", "his/her", "his/hers", "himself/herself"]);
-const SEP_RE = /^\[(or|and|nor|and\/or|,|;)\]$/;
+const SEP_RE = /^\[(or|and|nor|and\/or|\s*,\s*|;)\]$/;
 
 class Drafter {
   questions: Question[] = [];
@@ -173,9 +176,13 @@ class Drafter {
           case "text":
             out.push(tk.v);
             break;
-          case "blank":
-            out.push(this.field(tk.hint));
+          case "blank": {
+            const f = this.field(tk.hint);
+            out.push(
+              tk.possessive && typeof f === "object" ? { ...f, possessive: tk.possessive } : f,
+            );
             break;
+          }
           case "note":
             out.push({ note: tk.v });
             break;
@@ -319,9 +326,21 @@ function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" {
   if (/^[A-H]\d$/.test(n)) return "prefixed";
   return /^[a-h]$/.test(n) ? "alpha" : /^[A-H]$/.test(n) ? "upper" : "number";
 }
-const END_RE = /(\(;\/\.\)|[;.:])$/;
+const END_RE = /(\(;\/\.\)|\(\.\/;\)|[;.:])$/;
 const CONJ = new Set(["AND", "[AND]", "OR", "[OR]", "BUT"]);
 const ALT_NOTE = /^<Alternative [^<>]*>$/;
+
+/** True when s starts with "[" whose matching "]" is its last character. */
+function wholeBracket(s: string): boolean {
+  if (!s.startsWith("[") || !s.endsWith("]")) return false;
+  let depth = 0;
+  const t = s.replace(/<[^<>]*>/g, (m) => "x".repeat(m.length));
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] === "[") depth++;
+    else if (t[i] === "]" && --depth === 0) return i === t.length - 1;
+  }
+  return false;
+}
 
 function bracketSpan(paras: string[], start: number): number {
   // index of the paragraph that closes a bracket opened at the start of paras[start]
@@ -343,6 +362,29 @@ export function draftRecord(rec: ExtractedRecord): Template {
 function draft(rec: ExtractedRecord): Template {
   const d = new Drafter();
   const paras = rec.body;
+
+  /**
+   * Elements whose number sits outside the usual brackets (rendering rule 11):
+   * "[1.] text" or "[1.] [text]" (label bracketed), "1. [text]" (label
+   * outside an optional element), and "2.] text" after "[AND" (with-and).
+   */
+  function labeledElement(line: string, and?: string): Element | undefined {
+    const LBL = "(\\d+[A-Z]?|\\(\\d+(?:\\/\\d+)+\\))";
+    const bracketed = new RegExp(`^\\[${LBL}\\.\\] (.*)$`, "s").exec(line);
+    const withAnd = and !== undefined ? new RegExp(`^${LBL}\\.\\] (.*)$`, "s").exec(line) : null;
+    const outside = new RegExp(`^${LBL}\\. (\\[.*\\])$`, "s").exec(line);
+    const m = bracketed ?? withAnd ?? (outside && wholeBracket(outside[2]!) ? outside : null);
+    if (!m) return undefined;
+    let rest = m[2]!;
+    let cond: string | undefined;
+    if (wholeBracket(rest)) {
+      rest = rest.slice(1, -1);
+      cond = d.q("boolean");
+    } else if (m === outside) return undefined;
+    const e = parseElement(`${m[1]}. ${rest}`, cond, and);
+    e.label = m === bracketed ? "bracketed" : m === withAnd ? "with-and" : "outside";
+    return e;
+  }
 
   function parseElement(text: string, cond?: string, and?: string): Element {
     const m = EL_RE.exec(text);
@@ -490,6 +532,14 @@ function draft(rec: ExtractedRecord): Template {
     };
     while (p < hi) {
       const s = paras[p]!;
+      // Numbers outside the usual brackets ("[1.] …", "1. […]").
+      const lab = /^\[[^\]]*\.\] |^\S+\. \[/.test(s) ? labeledElement(s) : undefined;
+      if (lab) {
+        list ??= [];
+        list.push(lab);
+        p++;
+        continue;
+      }
       const isEl = EL_RE.test(s) || /^\[(\d+[A-Z]?|\(\d+\/\d+\))\. /.test(s);
       // labeled alternatives: <Alternative 1A—…> [1A. …] [OR] <Alternative 1B—…> [1B. …]
       if (ALT_NOTE.test(s)) {
@@ -538,6 +588,14 @@ function draft(rec: ExtractedRecord): Template {
           p += 3;
           continue;
         }
+        if ((s === "[AND" || s === "[OR") && /^\S+\.\] /.test(paras[p + 1] ?? "")) {
+          // [AND / 2.] text: the conjunction and the number share a bracket
+          const e = labeledElement(paras[p + 1]!, s.slice(1));
+          if (!e) throw new DraftError("elements", "unrecognized [AND / N.] element");
+          list.push(e);
+          p += 2;
+          continue;
+        }
         if (s === "[AND" || s === "[OR") {
           const next = paras[p + 1];
           if (!next || !next.endsWith("]")) throw new DraftError("elements", "unclosed [AND");
@@ -558,8 +616,10 @@ function draft(rec: ExtractedRecord): Template {
         if (CONJ.has(s) && /^<[^<>]*>$/.test(paras[p + 1] ?? "")) {
           const note = paras[p + 1]!.slice(1, -1);
           const next = paras[p + 2];
-          let e: Element | undefined;
+          // A number placed outside the usual brackets is tried first.
+          let e: Element | undefined = next ? labeledElement(next, s) : undefined;
           if (
+            e === undefined &&
             next &&
             next.startsWith("[") &&
             next.endsWith("]") &&
@@ -567,13 +627,22 @@ function draft(rec: ExtractedRecord): Template {
           ) {
             e = parseElement(next.slice(1, -1), d.q("boolean"), s);
             e.andOutside = true;
-          } else if (next && EL_RE.test(next)) e = parseElement(next, undefined, s);
+          } else if (e === undefined && next && EL_RE.test(next))
+            e = parseElement(next, undefined, s);
           if (!e)
             throw new DraftError("elements", "conjunction and note not followed by an element");
           e.note = note;
           list.push(e);
           p += 3;
           continue;
+        }
+        if (CONJ.has(s) && /^\[[^\]]*\.\] |^\S+\. \[/.test(paras[p + 1] ?? "")) {
+          const e = labeledElement(paras[p + 1]!, s);
+          if (e) {
+            list.push(e);
+            p += 2;
+            continue;
+          }
         }
         if (CONJ.has(s)) {
           const next = paras[p + 1];
@@ -588,6 +657,31 @@ function draft(rec: ExtractedRecord): Template {
           else throw new DraftError("elements", "conjunction not followed by an element");
           p += 2;
           continue;
+        }
+        // "[3. …" / "4. …" / "5. …]": one bracket around several elements
+        if (s.startsWith("[") && /^\[(\d+[A-Z]?|\(\d+\/\d+\))\. /.test(s)) {
+          let close = -1;
+          try {
+            close = bracketSpan(paras, p);
+          } catch {
+            /* falls through */
+          }
+          const run = close > p ? paras.slice(p, close + 1) : [];
+          if (run.length > 1 && run[run.length - 1]!.endsWith("]")) {
+            const lines = run.slice();
+            lines[0] = lines[0]!.slice(1);
+            lines[lines.length - 1] = lines[lines.length - 1]!.slice(0, -1);
+            if (lines.every((l) => EL_RE.test(l))) {
+              const q = d.q("boolean");
+              lines.forEach((l, k) => {
+                const e = parseElement(l, q);
+                e.span = k === 0 ? "start" : k === lines.length - 1 ? "end" : "middle";
+                list!.push(e);
+              });
+              p = close + 1;
+              continue;
+            }
+          }
         }
         if (s.startsWith("[") && s.endsWith("]") && bracketSpan(paras, p) === p) {
           list.push(parseElement(s.slice(1, -1), d.q("boolean")));

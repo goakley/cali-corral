@@ -1,0 +1,65 @@
+# CALCRIM No. 775. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "775"
+title: "Death Penalty: Intellectual Disability (Pen. Code, § 1376)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2021"
+  body_sha256: "2a1b1af7043f0f495d12232a8f3f73a14da968dc9258de40b549f35faf7a860a"
+review: "machine-checked"
+questions:
+  - { id: phase, type: boolean, prompt: "Include “phase of the”?" }
+  - id: you_must_disregard_all
+    type: boolean
+    prompt: "Include “You must disregard all the instructions I gave you earlier and decide…”?"
+body:
+  - - "I will now instruct you on the law that applies to this "
+    - { opt: [ "phase of the" ], if: phase }
+    - " case."
+  - - opt:
+        - "You must disregard all the instructions I gave you earlier and decide this phase of the trial applying only the instructions that I am giving you now. Some of these instructions will be the same or similar to instructions you have heard before. However, you must follow only this new set of instructions in this phase of the trial."
+      if: you_must_disregard_all
+  - [ "You must decide whether the defendant is intellectually disabled." ]
+  - - "In order to establish that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: is, pl: are }
+    - " intellectually disabled, the defendant must prove by a preponderance of the evidence that:"
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: defendant, forms: [ "His", "Her" ] }
+          - " general intellectual functioning is significantly below average"
+        end: ";"
+      - n: "2"
+        text:
+          - { pronoun: defendant, forms: [ "He", "She" ] }
+          - " also "
+          - { agree: defendant, sg: has, pl: have }
+          - " deficits in two or more areas of adaptive behavior"
+        end: ";"
+      - n: "3"
+        text:
+          - "These conditions were observable before the defendant reached the end of the developmental period"
+        end: "."
+        and: "AND"
+  - - { em: "Adaptive behavior" }
+    - " is the set of learned skills that people generally need to function in their everyday lives. Those skill areas include communication, self-care, home-living, social"
+    - "/"
+    - "interpersonal skills, use of community resources, self-direction, functional academic skills, work, leisure, health and safety."
+  - - { em: "Proof by a preponderance of the evidence" }
+    - " is a different standard than proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: is, pl: are }
+    - " intellectually disabled. If the defendant has not met this burden, you must find that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: has, pl: have }
+    - " not proved that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: is, pl: are }
+    - " intellectually disabled. In order to return a finding that the defendant is or is not intellectually disabled, you must all agree on that finding."

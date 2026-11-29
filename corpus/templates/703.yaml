@@ -1,0 +1,257 @@
+# CALCRIM No. 703. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "703"
+title: "Special Circumstances: Intent Requirement for Accomplice After June 5, 1990—Felony Murder (Pen. Code, § 190.2(d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, February 2016, August 2016, September 2019, April 2020, September 2023, February 2025,* February 2026*"
+  body_sha256: e536208ade58270ea57680a19772a6d5a4d367d3473dabb6c27436ca5addf361
+review: "machine-checked"
+questions:
+  - id: the_or_a
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: a } ]
+    prompt: "Choose one"
+  - id: this_these
+    type: choice
+    options: [ { id: o1, label: this }, { id: o2, label: these } ]
+    prompt: "Choose one"
+  - id: aider_abettor
+    type: multi
+    options:
+      - { id: o1, label: "an aider and abettor" }
+      - { id: o2, label: "a member of a conspiracy" }
+    prompt: "Which apply? (one or more)"
+  - id: person_acts_with_reckless
+    type: boolean
+    prompt: "Include “A person acts with reckless indifference to human life when he or she…”?"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the actual killer acted with int…”?"
+  - id: if_you_decide_that
+    type: boolean
+    prompt: "Include “If you decide that the defendant is guilty of first degree murder, bu…”?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: did_defendant_know_that
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] would be p…”?"
+  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - id: did_defendant_know_that_2
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
+  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - id: did_defendant_know_that_3
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
+  - id: did_defendant_know_number
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant know the number of weapons involved?”?"
+  - id: was_defendant_near_person
+    type: boolean
+    prompt: "Give the paragraph beginning “Was the defendant near the person(s) killed when the killin…”?"
+  - id: did_defendant_have_opportunity
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant have an opportunity to stop the killing o…”?"
+  - id: how_long_did_crime
+    type: boolean
+    prompt: "Give the paragraph beginning “How long did the crime last?”?"
+  - id: was_defendant_aware_anything
+    type: boolean
+    prompt: "Give the paragraph beginning “Was the defendant aware of anything that would make a copar…”?"
+  - id: did_defendant_try_minimize
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant try to minimize the possibility of violen…”?"
+  - id: how_old_was_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “How old was the defendant?”?"
+  - { id: choice, type: boolean, prompt: "Give the paragraph beginning “___”?" }
+  - id: when_you_decide_whether
+    type: boolean
+    prompt: "Give the paragraph beginning “When you decide whether the defendant acted with reckless i…”?"
+  - id: what_was_defendant_role
+    type: boolean
+    prompt: "Give the paragraph beginning “What was the defendant’s role in planning the crime that le…”?"
+  - id: what_was_defendant_role_2
+    type: boolean
+    prompt: "Give the paragraph beginning “What was the defendant’s role in supplying or using lethal…”?"
+  - id: what_did_defendant_know
+    type: boolean
+    prompt: "Give the paragraph beginning “What did the defendant know about dangers posed by the crim…”?"
+  - id: was_defendant_in_position
+    type: boolean
+    prompt: "Give the paragraph beginning “Was the defendant in a position to facilitate or to prevent…”?"
+  - id: did_defendant_action_inaction
+    type: boolean
+    prompt: "Give the paragraph beginning “Did the defendant’s action or inaction play a role in the d…”?"
+  - id: what_did_defendant_do
+    type: boolean
+    prompt: "Give the paragraph beginning “What did the defendant do after lethal force was used?”?"
+  - { id: choice_2, type: boolean, prompt: "Give the paragraph beginning “___”?" }
+  - id: when_you_decide_whether_2
+    type: boolean
+    prompt: "Give the paragraph beginning “When you decide whether the defendant was a major participa…”?"
+  - { id: for_that_defendant, type: boolean, prompt: "Include “for that defendant”?" }
+  - id: circumstance_plural
+    type: boolean
+    prompt: "Include the “s” in “circumstance[s]”?"
+  - { id: weapon_plural, type: boolean, prompt: "Include the “s” in “weapon[s]”?" }
+  - { id: death_plural, type: boolean, prompt: "Include the “s” in “death[s]”?" }
+  - id: participant_plural
+    type: boolean
+    prompt: "Include the “s” in “participant[s]”?"
+body:
+  - - "If you decide that "
+    - { choice: the_or_a, options: [ [ the ], [ a ] ] }
+    - " defendant is guilty of first degree murder but was not the actual killer, then, when you consider the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " of "
+    - field: "text.felony_murder_special_circumstance"
+      hint: "insert felony murder special circumstance[s]"
+    - ", you must also decide whether the defendant acted either with intent to kill or with reckless indifference to human life."
+  - - "In order to prove "
+    - { choice: this_these, options: [ [ this ], [ these ] ] }
+    - " special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " for a defendant who is not the actual killer but who is guilty of first degree murder as "
+    - any: aider_abettor
+      options: [ [ "an aider and abettor" ], [ { sep: or }, " a member of a conspiracy" ] ]
+    - ", the People must prove either that the defendant intended to kill, or the People must prove all of the following:"
+  - elements:
+      - n: "1"
+        text: [ "The defendant’s participation in the crime began before or during the killing" ]
+        end: ";"
+      - { n: "2", text: [ "The defendant was a major participant in the crime" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant participated in the crime, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " acted with reckless indifference to human life"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A person "
+        - { em: "acts with reckless indifference to human life" }
+        - " when he or she engages in criminal activity that a reasonable person would know involves a grave risk of death and he or she knows that the activity involves a grave risk of death."
+      if: person_acts_with_reckless
+  - - opt:
+        - "The People do not have to prove that the actual killer acted with intent to kill or with reckless indifference to human life in order for the special circumstance"
+        - { opt: [ s ], if: circumstance_plural }
+        - " of "
+        - field: "text.felony_murder_special_circumstance_2"
+          hint: "insert felony-murder special circumstance[s]"
+        - "to be true."
+      if: people_do_not_have
+  - - opt:
+        - "If you decide that the defendant is guilty of first degree murder, but you cannot agree whether the defendant was the actual killer, then, in order to find "
+        - { choice: this_these, options: [ [ this ], [ these ] ] }
+        - " special circumstance"
+        - { opt: [ s ], if: circumstance_plural }
+        - " true, you must find either that the defendant acted with intent to kill or you must find that the defendant acted with reckless indifference to human life and was a "
+        - { em: "major participant" }
+        - " in the crime."
+      if: if_you_decide_that
+  - opt:
+      - - "When you decide whether the defendant acted with "
+        - { em: "reckless indifference to human life" }
+        - ", consider all the evidence. No one of the following factors is necessary, nor is any one of them necessarily enough, to determine whether the defendant acted with reckless indifference to human life. Among the factors you may consider are:"
+      - opt:
+          - bullet:
+              - "Did the defendant know that "
+              - { opt: [ a ], if: a }
+              - " lethal weapon"
+              - { opt: [ s ], if: weapon_plural }
+              - " would be present during the "
+              - { field: "text.underlying_felony", hint: "insert underlying felony" }
+              - "?"
+        if: did_defendant_know_that
+      - opt:
+          - bullet:
+              - "Did the defendant know that "
+              - { opt: [ a ], if: a_2 }
+              - " lethal weapon"
+              - { opt: [ s ], if: weapon_plural }
+              - " "
+              - { when: [ "!weapon_plural", weapon_plural ], options: [ was, were ] }
+              - " likely to be used?"
+        if: did_defendant_know_that_2
+      - opt:
+          - bullet:
+              - "Did the defendant know that "
+              - { opt: [ a ], if: a_3 }
+              - " lethal weapon"
+              - { opt: [ s ], if: weapon_plural }
+              - " "
+              - { when: [ "!weapon_plural", weapon_plural ], options: [ was, were ] }
+              - " used?"
+        if: did_defendant_know_that_3
+      - opt: [ { bullet: [ "Did the defendant know the number of weapons involved?" ] } ]
+        if: did_defendant_know_number
+      - opt:
+          - bullet: [ "Was the defendant near the person", "(", s, ")", " killed when the killing occurred?" ]
+        if: was_defendant_near_person
+      - opt:
+          - bullet:
+              - "Did the defendant have an opportunity to stop the killing or to help the victim"
+              - "("
+              - s
+              - ")"
+              - "?"
+        if: did_defendant_have_opportunity
+      - { opt: [ { bullet: [ "How long did the crime last?" ] } ], if: how_long_did_crime }
+      - opt:
+          - bullet: [ "Was the defendant aware of anything that would make a coparticipant likely to kill?" ]
+        if: was_defendant_aware_anything
+      - opt: [ { bullet: [ "Did the defendant try to minimize the possibility of violence?" ] } ]
+        if: did_defendant_try_minimize
+      - { opt: [ { bullet: [ "How old was the defendant?" ] } ], if: how_old_was_defendant }
+      - opt:
+          - bullet: [ { field: "text.any_other_relevant_factors", hint: "insert any other relevant factors" } ]
+        if: choice
+    if: when_you_decide_whether
+  - opt:
+      - - "When you decide whether the defendant was a "
+        - { em: "major participant" }
+        - ", consider all the evidence. No one of the following factors is necessary, nor is any one of them necessarily enough, to determine whether the defendant was a major participant. Among the factors you may consider are:"
+      - opt:
+          - bullet:
+              - "What was the defendant’s role in planning the crime that led to the death"
+              - { opt: [ s ], if: death_plural }
+              - "?"
+        if: what_was_defendant_role
+      - opt: [ { bullet: [ "What was the defendant’s role in supplying or using lethal weapons?" ] } ]
+        if: what_was_defendant_role_2
+      - opt:
+          - bullet:
+              - "What did the defendant know about dangers posed by the crime, any weapons used, or past experience or conduct of the other participant"
+              - { opt: [ s ], if: participant_plural }
+              - "?"
+        if: what_did_defendant_know
+      - opt: [ { bullet: [ "Was the defendant in a position to facilitate or to prevent the death?" ] } ]
+        if: was_defendant_in_position
+      - opt: [ { bullet: [ "Did the defendant’s action or inaction play a role in the death?" ] } ]
+        if: did_defendant_action_inaction
+      - opt: [ { bullet: [ "What did the defendant do after lethal force was used?" ] } ]
+        if: what_did_defendant_do
+      - opt:
+          - bullet:
+              - { field: "text.any_other_relevant_factors_2", hint: "insert any other relevant factors." }
+        if: choice_2
+    if: when_you_decide_whether_2
+  - - "If the defendant was not the actual killer, then the People have the burden of proving beyond a reasonable doubt that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted with either the intent to kill or with reckless indifference to human life and was a major participant in the crime for the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " of "
+    - field: "text.felony_murder_special_circumstance"
+      hint: "insert felony murder special circumstance[s]"
+    - " to be true. If the People have not met this burden, you must find "
+    - { choice: this_these, options: [ [ this ], [ these ] ] }
+    - " special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " "
+    - { when: [ "!circumstance_plural", circumstance_plural ], options: [ has, have ] }
+    - " not been proved true "
+    - { opt: [ "for that defendant" ], if: for_that_defendant }
+    - "."

@@ -1,0 +1,107 @@
+# CALCRIM No. 726. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "726"
+title: "Special Circumstances: Murder of Judge, Prosecutor, Government Official, or Juror (Pen. Code, § 190.2(a)(11), (12), (13) & (20))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "538c85efd3578e824a285f7a553721cf9d58f9380c4b71df6f32c4084222735a"
+review: "machine-checked"
+questions:
+  - id: prosecutor_judge_government_official
+    type: choice
+    options:
+      - { id: o1, label: prosecutor }
+      - { id: o2, label: judge }
+      - { id: o3, label: "government official" }
+      - { id: o4, label: juror }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)”?"
+  - id: prevent_him_her
+    type: multi
+    options:
+      - id: o1
+        label: "to prevent (him/her) from performing (his/her) official duties as a (prosecutor…"
+      - id: o2
+        label: "in retaliation for ___’s performance of (his/her) official duties as a (prosecu…"
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.title_government_official_position"
+    prompt: "Choose one"
+  - id: elected_appointed
+    type: choice
+    options: [ { id: o1, label: elected }, { id: o2, label: appointed } ]
+    prompt: "Choose one"
+  - id: is_elected_appointed_government
+    type: boolean
+    prompt: "Include “(A/An) ___ is an (elected/appointed) government official.”?"
+body:
+  - - "The defendant is charged with the special circumstance of murder of a "
+    - choice: prosecutor_judge_government_official
+      options: [ [ prosecutor ], [ judge ], [ "government official" ], [ juror ] ]
+    - " "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intended to kill "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: ";"
+      - n: "2"
+        text:
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " was a "
+          - choice: prosecutor_judge_government_official
+            options:
+              - [ prosecutor ]
+              - [ judge ]
+              - [ "government official" ]
+              - - "juror in "
+                - field: "text.name_description_local_state"
+                  hint: "insert name or description of local, state, or federal court of record in this or another state"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant intended that "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " be killed "
+          - any: prevent_him_her
+            options:
+              - - "to prevent "
+                - { pronoun: decedent, forms: [ him, her ] }
+                - " from performing "
+                - { pronoun: decedent, forms: [ his, her ] }
+                - " official duties as a "
+                - choice: prosecutor_judge_government_official
+                  options: [ [ prosecutor ], [ judge ], [ "government official" ], [ juror ] ]
+              - - { sep: or }
+                - " in retaliation for "
+                - field: "text.name_s_decedent_s"
+                  hint: "insert name[s] of decedent[s]"
+                  possessive: "’s"
+                - " performance of "
+                - { pronoun: decedent, forms: [ his, her ] }
+                - " official duties as a "
+                - choice: prosecutor_judge_government_official
+                  options: [ [ prosecutor ], [ judge ], [ "government official" ], [ juror ] ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - field: "text.title_government_official_position"
+          hint: "insert title of government official’s position"
+        - " is an "
+        - { choice: elected_appointed, options: [ [ elected ], [ appointed ] ] }
+        - " government official."
+      if: is_elected_appointed_government
+people: { decedent: { label: "Decedent", uses: [ name ] } }

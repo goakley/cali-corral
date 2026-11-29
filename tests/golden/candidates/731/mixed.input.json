@@ -1,0 +1,38 @@
+{
+  "answers": {
+    "in_violation_penal_code": true,
+    "attempted_commit": false,
+    "committed_attempted_commit": [
+      "o1",
+      "o3"
+    ],
+    "intended_commit": [
+      "o2"
+    ],
+    "element_3": true,
+    "attempt_commit": false,
+    "whom_defendant_was": [
+      "o1"
+    ],
+    "defendant": "o2",
+    "defendant_2": [
+      "o1"
+    ],
+    "will_give_have_given": "o2",
+    "decide_whether_defendant_aided": true,
+    "decide_whether_defendant_was": false,
+    "if_all_listed_elements": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_description_person_causing": "example name description person causing"
+  }
+}

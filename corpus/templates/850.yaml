@@ -1,0 +1,35 @@
+# CALCRIM No. 850. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "850"
+title: "Expert Testimony on Intimate Partner Battering Victims"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2017, April 2020, September 2022, October 2026"
+  body_sha256: "9cd2b09fd37679f30484db0da76665c35c16b3d93c2a12172cb1701e69f6adc2"
+review: "machine-checked"
+questions:
+  - id: any_conduct_crime_s
+    type: boolean
+    prompt: "Include “or any conduct or crime[s] with which (he/she) was not charged”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "You have heard testimony from "
+    - { field: "expert.name", hint: "insert name of expert" }
+    - " offered for the purposes of explaining the range of behaviors of intimate partner battering victims, possible misconceptions about those behaviors, and that those behaviors are not necessarily inconsistent with having been abused. You may consider this testimony only for these purposes."
+  - - { field: "expert.name", hint: "insert name of expert", possessive: "’s" }
+    - " testimony about the behaviors of intimate partner battering victims is not evidence that the defendant committed any of the crimes charged against "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " "
+    - opt:
+        - "or any conduct or crime"
+        - { opt: [ s ], if: crime_plural }
+        - " with which "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " not charged"
+      if: any_conduct_crime_s
+    - "."
+people: { expert: { label: "Expert", uses: [ name ] } }

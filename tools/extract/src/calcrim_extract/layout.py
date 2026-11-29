@@ -146,6 +146,12 @@ def _rules(page) -> list[tuple[float, float, float]]:
     return out
 
 
+def _is_underline(rule: tuple[float, float, float], row: list[dict]) -> bool:
+    """True when a visible character's center lies over the rule."""
+    x0, x1, _ = rule
+    return any(c["text"].strip() and x0 < (c["x0"] + c["x1"]) / 2 < x1 for c in row)
+
+
 def page_lines(page, page_no: int) -> list[Line]:
     chars = [c for c in page.chars if _visible(c)]
     rows = _group_rows(chars)
@@ -164,6 +170,11 @@ def page_lines(page, page_no: int) -> list[Line]:
         for i, r in blanks:
             # A rule that spans the whole text block is a separator, not a blank.
             if r[1] - r[0] > 300:
+                continue
+            # Letters sitting over the rule make it an underline, not a blank
+            # (1300's underlined "that" otherwise reads "t______hat").
+            if _is_underline(r, row):
+                used_rules.add(i)
                 continue
             used_rules.add(i)
             items.append((r[0], r[1], None))
@@ -281,7 +292,7 @@ def _line_from_dict(d: dict) -> Line:
     return Line(d["page"], d["top"], d["bottom"], d["x0"], spans, d["x1"], d["w"])
 
 
-LAYOUT_VERSION = 2
+LAYOUT_VERSION = 3
 
 
 def cached_lines(pdf_path, sha256: str, cache_dir) -> list[Line]:

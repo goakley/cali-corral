@@ -1,0 +1,45 @@
+# CALCRIM No. 734. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "734"
+title: "Special Circumstances: Murder by Poison (Pen. Code, § 190.2(a)(19))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2026*"
+  body_sha256: "07266253f838da6b2cd175c8d9a658b58923c514f5f66a83fa7317c180ebef2c"
+review: "machine-checked"
+questions:
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)(19)”?"
+  - id: poison_is_substance_applied
+    type: boolean
+    prompt: "Include “Poison is a substance, applied externally to the body or introduced i…”?"
+  - { id: is_poison, type: boolean, prompt: "Include “___ is a poison.”?" }
+body:
+  - - "The defendant is charged with the special circumstance of murder by poison "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")", "(", "19", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intended to kill "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant killed "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " by the administration of poison"
+        end: "."
+        and: "AND"
+  - - opt:
+        - { em: "Poison" }
+        - " is a substance, applied externally to the body or introduced into the body, that can kill by its own inherent qualities."
+      if: poison_is_substance_applied
+  - - opt: [ { field: "text.name_substance", hint: "insert name of substance" }, " is a poison." ]
+      if: is_poison
+people: { decedent: { label: "Decedent", uses: [ name ] } }

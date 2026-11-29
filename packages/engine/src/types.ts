@@ -46,6 +46,11 @@ export interface FieldNode {
   hint?: string;
   /** Source shows only the hint, with no drawn blank (rare). */
   noBlank?: true;
+  /**
+   * A possessive printed right after the blank, before its hint:
+   * "______’s <insert name of decedent>". Jury text: the value + this.
+   */
+  possessive?: string;
 }
 
 /**
@@ -300,6 +305,12 @@ export interface Element extends Unbalanced {
    * The number is always shown in jury text (rendering rule 11).
    */
   label?: "outside" | "bracketed" | "with-and";
+  /**
+   * Several consecutive optional elements inside one printed bracket
+   * ("[3. …" / "4. …" / "5. …]"): "start" prints only the "[", "end" only the
+   * "]", "middle" neither. All share the same `if`.
+   */
+  span?: "start" | "middle" | "end";
   /** Erratum id: the official text prints a stray "[" before this element's number. */
   strayOpen?: string;
   /**

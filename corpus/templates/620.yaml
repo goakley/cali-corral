@@ -1,0 +1,77 @@
+# CALCRIM No. 620. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "620"
+title: "Causation: Special Issues"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "25f0c1a5a1cc5cace921141cd6c3ff726c29514c1c7b25abe723f3cf7ca56a12"
+review: "machine-checked"
+questions:
+  - id: failure_another_person_use
+    type: boolean
+    prompt: "Include “The failure of ___ or another person to use reasonable care may have…”?"
+  - id: doctor_s
+    type: multi
+    options: [ { id: o1, label: "doctor(s)" }, { id: o2, label: "medical staff" } ]
+    prompt: "Which apply? (one or more)"
+  - id: doctor_s_2
+    type: multi
+    options: [ { id: o1, label: "doctor[s]" }, { id: o2, label: "medical staff" } ]
+    prompt: "Which apply? (one or more)"
+  - id: failure_doctor_s_medical
+    type: boolean
+    prompt: "Include “The failure of the (doctor(s)/[or] medical staff) to use reasonable c…”?"
+  - id: murder
+    type: multi
+    options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
+    prompt: "Which apply? (one or more)"
+  - id: may_have_suffered_from
+    type: boolean
+    prompt: "Include “___ may have suffered from an illness or physical condition that made…”?"
+  - { id: doctor_plural, type: boolean, prompt: "Include the “s” in “doctor[s]”?" }
+body:
+  - - "There may be more than one cause of death. An act causes death only if it is a substantial factor in causing the death. A "
+    - { em: "substantial factor" }
+    - " is more than a trivial or remote factor. However, it does not need to be the only factor that causes the death."
+  - { note: "A. Negligence of Decedent or Third Party, Not Medical Personnel" }
+  - - opt:
+        - "The failure of "
+        - { field: "decedent.name", hint: "insert name of decedent" }
+        - " or another person to use reasonable care may have contributed to the death. But if the defendant’s act was a substantial factor causing the death, then the defendant is legally responsible for the death even though "
+        - { field: "decedent.name", hint: "insert name of decedent" }
+        - " or another person may have failed to use reasonable care."
+      if: failure_another_person_use
+  - { note: "B. Negligence of Medical Personnel" }
+  - - opt:
+        - "The failure of the "
+        - { any: doctor_s, options: [ [ doctor, "(", s, ")" ], [ { sep: or }, " medical staff" ] ] }
+        - " to use reasonable care in treating "
+        - { field: "decedent.name", hint: "insert name of decedent" }
+        - " may have contributed to the death. But if the injury inflicted by the defendant was a substantial factor causing the death, then the defendant is legally responsible for the death even though the "
+        - any: doctor_s_2
+          options: [ [ doctor, { opt: [ s ], if: doctor_plural } ], [ { sep: or }, " medical staff" ] ]
+        - " may have failed to use reasonable care. On the other hand, if the injury inflicted by the defendant was not a substantial factor causing the death, but the death was caused by grossly improper treatment by the "
+        - any: doctor_s_2
+          options: [ [ doctor, { opt: [ s ], if: doctor_plural } ], [ { sep: or }, " medical staff" ] ]
+        - ", then the defendant is not legally responsible for the death."
+      if: failure_doctor_s_medical
+  - { note: "C. Vulnerable Victim—Injury Accelerating Death" }
+  - - opt:
+        - { field: "decedent.name", hint: "insert name of decedent" }
+        - " may have suffered from an illness or physical condition that made "
+        - { pronoun: decedent, forms: [ him, her ] }
+        - " more likely to die from the injury than the average person. The fact that "
+        - { field: "decedent.name", hint: "insert name of decedent" }
+        - " may have been more physically vulnerable is not a defense to "
+        - { any: murder, options: [ [ murder ], [ { sep: or }, " manslaughter" ] ] }
+        - ". If the defendant’s act was a substantial factor causing the death, then the defendant is legally responsible for the death. This is true even if "
+        - { field: "decedent.name", hint: "insert name of decedent" }
+        - " would have died in a short time as a result of other causes or if another person of average health would not have died as a result of the defendant’s actions."
+      if: may_have_suffered_from
+  - - "If you have a reasonable doubt whether the defendant’s act caused the death, you must find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " not guilty."
+people: { decedent: { label: "Decedent", uses: [ name ] } }

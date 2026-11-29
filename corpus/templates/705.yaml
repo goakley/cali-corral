@@ -1,0 +1,36 @@
+# CALCRIM No. 705. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "705"
+title: "Special Circumstances: Circumstantial Evidence—Intent or Mental State"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "294f9fe796536f4c0a1cd2db68be64a0a6ccfbbd003d3b6a95473476f293f26e"
+review: "machine-checked"
+questions:
+  - id: each
+    type: choice
+    options: [ { id: o1, label: each }, { id: o2, label: the } ]
+    prompt: "Choose one"
+  - id: circumstance_plural
+    type: boolean
+    prompt: "Include the “s” in “circumstance[s]”?"
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - - "In order to prove the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " of "
+    - field: "text.special_circumstance_s_with"
+      hint: "insert special circumstance[s] with intent requirement"
+    - ", the People must prove not only that the defendant did the act"
+    - { opt: [ s ], if: act_plural }
+    - " charged, but also that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted with a particular intent or mental state. The instruction for "
+    - { choice: each, options: [ [ each ], [ the ] ] }
+    - " special circumstance explains the intent or mental state required."
+  - [ "An intent or mental state may be proved by circumstantial evidence." ]
+  - - "Before you may rely on circumstantial evidence to conclude that the defendant had the required intent or mental state, you must be convinced that the People have proved each fact essential to that conclusion beyond a reasonable doubt."
+  - - "Also, before you may rely on circumstantial evidence to conclude that the defendant had the required intent or mental state, you must be convinced that the only reasonable conclusion supported by the circumstantial evidence is that the defendant had the required intent or mental state. If you can draw two or more reasonable conclusions from the circumstantial evidence, and one of those reasonable conclusions supports a finding that the defendant did have the required intent or mental state and another reasonable conclusion supports a finding that the defendant did not have the required intent or mental state, you must conclude that the required intent or mental state was not proved by the circumstantial evidence. However, when considering circumstantial evidence, you must accept only reasonable conclusions and reject any that are unreasonable."

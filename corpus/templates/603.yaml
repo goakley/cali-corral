@@ -1,0 +1,49 @@
+# CALCRIM No. 603. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "603"
+title: "Attempted Voluntary Manslaughter: Heat of Passion—Lesser Included Offense (Pen. Code, §§ 21a, 192, 664)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009, April 2010, April 2011, August 2015, October 2025*"
+  body_sha256: "58de8fc111618aeae2efc073a7ee8e5caff53f66134d7ee701b1aa33e1de2935"
+review: "machine-checked"
+questions:
+  - id: if_enough_time_passed
+    type: boolean
+    prompt: "Include “If enough time passed between the provocation and the attempted killi…”?"
+body:
+  - - "An attempted killing that would otherwise be attempted murder is reduced to attempted voluntary manslaughter if the defendant attempted to kill someone because of a sudden quarrel or in the heat of passion."
+  - - "The defendant attempted to kill someone because of a sudden quarrel or in the heat of passion if:"
+  - elements:
+      - n: "1"
+        text: [ "The defendant took at least one direct but ineffective step toward killing a person" ]
+        end: ";"
+      - { n: "2", text: [ "The defendant intended to kill that person" ], end: ";" }
+      - n: "3"
+        text:
+          - "The defendant attempted the killing because "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " provoked"
+        end: ";"
+      - n: "4"
+        text:
+          - "The provocation would have caused a person of average disposition to act rashly and without due deliberation, that is, from passion rather than from judgment"
+        end: ";"
+      - n: "5"
+        text:
+          - "The attempted killing was a rash act done under the influence of intense emotion that obscured the defendant’s reasoning or judgment"
+        end: "."
+        and: "AND"
+  - - "Heat of passion does not require anger, rage, or any specific emotion. It can be any violent or intense emotion that causes a person to act without due deliberation and reflection."
+  - - "In order for a sudden quarrel or heat of passion to reduce an attempted murder to attempted voluntary manslaughter, the defendant must have acted under the direct and immediate influence of provocation as I have defined it. While no specific type of provocation is required, slight or remote provocation is not sufficient. Sufficient provocation may occur over a short or long period of time."
+  - - "It is not enough that the defendant simply was provoked. The defendant is not allowed to set up "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " own standard of conduct. You must decide whether the defendant was provoked and whether the provocation was sufficient. In deciding whether the provocation was sufficient, consider whether a person of average disposition, in the same situation and knowing the same facts, would have reacted from passion rather than judgment."
+  - - opt:
+        - "If enough time passed between the provocation and the attempted killing for a person of average disposition to “cool off” and regain his or her clear reasoning and judgment, then the attempted murder is not reduced to attempted voluntary manslaughter on this basis."
+      if: if_enough_time_passed
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant attempted to kill someone and was not acting as a result of a sudden quarrel or in the heat of passion. If the People have not met this burden, you must find the defendant not guilty of attempted murder."

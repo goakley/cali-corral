@@ -1,0 +1,37 @@
+{
+  "answers": {
+    "statement_s": [
+      "o1"
+    ],
+    "an": false,
+    "statement_s_2": [
+      "o1"
+    ],
+    "mentioned_by_witness": [
+      "o2"
+    ],
+    "evidence_needed_support_statement": true,
+    "statement": [
+      "o2"
+    ],
+    "circumstance_plural": true,
+    "statement_plural": false,
+    "crime_plural": true,
+    "accomplice_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "crime_s": "example crime s",
+    "crime_s_other_than": "example crime s other than",
+    "name_s_witness_es": "example name s witness es",
+    "special_circumstance_s_requiring": "example special circumstance s requiring"
+  }
+}

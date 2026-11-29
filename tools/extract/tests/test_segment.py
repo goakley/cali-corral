@@ -56,3 +56,15 @@ def test_paragraph_breaks_across_page_on_dedent():
     lines = [line(1, 600, "• [item?]", x0=84, x1=430), line(2, 64, "Do not", x0=60)]
     paras = paragraphs(lines, {1: 60.0, 2: 60.0})
     assert len(paras) == 2
+
+
+def test_lowercase_line_after_page_break_continues_despite_dedent():
+    lines = [line(1, 600, "x" * 60, x0=106, x1=445), line(2, 64, "degree murder and the form", x0=97)]
+    paras = paragraphs(lines, {1: 69.0, 2: 79.0})
+    assert len(paras) == 1
+
+
+def test_dedented_lowercase_line_after_punctuation_starts_a_paragraph():
+    lines = [line(1, 600, "x" * 59 + ",", x0=106, x1=445), line(2, 64, "then you must find", x0=60)]
+    paras = paragraphs(lines, {1: 60.0, 2: 60.0})
+    assert len(paras) == 2

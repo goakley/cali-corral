@@ -260,6 +260,19 @@ export function semanticIssues(t: Template): ValidationIssue[] {
             if (it.andOutside && (it.if === undefined || it.and === undefined))
               add(ep, "andOutside needs an optional element with a conjunction");
             if (it.strayOpen) checkErratum(it.strayOpen, `${ep}/strayOpen`, true);
+            if (it.span !== undefined) {
+              if (it.if === undefined) add(ep, "an element sharing a bracket must be optional");
+              const prev = b.elements.slice(0, j).reverse().find(isElement);
+              const open = prev?.span === "start" || prev?.span === "middle";
+              if (it.span === "start" && open) add(ep, "a shared bracket starts inside another");
+              if (it.span !== "start" && (!open || prev?.if !== it.if))
+                add(ep, "a shared bracket continues from an element with the same condition");
+            }
+            {
+              const prev = b.elements.slice(0, j).reverse().find(isElement);
+              if ((prev?.span === "start" || prev?.span === "middle") && it.span === undefined)
+                add(ep, "a shared bracket must end before an element outside it");
+            }
             if (it.label === "outside" && it.if === undefined)
               add(ep, `a number printed outside the brackets needs an optional element`);
             if (it.label === "with-and" && it.and === undefined)

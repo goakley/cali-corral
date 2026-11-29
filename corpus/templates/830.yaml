@@ -1,0 +1,288 @@
+# CALCRIM No. 830. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "830"
+title: "Abuse of Elder or Dependent Adult Likely to Produce Great Bodily Harm or Death (Pen. Code, § 368(b)(1))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2017, October 2025, October 2026"
+  body_sha256: "1b29d6b40e6fd932d87959b30f3c883a723214b141ec43a752b0cf050a56d657"
+review: "machine-checked"
+people: { elder_dependent_adult: { label: "Elder or dependent adult", uses: [ name ] } }
+errata:
+  - id: e1
+    kind: structure
+    note: "The bracket around the definition of dependent adult (“[A dependent adult is someone who…”) never closes; treated as closing at the end of that paragraph."
+    evidence: "calcrim-2026, CALCRIM 830"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: elder_dependent_adult
+    type: choice
+    options: [ { id: o1, label: elder }, { id: o2, label: "dependent adult" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 368(b)(1)”?"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "A—inflicted pain" }
+      - { id: o2, label: "B—caused or permitted to suffer pain" }
+      - { id: o3, label: "C—while having custody, caused or permitted to be injured" }
+      - { id: o4, label: "D—while having custody, caused or permitted to be placed in danger" }
+    prompt: "Which alternative for element 1?"
+  - id: suffer
+    type: multi
+    options:
+      - { id: o1, label: suffer }
+      - { id: o2, label: "be injured" }
+      - { id: o3, label: "be endangered" }
+    prompt: "Which apply? (one or more)"
+  - id: inflicted_suffering_on
+    type: multi
+    options:
+      - { id: o1, label: "inflicted suffering on ___" }
+      - id: o2
+        label: "caused or permitted ___ to (suffer/[or] be injured/[or] be endangered)"
+    prompt: "Which apply? (one or more)"
+  - id: is_was
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: was } ]
+    prompt: "Choose one"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“The defendant had a legal duty to supervise and c…”)?"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The defendant was criminally negligent when (he/s…”)?"
+  - id: elder_is_someone_who
+    type: boolean
+    prompt: "Include “An elder is someone who is at least 65 years old.”?"
+  - id: this_definition_includes_adult
+    type: boolean
+    prompt: "Include “This definition includes an adult who has physical or developmental d…”?"
+  - id: health_facility
+    type: multi
+    options:
+      - { id: o1, label: "health facility" }
+      - { id: o2, label: "psychiatric health facility" }
+      - { id: o3, label: "chemical dependency recovery hospital" }
+    prompt: "Which apply? (one or more)"
+  - id: dependent_adult_is_also
+    type: boolean
+    prompt: "Include “A dependent adult is also someone between 18 and 64 years old who is…”?"
+  - id: dependent_adult_is_someone
+    type: boolean
+    prompt: "Include “A dependent adult is someone who is between 18 and 64 years old and h…”?"
+  - id: unjustifiable_physical_pain_mental
+    type: boolean
+    prompt: "Include “Unjustifiable physical pain or mental suffering is pain or suffering…”?"
+  - id: person_who_does_not
+    type: boolean
+    prompt: "Include “A person who does not have care or custody of (an elder/a dependent a…”?"
+  - id: criminal_negligence_involves_more
+    type: boolean
+    prompt: "Give the paragraph beginning “Criminal negligence involves more than ordinary carelessnes…”?"
+  - id: elder_dependent_adult_does
+    type: boolean
+    prompt: "Include “(An elder/A dependent adult) does not need to actually suffer great b…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - { id: person_plural, type: boolean, prompt: "Include the “s” in “person[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { choice: elder_dependent_adult, options: [ [ elder ], [ "dependent adult" ] ] }
+    - " abuse likely to produce great bodily harm or death "
+    - opt: [ "in violation of Penal Code section 368", "(", b, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative A—inflicted pain"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully inflicted unjustifiable physical pain or mental suffering on "
+                  - field: "elder_dependent_adult.name"
+                    hint: "insert name or description of elder or dependent adult"
+                end: ";"
+          - note: "Alternative B—caused or permitted to suffer pain"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully caused or permitted "
+                  - field: "elder_dependent_adult.name"
+                    hint: "insert name or description of elder or dependent adult"
+                  - " to suffer unjustifiable physical pain or mental suffering"
+                end: ";"
+          - note: "Alternative C—while having custody, caused or permitted to be injured"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant, while having care or custody of "
+                  - field: "elder_dependent_adult.name"
+                    hint: "insert name or description of elder or dependent adult"
+                  - " willfully caused or permitted "
+                  - { pronoun: elder_dependent_adult, forms: [ his, her ] }
+                  - " person or health to be injured"
+                end: ";"
+          - note: "Alternative D—while having custody, caused or permitted to be placed in danger"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant, while having care or custody of "
+                  - field: "elder_dependent_adult.name"
+                    hint: "insert name or description of elder or dependent adult"
+                  - " willfully caused or permitted "
+                  - { pronoun: elder_dependent_adult, forms: [ him, her ] }
+                  - " to be placed in a situation where "
+                  - { pronoun: elder_dependent_adult, forms: [ his, her ] }
+                  - " person or health was endangered"
+                end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - any: inflicted_suffering_on
+            options:
+              - - "inflicted suffering on "
+                - field: "elder_dependent_adult.name"
+                  hint: "insert name or description of elder or dependent adult"
+              - - { sep: or }
+                - " caused or permitted "
+                - { field: "elder_dependent_adult.name", hint: "insert name of elder or dependent adult" }
+                - " to "
+                - any: suffer
+                  options: [ [ suffer ], [ { sep: or }, " be injured" ], [ { sep: or }, " be endangered" ] ]
+          - " under circumstances or conditions likely to produce great bodily harm or death"
+        end: ";"
+      - n: "3"
+        text:
+          - field: "elder_dependent_adult.name"
+            hint: "insert name or description of elder or dependent adult"
+          - " "
+          - { choice: is_was, options: [ [ is ], [ was ] ] }
+          - " "
+          - { choice: elder_dependent_adult, options: [ [ "an elder" ], [ "a dependent adult" ] ] }
+        end: "(;/.)"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew or reasonably should have known that "
+          - field: "elder_dependent_adult.name"
+            hint: "insert name or description of elder or dependent adult"
+          - " was "
+          - { choice: elder_dependent_adult, options: [ [ "an elder" ], [ "a dependent adult" ] ] }
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 when giving alternative 1B and it is alleged the defendant permitted the suffering."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - "The defendant had a legal duty to supervise and control the conduct of the person"
+          - { opt: [ s ], if: person_plural }
+          - " who caused or inflicted unjustifiable physical pain or mental suffering on "
+          - field: "elder_dependent_adult.name"
+            hint: "insert name or description of elder or dependent adult"
+          - ", but failed to supervise or control that conduct"
+        end: "(;/.)"
+        and: "[AND]"
+        if: element_5
+        andOutside: true
+      - { note: "Give element 6 when giving alternative 1B, 1C, or 1D.", governs: [ element_6 ] }
+      - n: "6"
+        text:
+          - "The defendant was criminally negligent when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " caused or permitted "
+          - field: "elder_dependent_adult.name"
+            hint: "insert name or description of elder or dependent adult"
+          - " to "
+          - any: suffer
+            options: [ [ suffer ], [ { sep: or }, " be injured" ], [ { sep: or }, " be endangered" ] ]
+        end: "."
+        and: "AND"
+        if: element_6
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - { em: "Great bodily harm" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - opt: [ "An ", { em: elder }, " is someone who is at least 65 years old." ]
+      if: elder_is_someone_who
+  - - opt:
+        - "A "
+        - { em: "dependent adult" }
+        - " is someone who is between 18 and 64 years old and has physical or mental limitations that restrict his or her ability to carry out normal activities or to protect his or her rights. "
+        - opt:
+            - "This definition includes an adult who has physical or developmental disabilities or whose physical or mental abilities have decreased because of age."
+          if: this_definition_includes_adult
+        - " "
+        - opt:
+            - "A "
+            - { em: "dependent adult" }
+            - " is also someone between 18 and 64 years old who is an inpatient in a "
+            - any: health_facility
+              options:
+                - [ "health facility" ]
+                - [ "psychiatric health facility" ]
+                - [ { sep: or }, " chemical dependency recovery hospital" ]
+            - "."
+          if: dependent_adult_is_also
+      if: dependent_adult_is_someone
+      unclosed: e1
+  - - opt:
+        - { em: "Unjustifiable" }
+        - " physical pain or mental suffering is pain or suffering that is not reasonably necessary or is excessive under the circumstances."
+      if: unjustifiable_physical_pain_mental
+  - - opt:
+        - "A person who does not have care or custody of "
+        - { choice: elder_dependent_adult, options: [ [ "an elder" ], [ "a dependent adult" ] ] }
+        - " may still have a "
+        - { em: "legal duty to supervise and control the conduct of a third person" }
+        - " who can inflict abuse on the "
+        - { choice: elder_dependent_adult, options: [ [ elder ], [ "dependent adult" ] ] }
+        - " if the person has a special relationship with the third person. A special relationship is created, for example, when "
+        - "("
+        - "1"
+        - ")"
+        - " a person takes charge of a third person whom "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: knows, pl: know }
+        - " or should know is likely to cause bodily harm to others if not controlled, and "
+        - "("
+        - "2"
+        - ")"
+        - " the person has the ability to control the third person’s conduct."
+      if: person_who_does_not
+  - opt:
+      - - { em: "Criminal negligence" }
+        - " involves more than ordinary carelessness, inattention, or mistake in judgment. A person acts with criminal negligence when:"
+      - elements:
+          - n: "1"
+            text:
+              - "He or she acts in a reckless way that creates a high risk of death or great bodily harm"
+            end: ";"
+          - n: "2"
+            text: [ "A reasonable person would have known that acting in that way would create such a risk" ]
+            end: "."
+            and: "AND"
+      - - "In other words, a person acts with criminal negligence when the way he or she acts is so different from the way an ordinarily careful person would act in the same situation that his or her act amounts to disregard for human life or indifference to the consequences of that act."
+    if: criminal_negligence_involves_more
+  - - opt:
+        - { choice: elder_dependent_adult, options: [ [ "An elder" ], [ "A dependent adult" ] ] }
+        - " does not need to actually suffer great bodily harm. But if "
+        - { choice: elder_dependent_adult, options: [ [ "an elder" ], [ "a dependent adult" ] ] }
+        - " does suffer great bodily harm, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed the offense."
+      if: elder_dependent_adult_does
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

@@ -1,0 +1,44 @@
+{
+  "answers": {
+    "may_have": true,
+    "elder_dependent_person": "o2",
+    "specifically": true,
+    "choice": true,
+    "or": true,
+    "other": true,
+    "physical_abuse_sexual": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7",
+      "o8"
+    ],
+    "elder_is_person_residing": true,
+    "dependent_person_is_person": true,
+    "did_commit": true,
+    "each": "o2",
+    "charge": [
+      "o1",
+      "o2"
+    ],
+    "except_for_limited_purpose": true,
+    "do_not_consider_this": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "charged_offense_s_involving": "example charged offense s involving",
+    "other_abuse_alleged": "example other abuse alleged",
+    "other_permitted_purpose_e": "example other permitted purpose e"
+  }
+}

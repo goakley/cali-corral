@@ -278,19 +278,21 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
   let untiedAlt = 0;
   let guessedTargets = 0;
   const paragraphPass = (xs: Inline[]): void => {
-    // Pronoun targets are decided per sentence: the defendant if the sentence
-    // mentions the defendant, else the last other person it mentions, else
-    // whoever the previous sentence was about.
+    // Within a sentence a pronoun refers to the person mentioned most recently
+    // ("the defendant knew that {officer} was performing (his/her) duties").
+    // A new sentence with no mention yet refers back to the previous
+    // sentence's main person: the defendant if it mentioned the defendant.
     let mentions: string[] = [];
     let carry = "defendant";
     let pluralConds: string[] = [];
-    const subject = (): string =>
+    const subject = (): string => mentions[mentions.length - 1] ?? carry;
+    const sentenceSubject = (): string =>
       mentions.includes("defendant") ? "defendant" : (mentions[mentions.length - 1] ?? carry);
     const scan = (text: string): void => {
       const parts = text.split(/(?<=[.?!])\s+(?=[A-Z“(])/);
       parts.forEach((part, k) => {
         if (k > 0) {
-          carry = subject();
+          carry = sentenceSubject();
           mentions = [];
           pluralConds = [];
         }
@@ -393,7 +395,13 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
           }
         }
         if ("opt" in x && /^(s|es|’s|s’)$/.test(plainText(x.opt))) pluralConds.push(x.if);
-        forChildren(x, visit);
+        if ("options" in x) {
+          // People named inside alternatives are possibilities, not the
+          // person a later pronoun refers to.
+          const saved = mentions.slice();
+          forChildren(x, visit);
+          mentions = saved;
+        } else forChildren(x, visit);
       }
     };
     visit(xs);
@@ -418,6 +426,38 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
     todo.push({
       kind: "pronoun-target",
       detail: `${guessedTargets} pronoun(s) in an instruction with other people: check who each refers to`,
+    });
+
+  // --- capitalization after an optional opening phrase ---------------------
+  // "[As with all of the charges in this case,] (To/to) return …": capital
+  // when the phrase is left out, lowercase after it.
+  let caps = 0;
+  walkParagraphs(t.body, (xs) => {
+    const first = xs.findIndex((x) => typeof x !== "string" || x.trim() !== "");
+    const o = xs[first];
+    if (typeof o !== "object" || !("opt" in o)) return;
+    const k = xs.findIndex((x, i) => i > first && (typeof x !== "string" || x.trim() !== ""));
+    const c = xs[k];
+    if (
+      typeof c !== "object" ||
+      !("options" in c) ||
+      "any" in c ||
+      c.choice === undefined ||
+      c.options.length !== 2
+    )
+      return;
+    const [a, b] = c.options.map(plainText);
+    if (!a || !b || a === b || a.toLowerCase() !== b.toLowerCase() || a[0] === a[0]!.toLowerCase())
+      return;
+    dropped.add(c.choice);
+    const cond = /^[a-z][a-z0-9_]*$/.test(o.if) ? o.if : `(${o.if})`;
+    xs[k] = { when: [`!${cond}`, cond], options: c.options };
+    caps++;
+  });
+  if (caps)
+    todo.push({
+      kind: "agreement",
+      detail: `${caps} capitalization choice(s) now follow the optional phrase before them`,
     });
 
   // --- article suggestions ------------------------------------------------

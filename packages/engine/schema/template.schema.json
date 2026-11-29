@@ -236,6 +236,9 @@
             },
             "noBlank": {
               "const": true
+            },
+            "possessive": {
+              "enum": ["’s", "'s", "’"]
             }
           }
         },
@@ -631,6 +634,9 @@
         },
         "strayOpen": {
           "$ref": "#/$defs/id"
+        },
+        "span": {
+          "enum": ["start", "middle", "end"]
         }
       }
     }

@@ -1,0 +1,48 @@
+# CALCRIM No. 851. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "851"
+title: "Testimony on Intimate Partner Battering and Its Effects: Offered by the Defense"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: ad4262b02fc1cd4bba8e0d40ab28b0f3a3c11ce24128b488e14e93c84db3f0b0
+review: "machine-checked"
+questions:
+  - id: battered_women_syndrome_intimate
+    type: choice
+    options:
+      - { id: o1, label: "battered women’s syndrome" }
+      - { id: o2, label: "intimate partner battering" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+body:
+  - - "You have heard testimony from "
+    - { field: "expert.name", hint: "insert name of expert" }
+    - " regarding the effect of "
+    - choice: battered_women_syndrome_intimate
+      options:
+        - [ "battered women’s syndrome" ]
+        - [ "intimate partner battering" ]
+        - - field: "text.other_description_used_by"
+            hint: "insert other description used by expert for syndrome"
+    - "."
+  - - { field: "expert.name", hint: "insert name of expert", possessive: "’s" }
+    - " testimony about "
+    - choice: battered_women_syndrome_intimate
+      options:
+        - [ "battered women’s syndrome" ]
+        - [ "intimate partner battering" ]
+        - - field: "text.other_description_used_by"
+            hint: "insert other description used by expert for syndrome"
+    - " is not evidence that the defendant committed any of the crimes charged against "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - "."
+  - - "You may consider this evidence only in deciding whether the defendant actually believed that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " needed to defend "
+    - { pronoun: defendant, forms: [ himself, herself ] }
+    - " against an immediate threat of great bodily injury or death, and whether that belief was reasonable or unreasonable."
+  - - "When deciding whether the defendant’s belief was reasonable or unreasonable, consider all the circumstances as they were known by or appeared to the defendant. Also consider what conduct would appear to be necessary to a reasonable person in a similar situation with similar knowledge."
+people: { expert: { label: "Expert", uses: [ name ] } }

@@ -1,0 +1,106 @@
+# CALCRIM No. 822. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "822"
+title: "Inflicting Physical Punishment on Child (Pen. Code, § 273d(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: ee7409f1b641a430d919b06590303760fc070eb6f7916f507eb55f820c31a402
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 273d(a)”?"
+  - id: cruel_inhuman_physical
+    type: multi
+    options:
+      - { id: o1, label: "cruel or inhuman physical punishment" }
+      - { id: o2, label: "an injury" }
+    prompt: "Which apply? (one or more)"
+  - id: punishment
+    type: multi
+    options: [ { id: o1, label: punishment }, { id: o2, label: injury } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“When the defendant acted, (he/she) was not reason…”)?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with inflicting on a child cruel or inhuman physical punishment or injury that caused a traumatic condition "
+    - opt: [ "in violation of Penal Code section 273d", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully inflicted "
+          - any: cruel_inhuman_physical
+            options: [ [ "cruel or inhuman physical punishment" ], [ { sep: "and/or" }, " an injury" ] ]
+          - " on a child"
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - { any: punishment, options: [ [ punishment ], [ { sep: "and/or" }, " injury" ] ] }
+          - " inflicted by the defendant caused a traumatic physical condition to the child"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on parental right to discipline"
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " not reasonably disciplining a child"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - [ "A ", { em: child }, " is any person under the age of 18 years." ]
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - "A "
+    - { em: "traumatic physical condition" }
+    - " is a wound or other bodily injury, whether minor or serious, caused by the direct application of physical force."
+  - - "A "
+    - { any: punishment, options: [ [ punishment ], [ { sep: "and/or" }, " injury" ] ] }
+    - " "
+    - { em: caused }
+    - " a traumatic physical condition if:"
+  - elements:
+      - n: "1"
+        text:
+          - "The traumatic condition was the natural and probable consequence of the "
+          - { any: punishment, options: [ [ punishment ], [ { sep: "and/or" }, " injury" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - { any: punishment, options: [ [ punishment ], [ { sep: "and/or" }, " injury" ] ] }
+          - " was a direct and substantial factor in causing the condition"
+        end: ";"
+      - n: "3"
+        text:
+          - "The condition would not have happened without the "
+          - { any: punishment, options: [ [ punishment ], [ { sep: "and/or" }, " injury" ] ] }
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "natural and probable consequence" }
+    - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all of the circumstances established by the evidence."
+  - - "A "
+    - { em: "substantial factor" }
+    - " is more than a trivial or remote factor. However, it does not need to be the only factor that caused the traumatic condition."

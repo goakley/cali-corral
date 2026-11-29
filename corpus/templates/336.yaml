@@ -44,10 +44,6 @@ questions:
   - id: if_you_decide_that
     type: boolean
     prompt: "Include “If you decide that a (declarant/[or] witness) was an in-custody infor…”?"
-  - id: you_you
-    type: choice
-    options: [ { id: o1, label: "You" }, { id: o2, label: you } ]
-    prompt: "Choose one"
   - id: nor_may_you
     type: multi
     options:
@@ -149,7 +145,7 @@ body:
         - " was an in-custody informant, then"
       if: if_you_decide_that
     - " "
-    - { choice: you_you, options: [ [ "You" ], [ you ] ] }
+    - { when: [ "!if_you_decide_that", if_you_decide_that ], options: [ [ "You" ], [ you ] ] }
     - " may not convict the defendant of "
     - { field: "text.charged_crime_s", hint: "insert charged crime[s]" }
     - " based on the "

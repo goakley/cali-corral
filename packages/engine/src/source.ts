@@ -35,7 +35,8 @@ export function renderInlineSource(n: InlineNode): string {
   if ("em" in n) return `*${inlines(n.em)}*`;
   if ("field" in n) {
     if (n.noBlank) return `<${n.hint ?? ""}>`;
-    return n.hint !== undefined ? `${BLANK} <${n.hint}>` : BLANK;
+    const blank = BLANK + (n.possessive ?? "");
+    return n.hint !== undefined ? `${blank} <${n.hint}>` : blank;
   }
   if ("opt" in n) return wrap("[", inlines(n.opt), "]", n);
   if ("options" in n) {
@@ -112,5 +113,11 @@ function element(e: Element): string[] {
   const line = `${stray}${e.n}. ${body}`;
   if (e.andOutside && e.and !== undefined) return [e.and, ...note, ...bracket([line], e)];
   const paras = e.and !== undefined ? [e.and, ...note, line] : [...note, line];
+  if (e.span !== undefined) {
+    const out = paras.slice();
+    if (e.span === "start") out[0] = "[" + out[0]!;
+    if (e.span === "end") out[out.length - 1] = out[out.length - 1]! + "]";
+    return out;
+  }
   return e.if !== undefined ? bracket(paras, e) : paras;
 }

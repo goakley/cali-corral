@@ -1,0 +1,81 @@
+# CALCRIM No. 800. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "800"
+title: "Aggravated Mayhem (Pen. Code, § 205)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015, September 2018"
+  body_sha256: "6ae95a8ce78e54c14f244a4b6e7565c8301651901bd8eb9a8992d8d2b1084eea"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 205”?"
+  - id: disabled_disfigured_someone
+    type: multi
+    options:
+      - { id: o1, label: "disabled or disfigured someone permanently" }
+      - { id: o2, label: "deprived someone else of a limb, organ, or part of (his/her) body" }
+    prompt: "Which apply? (one or more)"
+  - id: permanently_disable_disfigure
+    type: multi
+    options:
+      - { id: o1, label: "permanently disable or disfigure the other person" }
+      - { id: o2, label: "deprive the other person of a limb, organ, or part of (his/her) body" }
+    prompt: "Which apply? (one or more)"
+  - id: disfiguring_injury_may_be
+    type: boolean
+    prompt: "Include “A disfiguring injury may be permanent even if it can be repaired by m…”?"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the defendant intended to kill.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with aggravated mayhem "
+    - { opt: [ "in violation of Penal Code section 205" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant unlawfully and maliciously "
+          - any: disabled_disfigured_someone
+            options:
+              - [ "disabled or disfigured someone permanently" ]
+              - - { sep: or }
+                - " deprived someone else of a limb, organ, or part of "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " body"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - any: permanently_disable_disfigure
+            options:
+              - [ "permanently disable or disfigure the other person" ]
+              - - { sep: or }
+                - " deprive the other person of a limb, organ, or part of "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " body"
+        end: ";"
+      - n: "3"
+        text:
+          - "Under the circumstances, the defendant’s act showed extreme indifference to the physical or psychological well-being of the other person"
+        end: "."
+        and: "AND"
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."
+  - - opt:
+        - "A disfiguring injury may be "
+        - { em: permanent }
+        - " even if it can be repaired by medical procedures."
+      if: disfiguring_injury_may_be
+  - - opt: [ "The People do not have to prove that the defendant intended to kill." ]
+      if: people_do_not_have

@@ -1,0 +1,69 @@
+# CALCRIM No. 601. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "601"
+title: "Attempted Murder: Deliberation and Premeditation (Pen. Code, §§ 21a, 189, 664(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013, February 2015"
+  body_sha256: c7d1974e3a1c636956238ed04e53e750772c7b6ffa9cb8f4bb5e2db23daac2f6
+review: "machine-checked"
+questions:
+  - { id: under_count, type: boolean, prompt: "Include “under Count ___”?" }
+  - id: defendant
+    type: choice
+    options: [ { id: o1, label: "The defendant" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: attempted_murder_was_done
+    type: boolean
+    prompt: "Include “The attempted murder was done willfully and with deliberation and pre…”?"
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - - "If you find the defendant guilty of attempted murder "
+    - { opt: [ "under Count ", { field: count } ], if: under_count }
+    - ", you must then decide whether the People have proved the additional allegation that the attempted murder was done willfully, and with deliberation and premeditation."
+  - - choice: defendant
+      options:
+        - [ "The defendant" ]
+        - - field: "text.name_description_principal_if"
+            hint: "insert name or description of principal if not defendant"
+    - " acted "
+    - { em: willfully }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " intended to kill when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted. "
+    - choice: defendant
+      options:
+        - [ "The defendant" ]
+        - - field: "text.name_description_principal_if"
+            hint: "insert name or description of principal if not defendant"
+    - " "
+    - { em: deliberated }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " carefully weighed the considerations for and against "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " choice and, knowing the consequences, decided to kill. "
+    - choice: defendant
+      options:
+        - [ "The defendant" ]
+        - - field: "text.name_description_principal_if"
+            hint: "insert name or description of principal if not defendant"
+    - " acted with "
+    - { em: premeditation }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " decided to kill before completing the act"
+    - { opt: [ s ], if: act_plural }
+    - " of attempted murder."
+  - - opt:
+        - "The attempted murder was done willfully and with deliberation and premeditation if either the defendant or "
+        - { field: "principal.name", hint: "insert name or description of principal" }
+        - " or both of them acted with that state of mind."
+      if: attempted_murder_was_done
+  - - "The length of time the person spends considering whether to kill does not alone determine whether the attempted killing is deliberate and premeditated. The amount of time required for deliberation and premeditation may vary from person to person and according to the circumstances. A decision to kill made rashly, impulsively, or without careful consideration of the choice and its consequences is not deliberate and premeditated. On the other hand, a cold, calculated decision to kill can be reached quickly. The test is the extent of the reflection, not the length of time."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find this allegation has not been proved."
+people: { principal: { label: "Principal", uses: [ name ] } }

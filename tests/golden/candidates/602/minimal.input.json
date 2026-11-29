@@ -1,0 +1,59 @@
+{
+  "answers": {
+    "under_count": false,
+    "peace_officer_firefighter_custodial": "o1",
+    "peace_officer_firefighter_custodial_2": "o1",
+    "person_who_is_employed": false,
+    "person_employed_by_is": false,
+    "a_or_an": "o2",
+    "duties_include": false,
+    "fire_department_fire_protection": "o1",
+    "governmentally_operated_fire_department": "o1",
+    "firefighter_includes_anyone_who": false,
+    "a_or_an_2": "o1",
+    "a_an": false,
+    "county_jail_city_jail_2": "o1",
+    "county_jail_city_jail": false,
+    "custodial_officer_is_not": false,
+    "custodial_officer_is_someone": false,
+    "a_or_an_3": "o1",
+    "correctional_officer_jailer": "o1",
+    "person_designated_as_correctional": false,
+    "custody_assistant_is_person": false,
+    "prison_jail_camp_other_2": "o1",
+    "prison_jail_camp_other": false,
+    "for_purpose_this_instruction": false,
+    "unlawfully_arresting_detaining": [
+      "o1"
+    ],
+    "when_arrest_detention": [
+      "o1"
+    ],
+    "peace_officer_is_not": false,
+    "custodial_officer_is_not_2": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_facts_necessary_make": "example description facts necessary make",
+    "job_duties": "example job duties",
+    "name_county_designated_by": "example name county designated by",
+    "other_applicable_definition_from": "example other applicable definition from",
+    "other_detention_facility": "example other detention facility",
+    "similar_title": "example similar title",
+    "title_peace_officer_firefighter": "example title peace officer firefighter"
+  }
+}

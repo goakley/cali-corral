@@ -1,0 +1,159 @@
+# CALCRIM No. 890. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "890"
+title: "Assault With Intent to Commit Specified Crimes [While Committing First Degree Burglary] (Pen. Code, § 220(a), (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2010, October 2010, August 2012, March 2022, February 2025"
+  body_sha256: "79590251d3fb33efe8907e40f3815b41e8a93c37b4133d294eb13b7d4106e45e"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Element 5 is printed with “;” although it ends the list when the optional element 6 is not given. Rule 3 ends the last element with “.”."
+    evidence: "calcrim-2026, CALCRIM 890"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: while_committing_first_degree
+    type: boolean
+    prompt: "Include “while committing first degree burglary”?"
+  - id: a
+    type: multi
+    options: [ { id: o1, label: "(a)" }, { id: o2, label: "(b)" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 220((a)/[and] (b))”?"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“When the defendant acted, (he/she) was committing…”)?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the charged crime, you must then…”?"
+  - id: first_degree_burglary_is
+    type: boolean
+    prompt: "Include “First degree burglary is defined in another instruction to which you…”?"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+  - id: instruction_plural
+    type: boolean
+    prompt: "Include the “s” in “Instruction[s]”?"
+  - { id: define_plural, type: boolean, prompt: "Include the “s” in “define[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assault with intent to commit "
+    - field: "text.crime_specified_in_penal"
+      hint: "insert crime specified in Penal Code section 220(a)"
+    - " "
+    - { opt: [ "while committing first degree burglary" ], if: while_committing_first_degree }
+    - " "
+    - opt:
+        - "in violation of Penal Code section 220"
+        - { any: a, options: [ [ "(", a, ")" ], [ { sep: and }, " ", "(", b, ")" ] ] }
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant did an act that by its nature would directly and probably result in the application of force to a person"
+        end: ";"
+      - { n: "2", text: [ "The defendant did that act willfully" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force to a person"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit "
+          - field: "text.crime_specified_in_pen"
+            hint: "insert crime specified in Pen. Code, § 220(a)"
+          - { erratum: e1 }
+        end: ";"
+        and: "[AND]"
+      - n: "6"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " committing a first degree burglary"
+        end: "."
+        and: "AND"
+        if: element_6
+      - note: "If the court concludes that the first degree burglary requirement in Pen. Code, § 220(b) is a penalty allegation and not an element of the offense, give the bracketed language below in place of element 6."
+  - - opt:
+        - "If you find the defendant guilty of the charged crime, you must then decide whether the People have proved the additional allegation that the crime was committed in the commission of a first degree burglary."
+      if: if_you_find_defendant
+  - - opt: [ "First degree burglary is defined in another instruction to which you should refer." ]
+      if: first_degree_burglary_is
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - "No one needs to actually have been injured by the defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."
+  - - "To decide whether the defendant intended to commit "
+    - field: "text.crime_specified_in_pen"
+      hint: "insert crime specified in Pen. Code, § 220(a)"
+    - " please refer to Instruction"
+    - { opt: [ s ], if: instruction_plural }
+    - " "
+    - { field: "text.f5" }
+    - " which define"
+    - { opt: [ s ], if: define_plural }
+    - " "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."

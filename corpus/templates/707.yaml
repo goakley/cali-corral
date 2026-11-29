@@ -1,0 +1,245 @@
+# CALCRIM No. 707. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "707"
+title: "Special Circumstances: Accomplice Testimony Must Be Corroborated—Dispute Whether Witness Is Accomplice (Pen. Code, § 1111)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2019"
+  body_sha256: "0c201fbe894e72e3c3ef7820e9e6fc5327dfd7d1fcd63fd8b6a65cb10010a146"
+review: "machine-checked"
+questions:
+  - id: statement_s
+    type: multi
+    options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
+    prompt: "Which apply? (one or more)"
+  - id: was_were
+    type: choice
+    options: [ { id: o1, label: was }, { id: o2, label: were } ]
+    prompt: "Choose one"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: aid_facilitate_promote
+    type: multi
+    options:
+      - id: o1
+        label: "aid, facilitate, promote, encourage, or instigate the commission of the offense"
+      - { id: o2, label: "participate in a criminal conspiracy to commit the offense" }
+    prompt: "Which apply? (one or more)"
+  - { id: will_be_committed, type: boolean, prompt: "Include “will be committed or”?" }
+  - id: accomplice_does_not_need
+    type: boolean
+    prompt: "Include “An accomplice does not need to be present when the crime is committed…”?"
+  - id: person_those
+    type: choice
+    options: [ { id: o1, label: "the person" }, { id: o2, label: those } ]
+    prompt: "Choose one"
+  - id: person_who_lacks_criminal
+    type: boolean
+    prompt: "Include “A person who lacks criminal intent but who pretends to join in a crim…”?"
+  - id: person_may_be_accomplice
+    type: boolean
+    prompt: "Include “A person may be an accomplice even if he or she is not actually prose…”?"
+  - id: you_may_not_conclude
+    type: boolean
+    prompt: "Give the paragraph beginning “You may not conclude that a child under 14 years old was an…”?"
+  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - id: statement_s_2
+    type: multi
+    options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
+    prompt: "Which apply? (one or more)"
+  - id: mentioned_by_witness
+    type: multi
+    options:
+      - { id: o1, label: "mentioned by the witness in the statement" }
+      - { id: o2, label: "about which the witness testified" }
+    prompt: "Which apply? (one or more)"
+  - id: evidence_needed_support_statement
+    type: boolean
+    prompt: "Include “The evidence needed to support the (statement[s]/[or] testimony) of o…”?"
+  - id: statement
+    type: multi
+    options: [ { id: o1, label: statement }, { id: o2, label: testimony } ]
+    prompt: "Which apply? (one or more)"
+  - { id: an_3, type: boolean, prompt: "Include “an”?" }
+  - id: circumstance_plural
+    type: boolean
+    prompt: "Include the “s” in “circumstance[s]”?"
+  - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
+  - { id: accomplice_plural, type: boolean, prompt: "Include the “s” in “accomplice[s]”?" }
+  - { id: commit_plural, type: boolean, prompt: "Include the “s” in “commit[s]”?" }
+body:
+  - - "In order to prove the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " of "
+    - field: "text.special_circumstance_s_requiring"
+      hint: "insert special circumstance[s] requiring proof of additional crime"
+    - ", the People must prove that the defendant committed "
+    - field: "text.crime_s_other_than"
+      hint: "insert crime[s] (other than murder) that must be proved"
+    - ". The People have presented the "
+    - any: statement_s
+      options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+    - " of "
+    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - " on this issue."
+  - - "Before you may consider the "
+    - any: statement_s
+      options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+    - " of "
+    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - " on the question of whether the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " "
+    - { choice: was_were, options: [ [ was ], [ were ] ] }
+    - " proved, you must decide whether "
+    - { pronoun: defendant, forms: [ he, she, they ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were, alt: true }
+    - " "
+    - { opt: [ an ], if: an }
+    - " accomplice"
+    - { opt: [ s ], if: accomplice_plural }
+    - ". A person is an "
+    - { em: accomplice }
+    - " if he or she is subject to prosecution for the identical offense alleged against the defendant. Someone is subject to prosecution if he or she personally committed the offense or if:"
+  - elements:
+      - n: "1"
+        text: [ "He or she knew of the criminal purpose of the person who committed the offense" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "He or she intended to, and did, in fact, "
+          - any: aid_facilitate_promote
+            options:
+              - - "aid, facilitate, promote, encourage, or instigate the commission of the offense"
+                - { sep: "," }
+              - [ { sep: or }, " participate in a criminal conspiracy to commit the offense" ]
+        end: "."
+        and: "AND"
+  - - "The burden is on the defendant to prove that it is more likely than not that "
+    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - " "
+    - { choice: was_were, options: [ [ was ], [ were ] ] }
+    - " subject to prosecution for the identical offense."
+  - - opt:
+        - "An accomplice does not need to be present when the crime is committed. On the other hand, a person is not an accomplice just because he or she is present at the scene of a crime, even if he or she knows that a crime "
+        - { opt: [ "will be committed or" ], if: will_be_committed }
+        - " is being committed and does nothing to stop it."
+      if: accomplice_does_not_need
+  - - opt:
+        - "A person who lacks criminal intent but who pretends to join in a crime only to detect or prosecute "
+        - { choice: person_those, options: [ [ "the person" ], [ those ] ] }
+        - " who commit"
+        - { opt: [ s ], if: commit_plural }
+        - " that crime is not an accomplice."
+      if: person_who_lacks_criminal
+  - - opt:
+        - "A person may be an accomplice even if he or she is not actually prosecuted for the crime."
+      if: person_may_be_accomplice
+  - opt:
+      - - "You may not conclude that a child under 14 years old was an accomplice unless you also decide that when the child acted, "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " understood:"
+      - elements:
+          - { n: "1", text: [ "The nature and effect of the criminal conduct" ], end: ";" }
+          - { n: "2", text: [ "That the conduct was wrongful and forbidden" ], end: ";" }
+          - n: "3"
+            text:
+              - "That "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " could be punished for participating in the conduct"
+            end: "."
+            and: "AND"
+    if: you_may_not_conclude
+  - - "If you find that "
+    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - " "
+    - { choice: was_were, options: [ [ was ], [ were ] ] }
+    - " "
+    - { opt: [ an ], if: an_2 }
+    - " accomplice"
+    - { opt: [ s ], if: accomplice_plural }
+    - ", then you may not find that the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " of "
+    - field: "text.special_circumstance_s_requiring"
+      hint: "insert special circumstance[s] requiring proof of additional crime"
+    - " "
+    - { choice: is_are, options: [ [ is ], [ are ] ] }
+    - " true based on "
+    - { pronoun: defendant, forms: [ his, her, their ] }
+    - " "
+    - any: statement_s
+      options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+    - " alone. You may use the "
+    - any: statement_s
+      options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+    - " of an accomplice to find the special circumstance true only if:"
+  - elements:
+      - n: "1"
+        text:
+          - "The accomplice’s "
+          - any: statement_s_2
+            options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: and }, " testimony" ] ]
+          - " "
+          - { when: [ "!statement_plural", statement_plural ], options: [ is, are ] }
+          - " supported by other evidence that you believe"
+        end: ";"
+      - n: "2"
+        text:
+          - "That supporting evidence is independent of the accomplice’s "
+          - any: statement_s_2
+            options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: and }, " testimony" ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "That supporting evidence tends to connect the defendant to the commission of "
+          - field: "text.crime_s_other_than"
+            hint: "insert crime[s] (other than murder) that must be proved"
+        end: "."
+        and: "AND"
+  - - "Supporting evidence, however, may be slight. It does not need to be enough, by itself, to prove that the defendant committed "
+    - field: "text.crime_s_other_than"
+      hint: "insert crime[s] (other than murder) that must be proved"
+    - ", and it does not need to support every fact "
+    - any: mentioned_by_witness
+      options:
+        - [ "mentioned by the witness in the statement" ]
+        - [ { sep: or }, " about which the witness testified" ]
+    - ". On the other hand, it is not enough if the supporting evidence merely shows that a crime was committed or the circumstances of its commission. The supporting evidence must tend to connect the defendant to the commission of "
+    - field: "text.crime_s_other_than"
+      hint: "insert crime[s] (other than murder) that must be proved"
+    - "."
+  - - opt:
+        - "The evidence needed to support the "
+        - any: statement_s
+          options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+        - " of one accomplice cannot be provided by the "
+        - any: statement_s
+          options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+        - " of another accomplice."
+      if: evidence_needed_support_statement
+  - - "Any "
+    - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }
+    - " of an accomplice that tends to incriminate the defendant should be viewed with caution. You may not, however, arbitrarily disregard it. You should give that "
+    - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }
+    - " the weight you think it deserves after examining it with care and caution and in light of all the other evidence."
+  - - "If you decide that "
+    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - " "
+    - { choice: was_were, options: [ [ was ], [ were ] ] }
+    - " not "
+    - { opt: [ an ], if: an_3 }
+    - " accomplice"
+    - { opt: [ s ], if: accomplice_plural }
+    - ", you should evaluate "
+    - { pronoun: defendant, forms: [ his, her, their ] }
+    - " "
+    - any: statement_s
+      options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+    - " as you would that of any other witness."

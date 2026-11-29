@@ -1,0 +1,49 @@
+# CALCRIM No. 720. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "720"
+title: "Special Circumstances: Financial Gain (Pen. Code, § 190.2(a)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "41e183d4aa7f17de2102c3ed08f5390e9dcd615453ff6fbabd5dc5647cf0264c"
+review: "machine-checked"
+questions:
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)(1)”?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“(The defendant/___) expected the financial gain t…”)?"
+  - id: defendant
+    type: choice
+    options: [ { id: o1, label: "The defendant" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+body:
+  - - "The defendant is charged with the special circumstance of murder for financial gain "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant intended to kill" ], end: ";" }
+      - n: "2"
+        text: [ "The killing was carried out for financial gain" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 only if robbery-murder also charged; see Bench Notes."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - choice: defendant
+            options:
+              - [ "The defendant" ]
+              - - field: "text.name_description_principal_if"
+                  hint: "insert name or description of principal if not defendant"
+          - " expected the financial gain to result from the death of "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: "."
+        and: "AND"
+        if: element_3
+people: { decedent: { label: "Decedent", uses: [ name ] } }

@@ -1,0 +1,34 @@
+{
+  "answers": {
+    "in_violation_penal_code": false,
+    "defendant": "o1",
+    "firearm_is_any_device": false,
+    "a_or_an": "o1",
+    "passenger_vehicle_motorcycle_motor": "o1",
+    "motor_vehicle_includes_passenger": false,
+    "firearm": [
+      "o1"
+    ],
+    "is_are": "o1",
+    "terms_firearm_motor_vehicle": false
+  },
+  "people": {
+    "decedent": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_description_principal_if": "example name description principal if",
+    "other_type_motor_vehicle": "example other type motor vehicle"
+  }
+}

@@ -1,0 +1,43 @@
+# CALCRIM No. 750. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "750"
+title: "Special Circumstances: Prior Murder Conviction (Pen. Code, § 190.2(a)(2))—Trial on Prior Murder (Pen. Code, § 190.1(a) & (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "8f1eca9693af44d84cc8c2a574584da85a0c1230e41ebc7117cc42e07464d323"
+review: "machine-checked"
+questions:
+  - id: first_second
+    type: choice
+    options: [ { id: o1, label: first }, { id: o2, label: second } ]
+    prompt: "Choose one"
+  - id: conviction_is_same_as
+    type: boolean
+    prompt: "Include “A conviction of ___ is the same as a conviction for (first/second) de…”?"
+  - id: in_deciding_whether_people
+    type: boolean
+    prompt: "Include “In deciding whether the People have proved this special circumstance,…”?"
+  - id: you_may_not_return
+    type: boolean
+    prompt: "Include “You may not return a finding that this special circumstance has or ha…”?"
+body:
+  - - "The defendant is charged with the special circumstance of having been convicted previously of murder. You must now decide if the People have proved that this special circumstance is true."
+  - - "To prove that this special circumstance is true, the People must prove that the defendant was convicted previously of murder in the "
+    - { choice: first_second, options: [ [ first ], [ second ] ] }
+    - " degree."
+  - - opt:
+        - "A conviction of "
+        - { field: "text.name_offense_from_other", hint: "insert name of offense from other state" }
+        - " is the same as a conviction for "
+        - { choice: first_second, options: [ [ first ], [ second ] ] }
+        - " degree murder."
+      if: conviction_is_same_as
+  - - opt:
+        - "In deciding whether the People have proved this special circumstance, consider only the evidence presented in this proceeding. Do not consider your verdict or any evidence from the earlier part of the trial."
+      if: in_deciding_whether_people
+  - - opt:
+        - "You may not return a finding that this special circumstance has or has not been proved unless all 12 of you agree on that finding."
+      if: you_may_not_return

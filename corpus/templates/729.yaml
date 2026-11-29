@@ -1,0 +1,72 @@
+# CALCRIM No. 729. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "729"
+title: "Special Circumstances: Murder Because of Race, Religion, or Nationality (Pen. Code, § 190.2(a)(16))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2017"
+  body_sha256: "08e1f4e8c8e6f60bd3d34f2528d915a90d794901466de4fc0e565f0050d53bf6"
+review: "machine-checked"
+questions:
+  - id: race
+    type: multi
+    options:
+      - { id: o1, label: race }
+      - { id: o2, label: color }
+      - { id: o3, label: religion }
+      - { id: o4, label: nationality }
+      - { id: o5, label: "country of origin" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)(16)”?"
+  - id: commit
+    type: multi
+    options:
+      - { id: o1, label: commit }
+      - { id: o2, label: "participate in" }
+      - { id: o3, label: "aid and abet" }
+    prompt: "Which apply? (one or more)"
+  - id: if_defendant_had_more
+    type: boolean
+    prompt: "Include “If the defendant had more than one reason to (commit[,]/participate i…”?"
+body:
+  - - "The defendant is charged with the special circumstance of murder committed because of the deceased’s "
+    - any: race
+      options:
+        - [ race, { sep: "," } ]
+        - [ color, { sep: "," } ]
+        - [ religion, { sep: "," } ]
+        - [ nationality, { sep: "," } ]
+        - [ { sep: or }, " country of origin" ]
+    - " "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")", "(", "16", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - - "To prove that this special circumstance is true, the People must prove that the defendant intended to kill because of the deceased person’s "
+    - any: race
+      options:
+        - [ race, { sep: "," } ]
+        - [ color, { sep: "," } ]
+        - [ religion, { sep: "," } ]
+        - [ nationality, { sep: "," } ]
+        - [ { sep: or }, " country of origin" ]
+    - "."
+  - - opt:
+        - "If the defendant had more than one reason to "
+        - any: commit
+          options: [ [ commit, { sep: "," } ], [ "participate in", { sep: "," } ], [ { sep: or }, " aid and abet" ] ]
+        - " the murder, the deceased person’s "
+        - any: race
+          options:
+            - [ race, { sep: "," } ]
+            - [ color, { sep: "," } ]
+            - [ religion, { sep: "," } ]
+            - [ nationality, { sep: "," } ]
+            - [ { sep: or }, " country of origin" ]
+        - " must have been a substantial factor motivating the defendant’s conduct. A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor, but it does not need to be the only factor that motivated the defendant."
+      if: if_defendant_had_more

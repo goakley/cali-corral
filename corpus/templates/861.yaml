@@ -1,0 +1,248 @@
+# CALCRIM No. 861. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "861"
+title: "Assault on Firefighter or Peace Officer With Stun Gun or Less Lethal Weapon (Pen. Code, §§ 240, 244.5(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009, April 2011, February 2012, February 2025"
+  body_sha256: c0fbbfb4803628064b83bcb6b5c4feaf1dc359c3509e75d4c2e415e92d07318a
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: stun_gun
+    type: multi
+    options: [ { id: o1, label: "stun gun" }, { id: o2, label: "less lethal weapon" } ]
+    prompt: "Which apply? (one or more)"
+  - id: firefighter_peace_officer
+    type: choice
+    options: [ { id: o1, label: firefighter }, { id: o2, label: "peace officer" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 244.5(c)”?"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: stun_gun_is_anything
+    type: boolean
+    prompt: "Include “A stun gun is anything, except a less lethal weapon, that is used or…”?"
+  - id: is_less_lethal_weapon
+    type: boolean
+    prompt: "Include “A ___ is a less lethal weapon.”?"
+  - id: is_less_lethal_ammunition
+    type: boolean
+    prompt: "Include “___ is less lethal ammunition.”?"
+  - id: less_lethal_weapon_is
+    type: boolean
+    prompt: "Include “A less lethal weapon is any device that is either designed to or that…”?"
+  - id: less_lethal_ammunition_is
+    type: boolean
+    prompt: "Include “Less lethal ammunition is any ammunition that is designed to be used…”?"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+  - id: voluntary_intoxication_is_not
+    type: boolean
+    prompt: "Include “Voluntary intoxication is not a defense to assault.”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of a ___ include ___.”?"
+  - id: fire_department_fire_protection
+    type: choice
+    options:
+      - { id: o1, label: "fire department" }
+      - { id: o2, label: "fire protection or firefighting agency" }
+    prompt: "Choose one"
+  - id: governmentally_operated_fire_department
+    type: choice
+    options:
+      - id: o1
+        label: "governmentally operated (fire department/fire protection or firefighting agency…"
+      - { id: o2, label: "federal fire department" }
+      - { id: o3, label: "federal fire protection or firefighting agency" }
+    prompt: "Choose one"
+  - id: firefighter_includes_anyone_who
+    type: boolean
+    prompt: "Include “A firefighter includes anyone who is an officer, employee, or member…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assault with a "
+    - { any: stun_gun, options: [ [ "stun gun" ], [ { sep: or }, " less lethal weapon" ] ] }
+    - " on a "
+    - { choice: firefighter_peace_officer, options: [ [ firefighter ], [ "peace officer" ] ] }
+    - " "
+    - opt: [ "in violation of Penal Code section 244.5", "(", c, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant did an act with a "
+          - { any: stun_gun, options: [ [ "stun gun" ], [ { sep: or }, " less lethal weapon" ] ] }
+          - " that by its nature would directly and probably result in the application of force to a person"
+        end: ";"
+      - { n: "2", text: [ "The defendant did that act willfully" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force with a "
+          - { any: stun_gun, options: [ [ "stun gun" ], [ { sep: or }, " less lethal weapon" ] ] }
+          - " to a person"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant acted, the person assaulted was lawfully performing "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties as a "
+          - { choice: firefighter_peace_officer, options: [ [ firefighter ], [ "peace officer" ] ] }
+        end: ";"
+      - n: "6"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, that the person assaulted was a "
+          - { choice: firefighter_peace_officer, options: [ [ firefighter ], [ "peace officer" ] ] }
+          - " who was performing "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 7 when instructing on self-defense or defense of another."
+        governs: [ element_7 ]
+      - n: "7"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_7
+  - - opt:
+        - "A "
+        - { em: "stun gun" }
+        - " is anything, except a less lethal weapon, that is used or intended to be used as either an offensive or defensive weapon and is capable of temporarily immobilizing someone by inflicting an electrical charge."
+      if: stun_gun_is_anything
+  - - opt: [ "A ", { field: "text.f2" }, " is a less lethal weapon." ]
+      if: is_less_lethal_weapon
+  - - opt: [ { field: "text.f3" }, " is less lethal ammunition." ]
+      if: is_less_lethal_ammunition
+  - - opt:
+        - "A "
+        - { em: "less lethal weapon" }
+        - " is any device that is either designed to or that has been converted to expel or propel less lethal ammunition by any action, mechanism, or process for the purpose of incapacitating, immobilizing, or stunning a human being through the infliction of any less than lethal impairment of physical condition, function, or senses, including physical pain or discomfort. It is not necessary that the weapon leave any lasting or permanent incapacitation, discomfort, pain, or other injury or disability in order to qualify as a "
+        - { em: "less lethal weapon" }
+        - "."
+      if: less_lethal_weapon_is
+  - - opt:
+        - { em: "Less lethal ammunition" }
+        - " is any ammunition that is designed to be used in any less lethal weapon or any other kind of weapon, including, but not limited to, firearms, pistols, revolvers, shotguns, rifles, and spring, compressed air, and compressed gas weapons. When used in a less lethal weapon or other weapon, "
+        - { em: "less lethal ammunition" }
+        - " is designed to immobilize or incapacitate or stun a human being by inflicting less than lethal impairment of physical condition, function, or senses, including physical pain or discomfort."
+      if: less_lethal_ammunition_is
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - "The People are not required to prove that the defendant actually intended to use force against someone when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted."
+  - - "No one needs to actually have been injured by the defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."
+  - - opt: [ "Voluntary intoxication is not a defense to assault." ]
+      if: voluntary_intoxication_is_not
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "The duties of a "
+        - { field: "text.title_officer", hint: "insert title of officer" }
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+  - - opt:
+        - "A "
+        - { em: firefighter }
+        - " includes anyone who is an officer, employee, or member of a "
+        - choice: governmentally_operated_fire_department
+          options:
+            - - "governmentally operated "
+              - choice: fire_department_fire_protection
+                options: [ [ "fire department" ], [ "fire protection or firefighting agency" ] ]
+                link: { q: governmentally_operated_fire_department, map: [ o1, o3 ] }
+              - " in this state"
+            - [ "federal fire department" ]
+            - [ "federal fire protection or firefighting agency" ]
+        - ", whether or not he or she is paid for his or her services."
+      if: firefighter_includes_anyone_who
+people: { officer: { label: "Officer", uses: [ agency ] } }

@@ -1,0 +1,193 @@
+# CALCRIM No. 841. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "841"
+title: "Simple Battery: Against Spouse, Cohabitant, or Fellow Parent (Pen. Code, § 243(e)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, February 2016, February 2025, February 2026"
+  body_sha256: b22184e945c83061f55c5bb08ba59ce3fd7dcb306591d27f5e041a9a1a24d2a1
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: the_or_a
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: a } ]
+    prompt: "Choose one"
+  - { id: former, type: boolean, prompt: "Include “former”?" }
+  - { id: defendant_former, type: boolean, prompt: "Include “defendant’s [former]”?" }
+  - id: spouse_cohabitant_fianc_person
+    type: choice
+    options:
+      - { id: o1, label: spouse }
+      - { id: o2, label: cohabitant }
+      - { id: o3, label: "fiancé" }
+      - id: o4
+        label: "person with whom the defendant currently has, or previously had, a dating relat…"
+      - { id: o5, label: "parent of the defendant’s child" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 243(e)(1)”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: husband_wife_domestic_partners
+    type: choice
+    options: [ { id: o1, label: "husband and wife" }, { id: o2, label: "domestic partners" } ]
+    prompt: "Choose one"
+  - id: term_cohabitants_means_two
+    type: boolean
+    prompt: "Include “The term cohabitants means two unrelated persons living together for…”?"
+  - id: person_may_cohabit_simultaneously
+    type: boolean
+    prompt: "Include “A person may cohabit simultaneously with two or more people at differ…”?"
+  - id: term_dating_relationship_means
+    type: boolean
+    prompt: "Include “The term dating relationship means frequent, intimate associations pr…”?"
+  - id: mother_father
+    type: choice
+    options: [ { id: o1, label: mother }, { id: o2, label: father } ]
+    prompt: "Choose one"
+  - id: person_is_considered_be
+    type: boolean
+    prompt: "Include “A person is considered to be the (mother/father) of another person’s…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with battery against "
+    - { choice: the_or_a, options: [ [ the ], [ a ] ] }
+    - " "
+    - { opt: [ "defendant’s ", { opt: [ former ], if: former } ], if: defendant_former }
+    - " "
+    - choice: spouse_cohabitant_fianc_person
+      options:
+        - [ spouse ]
+        - [ cohabitant ]
+        - [ "fiancé" ]
+        - [ "person with whom the defendant currently has, or previously had, a dating relationship" ]
+        - [ "parent of the defendant’s child" ]
+    - " "
+    - opt: [ "in violation of Penal Code section 243", "(", e, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " touched "
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+          - " in a harmful or offensive manner"
+        end: ";"
+      - n: "2"
+        text:
+          - { field: "complaining_witness.name", hint: "insert name of complaining witness" }
+          - " is "
+          - { choice: the_or_a, options: [ [ the ], [ a ] ] }
+          - " "
+          - { opt: [ "defendant’s ", { opt: [ former ], if: former } ], if: defendant_former }
+          - " "
+          - choice: spouse_cohabitant_fianc_person
+            options:
+              - [ spouse ]
+              - [ cohabitant ]
+              - [ "fiancé" ]
+              - [ "person with whom the defendant currently has, or previously had, a dating relationship" ]
+              - [ "parent of the defendant’s child" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on self-defense or defense of another."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The slightest touching can be enough to commit a battery if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt:
+        - "The term "
+        - { em: cohabitants }
+        - " means two unrelated persons living together for a substantial period of time, resulting in some permanency of the relationship. Factors that may determine whether people are cohabiting include, but are not limited to, "
+        - "("
+        - "1"
+        - ")"
+        - " sexual relations between the parties while sharing the same residence, "
+        - "("
+        - "2"
+        - ")"
+        - " sharing of income or expenses, "
+        - "("
+        - "3"
+        - ")"
+        - " joint use or ownership of property, "
+        - "("
+        - "4"
+        - ")"
+        - " the parties’ holding themselves out as "
+        - choice: husband_wife_domestic_partners
+          options: [ [ "husband and wife" ], [ "domestic partners" ] ]
+        - ", "
+        - "("
+        - "5"
+        - ")"
+        - " the continuity of the relationship, and "
+        - "("
+        - "6"
+        - ")"
+        - " the length of the relationship."
+      if: term_cohabitants_means_two
+  - - opt:
+        - "A person may cohabit simultaneously with two or more people at different locations, during the same time frame, if he or she maintains substantial ongoing relationships with each person and lives with each person for significant periods."
+      if: person_may_cohabit_simultaneously
+  - - opt:
+        - "The term "
+        - { em: "dating relationship" }
+        - " means frequent, intimate associations primarily characterized by the expectation of affection or sexual involvement independent of financial considerations."
+      if: term_dating_relationship_means
+  - - opt:
+        - "A person is considered to be the "
+        - { choice: mother_father, options: [ [ mother ], [ father ] ] }
+        - " of another person’s child if the alleged male parent is presumed under the law to be the natural father. "
+        - { field: "presumed_father.name", hint: "insert name of presumed father" }
+        - " is presumed under law to be the natural father of "
+        - { field: "child.name", hint: "insert name of child" }
+        - "."
+      if: person_is_considered_be
+people:
+  complaining_witness: { label: "Complaining witness", uses: [ name ] }
+  presumed_father: { label: "Presumed father", uses: [ name ] }
+  child: { label: "Child", uses: [ name ] }

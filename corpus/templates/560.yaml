@@ -111,9 +111,7 @@ body:
         end: ";"
       - n: "4"
         text:
-          - { field: "text.f7" }
-          - "’s "
-          - { note: "insert name of decedent" }
+          - { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" }
           - " death was the natural and probable consequence of the defendant’s provocative act"
         end: "."
         and: "AND"
@@ -133,9 +131,7 @@ body:
           - "Whose natural and probable consequences are dangerous to human life, because there is a high probability that the act will provoke a deadly response"
         end: "."
   - - "In order to prove that "
-    - { field: "text.f9" }
-    - "’s "
-    - { note: "insert name of decedent" }
+    - { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" }
     - " death was the "
     - { em: "natural and probable consequence" }
     - " of the defendant’s provocative act, the People must prove that:"
@@ -147,16 +143,12 @@ body:
       - n: "2"
         text:
           - "The defendant’s act was a direct and substantial factor in causing "
-          - { field: "text.f10" }
-          - "’s "
-          - { note: "insert name of decedent" }
+          - { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" }
           - " death"
         end: ";"
       - n: "3"
         text:
-          - { field: "text.f11" }
-          - "’s "
-          - { note: "insert name of decedent" }
+          - { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" }
           - " death would not have happened if the defendant had not committed the provocative act"
         end: "."
         and: "AND"

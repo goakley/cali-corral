@@ -1,0 +1,142 @@
+# CALCRIM No. 823. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "823"
+title: "Child Abuse (Misdemeanor) (Pen. Code, § 273a(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, August 2009, October 2010, February 2013"
+  body_sha256: a8bf5e9efeefd3a54969bd99e8a91326874deed9b27287d985261a3dfef89e8f
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Each alternative for element 1 is printed with “;” although element 1 can end the list (when the optional elements 2 and 2/3 are not given). Rule 3 ends the last element with “.”."
+    evidence: "calcrim-2026, CALCRIM 823"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 273a(b)”?"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—inflicted pain" }
+      - { id: o2, label: "1B—caused or permitted to suffer pain" }
+      - { id: o3, label: "1C—while having custody, caused or permitted to suffer injury" }
+      - { id: o4, label: "1D—while having custody, caused or permitted to be placed in danger" }
+    prompt: "Which alternative for element 1?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“The defendant was criminally negligent when (he/s…”)?"
+  - id: suffer
+    type: multi
+    options:
+      - { id: o1, label: suffer }
+      - { id: o2, label: "be injured" }
+      - { id: o3, label: "be endangered" }
+    prompt: "Which apply? (one or more)"
+  - id: element_2_2
+    type: boolean
+    prompt: "Include element (2/3) (“The defendant did not act while reasonably discip…”)?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: unjustifiable_physical_pain_mental
+    type: boolean
+    prompt: "Include “Unjustifiable physical pain or mental suffering is pain or suffering…”?"
+  - id: criminal_negligence_involves_more
+    type: boolean
+    prompt: "Give the paragraph beginning “Criminal negligence involves more than ordinary carelessnes…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with child abuse "
+    - opt: [ "in violation of Penal Code section 273a", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—inflicted pain"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully inflicted unjustifiable physical pain or mental suffering on a child"
+                  - { erratum: e1 }
+                end: ";"
+          - note: "Alternative 1B—caused or permitted to suffer pain"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully caused or permitted a child to suffer unjustifiable physical pain or mental suffering"
+                  - { erratum: e1 }
+                end: ";"
+          - note: "Alternative 1C—while having custody, caused or permitted to suffer injury"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant, while having care or custody of a child, willfully caused or permitted the child’s person or health to be injured"
+                  - { erratum: e1 }
+                end: ";"
+          - note: "Alternative 1D—while having custody, caused or permitted to be placed in danger"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant, while having care or custody of a child, willfully caused or permitted the child to be placed in a situation where the child’s person or health was endangered"
+                  - { erratum: e1 }
+                end: ";"
+      - { note: "Give element 2 when giving alternative 1B, 1C, or 1D.", governs: [ element_2 ] }
+      - n: "2"
+        text:
+          - "The defendant was criminally negligent when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " caused or permitted the child to "
+          - any: suffer
+            options:
+              - [ suffer, { sep: "," } ]
+              - [ { sep: or }, " be injured", { sep: "," } ]
+              - [ { sep: or }, " be endangered" ]
+        end: "(;/.)"
+        and: "[AND]"
+        if: element_2
+        andOutside: true
+      - note: "Give element 2/3 when instructing on parental right to discipline."
+        governs: [ element_2_2 ]
+      - n: "(2/3)"
+        text: [ "The defendant did not act while reasonably disciplining a child" ]
+        end: "."
+        and: "AND"
+        if: element_2_2
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - [ "A ", { em: child }, " is any person under the age of 18 years." ]
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - { em: "Unjustifiable" }
+        - " physical pain or mental suffering is pain or suffering that is not reasonably necessary or is excessive under the circumstances."
+      if: unjustifiable_physical_pain_mental
+  - opt:
+      - - { em: "Criminal negligence" }
+        - " involves more than ordinary carelessness, inattention, or mistake in judgment. A person acts with criminal negligence when:"
+      - elements:
+          - n: "1"
+            text:
+              - "He or she acts in a reckless way that is a gross departure from the way an ordinarily careful person would act in the same situation"
+            end: ";"
+          - n: "2"
+            text:
+              - "The person’s acts amount to disregard for human life or indifference to the consequences of his or her acts"
+            end: ";"
+          - n: "3"
+            text:
+              - "A reasonable person would have known that acting in that way would naturally and probably result in harm to others"
+            end: "."
+            and: "AND"
+    if: criminal_negligence_involves_more

@@ -1,0 +1,136 @@
+# CALCRIM No. 604. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "604"
+title: "Attempted Voluntary Manslaughter: Imperfect Self-Defense—Lesser Included Offense (Pen. Code, §§ 21a, 192, 664)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009, October 2010, February 2012, February 2013, September 2020, September 2023, October 2025"
+  body_sha256: "05a78b6d354e8a6bdcc84343b8e97421bc16bec20cc87d797a4ab4df02db137e"
+review: "machine-checked"
+questions:
+  - id: self_defense
+    type: multi
+    options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
+    prompt: "Which apply? (one or more)"
+  - id: he_she
+    type: multi
+    options:
+      - { id: o1, label: "he/she" }
+      - { id: o2, label: "someone else" }
+      - { id: o3, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: imperfect_self_defense_does
+    type: boolean
+    prompt: "Include “Imperfect self-defense does not apply when the defendant, through (hi…”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: himself_herself
+    type: multi
+    options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: others, type: boolean, prompt: "Include “or others”?" }
+  - id: if_you_find_that
+    type: boolean
+    prompt: "Include “If you find that ___ threatened or harmed the defendant [or others] i…”?"
+  - id: if_you_find_that_2
+    type: boolean
+    prompt: "Include “If you find that the defendant knew that ___ had threatened or harmed…”?"
+  - id: if_you_find_that_3
+    type: boolean
+    prompt: "Include “If you find that the defendant received a threat from someone else th…”?"
+body:
+  - - "An attempted killing that would otherwise be attempted murder is reduced to attempted voluntary manslaughter if the defendant attempted to kill a person because "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted in imperfect "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - "."
+  - - "If you conclude the defendant acted in complete "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - ", "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " action was lawful and you must find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " not guilty of any crime. The difference between complete "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - " and imperfect "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - " depends on whether the defendant’s belief in the need to use deadly force was reasonable."
+  - - "The defendant acted in imperfect "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - " if:"
+  - elements:
+      - n: "1"
+        text: [ "The defendant took at least one direct but ineffective step toward killing a person" ]
+        end: "."
+      - n: "2"
+        text:
+          - "The defendant intended to kill when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " acted"
+        end: "."
+      - n: "3"
+        text:
+          - "The defendant believed that "
+          - any: he_she
+            options:
+              - [ { pronoun: defendant, forms: [ he, she ], bare: true } ]
+              - [ { sep: or }, " someone else" ]
+              - [ { field: "third_party.name", hint: "insert name of third party" } ]
+          - " "
+          - { agree: defendant, sg: was, pl: were, onlyIf: "!he_she~o2 & !he_she~o3" }
+          - " in imminent danger of being killed or suffering great bodily injury"
+        end: "."
+      - n: "4"
+        text:
+          - "The defendant believed that the immediate use of deadly force was necessary to defend against the danger"
+        end: "."
+        and: "AND"
+      - n: "5"
+        text: [ "At least one of the defendant’s beliefs was unreasonable" ]
+        end: "."
+        and: "BUT"
+    plain: true
+  - - opt:
+        - "Imperfect self-defense does not apply when the defendant, through "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " own wrongful conduct, has created circumstances that justify "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " adversary’s use of force."
+      if: imperfect_self_defense_does
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - "Belief in future harm is not sufficient, no matter how great or how likely the harm is believed to be. The defendant must have actually believed there was imminent danger of death or great bodily injury to "
+    - any: himself_herself
+      options:
+        - [ { pronoun: defendant, forms: [ himself, herself ], bare: true } ]
+        - [ { sep: or }, " someone else" ]
+    - "."
+  - - "In evaluating the defendant’s beliefs, consider all the circumstances as they were known and appeared to the defendant."
+  - - opt:
+        - "If you find that "
+        - { field: "victim.name", hint: "insert name or description of alleged victim" }
+        - " threatened or harmed the defendant "
+        - { opt: [ "or others" ], if: others }
+        - " in the past, you may consider that information in evaluating the defendant’s beliefs."
+      if: if_you_find_that
+  - - opt:
+        - "If you find that the defendant knew that "
+        - { field: "victim.name", hint: "insert name or description of alleged victim" }
+        - " had threatened or harmed others in the past, you may consider that information in evaluating the defendant’s beliefs."
+      if: if_you_find_that_2
+  - - opt:
+        - "If you find that the defendant received a threat from someone else that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably associated with "
+        - { field: "victim.name", hint: "insert name or description of alleged victim" }
+        - ", you may consider that threat in evaluating the defendant’s beliefs."
+      if: if_you_find_that_3
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant was not acting in imperfect self-defense. If the People have not met this burden, you must find the defendant not guilty of attempted murder."
+people:
+  third_party: { label: "Third party", uses: [ name ] }
+  victim: { label: "Victim", uses: [ name ] }

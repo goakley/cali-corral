@@ -1,0 +1,32 @@
+{
+  "answers": {
+    "prevent_arrest": [
+      "o1",
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "element_1": true,
+    "element_2": true,
+    "appear_be": true,
+    "in_order_for_killing": true,
+    "instruction_2670_explains_when": true,
+    "killing_is_committed_while": true,
+    "confinement_placement": "o2",
+    "county_jail_prison_california": "o5",
+    "person_is_in_lawful": true,
+    "lawful_custody_includes_confinement": true,
+    "prisoner_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_description_other_detention": "example name description other detention"
+  }
+}

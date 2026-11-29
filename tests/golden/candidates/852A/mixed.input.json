@@ -1,0 +1,57 @@
+{
+  "answers": {
+    "may_have": true,
+    "specifically": false,
+    "adult_fully_emancipated_minor": "o1",
+    "spouse": [
+      "o2",
+      "o4",
+      "o6"
+    ],
+    "domestic_violence_means_abuse": true,
+    "spouse_2": [
+      "o2",
+      "o4",
+      "o6",
+      "o8",
+      "o10",
+      "o12",
+      "o14",
+      "o16",
+      "o18",
+      "o20"
+    ],
+    "domestic_violence_means_abuse_2": true,
+    "or": false,
+    "committing_sexual_assault": true,
+    "choice": false,
+    "or_2": true,
+    "engaging_in": false,
+    "fully_emancipated_minor_is": true,
+    "term_cohabitant_means_person": false,
+    "term_cohabitant_means_person_2": true,
+    "did_commit": false,
+    "each": "o1",
+    "charge": [
+      "o2"
+    ],
+    "except_for_limited_purpose": true,
+    "do_not_consider_this": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "behavior_that_was_could": "example behavior that was could",
+    "charged_offense_s_involving": "example charged offense s involving",
+    "other_domestic_violence_alleged": "example other domestic violence alleged",
+    "other_permitted_purpose_e": "example other permitted purpose e",
+    "relationship_consanguinity_affinity_within": "example relationship consanguinity affinity within"
+  }
+}

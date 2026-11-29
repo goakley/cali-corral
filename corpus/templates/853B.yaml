@@ -1,0 +1,57 @@
+# CALCRIM No. 853B. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "853B"
+title: "Evidence of Charged Abuse of Elder or Dependent Person"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2017; Revised February 2026"
+  body_sha256: "195c861073268114f7e801f64bcc2be791b829e718d0dce3b82d2449f8305555"
+review: "machine-checked"
+questions:
+  - id: elders
+    type: multi
+    options: [ { id: o1, label: elders }, { id: o2, label: "dependent persons" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: did_commit, type: boolean, prompt: "Include “and did commit”?" }
+  - id: elder
+    type: multi
+    options: [ { id: o1, label: elder }, { id: o2, label: "dependent person" } ]
+    prompt: "Which apply? (one or more)"
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: charge
+    type: multi
+    options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
+    prompt: "Which apply? (one or more)"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+body:
+  - - "The People have charged the defendant with the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " of "
+    - { field: "text.description_offense_s", hint: "insert description of offense[s]" }
+    - " in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - field: "text.count_s_elder_dependent"
+      hint: "insert count[s] of elder or dependent person abuse charged in this case"
+    - "."
+  - - "If the People have proved beyond a reasonable doubt that the defendant committed one or more of these crimes, you may, but are not required to, conclude from that evidence that the defendant was disposed or inclined to commit abuse of "
+    - { any: elders, options: [ [ elders ], [ { sep: or }, " dependent persons" ] ] }
+    - ", and based on that decision, also conclude that the defendant was likely to commit "
+    - { opt: [ "and did commit" ], if: did_commit }
+    - " the other "
+    - { any: elder, options: [ [ elder ], [ { sep: or }, " dependent person" ] ] }
+    - " abuse offense"
+    - { opt: [ s ], if: offense_plural }
+    - " charged in this case."
+  - - "If you find that the defendant committed one or more of these crimes, that conclusion is only one factor to consider along with all the other evidence. It is not sufficient by itself to prove that the defendant is guilty of another crime. The People must still prove "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " "
+    - { any: charge, options: [ [ charge ], [ { sep: and }, " allegation" ] ] }
+    - " beyond a reasonable doubt."

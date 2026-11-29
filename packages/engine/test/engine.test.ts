@@ -796,3 +796,58 @@ describe("prefixed nested lists", () => {
     expect(jury(t, {})).toBe("B1. Fleeing;\n\nAND\n\nB2. Dangerous.");
   });
 });
+
+describe("possessive blanks", () => {
+  it("prints ______’s <hint> in source and the name plus ’s in jury text", () => {
+    const t = tpl(
+      [
+        [
+          "",
+          { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" },
+          " death",
+        ],
+      ],
+      [],
+      { decedent: { label: "Decedent", uses: ["name"] } },
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["______’s <insert name of decedent> death"]);
+    expect(jury(t, { people: { decedent: { name: "Pat Doe" } } })).toBe("Pat Doe’s death");
+  });
+});
+
+describe("paragraphs that start with a list label", () => {
+  it("keeps '(a)' lowercase and capitalizes the first word after it", () => {
+    const t = tpl([["(a) ", { opt: "the", if: "x" }, " circumstances of the crime"]], [bool("x")]);
+    expect(jury(t, { answers: { x: true } })).toBe("(a) The circumstances of the crime");
+    expect(jury(t, { answers: { x: false } })).toBe("(a) Circumstances of the crime");
+  });
+});
+
+describe("one bracket around several optional elements", () => {
+  it("prints [ on the first and ] on the last, and numbers on from the list", () => {
+    const t = tpl(
+      [
+        {
+          plain: true,
+          elements: [
+            { n: "1", text: "First.", end: "" },
+            { note: "Give the following if …" },
+            { n: "2", text: "Second.", end: "", if: "s", span: "start" },
+            { n: "3", text: "Third.", end: "", if: "s", span: "end" },
+          ],
+        },
+      ],
+      [bool("s")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. First.",
+      "<Give the following if …>",
+      "[2. Second.",
+      "3. Third.]",
+    ]);
+    expect(jury(t, { answers: { s: true } })).toBe("1. First.\n\n2. Second.\n\n3. Third.");
+    expect(jury(t, { answers: { s: false } })).toBe("1. First.");
+  });
+});

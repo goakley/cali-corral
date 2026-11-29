@@ -1,0 +1,56 @@
+{
+  "answers": {
+    "in_count": true,
+    "the_or_a": "o2",
+    "former": true,
+    "defendant_former": true,
+    "spouse_cohabitant_fianc_person": "o5",
+    "in_violation_penal_code": true,
+    "unlawfully": true,
+    "element_3": true,
+    "in_self_defense": [
+      "o1",
+      "o2"
+    ],
+    "someone_else": true,
+    "by_causing_object": [
+      "o1",
+      "o2"
+    ],
+    "touching_can_be_done": true,
+    "husband_wife_domestic_partners": "o2",
+    "term_cohabitants_means_two": true,
+    "person_may_cohabit_simultaneously": true,
+    "term_dating_relationship_means": true,
+    "mother_father": "o2",
+    "person_is_considered_be": true
+  },
+  "people": {
+    "child": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "complaining_witness": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    },
+    "defendant": {
+      "name": "Riley Placeholder",
+      "title": "highway patrol officer",
+      "agency": "the Department of Fish and Wildlife",
+      "pronouns": "they"
+    },
+    "presumed_father": {
+      "name": "Casey Testcase",
+      "title": "game warden",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

@@ -1,0 +1,83 @@
+# CALCRIM No. 701. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "701"
+title: "Special Circumstances: Intent Requirement for Accomplice Before June 6, 1990"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: da2c4ed984287003882a2102e0447cecadab052a6ac4c14768a9094dd78da4e3
+review: "machine-checked"
+questions:
+  - id: the_or_a
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: a } ]
+    prompt: "Choose one"
+  - id: this_these
+    type: choice
+    options: [ { id: o1, label: this }, { id: o2, label: these } ]
+    prompt: "Choose one"
+  - id: aider_abettor
+    type: multi
+    options:
+      - { id: o1, label: "an aider and abettor" }
+      - { id: o2, label: "a member of a conspiracy" }
+    prompt: "Which apply? (one or more)"
+  - id: if_you_decide_that
+    type: boolean
+    prompt: "Include “If you decide that the defendant is guilty of first degree murder, bu…”?"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the actual killer acted with the…”?"
+  - { id: for_that_defendant, type: boolean, prompt: "Include “for that defendant”?" }
+  - id: circumstance_plural
+    type: boolean
+    prompt: "Include the “s” in “circumstance[s]”?"
+body:
+  - - "If you decide that "
+    - { choice: the_or_a, options: [ [ the ], [ a ] ] }
+    - " defendant is guilty of first degree murder but was not the actual killer, then, when you consider the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " "
+    - field: "text.special_circumstance_s_without"
+      hint: "insert special circumstance[s] without intent requirement for actual killer"
+    - ", you must also decide whether the defendant acted with the intent to kill."
+  - - "In order to prove "
+    - { choice: this_these, options: [ [ this ], [ these ] ] }
+    - " special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " for a defendant who is not the actual killer but who is guilty of first degree murder as "
+    - any: aider_abettor
+      options: [ [ "an aider and abettor" ], [ { sep: or }, " a member of a conspiracy" ] ]
+    - ", the People must prove that the defendant acted with the intent to kill."
+  - - opt:
+        - "The People do not have to prove that the actual killer acted with the intent to kill in order for "
+        - { choice: this_these, options: [ [ this ], [ these ] ] }
+        - " special circumstance"
+        - { opt: [ s ], if: circumstance_plural }
+        - " to be true. "
+        - opt:
+            - "If you decide that the defendant is guilty of first degree murder, but you cannot agree whether the defendant was the actual killer, then, in order to find "
+            - { choice: this_these, options: [ [ this ], [ these ] ] }
+            - " special circumstance"
+            - { opt: [ s ], if: circumstance_plural }
+            - " true, you must find that the defendant acted with the intent to kill."
+          if: if_you_decide_that
+      if: people_do_not_have
+  - - "If the defendant was not the actual killer, then the People have the burden of proving beyond a reasonable doubt that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted with the intent to kill for the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " "
+    - field: "text.special_circumstance_s_without"
+      hint: "insert special circumstance[s] without intent requirement for actual killer"
+    - " to be true. If the People have not met this burden, you must find "
+    - { choice: this_these, options: [ [ this ], [ these ] ] }
+    - " special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " "
+    - { when: [ "!circumstance_plural", circumstance_plural ], options: [ has, have ] }
+    - " not been proved true "
+    - { opt: [ "for that defendant" ], if: for_that_defendant }
+    - "."

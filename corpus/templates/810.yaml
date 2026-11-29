@@ -1,0 +1,79 @@
+# CALCRIM No. 810. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "810"
+title: "Torture (Pen. Code, § 206)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2020, October 2025"
+  body_sha256: "0cb8d8d78d2b856030e6b22308530c3f35a40480cb99a1d8099f0a23ee299323"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 206”?"
+  - id: it_is_not_required
+    type: boolean
+    prompt: "Include “It is not required that a victim actually suffer pain.”?"
+  - id: someone_acts_for_purpose
+    type: boolean
+    prompt: "Include “Someone acts for the purpose of extortion if he or she intends to (1)…”?"
+  - id: someone_acts_for_purpose_2
+    type: boolean
+    prompt: "Include “Someone acts for the purpose of extortion if he or she (1) intends to…”?"
+  - id: someone_acts_with_sadistic
+    type: boolean
+    prompt: "Include “Someone acts with a sadistic purpose if he or she intends to inflict…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with torture "
+    - { opt: [ "in violation of Penal Code section 206" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant inflicted great bodily injury on someone else" ], end: ";" }
+      - n: "2"
+        text:
+          - "When inflicting the injury, the defendant intended to cause cruel or extreme pain and suffering for the purpose of revenge, extortion, persuasion, or for any sadistic purpose"
+        end: "."
+        and: "AND"
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - opt: [ "It is not required that a victim actually suffer pain." ]
+      if: it_is_not_required
+  - - opt:
+        - "Someone acts for the purpose of "
+        - { em: extortion }
+        - " if he or she intends to "
+        - "("
+        - "1"
+        - ")"
+        - " obtain a person’s property with the person’s consent and "
+        - "("
+        - "2"
+        - ")"
+        - " obtain the person’s consent through the use of force or fear."
+      if: someone_acts_for_purpose
+  - - opt:
+        - "Someone acts for the purpose of "
+        - { em: extortion }
+        - " if he or she "
+        - "("
+        - "1"
+        - ")"
+        - " intends to get a public official to do an official act and "
+        - "("
+        - "2"
+        - ")"
+        - " uses force or fear to make the official do the act. An "
+        - { em: "official act" }
+        - " is an act that an officer does in his or her official capacity using the authority of his or her public office."
+      if: someone_acts_for_purpose_2
+  - - opt:
+        - "Someone acts with a "
+        - { em: "sadistic purpose" }
+        - " if he or she intends to inflict pain on someone else in order to experience pleasure himself or herself."
+      if: someone_acts_with_sadistic

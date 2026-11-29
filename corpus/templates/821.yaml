@@ -1,0 +1,179 @@
+# CALCRIM No. 821. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "821"
+title: "Child Abuse Under Circumstances or Conditions Likely to Produce Great Bodily Harm or Death (Pen. Code, § 273a(a))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, April 2010, October 2010, February 2013, October 2026"
+  body_sha256: "87f4e38f2ffedb2e508e70732cf27eb3b07dddedb0d43a653e521c8839bfc81b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: great_bodily_harm
+    type: multi
+    options: [ { id: o1, label: "great bodily harm" }, { id: o2, label: death } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 273a(a)”?"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "A—inflicted pain" }
+      - { id: o2, label: "B—caused or permitted to suffer pain" }
+      - { id: o3, label: "C—while having custody, caused or permitted to suffer injury" }
+      - { id: o4, label: "D—while having custody, caused or permitted to be placed in danger" }
+    prompt: "Which alternative for element 1?"
+  - id: suffer
+    type: multi
+    options:
+      - { id: o1, label: suffer }
+      - { id: o2, label: "be injured" }
+      - { id: o3, label: "be endangered" }
+    prompt: "Which apply? (one or more)"
+  - id: inflicted_pain_suffering
+    type: multi
+    options:
+      - { id: o1, label: "inflicted pain or suffering on the child" }
+      - id: o2
+        label: "caused or permitted the child to (suffer/[or] be injured/[or] be endangered)"
+    prompt: "Which apply? (one or more)"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant was criminally negligent when (he/s…”)?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The defendant did not act while reasonably discip…”)?"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: great_bodily_harm_death
+    type: choice
+    options: [ { id: o1, label: "great bodily harm" }, { id: o2, label: "[or] death" } ]
+    prompt: "Choose one"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: unjustifiable_physical_pain_mental
+    type: boolean
+    prompt: "Include “Unjustifiable physical pain or mental suffering is pain or suffering…”?"
+  - id: criminal_negligence_involves_more
+    type: boolean
+    prompt: "Give the paragraph beginning “Criminal negligence involves more than ordinary carelessnes…”?"
+  - id: child_does_not_need
+    type: boolean
+    prompt: "Include “A child does not need to actually suffer great bodily harm. But if a…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with child abuse likely to produce "
+    - { any: great_bodily_harm, options: [ [ "great bodily harm" ], [ { sep: or }, " death" ] ] }
+    - " "
+    - opt: [ "in violation of Penal Code section 273a", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative A—inflicted pain"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully inflicted unjustifiable physical pain or mental suffering on a child"
+                end: ";"
+          - note: "Alternative B—caused or permitted to suffer pain"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully caused or permitted a child to suffer unjustifiable physical pain or mental suffering"
+                end: ";"
+          - note: "Alternative C—while having custody, caused or permitted to suffer injury"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant, while having care or custody of a child, willfully caused or permitted the child’s person or health to be injured"
+                end: ";"
+          - note: "Alternative D—while having custody, caused or permitted to be placed in danger"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant, while having care or custody of a child, willfully caused or permitted the child to be placed in a situation where the child’s person or health was endangered"
+                end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - any: inflicted_pain_suffering
+            options:
+              - [ "inflicted pain or suffering on the child" ]
+              - - { sep: or }
+                - " caused or permitted the child to "
+                - any: suffer
+                  options: [ [ suffer ], [ { sep: or }, " be injured" ], [ { sep: or }, " be endangered" ] ]
+          - " under circumstances or conditions likely to produce "
+          - { any: great_bodily_harm, options: [ [ "great bodily harm" ], [ { sep: or }, " death" ] ] }
+        end: "(;/.)"
+        and: "[AND]"
+      - { note: "Give element 3 when giving alternatives 1B, 1C or 1D", governs: [ element_3 ] }
+      - n: "3"
+        text:
+          - "The defendant was criminally negligent when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " caused or permitted the child to "
+          - any: suffer
+            options: [ [ suffer ], [ { sep: or }, " be injured" ], [ { sep: or }, " be endangered" ] ]
+        end: "(;/.)"
+        and: "[AND]"
+        if: element_3
+        andOutside: true
+      - note: "Give element 4 when instructing on parental right to discipline"
+        governs: [ element_4 ]
+      - n: "4"
+        text: [ "The defendant did not act while reasonably disciplining a child" ]
+        end: "."
+        and: "AND"
+        if: element_4
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The phrase "
+    - { em: "likely to produce" }
+    - " "
+    - choice: great_bodily_harm_death
+      options: [ [ { em: "great bodily harm" } ], [ { opt: [ { em: or } ], if: or }, " ", { em: death } ] ]
+    - " means the probability of "
+    - { any: great_bodily_harm, options: [ [ "great bodily harm" ], [ { sep: or }, " death" ] ] }
+    - " is high."
+  - - { em: "Great bodily harm" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - [ "A ", { em: child }, " is any person under the age of 18 years." ]
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - { em: "Unjustifiable" }
+        - " physical pain or mental suffering is pain or suffering that is not reasonably necessary or is excessive under the circumstances."
+      if: unjustifiable_physical_pain_mental
+  - opt:
+      - - { em: "Criminal negligence" }
+        - " involves more than ordinary carelessness, inattention, or mistake in judgment. A person acts with "
+        - { em: "criminal negligence" }
+        - " when:"
+      - elements:
+          - n: "1"
+            text:
+              - "He or she acts in a reckless way that is a gross departure from the way an ordinarily careful person would act in the same situation"
+            end: ";"
+          - n: "2"
+            text:
+              - "The person’s acts amount to disregard for human life or indifference to the consequences of his or her acts"
+            end: ";"
+          - n: "3"
+            text:
+              - "A reasonable person would have known that acting in that way would naturally and probably result in harm to others"
+            end: "."
+            and: "AND"
+    if: criminal_negligence_involves_more
+  - - opt:
+        - "A child does not need to actually suffer great bodily harm. But if a child does suffer great bodily harm, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed the offense."
+      if: child_does_not_need

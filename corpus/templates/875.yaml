@@ -1,0 +1,313 @@
+# CALCRIM No. 875. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "875"
+title: "Assault With Deadly Weapon or Force Likely to Produce Great Bodily Injury (Pen. Code, §§ 240, 245(a)(1)–(4), (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, August 2009, October 2010, February 2012, February 2013, August 2013, September 2019, September 2020, March 2022, February 2025, October 2025"
+  body_sha256: "4ef6bc7e00ab40b247b81f4ca1e10f8492ca220449d65eaacb11e97599bff369"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: force_likely_produce_great
+    type: choice
+    options:
+      - { id: o1, label: "force likely to produce great bodily injury" }
+      - { id: o2, label: "a deadly weapon other than a firearm" }
+      - { id: o3, label: "a firearm" }
+      - { id: o4, label: "a semiautomatic firearm" }
+      - { id: o5, label: "a machine gun" }
+      - { id: o6, label: "an assault weapon" }
+      - { id: o7, label: "a .50 BMG rifle" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 245”?"
+  - id: deadly_weapon_other_than
+    type: choice
+    options:
+      - { id: o1, label: "a deadly weapon other than a firearm" }
+      - { id: o2, label: "a firearm" }
+      - { id: o3, label: "a semiautomatic firearm" }
+      - { id: o4, label: "a machine gun" }
+      - { id: o5, label: "an assault weapon" }
+      - { id: o6, label: "a .50 BMG rifle" }
+    prompt: "Choose one"
+  - id: element_1_alternative
+    type: choice
+    options: [ { id: o1, label: "1A—force with weapon" }, { id: o2, label: "1B—force without weapon" } ]
+    prompt: "Which alternative for element 1?"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+  - id: voluntary_intoxication_is_not
+    type: boolean
+    prompt: "Include “Voluntary intoxication is not a defense to assault.”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: that_is_inherently_deadly
+    type: boolean
+    prompt: "Include “that is inherently deadly or one”?"
+  - id: deadly_weapon_other_than_2
+    type: boolean
+    prompt: "Include “A deadly weapon other than a firearm is any object, instrument, or we…”?"
+  - id: object_is_inherently_deadly
+    type: boolean
+    prompt: "Include “An object is inherently deadly if it is deadly or dangerous in the or…”?"
+  - id: in_deciding_whether_object
+    type: boolean
+    prompt: "Include “In deciding whether an object is a deadly weapon, consider all the su…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: semiautomatic_pistol_extracts_fired
+    type: boolean
+    prompt: "Include “A semiautomatic pistol extracts a fired cartridge and chambers a fres…”?"
+  - id: shoots
+    type: multi
+    options:
+      - { id: o1, label: shoots }
+      - { id: o2, label: "is designed to shoot" }
+      - { id: o3, label: "can readily be restored to shoot" }
+    prompt: "Which apply? (one or more)"
+  - id: machine_gun_is_any
+    type: boolean
+    prompt: "Include “A machine gun is any weapon that (shoots/is designed to shoot/[or] ca…”?"
+  - id: assault_weapon_includes
+    type: boolean
+    prompt: "Include “An assault weapon includes ___.”?"
+  - id: that_is_not_assault
+    type: boolean
+    prompt: "Include “and that is not an assault weapon or a machine gun”?"
+  - id: q_50_bmg_rifle_is
+    type: boolean
+    prompt: "Give the paragraph beginning “A .50 BMG rifle is a center fire rifle that can fire a .50…”?"
+  - id: great_bodily_injury
+    type: multi
+    options:
+      - { id: o1, label: "great bodily injury" }
+      - { id: o2, label: "deadly weapon other than a firearm" }
+      - { id: o3, label: firearm }
+      - { id: o4, label: "machine gun" }
+      - { id: o5, label: "assault weapon" }
+      - { id: o6, label: ".50 BMG rifle" }
+    prompt: "Which apply? (one or more)"
+  - id: term_s_great_bodily
+    type: boolean
+    prompt: "Include “The term[s] (great bodily injury[,]/deadly weapon other than a firear…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assault with "
+    - choice: force_likely_produce_great
+      options:
+        - [ "force likely to produce great bodily injury" ]
+        - [ "a deadly weapon other than a firearm" ]
+        - [ "a firearm" ]
+        - [ "a semiautomatic firearm" ]
+        - [ "a machine gun" ]
+        - [ "an assault weapon" ]
+        - [ "a .50 BMG rifle" ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 245" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—force with weapon"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant did an act with "
+                  - choice: deadly_weapon_other_than
+                    options:
+                      - [ "a deadly weapon other than a firearm" ]
+                      - [ "a firearm" ]
+                      - [ "a semiautomatic firearm" ]
+                      - [ "a machine gun" ]
+                      - [ "an assault weapon" ]
+                      - [ "a .50 BMG rifle" ]
+                    link: { q: force_likely_produce_great, map: [ o2, o3, o4, o5, o6, o7 ] }
+                  - " that by its nature would directly and probably result in the application of force to a person"
+                end: ";"
+          - note: "Alternative 1B—force without weapon"
+            elements:
+              - n: "1A"
+                text:
+                  - "The defendant did an act that by its nature would directly and probably result in the application of force to a person, and"
+                end: ""
+              - { n: "1B", text: [ "The force used was likely to produce great bodily injury" ], end: ";" }
+      - { n: "2", text: [ "The defendant did that act willfully" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force "
+          - choice: force_likely_produce_great
+            options:
+              - [ "likely to produce great bodily injury" ]
+              - [ "with a deadly weapon other than a firearm" ]
+              - [ "with a firearm" ]
+              - [ "with a semiautomatic firearm" ]
+              - [ "with a machine gun" ]
+              - [ "with an assault weapon" ]
+              - [ "with a .50 BMG rifle" ]
+          - " to a person"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 when instructing on self-defense or defense of another"
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_5
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - "The People are not required to prove that the defendant actually intended to use force against someone when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted."
+  - - "No one needs to actually have been injured by defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."
+  - - opt: [ "Voluntary intoxication is not a defense to assault." ]
+      if: voluntary_intoxication_is_not
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "A "
+        - { em: "deadly weapon other than a firearm" }
+        - " is any object, instrument, or weapon "
+        - { opt: [ "that is inherently deadly or one" ], if: that_is_inherently_deadly }
+        - " that is used in such a way that it is capable of causing and likely to cause death or great bodily injury."
+      if: deadly_weapon_other_than_2
+  - - opt:
+        - "An object is "
+        - { em: "inherently deadly" }
+        - " if it is deadly or dangerous in the ordinary use for which it was designed."
+      if: object_is_inherently_deadly
+  - - opt:
+        - "In deciding whether an object is a deadly weapon, consider all the surrounding circumstances."
+      if: in_deciding_whether_object
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "A "
+        - { em: "semiautomatic pistol" }
+        - " extracts a fired cartridge and chambers a fresh cartridge with each single pull of the trigger."
+      if: semiautomatic_pistol_extracts_fired
+  - - opt:
+        - "A "
+        - { em: "machine gun" }
+        - " is any weapon that "
+        - any: shoots
+          options: [ [ shoots ], [ "is designed to shoot" ], [ { sep: or }, " can readily be restored to shoot" ] ]
+        - " automatically more than one shot by a single function of the trigger and without manual reloading."
+      if: machine_gun_is_any
+  - - opt:
+        - "An "
+        - { em: "assault weapon" }
+        - " includes "
+        - field: "text.names_appropriate_designated_assault"
+          hint: "insert names of appropriate designated assault weapons listed in Pen. Code, § 30510 or as defined by Pen. Code, § 30515"
+        - "."
+      if: assault_weapon_includes
+  - opt:
+      - - "A "
+        - { em: ".50 BMG rifle" }
+        - " is a center fire rifle that can fire a .50 BMG cartridge "
+        - { opt: [ "and that is not an assault weapon or a machine gun" ], if: that_is_not_assault }
+        - ". A "
+        - { em: ".50 BMG cartridge" }
+        - " is a cartridge that is designed and intended to be fired from a center fire rifle and that has all three of the following characteristics:"
+      - elements:
+          - n: "1"
+            text:
+              - "The overall length is 5.54 inches from the base of the cartridge to the tip of the bullet"
+            end: ";"
+          - n: "2"
+            text: [ "The bullet diameter for the cartridge is from .510 to, and including, .511 inch" ]
+            end: ";"
+          - n: "3"
+            text:
+              - "The case base diameter for the cartridge is from .800 inch to, and including, .804 inch"
+            end: "."
+            and: "AND"
+    if: q_50_bmg_rifle_is
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: great_bodily_injury
+          options:
+            - [ { em: "great bodily injury" }, { sep: "," } ]
+            - [ { em: "deadly weapon other than a firearm" }, { sep: "," } ]
+            - [ { em: firearm }, { sep: "," } ]
+            - [ { em: "machine gun" }, { sep: "," } ]
+            - [ { em: "assault weapon" }, { sep: "," } ]
+            - [ { sep: and }, " ", { em: ".50 BMG rifle" } ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction to which you should refer."
+      if: term_s_great_bodily

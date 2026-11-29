@@ -1,0 +1,167 @@
+# CALCRIM No. 891. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "891"
+title: "Assault With Intent to Commit Mayhem (Pen. Code, § 220(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2010, February 2025"
+  body_sha256: fbb55aee54bd5ce27bbb2c6b3e3541610a2466acf681a82f34fc8f1323f8c38c
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 220(a)”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Remove a part of someone’s body”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“Disable or make useless a part of someone’s body…”)?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“Permanently disfigure someone”)?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“Cut or disable someone’s tongue”)?"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“Slit someone’s (nose[,]/ear[,]/[or] lip)”)?"
+  - id: nose
+    type: multi
+    options: [ { id: o1, label: nose }, { id: o2, label: ear }, { id: o3, label: lip } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“Put out someone’s eye or injure someone’s eye in…”)?"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+  - id: disfiguring_injury_may_be
+    type: boolean
+    prompt: "Include “A disfiguring injury may be permanent even if it can be repaired by m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assault with intent to commit mayhem "
+    - opt: [ "in violation of Penal Code section 220", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant did an act that by its nature would directly and probably result in the application of force to a person"
+        end: ";"
+      - { n: "2", text: [ "The defendant did that act willfully" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force to a person"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit mayhem"
+        end: "."
+        and: "AND"
+  - - "The defendant intended to commit mayhem if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " intended to unlawfully and maliciously:"
+  - elements:
+      - { n: "1", text: [ "Remove a part of someone’s body" ], end: "(;/.)", if: element_1 }
+      - n: "2"
+        text:
+          - "Disable or make useless a part of someone’s body by inflicting a more than slight or temporary disability"
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_2
+        andOutside: true
+      - n: "3"
+        text: [ "Permanently disfigure someone" ]
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_3
+        andOutside: true
+      - n: "4"
+        text: [ "Cut or disable someone’s tongue" ]
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_4
+        andOutside: true
+      - n: "5"
+        text:
+          - "Slit someone’s "
+          - { any: nose, options: [ [ nose, { sep: "," } ], [ ear, { sep: "," } ], [ { sep: or }, " lip" ] ] }
+          - " "
+        end: "(;/.)"
+        and: "[OR]"
+        if: element_5
+        andOutside: true
+      - n: "6"
+        text:
+          - "Put out someone’s eye or injure someone’s eye in a way that would so significantly reduce "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " ability to see that the eye would be useless for the purpose of ordinary sight"
+        end: "."
+        and: "[OR]"
+        if: element_6
+        andOutside: true
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - "No one needs to actually have been injured by the defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."
+  - - opt:
+        - "A disfiguring injury may be "
+        - { em: permanent }
+        - " even if it can be repaired by medical procedures."
+      if: disfiguring_injury_may_be

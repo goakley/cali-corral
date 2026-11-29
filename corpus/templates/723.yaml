@@ -1,0 +1,128 @@
+# CALCRIM No. 723. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "723"
+title: "Special Circumstances: Murder to Prevent Arrest or Complete Escape (Pen. Code, § 190.2(a)(5))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "cfb741b47ad70c748b3fb54aa1519795ab4c4319190f00cfd07abcb840f25e0c"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The parenthesis around the list of facilities (“(county jail/prison/…/______ <insert …>”) never closes; treated as closing after the blank."
+    evidence: "calcrim-2026, CALCRIM 723"
+    status: proposed
+questions:
+  - id: prevent_arrest
+    type: multi
+    options: [ { id: o1, label: "to prevent arrest" }, { id: o2, label: "to escape from custody" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)(5)”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“The murder was committed to avoid or prevent a la…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“The murder was committed while completing or atte…”)?"
+  - { id: appear_be, type: boolean, prompt: "Include “or appear to be”?" }
+  - id: in_order_for_killing
+    type: boolean
+    prompt: "Include “In order for a killing to be committed for the purpose of avoiding or…”?"
+  - id: instruction_2670_explains_when
+    type: boolean
+    prompt: "Include “Instruction 2670 explains when an officer is lawfully arresting someo…”?"
+  - id: killing_is_committed_while
+    type: boolean
+    prompt: "Give the paragraph beginning “A killing is committed while completing or attempting to co…”?"
+  - id: confinement_placement
+    type: choice
+    options: [ { id: o1, label: confinement }, { id: o2, label: placement } ]
+    prompt: "Choose one"
+  - id: county_jail_prison_california
+    type: choice
+    options:
+      - { id: o1, label: "county jail" }
+      - { id: o2, label: prison }
+      - { id: o3, label: "the California Youth Authority" }
+      - { id: o4, label: "work furlough" }
+      - { id: o5, label: "___" }
+    prompt: "Place of lawful custody"
+  - id: person_is_in_lawful
+    type: boolean
+    prompt: "Include “A person is in lawful custody if he or she has been entrusted to the…”?"
+  - id: lawful_custody_includes_confinement
+    type: boolean
+    prompt: "Include “Lawful custody includes (confinement/placement) in (county jail/priso…”?"
+  - { id: prisoner_plural, type: boolean, prompt: "Include the “s” in “prisoner[s]”?" }
+body:
+  - - "The defendant is charged with the special circumstance of murder "
+    - any: prevent_arrest
+      options: [ [ "to prevent arrest" ], [ { sep: or }, " to escape from custody" ] ]
+    - " "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")", "(", "5", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The murder was committed to avoid or prevent a lawful arrest"
+        end: "(./;)"
+        if: element_1
+        label: outside
+      - n: "2"
+        text:
+          - "The murder was committed while completing or attempting to complete an escape from lawful custody"
+        end: "."
+        and: "OR"
+        if: element_2
+        label: "with-and"
+      - { note: "A. Lawful Arrest" }
+  - - opt:
+        - "In order for a killing to be committed for the purpose of avoiding or preventing a lawful arrest, a lawful arrest must be "
+        - { opt: [ "or appear to be" ], if: appear_be }
+        - " imminent."
+      if: in_order_for_killing
+  - - opt: [ "Instruction 2670 explains when an officer is lawfully arresting someone." ]
+      if: instruction_2670_explains_when
+  - { note: "B. Escape From Custody", governs: [ killing_is_committed_while ] }
+  - opt:
+      - - "A killing is committed "
+        - { em: "while completing or attempting to complete escape" }
+        - " from lawful custody if a person is killed during the escape itself or while the prisoner"
+        - { opt: [ s ], if: prisoner_plural }
+        - " "
+        - { when: [ "!prisoner_plural", prisoner_plural ], options: [ is, are ] }
+        - " fleeing from the scene."
+      - - "A killing is not committed "
+        - { em: "while completing or attempting to complete escape" }
+        - " if the prisoner"
+        - { opt: [ s ], if: prisoner_plural }
+        - " "
+        - { when: [ "!prisoner_plural", prisoner_plural ], options: [ has, have ] }
+        - " actually reached a temporary place of safety before the killing."
+    if: killing_is_committed_while
+  - - opt:
+        - { em: "Lawful custody" }
+        - " includes "
+        - { choice: confinement_placement, options: [ [ confinement ], [ placement ] ] }
+        - " in "
+        - choice: county_jail_prison_california
+          unclosed: e1
+          options:
+            - [ "county jail" ]
+            - [ prison ]
+            - [ "the California Youth Authority" ]
+            - [ "work furlough" ]
+            - - field: "text.name_description_other_detention"
+                hint: "insert name or description of other detention facility, see Pen. Code, § 4532"
+        - ". "
+        - opt:
+            - "A person is in lawful custody if he or she has been entrusted to the custody of an officer or other individual during a temporary release from the place of confinement."
+          if: person_is_in_lawful
+      if: lawful_custody_includes_confinement

@@ -1,0 +1,82 @@
+# CALCRIM No. 725. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "725"
+title: "Special Circumstances: Murder of Witness (Pen. Code, § 190.2(a)(10))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2013"
+  body_sha256: c20d5925a2a1d96997912b98d8857fcb2f917ef28dddf1a86f2a54804b3959d7
+review: "machine-checked"
+questions:
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)(10)”?"
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: criminal
+    type: multi
+    options: [ { id: o1, label: criminal }, { id: o2, label: juvenile } ]
+    prompt: "Which apply? (one or more)"
+  - id: prevent_him_her
+    type: multi
+    options:
+      - id: o1
+        label: "to prevent (him/her) from testifying in a (criminal/[or] juvenile) proceeding"
+      - id: o2
+        label: "in retaliation for (his/her) testimony in a (criminal/[or] juvenile) proceeding"
+    prompt: "Which apply? (one or more)"
+  - id: killing_is_committed_during
+    type: boolean
+    prompt: "Include “A killing is committed during the commission [or attempted commission…”?"
+body:
+  - - "The defendant is charged with the special circumstance of murder of a witness "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")", "(", "10", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intended to kill "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: ";"
+      - n: "2"
+        text: [ { field: "decedent.name", hint: "insert name of decedent" }, " was a witness to a crime" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The killing was not committed during the commission "
+          - { opt: [ "or attempted commission" ], if: attempted_commission }
+          - " of the crime to which "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " was a witness"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant intended that "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " be killed "
+          - any: prevent_him_her
+            options:
+              - - "to prevent "
+                - { pronoun: decedent, forms: [ him, her ] }
+                - " from testifying in a "
+                - { any: criminal, options: [ [ criminal ], [ { sep: or }, " juvenile" ] ] }
+                - " proceeding"
+              - - { sep: or }
+                - " in retaliation for "
+                - { pronoun: decedent, forms: [ his, her ] }
+                - " testimony in a "
+                - { any: criminal, options: [ [ criminal ], [ { sep: or }, " juvenile" ] ] }
+                - " proceeding"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A killing is committed during the commission "
+        - { opt: [ "or attempted commission" ], if: attempted_commission }
+        - " of a crime if the killing and the crime are part of one continuous transaction. The continuous transaction may occur over a period of time or in more than one location."
+      if: killing_is_committed_during
+people: { decedent: { label: "Decedent", uses: [ name ] } }

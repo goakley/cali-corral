@@ -1,0 +1,114 @@
+# CALCRIM No. 737. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "737"
+title: "Special Circumstances: Murder of Transportation Worker (Pen. Code, § 190.25)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "1657319af648ee0fa0c644efbdf6ed53f0b230320504e31009c39c2612d7d8ab"
+review: "machine-checked"
+questions:
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: operator_driver_station_agent
+    type: choice
+    options:
+      - { id: o1, label: operator }
+      - { id: o2, label: driver }
+      - { id: o3, label: "station agent" }
+      - { id: o4, label: "ticket agent" }
+    prompt: "Choose one"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.name_vehicle_transportation_entity"
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.25”?"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: a_or_an_4
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.name_vehicle_transportation_entity"
+    prompt: "Choose one"
+  - id: a_or_an_5
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: a_or_an_6
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.name_vehicle_transportation_entity"
+    prompt: "Choose one"
+body:
+  - - "The defendant is charged with the special circumstance of murdering "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - choice: operator_driver_station_agent
+      options: [ [ operator ], [ driver ], [ "station agent" ], [ "ticket agent" ] ]
+    - " of "
+    - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+    - " "
+    - field: "text.name_vehicle_transportation_entity"
+      hint: "insert name of vehicle or transportation entity specified in Pen. Code, § 190.25"
+    - " "
+    - { opt: [ "in violation of Penal Code section 190.25" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intended to kill "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: ";"
+      - n: "2"
+        text:
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " was "
+          - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: operator_driver_station_agent
+            options: [ [ operator ], [ driver ], [ "station agent" ], [ "ticket agent" ] ]
+          - " of "
+          - { choice: a_or_an_4, options: [ [ a ], [ an ] ] }
+          - " "
+          - field: "text.name_vehicle_transportation_entity"
+            hint: "insert name of vehicle or transportation entity specified in Pen. Code, § 190.25"
+          - " performing "
+          - { pronoun: decedent, forms: [ his, her ] }
+          - " duties"
+        end: ";"
+      - n: "3"
+        text:
+          - "When "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " was killed, the defendant knew, or reasonably should have known, that "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " was "
+          - { choice: a_or_an_5, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: operator_driver_station_agent
+            options: [ [ operator ], [ driver ], [ "station agent" ], [ "ticket agent" ] ]
+          - " of "
+          - { choice: a_or_an_6, options: [ [ a ], [ an ] ] }
+          - " "
+          - field: "text.name_vehicle_transportation_entity"
+            hint: "insert name of vehicle or transportation entity specified in Pen. Code, § 190.25"
+          - " and that "
+          - { pronoun: decedent, forms: [ he, she ] }
+          - " "
+          - { agree: decedent, sg: was, pl: were }
+          - " performing "
+          - { pronoun: decedent, forms: [ his, her ] }
+          - " duties"
+        end: "."
+        and: "AND"
+people: { decedent: { label: "Decedent", uses: [ name ] } }

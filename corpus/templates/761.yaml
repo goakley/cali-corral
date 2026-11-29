@@ -1,0 +1,65 @@
+# CALCRIM No. 761. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "761"
+title: "Death Penalty: Duty of Jury"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2023"
+  body_sha256: "79b744f7e5646c40aee2a38a32da9060c793d21efdcafed3a706b9372006331b"
+review: "machine-checked"
+questions:
+  - { id: phase, type: boolean, prompt: "Include “phase of the”?" }
+  - id: i_will_give_you
+    type: boolean
+    prompt: "Include “I will give you a copy of the instructions to use in the jury room.”?"
+  - id: each_you_has_copy
+    type: boolean
+    prompt: "Include “Each of you has a copy of these instructions to use in the jury room.”?"
+  - id: you_must_disregard_all
+    type: boolean
+    prompt: "Include “You must disregard all of the instructions I gave you earlier. I will…”?"
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: unless_i_specifically_instruct
+    type: boolean
+    prompt: "Include “unless I specifically instruct you not to consider something from an…”?"
+  - id: in_reaching_your_decision
+    type: boolean
+    prompt: "Include “In reaching your decision, consider all of the evidence from the enti…”?"
+  - id: do_not_assume_just
+    type: boolean
+    prompt: "Include “Do not assume just because I give a particular instruction that I am…”?"
+body:
+  - - "I will now instruct you on the law that applies to this "
+    - { opt: [ "phase of the" ], if: phase }
+    - " case. "
+    - opt: [ "I will give you a copy of the instructions to use in the jury room." ]
+      if: i_will_give_you
+    - " "
+    - opt: [ "Each of you has a copy of these instructions to use in the jury room." ]
+      if: each_you_has_copy
+  - - opt:
+        - "You must disregard all of the instructions I gave you earlier. I will give you a set of instructions that apply only to this phase of the trial. Some of these instructions will be the same or similar to instructions you have heard before. However, you must follow only this new set of instructions in this phase of the trial."
+      if: you_must_disregard_all
+  - - "You must decide whether "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " defendant will be sentenced to death or life in prison without the possibility of parole. It is up to you and you alone to decide what the penalty will be. "
+    - opt:
+        - "In reaching your decision, consider all of the evidence from the entire trial "
+        - opt: [ "unless I specifically instruct you not to consider something from an earlier phase" ]
+          if: unless_i_specifically_instruct
+        - "."
+      if: in_reaching_your_decision
+    - " Do not allow bias, prejudice, or public opinion to influence your opinion in any way."
+  - - "You must follow the law as I explain it to you, even if you disagree with it. If you believe that the attorneys’ comments on the law conflict with my instructions, you must follow my instructions."
+  - - "Pay careful attention to all of these instructions and consider them together. If I repeat any instruction or idea, do not conclude that it is more important than any other instruction or idea just because I repeated it."
+  - - "Some words or phrases used during this trial have legal meanings that are different from their meanings in everyday use. These words and phrases will be specifically defined in these instructions. Please be sure to listen carefully and follow the definitions that I give you. Words and phrases not specifically defined in these instructions are to be applied using their ordinary, everyday meanings."
+  - - "Some of these instructions may not apply, depending on your findings about the facts of the case. "
+    - opt:
+        - "Do not assume just because I give a particular instruction that I am suggesting anything about the facts."
+      if: do_not_assume_just
+    - " After you have decided what the facts are, follow the instructions that apply to the facts as you find them."

@@ -1,0 +1,62 @@
+# CALCRIM No. 700. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "700"
+title: "Special Circumstances: Introduction (Pen. Code, § 190.2)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: c610cd8ccbde27f0e8fa72d6a5f01948a6c728ac9cd60e5123311a5ae0b14cda
+review: "machine-checked"
+questions:
+  - id: the_or_a
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: a } ]
+    prompt: "Choose one"
+  - { id: one_more, type: boolean, prompt: "Include “one or more of”?" }
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: you_must_return_verdict
+    type: boolean
+    prompt: "Include “You must return a verdict form stating true or not true for each spec…”?"
+  - { id: you_must, type: boolean, prompt: "Include “and you must”?" }
+  - id: consider_each_special_circumstance
+    type: choice
+    options:
+      - { id: o1, label: "consider each special circumstance separately" }
+      - id: o2
+        label: "[and you must] consider each special circumstance separately for each defendant"
+    prompt: "Choose one"
+  - id: you_must_consider_each
+    type: boolean
+    prompt: "Include “You must (consider each special circumstance separately/[and you must…”?"
+  - id: circumstance_plural
+    type: boolean
+    prompt: "Include the “s” in “circumstance[s]”?"
+body:
+  - - "If you find "
+    - { choice: the_or_a, options: [ [ the ], [ a ] ] }
+    - " defendant guilty of first degree murder, you must also decide whether the People have proved that "
+    - { opt: [ "one or more of" ], if: one_more }
+    - " the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " is true."
+  - - "The People have the burden of proving "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " special circumstance beyond a reasonable doubt. If the People have not met this burden, you must find the special circumstance has not been proved. "
+    - opt:
+        - "You must return a verdict form stating true or not true for each special circumstance on which you all agree."
+      if: you_must_return_verdict
+  - - "In order for you to return a finding that a special circumstance is or is not true, all 12 of you must agree."
+  - - opt:
+        - "You must "
+        - choice: consider_each_special_circumstance
+          options:
+            - [ "consider each special circumstance separately" ]
+            - - { opt: [ "and you must" ], if: you_must }
+              - " consider each special circumstance separately for each defendant"
+        - "."
+      if: you_must_consider_each

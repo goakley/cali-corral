@@ -1,0 +1,114 @@
+# CALCRIM No. 735. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "735"
+title: "Special Circumstances: Discharge From Vehicle (Pen. Code, § 190.2(a)(21))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "3a62b0bd11e892a83c530a3477c29c0b3b8e6875671d8464cca06f734bab66a6"
+review: "machine-checked"
+questions:
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)(21)”?"
+  - id: defendant
+    type: choice
+    options: [ { id: o1, label: "The defendant" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: passenger_vehicle_motorcycle_motor
+    type: choice
+    options:
+      - { id: o1, label: "passenger vehicle" }
+      - { id: o2, label: motorcycle }
+      - { id: o3, label: "motor scooter" }
+      - { id: o4, label: bus }
+      - { id: o5, label: "school bus" }
+      - { id: o6, label: "commercial vehicle" }
+      - { id: o7, label: "truck tractor and trailer" }
+      - { id: o8, label: "___" }
+    prompt: "Choose one"
+  - id: motor_vehicle_includes_passenger
+    type: boolean
+    prompt: "Include “A motor vehicle includes (a/an) (passenger vehicle/motorcycle/motor s…”?"
+  - id: firearm
+    type: multi
+    options: [ { id: o1, label: firearm }, { id: o2, label: "motor vehicle" } ]
+    prompt: "Which apply? (one or more)"
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - id: terms_firearm_motor_vehicle
+    type: boolean
+    prompt: "Include “The terms (firearm/[and] motor vehicle) (is/are) defined elsewhere in…”?"
+body:
+  - - "The defendant is charged with the special circumstance of committing murder by shooting a firearm from a motor vehicle "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")", "(", "21", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - choice: defendant
+            options:
+              - [ "The defendant" ]
+              - - field: "text.name_description_principal_if"
+                  hint: "insert name or description of principal if not defendant"
+          - " shot a firearm from a motor vehicle, killing "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: ";"
+      - n: "2"
+        text:
+          - choice: defendant
+            options:
+              - [ "The defendant" ]
+              - - field: "text.name_description_principal_if"
+                  hint: "insert name or description of principal if not defendant"
+          - " intentionally shot at a person who was outside the vehicle"
+        end: ";"
+      - n: "3"
+        text: [ "At the time of the shooting, the defendant intended to kill" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "A "
+        - { em: "motor vehicle" }
+        - " includes "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - choice: passenger_vehicle_motorcycle_motor
+          options:
+            - [ "passenger vehicle" ]
+            - [ motorcycle ]
+            - [ "motor scooter" ]
+            - [ bus ]
+            - [ "school bus" ]
+            - [ "commercial vehicle" ]
+            - [ "truck tractor and trailer" ]
+            - [ { field: "text.other_type_motor_vehicle", hint: "insert other type of motor vehicle" } ]
+        - "."
+      if: motor_vehicle_includes_passenger
+  - - opt:
+        - "The terms "
+        - any: firearm
+          options: [ [ { em: firearm } ], [ { sep: and }, " ", { em: "motor vehicle" } ] ]
+        - " "
+        - { choice: is_are, options: [ [ is ], [ are ] ] }
+        - " defined elsewhere in another instruction to which you should refer."
+      if: terms_firearm_motor_vehicle
+people: { decedent: { label: "Decedent", uses: [ name ] } }

@@ -1,0 +1,32 @@
+{
+  "answers": {
+    "prosecutor_judge_government_official": "o1",
+    "in_violation_penal_code": false,
+    "prevent_him_her": [
+      "o1"
+    ],
+    "a_or_an": "o2",
+    "elected_appointed": "o1",
+    "is_elected_appointed_government": false
+  },
+  "people": {
+    "decedent": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_description_local_state": "example name description local state",
+    "name_s_decedent_s": "example name s decedent s",
+    "title_government_official_position": "example title government official position"
+  }
+}

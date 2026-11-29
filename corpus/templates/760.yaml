@@ -1,0 +1,49 @@
+# CALCRIM No. 760. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "760"
+title: "Death Penalty: Introduction to Penalty Phase"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2014"
+  body_sha256: "4eedb0955387e32c5f23b7c276001f71c09b65a305cdab7fce5b4fbae6e9b751"
+review: "machine-checked"
+questions:
+  - { id: phase, type: boolean, prompt: "Include “phase of the”?" }
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: you_must_disregard_all
+    type: boolean
+    prompt: "Include “You must disregard all of the instructions I gave you earlier. I will…”?"
+  - id: will_may
+    type: choice
+    options: [ { id: o1, label: will }, { id: o2, label: may } ]
+    prompt: "Choose one"
+  - { id: before, type: boolean, prompt: "Include “before”?" }
+  - id: first_step_in_this
+    type: boolean
+    prompt: "Give the paragraph beginning “The first step in this process is the opening statements.”?"
+body:
+  - - "This "
+    - { opt: [ "phase of the" ], if: phase }
+    - " trial is to determine "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " defendant’s penalty. The law provides for two possible penalties: death or life in prison without the possibility of parole. You must decide which penalty "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " defendant will receive."
+  - - opt:
+        - "You must disregard all of the instructions I gave you earlier. I will give you a set of instructions that apply only to this phase of the trial. Some of these instructions will be the same or similar to instructions you have heard before. However, you must follow only this new set of instructions in this phase of the trial."
+      if: you_must_disregard_all
+  - opt:
+      - [ "The first step in this process is the opening statements." ]
+      - - "Next, the People will offer evidence. Evidence usually includes witness testimony and exhibits. After the People’s case, the defense "
+        - { choice: will_may, options: [ [ will ], [ may ] ] }
+        - " also present evidence."
+      - - "After you have heard all the evidence and "
+        - { opt: [ before ], if: before }
+        - " the attorneys have given their final arguments, I will instruct you on the law that applies to the case."
+      - - "After you have heard the arguments and instructions, you will go to the jury room to deliberate."
+    if: first_step_in_this

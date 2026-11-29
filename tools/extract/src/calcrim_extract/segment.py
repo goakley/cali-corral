@@ -211,7 +211,13 @@ def paragraphs(lines: list[Line], margins: dict[int, float]) -> list[Paragraph]:
                 # with terminal punctuation
                 rel_prev = prev.x0 - margins.get(prev.page, prev.x0)
                 rel_new = ln.x0 - margins.get(ln.page, ln.x0)
-                if rel_new < rel_prev - 5:
+                # Page margins differ between facing pages, so an apparent
+                # dedent alone can't split a sentence: a lowercase line after a
+                # line that ends mid-phrase continues it (640: "…not guilty of
+                # first" / "degree murder and…"). After punctuation, a dedent
+                # still starts a paragraph (2842: "…for 2024," / "then you must").
+                mid_phrase = ln.text[:1].islower() and prev.text[-1:].isalnum()
+                if rel_new < rel_prev - 5 and not mid_phrase:
                     new = True
                 if not new and re.match(r"^(\d+\.|<|\[)", ln.text) and re.search(r"[.;:\]>)]$", prev.text):
                     new = True

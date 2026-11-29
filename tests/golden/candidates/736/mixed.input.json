@@ -1,0 +1,45 @@
+{
+  "answers": {
+    "in_violation_penal_code": true,
+    "people_do_not_have": false,
+    "criminal_street_gang_is": true,
+    "criminal_street_gang_is_2": false,
+    "the": true,
+    "having_having": "o2",
+    "commission": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "or": false,
+    "one_more_following_crimes": true,
+    "any_combination_two": [
+      "o2"
+    ],
+    "if_you_find_defendant": true,
+    "you_may_not_consider": false,
+    "you_may_not_find": true,
+    "defendant": false,
+    "other_instructions_explain_what": true,
+    "offense_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "victim": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "crimes_from_pen_code": "example crimes from pen code",
+    "one_more_crimes_listed": "example one more crimes listed"
+  }
+}

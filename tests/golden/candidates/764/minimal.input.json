@@ -1,0 +1,25 @@
+{
+  "answers": {
+    "defendant": "o1",
+    "each": false,
+    "consider_each_alleged_crimes": false,
+    "the_or_an": "o1",
+    "will_give_have_given": "o1",
+    "decide_whether_defendant_committed": false,
+    "except_for_alleged_prior": false,
+    "crime_plural": false,
+    "conviction_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "specific_description_alleged_offense": "example specific description alleged offense"
+  }
+}

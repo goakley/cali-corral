@@ -1,0 +1,135 @@
+# CALCRIM No. 708. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "708"
+title: "Special Circumstances: Accomplice Testimony Must Be Corroborated—No Dispute Whether Witness Is Accomplice (Pen. Code, § 1111)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2019"
+  body_sha256: ee3324534c47141dd6d5c819eb4019563ab95ebc0c4bfe75b974c1924802f772
+review: "machine-checked"
+questions:
+  - id: statement_s
+    type: multi
+    options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
+    prompt: "Which apply? (one or more)"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: statement_s_2
+    type: multi
+    options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
+    prompt: "Which apply? (one or more)"
+  - id: mentioned_by_witness
+    type: multi
+    options:
+      - { id: o1, label: "mentioned by the witness in the statement" }
+      - { id: o2, label: "about which the witness testified" }
+    prompt: "Which apply? (one or more)"
+  - id: evidence_needed_support_statement
+    type: boolean
+    prompt: "Include “The evidence needed to support the (statement[s]/[or] testimony) of o…”?"
+  - id: statement
+    type: multi
+    options: [ { id: o1, label: statement }, { id: o2, label: testimony } ]
+    prompt: "Which apply? (one or more)"
+  - id: circumstance_plural
+    type: boolean
+    prompt: "Include the “s” in “circumstance[s]”?"
+  - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: accomplice_plural, type: boolean, prompt: "Include the “s” in “accomplice[s]”?" }
+body:
+  - - "In order to prove the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " of "
+    - field: "text.special_circumstance_s_requiring"
+      hint: "insert special circumstance[s] requiring proof of additional crime"
+    - ", the People must prove that the defendant committed "
+    - field: "text.crime_s_other_than"
+      hint: "insert crime[s] (other than murder) that must be proved"
+    - ". The People have presented the "
+    - any: statement_s
+      options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+    - " of "
+    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - " on this issue."
+  - - "If the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " "
+    - { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }
+    - " committed, then "
+    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - " "
+    - { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }
+    - " "
+    - { opt: [ an ], if: an }
+    - " accomplice"
+    - { opt: [ s ], if: accomplice_plural }
+    - " to "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - - "You may not find that the special circumstance"
+    - { opt: [ s ], if: circumstance_plural }
+    - " of "
+    - field: "text.special_circumstance_s_requiring"
+      hint: "insert special circumstance[s] requiring proof of additional crime"
+    - " is true based on the "
+    - any: statement_s
+      options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+    - " of an accomplice alone. You may use the "
+    - any: statement_s
+      options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+    - " of an accomplice to find the special circumstance true only if:"
+  - elements:
+      - n: "1"
+        text:
+          - "The accomplice’s "
+          - any: statement_s_2
+            options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: and }, " testimony" ] ]
+          - " "
+          - { when: [ "!statement_plural", statement_plural ], options: [ is, are ] }
+          - " supported by other evidence that you believe"
+        end: ";"
+      - n: "2"
+        text:
+          - "That supporting evidence is independent of the accomplice’s "
+          - any: statement_s_2
+            options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: and }, " testimony" ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "That supporting evidence tends to connect the defendant to the commission of "
+          - field: "text.crime_s_other_than"
+            hint: "insert crime[s] (other than murder) that must be proved"
+        end: "."
+        and: "AND"
+  - - "Supporting evidence, however, may be slight. It does not need to be enough, by itself, to prove that the defendant committed "
+    - field: "text.crime_s_other_than"
+      hint: "insert crime[s] (other than murder) that must be proved"
+    - ", and it does not need to support every fact "
+    - any: mentioned_by_witness
+      options:
+        - [ "mentioned by the witness in the statement" ]
+        - [ { sep: or }, " about which the witness testified" ]
+    - ". On the other hand, it is not enough if the supporting evidence merely shows that a crime was committed or the circumstances of its commission. The supporting evidence must tend to connect the defendant to the commission of "
+    - field: "text.crime_s_other_than"
+      hint: "insert crime[s] (other than murder) that must be proved"
+    - "."
+  - - opt:
+        - "The evidence needed to support the "
+        - any: statement_s
+          options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+        - " of one accomplice cannot be provided by the "
+        - any: statement_s
+          options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
+        - " of another accomplice."
+      if: evidence_needed_support_statement
+  - - "Any "
+    - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }
+    - " of an accomplice that tends to incriminate the defendant should be viewed with caution. You may not, however, arbitrarily disregard it. You should give that "
+    - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }
+    - " the weight you think it deserves after examining it with care and caution and in light of all the other evidence."

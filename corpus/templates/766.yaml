@@ -1,0 +1,61 @@
+# CALCRIM No. 766. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "766"
+title: "Death Penalty: Weighing Process"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, September 2020"
+  body_sha256: "5c0d16cb42dfc9da282b320b397d50887181db3f91fc86d04baa4a0f2bbf7c42"
+review: "machine-checked"
+questions:
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: both_all
+    type: choice
+    options: [ { id: o1, label: both }, { id: o2, label: all } ]
+    prompt: "Choose one"
+  - id: during_both_all_phases
+    type: boolean
+    prompt: "Include “during (both/all) phases of the trial”?"
+  - id: except_for_items_evidence
+    type: boolean
+    prompt: "Include “except for the items of evidence I specifically instructed you not to…”?"
+  - { id: more, type: boolean, prompt: "Include “or more”?" }
+  - id: you_must_separately_consider
+    type: boolean
+    prompt: "Include “You must separately consider which sentence to impose on each defenda…”?"
+  - { id: sentence_plural, type: boolean, prompt: "Include the “s” in “sentence[s]”?" }
+body:
+  - - "You have sole responsibility to decide which penalty "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " defendant will receive."
+  - - "You must consider the arguments of counsel and all the evidence presented "
+    - opt: [ "during ", { choice: both_all, options: [ [ both ], [ all ] ] }, " phases of the trial" ]
+      if: during_both_all_phases
+    - " "
+    - opt: [ "except for the items of evidence I specifically instructed you not to consider" ]
+      if: except_for_items_evidence
+    - "."
+  - - "In reaching your decision, you must consider, take into account, and be guided by the aggravating and mitigating circumstances. Each of you is free to assign whatever moral or sympathetic value you find appropriate to each individual factor and to all of them together. Do not simply count the number of aggravating and mitigating factors and decide based on the higher number alone. Consider the relative or combined weight of the factors and evaluate them in terms of their relative convincing force on the question of punishment."
+  - - "Each of you must decide for yourself whether aggravating or mitigating factors exist. You do not all need to agree whether such factors exist. If any juror individually concludes that a factor exists, that juror may give the factor whatever weight he or she believes is appropriate."
+  - - "Determine which penalty is appropriate and justified by considering all the evidence and the totality of any aggravating and mitigating circumstances. Even without mitigating circumstances, you may decide that the aggravating circumstances are not substantial enough to warrant death. To return a judgment of death, each of you must be persuaded that the aggravating circumstances both outweigh the mitigating circumstances and are also so substantial in comparison to the mitigating circumstances that a sentence of death is appropriate and justified."
+  - - "To return a verdict of either death or life without the possibility of parole, all 12 of you must agree on that verdict."
+  - - opt:
+        - "You must separately consider which sentence to impose on each defendant. If you cannot agree on the sentence"
+        - { opt: [ s ], if: sentence_plural }
+        - " for one "
+        - { opt: [ "or more" ], if: more }
+        - " defendant"
+        - { opt: [ s ], if: "@multiple_defendants" }
+        - " but you do agree on the sentence"
+        - { opt: [ s ], if: sentence_plural }
+        - " for the other defendant"
+        - { opt: [ s ], if: "@multiple_defendants" }
+        - ", then you must return a verdict for "
+        - { choice: each, options: [ [ the ], [ each ] ] }
+        - " defendant on whose sentence you do agree."
+      if: you_must_separately_consider

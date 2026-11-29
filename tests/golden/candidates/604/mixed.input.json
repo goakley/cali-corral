@@ -1,0 +1,41 @@
+{
+  "answers": {
+    "self_defense": [
+      "o1"
+    ],
+    "he_she": [
+      "o2"
+    ],
+    "imperfect_self_defense_does": true,
+    "great_bodily_injury_means": false,
+    "himself_herself": [
+      "o1"
+    ],
+    "others": false,
+    "if_you_find_that": true,
+    "if_you_find_that_2": false,
+    "if_you_find_that_3": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "third_party": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    },
+    "victim": {
+      "name": "Riley Placeholder",
+      "title": "highway patrol officer",
+      "agency": "the Department of Fish and Wildlife",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

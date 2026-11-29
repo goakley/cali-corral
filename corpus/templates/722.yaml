@@ -1,0 +1,198 @@
+# CALCRIM No. 722. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "722"
+title: "Special Circumstances: By Means of Destructive Device (Pen. Code, § 190.2(a)(4) & (6))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "1d6b7840bc770d39764131b98f994590ef9f9e2fbc83f1f933abfc4d5c66b3bd"
+review: "machine-checked"
+questions:
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: bomb
+    type: multi
+    options:
+      - { id: o1, label: bomb }
+      - { id: o2, label: explosive }
+      - { id: o3, label: "destructive device" }
+    prompt: "Which apply? (one or more)"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: place
+    type: multi
+    options:
+      - { id: o1, label: place }
+      - { id: o2, label: area }
+      - { id: o3, label: dwelling }
+      - { id: o4, label: building }
+      - { id: o5, label: structure }
+    prompt: "Which apply? (one or more)"
+  - id: mailed_delivered
+    type: multi
+    options:
+      - { id: o1, label: "mailed or delivered" }
+      - { id: o2, label: "attempted to mail or deliver" }
+      - { id: o3, label: "caused to be mailed or delivered" }
+    prompt: "Which apply? (one or more)"
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—device planted, Pen. Code, § 190.2(a)(4)" }
+      - { id: o2, label: "2B—device mailed or delivered, Pen. Code, § 190.2(a)(6)" }
+    prompt: "Which alternative for element 2?"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - { id: is_explosive, type: boolean, prompt: "Include “___ is an explosive.”?" }
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: a_or_an_4
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: for_purpose_this_special
+    type: boolean
+    prompt: "Include “For the purpose of this special circumstance, delivery of (a/an) (bom…”?"
+body:
+  - - "The defendant is charged with the special circumstance of murder by use of "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - any: bomb
+      options:
+        - [ bomb, { sep: "," } ]
+        - [ { sep: or }, " explosive", { sep: "," } ]
+        - [ { sep: or }, " destructive device" ]
+    - " "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The murder was committed by using "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: bomb
+            options:
+              - [ bomb, { sep: "," } ]
+              - [ { sep: or }, " explosive", { sep: "," } ]
+              - [ { sep: or }, " destructive device" ]
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—device planted, Pen. Code, § 190.2(a)(4)"
+            elements:
+              - n: "2"
+                text:
+                  - "The "
+                  - any: bomb
+                    options:
+                      - [ bomb, { sep: "," } ]
+                      - [ { sep: or }, " explosive", { sep: "," } ]
+                      - [ { sep: or }, " destructive device" ]
+                  - " was planted, hidden, or concealed in "
+                  - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+                  - " "
+                  - any: place
+                    options:
+                      - [ place, { sep: "," } ]
+                      - [ { sep: or }, " area", { sep: "," } ]
+                      - [ { sep: or }, " dwelling", { sep: "," } ]
+                      - [ { sep: or }, " building", { sep: "," } ]
+                      - [ { sep: or }, " structure" ]
+                end: ";"
+          - note: "Alternative 2B—device mailed or delivered, Pen. Code, § 190.2(a)(6)"
+            elements:
+              - n: "2"
+                text:
+                  - "The defendant "
+                  - any: mailed_delivered
+                    options:
+                      - [ "mailed or delivered", { sep: "," } ]
+                      - [ { sep: or }, " attempted to mail or deliver", { sep: "," } ]
+                      - [ { sep: or }, " caused to be mailed or delivered" ]
+                  - " the "
+                  - any: bomb
+                    options:
+                      - [ bomb, { sep: "," } ]
+                      - [ { sep: or }, " explosive", { sep: "," } ]
+                      - [ { sep: or }, " destructive device" ]
+                end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew, or reasonably should have known, that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " actions would create a great risk of death to one or more human beings"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " that is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 12000"
+        - " is an explosive."
+      if: is_explosive
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_supported_by_evidence"
+          hint: "insert definition supported by evidence from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a destructive device."
+      if: is_destructive_device
+  - - opt:
+        - "For the purpose of this special circumstance, "
+        - { em: delivery }
+        - " of "
+        - { choice: a_or_an_4, options: [ [ a ], [ an ] ] }
+        - " "
+        - any: bomb
+          options:
+            - [ bomb, { sep: "," } ]
+            - [ { sep: or }, " explosive", { sep: "," } ]
+            - [ { sep: or }, " destructive device" ]
+        - " includes throwing it."
+      if: for_purpose_this_special

@@ -1,0 +1,34 @@
+{
+  "answers": {
+    "elders": [
+      "o1",
+      "o2"
+    ],
+    "did_commit": true,
+    "elder": [
+      "o1",
+      "o2"
+    ],
+    "each": "o2",
+    "charge": [
+      "o1",
+      "o2"
+    ],
+    "crime_plural": true,
+    "count_plural": true,
+    "offense_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "count_s_elder_dependent": "example count s elder dependent",
+    "description_offense_s": "example description offense s"
+  }
+}

@@ -1,0 +1,133 @@
+# CALCRIM No. 853A. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "853A"
+title: "Evidence of Uncharged Abuse of Elder or Dependent Person"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, February 2014, March 2017, February 2026"
+  body_sha256: bbcf286ebc59e229b72cd798cd5d3c83c03fda275546d3704042edd8884d6281
+review: "machine-checked"
+questions:
+  - { id: may_have, type: boolean, prompt: "Include “may have”?" }
+  - id: elder_dependent_person
+    type: choice
+    options: [ { id: o1, label: "an elder" }, { id: o2, label: "a dependent person" } ]
+    prompt: "Choose one"
+  - { id: specifically, type: boolean, prompt: "Include “, specifically: ___.”?" }
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: other, type: boolean, prompt: "Include “other”?" }
+  - id: physical_abuse_sexual
+    type: multi
+    options:
+      - { id: o1, label: "physical abuse[,] [or] sexual abuse" }
+      - { id: o2, label: neglect }
+      - { id: o3, label: "financial abuse" }
+      - { id: o4, label: abandonment }
+      - { id: o5, label: isolation }
+      - { id: o6, label: abduction }
+      - id: o7
+        label: "the act by a care custodian of not providing goods or services that are necessa…"
+      - id: o8
+        label: "[other] treatment that results in physical harm or pain or mental suffering"
+    prompt: "Which apply? (one or more)"
+  - id: elder_is_person_residing
+    type: boolean
+    prompt: "Include “An elder is a person residing in California who is age 65 or older.”?"
+  - id: dependent_person_is_person
+    type: boolean
+    prompt: "Include “A dependent person is a person who has physical or mental impairments…”?"
+  - { id: did_commit, type: boolean, prompt: "Include “and did commit”?" }
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: charge
+    type: multi
+    options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
+    prompt: "Which apply? (one or more)"
+  - id: except_for_limited_purpose
+    type: boolean
+    prompt: "Include “except for the limited purpose of ___”?"
+  - id: do_not_consider_this
+    type: boolean
+    prompt: "Include “Do not consider this evidence for any other purpose [except for the l…”?"
+body:
+  - - "The People presented evidence that the defendant "
+    - { opt: [ "may have" ], if: may_have }
+    - " committed abuse of "
+    - { choice: elder_dependent_person, options: [ [ "an elder" ], [ "a dependent person" ] ] }
+    - " that was not charged in this case"
+    - opt:
+        - ", specifically: "
+        - { field: "text.other_abuse_alleged", hint: "insert other abuse alleged" }
+        - "."
+      if: specifically
+    - " "
+    - { em: "Abuse of" }
+    - " "
+    - choice: elder_dependent_person
+      options: [ [ { em: "an elder" } ], [ { em: "a dependent person" } ] ]
+    - " means "
+    - any: physical_abuse_sexual
+      options:
+        - - "physical abuse"
+          - { opt: [ "," ], if: choice }
+          - " "
+          - { opt: [ or ], if: or }
+          - " sexual abuse"
+          - { sep: "," }
+        - [ { sep: or }, " neglect", { sep: "," } ]
+        - [ { sep: or }, " financial abuse", { sep: "," } ]
+        - [ { sep: or }, " abandonment", { sep: "," } ]
+        - [ { sep: or }, " isolation", { sep: "," } ]
+        - [ { sep: or }, " abduction", { sep: "," } ]
+        - - { sep: or }
+          - " the act by a care custodian of not providing goods or services that are necessary to avoid physical harm or mental suffering"
+          - { sep: "," }
+        - - { sep: or }
+          - " "
+          - { opt: [ other ], if: other }
+          - " treatment that results in physical harm or pain or mental suffering"
+    - "."
+  - - opt: [ "An ", { em: elder }, " is a person residing in California who is age 65 or older." ]
+      if: elder_is_person_residing
+  - - opt:
+        - "A "
+        - { em: "dependent person" }
+        - " is a person who has physical or mental impairments that substantially restrict his or her ability to carry out normal activities or to protect his or her rights. This definition includes, but is not limited to, those who have developmental disabilities or whose physical or mental abilities have significantly diminished because of age."
+      if: dependent_person_is_person
+  - - "You may consider this evidence only if the People have proved by a preponderance of the evidence that the defendant in fact committed the uncharged abuse of "
+    - { choice: elder_dependent_person, options: [ [ "an elder" ], [ "a dependent person" ] ] }
+    - ". Proof by a preponderance of the evidence is a different burden of proof from proof beyond a reasonable doubt. A fact is proved by a preponderance of the evidence if you conclude that it is more likely than not that the fact is true."
+  - - "If the People have not met this burden of proof, you must disregard this evidence entirely."
+  - - "If you decide that the defendant committed the uncharged abuse of "
+    - { choice: elder_dependent_person, options: [ [ "an elder" ], [ "a dependent person" ] ] }
+    - ", you may, but are not required to, conclude from that evidence that the defendant was disposed or inclined to commit abuse of "
+    - { choice: elder_dependent_person, options: [ [ "an elder" ], [ "a dependent person" ] ] }
+    - ", and based on that decision, also conclude that the defendant was likely to commit "
+    - { opt: [ "and did commit" ], if: did_commit }
+    - " "
+    - field: "text.charged_offense_s_involving"
+      hint: "insert charged offense[s] involving abuse of elder or dependent person"
+    - ", as charged here. If you conclude that the defendant committed the uncharged abuse of "
+    - { choice: elder_dependent_person, options: [ [ "an elder" ], [ "a dependent person" ] ] }
+    - ", that conclusion is only one factor to consider along with all the other evidence. It is not sufficient by itself to prove that the defendant is guilty of "
+    - field: "text.charged_offense_s_involving"
+      hint: "insert charged offense[s] involving abuse of elder or dependent person"
+    - ". The People must still prove "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " "
+    - { any: charge, options: [ [ charge ], [ { sep: and }, " allegation" ] ] }
+    - " beyond a reasonable doubt."
+  - - opt:
+        - "Do not consider this evidence for any other purpose "
+        - opt:
+            - "except for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., determining the defendant’s credibility"
+          if: except_for_limited_purpose
+        - "."
+      if: do_not_consider_this

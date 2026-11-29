@@ -1,0 +1,191 @@
+# CALCRIM No. 724. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "724"
+title: "Special Circumstances: Murder of Peace Officer, Federal Officer, or Firefighter (Pen. Code, § 190.2(a)(7), (8) & (9))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: bd56ed5830e4b7a1d063b660e354a30514695266bfb5e10be7c147cb96b487b8
+review: "machine-checked"
+questions:
+  - id: peace_officer_federal_law
+    type: choice
+    options:
+      - { id: o1, label: "peace officer" }
+      - { id: o2, label: "federal law enforcement officer" }
+      - { id: o3, label: firefighter }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)”?"
+  - id: lawfully_performing_his_her
+    type: boolean
+    prompt: "Include “lawfully performing (his/her) duties as a (peace officer/federal law…”?"
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—killing during performance of duties" }
+      - { id: o2, label: "3B—killing in retaliation" }
+    prompt: "Which alternative for element 3?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_peace_officer"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - id: fire_department_fire_protection
+    type: choice
+    options:
+      - { id: o1, label: "fire department" }
+      - { id: o2, label: "fire protection or firefighting agency" }
+    prompt: "Choose one"
+  - id: governmentally_operated_fire_department
+    type: choice
+    options:
+      - id: o1
+        label: "governmentally operated (fire department/fire protection or firefighting agency…"
+      - { id: o2, label: "federal fire department" }
+      - { id: o3, label: "federal fire protection or firefighting agency" }
+    prompt: "Choose one"
+  - id: firefighter_includes_anyone_who
+    type: boolean
+    prompt: "Include “A firefighter includes anyone who is an officer, employee, or member…”?"
+  - id: unlawfully_arresting_detaining
+    type: multi
+    options:
+      - { id: o1, label: "unlawfully arresting or detaining someone" }
+      - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
+    prompt: "Which apply? (one or more)"
+  - id: when_arrest_detention
+    type: multi
+    options:
+      - { id: o1, label: "when an arrest or detention is unlawful" }
+      - { id: o2, label: "when force is unreasonable or excessive" }
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_is_not
+    type: boolean
+    prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"
+body:
+  - - "The defendant is charged with the special circumstance of murder of a "
+    - choice: peace_officer_federal_law
+      options: [ [ "peace officer" ], [ "federal law enforcement officer" ], [ firefighter ] ]
+    - " "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a "
+          - choice: peace_officer_federal_law
+            options: [ [ "peace officer" ], [ "federal law enforcement officer" ], [ firefighter ] ]
+          - " "
+          - opt:
+              - "lawfully performing "
+              - { pronoun: officer, forms: [ his, her ] }
+              - " duties as a "
+              - choice: peace_officer_federal_law
+                options: [ [ "peace officer" ], [ "federal law enforcement officer" ], [ firefighter ] ]
+            if: lawfully_performing_his_her
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant intended to kill "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+        end: ";"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—killing during performance of duties"
+            elements:
+              - n: "3"
+                text:
+                  - "When "
+                  - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+                  - " was killed, the defendant knew, or reasonably should have known, that "
+                  - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+                  - " was a "
+                  - choice: peace_officer_federal_law
+                    options: [ [ "peace officer" ], [ "federal law enforcement officer" ], [ firefighter ] ]
+                  - " who was performing "
+                  - { pronoun: officer, forms: [ his, her ] }
+                  - " duties"
+                end: "."
+          - note: "Alternative 3B—killing in retaliation"
+            elements:
+              - n: "3"
+                text:
+                  - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+                  - " was killed in retaliation for the performance of "
+                  - { pronoun: officer, forms: [ his, her ] }
+                  - " official duties"
+                end: "."
+        and: "AND"
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - { field: "text.title_peace_officer", hint: "insert title of peace officer" }
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+  - - opt:
+        - "A "
+        - { em: firefighter }
+        - " includes anyone who is an officer, employee, or member of a "
+        - choice: governmentally_operated_fire_department
+          options:
+            - - "governmentally operated "
+              - choice: fire_department_fire_protection
+                options: [ [ "fire department" ], [ "fire protection or firefighting agency" ] ]
+                link: { q: governmentally_operated_fire_department, map: [ o1, o3 ] }
+              - " in this state"
+            - [ "federal fire department" ]
+            - [ "federal fire protection or firefighting agency" ]
+        - ", whether or not he or she is paid for his or her services."
+      if: firefighter_includes_anyone_who
+  - note: "When lawful performance is an issue, give the following paragraph and Instruction 2670, Lawful Performance: Peace Officer."
+  - - opt:
+        - "A peace officer is not lawfully performing his or her duties if he or she is "
+        - any: unlawfully_arresting_detaining
+          options:
+            - [ "unlawfully arresting or detaining someone" ]
+            - [ { sep: or }, " using unreasonable or excessive force in his or her duties" ]
+        - ". Instruction 2670 explains "
+        - any: when_arrest_detention
+          options:
+            - [ "when an arrest or detention is unlawful" ]
+            - [ { sep: and }, " when force is unreasonable or excessive" ]
+        - "."
+      if: peace_officer_is_not
+people: { officer: { label: "Officer", uses: [ name, agency ] } }

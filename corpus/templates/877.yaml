@@ -1,0 +1,102 @@
+# CALCRIM No. 877. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "877"
+title: "Assault With Caustic Chemicals (Pen. Code, § 244)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "95eb75964555009cc2a09877bb58ba33c6391364989ab2168f5e2dfec68c4ee2"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: placing
+    type: multi
+    options: [ { id: o1, label: placing }, { id: o2, label: throwing } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 244”?"
+  - id: placed
+    type: multi
+    options:
+      - { id: o1, label: placed }
+      - { id: o2, label: threw }
+      - { id: o3, label: "caused to be placed" }
+      - { id: o4, label: "caused to be thrown" }
+    prompt: "Which apply? (one or more)"
+  - id: caustic_chemical
+    type: multi
+    options:
+      - { id: o1, label: "caustic chemical" }
+      - { id: o2, label: "corrosive acid" }
+      - { id: o3, label: "flammable substance" }
+      - { id: o4, label: vitriol }
+    prompt: "Which apply? (one or more)"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: flammable_substance_includes_gasoline
+    type: boolean
+    prompt: "Include “A flammable substance includes gasoline, petroleum products, or flamm…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: placing, options: [ [ placing ], [ { sep: or }, " throwing" ] ] }
+    - " caustic chemicals on someone else "
+    - { opt: [ "in violation of Penal Code section 244" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully and maliciously "
+          - any: placed
+            options:
+              - [ placed, { sep: "," } ]
+              - [ threw, { sep: "," } ]
+              - [ "caused to be placed", { sep: "," } ]
+              - [ { sep: or }, " caused to be thrown" ]
+          - " any "
+          - any: caustic_chemical
+            options:
+              - [ "caustic chemical", { sep: "," } ]
+              - [ "corrosive acid", { sep: "," } ]
+              - [ "flammable substance", { sep: "," } ]
+              - [ { sep: or }, " vitriol" ]
+          - " on someone else"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to injure the flesh of or disfigure the other person’s body"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on self-defense or defense of another"
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - opt:
+        - "A "
+        - { em: "flammable substance" }
+        - " includes gasoline, petroleum products, or flammable liquids with a flashpoint of 150 degrees Fahrenheit or less."
+      if: flammable_substance_includes_gasoline
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to disturb, defraud, annoy, or injure someone else."

@@ -1,0 +1,64 @@
+# CALCRIM No. 733. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "733"
+title: "Special Circumstances: Murder With Torture (Pen. Code, § 190.2(a)(18))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013, September 2023"
+  body_sha256: c7e382502ec60cd1722a9fc85d9e0a4186b6b0568d0ad6f33d11d27f7f163746
+review: "machine-checked"
+questions:
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 190.2(a)(18)”?"
+  - id: element_4_alternative
+    type: choice
+    options:
+      - { id: o1, label: "A—on or after June 6, 1990" }
+      - { id: o2, label: "B—before June 6, 1990" }
+    prompt: "Which alternative for element 4?"
+body:
+  - - "The defendant is charged with the special circumstance of murder involving the infliction of torture "
+    - opt: [ "in violation of Penal Code section 190.2", "(", a, ")", "(", "18", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intended to kill "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant also intended to inflict extreme physical pain and suffering on "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " while that person was still alive"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant intended to inflict such pain and suffering on "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+          - " for the calculated purpose of revenge, extortion, persuasion, or any other sadistic reason"
+        end: ";"
+      - alt: element_4_alternative
+        options:
+          - note: "Alternative A—on or after June 6, 1990"
+            elements:
+              - n: "4"
+                text:
+                  - "The defendant did an act involving the infliction of extreme physical pain and suffering on "
+                  - { field: "decedent.name", hint: "insert name of decedent" }
+                end: "."
+          - note: "Alternative B—before June 6, 1990"
+            elements:
+              - n: "4"
+                text:
+                  - "The defendant in fact inflicted extreme physical pain on "
+                  - { field: "decedent.name", hint: "insert name of decedent" }
+                end: "."
+        and: "AND"
+  - [ "There is no requirement that the person killed be aware of the pain." ]
+people: { decedent: { label: "Decedent", uses: [ name ] } }

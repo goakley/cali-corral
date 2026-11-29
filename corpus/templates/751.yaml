@@ -1,0 +1,81 @@
+# CALCRIM No. 751. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "751"
+title: "Second Degree Murder With Prior Prison for Murder (Pen. Code, § 190.05)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "67d1a1235c525939e6e727837a8a00f22ebad5883f1f0da138c2c7671702ca31"
+review: "machine-checked"
+questions:
+  - id: first_second
+    type: choice
+    options: [ { id: o1, label: first }, { id: o2, label: second } ]
+    prompt: "Choose one"
+  - id: conviction_is_same_as
+    type: boolean
+    prompt: "Include “A conviction of ___ is the same as a conviction for (first/second) de…”?"
+  - id: for_purpose_this_allegation
+    type: boolean
+    prompt: "Include “For the purpose of this allegation, serving time in ___ qualifies as…”?"
+  - id: in_deciding_whether_people
+    type: boolean
+    prompt: "Include “In deciding whether the People have proved this allegation, consider…”?"
+  - id: for_limited_purpose
+    type: boolean
+    prompt: "Include “or for the limited purpose of ___”?"
+  - id: consider_evidence_presented_on
+    type: boolean
+    prompt: "Include “Consider the evidence presented on this allegation only when deciding…”?"
+  - id: you_may_not_return
+    type: boolean
+    prompt: "Include “You may not return a finding that this allegation has or has not been…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged with the additional allegation of having previously served a prison term for murder. You must now decide if the People have proved this allegation."
+  - [ "To prove that this allegation is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was convicted previously of murder in the "
+          - { choice: first_second, options: [ [ first ], [ second ] ] }
+          - " degree"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant served time in prison as a result of that conviction" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A conviction of "
+        - { field: "text.name_offense_from_other", hint: "insert name of offense from other state" }
+        - " is the same as a conviction for "
+        - { choice: first_second, options: [ [ first ], [ second ] ] }
+        - " degree murder."
+      if: conviction_is_same_as
+  - - opt:
+        - "For the purpose of this allegation, serving time in "
+        - field: "text.name_institution_from_pen"
+          hint: "insert name of institution from Pen. Code, § 190.05"
+        - " qualifies as serving time in prison."
+      if: for_purpose_this_allegation
+  - { note: "Limiting instruction alternative A—bifurcated trial" }
+  - - opt:
+        - "In deciding whether the People have proved this allegation, consider only the evidence presented in this proceeding. Do not consider your verdict or any evidence from the earlier part of the trial."
+      if: in_deciding_whether_people
+  - { note: "Limiting instruction alternative B—nonbifurcated trial" }
+  - - opt:
+        - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " alleged "
+        - opt:
+            - "or for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., assessing credibility of the defendant"
+          if: for_limited_purpose
+        - ". Do not consider this evidence for any other purpose."
+      if: consider_evidence_presented_on
+  - - opt:
+        - "You may not return a finding that this allegation has or has not been proved unless all 12 of you agree on that finding."
+      if: you_may_not_return

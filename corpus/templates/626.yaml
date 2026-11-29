@@ -1,0 +1,39 @@
+# CALCRIM No. 626. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "626"
+title: "Voluntary Intoxication Causing Unconsciousness: Effects on Homicide Crimes (Pen. Code, § 29.4)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2014"
+  body_sha256: aa056eed650d02c8a181f55a0e7f59bc639b42ac5615d097dcebce481f59d76a
+review: "machine-checked"
+questions:
+  - id: murder
+    type: multi
+    options: [ { id: o1, label: murder }, { id: o2, label: "voluntary manslaughter" } ]
+    prompt: "Which apply? (one or more)"
+body:
+  - - "Voluntary intoxication may cause a person to be unconscious of his or her actions. A very intoxicated person may still be capable of physical movement but may not be aware of his or her actions or the nature of those actions."
+  - - "A person is "
+    - { em: "voluntarily intoxicated" }
+    - " if he or she becomes intoxicated by willingly using any intoxicating drug, drink, or other substance knowing that it could produce an intoxicating effect, or willingly assuming the risk of that effect."
+  - - "When a person voluntarily causes his or her own intoxication to the point of unconsciousness, the person assumes the risk that while unconscious he or she will commit acts inherently dangerous to human life. If someone dies as a result of the actions of a person who was unconscious due to voluntary intoxication, then the killing is involuntary manslaughter."
+  - [ "Involuntary manslaughter has been proved if you find beyond a reasonable doubt that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant killed without legal justification or excuse" ], end: ";" }
+      - { n: "2", text: [ "The defendant did not act with the intent to kill" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant did not act with a conscious disregard for human life" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "As a result of voluntary intoxication, the defendant was not conscious of "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " actions or the nature of those actions"
+        end: "."
+        and: "AND"
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant was not unconscious. If the People have not met this burden, you must find the defendant not guilty of "
+    - { any: murder, options: [ [ murder ], [ { sep: or }, " voluntary manslaughter" ] ] }
+    - "."

@@ -1,0 +1,228 @@
+# CALCRIM No. 641. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "641"
+title: "Deliberations and Completion of Verdict Forms: For Use When Defendant Is Charged With First Degree Murder and Jury Is Given Only One Not Guilty Verdict Form for Each Count; Not to Be Used When Both Voluntary and Involuntary Manslaughter Are Lesser Included Offenses"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, August 2009, September 2024"
+  body_sha256: eb8f87c2618363e6e57ad5b4fde6982607529c8085df6b77cea4f73c3ee454c8
+review: "machine-checked"
+questions:
+  - id: murder_manslaughter
+    type: choice
+    options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
+    prompt: "Choose one"
+  - id: for_each_count_charging
+    type: boolean
+    prompt: "Include “For each count charging (murder/manslaughter),”?"
+  - id: have_been_will_be
+    type: choice
+    options: [ { id: o1, label: "have been" }, { id: o2, label: "will be" } ]
+    prompt: "Choose one"
+  - id: guilty_first_degree_murder
+    type: boolean
+    prompt: "Include “guilty of first degree murder”?"
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: guilty_second_degree_murder
+    type: boolean
+    prompt: "Include “guilty of second degree murder”?"
+  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: guilty_voluntary_manslaughter
+    type: boolean
+    prompt: "Include “guilty of voluntary manslaughter”?"
+  - { id: choice_3, type: boolean, prompt: "Include “,”?" }
+  - id: guilty_involuntary_manslaughter
+    type: boolean
+    prompt: "Include “guilty of involuntary manslaughter”?"
+  - { id: choice_4, type: boolean, prompt: "Include “,”?" }
+  - id: and_or_or
+    type: choice
+    options: [ { id: o1, label: and }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+  - id: second_degree_murder
+    type: multi
+    options:
+      - { id: o1, label: "second degree murder" }
+      - { id: o2, label: "[(and/or)] voluntary" }
+      - { id: o3, label: involuntary }
+    prompt: "Which apply? (one or more)"
+  - { id: all, type: boolean, prompt: "Include “all of”?" }
+  - id: as_with_all_charges
+    type: boolean
+    prompt: "Include “As with all the charges in this case,”?"
+  - { id: per_count, type: boolean, prompt: "Include “per count”?" }
+  - id: return_unused_verdict_forms
+    type: boolean
+    prompt: "Include “Return the unused verdict forms to me, unsigned.”?"
+  - { id: for_that_count, type: boolean, prompt: "Include “for that count”?" }
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“If all of you agree that the defendant is not gui…”)?"
+  - { id: on_that_count, type: boolean, prompt: "Include “on that count”?" }
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“If all of you agree that the defendant is not gui…”)?"
+  - id: element_5_2
+    type: boolean
+    prompt: "Include element 5 (“If all of you agree that the defendant is not gui…”)?"
+  - id: voluntary_involuntary
+    type: choice
+    options: [ { id: o1, label: voluntary }, { id: o2, label: involuntary } ]
+    prompt: "Choose one"
+  - id: element_3_2
+    type: boolean
+    prompt: "Include element 3 (“If all of you agree that the defendant is not gui…”)?"
+  - { id: charge_plural, type: boolean, prompt: "Include the “s” in “charge[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - opt:
+        - "For each count charging "
+        - { choice: murder_manslaughter, options: [ [ murder ], [ manslaughter ] ] }
+        - ","
+      if: for_each_count_charging
+    - " "
+    - { when: [ "!for_each_count_charging", for_each_count_charging ], options: [ [ "Y" ], [ y ] ] }
+    - "ou "
+    - { choice: have_been_will_be, options: [ [ "have been" ], [ "will be" ] ] }
+    - " given verdict forms for "
+    - { opt: [ "guilty of first degree murder" ], if: guilty_first_degree_murder }
+    - { opt: [ "," ], if: choice }
+    - " "
+    - { opt: [ "guilty of second degree murder" ], if: guilty_second_degree_murder }
+    - { opt: [ "," ], if: choice_2 }
+    - " "
+    - { opt: [ "guilty of voluntary manslaughter" ], if: guilty_voluntary_manslaughter }
+    - { opt: [ "," ], if: choice_3 }
+    - " "
+    - { opt: [ "guilty of involuntary manslaughter" ], if: guilty_involuntary_manslaughter }
+    - { opt: [ "," ], if: choice_4 }
+    - " and not guilty."
+  - - "It is up to you to decide the order in which you consider these different kinds of homicide and the relevant evidence. For example, you do not have to reach a verdict on the first degree murder charge"
+    - { opt: [ s ], if: charge_plural }
+    - " before considering the "
+    - any: second_degree_murder
+      options:
+        - [ "second degree murder", { sep: "," } ]
+        - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " voluntary" ]
+        - [ involuntary ]
+    - " manslaughter charge"
+    - { opt: [ s ], if: charge_plural }
+    - ". However, I can accept a verdict of guilty of a lesser crime only if all of you have found the defendant not guilty of "
+    - { opt: [ "all of" ], if: all }
+    - " the greater crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - - { opt: [ "As with all the charges in this case," ], if: as_with_all_charges }
+    - " "
+    - { when: [ "!as_with_all_charges", as_with_all_charges ], options: [ [ "To" ], [ to ] ] }
+    - " return a verdict of guilty or not guilty on a count, you must all agree on that decision."
+  - - "Follow these directions before you give me any completed and signed, final verdict form. You will complete and sign only one verdict form "
+    - { opt: [ "per count" ], if: per_count }
+    - ". "
+    - opt: [ "Return the unused verdict forms to me, unsigned." ]
+      if: return_unused_verdict_forms
+  - elements:
+      - n: "1"
+        text:
+          - "If all of you agree that the People have proved beyond a reasonable doubt that the defendant is guilty of first degree murder, complete and sign that verdict form. Do not complete or sign any other verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+      - n: "2"
+        text:
+          - "If all of you cannot agree whether the defendant is guilty of first degree murder, inform me only that you cannot reach an agreement and do not complete or sign any verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+      - note: "In addition to paragraphs 1–2, give the following if the jury is instructed on second degree murder as a lesser included offense."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder but also agree that the defendant is guilty of second degree murder, complete and sign the form for guilty of second degree murder. Do not complete or sign any other verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+        if: element_3
+      - n: "4"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder but cannot agree whether the defendant is guilty of second degree murder, inform me that you cannot reach agreement "
+          - { opt: [ "on that count" ], if: on_that_count }
+          - ". Do not complete or sign any verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+      - note: "In addition to paragraphs 1–4, give the following if the jury is instructed on second degree murder as the only lesser included offense."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder and not guilty of second degree murder, complete and sign the not guilty verdict form. Do not complete or sign any other verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+        if: element_5
+      - note: "In addition to paragraphs 1–4, give the following if the jury is instructed on second degree murder and only one form of manslaughter (voluntary or involuntary) as lesser included offenses."
+        governs: [ element_5_2 ]
+      - n: "5"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder and not guilty of second degree murder, but also agree that the defendant is guilty of "
+          - { choice: voluntary_involuntary, options: [ [ voluntary ], [ involuntary ] ] }
+          - " manslaughter, complete and sign the form for guilty of "
+          - { choice: voluntary_involuntary, options: [ [ voluntary ], [ involuntary ] ] }
+          - " manslaughter. Do not complete or sign any other verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+        if: element_5_2
+        span: start
+      - n: "6"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder and not guilty of second degree murder, but cannot agree whether the defendant is guilty of "
+          - { choice: voluntary_involuntary, options: [ [ voluntary ], [ involuntary ] ] }
+          - " manslaughter, inform me that you cannot reach agreement "
+          - { opt: [ "on that count" ], if: on_that_count }
+          - ". Do not complete or sign any verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+        if: element_5_2
+        span: middle
+      - n: "7"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder, not guilty of second degree murder, and not guilty of "
+          - { choice: voluntary_involuntary, options: [ [ voluntary ], [ involuntary ] ] }
+          - " manslaughter, complete and sign the verdict forms for not guilty. Do not complete or sign any other verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+        if: element_5_2
+        span: end
+      - note: "In addition to paragraphs 1–2, give the following if the jury is not instructed on second degree murder and the jury is instructed on one form of manslaughter (voluntary or involuntary) as the only lesser included offense."
+        governs: [ element_3_2 ]
+      - n: "3"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder but also agree that the defendant is guilty of "
+          - { choice: voluntary_involuntary, options: [ [ voluntary ], [ involuntary ] ] }
+          - " manslaughter, complete and sign the form for guilty of "
+          - { choice: voluntary_involuntary, options: [ [ voluntary ], [ involuntary ] ] }
+          - " manslaughter. Do not complete or sign any other verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+        if: element_3_2
+        span: start
+      - n: "4"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder but cannot agree whether the defendant is guilty of "
+          - { choice: voluntary_involuntary, options: [ [ voluntary ], [ involuntary ] ] }
+          - " manslaughter, inform me that you cannot reach agreement "
+          - { opt: [ "for that count" ], if: for_that_count }
+          - ". Do not complete or sign any verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+        if: element_3_2
+        span: middle
+      - n: "5"
+        text:
+          - "If all of you agree that the defendant is not guilty of first degree murder or "
+          - { choice: voluntary_involuntary, options: [ [ voluntary ], [ involuntary ] ] }
+          - " manslaughter, complete and sign the verdict form for not guilty. Do not complete or sign any other verdict forms "
+          - { opt: [ "for that count" ], if: for_that_count }
+        end: "."
+        if: element_3_2
+        span: end
+    plain: true
+  - note: "If the jury is instructed on both voluntary and involuntary manslaughter as lesser included offenses, whether the jury is instructed on second degree murder or not, the court must give the jury guilty and not guilty verdict forms as to first degree murder and all lesser crimes, and instruct pursuant to CALCRIM No. 640."

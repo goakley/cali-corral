@@ -1,0 +1,235 @@
+# CALCRIM No. 852A. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "852A"
+title: "Evidence of Uncharged Domestic Violence"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, April 2008, February 2014, March 2017, October 2021, September 2024,* February 2026"
+  body_sha256: "19a653ede653afc7c6133714bd1b27e58d4904e8af94a9bb98c49fdd7d33a702"
+review: "machine-checked"
+questions:
+  - { id: may_have, type: boolean, prompt: "Include “may have”?" }
+  - { id: specifically, type: boolean, prompt: "Include “, specifically: ___”?" }
+  - id: adult_fully_emancipated_minor
+    type: choice
+    options: [ { id: o1, label: "an adult" }, { id: o2, label: "a fully emancipated minor" } ]
+    prompt: "Choose one"
+  - id: spouse
+    type: multi
+    options:
+      - { id: o1, label: spouse }
+      - { id: o2, label: "former spouse" }
+      - { id: o3, label: cohabitant }
+      - { id: o4, label: "former cohabitant" }
+      - { id: o5, label: "person with whom the defendant has had a child" }
+      - { id: o6, label: "person who dated or is dating the defendant" }
+      - { id: o7, label: "person who was or is engaged to the defendant" }
+    prompt: "Which apply? (one or more)"
+  - id: domestic_violence_means_abuse
+    type: boolean
+    prompt: "Include “Domestic violence means abuse committed against (an adult/a fully ema…”?"
+  - id: spouse_2
+    type: multi
+    options:
+      - { id: o1, label: spouse }
+      - { id: o2, label: "former spouse" }
+      - { id: o3, label: cohabitant }
+      - { id: o4, label: "former cohabitant" }
+      - { id: o5, label: "person with whom the defendant has had a child" }
+      - { id: o6, label: "person who dated or is dating the defendant" }
+      - { id: o7, label: "person who was or is engaged to the defendant" }
+      - { id: o8, label: child }
+      - { id: o9, label: grandchild }
+      - { id: o10, label: parent }
+      - { id: o11, label: grandparent }
+      - { id: o12, label: brother }
+      - { id: o13, label: sister }
+      - { id: o14, label: "father-in-law" }
+      - { id: o15, label: "mother-in-law" }
+      - { id: o16, label: "brother-in-law" }
+      - { id: o17, label: "sister-in-law" }
+      - { id: o18, label: "son-in-law" }
+      - { id: o19, label: "daughter-in-law" }
+      - { id: o20, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: domestic_violence_means_abuse_2
+    type: boolean
+    prompt: "Include “Domestic violence means abuse committed against a (spouse[,]/[or] for…”?"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: committing_sexual_assault
+    type: boolean
+    prompt: "Include “committing sexual assault”?"
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: or_2, type: boolean, prompt: "Include “or”?" }
+  - { id: engaging_in, type: boolean, prompt: "Include “, or engaging in ___”?" }
+  - id: fully_emancipated_minor_is
+    type: boolean
+    prompt: "Include “A fully emancipated minor is a person under the age of 18 who has gai…”?"
+  - id: term_cohabitant_means_person
+    type: boolean
+    prompt: "Include “The term cohabitant means a person who lives with an unrelated person…”?"
+  - id: term_cohabitant_means_person_2
+    type: boolean
+    prompt: "Include “The term cohabitant means a person who regularly resides in the house…”?"
+  - { id: did_commit, type: boolean, prompt: "Include “and did commit”?" }
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: charge
+    type: multi
+    options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
+    prompt: "Which apply? (one or more)"
+  - id: except_for_limited_purpose
+    type: boolean
+    prompt: "Include “except for the limited purpose of ___”?"
+  - id: do_not_consider_this
+    type: boolean
+    prompt: "Include “Do not consider this evidence for any other purpose [except for the l…”?"
+body:
+  - - "The People presented evidence that the defendant "
+    - { opt: [ "may have" ], if: may_have }
+    - " committed domestic violence that was not charged in this case"
+    - opt:
+        - ", specifically: "
+        - field: "text.other_domestic_violence_alleged"
+          hint: "insert other domestic violence alleged"
+      if: specifically
+    - "."
+  - { note: "Alternative A—As defined in Pen. Code, § 13700" }
+  - - opt:
+        - { em: "Domestic violence" }
+        - " means abuse committed against "
+        - choice: adult_fully_emancipated_minor
+          options: [ [ "an adult" ], [ "a fully emancipated minor" ] ]
+        - " who is a "
+        - any: spouse
+          options:
+            - [ spouse, { sep: "," } ]
+            - [ { sep: or }, " former spouse", { sep: "," } ]
+            - [ { sep: or }, " cohabitant", { sep: "," } ]
+            - [ { sep: or }, " former cohabitant", { sep: "," } ]
+            - [ { sep: or }, " person with whom the defendant has had a child", { sep: "," } ]
+            - [ { sep: or }, " person who dated or is dating the defendant", { sep: "," } ]
+            - [ { sep: or }, " person who was or is engaged to the defendant" ]
+        - "."
+      if: domestic_violence_means_abuse
+  - { note: "Alternative B—As defined in Fam. Code, § 6211" }
+  - - opt:
+        - { em: "Domestic violence" }
+        - " means abuse committed against a "
+        - any: spouse_2
+          options:
+            - [ spouse, { sep: "," } ]
+            - [ { sep: or }, " former spouse", { sep: "," } ]
+            - [ { sep: or }, " cohabitant", { sep: "," } ]
+            - [ { sep: or }, " former cohabitant", { sep: "," } ]
+            - [ { sep: or }, " person with whom the defendant has had a child", { sep: "," } ]
+            - [ { sep: or }, " person who dated or is dating the defendant", { sep: "," } ]
+            - [ { sep: or }, " person who was or is engaged to the defendant" ]
+            - [ { sep: or }, " child", { sep: "," } ]
+            - [ { sep: or }, " grandchild", { sep: "," } ]
+            - [ { sep: or }, " parent", { sep: "," } ]
+            - [ { sep: or }, " grandparent", { sep: "," } ]
+            - [ { sep: or }, " brother", { sep: "," } ]
+            - [ { sep: or }, " sister", { sep: "," } ]
+            - [ { sep: or }, " father-in-law", { sep: "," } ]
+            - [ { sep: or }, " mother-in-law", { sep: "," } ]
+            - [ { sep: or }, " brother-in-law", { sep: "," } ]
+            - [ { sep: or }, " sister-in-law", { sep: "," } ]
+            - [ { sep: or }, " son-in-law", { sep: "," } ]
+            - [ { sep: or }, " daughter-in-law", { sep: "," } ]
+            - - { sep: or }
+              - " "
+              - field: "text.relationship_consanguinity_affinity_within"
+                hint: "insert relationship of consanguinity or affinity within the second degree"
+        - " of the defendant."
+      if: domestic_violence_means_abuse_2
+  - - { em: "Abuse" }
+    - " means intentionally or recklessly causing or attempting to cause bodily injury, "
+    - { opt: [ or ], if: or }
+    - " "
+    - { opt: [ "committing sexual assault" ], if: committing_sexual_assault }
+    - { opt: [ "," ], if: choice }
+    - " "
+    - { opt: [ or ], if: or_2 }
+    - " placing another person in reasonable fear of imminent serious bodily injury to himself or herself or to someone else"
+    - opt:
+        - ", or engaging in "
+        - field: "text.behavior_that_was_could"
+          hint: "insert behavior that was or could be enjoined pursuant to Fam. Code, § 6320"
+      if: engaging_in
+    - "."
+  - - opt:
+        - "A "
+        - { em: "fully emancipated minor" }
+        - " is a person under the age of 18 who has gained certain adult rights by marrying, being on active duty for the United States armed services, or otherwise being declared emancipated under the law."
+      if: fully_emancipated_minor_is
+  - { note: "Definition of cohabitant under Pen. Code, § 13700(b)" }
+  - - opt:
+        - "The term "
+        - { em: cohabitant }
+        - " means a person who lives with an unrelated person for a substantial period of time, resulting in some permanency of the relationship. Factors that may determine whether people are cohabiting include, but are not limited to, "
+        - "("
+        - "1"
+        - ")"
+        - " sexual relations between the parties while sharing the same residence, "
+        - "("
+        - "2"
+        - ")"
+        - " sharing of income or expenses, "
+        - "("
+        - "3"
+        - ")"
+        - " joint use or ownership of property, "
+        - "("
+        - "4"
+        - ")"
+        - " the parties’ holding themselves out as spouses, "
+        - "("
+        - "5"
+        - ")"
+        - " the parties’ registering as domestic partners, "
+        - "("
+        - "6"
+        - ")"
+        - " the continuity of the relationship, and "
+        - "("
+        - "7"
+        - ")"
+        - " the length of the relationship."
+      if: term_cohabitant_means_person
+  - { note: "Definition of cohabitant under Fam. Code, § 6209" }
+  - - opt:
+        - "The term "
+        - { em: cohabitant }
+        - " means a person who regularly resides in the household. "
+        - { em: "Former cohabitant" }
+        - " means a person who formerly regularly resided in the household."
+      if: term_cohabitant_means_person_2
+  - - "You may consider this evidence only if the People have proved by a preponderance of the evidence that the defendant in fact committed the uncharged domestic violence. Proof by a preponderance of the evidence is a different burden of proof from proof beyond a reasonable doubt. A fact is proved by a preponderance of the evidence if you conclude that it is more likely than not that the fact is true."
+  - - "If the People have not met this burden of proof, you must disregard this evidence entirely."
+  - - "If you decide that the defendant committed the uncharged domestic violence, you may, but are not required to, conclude from that evidence that the defendant was disposed or inclined to commit domestic violence and, based on that decision, also conclude that the defendant was likely to commit "
+    - { opt: [ "and did commit" ], if: did_commit }
+    - " "
+    - field: "text.charged_offense_s_involving"
+      hint: "insert charged offense[s] involving domestic violence"
+    - ", as charged here. If you conclude that the defendant committed the uncharged domestic violence, that conclusion is only one factor to consider along with all the other evidence. It is not sufficient by itself to prove that the defendant is guilty of "
+    - field: "text.charged_offense_s_involving"
+      hint: "insert charged offense[s] involving domestic violence"
+    - ". The People must still prove "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " "
+    - { any: charge, options: [ [ charge ], [ { sep: and }, " allegation" ] ] }
+    - " beyond a reasonable doubt."
+  - - opt:
+        - "Do not consider this evidence for any other purpose "
+        - opt:
+            - "except for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., determining the defendant’s credibility"
+          if: except_for_limited_purpose
+        - "."
+      if: do_not_consider_this

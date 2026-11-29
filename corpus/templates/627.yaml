@@ -1,0 +1,21 @@
+# CALCRIM No. 627. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "627"
+title: "Hallucination: Effect on Premeditation"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2015, September 2017"
+  body_sha256: "951dd2f9d0e4f510133de063aa1c720df76f5c023861844d723aa81b0160cc1a"
+review: "machine-checked"
+questions:
+  - id: otherwise_perceiving
+    type: boolean
+    prompt: "Include “or otherwise perceiving”?"
+body:
+  - - "A hallucination is a perception not based on objective reality. In other words, a person has a hallucination when that person believes that he or she is seeing or hearing "
+    - { opt: [ "or otherwise perceiving" ], if: otherwise_perceiving }
+    - " something that is not actually present or happening."
+  - - "You may consider evidence of hallucinations, if any, in deciding whether the defendant acted with deliberation and premeditation."
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant acted with deliberation and premeditation. If the People have not met this burden, you must find the defendant not guilty of first degree murder."

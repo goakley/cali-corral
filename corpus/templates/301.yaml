@@ -13,12 +13,8 @@ questions:
   - id: unless_i_instruct_you
     type: boolean
     prompt: "Include “Unless I instruct you otherwise,”?"
-  - id: the_or_the
-    type: choice
-    options: [ { id: o1, label: "The" }, { id: o2, label: the } ]
-    prompt: "Choose one"
 body:
   - - { opt: [ "Unless I instruct you otherwise," ], if: unless_i_instruct_you }
     - " "
-    - { choice: the_or_the, options: [ [ "The" ], [ the ] ] }
+    - { when: [ "!unless_i_instruct_you", unless_i_instruct_you ], options: [ [ "The" ], [ the ] ] }
     - " testimony of only one witness can prove any fact. Before you conclude that the testimony of one witness proves a fact, you should carefully review all the evidence."

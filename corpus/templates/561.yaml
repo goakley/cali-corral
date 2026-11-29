@@ -99,9 +99,9 @@ body:
       - n: "4"
         text:
           - "In response to "
-          - { field: "text.f8" }
-          - "’s "
-          - { note: "insert name[s] or description[s] of alleged provocateur[s]" }
+          - field: "text.name_s_description_s"
+            hint: "insert name[s] or description[s] of alleged provocateur[s]"
+            possessive: "’s"
           - " provocative act, "
           - { field: "third_party.name", hint: "insert name or description of third party" }
           - " killed "
@@ -109,13 +109,11 @@ body:
         end: ";"
       - n: "5"
         text:
-          - { field: "text.f11" }
-          - "’s "
-          - { note: "insert name of decedent" }
+          - { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" }
           - " death was the natural and probable consequence of "
-          - { field: "text.f12" }
-          - "’s "
-          - { note: "insert name[s] or description[s] of alleged provocateur[s]" }
+          - field: "text.name_s_description_s"
+            hint: "insert name[s] or description[s] of alleged provocateur[s]"
+            possessive: "’s"
           - " provocative act"
         end: "."
         and: "AND"
@@ -157,9 +155,9 @@ body:
         text:
           - { pronoun: defendant, forms: [ "He", "She" ] }
           - " knew of "
-          - { field: "text.f16" }
-          - "’s "
-          - { note: "insert name[s] or description[s] of alleged provocateur[s]" }
+          - field: "text.name_s_description_s"
+            hint: "insert name[s] or description[s] of alleged provocateur[s]"
+            possessive: "’s"
           - " criminal purpose to commit "
           - { field: "text.underlying_crime", hint: "insert underlying crime" }
         end: ";"
@@ -181,43 +179,39 @@ body:
         - " is being committed and does nothing to stop it."
       if: accomplice_does_not_need
   - - "In order to prove that "
-    - { field: "text.f20" }
-    - "’s "
-    - { note: "insert name of decedent" }
+    - { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" }
     - " death was the "
     - { em: "natural and probable consequence" }
     - " of "
-    - { field: "text.f21" }
-    - "’s "
-    - { note: "insert name[s] or description[s] of alleged provocateur[s]" }
+    - field: "text.name_s_description_s"
+      hint: "insert name[s] or description[s] of alleged provocateur[s]"
+      possessive: "’s"
     - " provocative act, the People must prove that:"
   - elements:
       - n: "1"
         text:
           - "A reasonable person in "
-          - { field: "text.f22" }
-          - "’s "
-          - { note: "insert name[s] or description[s] of alleged provocateur[s]" }
+          - field: "text.name_s_description_s"
+            hint: "insert name[s] or description[s] of alleged provocateur[s]"
+            possessive: "’s"
           - " position would have foreseen that there was a high probability that "
           - { pronoun: defendant, forms: [ his, her, their ] }
           - " act could begin a chain of events resulting in someone’s death"
         end: ";"
       - n: "2"
         text:
-          - { field: "text.f23" }
-          - "’s "
-          - { note: "insert name[s] or description[s] of alleged provocateur[s]" }
+          - field: "text.name_s_description_s"
+            hint: "insert name[s] or description[s] of alleged provocateur[s]"
+            possessive: "’s"
           - " act was a direct and substantial factor in causing "
-          - { field: "text.f24" }
-          - "’s "
-          - { note: "insert name of decedent" }
+          - { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" }
           - " death"
         end: ";"
       - n: "3"
         text:
-          - { field: "text.f25" }
-          - "’s "
-          - { note: "insert name or description of decedent" }
+          - field: "decedent.name"
+            hint: "insert name or description of decedent"
+            possessive: "’s"
           - " death would not have happened if "
           - field: "text.name_s_description_s"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
@@ -252,15 +246,15 @@ body:
   - { note: "Accomplice Deceased" }
   - - opt:
         - "If you decide that the only provocative act that caused "
-        - { field: "text.f30" }
-        - "’s "
-        - { note: "insert name of deceased accomplice" }
+        - field: "deceased_accomplice.name"
+          hint: "insert name of deceased accomplice"
+          possessive: "’s"
         - " death was committed by "
         - { field: "deceased_accomplice.name", hint: "insert name of deceased accomplice" }
         - ", then the defendant is not guilty of "
-        - { field: "text.f32" }
-        - "’s "
-        - { note: "insert name of deceased accomplice" }
+        - field: "deceased_accomplice.name"
+          hint: "insert name of deceased accomplice"
+          possessive: "’s"
         - " murder."
       if: if_you_decide_that
   - { note: "Independent Criminal Act" }
@@ -282,9 +276,9 @@ body:
           - n: "1"
             text:
               - "As a result of "
-              - { field: "text.f35" }
-              - "’s "
-              - { note: "insert name[s] or description[s] of alleged provocateur[s]" }
+              - field: "text.name_s_description_s"
+                hint: "insert name[s] or description[s] of alleged provocateur[s]"
+                possessive: "’s"
               - " provocative act, "
               - { field: "decedent.name", hint: "insert name of decedent" }
               - " was killed while "

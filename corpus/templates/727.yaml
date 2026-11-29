@@ -1,0 +1,70 @@
+# CALCRIM No. 727. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "727"
+title: "Special Circumstances: Lying in Wait—Before March 8, 2000 (Former Pen. Code, § 190.2(a)(15))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "17ff858433b9e9bcb7c067d2d61fdcbf95d989ed048cdfec26857933c386e428"
+review: "machine-checked"
+questions:
+  - id: in_violation_former_penal
+    type: boolean
+    prompt: "Include “in violation of former Penal Code section 190.2(a)(15)”?"
+  - id: person_can_conceal_his
+    type: boolean
+    prompt: "Include “A person can conceal his or her purpose even if the person killed is…”?"
+  - id: concealment_can_be_accomplished
+    type: boolean
+    prompt: "Include “The concealment can be accomplished by ambush or some other secret pl…”?"
+body:
+  - - "The defendant is charged with the special circumstance of murder committed while lying in wait "
+    - opt: [ "in violation of former Penal Code section 190.2", "(", a, ")", "(", "15", ")" ]
+      if: in_violation_former_penal
+    - "."
+  - [ "To prove that this special circumstance is true, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intentionally killed "
+          - { field: "decedent.name", hint: "insert name of decedent" }
+        end: ";"
+      - n: "2"
+        text: [ "The defendant committed the murder while lying in wait" ]
+        end: "."
+        and: "AND"
+  - [ "A person commits murder while lying in wait if:" ]
+  - elements:
+      - n: "1"
+        text: [ "He or she concealed his or her purpose from the person killed" ]
+        end: ";"
+      - { n: "2", text: [ "He or she waited and watched for an opportunity to act" ], end: ";" }
+      - n: "3"
+        text:
+          - "Immediately after watching and waiting, he or she made a surprise attack on the person killed from a position of advantage"
+        end: ";"
+      - n: "4"
+        text: [ "He or she intended to kill the person by taking the person by surprise" ]
+        end: "."
+        and: "AND"
+  - - "The lying in wait does not need to continue for any particular period of time, but its duration must be substantial and must show a state of mind equivalent to deliberation and premeditation."
+  - - "The defendant acted "
+    - { em: deliberately }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " carefully weighed the considerations for and against "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " choice and, knowing the consequences, decided to kill. The defendant acted with "
+    - { em: premeditation }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " decided to kill before committing the act that caused death."
+  - - "In order for a murder to be committed while lying in wait, the attack must immediately follow the period of watching and waiting. The lethal acts must begin at and flow continuously from the moment the concealment and watchful waiting ends. If there is a detectable interval between the period of watching and waiting and the period during which the killing takes place, then the murder is not committed while lying in wait. If you have a reasonable doubt whether the murder was committed while lying in wait, you must find this special circumstance has not been proved."
+  - - opt:
+        - "A person can conceal his or her purpose even if the person killed is aware of the other person’s physical presence."
+      if: person_can_conceal_his
+  - - opt: [ "The concealment can be accomplished by ambush or some other secret plan." ]
+      if: concealment_can_be_accomplished
+people: { decedent: { label: "Decedent", uses: [ name ] } }
