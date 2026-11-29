@@ -9,6 +9,12 @@ source:
   revision_line: "New September 2022; Revised October 2026"
   body_sha256: "637d3e10a2c65cfc3dec29bcd0d408694dcaa734af87d563a61a91540c1c43ca"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a aircraft”. Reproduced as printed. (2 places.)"
+    evidence: "calcrim-2026-supplement, PDF p. 88, lines 24–25 and 37–38 (“a (building/railroad car/aircraft/…)”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - { id: a, type: boolean, prompt: "Include “a”?" }
@@ -244,6 +250,7 @@ body:
           - " to break or enter into a "
           - choice: building_railroad_car_aircraft
             options: [ [ building ], [ "railroad car" ], [ aircraft ], [ vessel ], [ "trailer coach" ], [ vehicle ] ]
+          - { erratum: e1 }
         end: ";"
       - n: "3"
         text:
@@ -304,6 +311,7 @@ body:
           - " within a "
           - choice: building_railroad_car_aircraft
             options: [ [ building ], [ "railroad car" ], [ aircraft ], [ vessel ], [ "trailer coach" ], [ vehicle ] ]
+          - { erratum: e1 }
         end: "."
         and: "AND"
   - - opt:

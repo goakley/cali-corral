@@ -9,11 +9,19 @@ source:
   revision_line: "New January 2006; Revised April 2011, February 2013"
   body_sha256: "125ec1771793e17baaf34e1313594239d2007075985d894708df8e36b8210ce2"
 review: "machine-checked"
+people:
+  third_party: { label: "Third party", uses: [ name ] }
+  decedent: { label: "Decedent", uses: [ name ] }
 errata:
   - id: e1
     kind: structure
     note: "The bracket that opens the Degree of Murder section (“[[If you decide that the defendant is guilty of murder…”) never closes. CALCRIM 561 closes the same section after “…is second degree murder.]”, so it is treated as closing there."
     evidence: "calcrim-2026 pp. 302–303 (PDF 378–379), checked against the rendered page; compare 561"
+    status: confirmed
+  - id: e2
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a attempted murder”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 378, line 35 (“provocative act was a (murder/attempted murder)”)"
     status: confirmed
 questions:
   - id: goes_beyond_necessary
@@ -125,7 +133,7 @@ body:
           - { field: "text.underlying_crime", hint: "insert underlying crime" }
         end: ";"
       - n: "2"
-        label: with-and
+        label: "with-and"
         and: "AND"
         text:
           - "Whose natural and probable consequences are dangerous to human life, because there is a high probability that the act will provoke a deadly response"
@@ -209,6 +217,7 @@ body:
             - { pronoun: defendant, forms: [ his, her ] }
             - " provocative act was a "
             - { choice: murder_attempted_murder, options: [ [ murder ], [ "attempted murder" ] ] }
+            - { erratum: e2 }
             - " committed willfully, deliberately, and with premeditation. The defendant acted "
             - { em: willfully }
             - " in committing this provocative act if "
@@ -277,6 +286,3 @@ body:
   - - opt:
         - "If you decide that the defendant committed murder, that crime is murder in the second degree."
       if: if_you_decide_that_3
-people:
-  third_party: { label: "Third party", uses: [ name ] }
-  decedent: { label: "Decedent", uses: [ name ] }

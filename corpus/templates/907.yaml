@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised February 2025"
   body_sha256: "0de7ff215065a2e39b4fc1b47beb0119cc9bcf0ed81ad34e979842029e290787"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a other motor vehicle”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 721, line 9 (“…operator of a (bus/”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: property_vehicle
@@ -159,6 +165,7 @@ body:
         - [ "trackless trolley" ]
         - [ "school bus" ]
         - [ { sep: or }, " other motor vehicle" ]
+    - { erratum: e1 }
     - " that transports people for "
     - { choice: money_hire, options: [ [ money ], [ hire ] ] }
     - "."

@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised June 2007, April 2008, February 2013, August 2013, April 2020, March 2022"
   body_sha256: "8af67d26159bf16742e7b00e81a4534aa80524d2f8d3cdd3c4659f518a908e08"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a oral copulation”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 1058, line 16 (“…commission of a (robbery/ [or] rape/”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: robbery_rape_oral_copulation
@@ -121,6 +127,7 @@ body:
                 - " "
                 - field: "text.other_offense_specified_in"
                   hint: "insert other offense specified in statute"
+          - { erratum: e1 }
         end: ";"
       - n: "5"
         text:

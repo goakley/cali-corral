@@ -7,8 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2017, March 2022"
-  body_sha256: e436223a34db64695fee7979bab9d1dcd418769959ca8c48423b2ca1f306086b
+  body_sha256: "e436223a34db64695fee7979bab9d1dcd418769959ca8c48423b2ca1f306086b"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a educational facility”, “a office”, “a other entity”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 341, lines 4–5 (“…adjacent to,]) a” / “(person[,]/ group[,]/ … educational facility[,]/”)"
+    status: confirmed
 questions:
   - id: as_charged_in_count
     type: boolean
@@ -195,6 +201,7 @@ body:
             - [ "public agency", { sep: "," } ]
             - [ library, { sep: "," } ]
             - [ { sep: or }, " other entity" ]
+        - { erratum: e1 }
         - " that has, or is identified with people who have, "
         - { choice: that_one_more_those, options: [ [ that ], [ "one or more of those" ] ] }
         - " characteristic"

@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised March 2017, March 2022"
   body_sha256: "34c18a3f9a85f3a81d8380fdf3ce27d494bc0000eb72e405699a4d77073fd7ac"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a educational facility”, “a office”, “a other entity”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 1127, line 20 (“…adjacent to,]) a (person[,]/ …”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -276,6 +282,7 @@ body:
             - [ { sep: or }, " public agency", { sep: "," } ]
             - [ { sep: or }, " library", { sep: "," } ]
             - [ { sep: or }, " other entity" ]
+        - { erratum: e1 }
         - " that has, or is identified with people who have, "
         - { choice: that_one_more_those, options: [ [ that ], [ "one or more of those" ] ] }
         - " characteristic"
