@@ -13,7 +13,7 @@ errata:
   - id: e1
     kind: punctuation
     note: "Each alternative for element 1 is printed with “;” although element 1 can end the list (when the optional elements 2 and 2/3 are not given). Rule 3 ends the last element with “.”."
-    evidence: "calcrim-2026, CALCRIM 823"
+    evidence: "calcrim-2026, PDF p. 624, line 8 (“mental suffering on a child;]”)"
     status: proposed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }

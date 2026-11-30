@@ -13,7 +13,7 @@ errata:
   - id: e1
     kind: punctuation
     note: "Element 6 ends with “(;/)”, offering “;” or nothing, where “(;/.)” was probably meant. Reproduced as printed: when element 6 ends the list it has no closing period."
-    evidence: "calcrim-2026, CALCRIM 1204"
+    evidence: "calcrim-2026, PDF p. 1063, line 17 (“6. The other person did not consent to the movement(;/)”)"
     status: proposed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }

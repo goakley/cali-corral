@@ -13,12 +13,12 @@ errata:
   - id: e1
     kind: structure
     note: "The bracket that opens before element 6 (“[AND” / “6. The defendant knew…”) never closes; treated as closing at the end of element 6, like the bracket around element 7."
-    evidence: "calcrim-2026, CALCRIM 1144"
+    evidence: "calcrim-2026, PDF p. 987, line 33 (“6. The defendant knew[, or reasonably should have known, based on”)"
     status: proposed
   - id: e2
     kind: punctuation
     note: "Element 5 is printed with “;” although it ends the list when the optional elements 6 and 7 are not given. Rule 3 ends the last element with “.”."
-    evidence: "calcrim-2026, CALCRIM 1144"
+    evidence: "calcrim-2026, PDF p. 987, line 31 (“other persons][, or with animals];”)"
     status: proposed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }

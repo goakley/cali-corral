@@ -13,7 +13,7 @@ errata:
   - id: e1
     kind: structure
     note: "The court-order alternatives close their parenthesis before the blank (“(temporary restraining order/injunction/<describe other court order>) ______) prohibiting”), leaving a second “)”. Treated as one list whose last option is the blank; the early “)” is not shown. “a/an” is printed without parentheses and is treated as a choice."
-    evidence: "calcrim-2026, CALCRIM 1301"
+    evidence: "calcrim-2026, PDF p. 1106, line 17 (“restraining order/injunction/<describe other court order>) )”)"
     status: proposed
 questions:
   - id: order_article
@@ -119,7 +119,10 @@ body:
           options:
             - [ "temporary restraining order" ]
             - [ injunction ]
-            - [ { note: "describe other court order" }, { erratum: e1, printed: ")" }, " ", { field: "text.other_court_order" } ]
+            - - { note: "describe other court order" }
+              - { erratum: e1, printed: ")" }
+              - " "
+              - { field: "text.other_court_order" }
         - " prohibiting the defendant from engaging in this conduct against the threatened person was in effect at the time of the conduct."
       - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."
     if: if_you_find_defendant

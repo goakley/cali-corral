@@ -7,23 +7,23 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised October 2010, February 2012, February 2013, August 2015, February 2026*"
-  body_sha256: "e63ee430dce9143c3d790d7d543f124ea9b3bd6c04767261489e96c255d47671"
+  body_sha256: e63ee430dce9143c3d790d7d543f124ea9b3bd6c04767261489e96c255d47671
 review: "machine-checked"
 errata:
   - id: e1
     kind: structure
     note: "The shoplifting paragraphs 3A–3C print a stray “]” after “$950.00” (“…$950.00](;/.)]”) and end with “]]”. Read as one optional set of alternatives (with the [AND] before it) whose opening bracket is missing; the stray “]” is not shown."
-    evidence: "calcrim-2026, CALCRIM 1700"
+    evidence: "calcrim-2026, PDF p. 1213, line 20 (“more than $950.00](;/.)]”)"
     status: proposed
   - id: e2
     kind: punctuation
     note: "Paragraph 3B ends with “(;/,)”, offering “;” or “,”, where “(;/.)” was probably meant. Reproduced as printed: when 3B ends the list it ends with a comma."
-    evidence: "calcrim-2026, CALCRIM 1700"
+    evidence: "calcrim-2026, PDF p. 1213, line 23 (“establishment(;/,)]”)"
     status: proposed
   - id: e3
     kind: punctuation
     note: "Element 2 is printed with “.” although the shoplifting paragraphs (3A–3C) can follow it. Rule 3 uses “;” when they are given."
-    evidence: "calcrim-2026, CALCRIM 1700"
+    evidence: "calcrim-2026, PDF p. 1213, line 14 (“felonies>).”)"
     status: proposed
 questions:
   - id: shoplifting_defense
@@ -130,7 +130,9 @@ body:
               - [ "room within the building" ]
               - [ "locked vehicle" ]
               - [ structure ]
-              - [ { field: "text.other_statutory_target", hint: "insert other statutory target", noBlank: true } ]
+              - - field: "text.other_statutory_target"
+                  hint: "insert other statutory target"
+                  noBlank: true
           - ", "
           - { pronoun: defendant, forms: [ he, she ] }
           - " intended to commit "
@@ -151,12 +153,20 @@ body:
         options:
           - elements:
               - n: "3A"
-                text: [ "The value of the property taken or intended to be taken was more than $950.00", { erratum: e1, printed: "]" } ]
+                text:
+                  - "The value of the property taken or intended to be taken was more than $950.00"
+                  - { erratum: e1, printed: "]" }
                 end: "(;/.)"
           - elements:
-              - { n: "3B", text: [ "The structure that the defendant entered was a noncommercial establishment", { erratum: e2 } ], end: "(;/,)" }
+              - n: "3B"
+                text:
+                  - "The structure that the defendant entered was a noncommercial establishment"
+                  - { erratum: e2 }
+                end: "(;/,)"
           - elements:
-              - { n: "3C", text: "The structure was a commercial establishment that the defendant entered during non-business hours", end: "." }
+              - n: "3C"
+                text: "The structure was a commercial establishment that the defendant entered during non-business hours"
+                end: "."
   - - "To decide whether the defendant intended to commit "
     - any: theft
       options:

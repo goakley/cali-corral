@@ -14,7 +14,7 @@ errata:
   - id: e1
     kind: structure
     note: "The bracket around the definition of dependent adult (“[A dependent adult is someone who…”) never closes; treated as closing at the end of that paragraph."
-    evidence: "calcrim-2026, CALCRIM 830"
+    evidence: "calcrim-2026-supplement, PDF p. 32, line 19 (“[A dependent adult is someone who is between 18 and 64 years old and”)"
     status: proposed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }

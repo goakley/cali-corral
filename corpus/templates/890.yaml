@@ -13,7 +13,7 @@ errata:
   - id: e1
     kind: punctuation
     note: "Element 5 is printed with “;” although it ends the list when the optional element 6 is not given. Rule 3 ends the last element with “.”."
-    evidence: "calcrim-2026, CALCRIM 890"
+    evidence: "calcrim-2026, PDF p. 691, line 21 (“<insert crime specified in Pen. Code, §220(a)>;”)"
     status: proposed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }

@@ -13,7 +13,7 @@ errata:
   - id: e1
     kind: structure
     note: "Element 1 ends the phrase “[or] attempted to (cause/[or] induce/[or] persuade)” with a “]” that has no opening bracket. Treated as an optional phrase whose opening bracket is missing."
-    evidence: "calcrim-2026, CALCRIM 1244"
+    evidence: "calcrim-2026, PDF p. 1087, line 9 (“1. The defendant (caused/ [or] induced/ [or] persuaded) [or]”)"
     status: proposed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -37,7 +37,9 @@ questions:
       - { id: o2, label: induced }
       - { id: o3, label: persuaded }
     prompt: "Which apply? (one or more)"
-  - { id: attempted, type: boolean, prompt: "Include “attempted to (cause/induce/persuade)” in element 1?" }
+  - id: attempted
+    type: boolean
+    prompt: "Include “attempted to (cause/induce/persuade)” in element 1?"
   - { id: or, type: boolean, prompt: "Include “or” before “attempted to”?" }
   - id: cause
     type: multi

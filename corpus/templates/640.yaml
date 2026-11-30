@@ -13,7 +13,7 @@ errata:
   - id: e1
     kind: structure
     note: "The comma before “[and I can accept a verdict … second degree murder]” is printed outside the brackets, so leaving that clause out would leave “murder,.”. Treated as part of the optional clause."
-    evidence: "calcrim-2026, CALCRIM 640"
+    evidence: "calcrim-2026, PDF p. 473, line 18 (“found the defendant not guilty of first degree murder, [and I can accept”)"
     status: proposed
 questions:
   - id: for_each_count_charging
@@ -97,12 +97,17 @@ body:
     - " "
     - { opt: [ "second degree murder" ], if: second_degree_murder }
     - " "
-    - opt: [ { when: [ "voluntary_manslaughter & involuntary_manslaughter", "voluntary_manslaughter | involuntary_manslaughter" ], options: [ [ ", " ], [ and ] ] } ]
+    - opt:
+        - when:
+            - "voluntary_manslaughter & involuntary_manslaughter"
+            - "voluntary_manslaughter | involuntary_manslaughter"
+          options: [ [ ", " ], [ and ] ]
       if: "second_degree_murder & (voluntary_manslaughter | involuntary_manslaughter)"
     - " "
     - { opt: [ "voluntary manslaughter" ], if: voluntary_manslaughter }
     - " "
-    - opt: [ { when: [ "!voluntary_manslaughter", "involuntary_manslaughter" ], options: [ [ ", " ], [ and ] ] } ]
+    - opt:
+        - { when: [ "!voluntary_manslaughter", involuntary_manslaughter ], options: [ [ ", " ], [ and ] ] }
       if: "voluntary_manslaughter & involuntary_manslaughter"
     - " "
     - { opt: [ "involuntary manslaughter" ], if: involuntary_manslaughter }
@@ -117,7 +122,9 @@ body:
             if: "second_degree_murder_2~o1 & second_degree_murder_2~o2 & !second_degree_murder_2~o3"
           - " voluntary manslaughter"
           - { sep: "," }
-        - - when: [ "(second_degree_murder_2~o1 | second_degree_murder_2~o2) & and_or_or=o1", "(second_degree_murder_2~o1 | second_degree_murder_2~o2) & and_or_or=o2" ]
+        - - when:
+              - "(second_degree_murder_2~o1 | second_degree_murder_2~o2) & and_or_or=o1"
+              - "(second_degree_murder_2~o1 | second_degree_murder_2~o2) & and_or_or=o2"
             options: [ [ and ], [ or ] ]
           - " involuntary manslaughter"
     - " charge"

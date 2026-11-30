@@ -13,7 +13,7 @@ errata:
   - id: e1
     kind: punctuation
     note: "Element 5 is printed with “.” although the optional element 6 can follow it. Rule 3 uses “;” when element 6 is given."
-    evidence: "calcrim-2026, CALCRIM 906"
+    evidence: "calcrim-2026, PDF p. 717, line 18 (“property.”)"
     status: proposed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }

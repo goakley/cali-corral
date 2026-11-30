@@ -13,12 +13,12 @@ errata:
   - id: e1
     kind: punctuation
     note: "Paragraph 3A prints a period both before and after the drafter note (“…<insert date of conviction>. <Repeat for each prior conviction alleged>.”), so the jury text has two marks there (“.;” or “..”). Reproduced as printed."
-    evidence: "calcrim-2026, CALCRIM 1500"
+    evidence: "calcrim-2026, PDF p. 1163, line 20 (“date of conviction>. <Repeat for each prior conviction alleged>.]”)"
     status: proposed
   - id: e2
     kind: punctuation
     note: "Paragraph 3B is printed with “.” although another alternative (3C) can follow it with [OR]. Rule 3 uses “;” when another alternative follows."
-    evidence: "calcrim-2026, CALCRIM 1500"
+    evidence: "calcrim-2026, PDF p. 1163, line 25 (“dwellings[, including the cost of fire suppression].]”)"
     status: proposed
 questions:
   - id: as_charged_in_count
