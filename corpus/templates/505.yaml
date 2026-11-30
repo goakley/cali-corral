@@ -9,6 +9,17 @@ source:
   revision_line: "New January 2006; Revised February 2012, August 2012, September 2020, March 2022, September 2022, February 2025, October 2025"
   body_sha256: "78a1e6a86966e05f9626a5d6e769eec1d34e15844bdcebd6535dd047c5f27db9"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The second alternative prints only its hint, with no blank (“/<insert noninherently forcible and atrocious crime such as robbery>under circumstances…”). It is treated as a blank."
+    evidence: "calcrim-2026, PDF p. 299, line 14 (“such as robbery>under circumstances in which (he/she) reasonably”)"
+    status: confirmed
+  - id: e2
+    kind: spacing
+    note: "No space between the second alternative's hint and “under circumstances” (“…such as robbery>under circumstances”), so the jury text runs the crime into “under”. Probably a missing space. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 299, line 14 (“such as robbery>under circumstances in which (he/she) reasonably”)"
+    status: confirmed
 questions:
   - id: murder
     type: multi
@@ -38,7 +49,7 @@ questions:
     options:
       - { id: o1, label: "___" }
       - id: o2
-        label: "under circumstances in which (he/she) reasonably believed that (he/she) would s…"
+        label: "___ under circumstances in which (he/she) reasonably believed that (he/she) would…"
     prompt: "Choose one"
   - id: was_in_imminent_danger
     type: boolean
@@ -124,7 +135,11 @@ body:
                 options:
                   - - field: "text.inherently_forcible_atrocious_crime"
                       hint: "insert inherently forcible and atrocious crime such as rape or mayhem"
-                  - - { note: "insert noninherently forcible and atrocious crime such as robbery" }
+                  - - field: "text.noninherently_forcible_atrocious_crime"
+                      hint: "insert noninherently forcible and atrocious crime such as robbery"
+                      noBlank: true
+                    - { erratum: e1 }
+                    - { erratum: e2 }
                     - "under circumstances in which "
                     - { pronoun: defendant, forms: [ he, she ] }
                     - " reasonably believed that "

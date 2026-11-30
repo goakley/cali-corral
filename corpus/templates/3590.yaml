@@ -1,0 +1,65 @@
+# CALCRIM No. 3590. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3590"
+title: "Final Instruction on Discharge of Jury"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2012, October 2026"
+  body_sha256: "ade33a2ec9fbf8d420a2807070658882b3ea66da9a3f82146782904c3b1d9ab5"
+review: "machine-checked"
+questions:
+  - id: i_remind_you_that
+    type: boolean
+    prompt: "Include “I remind you that under California law, you must wait at least 90 day…”?"
+  - id: i_order_that_court
+    type: boolean
+    prompt: "Give the paragraph beginning “I order that the court’s record of personal juror identifyi…”?"
+  - id: that_involves_evidence_violence
+    type: boolean
+    prompt: "Include “that involves evidence of violence”?"
+  - id: you_may_request_court
+    type: choice
+    options: [ { id: o1, label: "you may request" }, { id: o2, label: "the court will provide" } ]
+    prompt: "Choose one"
+  - id: service_on_jury_trial_2
+    type: choice
+    options:
+      - id: o1
+        label: "Service on a jury trial [that involves evidence of violence] may cause stress a…"
+      - id: o2
+        label: "or trauma. Before you leave the courthouse, (you may request/the court will pro…"
+    prompt: "Choose one"
+  - id: service_on_jury_trial
+    type: boolean
+    prompt: "Include “Service on a jury trial [that involves evidence of violence] may caus…”?"
+body:
+  - - "You have now completed your jury service in this case. On behalf of all the judges of the court, please accept my thanks for your time and effort."
+  - - "Now that the case is over, you may choose whether or not to discuss the case and your deliberations with anyone."
+  - - opt:
+        - "I remind you that under California law, you must wait at least 90 days before negotiating or agreeing to accept any payment for information about the case."
+      if: i_remind_you_that
+  - - "Let me tell you about some rules the law puts in place for your convenience and protection."
+  - - "The lawyers in this case, the defendant"
+    - { opt: [ s ], if: "@multiple_defendants" }
+    - ", or their representatives may now talk to you about the case, including your deliberations or verdict. Those discussions must occur at a reasonable time and place and with your consent."
+  - [ "Please tell me immediately if anyone unreasonably contacts you without your consent." ]
+  - [ "Anyone who violates these rules is violating a court order and may be fined." ]
+  - opt:
+      - - "I order that the court’s record of personal juror identifying information, including names, addresses, and telephone numbers, be sealed until further order of this court."
+      - - "If, in the future, the court is asked to decide whether this information will be released, notice will be sent to any juror whose information is involved. You may oppose the release of this information and ask that any hearing on the release be closed to the public. The court will decide whether and under what conditions any information may be disclosed."
+    if: i_order_that_court
+  - - opt:
+        - choice: service_on_jury_trial_2
+          options:
+            - - "Service on a jury trial "
+              - { opt: [ "that involves evidence of violence" ], if: that_involves_evidence_violence }
+              - " may cause stress and"
+            - - "or trauma. Before you leave the courthouse, "
+              - choice: you_may_request_court
+                options: [ [ "you may request" ], [ "the court will provide" ] ]
+              - " written information about mental health awareness, including stress relief and symptoms that may be experienced following exposure to trauma."
+          bare: true
+      if: service_on_jury_trial
+  - [ "Again, thank you for your service. You are now excused." ]

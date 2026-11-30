@@ -1,0 +1,39 @@
+# CALCRIM No. 3576. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3576"
+title: "Substitution of Alternate Juror in Capital Case: After Guilt Determination, Before Submission of Penalty Phase to Jury (Pen. Code, § 1089)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "263a77ceefc78a9a8f64d014c25ce2203e9c6cf7a50baac09434530e7baf6a7b"
+review: "machine-checked"
+questions:
+  - { id: all, type: boolean, prompt: "Include “all”?" }
+  - { id: verdict_plural, type: boolean, prompt: "Include the “s” in “verdict[s]”?" }
+  - { id: finding_plural, type: boolean, prompt: "Include the “s” in “finding[s]”?" }
+  - { id: phase_plural, type: boolean, prompt: "Include the “s” in “phase[s]”?" }
+body:
+  - - "One of your fellow jurors has been excused and an alternate juror has been selected to take "
+    - { pronoun: excused_juror, forms: [ his, her ] }
+    - " place, as provided by law."
+  - - "For the purposes of this phase of the trial, the alternate juror must accept "
+    - { opt: [ all ], if: all }
+    - " the verdict"
+    - { opt: [ s ], if: verdict_plural }
+    - " and finding"
+    - { opt: [ s ], if: finding_plural }
+    - " returned by the jury in the prior phase"
+    - { opt: [ s ], if: phase_plural }
+    - " of the trial."
+  - - "In this phase of the trial, you must now determine what penalty is appropriate in light of the prior verdict"
+    - { opt: [ s ], if: verdict_plural }
+    - " and finding"
+    - { opt: [ s ], if: finding_plural }
+    - " and all the other evidence that bears on this question. The People and the defendant"
+    - { opt: [ s ], if: "@multiple_defendants" }
+    - " have the right to a verdict on the issue of penalty that is reached only after full participation of the jurors whose votes determine that verdict. This right may be assured only if the alternate juror participates fully in the deliberations, including any necessary review of the evidence presented in the prior phase"
+    - { opt: [ s ], if: phase_plural }
+    - " of this trial."
+people: { excused_juror: { label: "Excused juror" } }

@@ -1,0 +1,132 @@
+# CALCRIM No. 3519. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3519"
+title: "Deliberations and Completion of Verdict Forms: Lesser Offenses—For Use When Lesser Included Offenses and Greater Crimes Are Separately Charged (Non-Homicide)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New June 2007; Revised August 2012, February 2015, March 2024"
+  body_sha256: "86e430429c4c7b30ee69b20ef5bbaecccb9e3237cb1d4d3f13cb5ddc4e5dbabd"
+review: "machine-checked"
+questions:
+  - id: including_lesser_crimes_lesser
+    type: boolean
+    prompt: "Include “including lesser crimes of the lesser crimes”?"
+  - id: now_i_will_explain
+    type: boolean
+    prompt: "Include “Now I will explain to you the crimes affected by this instruction [in…”?"
+  - id: as_charged_in_count_2
+    type: boolean
+    prompt: "Include “as charged in Count ___.”?"
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “___, as charged in Count ___, is a lesser crime to ___ [as charged in…”?"
+  - id: any
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: any } ]
+    prompt: "Choose one"
+  - id: for_any_count_in_2
+    type: boolean
+    prompt: "Include “For (the/any) count in which a greater and lesser crime is charged,”?"
+  - id: each_2
+    type: choice
+    options: [ { id: o1, label: each }, { id: o2, label: the } ]
+    prompt: "Choose one"
+  - { id: each, type: boolean, prompt: "Include “each/the”?" }
+  - { id: corresponding, type: boolean, prompt: "Include “corresponding”?" }
+  - { id: for_those_charges, type: boolean, prompt: "Include “for those charges”?" }
+  - id: for_any_count_in
+    type: boolean
+    prompt: "Give the paragraph beginning “[For (the/any) count in which a greater and lesser crime is…”?"
+  - id: unless_i_specifically_tell
+    type: boolean
+    prompt: "Include “unless I specifically tell you otherwise”?"
+body:
+  - - "If all of you find that the defendant is not guilty of a greater charged crime, you may find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " guilty of a lesser crime if you are convinced beyond a reasonable doubt that the defendant is guilty of that lesser crime. A defendant may not be convicted of both a greater and lesser crime for the same conduct."
+  - - opt:
+        - "Now I will explain to you the crimes affected by this instruction "
+        - opt: [ "including lesser crimes of the lesser crimes" ]
+          if: including_lesser_crimes_lesser
+        - ":"
+      if: now_i_will_explain
+  - - opt:
+        - { field: "text.crime", hint: "insert crime" }
+        - ", as charged in Count "
+        - { field: count }
+        - ", is a lesser crime to "
+        - { field: "text.crime", hint: "insert crime" }
+        - " "
+        - { opt: [ "as charged in Count ", { field: count }, "." ], if: as_charged_in_count_2 }
+      if: as_charged_in_count
+  - - opt:
+        - { field: "text.crime", hint: "insert crime" }
+        - ", as charged in Count "
+        - { field: count }
+        - ", is a lesser crime to "
+        - { field: "text.crime", hint: "insert crime" }
+        - " "
+        - { opt: [ "as charged in Count ", { field: count }, "." ], if: as_charged_in_count_2 }
+      if: as_charged_in_count
+  - - opt:
+        - { field: "text.crime", hint: "insert crime" }
+        - ", as charged in Count "
+        - { field: count }
+        - ", is a lesser crime to "
+        - { field: "text.crime", hint: "insert crime" }
+        - " "
+        - { opt: [ "as charged in Count ", { field: count }, "." ], if: as_charged_in_count_2 }
+      if: as_charged_in_count
+  - - "It is up to you to decide the order in which you consider the greater and lesser crimes and the relevant evidence. You do not have to reach a verdict on the greater crime before considering a lesser crime. However, I can accept a verdict of guilty of the lesser crime only if you have found the defendant not guilty of the greater crime."
+  - opt:
+      - - opt:
+            - "For "
+            - { choice: any, options: [ [ the ], [ any ] ] }
+            - " count in which a greater and lesser crime is charged,"
+          if: for_any_count_in_2
+        - " "
+        - { when: [ "!for_any_count_in_2", for_any_count_in_2 ], options: [ [ "Y" ], [ y ] ] }
+        - "ou will receive verdict forms of guilty and not guilty for "
+        - { opt: [ { choice: each_2, options: [ [ each ], [ the ] ], bare: true } ], if: each }
+        - " greater crime and lesser crime. Follow these directions before you give me any completed and signed, final verdict form. Return any unused verdict forms to me, unsigned."
+      - elements:
+          - n: "1"
+            text:
+              - "If all of you agree the People have proved that the defendant is guilty of the greater crime, complete and sign the verdict form for guilty of that crime. Do not complete or sign any verdict form for the "
+              - { opt: [ corresponding ], if: corresponding }
+              - " lesser crime"
+            end: "."
+          - n: "2"
+            text:
+              - "If all of you cannot agree whether the People have proved that the defendant is guilty of the greater crime, inform me of your disagreement and do not complete or sign any verdict form for that crime or the "
+              - { opt: [ corresponding ], if: corresponding }
+              - " lesser crime"
+            end: "."
+          - n: "3"
+            text:
+              - "If all of you agree the People have not proved that the defendant is guilty of the greater crime and also agree the People have proved that "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: is, pl: are }
+              - " guilty of the lesser crime, complete and sign the verdict form for not guilty of the greater crime and the verdict form for guilty of the "
+              - { opt: [ corresponding ], if: corresponding }
+              - " lesser crime. Do not complete or sign any other verdict forms "
+              - { opt: [ "for those charges" ], if: for_those_charges }
+            end: "."
+          - n: "4"
+            text:
+              - "If all of you agree the People have not proved that the defendant is guilty of the greater or lesser crime, complete and sign the verdict form for not guilty of the greater crime and the verdict form for not guilty of the "
+              - { opt: [ corresponding ], if: corresponding }
+              - " lesser crime"
+            end: "."
+          - n: "5"
+            text:
+              - "If all of you agree the People have not proved that the defendant is guilty of the greater crime, but all of you cannot agree on a verdict for the lesser crime, complete and sign the verdict form for not guilty of the greater crime and inform me about your disagreement on the lesser crime"
+            end: "."
+        plain: true
+    if: for_any_count_in
+  - - "Whenever I tell you the People must prove something, I mean they must prove it beyond a reasonable doubt "
+    - { opt: [ "unless I specifically tell you otherwise" ], if: unless_i_specifically_tell }
+    - "."

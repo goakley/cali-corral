@@ -1,0 +1,74 @@
+# CALCRIM No. 3502. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3502"
+title: "Unanimity: When Prosecution Elects One Act Among Many"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2025"
+  body_sha256: "8a713af3c303feb12e20eee796cb9c0a39a8cffb8612e11d3381e7bcd2993f0b"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The first sentence has no closing period and no space before the bracketed sentence that follows (“…event relied on>[Evidence that…”), so the jury text runs the two together. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 2452, line 7 (“event relied on>[Evidence that the defendant may have committed <insert”), checked against the rendered page"
+    status: confirmed
+  - id: e2
+    kind: structure
+    note: "In the bracketed sentence, the two insertion points print only their hints, with no blank (“may have committed <insert name of offense>”, “guilty of <insert description(s) of offense and lesser crime(s)>”). They are treated as blanks."
+    evidence: "calcrim-2026, PDF p. 2452, lines 7–10, checked against the rendered page"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: lesser_crime_s_2, type: boolean, prompt: "Include “or the lesser crime[s]”?" }
+  - { id: on, type: boolean, prompt: "Include “on”?" }
+  - id: on_another_day
+    type: multi
+    options: [ { id: o1, label: "on another day" }, { id: o2, label: "in another manner" } ]
+    prompt: "Which apply? (one or more)"
+  - id: evidence_that_defendant_may
+    type: boolean
+    prompt: "Include “Evidence that the defendant may have committed [or the lesser crime[s…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "You must not find the defendant guilty of "
+    - { field: "text.name_offense", hint: "insert name of offense" }
+    - " "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - { field: "text.description_lesser_crime_s", hint: "insert description of lesser crime(s)" }
+      if: lesser_crime_s
+    - " unless you all agree that the People have proved specifically that the defendant committed the charged offense "
+    - { opt: [ "or the lesser crime", { opt: [ s ], if: crime_plural } ], if: lesser_crime_s_2 }
+    - " "
+    - { opt: [ on ], if: on }
+    - " "
+    - field: "text.date_other_description_event"
+      hint: "insert date or other description of event relied on"
+    - { erratum: e1 }
+    - opt:
+        - "Evidence that the defendant may have committed "
+        - { field: "text.name_offense", hint: "insert name of offense", noBlank: true }
+        - { erratum: e2 }
+        - " "
+        - { opt: [ "or the lesser crime", { opt: [ s ], if: crime_plural } ], if: lesser_crime_s_2 }
+        - " "
+        - any: on_another_day
+          options: [ [ "on another day" ], [ { sep: or }, " in another manner" ] ]
+        - " is not sufficient for you to find "
+        - { pronoun: defendant, forms: [ him, her ] }
+        - " guilty of "
+        - field: "text.description_s_offense_lesser"
+          hint: "insert description(s) of offense and lesser crime(s)"
+          noBlank: true
+        - "."
+      if: evidence_that_defendant_may

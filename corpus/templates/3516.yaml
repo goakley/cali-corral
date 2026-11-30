@@ -1,0 +1,58 @@
+# CALCRIM No. 3516. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3516"
+title: "Multiple Counts: Alternative Charges for One Event—Dual Conviction Prohibited"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, October 2010, April 2011, October 2025*"
+  body_sha256: "7fbd4354c4d5f85a674b44cfc0d73b9cb7052a6d9581bb59790242705f36f129"
+review: "machine-checked"
+questions:
+  - id: defendant_is_charged_in
+    type: boolean
+    prompt: "Include “The defendant is charged in Count ___ with ___ and in Count ___ with…”?"
+  - id: defendant_is_charged_in_2
+    type: boolean
+    prompt: "Include “The defendant is charged in Count ___ with ___ and in Count ___ with…”?"
+body:
+  - note: "Give this paragraph when the law does not specify which crime must be sustained or dismissed if the defendant is found guilty of both."
+  - - opt:
+        - "The defendant is charged in Count "
+        - { field: count }
+        - " with "
+        - { field: "text.name_alleged_offense", hint: "insert name of alleged offense" }
+        - " and in Count "
+        - { field: count }
+        - " with "
+        - { field: "text.name_alleged_offense", hint: "insert name of alleged offense" }
+        - ". These are alternative charges. If you find the defendant guilty of one of these charges, you must find "
+        - { pronoun: defendant, forms: [ him, her ] }
+        - " not guilty of the other. You cannot find the defendant guilty of both."
+      if: defendant_is_charged_in
+  - note: "Give the following paragraph when the defendant is charged with both theft and receiving stolen property offenses based on the same incident."
+  - - opt:
+        - "The defendant is charged in Count "
+        - { field: count }
+        - " with "
+        - { field: "text.theft_offense", hint: "insert theft offense" }
+        - " and in Count "
+        - { field: count }
+        - " with "
+        - field: "text.receiving_stolen_property_offense"
+          hint: "insert receiving stolen property offense"
+        - ". You must first decide whether the defendant is guilty of "
+        - { field: "text.name_theft_offense", hint: "insert name of theft offense" }
+        - ". If you find the defendant guilty of "
+        - { field: "text.name_theft_offense", hint: "insert name of theft offense" }
+        - ", you must return the verdict form for "
+        - field: "text.name_receiving_stolen_property"
+          hint: "insert name of receiving stolen property offense"
+        - " unsigned. If you find the defendant not guilty of "
+        - { field: "text.theft_offense", hint: "insert theft offense" }
+        - " you must then decide whether the defendant is guilty of "
+        - field: "text.name_receiving_stolen_property"
+          hint: "insert name of receiving stolen property offense"
+        - "."
+      if: defendant_is_charged_in_2

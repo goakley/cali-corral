@@ -1,0 +1,34 @@
+# CALCRIM No. 3577. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3577"
+title: "Instructions to Alternate on Submission of Case to Jury"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007"
+  body_sha256: "0c960aefde1209cfb9b994ac8015199bf6c12960f0f2186804afb01bc4358c6c"
+review: "machine-checked"
+questions:
+  - id: will_soon_begin_is
+    type: choice
+    options: [ { id: o1, label: "will soon begin" }, { id: o2, label: "is now" } ]
+    prompt: "Choose one"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: not_even_with_each
+    type: boolean
+    prompt: "Include “, and not even with each other”?"
+  - { id: juror_plural, type: boolean, prompt: "Include the “s” in “juror[s]”?" }
+body:
+  - - "To the alternate juror"
+    - { opt: [ s ], if: juror_plural }
+    - ": The jury "
+    - { choice: will_soon_begin_is, options: [ [ "will soon begin" ], [ "is now" ] ] }
+    - " deliberating, but you are still "
+    - { opt: [ an ], if: an }
+    - " alternate juror"
+    - { opt: [ s ], if: juror_plural }
+    - " and are bound by my earlier instructions about your conduct."
+  - - "Do not talk about the case or about any of the people or any subject involved in it with anyone, not even your family or friends"
+    - { opt: [ ", and not even with each other" ], if: not_even_with_each }
+    - ". Do not have any contact with the deliberating jurors. Do not decide how you would vote if you were deliberating. Do not form or express an opinion about the issues in this case, unless you are substituted for one of the deliberating jurors."

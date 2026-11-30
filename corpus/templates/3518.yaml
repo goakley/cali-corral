@@ -1,0 +1,117 @@
+# CALCRIM No. 3518. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3518"
+title: "Deliberations and Completion of Verdict Forms: For Use When Lesser Included Offenses and Greater Crimes Are Not Separately Charged and Jury Is Given Only One Not Guilty Verdict Form for Each Count (Non-Homicide)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, April 2010, February 2012, August 2012, February 2015, March 2024"
+  body_sha256: "0708bd4ee93eea10d523f61c47c2c1fc48198395ba56aed6892de5b35aa31695"
+review: "machine-checked"
+questions:
+  - id: including_lesser_crimes_lesser
+    type: boolean
+    prompt: "Include “including lesser crimes of the lesser crimes”?"
+  - id: now_i_will_explain
+    type: boolean
+    prompt: "Include “Now I will explain to you the crimes affected by this instruction [in…”?"
+  - { id: charged_in_count, type: boolean, prompt: "Include “charged in Count ___.”?" }
+  - id: is_lesser_crime_charged
+    type: boolean
+    prompt: "Include “___ is a lesser crime of ___ [charged in Count ___.]”?"
+  - id: multiple
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: multiple } ]
+    prompt: "Choose one"
+  - { id: for_that_count, type: boolean, prompt: "Include “for that count”?" }
+  - id: the_or_a
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: a } ]
+    prompt: "Choose one"
+  - { id: as_that_count, type: boolean, prompt: "Include “as to that count”?" }
+  - id: for_count_s_you
+    type: boolean
+    prompt: "Give the paragraph beginning “For count[s] ___, you will receive (a/multiple) verdict for…”?"
+  - id: unless_i_specifically_tell
+    type: boolean
+    prompt: "Include “unless I specifically tell you otherwise”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “count[s]”?" }
+  - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
+body:
+  - - "If all of you find that the defendant is not guilty of a greater charged crime, you may find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " guilty of a lesser crime if you are convinced beyond a reasonable doubt that the defendant is guilty of that lesser crime. A defendant may not be convicted of both a greater and lesser crime for the same conduct."
+  - - opt:
+        - "Now I will explain to you the crimes affected by this instruction "
+        - opt: [ "including lesser crimes of the lesser crimes" ]
+          if: including_lesser_crimes_lesser
+        - ":"
+      if: now_i_will_explain
+  - - opt:
+        - { field: "text.crime", hint: "insert crime" }
+        - " is a lesser crime of "
+        - { field: "text.crime", hint: "insert crime" }
+        - " "
+        - { opt: [ "charged in Count ", { field: count }, "." ], if: charged_in_count }
+      if: is_lesser_crime_charged
+  - - opt:
+        - { field: "text.crime", hint: "insert crime" }
+        - " is a lesser crime of "
+        - { field: "text.crime", hint: "insert crime" }
+        - " "
+        - { opt: [ "charged in Count ", { field: count }, "." ], if: charged_in_count }
+      if: is_lesser_crime_charged
+  - - opt:
+        - { field: "text.crime", hint: "insert crime" }
+        - " is a lesser crime of "
+        - { field: "text.crime", hint: "insert crime" }
+        - " "
+        - { opt: [ "charged in Count ", { field: count }, "." ], if: charged_in_count }
+      if: is_lesser_crime_charged
+  - - "It is up to you to decide the order in which you consider the greater and lesser crimes and the relevant evidence. You do not have to reach a verdict on the greater crime before considering a lesser crime. However, I can accept a verdict of guilty of a lesser crime only if you have found the defendant not guilty of the corresponding greater crime."
+  - opt:
+      - - "For count"
+        - { opt: [ s ], if: count_plural }
+        - " "
+        - { field: "text.f10" }
+        - ", you will receive "
+        - { choice: multiple, options: [ [ a ], [ multiple ] ] }
+        - " verdict form"
+        - { opt: [ s ], if: form_plural }
+        - ". Follow these directions before you give me any completed and signed final verdict form. Return any unused verdict forms to me, unsigned."
+      - elements:
+          - n: "1"
+            text:
+              - "If all of you agree the People have proved that the defendant is guilty of the greater crime, complete and sign the verdict form for guilty of that crime. Do not complete or sign any other verdict form "
+              - { opt: [ "for that count" ], if: for_that_count }
+            end: "."
+          - n: "2"
+            text:
+              - "If all of you agree the People have not proved that the defendant is guilty of the greater crime and also agree the People have proved that "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: is, pl: are }
+              - " guilty of "
+              - { choice: the_or_a, options: [ [ the ], [ a ] ] }
+              - " lesser crime, complete and sign the verdict form for guilty of the lesser crime. Do not complete or sign any other verdict form"
+              - { opt: [ s ], if: form_plural }
+              - " "
+              - { opt: [ "for that count" ], if: for_that_count }
+            end: "."
+          - n: "3"
+            text:
+              - "If all of you agree the People have not proved that the defendant is guilty of the greater or lesser crime, complete and sign the verdict form for not guilty"
+            end: "."
+          - n: "4"
+            text:
+              - "If all of you cannot agree whether the People have proved that the defendant is guilty of a charged or lesser crime, inform me only that you cannot reach agreement "
+              - { opt: [ "as to that count" ], if: as_that_count }
+              - " and do not complete or sign any verdict form "
+              - { opt: [ "for that count" ], if: for_that_count }
+            end: "."
+        plain: true
+    if: for_count_s_you
+  - - "Whenever I tell you the People must prove something, I mean they must prove it beyond a reasonable doubt "
+    - { opt: [ "unless I specifically tell you otherwise" ], if: unless_i_specifically_tell }
+    - "."

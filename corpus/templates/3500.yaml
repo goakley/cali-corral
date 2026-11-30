@@ -1,0 +1,49 @@
+# CALCRIM No. 3500. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3500"
+title: "Unanimity"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2025"
+  body_sha256: "ca4c5deeb774c11c22682e6183f6341d5a6944629394394b30ce7013acb30b33"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: sometime_during_period
+    type: boolean
+    prompt: "Include “sometime during the period of ___ to ___”?"
+  - id: court_has_also_instructed
+    type: boolean
+    prompt: "Include “, and the court has also instructed you on the lesser crime[s] of ___”?"
+  - { id: lesser_crime_s, type: boolean, prompt: "Include “and the lesser crime[s]”?" }
+  - { id: of, type: boolean, prompt: "Include “of ___”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged with "
+    - field: "text.description_alleged_offense"
+      hint: "insert description of alleged offense"
+    - " "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " "
+    - opt: [ "sometime during the period of ", { field: "text.f3" }, " to ", { field: "text.f4" } ]
+      if: sometime_during_period
+    - opt:
+        - ", and the court has also instructed you on the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - { field: "text.description_lesser_crime_s", hint: "insert description of lesser crime(s)" }
+      if: court_has_also_instructed
+    - "."
+  - - "The People have presented evidence of more than one act to prove that the defendant committed the charged offense "
+    - { opt: [ "and the lesser crime", { opt: [ s ], if: crime_plural } ], if: lesser_crime_s }
+    - ". You must not find the defendant guilty "
+    - opt:
+        - "of "
+        - field: "text.description_charged_lesser_crimes"
+          hint: "insert description of charged and lesser crimes requiring unanimity"
+      if: of
+    - " unless you all agree that the People have proved that the defendant committed at least one of these acts and you all agree on which act "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " committed."

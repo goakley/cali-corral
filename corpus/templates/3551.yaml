@@ -1,0 +1,27 @@
+# CALCRIM No. 3551. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3551"
+title: "Further Instruction About Deliberations"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2012"
+  body_sha256: "3c536626316920b98ccf4421afd7c969a7c7f9ba6fec712195193c4fef3ca0c7"
+review: "machine-checked"
+questions:
+  - { id: on_one_more_counts, type: boolean, prompt: "Include “on one or more counts”?" }
+  - id: using_form_my_bailiff
+    type: boolean
+    prompt: "Include “using the form my bailiff has given you”?"
+body:
+  - - "Sometimes juries that have had difficulty reaching a verdict are able to resume deliberations and successfully reach a verdict "
+    - { opt: [ "on one or more counts" ], if: on_one_more_counts }
+    - ". Please consider the following suggestions."
+  - - "Do not hesitate to reexamine your own views. Fair and effective jury deliberations require a frank and forthright exchange of views."
+  - - "Each of you must decide the case for yourself and form your individual opinion after you have fully and completely considered all of the evidence with your fellow jurors. It is your duty as jurors to deliberate with the goal of reaching a verdict if you can do so without surrendering your individual judgment. Do not change your position just because it differs from that of other jurors or just because you or others want to reach a verdict. Both the People and the Defendant are entitled to the individual judgment of each juror."
+  - - "It is up to you to decide how to conduct your deliberations. You may want to consider new approaches in order to get a fresh perspective."
+  - - "Let me know whether I can do anything to help you further, such as give additional instructions or clarify instructions I have already given you."
+  - - "Please continue your deliberations at this time. If you wish to communicate with me further, please do so in writing "
+    - { opt: [ "using the form my bailiff has given you" ], if: using_form_my_bailiff }
+    - "."

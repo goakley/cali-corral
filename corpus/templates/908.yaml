@@ -7,8 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New September 2022; Revised March 2023, February 2025"
-  body_sha256: cc993507a05dd0957530ca20d3fc23c5c4c72a40761768e4bfc724edf8f3c746
+  body_sha256: "cc993507a05dd0957530ca20d3fc23c5c4c72a40761768e4bfc724edf8f3c746"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Item a prints only the hint, with no blank (“a. <insert name of fleeing felon> was fleeing;”), unlike items b and d. It is treated as a blank."
+    evidence: "calcrim-2026, PDF p. 724, line 30 (“a. <insert name of fleeing felon> was fleeing;”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: assaulting
@@ -258,7 +264,12 @@ body:
             end: ":"
             and: "OR"
       - elements:
-          - { n: a, text: [ { note: "insert name of fleeing felon" }, " was fleeing" ], end: ";" }
+          - n: a
+            text:
+              - { field: "fleeing_felon.name", hint: "insert name of fleeing felon", noBlank: true }
+              - { erratum: e1 }
+              - " was fleeing"
+            end: ";"
           - n: b
             text:
               - "The force was necessary to arrest or detain "

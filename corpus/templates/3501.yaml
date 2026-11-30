@@ -1,0 +1,77 @@
+# CALCRIM No. 3501. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3501"
+title: "Unanimity: When Generic Testimony of Offense Presented"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2014, February 2025"
+  body_sha256: "f9f265da9aa36a3651dd6e7e85fdf09d75da85c7394174c20f6d88cc8dbd68a5"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "“You must not find the defendant guilty [of <insert description of lesser crime(s)>]” prints only the hint, with no blank. It is treated as a blank."
+    evidence: "calcrim-2026, PDF p. 2450, line 8 (“You must not find the defendant guilty [of <insert description of lesser”)"
+    status: confirmed
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: court_has_also_instructed
+    type: boolean
+    prompt: "Include “, and the court has also instructed you on the lesser crime[s] of ___”?"
+  - { id: lesser_crime_s, type: boolean, prompt: "Include “and the lesser crime[s]”?" }
+  - { id: of, type: boolean, prompt: "Include “of”?" }
+  - { id: for_each_offense, type: boolean, prompt: "Include “for each offense”?" }
+  - id: have_proved_that_defendant
+    type: boolean
+    prompt: "Include “and have proved that the defendant committed at least the number of o…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+body:
+  - - "The defendant is charged with "
+    - { field: "text.description_s_offense_s", hint: "insert description[s] of offense[s]" }
+    - " "
+    - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f2" } ]
+      if: in_count_s
+    - " sometime during the period of "
+    - { field: "text.f3" }
+    - " to "
+    - { field: "text.f4" }
+    - " "
+    - opt:
+        - ", and the court has also instructed you on the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - { field: "text.description_lesser_crime_s", hint: "insert description of lesser crime(s)" }
+      if: court_has_also_instructed
+    - "."
+  - - "The People have presented evidence of more than one act to prove that the defendant committed the charged offense"
+    - { opt: [ s ], if: offense_plural }
+    - " "
+    - { opt: [ "and the lesser crime", { opt: [ s ], if: crime_plural } ], if: lesser_crime_s }
+    - ". You must not find the defendant guilty "
+    - opt:
+        - "of "
+        - field: "text.description_lesser_crime_s"
+          hint: "insert description of lesser crime(s)"
+          noBlank: true
+        - { erratum: e1 }
+      if: of
+    - " unless:"
+  - elements:
+      - n: "1"
+        text:
+          - "You all agree that the People have proved that the defendant committed at least one of these acts and you all agree on which act "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " committed "
+          - { opt: [ "for each offense" ], if: for_each_offense }
+        end: ";"
+      - n: "2"
+        text:
+          - "You all agree that the People have proved that the defendant committed all the acts alleged to have occurred during this time period "
+          - opt: [ "and have proved that the defendant committed at least the number of offenses charged" ]
+            if: have_proved_that_defendant
+        end: "."
+        and: "OR"

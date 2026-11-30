@@ -1,0 +1,29 @@
+# CALCRIM No. 3515. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3515"
+title: "Multiple Counts: Separate Offenses (Pen. Code, § 954)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "621b4260395dcd09235edf811efb75bde882cc6586edad5c6df953f960b86c94"
+review: "machine-checked"
+questions:
+  - id: except_for_counts_which
+    type: boolean
+    prompt: "Include “except for Counts ___, which are charged as alternative offenses”?"
+  - id: except_for_counts_which_2
+    type: boolean
+    prompt: "Include “except for Counts ___, which are for lesser included offenses and wil…”?"
+body:
+  - - "Each of the counts charged in this case is a separate crime "
+    - opt: [ "except for Counts ", { field: "text.f1" }, ", which are charged as alternative offenses" ]
+      if: except_for_counts_which
+    - ". You must consider each count separately and return a separate verdict for each one "
+    - opt:
+        - "except for Counts "
+        - { field: "text.f2" }
+        - ", which are for lesser included offenses and will be addressed in other instructions"
+      if: except_for_counts_which_2
+    - "."

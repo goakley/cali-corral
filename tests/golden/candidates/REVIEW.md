@@ -774,5 +774,19 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [3475](review/3400.md) | Right to Eject Trespasser From Real Property | machine-checked |
 | [3476](review/3400.md) | Right to Defend Real or Personal Property | machine-checked |
 | [3477](review/3400.md) | Presumption That Resident Was Reasonably Afraid of Death or Great Bodily Injury (Pen. Code, § 198.5) | machine-checked |
+| [3500](review/3500.md) | Unanimity | machine-checked |
+| [3501](review/3500.md) | Unanimity: When Generic Testimony of Offense Presented | machine-checked |
+| [3502](review/3500.md) | Unanimity: When Prosecution Elects One Act Among Many | machine-checked |
+| [3515](review/3500.md) | Multiple Counts: Separate Offenses (Pen. Code, § 954) | machine-checked |
+| [3516](review/3500.md) | Multiple Counts: Alternative Charges for One Event—Dual Conviction Prohibited | machine-checked |
 | [3517](review/3500.md) | Deliberations and Completion of Verdict Forms: For Use When Lesser Included Offenses and Greater Crimes Are Not Separately Charged and the Jury Receives Guilty and Not Guilty Verdict Forms for Greater and Lesser Offenses (Non-Homicide) | machine-checked |
+| [3518](review/3500.md) | Deliberations and Completion of Verdict Forms: For Use When Lesser Included Offenses and Greater Crimes Are Not Separately Charged and Jury Is Given Only One Not Guilty Verdict Form for Each Count (Non-Homicide) | machine-checked |
+| [3519](review/3500.md) | Deliberations and Completion of Verdict Forms: Lesser Offenses—For Use When Lesser Included Offenses and Greater Crimes Are Separately Charged (Non-Homicide) | machine-checked |
+| [3530](review/3500.md) | Judge’s Comment on the Evidence (Cal. Const., art. VI, § 10; Pen. Code, §§ 1127, 1093(f)) | machine-checked |
+| [3531](review/3500.md) | Service Provider for Juror With Disability (Code Civ. Proc., § 224) | machine-checked |
 | [3550](review/3500.md) | Pre-Deliberation Instructions | machine-checked |
+| [3551](review/3500.md) | Further Instruction About Deliberations | machine-checked |
+| [3575](review/3500.md) | Substitution of Alternate Juror: During Deliberations (Pen. Code, § 1089) | machine-checked |
+| [3576](review/3500.md) | Substitution of Alternate Juror in Capital Case: After Guilt Determination, Before Submission of Penalty Phase to Jury (Pen. Code, § 1089) | machine-checked |
+| [3577](review/3500.md) | Instructions to Alternate on Submission of Case to Jury | machine-checked |
+| [3590](review/3500.md) | Final Instruction on Discharge of Jury | machine-checked |

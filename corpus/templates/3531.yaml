@@ -1,0 +1,58 @@
+# CALCRIM No. 3531. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3531"
+title: "Service Provider for Juror With Disability (Code Civ. Proc., § 224)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "3aeb9a7fae8e08c390f242139b5d367329e8426a92b84835527a8eef8963773d"
+review: "machine-checked"
+questions:
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.description_service_provider_e"
+    prompt: "Choose one"
+  - id: two_will_be_present
+    type: boolean
+    prompt: "Include “Two ___ will be present during deliberations and will take turns in a…”?"
+body:
+  - - { field: "text.name_number_juror", hint: "insert name or number of juror" }
+    - " has been assisted by "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - field: "text.description_service_provider_e"
+      hint: "insert description of service provider, e.g., sign language interpreter"
+    - " to communicate and receive information. The "
+    - field: "text.description_service_provider"
+      hint: "insert description of service provider"
+    - " will be with you during your deliberations. You may not discuss the case with the "
+    - field: "text.description_service_provider"
+      hint: "insert description of service provider"
+    - ". The "
+    - field: "text.description_service_provider"
+      hint: "insert description of service provider"
+    - " is not a member of the jury and is not to participate in the deliberations in any way other than as necessary to provide the service to "
+    - { field: "text.name_number_juror", hint: "insert name or number of juror" }
+    - "."
+  - - "All jurors must be able to fully participate in deliberations. In order to allow the "
+    - field: "text.description_service_provider"
+      hint: "insert description of service provider"
+    - " to properly assist "
+    - { field: "text.name_number_juror", hint: "insert name or number of juror" }
+    - ", jurors should not talk at the same time and should not have side conversations. Jurors should speak directly to "
+    - { field: "text.name_number_juror", hint: "insert name or number of juror" }
+    - ", not to the "
+    - field: "text.description_service_provider"
+      hint: "insert description of service provider"
+    - "."
+  - - opt:
+        - "Two "
+        - field: "text.description_service_providers"
+          hint: "insert description of service providers"
+        - " will be present during deliberations and will take turns in assisting "
+        - { field: "text.name_number_juror", hint: "insert name or number of juror" }
+        - "."
+      if: two_will_be_present
