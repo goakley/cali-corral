@@ -1,0 +1,23 @@
+# CALCRIM No. 2841. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2841"
+title: "No Deductions on Gross Income From Illegal Conduct (Rev. & Tax. Code, § 17282(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "7b189e3e462b28886ae4f1a9c74310fefe0e275c6f2f90df40378b1aca4dd02f"
+review: "machine-checked"
+questions:
+  - id: prohibited_deductions_include_deductions
+    type: boolean
+    prompt: "Include “Prohibited deductions include deductions for cost of goods sold.”?"
+body:
+  - - "When computing taxable income, no deductions are allowed on gross income derived directly from illegal activities, including "
+    - field: "text.activity_from_rev_tax"
+      hint: "insert activity from Rev. & Tax. Code, § 17282(a)"
+    - "."
+  - - "In addition, no deductions are allowed on gross income that is derived from any other activities directly connected or associated with illegal activities, or that directly tend to promote or to further illegal activities."
+  - - opt: [ "Prohibited deductions include deductions for cost of goods sold." ]
+      if: prohibited_deductions_include_deductions

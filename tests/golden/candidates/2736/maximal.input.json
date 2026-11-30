@@ -1,0 +1,53 @@
+{
+  "answers": {
+    "in_count": true,
+    "state_prison_county_jail": "o2",
+    "in_state_prison_county": true,
+    "in_violation_penal_code": true,
+    "engaged_in_conduct": true,
+    "burn": [
+      "o1",
+      "o2"
+    ],
+    "did_act_engaged": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "burned": [
+      "o1",
+      "o2"
+    ],
+    "acts_force_violence": [
+      "o1",
+      "o2"
+    ],
+    "conduct": true,
+    "state_prison": [
+      "o1",
+      "o2"
+    ],
+    "disturbance_public_peace_may": true,
+    "but_is_not_limited": true,
+    "loss_consciousness": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6"
+    ],
+    "unlawfully": true,
+    "commit_acts_force_violence": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

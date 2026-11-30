@@ -119,11 +119,29 @@ function continuedAfter(body: Block[], i: number, ctx: Ctx): string | false {
   for (let k = i + 1; k < body.length; k++) {
     const b = body[k];
     if (typeof b === "object" && !Array.isArray(b) && "note" in b) continue;
-    if (!isElementsBlock(b)) return false;
-    if (b.continues && includedItems(b.elements, ctx) > 0)
-      return `${b.style ?? "number"}${b.prefix ?? ""}`;
+    const list = continuingList(b, ctx);
+    if (list === false) return false;
+    if (list !== undefined) return list;
   }
   return false;
+}
+
+/**
+ * The list a block continues, if it is (or is a given optional block that
+ * starts with) a continuing list with items given: false when the block is not
+ * a list at all, undefined when it is a list that adds nothing here. An
+ * optional block counts when the bracket opens on the list (2748: "[4A. …").
+ */
+function continuingList(b: Block | undefined, ctx: Ctx): string | false | undefined {
+  if (typeof b === "object" && !Array.isArray(b) && "opt" in b && isElementsBlock(b.opt[0])) {
+    if (!b.opt[0].continues) return false;
+    if (!cond(b.if, ctx)) return undefined;
+    return continuingList(b.opt[0], ctx);
+  }
+  if (!isElementsBlock(b)) return false;
+  if (b.continues && includedItems(b.elements, ctx) > 0)
+    return `${b.style ?? "number"}${b.prefix ?? ""}`;
+  return undefined;
 }
 
 /** The block is a list, or an optional block ending with one (450). */

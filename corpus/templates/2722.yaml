@@ -1,0 +1,195 @@
+# CALCRIM No. 2722. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2722"
+title: "Battery by Gassing (Pen. Code, §§ 243.9, 4501.1)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016, March 2017, March 2024*"
+  body_sha256: "08239221eeb57273657a720cb12da93342c0eb46fb8f0387c06fe1ff765616cc"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: california, type: boolean, prompt: "Include “California”?" }
+  - id: serving_sentence_in_california
+    type: choice
+    options:
+      - { id: o1, label: "serving a sentence in a [California] state prison" }
+      - { id: o2, label: "confined in a local detention facility" }
+    prompt: "Choose one"
+  - id: placed
+    type: multi
+    options:
+      - { id: o1, label: placed }
+      - { id: o2, label: threw }
+      - { id: o3, label: "caused to be placed or thrown" }
+    prompt: "Which apply? (one or more)"
+  - id: human_excrement_human_urine
+    type: choice
+    options:
+      - { id: o1, label: "human excrement" }
+      - { id: o2, label: "human urine" }
+      - { id: o3, label: "human bodily fluids or substances" }
+      - { id: o4, label: "a mixture containing human bodily substances" }
+    prompt: "Choose one"
+  - id: peace_officer_employee_state
+    type: choice
+    options:
+      - { id: o1, label: "a peace officer" }
+      - { id: o2, label: "an employee of a (state prison/local detention facility)" }
+    prompt: "Choose one"
+  - { id: membranes, type: boolean, prompt: "Include “or membranes”?" }
+  - id: division_juvenile_justice
+    type: boolean
+    prompt: "Include “, Division of Juvenile Justice,”?"
+  - id: confined_in_committed_department
+    type: choice
+    options:
+      - { id: o1, label: "confined in ___" }
+      - id: o2
+        label: "committed to the Department of Corrections and Rehabilitation[, Division of Juv…"
+    prompt: "Choose one"
+  - id: confinement_commitment
+    type: choice
+    options: [ { id: o1, label: confinement }, { id: o2, label: commitment } ]
+    prompt: "Choose one"
+  - id: regardless_both_purpose_confinement
+    type: boolean
+    prompt: "Include “, regardless of both the purpose of the (confinement/commitment) and…”?"
+  - id: person_may_be_serving
+    type: boolean
+    prompt: "Include “A person may be serving a sentence in a state prison even if, at the…”?"
+  - id: however_prisoner_who_has
+    type: boolean
+    prompt: "Include “However, a prisoner who has been released on parole is not serving a…”?"
+  - id: person_is_serving_sentence
+    type: boolean
+    prompt: "Include “A person is serving a sentence in a state prison if he or she is (con…”?"
+  - id: county_jail_city_jail_2
+    type: choice
+    options:
+      - { id: o1, label: "county jail" }
+      - { id: o2, label: "city jail" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: county_jail_city_jail
+    type: boolean
+    prompt: "Include “A (county jail/city jail/___) is a local detention facility.”?"
+  - id: sworn_member_authorized_by
+    type: boolean
+    prompt: "Include “A sworn member of ___, authorized by ___ to ___, is a peace officer.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with battery by gassing "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was "
+          - choice: serving_sentence_in_california
+            options:
+              - [ "serving a sentence in a ", { opt: [ "California" ], if: california }, " state prison" ]
+              - [ "confined in a local detention facility" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "While so confined, the defendant intentionally committed an act of gassing, that is, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - any: placed
+            options:
+              - [ placed, { sep: "," } ]
+              - [ { sep: or }, " threw", { sep: "," } ]
+              - [ { sep: or }, " caused to be placed or thrown" ]
+          - " "
+          - choice: human_excrement_human_urine
+            options:
+              - [ "human excrement" ]
+              - [ "human urine" ]
+              - [ "human bodily fluids or substances" ]
+              - [ "a mixture containing human bodily substances" ]
+          - " on the body of "
+          - choice: peace_officer_employee_state
+            options:
+              - [ "a peace officer" ]
+              - - "an employee of a "
+                - choice: serving_sentence_in_california
+                  options: [ [ "state prison" ], [ "local detention facility" ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The "
+          - choice: human_excrement_human_urine
+            options: [ [ excrement ], [ urine ], [ "bodily fluids or substances" ], [ mixture ] ]
+          - " actually made contact with the skin "
+          - { opt: [ "or membranes" ], if: membranes }
+          - " of "
+          - choice: peace_officer_employee_state
+            options:
+              - [ "a peace officer" ]
+              - - "an employee of a "
+                - choice: serving_sentence_in_california
+                  options: [ [ "state prison" ], [ "local detention facility" ] ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A person is "
+        - { em: "serving a sentence in a state prison" }
+        - " if he or she is "
+        - choice: confined_in_committed_department
+          options:
+            - - "confined in "
+              - field: "text.name_institution_from_pen"
+                hint: "insert name of institution from Pen. Code, § 5003"
+            - - "committed to the Department of Corrections and Rehabilitation"
+              - { opt: [ ", Division of Juvenile Justice," ], if: division_juvenile_justice }
+        - " by an order made according to law"
+        - opt:
+            - ", regardless of both the purpose of the "
+            - { choice: confinement_commitment, options: [ [ confinement ], [ commitment ] ] }
+            - " and the validity of the order directing the "
+            - { choice: confinement_commitment, options: [ [ confinement ], [ commitment ] ] }
+            - ", until a judgment of a competent court setting aside the order becomes final"
+          if: regardless_both_purpose_confinement
+        - ". "
+        - opt:
+            - "A person may be "
+            - { em: "serving a sentence in a state prison" }
+            - " even if, at the time of the offense, he or she is confined in a local correctional institution pending trial or is temporarily outside the prison walls or boundaries for any permitted purpose, including but not limited to serving on a work detail."
+          if: person_may_be_serving
+        - " "
+        - opt:
+            - "However, a prisoner who has been released on parole is not "
+            - { em: "serving a sentence in a state prison" }
+            - "."
+          if: however_prisoner_who_has
+      if: person_is_serving_sentence
+  - - opt:
+        - "A "
+        - choice: county_jail_city_jail_2
+          options: [ [ "county jail" ], [ "city jail" ], [ { field: "text.description", hint: "insert description" } ] ]
+        - " is a "
+        - { em: "local detention facility" }
+        - "."
+      if: county_jail_city_jail
+  - - opt:
+        - "A sworn member of "
+        - { field: "officer.agency", hint: "insert name of agency that employs peace officer" }
+        - ", authorized by "
+        - field: "text.appropriate_section_from_pen"
+          hint: "insert appropriate section from Pen. Code, § 830 et seq."
+        - " to "
+        - { field: "text.describe_statutory_authority", hint: "describe statutory authority" }
+        - ", is a "
+        - { em: "peace officer" }
+        - "."
+      if: sworn_member_authorized_by
+people: { officer: { label: "Officer", uses: [ agency ] } }

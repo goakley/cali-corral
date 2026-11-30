@@ -1,0 +1,114 @@
+# CALCRIM No. 2735. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2735"
+title: "Holding a Hostage (Pen. Code, § 4503)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016"
+  body_sha256: "92d1ed5b5f6fcf5922c6396cc9c4e92772ed786bbe344c5d186c58f0b81f5f10"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 4503”?"
+  - id: held_person_hostage
+    type: multi
+    options:
+      - { id: o1, label: "held a person hostage" }
+      - id: o2
+        label: "held a person against his or her will, by force or threat of force, in defiance…"
+    prompt: "Which apply? (one or more)"
+  - id: prison_facility_under_jurisdiction
+    type: choice
+    options:
+      - { id: o1, label: prison }
+      - { id: o2, label: "facility under the jurisdiction of the Department of Corrections" }
+    prompt: "Choose one"
+  - { id: california, type: boolean, prompt: "Include “California”?" }
+  - id: division_juvenile_justice
+    type: boolean
+    prompt: "Include “, Division of Juvenile Justice,”?"
+  - id: confined_in_committed_department
+    type: choice
+    options:
+      - { id: o1, label: "confined in ___" }
+      - id: o2
+        label: "committed to the Department of Corrections and Rehabilitation[, Division of Juv…"
+    prompt: "Choose one"
+  - id: confinement_commitment
+    type: choice
+    options: [ { id: o1, label: confinement }, { id: o2, label: commitment } ]
+    prompt: "Choose one"
+  - id: regardless_both_purpose_confinement
+    type: boolean
+    prompt: "Include “, regardless of both the purpose of the (confinement/commitment) and…”?"
+  - id: person_may_be_serving
+    type: boolean
+    prompt: "Include “A person may be serving a sentence in a state prison even if, at the…”?"
+  - id: however_prisoner_who_has
+    type: boolean
+    prompt: "Include “However, a prisoner who has been released on parole is not serving a…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with holding a hostage "
+    - { opt: [ "in violation of Penal Code section 4503" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: held_person_hostage
+            options:
+              - [ "held a person hostage" ]
+              - - { sep: or }
+                - " held a person against his or her will, by force or threat of force, in defiance of official orders"
+          - " inside a "
+          - choice: prison_facility_under_jurisdiction
+            options: [ [ prison ], [ "facility under the jurisdiction of the Department of Corrections" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " serving a sentence in a "
+          - { opt: [ "California" ], if: california }
+          - " state prison"
+        end: "."
+        and: "AND"
+  - - "A person is "
+    - { em: "serving a sentence in a state prison" }
+    - " if he or she is "
+    - choice: confined_in_committed_department
+      options:
+        - - "confined in "
+          - field: "text.name_institution_from_pen"
+            hint: "insert name of institution from Pen. Code, § 5003"
+        - - "committed to the Department of Corrections and Rehabilitation"
+          - { opt: [ ", Division of Juvenile Justice," ], if: division_juvenile_justice }
+    - " by an order made according to law"
+    - opt:
+        - ", regardless of both the purpose of the "
+        - { choice: confinement_commitment, options: [ [ confinement ], [ commitment ] ] }
+        - " and the validity of the order directing the "
+        - { choice: confinement_commitment, options: [ [ confinement ], [ commitment ] ] }
+        - ", until a judgment of a competent court setting aside the order becomes final"
+      if: regardless_both_purpose_confinement
+    - ". "
+    - opt:
+        - "A person may be "
+        - { em: "serving a sentence in a state prison" }
+        - " even if, at the time of the offense, he or she is confined in a local correctional institution pending trial or is temporarily outside the prison walls or boundaries for any permitted purpose, including but not limited to serving on a work detail."
+      if: person_may_be_serving
+    - " "
+    - opt:
+        - "However, a prisoner who has been released on parole is not "
+        - { em: "serving a sentence in a state prison" }
+        - "."
+      if: however_prisoner_who_has

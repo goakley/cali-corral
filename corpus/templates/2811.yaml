@@ -1,0 +1,202 @@
+# CALCRIM No. 2811. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2811"
+title: "Willfully Filing False Tax Return: Statement Made Under Penalty of Perjury (Rev. & Tax. Code, § 19705(a)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "12e3a2ff266b256ec2b6dc3e6afd8b5bbbd010cbafbcda1e56385506edbaac10"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “A” before a choice whose options don't all take it, so some choices read “A inaccurate”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 2042, line 22 (“A (false/ [or] inaccurate) statement is material if a reasonable person”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: "false"
+    type: multi
+    options: [ { id: o1, label: "false" }, { id: o2, label: inaccurate } ]
+    prompt: "Which apply? (one or more)"
+  - { id: other, type: boolean, prompt: "Include “or other”?" }
+  - id: tax_return
+    type: multi
+    options:
+      - { id: o1, label: "tax return" }
+      - { id: o2, label: statement }
+      - { id: o3, label: "[or other] document" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_revenue_taxation
+    type: boolean
+    prompt: "Include “in violation of Revenue and Taxation Code section 19705(a)(1)”?"
+  - id: contained
+    type: multi
+    options: [ { id: o1, label: contained }, { id: o2, label: "was verified by" } ]
+    prompt: "Which apply? (one or more)"
+  - id: although_people_must_prove
+    type: boolean
+    prompt: "Include “Although the People must prove that the statement was material, the P…”?"
+  - id: return
+    type: multi
+    options:
+      - { id: o1, label: return }
+      - { id: o2, label: statement }
+      - { id: o3, label: "[or other] document" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: computer_modem
+    type: multi
+    options:
+      - { id: o1, label: "computer modem" }
+      - { id: o2, label: "magnetic media" }
+      - { id: o3, label: "optical disk" }
+      - { id: o4, label: "facsimile machine" }
+      - { id: o5, label: telephone }
+    prompt: "Which apply? (one or more)"
+  - id: document_can_be_filed
+    type: boolean
+    prompt: "Include “A document can be filed using (a/an) (computer modem[,]/[or] magnetic…”?"
+  - id: if_people_prove_beyond
+    type: boolean
+    prompt: "Include “If the People prove beyond a reasonable doubt that the defendant’s na…”?"
+  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+  - id: unreported_income
+    type: multi
+    options: [ { id: o1, label: "unreported income" }, { id: o2, label: "[additional] tax owed" } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove the exact amount of (unreported incom…”?"
+  - id: unreported
+    type: multi
+    options: [ { id: o1, label: unreported }, { id: o2, label: underreported } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have_2
+    type: boolean
+    prompt: "Include “The People do not have to prove that the (unreported/[or] underreport…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with intentionally making and signing "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - { any: "false", options: [ [ "false" ], [ { sep: or }, " inaccurate" ] ] }
+    - " "
+    - any: tax_return
+      options:
+        - [ "tax return", { sep: "," } ]
+        - [ { sep: or }, " statement", { sep: "," } ]
+        - [ { opt: [ "or other" ], if: other }, " document" ]
+    - " provided to the Franchise Tax Board "
+    - opt: [ "in violation of Revenue and Taxation Code section 19705", "(", a, ")", "(", "1", ")" ]
+      if: in_violation_revenue_taxation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant made and signed a "
+          - any: tax_return
+            options:
+              - [ "tax return", { sep: "," } ]
+              - [ { sep: or }, " statement", { sep: "," } ]
+              - [ { opt: [ "or other" ], if: other }, " document" ]
+          - " provided to the Franchise Tax Board"
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - any: tax_return
+            options:
+              - [ "tax return", { sep: "," } ]
+              - [ { sep: or }, " statement", { sep: "," } ]
+              - [ { opt: [ "or other" ], if: other }, " document" ]
+          - " "
+          - { any: contained, options: [ [ contained ], [ { sep: or }, " was verified by" ] ] }
+          - " a written declaration that it was made under penalty of perjury"
+        end: ";"
+      - n: "3"
+        text:
+          - "The "
+          - any: tax_return
+            options:
+              - [ "tax return", { sep: "," } ]
+              - [ { sep: or }, " statement", { sep: "," } ]
+              - [ { opt: [ "or other" ], if: other }, " document" ]
+          - " contained a material statement that was "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " inaccurate" ] ] }
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant made and signed the "
+          - any: tax_return
+            options:
+              - [ "tax return", { sep: "," } ]
+              - [ { sep: or }, " statement", { sep: "," } ]
+              - [ { opt: [ "or other" ], if: other }, " document" ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did not believe that the document was true and correct about every material matter"
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did so voluntarily, with the intent to violate a legal duty known to "
+          - { pronoun: defendant, forms: [ him, her ] }
+        end: "."
+        and: "AND"
+  - - "A "
+    - { any: "false", options: [ [ "false" ], [ { sep: or }, " inaccurate" ] ] }
+    - { erratum: e1 }
+    - " statement is "
+    - { em: material }
+    - " if a reasonable person would believe that it could influence the calculation or monitoring of the amount of tax owed. "
+    - opt:
+        - "Although the People must prove that the statement was material, the People do not have to prove that any additional tax was owed to the government."
+      if: although_people_must_prove
+  - - opt:
+        - "If the People prove beyond a reasonable doubt that the defendant’s name is signed to a "
+        - any: return
+          options:
+            - [ return, { sep: "," } ]
+            - [ { sep: or }, " statement", { sep: "," } ]
+            - [ { opt: [ "or other" ], if: other }, " document" ]
+        - " filed with the Franchise Tax Board, you may but are not required to conclude that the defendant was the person who actually signed the document. "
+        - opt:
+            - "A document can be filed using "
+            - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+            - " "
+            - any: computer_modem
+              options:
+                - [ "computer modem", { sep: "," } ]
+                - [ { sep: or }, " magnetic media", { sep: "," } ]
+                - [ { sep: or }, " optical disk", { sep: "," } ]
+                - [ { sep: or }, " facsimile machine", { sep: "," } ]
+                - [ { sep: or }, " telephone" ]
+            - "."
+          if: document_can_be_filed
+      if: if_people_prove_beyond
+  - - opt:
+        - "The People do not have to prove the exact amount of "
+        - any: unreported_income
+          options:
+            - [ "unreported income" ]
+            - [ { sep: or }, " ", { opt: [ additional ], if: additional }, " tax owed" ]
+        - "."
+      if: people_do_not_have
+  - - opt:
+        - "The People do not have to prove that the "
+        - { any: unreported, options: [ [ unreported ], [ { sep: or }, " underreported" ] ] }
+        - " income came from illegal activity."
+      if: people_do_not_have_2

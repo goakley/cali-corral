@@ -1,0 +1,76 @@
+{
+  "answers": {
+    "in_count": true,
+    "bringing_sending": "o2",
+    "bringing": [
+      "o1",
+      "o3"
+    ],
+    "in_violation_penal_code": false,
+    "unlawfully": true,
+    "brought": [
+      "o2"
+    ],
+    "a_or_an": "o1",
+    "a_an": false,
+    "firearm": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "of": [
+      "o2"
+    ],
+    "onto_grounds_adjacent_penal": true,
+    "a_or_an_2": "o2",
+    "firearm_2": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "state_prison": [
+      "o2",
+      "o4"
+    ],
+    "firearm_is_any_device": true,
+    "firearm_need_not_be": false,
+    "as_used_here_deadly": true,
+    "great_bodily_injury_means": false,
+    "explosive_is_any_substance": true,
+    "explosive_is_also_any": false,
+    "is_are": "o1",
+    "an": false,
+    "s": true,
+    "is_are_explosive_s": false,
+    "tear_gas_means_liquid": true,
+    "tear_gas_weapon_means": false,
+    "also": true,
+    "tear_gas_weapon_also": false,
+    "tear_gas_weapon_does": true,
+    "you_may_consider_evidence": false,
+    "displayed_visible": "o1",
+    "concealable": [
+      "o2"
+    ],
+    "people_do_not_have": true,
+    "people_allege_that_defendant": false,
+    "law": [
+      "o1",
+      "o3"
+    ],
+    "defendant_is_not_guilty": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_each_weapon_when": "example description each weapon when",
+    "type_s_explosive_s": "example type s explosive s"
+  }
+}

@@ -1,0 +1,114 @@
+# CALCRIM No. 2763. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2763"
+title: "Escape After Remand or Arrest: Force or Violence (Pen. Code, § 836.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "6864e7362fe4a0ddf2a269153da5e46546e2f383e54c15048da440f51fe97cd5"
+review: "machine-checked"
+questions:
+  - id: escape
+    type: multi
+    options: [ { id: o1, label: escape }, { id: o2, label: "attempted escape" } ]
+    prompt: "Which apply? (one or more)"
+  - id: remand_arrest
+    type: choice
+    options: [ { id: o1, label: remand }, { id: o2, label: arrest } ]
+    prompt: "Choose one"
+  - id: people_must_prove_that
+    type: boolean
+    prompt: "Include “The People must prove that the defendant personally used force or vio…”?"
+  - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
+  - id: loss_consciousness
+    type: multi
+    options:
+      - { id: o1, label: "loss of consciousness" }
+      - { id: o2, label: concussion }
+      - { id: o3, label: "bone fracture" }
+      - id: o4
+        label: "protracted loss or impairment of function of any bodily member or organ"
+      - { id: o5, label: "a wound requiring extensive suturing" }
+      - { id: o6, label: "serious disfigurement" }
+    prompt: "Which apply? (one or more)"
+  - id: act_causes_bodily_injury
+    type: boolean
+    prompt: "Include “An act causes bodily injury to another person if the injury is the di…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of injury. An act causes bodily inju…”?"
+  - id: instruction_plural
+    type: boolean
+    prompt: "Include the “s” in “Instruction[s]”?"
+  - { id: explain_plural, type: boolean, prompt: "Include the “s” in “explain[s]”?" }
+body:
+  - - "If you find the defendant guilty of "
+    - { any: escape, options: [ [ escape ], [ { sep: or }, " attempted escape" ] ] }
+    - " following "
+    - { choice: remand_arrest, options: [ [ remand ], [ arrest ] ] }
+    - ", you must then decide whether the People have proved the additional allegation that the defendant used force or violence and caused serious bodily injury to a peace officer."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant committed the "
+          - { any: escape, options: [ [ escape ], [ { sep: or }, " attempted escape" ] ] }
+          - " by force or violence"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant caused serious bodily injury to a peace officer" ]
+        end: "."
+        and: "AND"
+  - - "As used here, "
+    - { em: "using force or violence" }
+    - " means the wrongful application of physical force against the person of another. To "
+    - { em: "use force" }
+    - " against a person means to touch the other person in a harmful or offensive manner."
+  - - opt:
+        - "The People must prove that the defendant personally used force or violence or aided and abetted another in using force or violence. Mere knowledge that someone else used force or violence is not enough. Instruction"
+        - { opt: [ s ], if: instruction_plural }
+        - " "
+        - field: "text.instruction_numbers_see_bench"
+          hint: "insert instruction numbers; see Bench Notes"
+        - " explain"
+        - { opt: [ s ], if: explain_plural }
+        - " when a person aids and abets another."
+      if: people_must_prove_that
+  - - "A "
+    - { em: "serious bodily injury" }
+    - " means a serious impairment of physical condition. Such an injury may include"
+    - { opt: [ ", but is not limited to" ], if: but_is_not_limited }
+    - ": "
+    - any: loss_consciousness
+      options:
+        - [ "loss of consciousness" ]
+        - [ concussion ]
+        - [ "bone fracture" ]
+        - [ "protracted loss or impairment of function of any bodily member or organ" ]
+        - [ "a wound requiring extensive suturing" ]
+        - [ { sep: and }, " serious disfigurement" ]
+    - "."
+  - - opt:
+        - "An act causes bodily injury to another person if the injury is the direct, natural, and probable consequence of the act and the injury would not have happened without the act. A "
+        - { em: "natural and probable consequence" }
+        - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all of the circumstances established by the evidence."
+      if: act_causes_bodily_injury
+  - - opt:
+        - "There may be more than one cause of injury. An act causes bodily injury to another person only if it is a substantial factor in causing the injury. A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it does not need to be the only factor that causes the injury."
+      if: there_may_be_more
+  - - "A sworn member of "
+    - { field: "officer.agency", hint: "insert name of agency that employs peace officer" }
+    - ", authorized by "
+    - field: "text.appropriate_section_from_pen"
+      hint: "insert appropriate section from Pen. Code, § 830 et seq."
+    - " to "
+    - { field: "text.describe_statutory_authority", hint: "describe statutory authority" }
+    - ", is a "
+    - { em: "peace officer" }
+    - "."
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant used force or violence and caused serious bodily injury to a peace officer. If the People have not met this burden, you must find that this allegation has not been proved."
+people: { officer: { label: "Officer", uses: [ agency ] } }

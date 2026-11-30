@@ -1,0 +1,174 @@
+# CALCRIM No. 2765. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2765"
+title: "Misappropriation of Public Money (Pen. Code § 424(a)(1–7))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2018"
+  body_sha256: "2d58f93c395a6a4a436b1090805078268534f4ae5ad8e52907ac350a3ffc53c8"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 424(a)(___)”?"
+  - id: took_some_that_money
+    type: boolean
+    prompt: "Include “took some of that money for (his/her) own or someone else’s use witho…”?"
+  - id: loaned_made_profit_from
+    type: boolean
+    prompt: "Include “loaned, made a profit from, or used some of that money without legal…”?"
+  - id: knowingly_kept_false_account
+    type: boolean
+    prompt: "Include “knowingly kept a false account or made a false entry or erasure in an…”?"
+  - id: fraudulently_changed_falsified_hid
+    type: boolean
+    prompt: "Include “fraudulently changed, falsified, hid, destroyed, or obliterated an ac…”?"
+  - id: willfully_refused_failed_disburse
+    type: boolean
+    prompt: "Include “willfully refused or failed to disburse, on demand, any public money…”?"
+  - id: willfully_failed_transfer_any
+    type: boolean
+    prompt: "Include “willfully failed to transfer any public money when the transfer was r…”?"
+  - id: willfully_failed_refused_disburse
+    type: boolean
+    prompt: "Include “willfully failed or refused to disburse any money that (he/she) had r…”?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“When the defendant did so, (he/she) (knew that (h…”)?"
+  - id: knew_that_he
+    type: multi
+    options:
+      - id: o1
+        label: "knew that (he/she) was not following the law on receiving, safekeeping, transfe…"
+      - id: o2
+        label: "was criminally negligent in failing to know the legal requirements for or restr…"
+    prompt: "Which apply? (one or more)"
+  - id: criminal_negligence_involves_more
+    type: boolean
+    prompt: "Include “Criminal negligence involves more than ordinary carelessness, inatten…”?"
+  - id: person_acts_fraudulently_when
+    type: boolean
+    prompt: "Include “A person acts fraudulently when he or she makes a false statement, mi…”?"
+  - id: term_public_money_includes
+    type: boolean
+    prompt: "Include “The term public money includes all funds, bonds, and evidence of inde…”?"
+  - id: person_commits_act_willfully
+    type: boolean
+    prompt: "Include “A person commits an act willfully when he or she does it willingly or…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with misappropriating public money "
+    - opt:
+        - "in violation of Penal Code section 424"
+        - "("
+        - a
+        - ")"
+        - "("
+        - { field: "text.f2" }
+        - ")"
+        - " "
+        - { note: "insert correct paragraph" }
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was responsible for receiving, safekeeping, transferring or distributing public money"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant, while responsible for receiving, safekeeping, transferring or distributing public money"
+        end: ":"
+        and: "[AND]"
+  - note: "select the element that corresponds to the paragraph of Pen. Code § 424(a) with which defendant is charged"
+  - - { note: "(a)(1)" }
+    - " "
+    - opt:
+        - "took some of that money for "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " own or someone else’s use without legal authority;"
+      if: took_some_that_money
+  - - { note: "(a)(2)" }
+    - " "
+    - opt: [ "loaned, made a profit from, or used some of that money without legal authority;" ]
+      if: loaned_made_profit_from
+  - - { note: "(a)(3)" }
+    - " "
+    - opt:
+        - "knowingly kept a false account or made a false entry or erasure in any account of the money."
+      if: knowingly_kept_false_account
+  - - { note: "(a)(4)" }
+    - " "
+    - opt:
+        - "fraudulently changed, falsified, hid, destroyed, or obliterated an accounting of that money."
+      if: fraudulently_changed_falsified_hid
+  - - { note: "(a)(5)" }
+    - " "
+    - opt:
+        - "willfully refused or failed to disburse, on demand, any public money in "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " control in response to a draft, order, or warrant drawn upon that money by competent authority;"
+      if: willfully_refused_failed_disburse
+  - - { note: "(a)(6)" }
+    - " "
+    - opt: [ "willfully failed to transfer any public money when the transfer was required by law;" ]
+      if: willfully_failed_transfer_any
+  - - { note: "(a)(7)" }
+    - " "
+    - opt:
+        - "willfully failed or refused to disburse any money that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had received to a person legally authorized to receive that money, despite having a legal duty to do so;"
+      if: willfully_failed_refused_disburse
+  - note: "give element 3 when instructing on Pen. Code § 424(a)(1), (a)(2), (a)(5), (a)(6), (a)(7)"
+  - elements:
+      - n: "3"
+        text:
+          - "When the defendant did so, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - any: knew_that_he
+            options:
+              - - "knew that "
+                - { pronoun: defendant, forms: [ he, she ] }
+                - " "
+                - { agree: defendant, sg: was, pl: were }
+                - " not following the law on receiving, safekeeping, transferring or distributing public money or "
+                - { agree: defendant, sg: was, pl: were }
+                - " acting without legal authority"
+              - - { sep: or }
+                - " "
+                - { agree: defendant, sg: was, pl: were }
+                - " criminally negligent in failing to know the legal requirements for or restrictions on "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " conduct"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "A person who is "
+    - { em: "responsible for" }
+    - " public money only needs to have some control over the money. That control does not need to be a major part of that person’s job."
+  - - opt:
+        - { em: "Criminal negligence" }
+        - " involves more than ordinary carelessness, inattention, or mistake in judgment. A person acts with criminal negligence when the way he or she acts is so different from the way an ordinarily careful person would act in the same situation that his or her act amounts to disregard for the consequences of that act."
+      if: criminal_negligence_involves_more
+  - - opt:
+        - "A person acts "
+        - { em: fraudulently }
+        - " when he or she makes a false statement, misrepresents information, hides the truth, or otherwise does something with the intent to deceive."
+      if: person_acts_fraudulently_when
+  - - opt:
+        - "The term "
+        - { em: "public money" }
+        - " includes all funds, bonds, and evidence of indebtedness received or held by state, county, district, city, town, or public agency officers in their official capacity. It also includes money received from selling bonds or other evidence of indebtedness authorized by the legislative body of any city, county, district, or public agency."
+      if: term_public_money_includes
+  - - opt:
+        - "A person commits an act "
+        - { em: willfully }
+        - " when he or she does it willingly or on purpose."
+      if: person_commits_act_willfully

@@ -1,0 +1,86 @@
+# CALCRIM No. 2826. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2826"
+title: "Willful Failure to Pay Tax (Rev. & Tax. Code, § 19701(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "41015d33a442c16caf7c6aa1ff35a7cc5df5aad4ad910ebddbfe31f067bce9b1"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a estimated tax”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 2052, line 7 (“1. The defendant was required to pay a (tax/estimated tax) to the”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: tax_estimated_tax
+    type: choice
+    options: [ { id: o1, label: tax }, { id: o2, label: "estimated tax" } ]
+    prompt: "Choose one"
+  - id: in_violation_revenue_taxation
+    type: boolean
+    prompt: "Include “in violation of Revenue and Taxation Code section 19701(c)”?"
+  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+  - id: unreported_income
+    type: multi
+    options: [ { id: o1, label: "unreported income" }, { id: o2, label: "[additional] tax owed" } ]
+    prompt: "Which apply? (one or more)"
+  - id: failed_report_substantial
+    type: multi
+    options:
+      - { id: o1, label: "failed to report a substantial amount of income" }
+      - { id: o2, label: "owed a substantial amount in [additional] taxes" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove the exact amount of (unreported incom…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with intentionally failing to pay a required "
+    - { choice: tax_estimated_tax, options: [ [ tax ], [ "estimated tax" ] ] }
+    - " to the Franchise Tax Board "
+    - opt: [ "in violation of Revenue and Taxation Code section 19701", "(", c, ")" ]
+      if: in_violation_revenue_taxation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was required to pay a "
+          - { choice: tax_estimated_tax, options: [ [ tax ], [ "estimated tax" ] ] }
+          - { erratum: e1 }
+          - " to the Franchise Tax Board"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant failed to pay the "
+          - { choice: tax_estimated_tax, options: [ [ tax ], [ "estimated tax" ] ] }
+          - " by the date it was due"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant voluntarily chose not to pay, with intent to violate a legal duty known to "
+          - { pronoun: defendant, forms: [ him, her ] }
+        end: "."
+        and: "AND"
+  - - opt:
+        - "The People do not have to prove the exact amount of "
+        - any: unreported_income
+          options:
+            - [ "unreported income" ]
+            - [ { sep: or }, " ", { opt: [ additional ], if: additional }, " tax owed" ]
+        - ". The People must prove beyond a reasonable doubt that the defendant "
+        - any: failed_report_substantial
+          options:
+            - [ "failed to report a substantial amount of income" ]
+            - - { sep: or }
+              - " owed a substantial amount in "
+              - { opt: [ additional ], if: additional }
+              - " taxes"
+        - "."
+      if: people_do_not_have

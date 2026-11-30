@@ -1,0 +1,201 @@
+# CALCRIM No. 2825. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2825"
+title: "Aiding in Preparation of False Tax Return (Rev. & Tax. Code, § 19705(a)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "4d9f9ce50c4990e4720ebc5bb79fdf19016f8a12ff20ee04cf0d479bbaa46dfc"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a affidavit”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 2049, lines 12–13 (“…presentation) of a” / “(tax return[,]/ [or] affidavit[,]/ [or] claim[,]/ [or other] document)”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: aiding_in
+    type: multi
+    options:
+      - { id: o1, label: "aiding in" }
+      - { id: o2, label: "assisting in" }
+      - { id: o3, label: procuring }
+      - { id: o4, label: counseling }
+      - { id: o5, label: advising }
+    prompt: "Which apply? (one or more)"
+  - id: preparation
+    type: multi
+    options: [ { id: o1, label: preparation }, { id: o2, label: presentation } ]
+    prompt: "Which apply? (one or more)"
+  - id: "false"
+    type: multi
+    options: [ { id: o1, label: "false" }, { id: o2, label: fraudulent } ]
+    prompt: "Which apply? (one or more)"
+  - { id: other, type: boolean, prompt: "Include “or other”?" }
+  - id: tax_return
+    type: multi
+    options:
+      - { id: o1, label: "tax return" }
+      - { id: o2, label: affidavit }
+      - { id: o3, label: claim }
+      - { id: o4, label: "[or other] document" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_revenue_taxation
+    type: boolean
+    prompt: "Include “in violation of Revenue and Taxation Code section 19705(a)(2)”?"
+  - id: aided_in
+    type: multi
+    options:
+      - { id: o1, label: "aided in" }
+      - { id: o2, label: "assisted in" }
+      - { id: o3, label: procured }
+      - { id: o4, label: counseled }
+      - { id: o5, label: advised }
+    prompt: "Which apply? (one or more)"
+  - id: personal_income_corporation
+    type: choice
+    options: [ { id: o1, label: "personal income" }, { id: o2, label: corporation } ]
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant knew that the (tax return[,]/[or] a…”)?"
+  - id: although_people_must_prove
+    type: boolean
+    prompt: "Include “Although the People must prove that the statement was material, the P…”?"
+  - id: prepare
+    type: multi
+    options: [ { id: o1, label: prepare }, { id: o2, label: present } ]
+    prompt: "Which apply? (one or more)"
+  - id: defendant_does_not_need
+    type: boolean
+    prompt: "Include “The defendant does not need to personally prepare the document or eve…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: aiding_in
+      options:
+        - [ "aiding in", { sep: "," } ]
+        - [ { sep: or }, " assisting in", { sep: "," } ]
+        - [ { sep: or }, " procuring", { sep: "," } ]
+        - [ { sep: or }, " counseling", { sep: "," } ]
+        - [ { sep: or }, " advising" ]
+    - " the "
+    - { any: preparation, options: [ [ preparation ], [ { sep: or }, " presentation" ] ] }
+    - " of a "
+    - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+    - " "
+    - any: tax_return
+      options:
+        - [ "tax return", { sep: "," } ]
+        - [ { sep: or }, " affidavit", { sep: "," } ]
+        - [ { sep: or }, " claim", { sep: "," } ]
+        - [ { opt: [ "or other" ], if: other }, " document" ]
+    - " "
+    - opt: [ "in violation of Revenue and Taxation Code section 19705", "(", a, ")", "(", "2", ")" ]
+      if: in_violation_revenue_taxation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: aided_in
+            options:
+              - [ "aided in", { sep: "," } ]
+              - [ "assisted in", { sep: "," } ]
+              - [ { sep: or }, " procured", { sep: "," } ]
+              - [ { sep: or }, " counseled", { sep: "," } ]
+              - [ { sep: or }, " advised" ]
+          - " the "
+          - { any: preparation, options: [ [ preparation ], [ { sep: or }, " presentation" ] ] }
+          - " of a "
+          - any: tax_return
+            options:
+              - [ "tax return", { sep: "," } ]
+              - [ { sep: or }, " affidavit", { sep: "," } ]
+              - [ { sep: or }, " claim", { sep: "," } ]
+              - [ { opt: [ "or other" ], if: other }, " document" ]
+          - { erratum: e1 }
+          - " required under the "
+          - { choice: personal_income_corporation, options: [ [ "personal income" ], [ corporation ] ] }
+          - " tax laws"
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - any: tax_return
+            options:
+              - [ "tax return", { sep: "," } ]
+              - [ { sep: or }, " affidavit", { sep: "," } ]
+              - [ { sep: or }, " claim", { sep: "," } ]
+              - [ { opt: [ "or other" ], if: other }, " document" ]
+          - " contained a material statement that was "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+        end: ";"
+      - { note: "See Bench Notes on element 3.", governs: [ element_3 ] }
+      - n: "3"
+        text:
+          - "The defendant knew that the "
+          - any: tax_return
+            options:
+              - [ "tax return", { sep: "," } ]
+              - [ { sep: or }, " affidavit", { sep: "," } ]
+              - [ { sep: or }, " claim", { sep: "," } ]
+              - [ { opt: [ "or other" ], if: other }, " document" ]
+          - " contained a "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+          - " statement"
+        end: ";"
+        if: element_3
+      - n: "(3/4)"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did so voluntarily, with intent that a known legal duty would be violated"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+    - " statement is "
+    - { em: material }
+    - " if a reasonable person would believe that it could influence the calculation or monitoring of the amount of tax owed. "
+    - opt:
+        - "Although the People must prove that the statement was material, the People do not have to prove that any additional tax was owed to the government."
+      if: although_people_must_prove
+  - - "The People do not need to prove that the taxpayer, as opposed to the defendant, knew the "
+    - any: tax_return
+      options:
+        - [ "tax return", { sep: "," } ]
+        - [ { sep: or }, " affidavit", { sep: "," } ]
+        - [ { sep: or }, " claim", { sep: "," } ]
+        - [ { opt: [ "or other" ], if: other }, " document" ]
+    - " contained a "
+    - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+    - " statement."
+  - - "Someone "
+    - { em: aids }
+    - " in the "
+    - { any: preparation, options: [ [ preparation ], [ { sep: or }, " presentation" ] ] }
+    - " of a "
+    - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+    - " "
+    - any: tax_return
+      options:
+        - [ "tax return", { sep: "," } ]
+        - [ { sep: or }, " affidavit", { sep: "," } ]
+        - [ { sep: or }, " claim", { sep: "," } ]
+        - [ { opt: [ "or other" ], if: other }, " document" ]
+    - " if, before or during the "
+    - { any: preparation, options: [ [ preparation ], [ { sep: or }, " presentation" ] ] }
+    - " of the document, he or she does something that encourages another person to "
+    - { any: prepare, options: [ [ prepare ], [ { sep: or }, " present" ] ] }
+    - " the "
+    - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+    - " document. "
+    - opt:
+        - "The defendant does not need to personally prepare the document or even be present when the document is completed."
+      if: defendant_does_not_need

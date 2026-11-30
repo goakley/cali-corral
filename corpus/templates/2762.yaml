@@ -1,0 +1,125 @@
+# CALCRIM No. 2762. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2762"
+title: "Escape After Remand or Arrest (Pen. Code, § 836.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "02b4a857f76a94830947ff4c384100a4b623fdf963dc8717db71695cc2d23add"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: escape
+    type: multi
+    options: [ { id: o1, label: escape }, { id: o2, label: "attempted escape" } ]
+    prompt: "Which apply? (one or more)"
+  - id: remand_arrest
+    type: choice
+    options: [ { id: o1, label: "a remand" }, { id: o2, label: "an arrest" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 836.6”?"
+  - id: magistrate_judge
+    type: choice
+    options: [ { id: o1, label: magistrate }, { id: o2, label: judge } ]
+    prompt: "Choose one"
+  - { id: other, type: boolean, prompt: "Include “or other”?" }
+  - id: police_agency_peace_officer
+    type: choice
+    options: [ { id: o1, label: "police agency" }, { id: o2, label: "peace officer" } ]
+    prompt: "Choose one"
+  - id: sheriff
+    type: multi
+    options:
+      - { id: o1, label: sheriff }
+      - { id: o2, label: marshal }
+      - { id: o3, label: "[or other] (police agency/peace officer)" }
+    prompt: "Which apply? (one or more)"
+  - id: element_1_alternative
+    type: choice
+    options: [ { id: o1, label: "1A—remanded" }, { id: o2, label: "1B—arrested" } ]
+    prompt: "Which alternative for element 1?"
+  - id: escaped
+    type: multi
+    options: [ { id: o1, label: escaped }, { id: o2, label: "attempted to escape" } ]
+    prompt: "Which apply? (one or more)"
+  - id: sheriff_2
+    type: multi
+    options:
+      - { id: o1, label: sheriff }
+      - { id: o2, label: marshal }
+      - { id: o3, label: "[or other] (police agency/peace officer)" }
+    prompt: "Which apply? (one or more)"
+  - id: sworn_member_authorized_by
+    type: boolean
+    prompt: "Include “A sworn member of ___, authorized by ___ to ___, is a peace officer.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: escape, options: [ [ escape ], [ { sep: or }, " attempted escape" ] ] }
+    - " following "
+    - { choice: remand_arrest, options: [ [ "a remand" ], [ "an arrest" ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 836.6" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—remanded"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant was remanded, which means that a "
+                  - { choice: magistrate_judge, options: [ [ magistrate ], [ judge ] ] }
+                  - " ordered "
+                  - { pronoun: defendant, forms: [ him, her ] }
+                  - " placed into the custody of a "
+                  - any: sheriff
+                    options:
+                      - [ sheriff, { sep: "," } ]
+                      - [ { sep: or }, " marshal", { sep: "," } ]
+                      - - { opt: [ "or other" ], if: other }
+                        - " "
+                        - { choice: police_agency_peace_officer, options: [ [ "police agency" ], [ "peace officer" ] ] }
+                end: ";"
+          - note: "Alternative 1B—arrested"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant was lawfully arrested by a peace officer and the defendant knew, or reasonably should have known, that "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " had been arrested"
+                end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+          - " from the custody of the "
+          - any: sheriff_2
+            options:
+              - [ sheriff, { sep: "," } ]
+              - [ marshal, { sep: "," } ]
+              - - { opt: [ "or other" ], if: other }
+                - " "
+                - { choice: police_agency_peace_officer, options: [ [ "police agency" ], [ "peace officer" ] ] }
+        end: "."
+        and: "AND"
+  - [ { em: "Escape" }, " means the unlawful departure from the physical limits of custody." ]
+  - - opt:
+        - "A sworn member of "
+        - { field: "officer.agency", hint: "insert name of agency that employs peace officer" }
+        - ", authorized by "
+        - field: "text.appropriate_section_from_pen"
+          hint: "insert appropriate section from Pen. Code, § 830 et seq."
+        - " to "
+        - { field: "text.describe_statutory_authority", hint: "describe statutory authority" }
+        - ", is a "
+        - { em: "peace officer" }
+        - "."
+      if: sworn_member_authorized_by
+people: { officer: { label: "Officer", uses: [ agency ] } }

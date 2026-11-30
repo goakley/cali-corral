@@ -1,0 +1,50 @@
+{
+  "answers": {
+    "in_count": true,
+    "escape": [
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "arrested_booked_for": [
+      "o2"
+    ],
+    "misdemeanor_felony": "o1",
+    "arrested_booked_for_charged": "o2",
+    "a_or_an": "o1",
+    "county_jail_city_jail": "o3",
+    "other": true,
+    "county_road_other_county": "o2",
+    "officer": [
+      "o1"
+    ],
+    "a_or_an_2": "o2",
+    "a_or_an_3": "o1",
+    "element_2_alternative": "o7",
+    "escaped": [
+      "o1"
+    ],
+    "jail_prison_farm_camp": "o4",
+    "officer_2": [
+      "o1"
+    ],
+    "officer_3": [
+      "o2"
+    ],
+    "element_3_alternative": "o5",
+    "person_has_been_booked": false,
+    "person_has_been_charged": true,
+    "it_is_not_necessary": false,
+    "prisoner_also_escapes_if": true,
+    "prisoner_is_in_lawful": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

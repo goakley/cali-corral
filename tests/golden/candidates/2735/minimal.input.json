@@ -1,0 +1,29 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation_penal_code": false,
+    "held_person_hostage": [
+      "o1"
+    ],
+    "prison_facility_under_jurisdiction": "o1",
+    "california": false,
+    "division_juvenile_justice": false,
+    "confined_in_committed_department": "o1",
+    "confinement_commitment": "o1",
+    "regardless_both_purpose_confinement": false,
+    "person_may_be_serving": false,
+    "however_prisoner_who_has": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_institution_from_pen": "example name institution from pen"
+  }
+}

@@ -1,0 +1,155 @@
+# CALCRIM No. 2723. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2723"
+title: "Battery by Prisoner on Nonprisoner (Pen. Code, § 4501.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016, March 2017, February 2025"
+  body_sha256: "bc169e7e73d406fa628b38e6865f53ca722ba7784c3d762511fc8d5e5e632796"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 4501.5”?"
+  - { id: california, type: boolean, prompt: "Include “California”?" }
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: corrections_rehabilitation_division_juvenile
+    type: choice
+    options:
+      - { id: o1, label: "Corrections and Rehabilitation, Division of Juvenile Justice" }
+      - { id: o2, label: "Corrections and Rehabilitation" }
+    prompt: "Choose one"
+  - id: confined_in_committed_department
+    type: choice
+    options:
+      - { id: o1, label: "confined in ___" }
+      - id: o2
+        label: "committed to the Department of (Corrections and Rehabilitation, Division of Juv…"
+    prompt: "Choose one"
+  - id: confinement_commitment
+    type: choice
+    options: [ { id: o1, label: confinement }, { id: o2, label: commitment } ]
+    prompt: "Choose one"
+  - id: regardless_both_purpose_confinement
+    type: boolean
+    prompt: "Include “, regardless of both the purpose of the (confinement/commitment) and…”?"
+  - id: person_may_be_serving
+    type: boolean
+    prompt: "Include “A person may be serving a sentence in a state prison even if, at the…”?"
+  - id: however_prisoner_who_has
+    type: boolean
+    prompt: "Include “However, a prisoner who has been released on parole is not serving a…”?"
+  - id: custodial_officer_is_not
+    type: boolean
+    prompt: "Include “A custodial officer is not lawfully performing his or her duties if h…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with battery on someone who was not a prisoner "
+    - { opt: [ "in violation of Penal Code section 4501.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully touched "
+          - field: "person_allegedly_battered.name"
+            hint: "insert name of person allegedly battered, excluding title of law enforcement agent"
+          - " in a harmful or offensive manner"
+        end: ";"
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " acted, the defendant was serving a sentence in a "
+          - { opt: [ "California" ], if: california }
+          - " state prison"
+        end: ";"
+      - n: "3"
+        text:
+          - field: "person_allegedly_battered.name"
+            hint: "insert name of person allegedly battered, excluding title of law enforcement agent"
+          - " was not serving a sentence in state prison"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 4 when self-defense or defense of another is an issue raised by the evidence."
+        governs: [ element_4 ]
+      - n: "4"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_4
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "The slightest touching can be enough to commit a battery if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - "A person is "
+    - { em: "serving a sentence in a state prison" }
+    - " if he or she is "
+    - choice: confined_in_committed_department
+      options:
+        - - "confined in "
+          - field: "text.name_institution_from_pen"
+            hint: "insert name of institution from Pen. Code, § 5003"
+        - - "committed to the Department of "
+          - choice: corrections_rehabilitation_division_juvenile
+            options:
+              - [ "Corrections and Rehabilitation, Division of Juvenile Justice" ]
+              - [ "Corrections and Rehabilitation" ]
+    - " by an order made according to law"
+    - opt:
+        - ", regardless of both the purpose of the "
+        - { choice: confinement_commitment, options: [ [ confinement ], [ commitment ] ] }
+        - " and the validity of the order directing the "
+        - { choice: confinement_commitment, options: [ [ confinement ], [ commitment ] ] }
+        - ", until a judgment of a competent court setting aside the order becomes final"
+      if: regardless_both_purpose_confinement
+    - ". "
+    - opt:
+        - "A person may be "
+        - { em: "serving a sentence in a state prison" }
+        - " even if, at the time of the offense, he or she is confined in a local correctional institution pending trial or is temporarily outside the prison walls or boundaries for any permitted purpose, including but not limited to serving on a work detail."
+      if: person_may_be_serving
+    - " "
+    - opt:
+        - "However, a prisoner who has been released on parole is not "
+        - { em: "serving a sentence in a state prison" }
+        - "."
+      if: however_prisoner_who_has
+  - note: "When lawful performance is an issue, give the following paragraph and Instruction 2671, Lawful Performance: Custodial Officer."
+  - - opt:
+        - "A custodial officer is not lawfully performing his or her duties if he or she is using unreasonable or excessive force in his or her duties. Instruction 2671 explains when force is unreasonable or excessive."
+      if: custodial_officer_is_not
+people: { person_allegedly_battered: { label: "Person allegedly battered", uses: [ name ] } }

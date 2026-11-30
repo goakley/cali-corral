@@ -1,0 +1,37 @@
+# CALCRIM No. 2846. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2846"
+title: "Proof of Unreported Taxable Income: Must Still Prove Elements of Offense"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "a9ffa92fa62fb4e050e7b41c7681fa02f04defdf0b33aff5c950bf9b471361db"
+review: "machine-checked"
+questions:
+  - id: net_worth
+    type: multi
+    options:
+      - { id: o1, label: "net worth" }
+      - { id: o2, label: "bank deposits" }
+      - { id: o3, label: "cash expenditures" }
+      - { id: o4, label: "specific items" }
+    prompt: "Which apply? (one or more)"
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you conclude based on the "
+    - any: net_worth
+      options:
+        - [ "net worth", { sep: "," } ]
+        - [ { sep: or }, " bank deposits", { sep: "," } ]
+        - [ { sep: or }, " cash expenditures", { sep: "," } ]
+        - [ { sep: or }, " specific items" ]
+    - " method that the defendant did have unreported taxable income, you must still decide whether the People have proved all elements of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged "
+    - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: in_count_s
+    - "."

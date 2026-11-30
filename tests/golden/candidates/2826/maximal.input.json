@@ -1,0 +1,27 @@
+{
+  "answers": {
+    "in_count": true,
+    "tax_estimated_tax": "o2",
+    "in_violation_revenue_taxation": true,
+    "additional": true,
+    "unreported_income": [
+      "o1",
+      "o2"
+    ],
+    "failed_report_substantial": [
+      "o1",
+      "o2"
+    ],
+    "people_do_not_have": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

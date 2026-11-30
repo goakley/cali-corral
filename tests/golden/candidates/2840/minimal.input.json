@@ -1,0 +1,36 @@
+{
+  "answers": {
+    "may_have_did": "o1",
+    "d": false,
+    "a": false,
+    "a_2": false,
+    "a_3": false,
+    "a_4": false,
+    "defendant_acted_with": [
+      "o1"
+    ],
+    "except_for_limited_purpose": false,
+    "a_5": false,
+    "each": "o1",
+    "charge": [
+      "o1"
+    ],
+    "do_not_conclude_from": false,
+    "return_plural": false,
+    "year_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "charged_offense": "example charged offense",
+    "other_permitted_purpose_e": "example other permitted purpose e",
+    "specific_intent_required_prove": "example specific intent required prove"
+  }
+}

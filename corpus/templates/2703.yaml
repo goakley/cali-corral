@@ -1,0 +1,44 @@
+# CALCRIM No. 2703. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2703"
+title: "Violation of Court Order: Protective Order or Stay Away—Act of Violence (Pen. Code, §§ 166(c)(4), 273.6(d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "6b0c5883b2c32d00460701f6e3b3cdfa752e86eac27ee32eced33eb7c9d1cb05"
+review: "machine-checked"
+questions:
+  - id: credible_threat_violence
+    type: boolean
+    prompt: "Include “or a credible threat of violence”?"
+  - id: person_makes_credible_threat
+    type: boolean
+    prompt: "Include “A person makes a credible threat of violence when he or she willfully…”?"
+  - id: someone_commits_act_willfully
+    type: boolean
+    prompt: "Include “Someone commits an act willfully when he or she does it willingly or…”?"
+  - id: someone_acts_maliciously_when
+    type: boolean
+    prompt: "Include “Someone acts maliciously when he or she intentionally does a wrongful…”?"
+body:
+  - - "If you find the defendant guilty of violating a court order, you must then decide whether the People have proved that the defendant’s conduct involved an act of violence "
+    - { opt: [ "or a credible threat of violence" ], if: credible_threat_violence }
+    - "."
+  - - opt:
+        - "A person makes a "
+        - { em: "credible threat of violence" }
+        - " when he or she willfully and maliciously communicates a threat to a victim of or a witness to the conduct that violated a court order. The threat must be to use force or violence against that person or that person’s family. The threat must be made with the intent and the apparent ability to carry out the threat in a way to cause the target of the threat to reasonably fear for his or her safety or the safety of his or her immediate family."
+      if: person_makes_credible_threat
+  - - opt:
+        - "Someone commits an act "
+        - { em: willfully }
+        - " when he or she does it willingly or on purpose."
+      if: someone_commits_act_willfully
+  - - opt:
+        - "Someone acts "
+        - { em: maliciously }
+        - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to disturb, defraud, annoy, or injure someone else."
+      if: someone_acts_maliciously_when
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

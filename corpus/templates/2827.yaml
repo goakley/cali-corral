@@ -1,0 +1,162 @@
+# CALCRIM No. 2827. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2827"
+title: "Concealing Property With Intent to Evade Tax (Rev. & Tax. Code, § 19705(a)(4))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "967ca829efc34689076e9e14ff33d7af04f5df8bcc8d24942cf063b73ac1e6da"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: removing
+    type: multi
+    options:
+      - { id: o1, label: removing }
+      - { id: o2, label: depositing }
+      - { id: o3, label: concealing }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_revenue_taxation
+    type: boolean
+    prompt: "Include “in violation of Revenue and Taxation Code section 19705(a)(4)”?"
+  - id: removed
+    type: multi
+    options:
+      - { id: o1, label: removed }
+      - { id: o2, label: deposited }
+      - { id: o3, label: concealed }
+    prompt: "Which apply? (one or more)"
+  - id: property
+    type: multi
+    options:
+      - { id: o1, label: property }
+      - { id: o2, label: goods }
+      - { id: o3, label: commodities }
+    prompt: "Which apply? (one or more)"
+  - id: imposed_on
+    type: multi
+    options: [ { id: o1, label: "imposed on" }, { id: o2, label: "legally authorized for" } ]
+    prompt: "Which apply? (one or more)"
+  - id: goods
+    type: multi
+    options: [ { id: o1, label: goods }, { id: o2, label: commodities } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—concealment of goods or commodities to avoid tax" }
+      - { id: o2, label: "2B—concealment of property to avoid levy" }
+    prompt: "Which alternative for element 2?"
+  - id: evade
+    type: multi
+    options: [ { id: o1, label: evade }, { id: o2, label: defeat } ]
+    prompt: "Which apply? (one or more)"
+  - id: assessment
+    type: multi
+    options: [ { id: o1, label: assessment }, { id: o2, label: collection } ]
+    prompt: "Which apply? (one or more)"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: tax
+    type: multi
+    options:
+      - { id: o1, label: tax }
+      - { id: o2, label: "additions to a tax" }
+      - { id: o3, label: penalty }
+      - { id: o4, label: interest }
+    prompt: "Which apply? (one or more)"
+  - id: levy_property_means_seize
+    type: boolean
+    prompt: "Give the paragraph beginning “To levy property means to seize, attach, or garnish the pro…”?"
+  - { id: where_it_was_made, type: boolean, prompt: "Include “where it was made and”?" }
+  - id: as_used_here_person
+    type: boolean
+    prompt: "Include “As used here, a person removes an item when he or she takes it from t…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: removing
+      options:
+        - [ removing, { sep: "," } ]
+        - [ { sep: or }, " depositing", { sep: "," } ]
+        - [ { sep: or }, " concealing" ]
+    - " property with intent to evade a tax "
+    - opt: [ "in violation of Revenue and Taxation Code section 19705", "(", a, ")", "(", "4", ")" ]
+      if: in_violation_revenue_taxation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: removed
+            options:
+              - [ removed, { sep: "," } ]
+              - [ { sep: or }, " deposited", { sep: "," } ]
+              - [ { sep: or }, " concealed" ]
+          - " "
+          - any: property
+            options:
+              - [ property, { sep: "," } ]
+              - [ { sep: or }, " goods", { sep: "," } ]
+              - [ { sep: or }, " commodities" ]
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—concealment of goods or commodities to avoid tax"
+            elements:
+              - n: "2"
+                text:
+                  - "A tax was "
+                  - { any: imposed_on, options: [ [ "imposed on" ], [ { sep: or }, " legally authorized for" ] ] }
+                  - " the "
+                  - { any: goods, options: [ [ goods ], [ { sep: or }, " commodities" ] ] }
+                end: ";"
+          - note: "Alternative 2B—concealment of property to avoid levy"
+            elements: [ { n: "2", text: [ "A levy was legally authorized against the property" ], end: ";" } ]
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to unlawfully "
+          - { any: evade, options: [ [ evade ], [ { sep: or }, " defeat" ] ] }
+          - " the "
+          - { any: assessment, options: [ [ assessment ], [ { sep: or }, " collection" ] ] }
+          - " of "
+          - { opt: [ a ], if: a }
+          - " "
+          - any: tax
+            options:
+              - [ tax, { sep: "," } ]
+              - [ "additions to a tax", { sep: "," } ]
+              - [ penalty, { sep: "," } ]
+              - [ { sep: or }, " interest" ]
+          - " imposed under the tax laws"
+        end: "."
+        and: "AND"
+  - opt:
+      - - "To "
+        - { em: "levy property" }
+        - " means to seize, attach, or garnish the property as payment for a debt owed. A levy is "
+        - { em: "legally authorized" }
+        - " against property if:"
+      - elements:
+          - n: "1"
+            text:
+              - "The Franchise Tax Board has assessed a tax against the defendant and sent the defendant a notice demanding payment"
+            end: ";"
+          - { n: "2", text: [ "The defendant has neglected or refused to pay" ], end: ";" }
+          - n: "3"
+            text: [ "The defendant owns the property that is the subject of the levy" ]
+            end: "."
+            and: "AND"
+    if: levy_property_means_seize
+  - - opt:
+        - "As used here, a person "
+        - { em: removes }
+        - " an item when he or she takes it from the place "
+        - { opt: [ "where it was made and" ], if: where_it_was_made }
+        - " where a tax was supposed to be assessed and paid on the item."
+      if: as_used_here_person

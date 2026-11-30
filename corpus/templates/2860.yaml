@@ -1,0 +1,66 @@
+# CALCRIM No. 2860. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2860"
+title: "Defense: Good Faith Belief Conduct Legal"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "e7c873cb2902c0e36a5d018705464f633b1f8174c4b263dc86de68a16e8c4e73"
+review: "machine-checked"
+questions:
+  - id: opinion_that_tax
+    type: multi
+    options:
+      - { id: o1, label: "opinion that the tax laws violate his or her constitutional rights" }
+      - { id: o2, label: "disagreement with the government’s tax collection system" }
+    prompt: "Which apply? (one or more)"
+  - id: person_opinion_that_tax
+    type: boolean
+    prompt: "Include “A person’s (opinion that the tax laws violate his or her constitution…”?"
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: lesser_offense_s
+    type: boolean
+    prompt: "Include “or the lesser offense[s] of ___”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+body:
+  - - "The defendant did not voluntarily and intentionally violate a legal duty known to "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " had a good faith but mistaken understanding of what "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " duty was under the law. This is so even if the mistaken understanding was due to "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " own negligence. If the defendant actually believed that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " meeting the requirements of the tax laws, "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " belief did not have to be reasonable."
+  - - opt:
+        - "A person’s "
+        - any: opinion_that_tax
+          options:
+            - [ "opinion that the tax laws violate his or her constitutional rights" ]
+            - [ { sep: or }, " disagreement with the government’s tax collection system" ]
+        - " does not constitute a good faith misunderstanding of the law."
+      if: person_opinion_that_tax
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not act in good faith. If the People have not met this burden, you must find the defendant not guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged "
+    - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: in_count_s
+    - " "
+    - opt:
+        - "or the lesser offense"
+        - { opt: [ s ], if: offense_plural }
+        - " of "
+        - field: "text.description_lesser_offense_s"
+          hint: "insert description of lesser offense[s]"
+      if: lesser_offense_s
+    - "."

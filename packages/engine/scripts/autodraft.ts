@@ -530,6 +530,13 @@ function draft(rec: ExtractedRecord): Template {
 
   function tryGroup(start: number, hi: number): { group: ElementGroup; next: number } | null {
     const options: ElementGroup["options"] = [];
+    // The next alternative (its first line at `k`) has the first one's number.
+    const num = (s: string | undefined): string | undefined => /^\[?\(?(\d+)/.exec(s ?? "")?.[1];
+    const sameNumber = (k: number): boolean => {
+      const a = num(options[0]?.elements[0]?.n);
+      const b = num(paras[k]);
+      return a === undefined || b === undefined || a === b;
+    };
     let or: string | undefined;
     let p = start;
     let bare: boolean | undefined;
@@ -555,7 +562,7 @@ function draft(rec: ExtractedRecord): Template {
         }
         options.push({ note, elements: els });
         bare = true;
-        if (p < hi && ALT_NOTE.test(paras[p] ?? "")) continue;
+        if (p < hi && ALT_NOTE.test(paras[p] ?? "") && sameNumber(p + 1)) continue;
         break;
       }
       if (bare) return null;
@@ -594,15 +601,22 @@ function draft(rec: ExtractedRecord): Template {
       p = close + 1;
       if (p >= hi) break;
       const conj = paras[p];
-      if (conj && CONJ.has(conj) && p + 1 < hi && ALT_NOTE.test(paras[p + 1] ?? "")) {
+      if (
+        conj &&
+        CONJ.has(conj) &&
+        p + 1 < hi &&
+        ALT_NOTE.test(paras[p + 1] ?? "") &&
+        sameNumber(p + 2)
+      ) {
         if (or !== undefined && or !== conj) return null;
         if (or === undefined && options.length > 1) return null; // mixed separators
         or = conj;
         p++;
         continue;
       }
-      // alternatives printed back to back, with no conjunction between them
-      if (or === undefined && ALT_NOTE.test(conj ?? "")) continue;
+      // alternatives printed back to back, with no conjunction between them;
+      // a new element number starts a new group (2760: 2A…2G, then 3A…3G)
+      if (or === undefined && ALT_NOTE.test(conj ?? "") && sameNumber(p + 1)) continue;
       break;
     }
     if (options.length < 2) return null;

@@ -1,0 +1,49 @@
+# CALCRIM No. 2700. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2700"
+title: "Violation of Court Order (Pen. Code, § 166(a)(4) & (b)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "d7e4d8839ecc129604c55175de3fa8fb22c13178ad71fb9863ba540d1275fed6"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 166”?"
+  - { id: lawfully, type: boolean, prompt: "Include “lawfully”?" }
+  - id: people_must_prove_that
+    type: boolean
+    prompt: "Include “The People must prove that the defendant knew about the court order a…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with violating a court order "
+    - { opt: [ "in violation of Penal Code section 166" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A court "
+          - { opt: [ lawfully ], if: lawfully }
+          - " issued a written order that the defendant "
+          - { field: "text.description_order", hint: "insert description of order" }
+        end: ";"
+      - { n: "2", text: [ "The defendant knew about the court order and its contents" ], end: ";" }
+      - { n: "3", text: [ "The defendant had the ability to follow the court order" ], end: ";" }
+      - n: "4"
+        text: [ "The defendant willfully violated the court order" ]
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "The People must prove that the defendant knew about the court order and that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had the opportunity to read the order or to otherwise become familiar with what it said. But the People do not have to prove that the defendant actually read the court order."
+      if: people_must_prove_that

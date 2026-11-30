@@ -1,0 +1,39 @@
+{
+  "answers": {
+    "escape": [
+      "o1"
+    ],
+    "remand_arrest": "o2",
+    "people_must_prove_that": true,
+    "but_is_not_limited": false,
+    "loss_consciousness": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "act_causes_bodily_injury": false,
+    "there_may_be_more": true,
+    "instruction_plural": false,
+    "explain_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_section_from_pen": "example appropriate section from pen",
+    "describe_statutory_authority": "example describe statutory authority",
+    "instruction_numbers_see_bench": "example instruction numbers see bench"
+  }
+}

@@ -1,0 +1,121 @@
+# CALCRIM No. 2840. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2840"
+title: "Evidence of Uncharged Tax Offense: Failed to File Previous Returns"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, February 2026"
+  body_sha256: "45bce60e6184280c58f0cbb2681922f577aaf8670f5ab9536b1a10296506592e"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: spacing
+    note: "The first sentence reads “(may have/did) not file [d]”: “file” ends one line and “[d]” begins the next, so the suffix is set apart as a word and the jury text reads “not file d”. Probably meant “file[d]” (“may have not filed”). Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 2061, lines 4–5 (“…(may have/did) not file” / “[d] [a] tax return[s]…”)"
+    status: proposed
+questions:
+  - id: may_have_did
+    type: choice
+    options: [ { id: o1, label: "may have" }, { id: o2, label: did } ]
+    prompt: "Choose one"
+  - { id: d, type: boolean, prompt: "Include “d” (“not file [d]”)?" }
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - { id: a_4, type: boolean, prompt: "Include “a”?" }
+  - id: defendant_acted_with
+    type: multi
+    options: [ { id: o1, label: "A. Intent" }, { id: o2, label: "B. Accident or Mistake" } ]
+    prompt: "Which apply? (one or more)"
+  - id: except_for_limited_purpose
+    type: boolean
+    prompt: "Include “except for the limited purpose of ___”?"
+  - { id: a_5, type: boolean, prompt: "Include “a”?" }
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: charge
+    type: multi
+    options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
+    prompt: "Which apply? (one or more)"
+  - id: do_not_conclude_from
+    type: boolean
+    prompt: "Include “Do not conclude from this evidence that the defendant has a bad chara…”?"
+  - { id: return_plural, type: boolean, prompt: "Include the “s” in “return[s]”?" }
+  - { id: year_plural, type: boolean, prompt: "Include the “s” in “year[s]”?" }
+body:
+  - - "The People presented evidence that the defendant "
+    - { choice: may_have_did, options: [ [ "may have" ], [ did ] ] }
+    - " not file "
+    - { opt: [ d ], if: d }
+    - { erratum: e1 }
+    - " "
+    - { opt: [ a ], if: a }
+    - " tax return"
+    - { opt: [ s ], if: return_plural }
+    - " for "
+    - { opt: [ a ], if: a_2 }
+    - " year"
+    - { opt: [ s ], if: year_plural }
+    - " not charged in this case."
+  - - "You may consider this evidence only if the People have proved by a preponderance of the evidence that the defendant did not file "
+    - { opt: [ a ], if: a_3 }
+    - " tax return"
+    - { opt: [ s ], if: return_plural }
+    - " for "
+    - { when: [ "!year_plural", year_plural ], options: [ that, those ] }
+    - " year"
+    - { opt: [ s ], if: year_plural }
+    - ". Proof by a preponderance of the evidence is a different standard of proof from proof beyond a reasonable doubt. A fact is proved by a preponderance of the evidence if you conclude that it is more likely than not that the fact is true."
+  - [ "If the People have not met this burden, you must disregard this evidence entirely." ]
+  - - "If you conclude that the defendant did not file "
+    - { opt: [ a ], if: a_4 }
+    - " tax return"
+    - { opt: [ s ], if: return_plural }
+    - " for "
+    - { when: [ "!year_plural", year_plural ], options: [ that, those ] }
+    - " year"
+    - { opt: [ s ], if: year_plural }
+    - ", you may, but are not required to, consider that evidence for the limited purpose of deciding whether:"
+  - alts: defendant_acted_with
+    or: "[OR]"
+    options:
+      - note: "A. Intent"
+        text:
+          - "The defendant acted with the intent to "
+          - field: "text.specific_intent_required_prove"
+            hint: "insert specific intent required to prove the offense alleged"
+          - " in this case"
+        end: "(./;)"
+        endOutside: true
+      - note: "B. Accident or Mistake"
+        text: [ "The defendant’s alleged actions were not the result of mistake or accident" ]
+        end: "."
+  - - "Do not consider this evidence for any other purpose "
+    - opt:
+        - "except for the limited purpose of "
+        - field: "text.other_permitted_purpose_e"
+          hint: "insert other permitted purpose, e.g., determining the defendant’s credibility"
+      if: except_for_limited_purpose
+    - "."
+  - - "If you conclude that the defendant did not file "
+    - { opt: [ a ], if: a_5 }
+    - " tax return"
+    - { opt: [ s ], if: return_plural }
+    - " for "
+    - { when: [ "!year_plural", year_plural ], options: [ that, those ] }
+    - " year"
+    - { opt: [ s ], if: year_plural }
+    - ", that conclusion is only one factor to consider along with all the other evidence. It is not sufficient by itself to prove that the defendant is guilty of "
+    - { field: "text.charged_offense", hint: "insert charged offense" }
+    - ". The People must still prove "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " "
+    - { any: charge, options: [ [ charge ], [ { sep: and }, " allegation" ] ] }
+    - " beyond a reasonable doubt."
+  - - opt:
+        - "Do not conclude from this evidence that the defendant has a bad character or is disposed to commit crime."
+      if: do_not_conclude_from

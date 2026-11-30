@@ -1,0 +1,320 @@
+# CALCRIM No. 2746. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2746"
+title: "Possession of Firearm, Deadly Weapon, or Explosive in a Jail or County Road Camp (Pen. Code, § 4574(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, September 2020, October 2025"
+  body_sha256: "0f5cea28b3fbe710cb7bf02261b74ae296d45f8cd85329eedad10e0d812fa371"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The possession paragraph prints a stray “)” after “through another person” (“…another person).]”). The stray parenthesis is not shown."
+    evidence: "calcrim-2026, PDF p. 1996, line 20 (“to control it), either personally or through another person).]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: jail_county_road_camp
+    type: choice
+    options: [ { id: o1, label: jail }, { id: o2, label: "county road camp" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 4574(a)”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
+  - id: firearm
+    type: multi
+    options:
+      - { id: o1, label: firearm }
+      - { id: o2, label: "deadly weapon" }
+      - { id: o3, label: explosive }
+      - { id: o4, label: "tear gas" }
+      - { id: o5, label: "tear gas weapon" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: jail_is_place_confinement
+    type: boolean
+    prompt: "Include “A jail is a place of confinement where people are held in lawful cust…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: firearm_need_not_be
+    type: boolean
+    prompt: "Include “A firearm need not be in working order if it was designed to shoot an…”?"
+  - id: as_used_here_deadly
+    type: boolean
+    prompt: "Include “As used here, a deadly weapon is any weapon, instrument, or object th…”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - { id: s, type: boolean, prompt: "Include “s”?" }
+  - id: is_are_explosive_s
+    type: boolean
+    prompt: "Include “___ (is/are) [an] explosive[s].”?"
+  - id: tear_gas_is_liquid
+    type: boolean
+    prompt: "Include “Tear gas is a liquid, gaseous, or solid substance intended to produce…”?"
+  - id: tear_gas_weapon_is
+    type: boolean
+    prompt: "Include “A tear gas weapon is a shell, cartridge, or bomb capable of being dis…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: tear_gas_weapon_also
+    type: boolean
+    prompt: "Include “A tear gas weapon [also] means a revolver, pistol, fountain pen gun,…”?"
+  - id: tear_gas_weapon_does
+    type: boolean
+    prompt: "Include “A tear gas weapon does not include a device regularly manufactured an…”?"
+  - id: you_may_consider_evidence
+    type: boolean
+    prompt: "Include “You may consider evidence that the object could be used in a harmless…”?"
+  - id: displayed_visible
+    type: choice
+    options: [ { id: o1, label: displayed }, { id: o2, label: visible } ]
+    prompt: "Choose one"
+  - id: concealable
+    type: multi
+    options:
+      - { id: o1, label: concealable }
+      - { id: o2, label: "carried by the defendant on (his/her) person" }
+      - { id: o3, label: "(displayed/visible)" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the object was (concealable[,]/[…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following weapons:…”?"
+  - id: law
+    type: multi
+    options:
+      - { id: o1, label: law }
+      - { id: o2, label: "a person in charge of the (jail/county road camp)" }
+      - id: o3
+        label: "an officer of the (jail/county road camp) empowered by the person in charge of…"
+    prompt: "Which apply? (one or more)"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this offense if (he/she) was authorize…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing a weapon while confined in a "
+    - { choice: jail_county_road_camp, options: [ [ jail ], [ "county road camp" ] ] }
+    - " "
+    - opt: [ "in violation of Penal Code section 4574", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was lawfully confined in a "
+          - { choice: jail_county_road_camp, options: [ [ jail ], [ "county road camp" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "While confined there, the defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " possessed "
+          - { opt: [ { choice: a_or_an, options: [ [ a ], [ an ] ] } ], if: a_an }
+          - " "
+          - any: firearm
+            options:
+              - [ firearm, { sep: "," } ]
+              - [ { sep: or }, " deadly weapon", { sep: "," } ]
+              - [ { sep: or }, " explosive", { sep: "," } ]
+              - [ { sep: or }, " tear gas", { sep: "," } ]
+              - [ { sep: or }, " tear gas weapon" ]
+          - " within the "
+          - { choice: jail_county_road_camp, options: [ [ jail ], [ "county road camp" ] ] }
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " possessed the "
+          - any: firearm
+            options:
+              - [ firearm, { sep: "," } ]
+              - [ { sep: or }, " deadly weapon", { sep: "," } ]
+              - [ { sep: or }, " explosive", { sep: "," } ]
+              - [ { sep: or }, " tear gas", { sep: "," } ]
+              - [ { sep: or }, " tear gas weapon" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew that the object was "
+          - { opt: [ { choice: a_or_an_2, options: [ [ a ], [ an ] ] } ], if: a_an }
+          - " "
+          - any: firearm
+            options:
+              - [ firearm, { sep: "," } ]
+              - [ { sep: or }, " deadly weapon", { sep: "," } ]
+              - [ { sep: or }, " explosive", { sep: "," } ]
+              - [ { sep: or }, " tear gas", { sep: "," } ]
+              - [ { sep: or }, " tear gas weapon" ]
+        end: "."
+        and: "AND"
+  - - opt: [ "A ", { em: jail }, " is a place of confinement where people are held in lawful custody." ]
+      if: jail_is_place_confinement
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+    - " "
+    - opt:
+        - "A firearm need not be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_need_not_be
+  - - opt:
+        - "As used here, a "
+        - { em: "deadly weapon" }
+        - " is any weapon, instrument, or object that has the reasonable potential of being used in a manner that would cause great bodily injury or death."
+      if: as_used_here_deadly
+    - " "
+    - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 12000"
+        - " "
+        - { choice: is_are, options: [ [ is ], [ are ] ] }
+        - " "
+        - { opt: [ an ], if: an }
+        - " "
+        - { em: explosive }
+        - { opt: [ { em: s } ], if: s }
+        - "."
+      if: is_are_explosive_s
+  - - opt:
+        - { em: "Tear gas" }
+        - " is a liquid, gaseous, or solid substance intended to produce temporary physical discomfort or permanent injury through being vaporized or otherwise dispersed in the air."
+      if: tear_gas_is_liquid
+  - - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " is a shell, cartridge, or bomb capable of being discharged or exploded to release or emit tear gas."
+      if: tear_gas_weapon_is
+    - " "
+    - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " "
+        - { opt: [ also ], if: also }
+        - " means a revolver, pistol, fountain pen gun, billy, or other device, portable or fixed, intended specifically to project or release tear gas."
+      if: tear_gas_weapon_also
+    - " "
+    - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " does not include a device regularly manufactured and sold for use with firearm ammunition."
+      if: tear_gas_weapon_does
+  - - "The People do not have to prove that the defendant used or intended to use the object as a weapon."
+  - - opt:
+        - "You may consider evidence that the object could be used in a harmless way in deciding whether the object is a deadly weapon as defined here."
+      if: you_may_consider_evidence
+  - - opt:
+        - "The People do not have to prove that the object was "
+        - any: concealable
+          options:
+            - [ concealable, { sep: "," } ]
+            - - { sep: or }
+              - " carried by the defendant on "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " person"
+              - { sep: "," }
+            - [ { sep: or }, " ", { choice: displayed_visible, options: [ [ displayed ], [ visible ] ] } ]
+        - "."
+      if: people_do_not_have
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person knowingly has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person"
+        - { erratum: e1, printed: ")" }
+        - "."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant possessed the following weapons: "
+        - field: "text.description_each_weapon_when"
+          hint: "insert description of each weapon when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant possessed at least one of these weapons and you all agree on which weapon "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant
+  - { note: "Defense: Possession Authorized" }
+  - - opt:
+        - "The defendant is not guilty of this offense if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " authorized to possess the weapon by "
+        - any: law
+          options:
+            - [ law, { sep: "," } ]
+            - - { sep: or }
+              - " a person in charge of the "
+              - { choice: jail_county_road_camp, options: [ [ jail ], [ "county road camp" ] ] }
+              - { sep: "," }
+            - - { sep: or }
+              - " an officer of the "
+              - { choice: jail_county_road_camp, options: [ [ jail ], [ "county road camp" ] ] }
+              - " empowered by the person in charge of the "
+              - { choice: jail_county_road_camp, options: [ [ jail ], [ camp ] ] }
+              - " to give such authorization"
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant was not authorized to possess the weapon. If the People have not met this burden, you must find the defendant not guilty of this offense."
+      if: defendant_is_not_guilty

@@ -1,0 +1,80 @@
+# CALCRIM No. 2764. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2764"
+title: "Escape: Necessity Defense"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "f985dfabfecf7650860e9d4c3b614c7a41f03de8b6fc7b00c98b9e05e3194223"
+review: "machine-checked"
+questions:
+  - id: escaped
+    type: multi
+    options: [ { id: o1, label: escaped }, { id: o2, label: "attempted to escape" } ]
+    prompt: "Which apply? (one or more)"
+  - id: death
+    type: multi
+    options:
+      - { id: o1, label: death }
+      - { id: o2, label: "forcible sexual attack" }
+      - { id: o3, label: "substantial bodily injury" }
+    prompt: "Which apply? (one or more)"
+  - id: there_there
+    type: choice
+    options: [ { id: o1, label: "There" }, { id: o2, label: there } ]
+    prompt: "Choose one"
+  - id: there_was_no
+    type: multi
+    options:
+      - id: o1
+        label: "There was no time for the defendant to make a complaint to the authorities"
+      - id: o2
+        label: "(There/there) was a history of complaints that were not acted on, so that a rea…"
+    prompt: "Which apply? (one or more)"
+  - id: other_than_person_who
+    type: boolean
+    prompt: "Include “other than the person who was the source of the threatened harm to th…”?"
+body:
+  - - "If you conclude that the defendant "
+    - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+    - ", that conduct was not illegal if the defendant can prove the defense of necessity. In order to establish this defense, the defendant must prove that:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was faced with a specific threat of "
+          - any: death
+            options:
+              - [ death, { sep: "," } ]
+              - [ { sep: or }, " forcible sexual attack", { sep: "," } ]
+              - [ { sep: or }, " substantial bodily injury" ]
+          - " in the immediate future"
+        end: ";"
+      - n: "2"
+        text:
+          - any: there_was_no
+            options:
+              - [ "There was no time for the defendant to make a complaint to the authorities" ]
+              - - { sep: or }
+                - " "
+                - { choice: there_there, options: [ [ "There" ], [ there ] ] }
+                - " was a history of complaints that were not acted on, so that a reasonable person would conclude that any additional complaints would be ineffective"
+        end: ";"
+      - n: "3"
+        text: [ "There was no time or opportunity to seek help from the courts" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant did not use force or violence against prison personnel or other people in the escape "
+          - opt: [ "other than the person who was the source of the threatened harm to the defendant" ]
+            if: other_than_person_who
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant immediately reported to the proper authorities when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had attained a position of safety from the immediate threat"
+        end: "."
+        and: "AND"
+  - - "The defendant has the burden of proving this defense by a preponderance of the evidence. This is a different standard of proof from proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that each of the five listed items is true."

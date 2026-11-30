@@ -246,6 +246,54 @@ describe("conditions", () => {
     );
     expect(jury(t, { answers: { b: true, three: false } })).toBe("1. One;\n\nAND\n\n2. Two.");
   });
+  it("continues a list in an optional block that opens on it (2748)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: ";" },
+            { n: "2", text: "Two", end: "(;/.)", and: "[AND]" },
+          ],
+        },
+        { note: "Give elements 3 and 4 if …" },
+        {
+          opt: [
+            {
+              continues: true,
+              elements: [
+                {
+                  alt: "three",
+                  bare: true,
+                  options: [
+                    { elements: [{ n: "3A", text: "Aa", end: ";" }] },
+                    { elements: [{ n: "3B", text: "Bb", end: ";" }] },
+                  ],
+                },
+                { n: "4", text: "Four", end: ".", and: "AND" },
+              ],
+            },
+          ],
+          if: "more",
+        },
+      ],
+      [bool("more"), choiceQ("three", "a", "b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. One;",
+      "[AND]",
+      "2. Two(;/.)",
+      "<Give elements 3 and 4 if …>",
+      "[3A. Aa;",
+      "3B. Bb;",
+      "AND",
+      "4. Four.]",
+    ]);
+    expect(jury(t, { answers: { more: true, three: "b" } })).toBe(
+      "1. One;\n\n2. Two;\n\n3. Bb;\n\nAND\n\n4. Four.",
+    );
+    expect(jury(t, { answers: { more: false } })).toBe("1. One;\n\nAND\n\n2. Two.");
+  });
   it("gives a group only when its bracketless `when` holds (2181)", () => {
     const t = tpl(
       [
@@ -423,6 +471,35 @@ describe("conditions", () => {
       "He was\n\non a train; or\n\nnear a public place.",
     );
     expect(jury(t, { answers: { place: ["b"] } })).toBe("He was\n\nin a hall.");
+  });
+  it('computes a "(./;)" end printed after the bracket (2840)', () => {
+    const t = tpl(
+      [
+        "Decide whether:",
+        {
+          alts: "purpose",
+          or: "[OR]",
+          options: [
+            { text: "The defendant acted with intent", end: "(./;)", endOutside: true },
+            { text: "The defendant made no mistake", end: "." },
+          ],
+        },
+      ],
+      [multiQ("purpose", "a", "b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "Decide whether:",
+      "[The defendant acted with intent](./;)",
+      "[OR]",
+      "[The defendant made no mistake.]",
+    ]);
+    expect(jury(t, { answers: { purpose: ["a", "b"] } })).toBe(
+      "Decide whether:\n\nThe defendant acted with intent;\n\nOR\n\nThe defendant made no mistake.",
+    );
+    expect(jury(t, { answers: { purpose: ["a"] } })).toBe(
+      "Decide whether:\n\nThe defendant acted with intent.",
+    );
   });
   it('labels "(2A/1)" as 2A after an unlettered element, else by number (2623)', () => {
     const t = tpl(

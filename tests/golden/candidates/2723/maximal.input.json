@@ -1,0 +1,43 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "california": true,
+    "element_4": true,
+    "in_self_defense": [
+      "o1",
+      "o2"
+    ],
+    "someone_else": true,
+    "by_causing_object": [
+      "o1",
+      "o2"
+    ],
+    "touching_can_be_done": true,
+    "corrections_rehabilitation_division_juvenile": "o2",
+    "confined_in_committed_department": "o2",
+    "confinement_commitment": "o2",
+    "regardless_both_purpose_confinement": true,
+    "person_may_be_serving": true,
+    "however_prisoner_who_has": true,
+    "custodial_officer_is_not": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "person_allegedly_battered": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_institution_from_pen": "example name institution from pen"
+  }
+}

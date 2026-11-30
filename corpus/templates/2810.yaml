@@ -1,0 +1,260 @@
+# CALCRIM No. 2810. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2810"
+title: "False Tax Return (Rev. & Tax. Code, § 19701(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006"
+  body_sha256: "a5a4e805db545f4ae9579a5d1fa7f9c0b9fb21f2797dc12bfb27d536f4980849"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Element 1 prints “(made[,]/[or] verified[,]/[or] signed[,]/[or] rendered [a] tax return[s]/[or] statement[s])”: the list of verbs is never closed and the list of documents is never opened, and the outer list (“(supplied information…”) has no closing parenthesis. Read as in element 4: “(made/…/rendered) [a] (tax return[s]/[or] statement[s])”, with the outer list closing before “over a period”."
+    evidence: "calcrim-2026, PDF p. 2039, line 12 (“rendered [a] tax return[s]/ [or] statement[s]) over a period of two”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: "false"
+    type: multi
+    options: [ { id: o1, label: "false" }, { id: o2, label: fraudulent } ]
+    prompt: "Which apply? (one or more)"
+  - id: making
+    type: multi
+    options:
+      - { id: o1, label: making }
+      - { id: o2, label: verifying }
+      - { id: o3, label: signing }
+      - { id: o4, label: rendering }
+    prompt: "Which apply? (one or more)"
+  - id: tax_return
+    type: multi
+    options: [ { id: o1, label: "tax return" }, { id: o2, label: statement } ]
+    prompt: "Which apply? (one or more)"
+  - id: supplying_false_fraudulent
+    type: multi
+    options:
+      - id: o1
+        label: "supplying (false/[or] fraudulent) information to the Franchise Tax Board"
+      - id: o2
+        label: "(making[,]/[or] verifying[,]/[or] signing[,]/[or] rendering) a (false/[or] frau…"
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_revenue_taxation
+    type: boolean
+    prompt: "Include “in violation of Revenue and Taxation Code section 19701(a)”?"
+  - id: made
+    type: multi
+    options:
+      - { id: o1, label: made }
+      - { id: o2, label: verified }
+      - { id: o3, label: signed }
+      - { id: o4, label: rendered }
+    prompt: "Which apply? (one or more)"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: tax_return_s
+    type: multi
+    options: [ { id: o1, label: "tax return[s]" }, { id: o2, label: "statement[s]" } ]
+    prompt: "Which apply? (one or more)"
+  - id: supplied_information_franchise
+    type: multi
+    options:
+      - { id: o1, label: "supplied information to the Franchise Tax Board" }
+      - id: o2
+        label: "(made[,]/[or] verified[,]/[or] signed[,]/[or] rendered) [a] (tax return[s]/[or]…"
+    prompt: "Which apply? (one or more)"
+  - id: information
+    type: multi
+    options:
+      - { id: o1, label: information }
+      - { id: o2, label: "tax return" }
+      - { id: o3, label: statement }
+    prompt: "Which apply? (one or more)"
+  - id: made_2
+    type: multi
+    options:
+      - { id: o1, label: made }
+      - { id: o2, label: verified }
+      - { id: o3, label: signed }
+      - { id: o4, label: rendered }
+    prompt: "Which apply? (one or more)"
+  - id: element_3_alternative
+    type: choice
+    options: [ { id: o1, label: "3A—information" }, { id: o2, label: "3B—tax return or statement" } ]
+    prompt: "Which alternative for element 3?"
+  - id: supplying_false_fraudulent_2
+    type: multi
+    options:
+      - { id: o1, label: "supplying of (false/[or] fraudulent) information" }
+      - id: o2
+        label: "(making[,]/[or] verifying[,]/[or] signing[,]/[or] rendering) the (false/[or] fr…"
+    prompt: "Which apply? (one or more)"
+  - id: president
+    type: multi
+    options: [ { id: o1, label: president }, { id: o2, label: "chief operating officer" } ]
+    prompt: "Which apply? (one or more)"
+  - id: filing_return_with
+    type: multi
+    options:
+      - { id: o1, label: "filing a return with" }
+      - { id: o2, label: "supplying information to" }
+    prompt: "Which apply? (one or more)"
+  - id: if_people_prove_beyond
+    type: boolean
+    prompt: "Include “If the People prove beyond a reasonable doubt that the defendant was…”?"
+  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+  - id: unreported_income
+    type: multi
+    options: [ { id: o1, label: "unreported income" }, { id: o2, label: "[additional] tax owed" } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove the exact amount of (unreported incom…”?"
+  - id: unreported
+    type: multi
+    options: [ { id: o1, label: unreported }, { id: o2, label: underreported } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have_2
+    type: boolean
+    prompt: "Include “The People do not have to prove that the (unreported/[or] underreport…”?"
+  - { id: return_plural, type: boolean, prompt: "Include the “s” in “return[s]”?" }
+  - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: supplying_false_fraudulent
+      options:
+        - - "supplying "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+          - " information to the Franchise Tax Board"
+        - - { sep: or }
+          - " "
+          - any: making
+            options:
+              - [ making, { sep: "," } ]
+              - [ { sep: or }, " verifying", { sep: "," } ]
+              - [ { sep: or }, " signing", { sep: "," } ]
+              - [ { sep: or }, " rendering" ]
+          - " a "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+          - " "
+          - { any: tax_return, options: [ [ "tax return" ], [ { sep: or }, " statement" ] ] }
+    - " "
+    - opt: [ "in violation of Revenue and Taxation Code section 19701", "(", a, ")" ]
+      if: in_violation_revenue_taxation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant repeatedly "
+          - any: supplied_information_franchise
+            unclosed: e1
+            options:
+              - [ "supplied information to the Franchise Tax Board" ]
+              - - { sep: or }
+                - " "
+                - any: made
+                  unclosed: e1
+                  options:
+                    - [ made, { sep: "," } ]
+                    - [ { sep: or }, " verified", { sep: "," } ]
+                    - [ { sep: or }, " signed", { sep: "," } ]
+                    - [ { sep: or }, " rendered" ]
+                - " "
+                - { opt: [ a ], if: a }
+                - " "
+                - any: tax_return_s
+                  unopened: e1
+                  options:
+                    - [ "tax return", { opt: [ s ], if: return_plural } ]
+                    - [ { sep: or }, " statement", { opt: [ s ], if: statement_plural } ]
+          - " over a period of two years or more"
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - any: information
+            options:
+              - [ information, { sep: "," } ]
+              - [ { sep: or }, " tax return", { sep: "," } ]
+              - [ { sep: or }, " statement" ]
+          - " was "
+          - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+        end: ";"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—information"
+            elements:
+              - n: "3"
+                text:
+                  - "When the defendant supplied the information, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " knew that it was "
+                  - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+                end: ";"
+          - note: "Alternative 3B—tax return or statement"
+            elements:
+              - n: "3"
+                text:
+                  - "When the defendant "
+                  - any: made_2
+                    options:
+                      - [ made, { sep: "," } ]
+                      - [ { sep: or }, " verified", { sep: "," } ]
+                      - [ { sep: or }, " signed ", { sep: "," } ]
+                      - [ { sep: or }, " rendered" ]
+                  - " the "
+                  - { any: tax_return, options: [ [ "tax return" ], [ { sep: or }, " statement" ] ] }
+                  - ", "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " knew that it contained "
+                  - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+                  - " information"
+                end: ";"
+      - n: "4"
+        text:
+          - "The defendant’s "
+          - any: supplying_false_fraudulent_2
+            options:
+              - - "supplying of "
+                - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+                - " information"
+              - - { sep: or }
+                - " "
+                - any: making
+                  options:
+                    - [ making, { sep: "," } ]
+                    - [ { sep: or }, " verifying", { sep: "," } ]
+                    - [ { sep: or }, " signing", { sep: "," } ]
+                    - [ { sep: or }, " rendering" ]
+                - " the "
+                - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
+                - " "
+                - { any: tax_return, options: [ [ "tax return" ], [ { sep: or }, " statement" ] ] }
+          - " resulted in an estimated delinquent tax liability of at least fifteen thousand dollars"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "If the People prove beyond a reasonable doubt that the defendant was the "
+        - { any: president, options: [ [ president ], [ { sep: or }, " chief operating officer" ] ] }
+        - " of a corporation, you may but are not required to conclude that the defendant is the person responsible for "
+        - any: filing_return_with
+          options: [ [ "filing a return with " ], [ { sep: or }, " supplying information to" ] ]
+        - " the Franchise Tax Board as required for that corporation."
+      if: if_people_prove_beyond
+  - - opt:
+        - "The People do not have to prove the exact amount of "
+        - any: unreported_income
+          options:
+            - [ "unreported income" ]
+            - [ { sep: or }, " ", { opt: [ additional ], if: additional }, " tax owed" ]
+        - "."
+      if: people_do_not_have
+  - - opt:
+        - "The People do not have to prove that the "
+        - { any: unreported, options: [ [ unreported ], [ { sep: or }, " underreported" ] ] }
+        - " income came from illegal activity."
+      if: people_do_not_have_2

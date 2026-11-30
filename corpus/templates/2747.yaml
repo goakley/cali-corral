@@ -1,0 +1,382 @@
+# CALCRIM No. 2747. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2747"
+title: "Bringing or Sending Firearm, Deadly Weapon, or Explosive Into Penal Institution (Pen. Code, § 4574(a)–(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, September 2020, October 2025"
+  body_sha256: "ae4249e9ffd2745e7bf71eec7239238564bd340b35367f739a40801f97dea5d9"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: bringing_sending
+    type: choice
+    options: [ { id: o1, label: bringing }, { id: o2, label: sending } ]
+    prompt: "Choose one"
+  - id: bringing
+    type: multi
+    options:
+      - { id: o1, label: bringing }
+      - { id: o2, label: sending }
+      - { id: o3, label: "assisting in (bringing/sending)" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 4574”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: brought
+    type: multi
+    options:
+      - { id: o1, label: brought }
+      - { id: o2, label: sent }
+      - { id: o3, label: "assisted in (bringing/sending)" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
+  - id: firearm
+    type: multi
+    options:
+      - { id: o1, label: firearm }
+      - { id: o2, label: "deadly weapon" }
+      - { id: o3, label: explosive }
+      - { id: o4, label: "tear gas" }
+      - { id: o5, label: "tear gas weapon" }
+    prompt: "Which apply? (one or more)"
+  - id: of
+    type: multi
+    options: [ { id: o1, label: of }, { id: o2, label: "adjacent to" } ]
+    prompt: "Which apply? (one or more)"
+  - id: onto_grounds_adjacent_penal
+    type: boolean
+    prompt: "Include “or onto the grounds (of/[or] adjacent to) a penal institution”?"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: firearm_2
+    type: multi
+    options:
+      - { id: o1, label: firearm }
+      - { id: o2, label: "deadly weapon" }
+      - { id: o3, label: explosive }
+      - { id: o4, label: "tear gas" }
+      - { id: o5, label: "tear gas weapon" }
+    prompt: "Which apply? (one or more)"
+  - id: state_prison
+    type: multi
+    options:
+      - { id: o1, label: "state prison" }
+      - { id: o2, label: "prison camp or farm" }
+      - { id: o3, label: jail }
+      - { id: o4, label: "county road camp" }
+      - id: o5
+        label: "place where prisoners of the state prison are located under the custody of pris…"
+    prompt: "Which apply? (one or more)"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: firearm_need_not_be
+    type: boolean
+    prompt: "Include “A firearm need not be in working order if it was designed to shoot an…”?"
+  - id: as_used_here_deadly
+    type: boolean
+    prompt: "Include “As used here, a deadly weapon is any weapon, instrument or object tha…”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - { id: s, type: boolean, prompt: "Include “s”?" }
+  - id: is_are_explosive_s
+    type: boolean
+    prompt: "Include “___ (is/are) [an] explosive[s].”?"
+  - id: tear_gas_means_liquid
+    type: boolean
+    prompt: "Include “Tear gas means a liquid, gaseous, or solid substance intended to prod…”?"
+  - id: tear_gas_weapon_means
+    type: boolean
+    prompt: "Include “A tear gas weapon means any shell, cartridge, or bomb capable of bein…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: tear_gas_weapon_also
+    type: boolean
+    prompt: "Include “A tear gas weapon [also] means a revolver, pistol, fountain pen gun,…”?"
+  - id: tear_gas_weapon_does
+    type: boolean
+    prompt: "Include “A tear gas weapon does not include a device regularly manufactured an…”?"
+  - id: you_may_consider_evidence
+    type: boolean
+    prompt: "Include “You may consider evidence that the object could be used in a harmless…”?"
+  - id: displayed_visible
+    type: choice
+    options: [ { id: o1, label: displayed }, { id: o2, label: visible } ]
+    prompt: "Choose one"
+  - id: concealable
+    type: multi
+    options:
+      - { id: o1, label: concealable }
+      - { id: o2, label: "carried by the defendant on (his/her) person" }
+      - { id: o3, label: "(displayed/visible)" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the object was (concealable[,]/[…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (brought/sent/[or] assisted in (…”?"
+  - id: law
+    type: multi
+    options:
+      - { id: o1, label: law }
+      - { id: o2, label: "a person in charge of the penal institution" }
+      - id: o3
+        label: "an officer of the penal institution empowered by the person in charge of the in…"
+    prompt: "Which apply? (one or more)"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this offense if (he/she) was authorize…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: bringing
+      options:
+        - [ bringing ]
+        - [ sending ]
+        - - { sep: or }
+          - " assisting in "
+          - { choice: bringing_sending, options: [ [ bringing ], [ sending ] ] }
+    - " a weapon into a penal institution "
+    - { opt: [ "in violation of Penal Code section 4574" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " "
+          - any: brought
+            options:
+              - [ brought ]
+              - [ sent ]
+              - - { sep: or }
+                - " assisted in "
+                - { choice: bringing_sending, options: [ [ bringing ], [ sending ] ] }
+          - " "
+          - { opt: [ { choice: a_or_an, options: [ [ a ], [ an ] ] } ], if: a_an }
+          - " "
+          - any: firearm
+            options:
+              - [ firearm, { sep: "," } ]
+              - [ { sep: or }, " deadly weapon", { sep: "," } ]
+              - [ { sep: or }, explosive, { sep: "," } ]
+              - [ { sep: or }, " tear gas", { sep: "," } ]
+              - [ { sep: or }, " tear gas weapon" ]
+          - " into a penal institution "
+          - opt:
+              - "or onto the grounds "
+              - { any: of, options: [ [ of ], [ { sep: or }, " adjacent to" ] ] }
+              - " a penal institution"
+            if: onto_grounds_adjacent_penal
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " "
+          - any: bringing
+            options:
+              - [ bringing ]
+              - [ sending ]
+              - - { sep: or }
+                - " assisting in "
+                - { choice: bringing_sending, options: [ [ bringing ], [ sending ] ] }
+          - " an object into a penal institution "
+          - opt:
+              - "or onto the grounds "
+              - { any: of, options: [ [ of ], [ { sep: or }, " adjacent to" ] ] }
+              - " a penal institution"
+            if: onto_grounds_adjacent_penal
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that the object was "
+          - { opt: [ { choice: a_or_an_2, options: [ [ a ], [ an ] ] } ], if: a_an }
+          - " "
+          - any: firearm_2
+            options:
+              - [ firearm, { sep: "," } ]
+              - [ { sep: or }, " deadly weapon", { sep: "," } ]
+              - [ { sep: or }, " explosive", { sep: "," } ]
+              - [ { sep: or }, " tear gas", { sep: "," } ]
+              - [ { sep: or }, " tear gas weapon" ]
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "penal institution" }
+    - " is a "
+    - any: state_prison
+      options:
+        - [ "state prison", { sep: "," } ]
+        - [ { sep: or }, " prison camp or farm", { sep: "," } ]
+        - [ { sep: or }, " jail", { sep: "," } ]
+        - [ { sep: or }, " county road camp", { sep: "," } ]
+        - - { sep: or }
+          - " place where prisoners of the state prison are located under the custody of prison officials, officers, or employees"
+    - "."
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+    - " "
+    - opt:
+        - "A firearm need not be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_need_not_be
+  - - opt:
+        - "As used here, a "
+        - { em: "deadly weapon" }
+        - " is any weapon, instrument or object that has the reasonable potential of being used in a manner that would cause great bodily injury or death."
+      if: as_used_here_deadly
+    - " "
+    - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_s_explosive_s"
+          hint: "insert type[s] of explosive[s] from Health & Saf. Code, § 12000"
+        - " "
+        - { choice: is_are, options: [ [ is ], [ are ] ] }
+        - " "
+        - { opt: [ an ], if: an }
+        - " "
+        - { em: explosive }
+        - { opt: [ { em: s } ], if: s }
+        - "."
+      if: is_are_explosive_s
+  - - opt:
+        - { em: "Tear gas" }
+        - " means a liquid, gaseous, or solid substance intended to produce temporary physical discomfort or permanent injury through being vaporized or otherwise dispersed in the air."
+      if: tear_gas_means_liquid
+  - - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " means any shell, cartridge, or bomb capable of being discharged or exploded to release or emit tear gas."
+      if: tear_gas_weapon_means
+    - " "
+    - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " "
+        - { opt: [ also ], if: also }
+        - " means a revolver, pistol, fountain pen gun, billy, or other device, portable or fixed, intended specifically to project or release tear gas."
+      if: tear_gas_weapon_also
+    - " "
+    - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " does not include a device regularly manufactured and sold for use with firearm ammunition."
+      if: tear_gas_weapon_does
+  - - "The People do not have to prove that the defendant used or intended to use the object as a weapon."
+  - - opt:
+        - "You may consider evidence that the object could be used in a harmless way in deciding if the object is a deadly weapon as defined here."
+      if: you_may_consider_evidence
+  - - opt:
+        - "The People do not have to prove that the object was "
+        - any: concealable
+          options:
+            - [ concealable, { sep: "," } ]
+            - - { sep: or }
+              - " carried by the defendant on "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " person"
+              - { sep: "," }
+            - [ { sep: or }, " ", { choice: displayed_visible, options: [ [ displayed ], [ visible ] ] } ]
+        - "."
+      if: people_do_not_have
+  - - opt:
+        - "The People allege that the defendant "
+        - any: brought
+          options:
+            - [ brought ]
+            - [ sent ]
+            - - { sep: or }
+              - " assisted in "
+              - { choice: bringing_sending, options: [ [ bringing ], [ sending ] ] }
+        - " the following weapons: "
+        - field: "text.description_each_weapon_when"
+          hint: "insert description of each weapon when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - any: brought
+          options:
+            - [ brought ]
+            - [ sent ]
+            - - { sep: or }
+              - " assisted in "
+              - { choice: bringing_sending, options: [ [ bringing ], [ sending ] ] }
+        - " at least one of these weapons and you all agree on which weapon "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: brought
+          options:
+            - [ brought ]
+            - [ sent ]
+            - - { sep: or }
+              - " assisted in "
+              - { choice: bringing_sending, options: [ [ bringing ], [ sending ] ] }
+        - "."
+      if: people_allege_that_defendant
+  - { note: "Defense: Conduct Authorized" }
+  - - opt:
+        - "The defendant is not guilty of this offense if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " authorized to "
+        - { choice: bringing_sending, options: [ [ bring ], [ send ] ] }
+        - " a weapon into the penal institution by "
+        - any: law
+          options:
+            - [ law, { sep: "," } ]
+            - [ { sep: or }, " a person in charge of the penal institution", { sep: "," } ]
+            - - { sep: or }
+              - " an officer of the penal institution empowered by the person in charge of the institution to give such authorization"
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant was not authorized to "
+        - { choice: bringing_sending, options: [ [ bring ], [ send ] ] }
+        - " the weapon into the institution. If the People have not met this burden, you must find the defendant not guilty of this offense."
+      if: defendant_is_not_guilty

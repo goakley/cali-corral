@@ -1,0 +1,55 @@
+{
+  "answers": {
+    "in_count": false,
+    "escape": [
+      "o1"
+    ],
+    "in_violation_penal_code": false,
+    "arrested_booked_for": [
+      "o1"
+    ],
+    "misdemeanor_felony": "o1",
+    "arrested_booked_for_charged": "o1",
+    "a_or_an": "o1",
+    "county_jail_city_jail": "o1",
+    "other": false,
+    "county_road_other_county": "o1",
+    "officer": [
+      "o1"
+    ],
+    "a_or_an_2": "o1",
+    "a_or_an_3": "o1",
+    "element_2_alternative": "o1",
+    "escaped": [
+      "o1"
+    ],
+    "jail_prison_farm_camp": "o1",
+    "officer_2": [
+      "o1"
+    ],
+    "officer_3": [
+      "o1"
+    ],
+    "element_3_alternative": "o1",
+    "person_has_been_booked": false,
+    "person_has_been_charged": false,
+    "it_is_not_necessary": false,
+    "prisoner_also_escapes_if": false,
+    "use_force_against_person": false,
+    "people_must_prove_that": false,
+    "instruction_plural": false,
+    "explain_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "instruction_numbers_see_bench": "example instruction numbers see bench"
+  }
+}

@@ -214,7 +214,7 @@ export interface AltParagraph {
   note?: string;
   text: Inline[] | string;
   /**
-   * Printed end: "(;/.)", ".", ";", "" or, with the conjunction built in,
+   * Printed end: "(;/.)", "(./;)", ".", ";", "" or, with the conjunction built in,
    * "(; [or]/.)" (";" before another, "; or" before the last, "." last) and
    * "(; or/.)" ("; or" before another, "." last).
    */

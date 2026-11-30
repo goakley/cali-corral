@@ -1,0 +1,454 @@
+# CALCRIM No. 2745. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2745"
+title: "Possession or Manufacture of Weapon in Penal Institution (Pen. Code, § 4502)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, September 2020, October 2025, February 2026*"
+  body_sha256: "0f6a0369ba1fe8f33ff3cbdf942727333082f1f149b2f2351c9903a6c93856c4"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: possessing
+    type: multi
+    options:
+      - { id: o1, label: possessing }
+      - { id: o2, label: manufacturing }
+      - { id: o3, label: "attempting to manufacture" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
+  - id: official_officer_employee
+    type: choice
+    options:
+      - { id: o1, label: official }
+      - { id: o2, label: officer }
+      - { id: o3, label: employee }
+    prompt: "Choose one"
+  - id: in_penal_institution_being
+    type: choice
+    options:
+      - { id: o1, label: "in a penal institution" }
+      - { id: o2, label: "being taken to or from a penal institution" }
+      - id: o3
+        label: "under the custody of an (official/officer/employee) of a penal institution"
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 4502”?"
+  - id: possessed
+    type: multi
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: "carried on (his/her) person" }
+      - { id: o3, label: "had under (his/her) custody or control" }
+      - { id: o4, label: manufactured }
+      - { id: o5, label: "attempted to manufacture" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: was_could_be_used
+    type: choice
+    options: [ { id: o1, label: "was [(a/an)] ___" }, { id: o2, label: "could be used ___" } ]
+    prompt: "Choose one"
+  - id: state_prison
+    type: multi
+    options:
+      - { id: o1, label: "state prison" }
+      - { id: o2, label: "prison camp or farm" }
+      - { id: o3, label: "county jail" }
+      - { id: o4, label: "county road camp" }
+    prompt: "Which apply? (one or more)"
+  - id: metal_knuckles_means_any
+    type: boolean
+    prompt: "Include “Metal knuckles means any device or instrument made wholly or partiall…”?"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - { id: s, type: boolean, prompt: "Include “s”?" }
+  - id: is_are_explosive_s
+    type: boolean
+    prompt: "Include “___ (is/are) [an] explosive[s].”?"
+  - id: fixed_ammunition_is_projectile
+    type: boolean
+    prompt: "Include “Fixed ammunition is a projectile and powder enclosed together in a ca…”?"
+  - id: dirk_dagger_is_knife
+    type: boolean
+    prompt: "Include “A dirk or dagger is a knife or other instrument, with or without a ha…”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: firearm_need_not_be
+    type: boolean
+    prompt: "Include “A firearm need not be in working order if it was designed to shoot an…”?"
+  - id: tear_gas_is_liquid
+    type: boolean
+    prompt: "Include “Tear gas is a liquid, gaseous, or solid substance intended to produce…”?"
+  - id: tear_gas_weapon_is
+    type: boolean
+    prompt: "Include “A tear gas weapon is a shell, cartridge, or bomb capable of being dis…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: tear_gas_weapon_also
+    type: boolean
+    prompt: "Include “A tear gas weapon [also] means a revolver, pistol, fountain pen gun,…”?"
+  - id: tear_gas_weapon_does
+    type: boolean
+    prompt: "Include “A tear gas weapon does not include a device regularly manufactured an…”?"
+  - id: a_or_an_4
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    prompt: "Choose one"
+  - { id: a_an_2, type: boolean, prompt: "Include “(A/An)”?" }
+  - id: is_means_includes_2
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: means }, { id: o3, label: includes } ]
+    prompt: "Choose one"
+  - id: is_means_includes
+    type: boolean
+    prompt: "Include “[(A/An)] ___ (is/means/includes) ___.”?"
+  - id: a_or_an_5
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.type_weapon_from_pen_3"
+    prompt: "Choose one"
+  - id: you_may_consider_evidence
+    type: boolean
+    prompt: "Include “You may consider evidence that the object could be used in a harmless…”?"
+  - id: displayed_visible
+    type: choice
+    options: [ { id: o1, label: displayed }, { id: o2, label: visible } ]
+    prompt: "Choose one"
+  - id: concealable
+    type: multi
+    options:
+      - { id: o1, label: concealable }
+      - { id: o2, label: "carried by the defendant on (his/her) person" }
+      - { id: o3, label: "(displayed/visible)" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the object was (concealable[,]/[…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (possessed[,]/[or] carried on (h…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: possessing
+      options:
+        - [ possessing, { sep: "," } ]
+        - [ { sep: or }, " manufacturing", { sep: "," } ]
+        - [ { sep: or }, " attempting to manufacture" ]
+    - " a weapon, specifically "
+    - { opt: [ { choice: a_or_an, options: [ [ a ], [ an ] ] } ], if: a_an }
+    - " "
+    - field: "text.type_weapon_from_pen"
+      hint: "insert type of weapon from Pen. Code, § 4502, e.g., “explosive”"
+    - ", while "
+    - choice: in_penal_institution_being
+      options:
+        - [ "in a penal institution" ]
+        - [ "being taken to or from a penal institution" ]
+        - - "under the custody of an "
+          - { choice: official_officer_employee, options: [ [ official ], [ officer ], [ employee ] ] }
+          - " of a penal institution"
+    - " "
+    - { opt: [ "in violation of Penal Code section 4502" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was "
+          - choice: in_penal_institution_being
+            options:
+              - [ "present at or confined in a penal institution" ]
+              - [ "being taken to or from a penal institution" ]
+              - - "under the custody of an "
+                - { choice: official_officer_employee, options: [ [ official ], [ officer ], [ employee ] ] }
+                - " of a penal institution"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - any: possessed
+            options:
+              - [ possessed, { sep: "," } ]
+              - - { sep: or }
+                - " carried on "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " person"
+                - { sep: "," }
+              - - { sep: or }
+                - " had under "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " custody or control"
+                - { sep: "," }
+              - [ { sep: or }, " manufactured", { sep: "," } ]
+              - [ { sep: or }, " attempted to manufacture" ]
+          - " "
+          - { opt: [ { choice: a_or_an_2, options: [ [ a ], [ an ] ] } ], if: a_an }
+          - " "
+          - field: "text.type_weapon_from_pen"
+            hint: "insert type of weapon from Pen. Code, § 4502, e.g., “explosive”"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - any: possessed
+            options:
+              - [ possessed, { sep: "," } ]
+              - - { sep: or }
+                - " carried on "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " person"
+                - { sep: "," }
+              - - { sep: or }
+                - " had under "
+                - { pronoun: defendant, forms: [ his, her ] }
+                - " custody or control"
+                - { sep: "," }
+              - [ { sep: or }, " manufactured", { sep: "," } ]
+              - [ { sep: or }, " attempted to manufacture" ]
+          - " the "
+          - field: "text.type_weapon_from_pen"
+            hint: "insert type of weapon from Pen. Code, § 4502, e.g., “explosive”"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew that the object "
+          - choice: was_could_be_used
+            options:
+              - - "was "
+                - { opt: [ { choice: a_or_an_3, options: [ [ a ], [ an ] ] } ], if: a_an }
+                - " "
+                - field: "text.type_weapon_from_pen"
+                  hint: "insert type of weapon from Pen. Code, § 4502, e.g., “explosive”"
+              - - "could be used "
+                - field: "text.description_weapon_use_e"
+                  hint: "insert description of weapon’s use, e.g., “as a stabbing weapon,” or “for purposes of offense or defense”"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "penal institution" }
+    - " is a "
+    - any: state_prison
+      options:
+        - [ "state prison", { sep: "," } ]
+        - [ { sep: or }, " prison camp or farm", { sep: "," } ]
+        - [ { sep: or }, " county jail", { sep: "," } ]
+        - [ { sep: or }, " county road camp" ]
+    - "."
+  - - opt:
+        - { em: "Metal knuckles" }
+        - " means any device or instrument made wholly or partially of metal that is worn in or on the hand for purposes of offense or defense and that either protects the wearer’s hand while striking a blow or increases the injury or force of impact from the blow. The metal contained in the device may help support the hand or fist, provide a shield to protect it, or consist of projections or studs that would contact the individual receiving a blow."
+      if: metal_knuckles_means_any
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 12000"
+        - " "
+        - { choice: is_are, options: [ [ is ], [ are ] ] }
+        - " "
+        - { opt: [ an ], if: an }
+        - " "
+        - { em: explosive }
+        - { opt: [ { em: s } ], if: s }
+        - "."
+      if: is_are_explosive_s
+  - - opt:
+        - { em: "Fixed ammunition" }
+        - " is a projectile and powder enclosed together in a case ready for loading."
+      if: fixed_ammunition_is_projectile
+  - - opt:
+        - "A "
+        - { em: "dirk or dagger" }
+        - " is a knife or other instrument, with or without a handguard, that is capable of ready use as a stabbing weapon that may inflict great bodily injury or death."
+      if: dirk_dagger_is_knife
+    - " "
+    - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+    - " "
+    - opt:
+        - "A firearm need not be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_need_not_be
+  - - opt:
+        - { em: "Tear gas" }
+        - " is a liquid, gaseous, or solid substance intended to produce temporary physical discomfort or permanent injury when vaporized or otherwise dispersed in the air."
+      if: tear_gas_is_liquid
+  - - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " is a shell, cartridge, or bomb capable of being discharged or exploded to release or emit tear gas."
+      if: tear_gas_weapon_is
+    - " "
+    - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " "
+        - { opt: [ also ], if: also }
+        - " means a revolver, pistol, fountain pen gun, billy, or other device, portable or fixed, intended specifically to project or release tear gas."
+      if: tear_gas_weapon_also
+    - " "
+    - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " does not include a device regularly manufactured and sold for use with firearm ammunition."
+      if: tear_gas_weapon_does
+  - - opt:
+        - { opt: [ { choice: a_or_an_4, options: [ [ "A" ], [ "An" ] ] } ], if: a_an_2 }
+        - " "
+        - field: "text.type_weapon_from_pen_2"
+          hint: "insert type of weapon from Pen. Code, § 4502, not covered in above definitions"
+        - " "
+        - { choice: is_means_includes_2, options: [ [ is ], [ means ], [ includes ] ] }
+        - " "
+        - field: "text.appropriate_definition_see_bench"
+          hint: "insert appropriate definition, see Bench Notes"
+        - "."
+      if: is_means_includes
+  - - "The People do not have to prove that the defendant used or intended to use the object as a weapon."
+  - - opt:
+        - "You may consider evidence that the object could be used in a harmless way in deciding if the object is "
+        - { choice: a_or_an_5, options: [ [ a ], [ an ] ] }
+        - " "
+        - field: "text.type_weapon_from_pen_3"
+          hint: "insert type of weapon from Pen. Code, § 4502"
+        - ", as defined here."
+      if: you_may_consider_evidence
+  - - opt:
+        - "The People do not have to prove that the object was "
+        - any: concealable
+          options:
+            - [ concealable, { sep: "," } ]
+            - - { sep: or }
+              - " carried by the defendant on "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " person"
+              - { sep: "," }
+            - [ { sep: or }, " ", { choice: displayed_visible, options: [ [ displayed ], [ visible ] ] } ]
+        - "."
+      if: people_do_not_have
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant "
+        - any: possessed
+          options:
+            - [ possessed, { sep: "," } ]
+            - - { sep: or }
+              - " carried on "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " person"
+              - { sep: "," }
+            - - { sep: or }
+              - " had under "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " custody or control"
+              - { sep: "," }
+            - [ { sep: or }, " manufactured", { sep: "," } ]
+            - [ { sep: or }, " attempted to manufacture" ]
+        - " the following weapons: "
+        - field: "text.description_each_weapon_when"
+          hint: "insert description of each weapon when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - any: possessed
+          options:
+            - [ possessed, { sep: "," } ]
+            - - { sep: or }
+              - " carried on "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " person"
+              - { sep: "," }
+            - - { sep: or }
+              - " had under "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " custody or control"
+              - { sep: "," }
+            - [ { sep: or }, " manufactured", { sep: "," } ]
+            - [ { sep: or }, " attempted to manufacture" ]
+        - " at least one of these weapons and you all agree on which weapon "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: possessed
+          options:
+            - [ possessed, { sep: "," } ]
+            - - { sep: or }
+              - " carried on "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " person"
+              - { sep: "," }
+            - - { sep: or }
+              - " had under "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " custody or control"
+              - { sep: "," }
+            - [ { sep: or }, " manufactured", { sep: "," } ]
+            - [ { sep: or }, " attempted to manufacture" ]
+        - "."
+      if: people_allege_that_defendant

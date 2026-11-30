@@ -604,6 +604,45 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [2688](review/2600.md) | Disturbing the Peace: Fighting or Challenging Someone to Fight (Pen. Code, §§ 415(1), 415.5(a)(1)) | machine-checked |
 | [2689](review/2600.md) | Disturbing the Peace: Loud and Unreasonable Noise (Pen. Code, §§ 415(2), 415.5(a)(2)) | machine-checked |
 | [2690](review/2600.md) | Disturbing the Peace: Offensive Words (Pen. Code, §§ 415(3), 415.5(a)(3)) | machine-checked |
+| [2700](review/2700.md) | Violation of Court Order (Pen. Code, § 166(a)(4) & (b)(1)) | machine-checked |
+| [2701](review/2700.md) | Violation of Court Order: Protective Order or Stay Away (Pen. Code, §§ 166(c)(1), 273.6) | machine-checked |
+| [2702](review/2700.md) | Violation of Court Order: Protective Order or Stay Away—Physical Injury (Pen. Code, §§ 166(c)(2), 273.6(b)) | machine-checked |
+| [2703](review/2700.md) | Violation of Court Order: Protective Order or Stay Away—Act of Violence (Pen. Code, §§ 166(c)(4), 273.6(d)) | machine-checked |
+| [2720](review/2700.md) | Assault by Prisoner Serving Life Sentence (Pen. Code, § 4500) | machine-checked |
+| [2721](review/2700.md) | Assault by Prisoner (Pen. Code, § 4501) | machine-checked |
+| [2722](review/2700.md) | Battery by Gassing (Pen. Code, §§ 243.9, 4501.1) | machine-checked |
+| [2723](review/2700.md) | Battery by Prisoner on Nonprisoner (Pen. Code, § 4501.5) | machine-checked |
+| [2735](review/2700.md) | Holding a Hostage (Pen. Code, § 4503) | machine-checked |
+| [2736](review/2700.md) | Inciting a Riot in a Prison or Jail (Pen. Code, § 404.6(c)) | machine-checked |
+| [2745](review/2700.md) | Possession or Manufacture of Weapon in Penal Institution (Pen. Code, § 4502) | machine-checked |
+| [2746](review/2700.md) | Possession of Firearm, Deadly Weapon, or Explosive in a Jail or County Road Camp (Pen. Code, § 4574(a)) | machine-checked |
+| [2747](review/2700.md) | Bringing or Sending Firearm, Deadly Weapon, or Explosive Into Penal Institution (Pen. Code, § 4574(a)–(c)) | machine-checked |
+| [2748](review/2700.md) | Possession of Controlled Substance or Paraphernalia in Penal Institution (Pen. Code, § 4573.6) | machine-checked |
+| [2749](review/2700.md) | Bringing or Sending Controlled Substance or Paraphernalia Into Penal Institution (Pen. Code, § 4573(a)) | machine-checked |
+| [2760](review/2700.md) | Escape (Pen. Code, § 4532(a)(1) & (b)(1)) | machine-checked |
+| [2761](review/2700.md) | Escape by Force or Violence (Pen. Code, § 4532(a)(2) & (b)(2)) | machine-checked |
+| [2762](review/2700.md) | Escape After Remand or Arrest (Pen. Code, § 836.6) | machine-checked |
+| [2763](review/2700.md) | Escape After Remand or Arrest: Force or Violence (Pen. Code, § 836.6) | machine-checked |
+| [2764](review/2700.md) | Escape: Necessity Defense | machine-checked |
+| [2765](review/2700.md) | Misappropriation of Public Money (Pen. Code § 424(a)(1–7)) | machine-checked |
+| [2800](review/2800.md) | Failure to File Tax Return (Rev. & Tax. Code, § 19701(a)) | machine-checked |
+| [2801](review/2800.md) | Willful Failure to File Tax Return (Rev. & Tax. Code, § 19706) | machine-checked |
+| [2810](review/2800.md) | False Tax Return (Rev. & Tax. Code, § 19701(a)) | machine-checked |
+| [2811](review/2800.md) | Willfully Filing False Tax Return: Statement Made Under Penalty of Perjury (Rev. & Tax. Code, § 19705(a)(1)) | machine-checked |
+| [2812](review/2800.md) | Willfully Filing False Tax Return: Intent to Evade Tax (Rev. & Tax. Code, § 19706) | machine-checked |
+| [2825](review/2800.md) | Aiding in Preparation of False Tax Return (Rev. & Tax. Code, § 19705(a)(2)) | machine-checked |
+| [2826](review/2800.md) | Willful Failure to Pay Tax (Rev. & Tax. Code, § 19701(c)) | machine-checked |
+| [2827](review/2800.md) | Concealing Property With Intent to Evade Tax (Rev. & Tax. Code, § 19705(a)(4)) | machine-checked |
+| [2828](review/2800.md) | Failure to Withhold Tax (Rev. & Tax. Code, §§ 19708, 19709) | machine-checked |
+| [2840](review/2800.md) | Evidence of Uncharged Tax Offense: Failed to File Previous Returns | machine-checked |
+| [2841](review/2800.md) | No Deductions on Gross Income From Illegal Conduct (Rev. & Tax. Code, § 17282(a)) | machine-checked |
+| [2842](review/2800.md) | Determining Income: Net Worth Method | machine-checked |
+| [2843](review/2800.md) | Determining Income: Bank Deposits Method | machine-checked |
+| [2844](review/2800.md) | Determining Income: Cash Expenditures Method | machine-checked |
+| [2845](review/2800.md) | Determining Income: Specific Items Method | machine-checked |
+| [2846](review/2800.md) | Proof of Unreported Taxable Income: Must Still Prove Elements of Offense | machine-checked |
+| [2860](review/2800.md) | Defense: Good Faith Belief Conduct Legal | machine-checked |
+| [2861](review/2800.md) | Defense: Reliance on Professional Advice | machine-checked |
 | [3470](review/3400.md) | Right to Self-Defense or Defense of Another (Non-Homicide) | approved |
 | [3517](review/3500.md) | Deliberations and Completion of Verdict Forms: For Use When Lesser Included Offenses and Greater Crimes Are Not Separately Charged and the Jury Receives Guilty and Not Guilty Verdict Forms for Greater and Lesser Offenses (Non-Homicide) | machine-checked |
 | [3550](review/3500.md) | Pre-Deliberation Instructions | machine-checked |

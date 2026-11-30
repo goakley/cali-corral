@@ -1,0 +1,291 @@
+# CALCRIM No. 2720. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2720"
+title: "Assault by Prisoner Serving Life Sentence (Pen. Code, § 4500)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2013, August 2016, September 2019, September 2020, March 2022, February 2025, October 2025"
+  body_sha256: "1e2a9f2c897c1aeb79f7628b7f44d34756298459284e3302f65c4bc64cbfd48a"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: force_likely_produce_great
+    type: choice
+    options:
+      - { id: o1, label: "force likely to produce great bodily injury" }
+      - { id: o2, label: "a deadly weapon" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 4500”?"
+  - id: element_1_alternative
+    type: choice
+    options: [ { id: o1, label: "1A—force with weapon" }, { id: o2, label: "1B—force without weapon" } ]
+    prompt: "Which alternative for element 1?"
+  - { id: in_california, type: boolean, prompt: "Include “in California”?" }
+  - id: element_6_alternative
+    type: choice
+    options:
+      - { id: o1, label: "6A—defendant sentenced to life term" }
+      - { id: o2, label: "6B—defendant sentenced to life and to determinate term" }
+    prompt: "Which alternative for element 6?"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: if_so_what_kind
+    type: boolean
+    prompt: "Include “, and if so, what kind of assault it was”?"
+  - id: that_is_inherently_deadly
+    type: boolean
+    prompt: "Include “that is inherently deadly or dangerous or one”?"
+  - id: deadly_weapon_is_any
+    type: boolean
+    prompt: "Include “A deadly weapon is any object, instrument, or weapon [that is inheren…”?"
+  - id: object_is_inherently_deadly
+    type: boolean
+    prompt: "Include “An object is inherently deadly if it is deadly or dangerous in the or…”?"
+  - id: in_deciding_whether_object
+    type: boolean
+    prompt: "Include “In deciding whether an object is a deadly weapon, consider all the su…”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: term_great_bodily_injury
+    type: boolean
+    prompt: "Include “The term (great bodily injury/deadly weapon) is defined in another in…”?"
+  - id: division_juvenile_justice
+    type: boolean
+    prompt: "Include “, Division of Juvenile Justice,”?"
+  - id: sentenced_confinement_in_committed
+    type: choice
+    options:
+      - { id: o1, label: "sentenced to confinement in ___" }
+      - id: o2
+        label: "committed to the Department of Corrections and Rehabilitation[, Division of Juv…"
+    prompt: "Choose one"
+  - id: confinement_commitment
+    type: choice
+    options: [ { id: o1, label: confinement }, { id: o2, label: commitment } ]
+    prompt: "Choose one"
+  - id: regardless_both_purpose_confinement
+    type: boolean
+    prompt: "Include “, regardless of both the purpose of the (confinement/commitment) and…”?"
+  - id: person_may_be_sentenced
+    type: boolean
+    prompt: "Include “A person may be sentenced to a term in a state prison even if, at the…”?"
+  - id: however_prisoner_who_has
+    type: boolean
+    prompt: "Include “However, a prisoner who has been released on parole is not sentenced…”?"
+  - id: person_is_sentenced_term
+    type: boolean
+    prompt: "Include “A person is sentenced to a term in a state prison if he or she is (se…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with assault with "
+    - choice: force_likely_produce_great
+      options: [ [ "force likely to produce great bodily injury" ], [ "a deadly weapon" ] ]
+    - " with malice aforethought, while serving a life sentence "
+    - { opt: [ "in violation of Penal Code section 4500" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—force with weapon"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant did an act with a deadly weapon that by its nature would directly and probably result in the application of force to a person"
+                end: ";"
+          - note: "Alternative 1B—force without weapon"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant did an act that by its nature would directly and probably result in the application of force to a person, and the force used was likely to produce great bodily injury"
+                end: ";"
+      - { n: "2", text: [ "The defendant did that act willfully" ], end: ";" }
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " aware of facts that would lead a reasonable person to realize that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act by its nature would directly and probably result in the application of force to someone"
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the present ability to apply force "
+          - choice: force_likely_produce_great
+            options: [ [ "likely to produce great bodily injury" ], [ "with a deadly weapon" ] ]
+          - " to a person"
+        end: ";"
+      - { n: "5", text: [ "The defendant acted with malice aforethought" ], end: ";" }
+      - alt: element_6_alternative
+        options:
+          - note: "Alternative 6A—defendant sentenced to life term"
+            elements:
+              - n: "6"
+                text:
+                  - "When "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " acted, the defendant had been sentenced to a maximum term of life in state prison "
+                  - { opt: [ "in California" ], if: in_california }
+                end: "(;/.)"
+          - note: "Alternative 6B—defendant sentenced to life and to determinate term"
+            elements:
+              - n: "6"
+                text:
+                  - "When "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " acted, the defendant had been sentenced to both a specific term of years and a maximum term of life in state prison "
+                  - { opt: [ "in California" ], if: in_california }
+                end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 7 when self-defense or defense of another is an issue raised by the evidence."
+        governs: [ element_7 ]
+      - n: "7"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_7
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "The terms "
+    - { em: "application of force" }
+    - " and "
+    - { em: "apply force" }
+    - " mean to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - "No one needs to actually have been injured by defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed an assault"
+    - { opt: [ ", and if so, what kind of assault it was" ], if: if_so_what_kind }
+    - "."
+  - - opt:
+        - "A "
+        - { em: "deadly weapon" }
+        - " is any object, instrument, or weapon "
+        - { opt: [ "that is inherently deadly or dangerous or one" ], if: that_is_inherently_deadly }
+        - " that is used in such a way that it is capable of causing and likely to cause death or great bodily injury."
+      if: deadly_weapon_is_any
+  - - opt:
+        - "An object is "
+        - { em: "inherently deadly" }
+        - " if it is deadly or dangerous in the ordinary use for which it was designed."
+      if: object_is_inherently_deadly
+  - - opt:
+        - "In deciding whether an object is a deadly weapon, consider all the surrounding circumstances."
+      if: in_deciding_whether_object
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "The term "
+        - choice: force_likely_produce_great
+          options: [ [ { em: "great bodily injury" } ], [ { em: "deadly weapon" } ] ]
+        - " is defined in another instruction."
+      if: term_great_bodily_injury
+  - - "There are two kinds of "
+    - { em: "malice aforethought" }
+    - ", express malice and implied malice. Proof of either is sufficient to establish the state of mind required for this crime."
+  - - "The defendant acted with "
+    - { em: "express malice" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " unlawfully intended to kill the person assaulted."
+  - [ "The defendant acted with ", { em: "implied malice" }, " if:" ]
+  - elements:
+      - n: "1"
+        text: [ { pronoun: defendant, forms: [ "He", "She" ] }, " intentionally committed an act" ]
+        end: "."
+      - n: "2"
+        text: [ "The natural and probable consequences of the act were dangerous to human life" ]
+        end: "."
+      - n: "3"
+        text:
+          - "At the time "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act was dangerous to human life"
+        end: "."
+      - n: "4"
+        text:
+          - { pronoun: defendant, forms: [ "He", "She" ] }
+          - " deliberately acted with conscious disregard for human life"
+        end: "."
+        and: "AND"
+    plain: true
+  - - "Malice aforethought does not require hatred or ill will toward the victim. It is a mental state that must be formed before the act is committed. It does not require deliberation or the passage of any particular period of time."
+  - - opt:
+        - "A person is "
+        - { em: "sentenced to a term in a state prison" }
+        - " if he or she is "
+        - choice: sentenced_confinement_in_committed
+          options:
+            - - "sentenced to confinement in "
+              - field: "text.name_institution_from_pen"
+                hint: "insert name of institution from Pen. Code, § 5003"
+            - - "committed to the Department of Corrections and Rehabilitation"
+              - { opt: [ ", Division of Juvenile Justice," ], if: division_juvenile_justice }
+        - " by an order made according to law"
+        - opt:
+            - ", regardless of both the purpose of the "
+            - { choice: confinement_commitment, options: [ [ confinement ], [ commitment ] ] }
+            - " and the validity of the order directing the "
+            - { choice: confinement_commitment, options: [ [ confinement ], [ commitment ] ] }
+            - ", until a judgment of a competent court setting aside the order becomes final"
+          if: regardless_both_purpose_confinement
+        - ". "
+        - opt:
+            - "A person may be "
+            - { em: "sentenced to a term in a state prison" }
+            - " even if, at the time of the offense, he or she is confined in a local correctional institution pending trial or is temporarily outside the prison walls or boundaries for any permitted purpose, including but not limited to serving on a work detail."
+          if: person_may_be_sentenced
+        - " "
+        - opt:
+            - "However, a prisoner who has been released on parole is "
+            - { em: "not sentenced to a term in a state prison" }
+            - "."
+          if: however_prisoner_who_has
+      if: person_is_sentenced_term

@@ -1,0 +1,79 @@
+# CALCRIM No. 2701. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2701"
+title: "Violation of Court Order: Protective Order or Stay Away (Pen. Code, §§ 166(c)(1), 273.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, April 2008, August 2009, September 2024"
+  body_sha256: "c5127cd7e533b87cbfd69f6765093aa9a03c758392fb3adc6690b121f040636f"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: protective_order_stay_away
+    type: choice
+    options:
+      - { id: o1, label: "protective order" }
+      - { id: o2, label: "stay-away court order" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - { id: issued_under, type: boolean, prompt: "Include “issued under ___”?" }
+  - id: willfully_intentionally
+    type: choice
+    options: [ { id: o1, label: willfully }, { id: o2, label: intentionally } ]
+    prompt: "Choose one"
+  - id: people_must_prove_that
+    type: boolean
+    prompt: "Include “The People must prove that the defendant knew of the court order and…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with violating a court order "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A court issued a written order that the defendant "
+          - { field: "text.description_content_order", hint: "insert description of content of order" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The court order was a "
+          - choice: protective_order_stay_away
+            options:
+              - [ "protective order" ]
+              - [ "stay-away court order" ]
+              - - field: "text.description_other_type_order"
+                  hint: "insert description of other type of order"
+          - " "
+          - opt:
+              - "issued under "
+              - field: "text.code_section_under_which"
+                hint: "insert code section under which order was made or applicable language from Pen. Code, § 166(c)(1)(C), (c)(3)(B), or (c)(3)(C) or § 273.6(c)(2) or (c)(3)"
+            if: issued_under
+        end: ";"
+      - { n: "3", text: [ "The defendant knew of the court order" ], end: ";" }
+      - { n: "4", text: [ "The defendant had the ability to follow the court order" ], end: ";" }
+      - n: "5"
+        text:
+          - "The defendant "
+          - { choice: willfully_intentionally, options: [ [ willfully ], [ intentionally ] ] }
+          - " violated the court order"
+        end: "."
+        and: "AND"
+        note: "For violations of Pen. Code, § 166(c)(3), choose “willfully”; for violations of Pen. Code, § 273.6, choose “intentionally” for the scienter requirement."
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "The People must prove that the defendant knew of the court order and that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had the opportunity to read the order or to otherwise become familiar with what it said. But the People do not have to prove that the defendant actually read the court order."
+      if: people_must_prove_that

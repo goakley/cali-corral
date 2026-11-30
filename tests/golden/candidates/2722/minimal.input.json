@@ -1,0 +1,46 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation": false,
+    "california": false,
+    "serving_sentence_in_california": "o1",
+    "placed": [
+      "o1"
+    ],
+    "human_excrement_human_urine": "o1",
+    "peace_officer_employee_state": "o1",
+    "membranes": false,
+    "division_juvenile_justice": false,
+    "confined_in_committed_department": "o1",
+    "confinement_commitment": "o1",
+    "regardless_both_purpose_confinement": false,
+    "person_may_be_serving": false,
+    "however_prisoner_who_has": false,
+    "person_is_serving_sentence": false,
+    "county_jail_city_jail_2": "o1",
+    "county_jail_city_jail": false,
+    "sworn_member_authorized_by": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s",
+    "appropriate_section_from_pen": "example appropriate section from pen",
+    "describe_statutory_authority": "example describe statutory authority",
+    "description": "example description",
+    "name_institution_from_pen": "example name institution from pen"
+  }
+}

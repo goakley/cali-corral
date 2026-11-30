@@ -1,0 +1,127 @@
+# CALCRIM No. 2801. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2801"
+title: "Willful Failure to File Tax Return (Rev. & Tax. Code, § 19706)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007"
+  body_sha256: "6b2fc7eb8b4ee7f9e0099623bf6ed98d88b37c1696e4a7b9d5e107d1c87bbfb6"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: file_tax_return
+    type: multi
+    options: [ { id: o1, label: "file a tax return with" }, { id: o2, label: "supply information to" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_revenue_taxation
+    type: boolean
+    prompt: "Include “in violation of Revenue and Taxation Code section 19706”?"
+  - id: file_tax_return_2
+    type: multi
+    options: [ { id: o1, label: "file the tax return" }, { id: o2, label: "supply the information" } ]
+    prompt: "Which apply? (one or more)"
+  - id: return_had_not
+    type: multi
+    options:
+      - { id: o1, label: "a return had not been filed" }
+      - { id: o2, label: "information had not been supplied" }
+    prompt: "Which apply? (one or more)"
+  - id: return_was_not
+    type: multi
+    options:
+      - { id: o1, label: "the return was not filed" }
+      - { id: o2, label: "the information was not supplied" }
+    prompt: "Which apply? (one or more)"
+  - id: if_people_prove_beyond
+    type: boolean
+    prompt: "Include “If the People prove beyond a reasonable doubt that the Franchise Tax…”?"
+  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+  - id: unreported_income
+    type: multi
+    options: [ { id: o1, label: "unreported income" }, { id: o2, label: "[additional] tax owed" } ]
+    prompt: "Which apply? (one or more)"
+  - id: failed_report_income
+    type: multi
+    options:
+      - { id: o1, label: "failed to report income" }
+      - { id: o2, label: "owed [additional] taxes" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove the exact amount of (unreported incom…”?"
+  - id: unreported
+    type: multi
+    options: [ { id: o1, label: unreported }, { id: o2, label: underreported } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have_2
+    type: boolean
+    prompt: "Include “The People do not have to prove that the (unreported/[or] underreport…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with intentionally failing to "
+    - any: file_tax_return
+      options: [ [ "file a tax return with" ], [ { sep: or }, " supply information to" ] ]
+    - " the Franchise Tax Board "
+    - opt: [ "in violation of Revenue and Taxation Code section 19706" ]
+      if: in_violation_revenue_taxation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was required to "
+          - any: file_tax_return
+            options: [ [ "file a tax return with" ], [ { sep: or }, " supply information to" ] ]
+          - " the Franchise Tax Board"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant did not "
+          - any: file_tax_return_2
+            options: [ [ "file the tax return" ], [ { sep: or }, " supply the information" ] ]
+          - " by the time required"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant voluntarily chose not to "
+          - any: file_tax_return_2
+            options: [ [ "file the tax return" ], [ { sep: or }, " supply the information" ] ]
+          - ", with the intent to violate a legal duty known to "
+          - { pronoun: defendant, forms: [ him, her ] }
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant made that choice, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to unlawfully evade paying a tax"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "If the People prove beyond a reasonable doubt that the Franchise Tax Board issued a certificate stating that "
+        - any: return_had_not
+          options: [ [ "a return had not been filed" ], [ { sep: or }, " information had not been supplied" ] ]
+        - " as required by law, you may but are not required to conclude that "
+        - any: return_was_not
+          options: [ [ "the return was not filed" ], [ { sep: or }, " the information was not supplied" ] ]
+        - "."
+      if: if_people_prove_beyond
+  - - opt:
+        - "The People do not have to prove the exact amount of "
+        - any: unreported_income
+          options:
+            - [ "unreported income" ]
+            - [ { sep: or }, " ", { opt: [ additional ], if: additional }, " tax owed" ]
+        - ". The People must prove beyond a reasonable doubt that the defendant "
+        - any: failed_report_income
+          options:
+            - [ "failed to report income" ]
+            - [ { sep: or }, " owed ", { opt: [ additional ], if: additional }, " taxes" ]
+      if: people_do_not_have
+  - - opt:
+        - "The People do not have to prove that the "
+        - { any: unreported, options: [ [ unreported ], [ { sep: or }, " underreported" ] ] }
+        - " income came from illegal activity."
+      if: people_do_not_have_2

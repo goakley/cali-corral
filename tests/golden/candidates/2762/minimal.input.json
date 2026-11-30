@@ -1,0 +1,43 @@
+{
+  "answers": {
+    "in_count": false,
+    "escape": [
+      "o1"
+    ],
+    "remand_arrest": "o1",
+    "in_violation_penal_code": false,
+    "magistrate_judge": "o1",
+    "other": false,
+    "police_agency_peace_officer": "o1",
+    "sheriff": [
+      "o1"
+    ],
+    "element_1_alternative": "o1",
+    "escaped": [
+      "o1"
+    ],
+    "sheriff_2": [
+      "o1"
+    ],
+    "sworn_member_authorized_by": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_section_from_pen": "example appropriate section from pen",
+    "describe_statutory_authority": "example describe statutory authority"
+  }
+}

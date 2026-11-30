@@ -1,0 +1,75 @@
+# CALCRIM No. 2828. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2828"
+title: "Failure to Withhold Tax (Rev. & Tax. Code, §§ 19708, 19709)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "8043fdbd073fc89a8cc45a52c48cbc3c533fc1e149f0eb03272a8a11d72bc8aa"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: withhold_collect_truthfully_account
+    type: choice
+    options: [ { id: o1, label: withhold }, { id: o2, label: "collect, or truthfully account for," } ]
+    prompt: "Choose one"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: tax
+    type: multi
+    options: [ { id: o1, label: tax }, { id: o2, label: "amount required to be withheld" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove the exact amount owed. The People mus…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with intentionally failing to "
+    - choice: withhold_collect_truthfully_account
+      options: [ [ withhold ], [ "collect, or truthfully account for," ] ]
+    - " and pay "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - { any: tax, options: [ [ tax ], [ { sep: or }, " amount required to be withheld" ] ] }
+    - " to the Franchise Tax Board "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "Under state tax laws, the defendant was required to "
+          - choice: withhold_collect_truthfully_account
+            options: [ [ withhold ], [ "collect, or truthfully account for," ] ]
+          - " and pay "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - { any: tax, options: [ [ tax ], [ { sep: or }, " amount required to be withheld" ] ] }
+          - " to the Franchise Tax Board"
+        end: ";"
+      - { n: "2", text: [ "The defendant did not do so" ], end: ";" }
+      - n: "3"
+        text:
+          - "The defendant voluntarily chose not to do so, with intent to violate a legal duty known to "
+          - { pronoun: defendant, forms: [ him, her ] }
+        end: "."
+        and: "AND"
+  - - opt:
+        - "The People do not have to prove the exact amount owed. The People must prove beyond a reasonable doubt that the amount the defendant failed to "
+        - choice: withhold_collect_truthfully_account
+          options: [ [ withhold ], [ "collect, or truthfully account for," ] ]
+        - " and pay to the Franchise Tax Board was substantial."
+      if: people_do_not_have

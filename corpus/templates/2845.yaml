@@ -1,0 +1,52 @@
+# CALCRIM No. 2845. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2845"
+title: "Determining Income: Specific Items Method"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "677b195ac683316b44038ddd2e116b20428ad2eb4e88ec77d4691029db0a399c"
+review: "machine-checked"
+questions:
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: if_on_other_hand
+    type: boolean
+    prompt: "Include “If, on the other hand, you conclude that the defendant did have unrep…”?"
+  - { id: crimes_plural, type: boolean, prompt: "Include the “s” in “crimes[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "In this case, the People are "
+    - { opt: [ also ], if: also }
+    - " using the "
+    - { em: "specific items method" }
+    - " to try to prove that the defendant had unreported taxable income. I will now explain the specific items method."
+  - - "In order to prove that the defendant received unreported taxable income under the specific items method, the People must prove that:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant received income during "
+          - { field: "text.year_alleged", hint: "insert year alleged" }
+        end: ";"
+      - { n: "2", text: [ "The income the defendant received was taxable" ], end: ";" }
+      - n: "3"
+        text:
+          - "The income the defendant received was substantially greater than the income "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " reported on "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " tax return for "
+          - { field: "text.year_alleged", hint: "insert year alleged" }
+        end: "."
+        and: "AND"
+  - - "If you have a reasonable doubt about whether the People have proved 1, 2, or 3, you must find that the People have not proved under the specific items method that the defendant had unreported taxable income."
+  - - opt:
+        - "If, on the other hand, you conclude that the defendant did have unreported taxable income, you must still decide whether the People have proved all elements of the crimes"
+        - { opt: [ s ], if: crimes_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+          if: in_count_s
+        - "."
+      if: if_on_other_hand

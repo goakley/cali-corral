@@ -1,0 +1,157 @@
+# CALCRIM No. 2861. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2861"
+title: "Defense: Reliance on Professional Advice"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "6704e54ae60676dad848317e641ff11ac7c2bed57e3885ed7eb93ff8efb3fb33"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Alternative 2B's number is printed in parentheses, “(2B).”, unlike “2A.”. Kept as printed."
+    evidence: "calcrim-2026, PDF p. 2079, line 22 (“[(2B). When the defendant chose not to file a tax return based on”)"
+    status: confirmed
+questions:
+  - { id: other, type: boolean, prompt: "Include “or other”?" }
+  - id: tax_return
+    type: multi
+    options:
+      - { id: o1, label: "tax return" }
+      - { id: o2, label: statement }
+      - { id: o3, label: "[or other] document[s] filed with the Franchise Tax Board" }
+    prompt: "Which apply? (one or more)"
+  - id: in_preparing_his
+    type: multi
+    options:
+      - id: o1
+        label: "in preparing (his/her) (tax return[,]/[or] statement[,]/[or other] document[s]…"
+      - { id: o2, label: "failing to file a tax return" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: accountant_attorney
+    type: choice
+    options:
+      - { id: o1, label: accountant }
+      - { id: o2, label: attorney }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: tax_return_2
+    type: multi
+    options:
+      - { id: o1, label: "tax return" }
+      - { id: o2, label: statement }
+      - { id: o3, label: "[or other] document" }
+    prompt: "Which apply? (one or more)"
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—defendant charged with filing false or inaccurate document" }
+      - { id: o2, label: "2B—defendant charged with failing to file" }
+    prompt: "Which alternative for element 2?"
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: lesser_offense_s
+    type: boolean
+    prompt: "Include “or the lesser offense[s] of ___”?"
+  - { id: document_plural, type: boolean, prompt: "Include the “s” in “document[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+body:
+  - - "The defendant did not voluntarily and intentionally violate a legal duty known to "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " if, "
+    - any: in_preparing_his
+      options:
+        - - "in preparing "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " "
+          - any: tax_return
+            options:
+              - [ "tax return", { sep: "," } ]
+              - [ { sep: or }, " statement", { sep: "," } ]
+              - - { opt: [ "or other" ], if: other }
+                - " document"
+                - { opt: [ s ], if: document_plural }
+                - " filed with the Franchise Tax Board"
+        - [ { sep: or }, " failing to file a tax return" ]
+    - ", "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " relied in good faith on the advice of "
+    - field: "person_allegedly_relied.name"
+      hint: "insert name of person allegedly relied on"
+    - ", who represented "
+    - { pronoun: person_allegedly_relied, forms: [ himself, herself ] }
+    - " to be "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - choice: accountant_attorney
+      options:
+        - [ accountant ]
+        - [ attorney ]
+        - [ { field: "text.other_professional", hint: "insert other professional" } ]
+    - " qualified to provide such advice."
+  - [ "The defendant did not rely on the advice in good faith if:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant did not give "
+          - field: "person_allegedly_relied.name"
+            hint: "insert name of person allegedly relied on"
+          - " all the information about the defendant’s income and expenses for the year"
+        end: "(;/.)"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—defendant charged with filing false or inaccurate document"
+            elements:
+              - n: "2A"
+                text:
+                  - "When the defendant submitted the "
+                  - any: tax_return_2
+                    options:
+                      - [ "tax return", { sep: "," } ]
+                      - [ { sep: or }, " statement", { sep: "," } ]
+                      - [ { opt: [ "or other" ], if: other }, " document" ]
+                  - " to the Franchise Tax Board, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " knew or had reason to believe that the information contained in the document was incorrect or false"
+                end: "."
+          - note: "Alternative 2B—defendant charged with failing to file"
+            elements:
+              - n: "(2B)"
+                text:
+                  - { erratum: e1 }
+                  - "When the defendant chose not to file a tax return based on "
+                  - field: "person_allegedly_relied.name"
+                    hint: "insert name of person allegedly relied on"
+                    possessive: "’s"
+                  - " advice, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " knew or had reason to believe that the advice was incorrect or false"
+                end: "."
+        or: "[OR]"
+        and: "AND"
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not rely in good faith on the advice of "
+    - field: "person_allegedly_relied.name"
+      hint: "insert name of person allegedly relied on"
+    - ". If the People have not met this burden, you must find the defendant not guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged "
+    - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f6" } ]
+      if: in_count_s
+    - " "
+    - opt:
+        - "or the lesser offense"
+        - { opt: [ s ], if: offense_plural }
+        - " of "
+        - field: "text.description_lesser_offense_s"
+          hint: "insert description of lesser offense[s]"
+      if: lesser_offense_s
+    - "."
+people: { person_allegedly_relied: { label: "Person allegedly relied on", uses: [ name ] } }

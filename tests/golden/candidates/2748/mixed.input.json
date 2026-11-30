@@ -1,0 +1,67 @@
+{
+  "answers": {
+    "in_count": true,
+    "controlled_substance_object_intended": "o2",
+    "in_violation_penal_code": true,
+    "unlawfully": false,
+    "on_grounds_penal_institution": true,
+    "substance_object": "o2",
+    "substance_nature_character_as": "o1",
+    "element_4_alternative": "o2",
+    "element_4a": true,
+    "element_1": false,
+    "element_2": true,
+    "in_order_prove_that": false,
+    "county": [
+      "o1"
+    ],
+    "sheriff": [
+      "o2",
+      "o4"
+    ],
+    "state_prison": [
+      "o1",
+      "o3",
+      "o5",
+      "o7"
+    ],
+    "debris": false,
+    "usable_amount_is_quantity": true,
+    "people_do_not_need": false,
+    "object_is_intended_be": true,
+    "two_more_people_may": false,
+    "control_over_it": [
+      "o1"
+    ],
+    "person_does_not_have": false,
+    "agreeing_buy_controlled_substance": true,
+    "people_allege_that_defendant": false,
+    "defendant_is_not_guilty": true,
+    "substance_item": "o2",
+    "department_corrections_prison_jail": "o6",
+    "other": false,
+    "prison_jail_institution_camp": "o5",
+    "warden": [
+      "o2",
+      "o4"
+    ],
+    "rules_department_corrections": [
+      "o1"
+    ],
+    "defendant_is_not_guilty_2": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_each_controlled_substance": "example description each controlled substance",
+    "name_analog_drug": "example name analog drug",
+    "type_controlled_substance": "example type controlled substance"
+  }
+}

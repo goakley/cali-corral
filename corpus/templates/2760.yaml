@@ -1,0 +1,320 @@
+# CALCRIM No. 2760. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2760"
+title: "Escape (Pen. Code, § 4532(a)(1) & (b)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2013"
+  body_sha256: "3d07ea241172813f09569ea7fdfd9ee3c71632bf3ce32a3c0a580c278a327843"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: escape
+    type: multi
+    options: [ { id: o1, label: escape }, { id: o2, label: "attempting to escape" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 4532”?"
+  - id: arrested_booked_for
+    type: multi
+    options:
+      - { id: o1, label: "arrested and booked for" }
+      - { id: o2, label: "charged with" }
+      - { id: o3, label: "convicted of" }
+    prompt: "Which apply? (one or more)"
+  - id: misdemeanor_felony
+    type: choice
+    options: [ { id: o1, label: misdemeanor }, { id: o2, label: felony } ]
+    prompt: "Choose one"
+  - id: arrested_booked_for_charged
+    type: choice
+    options:
+      - id: o1
+        label: "(arrested and booked for[,]/[or] charged with[,]/[or] convicted of) a (misdemea…"
+      - { id: o2, label: "committed by order of the juvenile court to an adult facility" }
+    prompt: "Choose one"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: county_jail_city_jail
+    type: choice
+    options:
+      - { id: o1, label: "county jail" }
+      - { id: o2, label: "city jail" }
+      - { id: o3, label: prison }
+      - { id: o4, label: "industrial farm" }
+      - { id: o5, label: "industrial road camp" }
+    prompt: "Choose one"
+  - { id: other, type: boolean, prompt: "Include “or other”?" }
+  - id: county_road_other_county
+    type: choice
+    options: [ { id: o1, label: "a county road" }, { id: o2, label: "[or other] county work" } ]
+    prompt: "Choose one"
+  - id: officer
+    type: multi
+    options: [ { id: o1, label: "an officer" }, { id: o2, label: "a person" } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—confined in penal institution" }
+      - { id: o2, label: "2B—engaged in county work" }
+      - { id: o3, label: "2C—lawful custody" }
+      - { id: o4, label: "2D—work furlough" }
+      - { id: o5, label: "2E—temporary release" }
+      - { id: o6, label: "2F—home detention" }
+      - { id: o7, label: "2G—confined under Pen. Code, § 4011.9" }
+    prompt: "Which alternative for element 2?"
+  - id: escaped
+    type: multi
+    options: [ { id: o1, label: escaped }, { id: o2, label: "attempted to escape" } ]
+    prompt: "Which apply? (one or more)"
+  - id: jail_prison_farm_camp
+    type: choice
+    options:
+      - { id: o1, label: jail }
+      - { id: o2, label: prison }
+      - { id: o3, label: farm }
+      - { id: o4, label: camp }
+    prompt: "Choose one"
+  - id: officer_2
+    type: multi
+    options: [ { id: o1, label: officer }, { id: o2, label: "person in charge of (him/her)" } ]
+    prompt: "Which apply? (one or more)"
+  - id: officer_3
+    type: multi
+    options: [ { id: o1, label: officer }, { id: o2, label: person } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—confined in penal institution" }
+      - { id: o2, label: "3B—engaged in county work" }
+      - { id: o3, label: "3C—lawful custody" }
+      - { id: o4, label: "3D—work furlough" }
+      - { id: o5, label: "3E—temporary release" }
+      - { id: o6, label: "3F—home detention" }
+      - { id: o7, label: "3G—confined under Pen. Code, § 4011.9" }
+    prompt: "Which alternative for element 3?"
+  - id: person_has_been_booked
+    type: boolean
+    prompt: "Include “A person has been booked for a (misdemeanor/felony) if he or she has…”?"
+  - id: person_has_been_charged
+    type: boolean
+    prompt: "Include “A person has been charged with a (misdemeanor/felony) if a formal com…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary for the prisoner to have left the outer limits of…”?"
+  - id: prisoner_also_escapes_if
+    type: boolean
+    prompt: "Include “A prisoner also escapes if he or she willfully fails to return to his…”?"
+  - id: prisoner_is_in_lawful
+    type: boolean
+    prompt: "Include “A prisoner is in the lawful custody of (an officer/[or] a person) if…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: escape, options: [ [ escape ], [ { sep: or }, " attempting to escape" ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 4532" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was a prisoner who had been "
+          - choice: arrested_booked_for_charged
+            options:
+              - - any: arrested_booked_for
+                  options:
+                    - [ "arrested and booked for", { sep: "," } ]
+                    - [ { sep: or }, " charged with", { sep: "," } ]
+                    - [ { sep: or }, " convicted of" ]
+                - " a "
+                - { choice: misdemeanor_felony, options: [ [ misdemeanor ], [ felony ] ] }
+              - [ "committed by order of the juvenile court to an adult facility" ]
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—confined in penal institution"
+            elements:
+              - n: "2"
+                text:
+                  - "The defendant was confined in "
+                  - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+                  - " "
+                  - choice: county_jail_city_jail
+                    options: [ [ "county jail" ], [ "city jail" ], [ prison ], [ "industrial farm" ], [ "industrial road camp" ] ]
+                end: ";"
+          - note: "Alternative 2B—engaged in county work"
+            elements:
+              - n: "2"
+                text:
+                  - "The defendant was working on "
+                  - choice: county_road_other_county
+                    options: [ [ "a county road" ], [ { opt: [ "or other" ], if: other }, " county work" ] ]
+                  - " as an inmate"
+                end: ";"
+          - note: "Alternative 2C—lawful custody"
+            elements:
+              - n: "2"
+                text:
+                  - "The defendant was in the lawful custody of "
+                  - { any: officer, options: [ [ "an officer" ], [ { sep: or }, " a person" ] ] }
+                end: ";"
+          - note: "Alternative 2D—work furlough"
+            elements:
+              - n: "2"
+                text:
+                  - "The defendant was confined in "
+                  - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+                  - " "
+                  - choice: county_jail_city_jail
+                    options: [ [ "county jail" ], [ "city jail" ], [ prison ], [ "industrial farm" ], [ "industrial road camp" ] ]
+                  - " but was authorized to be away from the place of confinement in connection with a work furlough program"
+                end: ";"
+          - note: "Alternative 2E—temporary release"
+            elements:
+              - n: "2"
+                text:
+                  - "The defendant was confined in "
+                  - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+                  - " "
+                  - choice: county_jail_city_jail
+                    options: [ [ "county jail" ], [ "city jail" ], [ prison ], [ "industrial farm" ], [ "industrial road camp" ] ]
+                  - " but was away from the place of confinement in connection with an authorized temporary release"
+                end: ";"
+          - note: "Alternative 2F—home detention"
+            elements:
+              - { n: "2", text: [ "The defendant was a participant in a home detention program" ], end: ";" }
+          - note: "Alternative 2G—confined under Pen. Code, § 4011.9"
+            elements:
+              - n: "2"
+                text:
+                  - "The defendant was confined as an inmate in a hospital for treatment even though no guard was present to detain the defendant"
+                end: ";"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—confined in penal institution"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+                  - " from the "
+                  - choice: jail_prison_farm_camp
+                    options: [ [ jail ], [ prison ], [ farm ], [ camp ] ]
+                    link: { q: county_jail_city_jail, map: [ o1, o3, o4, o5 ] }
+                end: "."
+          - note: "Alternative 3B—engaged in county work"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+                  - " from the custody of the "
+                  - any: officer_2
+                    options:
+                      - [ officer ]
+                      - [ { sep: or }, " person in charge of ", { pronoun: defendant, forms: [ him, her ] } ]
+                  - " while engaged in work at, or going to or returning from, the county work site"
+                end: "."
+          - note: "Alternative 3C—lawful custody"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+                  - " from the custody of the "
+                  - { any: officer_3, options: [ [ officer ], [ { sep: or }, " person" ] ] }
+                  - " who had lawful custody of the defendant"
+                end: "."
+          - note: "Alternative 3D—work furlough"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+                  - " from the "
+                  - choice: jail_prison_farm_camp
+                    options: [ [ jail ], [ prison ], [ farm ], [ camp ] ]
+                    link: { q: county_jail_city_jail, map: [ o1, o3, o4, o5 ] }
+                  - " by failing to return to the place of confinement"
+                end: "."
+          - note: "Alternative 3E—temporary release"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+                  - " from the "
+                  - choice: jail_prison_farm_camp
+                    options: [ [ jail ], [ prison ], [ farm ], [ camp ] ]
+                    link: { q: county_jail_city_jail, map: [ o1, o3, o4, o5 ] }
+                  - " by failing to return to the place of confinement"
+                end: "."
+          - note: "Alternative 3F—home detention"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+                  - " from the place of confinement in the home detention program"
+                end: "."
+          - note: "Alternative 3G—confined under Pen. Code, § 4011.9"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - { any: escaped, options: [ [ escaped ], [ { sep: or }, " attempted to escape" ] ] }
+                  - " from the place of hospital confinement"
+                end: "."
+        and: "AND"
+  - - opt:
+        - "A person has been "
+        - { em: booked }
+        - " for a "
+        - { choice: misdemeanor_felony, options: [ [ misdemeanor ], [ felony ] ] }
+        - " if he or she has been taken to a law enforcement office where an officer or employee has recorded the arrest and taken the person’s fingerprints and photograph."
+      if: person_has_been_booked
+  - - opt:
+        - "A person has been "
+        - { em: charged }
+        - " with a "
+        - { choice: misdemeanor_felony, options: [ [ misdemeanor ], [ felony ] ] }
+        - " if a formal complaint, information, or indictment has been filed in court alleging that the person committed a crime."
+      if: person_has_been_charged
+  - - { em: "Escape" }
+    - " means the unlawful departure of a prisoner from the physical limits of his or her custody. "
+    - opt:
+        - "It is not necessary for the prisoner to have left the outer limits of the institution’s property. However, the prisoner must breach a wall or fence marking the security perimeter of the correctional facility. It is not sufficient for the prisoner to be merely outside the particular area within the facility where he or she is permitted to be."
+      if: it_is_not_necessary
+  - - opt:
+        - "A prisoner also "
+        - { em: escapes }
+        - " if he or she willfully fails to return to his or her place of confinement within the period that he or she was authorized to be away from that place of confinement. Someone commits an act "
+        - { em: willfully }
+        - " when he or she does it willingly or on purpose."
+      if: prisoner_also_escapes_if
+  - - opt:
+        - "A prisoner is in the "
+        - { em: "lawful custody" }
+        - " of "
+        - { any: officer, options: [ [ "an officer" ], [ { sep: or }, " a person" ] ] }
+        - " if the "
+        - { any: officer_3, options: [ [ officer ], [ { sep: or }, " person" ] ] }
+        - ", acting under legal authority, physically restrains or confines the prisoner so that the prisoner is significantly deprived of his or her freedom of movement or the prisoner reasonably believes that he or she is significantly deprived of his or her freedom of movement."
+      if: prisoner_is_in_lawful

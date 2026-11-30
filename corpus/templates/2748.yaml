@@ -1,0 +1,366 @@
+# CALCRIM No. 2748. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2748"
+title: "Possession of Controlled Substance or Paraphernalia in Penal Institution (Pen. Code, § 4573.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2010, February 2014, September 2017, September 2018"
+  body_sha256: "b1d33c8bda657fb3c2b2aded032feae2193e8403d3ddc07f0d99c7958973e0fa"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The definition of penal institution opens “(state prison[,]/…” but never closes it: the list ends “…probation officer).”, closing only the inner list. Read as closing before the final period."
+    evidence: "calcrim-2026, PDF p. 2004, line 11 (“[or] probation officer).”)"
+    status: confirmed
+  - id: e2
+    kind: structure
+    note: "Defense B opens “by (the rules of the …/[or] the specific authorization of the …” but never closes it: “…(prison/jail/institution/camp/farm/place)).” closes only the inner lists. Read as closing before the period."
+    evidence: "calcrim-2026, PDF p. 2005, line 7 (“[other] person in charge of the (prison/jail/institution/camp/farm/place)).”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: controlled_substance_object_intended
+    type: choice
+    options:
+      - { id: o1, label: "___, a controlled substance" }
+      - id: o2
+        label: "an object intended for use to inject or consume controlled substances"
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 4573.6”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: on_grounds_penal_institution
+    type: boolean
+    prompt: "Include “or on the grounds of a penal institution”?"
+  - id: substance_object
+    type: choice
+    options: [ { id: o1, label: "substance’s" }, { id: o2, label: "object’s" } ]
+    prompt: "Choose one"
+  - id: substance_nature_character_as
+    type: choice
+    options:
+      - { id: o1, label: "of the substance’s nature or character as a controlled substance" }
+      - id: o2
+        label: "that the object was intended to be used for injecting or consuming controlled s…"
+    prompt: "Choose one"
+  - id: element_4_alternative
+    type: choice
+    options: [ { id: o1, label: "4A" }, { id: o2, label: "4B" } ]
+    prompt: "Which alternative for element 4?"
+  - id: element_4a
+    type: boolean
+    prompt: "Include elements 4 and 5 (“The controlled substance was …”)?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Has a chemical structure substantially similar to…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element (2/1) (“Has, is represented as having, or is intended to…”)?"
+  - id: in_order_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “In order to prove that the defendant is guilty of this crim…”?"
+  - id: county
+    type: multi
+    options: [ { id: o1, label: county }, { id: o2, label: city } ]
+    prompt: "Which apply? (one or more)"
+  - id: sheriff
+    type: multi
+    options:
+      - { id: o1, label: sheriff }
+      - { id: o2, label: "chief of police" }
+      - { id: o3, label: "peace officer" }
+      - { id: o4, label: "probation officer" }
+    prompt: "Which apply? (one or more)"
+  - id: state_prison
+    type: multi
+    options:
+      - { id: o1, label: "state prison" }
+      - { id: o2, label: "prison camp or farm" }
+      - { id: o3, label: "(county/[or] city) jail" }
+      - { id: o4, label: "county road camp" }
+      - { id: o5, label: "county farm" }
+      - id: o6
+        label: "place where prisoners of the state prison are located under the custody of pris…"
+      - id: o7
+        label: "place where prisoners or inmates are being held under the custody of a (sheriff…"
+    prompt: "Which apply? (one or more)"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: usable_amount_is_quantity
+    type: boolean
+    prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: object_is_intended_be
+    type: boolean
+    prompt: "Include “An object is intended to be used for injecting or consuming controlle…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: agreeing_buy_controlled_substance
+    type: boolean
+    prompt: "Include “Agreeing to buy a controlled substance does not, by itself, mean that…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following items: _…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of unlawfully possessing ___ if (he/she)…”?"
+  - id: substance_item
+    type: choice
+    options: [ { id: o1, label: substance }, { id: o2, label: item } ]
+    prompt: "Choose one"
+  - id: department_corrections_prison_jail
+    type: choice
+    options:
+      - { id: o1, label: "Department of Corrections" }
+      - { id: o2, label: prison }
+      - { id: o3, label: jail }
+      - { id: o4, label: institution }
+      - { id: o5, label: camp }
+      - { id: o6, label: farm }
+      - { id: o7, label: place }
+    prompt: "Choose one"
+  - { id: other, type: boolean, prompt: "Include “other”?" }
+  - id: prison_jail_institution_camp
+    type: choice
+    options:
+      - { id: o1, label: prison }
+      - { id: o2, label: jail }
+      - { id: o3, label: institution }
+      - { id: o4, label: camp }
+      - { id: o5, label: farm }
+      - { id: o6, label: place }
+    prompt: "Choose one"
+  - id: warden
+    type: multi
+    options:
+      - { id: o1, label: warden }
+      - { id: o2, label: superintendent }
+      - { id: o3, label: jailer }
+      - id: o4
+        label: "[other] person in charge of the (prison/jail/institution/camp/farm/place)"
+    prompt: "Which apply? (one or more)"
+  - id: rules_department_corrections
+    type: multi
+    options:
+      - id: o1
+        label: "the rules of the (Department of Corrections/prison/jail/institution/camp/farm/p…"
+      - id: o2
+        label: "the specific authorization of the (warden[,]/[or] superintendent[,]/[or] jailer…"
+    prompt: "Which apply? (one or more)"
+  - id: defendant_is_not_guilty_2
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this offense if (he/she) was authorize…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing "
+    - choice: controlled_substance_object_intended
+      options:
+        - - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+          - ", a controlled substance"
+        - [ "an object intended for use to inject or consume controlled substances" ]
+    - ", in a penal institution "
+    - { opt: [ "in violation of Penal Code section 4573.6" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " possessed "
+          - choice: controlled_substance_object_intended
+            options:
+              - [ "a controlled substance" ]
+              - [ "an object intended for use to inject or consume controlled substances" ]
+          - " in a penal institution "
+          - { opt: [ "or on the grounds of a penal institution" ], if: on_grounds_penal_institution }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew of the "
+          - { choice: substance_object, options: [ [ "substance’s" ], [ "object’s" ] ] }
+          - " presence"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew "
+          - choice: substance_nature_character_as
+            options:
+              - [ "of the substance’s nature or character as a controlled substance" ]
+              - - "that the object was intended to be used for injecting or consuming controlled substances"
+        end: "(;/.)"
+        and: "[AND]"
+  - note: "Give elements 4 and 5 if defendant is charged with possession of a controlled substance, not possession of paraphernalia."
+  - note: "If the controlled substance is not listed in the schedules set forth in sections 11054 through 11058 of the Health and Safety Code, give paragraph 4B and the definition of analog substance below instead of paragraph 4A."
+  - opt:
+      - continues: true
+        elements:
+          - alt: element_4_alternative
+            bare: true
+            options:
+              - elements:
+                  - n: "4A"
+                    text:
+                      - "The controlled substance was "
+                      - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                    end: ";"
+              - elements:
+                  - n: "4B"
+                    text:
+                      - "The controlled substance was an analog of "
+                      - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                    end: ";"
+          - { n: "5", text: [ "The controlled substance was a usable amount" ], end: ".", and: "AND" }
+    if: element_4a
+  - opt:
+      - - "In order to prove that the defendant is guilty of this crime, the People must prove that "
+        - { field: "text.name_analog_drug", hint: "insert name of analog drug" }
+        - " is an analog of "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - ". An analog of a controlled substance:"
+      - elements:
+          - n: "1"
+            text:
+              - "Has a chemical structure substantially similar to the structure of a controlled substance"
+            end: "(./;)"
+            if: element_1
+          - n: "(2/1)"
+            text:
+              - "Has, is represented as having, or is intended to have a stimulant, depressant, or hallucinogenic effect on the central nervous system substantially similar to or greater than the effect of a controlled substance"
+            end: "."
+            and: "[OR]"
+            if: element_2
+            andOutside: true
+    if: in_order_prove_that
+  - - "A "
+    - { em: "penal institution" }
+    - " is a "
+    - any: state_prison
+      unclosed: e1
+      options:
+        - [ "state prison", { sep: "," } ]
+        - [ { sep: or }, " prison camp or farm", { sep: "," } ]
+        - - { sep: or }
+          - " "
+          - { any: county, options: [ [ county ], [ { sep: or }, " city" ] ] }
+          - " jail"
+          - { sep: "," }
+        - [ { sep: or }, " county road camp", { sep: "," } ]
+        - [ { sep: or }, " county farm", { sep: "," } ]
+        - - { sep: or }
+          - " place where prisoners of the state prison are located under the custody of prison officials, officers, or employees"
+        - - { sep: or }
+          - " place where prisoners or inmates are being held under the custody of a "
+          - any: sheriff
+            options:
+              - [ sheriff, { sep: "," } ]
+              - [ { sep: or }, " chief of police", { sep: "," } ]
+              - [ { sep: or }, " peace officer", { sep: "," } ]
+              - [ { sep: or }, " probation officer" ]
+    - "."
+  - - opt:
+        - "A "
+        - { em: "usable amount" }
+        - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+        - { opt: [ "or debris" ], if: debris }
+        - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+      if: usable_amount_is_quantity
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_do_not_need
+  - - opt:
+        - "An object is "
+        - { em: "intended to be used" }
+        - " for injecting or consuming controlled substances if the defendant "
+        - "("
+        - "1"
+        - ")"
+        - " actually intended it to be so used, or "
+        - "("
+        - "2"
+        - ")"
+        - " should have known, based on the item’s objective features, that it was intended for such use."
+      if: object_is_intended_be
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Agreeing to buy a controlled substance does not, by itself, mean that a person has control over that substance."
+      if: agreeing_buy_controlled_substance
+  - - opt:
+        - "The People allege that the defendant possessed the following items: "
+        - field: "text.description_each_controlled_substance"
+          hint: "insert description of each controlled substance or all paraphernalia when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant possessed at least one of these items and you all agree on which item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant
+  - { note: "A. Defense: Prescription" }
+  - - opt:
+        - "The defendant is not guilty of unlawfully possessing "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had a valid prescription for that substance written by a physician, dentist, podiatrist, or veterinarian licensed to practice in California. The People have the burden of proving beyond a reasonable doubt that the defendant did not have a valid prescription. If the People have not met this burden, you must find the defendant not guilty of possessing a controlled substance."
+      if: defendant_is_not_guilty
+  - { note: "B. Defense: Conduct Authorized" }
+  - - opt:
+        - "The defendant is not guilty of this offense if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " authorized to possess the "
+        - { choice: substance_item, options: [ [ substance ], [ item ] ] }
+        - " by "
+        - any: rules_department_corrections
+          unclosed: e2
+          options:
+            - - "the rules of the "
+              - choice: department_corrections_prison_jail
+                options:
+                  - [ "Department of Corrections" ]
+                  - [ prison ]
+                  - [ jail ]
+                  - [ institution ]
+                  - [ camp ]
+                  - [ farm ]
+                  - [ place ]
+            - - { sep: or }
+              - " the specific authorization of the "
+              - any: warden
+                options:
+                  - [ warden, { sep: "," } ]
+                  - [ { sep: or }, " superintendent", { sep: "," } ]
+                  - [ { sep: or }, " jailer", { sep: "," } ]
+                  - - { sep: or }
+                    - " "
+                    - { opt: [ other ], if: other }
+                    - " person in charge of the "
+                    - choice: prison_jail_institution_camp
+                      options: [ [ prison ], [ jail ], [ institution ], [ camp ], [ farm ], [ place ] ]
+                      link: { q: department_corrections_prison_jail, map: [ o2, o3, o4, o5, o6, o7 ] }
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant was not authorized to possess the "
+        - { choice: substance_item, options: [ [ substance ], [ item ] ] }
+        - ". If the People have not met this burden, you must find the defendant not guilty of this offense."
+      if: defendant_is_not_guilty_2
