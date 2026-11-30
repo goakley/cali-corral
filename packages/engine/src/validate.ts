@@ -355,7 +355,9 @@ export function semanticIssues(t: Template): ValidationIssue[] {
                 `"${it.alt}" has ${q.options.length} options but the group has ${it.options.length}`,
               );
             }
-            if (q?.type === "multi" && it.or === undefined)
+            // Unbracketed alternatives may be given together with nothing
+            // between them when a note allows it (2917: "give both 1A and 1B").
+            if (q?.type === "multi" && it.or === undefined && !it.bare)
               add(ep, `a multi-choice group needs an "or" conjunction`);
             if (it.if !== undefined) checkCondition(it.if, `${ep}/if`);
             if (it.when !== undefined) checkCondition(it.when, `${ep}/when`);

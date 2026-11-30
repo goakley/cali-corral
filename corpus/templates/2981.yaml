@@ -1,0 +1,197 @@
+# CALCRIM No. 2981. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2981"
+title: "Failure to Provide (Pen. Code, § 270)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "78af074886dbe5dccdbf68285d070bcabe32f8c789cc674f1315f5e574b412f3"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: child_children
+    type: choice
+    options: [ { id: o1, label: child }, { id: o2, label: children } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 270”?"
+  - id: was_were
+    type: choice
+    options: [ { id: o1, label: was }, { id: o2, label: were } ]
+    prompt: "Choose one"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: other_remedial_care
+    type: boolean
+    prompt: "Include “, or other remedial care”?"
+  - id: other_remedial_care_includes
+    type: boolean
+    prompt: "Include “Other remedial care includes spiritual treatment through prayer alone…”?"
+  - id: it_is_not_lawful
+    type: boolean
+    prompt: "Include “It is not a lawful excuse if the parent is unable to provide necessit…”?"
+  - id: parent_must_do_all
+    type: boolean
+    prompt: "Include “A parent must do all that is reasonable in order to provide necessiti…”?"
+  - id: when_you_decide_whether
+    type: boolean
+    prompt: "Include “When you decide whether the defendant was able to provide necessities…”?"
+  - id: parent_must_provide_necessities
+    type: boolean
+    prompt: "Include “A parent must provide necessities for a minor child even if he or she…”?"
+  - id: it_is_not_lawful_2
+    type: boolean
+    prompt: "Include “It is not a lawful excuse that the other parent has legal custody of…”?"
+  - id: if_people_prove_beyond
+    type: boolean
+    prompt: "Give the paragraph beginning “If the People prove beyond a reasonable doubt that the defe…”?"
+  - id: husband_woman_who_bears
+    type: boolean
+    prompt: "Include “The husband of a woman who bears a child as a result of artificial in…”?"
+  - id: if_people_prove_beyond_2
+    type: boolean
+    prompt: "Give the paragraph beginning “If the People prove beyond a reasonable doubt that:”?"
+  - id: people_have_burden_proving
+    type: boolean
+    prompt: "Include “The People have the burden of proving beyond a reasonable doubt that…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: unborn_child_is_considered
+    type: boolean
+    prompt: "Include “An unborn child is considered a minor for whom a parent must provide…”?"
+  - { id: minor_plural, type: boolean, prompt: "Include the “s” in “minor[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to provide for "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " "
+    - { choice: child_children, options: [ [ child ], [ children ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 270" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was the parent of "
+          - { field: "text.name_s_child_children", hint: "insert name[s] of child or children" }
+        end: ";"
+      - n: "2"
+        text:
+          - { field: "text.name_s_child_children", hint: "insert name[s] of child or children" }
+          - " "
+          - { choice: was_were, options: [ [ was ], [ were ] ] }
+          - " "
+          - { opt: [ a ], if: a }
+          - " minor"
+          - { opt: [ s ], if: minor_plural }
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant failed to provide necessities for "
+          - { field: "text.name_s_child_children", hint: "insert name[s] of child or children" }
+        end: ";"
+      - n: "4"
+        text: [ "The failure to provide was willful and without lawful excuse" ]
+        end: "."
+        and: "AND"
+  - [ "A ", { em: minor }, " is a person under 18 years old." ]
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - { em: "Necessities" }
+    - " are necessary clothing, food, shelter, "
+    - { opt: [ and ], if: and }
+    - " medical care"
+    - { opt: [ ", or other remedial care" ], if: other_remedial_care }
+    - " for a minor child."
+  - - opt:
+        - { em: "Other remedial care" }
+        - " includes spiritual treatment through prayer alone in accordance with the tenets and practices of a recognized church or religious denomination and by one of its duly accredited practitioners."
+      if: other_remedial_care_includes
+  - - opt:
+        - "A parent must do all that is reasonable in order to provide necessities for minor children. A parent has a "
+        - { em: "lawful excuse" }
+        - " for failing to do so if, through no fault of his or her own, he or she is unable to earn enough money and does not have other income or assets to pay for those necessities. "
+        - opt:
+            - "It is not a "
+            - { em: "lawful excuse" }
+            - " if the parent is unable to provide necessities because he or she has unreasonably chosen to spend money on other things or has failed to diligently seek work."
+          if: it_is_not_lawful
+      if: parent_must_do_all
+  - - opt:
+        - "When you decide whether the defendant was able to provide necessities for "
+        - { field: "text.name_s_child_children", hint: "insert name[s] of child or children" }
+        - ", consider all of "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " income, including social insurance benefits and gifts."
+      if: when_you_decide_whether
+  - - opt:
+        - "A parent must provide necessities for a minor child even if he or she never married or is divorced from the child’s other parent. This duty also exists regardless of any court order for alimony or child support in a divorce action."
+      if: parent_must_provide_necessities
+  - - opt:
+        - "It is not a "
+        - { em: "lawful excuse" }
+        - " that the other parent has legal custody of the minor child or that the other parent, another person, or an organization voluntarily or involuntarily has provided necessities for the minor child or undertaken to do so."
+      if: it_is_not_lawful_2
+  - opt:
+      - - "If the People prove beyond a reasonable doubt that the defendant knew of "
+        - field: "text.name_s_child_children"
+          hint: "insert name[s] of child or children"
+          possessive: "’s"
+        - " existence and either:"
+      - elements:
+          - n: "1"
+            text:
+              - "Abandoned or deserted "
+              - { field: "text.name_s_child_children", hint: "insert name[s] of child or children" }
+              - ","
+            end: ""
+          - n: "2"
+            text:
+              - "Failed to provide "
+              - { field: "text.name_s_child_children", hint: "insert name[s] of child or children" }
+              - " with necessities,"
+            end: ""
+            and: "OR"
+      - keepCase: true
+        p:
+          - "then you may but are not required to conclude that the defendant’s failure to provide was willful and without lawful excuse."
+    if: if_people_prove_beyond
+  - - opt:
+        - "The husband of a woman who bears a child as a result of artificial insemination is the father of that child if he consented in writing to the artificial insemination."
+      if: husband_woman_who_bears
+  - opt:
+      - [ "If the People prove beyond a reasonable doubt that:" ]
+      - elements:
+          - n: "1"
+            text:
+              - { field: "text.name_s_child_children", hint: "insert name[s] of child or children" }
+              - " "
+              - { choice: was_were, options: [ [ was ], [ were ] ] }
+              - " born while the defendant’s wife was cohabiting with him,"
+            end: ""
+          - { n: "2", text: [ "The defendant is neither impotent nor sterile," ], end: "", and: "AND" }
+      - keepCase: true
+        p:
+          - "then you may but are not required to conclude that the defendant is "
+          - field: "text.name_s_child_children"
+            hint: "insert name[s] of child or children"
+            possessive: "’s"
+          - " father."
+    if: if_people_prove_beyond_2
+  - - opt:
+        - "The People have the burden of proving beyond a reasonable doubt that the defendant is the parent of "
+        - { field: "text.name_s_child_children", hint: "insert name[s] of child or children" }
+        - ". If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: people_have_burden_proving
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt: [ "An unborn child is considered a minor for whom a parent must provide necessities." ]
+      if: unborn_child_is_considered

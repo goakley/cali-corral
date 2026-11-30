@@ -1,0 +1,87 @@
+# CALCRIM No. 2994. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2994"
+title: "Recording Bets (Pen. Code, § 337a(a)(4))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "e61c8029b14338005f31503b8a7c62787f4f7436ba7b0ceb462da71a2eb0770b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: registering, type: boolean, prompt: "Include “or registering”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 337a(a)(4)”?"
+  - { id: registered, type: boolean, prompt: "Include “or registered”?" }
+  - id: pay_money_winner
+    type: multi
+    options:
+      - { id: o1, label: "pay money to the winner" }
+      - { id: o2, label: "give the winner something of value" }
+    prompt: "Which apply? (one or more)"
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: bet_includes_wager_made
+    type: boolean
+    prompt: "Include “A bet includes a wager made on the outcome of any actual or purported…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that the event that was bet on actually take plac…”?"
+  - id: recording_registering_bet_does
+    type: boolean
+    prompt: "Include “Recording [or registering] a bet does not require the type of registe…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with recording "
+    - { opt: [ "or registering" ], if: registering }
+    - " a bet "
+    - opt: [ "in violation of Penal Code section 337a", "(", a, ")", "(", "4", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant recorded ", { opt: [ "or registered" ], if: registered }, " a bet" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " recording or registering a bet"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: bet }
+    - " is a wager or agreement between two or more people that if an uncertain future event happens, the loser will "
+    - any: pay_money_winner
+      options: [ [ "pay money to the winner" ], [ { sep: or }, " give the winner something of value" ] ]
+    - ". "
+    - opt:
+        - "A bet includes a wager made on the outcome of any actual or purported event, including but not limited to any kind of sporting contest "
+        - opt:
+            - "or "
+            - field: "text.description_event_from_pen"
+              hint: "insert description of event from Pen. Code, § 337a"
+          if: or
+        - "."
+      if: bet_includes_wager_made
+    - " "
+    - opt: [ "It is not necessary that the event that was bet on actually take place." ]
+      if: it_is_not_necessary
+  - - { em: "Recording" }
+    - " "
+    - { opt: [ "or registering" ], if: registering }
+    - " a bet means making a notation on paper, or using any other material or device, to allow winnings on the bet to be distributed in the future. "
+    - opt:
+        - { em: "Recording" }
+        - " "
+        - { opt: [ "or registering" ], if: registering }
+        - " a bet does not require the type of registering or recording that occurs in a legitimate business establishment."
+      if: recording_registering_bet_does

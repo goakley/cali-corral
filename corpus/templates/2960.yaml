@@ -1,0 +1,137 @@
+# CALCRIM No. 2960. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2960"
+title: "Possession of Alcoholic Beverage by Person Under 21 (Bus. & Prof. Code, § 25662(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "7fe783108e4a16064897bd563f4f1332b9c96cf850619528b5f512cf94af11e1"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article “a” is printed before a choice whose last option carries its own (“a (street[,]/[or] highway[,]/[or] public place[,]/[or] a place open to the public)”), so that choice reads “a a place open to the public”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 2113, lines 10–11 (“on) a (street[,]/ [or] highway[,]/ [or] public place[,]/ [or] a place” / “open to the public);”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: in_violation_business_professions
+    type: boolean
+    prompt: "Include “in violation of Business and Professions Code section 25662(a)”?"
+  - id: in_on
+    type: choice
+    options: [ { id: o1, label: in }, { id: o2, label: on } ]
+    prompt: "Choose one"
+  - id: street
+    type: multi
+    options:
+      - { id: o1, label: street }
+      - { id: o2, label: highway }
+      - { id: o3, label: "public place" }
+      - { id: o4, label: "a place open to the public" }
+    prompt: "Which apply? (one or more)"
+  - id: alcoholic_beverage_includes
+    type: boolean
+    prompt: "Include “An alcoholic beverage includes ___.”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: two_more_persons_may
+    type: boolean
+    prompt: "Include “Two or more persons may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: parent_legal_guardian_responsible
+    type: choice
+    options:
+      - { id: o1, label: parent }
+      - { id: o2, label: "legal guardian" }
+      - { id: o3, label: "responsible adult relative" }
+      - { id: o4, label: employer }
+      - { id: o5, label: "___" }
+    prompt: "Choose one"
+  - { id: dispose, type: boolean, prompt: "Include “or dispose of”?" }
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Include “The defendant did not unlawfully possess an alcoholic beverage if (he…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { opt: [ unlawfully ], if: unlawfully }
+    - " possessing an alcoholic beverage when under 21 years old "
+    - opt: [ "in violation of Business and Professions Code section 25662", "(", a, ")" ]
+      if: in_violation_business_professions
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " possessed an alcoholic beverage "
+          - { choice: in_on, options: [ [ in ], [ on ] ] }
+          - " a "
+          - any: street
+            options:
+              - [ street, { sep: "," } ]
+              - [ { sep: or }, " highway", { sep: "," } ]
+              - [ { sep: or }, " public place", { sep: "," } ]
+              - [ { sep: or }, " a place open to the public" ]
+          - { erratum: e1 }
+        end: ";"
+      - n: "2"
+        text: [ "At the time, the defendant was under 21 years old" ]
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "alcoholic beverage" }
+    - " is a liquid or solid material intended to be consumed that contains one-half of 1 percent or more of alcohol by volume. "
+    - opt:
+        - "An "
+        - { em: "alcoholic beverage" }
+        - " includes "
+        - field: "text.type_s_beverage_s"
+          hint: "insert type[s] of beverage[s] from Bus. & Prof. Code, § 23004, e.g., wine, beer"
+        - "."
+      if: alcoholic_beverage_includes
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt: [ "Two or more persons may possess something at the same time." ]
+      if: two_more_persons_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - { note: "Defense: Following Reasonable Adult Instructions" }
+  - - opt:
+        - "The defendant did not unlawfully possess an alcoholic beverage if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " following, in a timely manner, the reasonable instructions of "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " "
+        - choice: parent_legal_guardian_responsible
+          options:
+            - [ parent ]
+            - [ "legal guardian" ]
+            - [ "responsible adult relative" ]
+            - [ employer ]
+            - - field: "text.name_description_person_designated"
+                hint: "insert name or description of person designated by parent or legal guardian"
+        - " to deliver "
+        - { opt: [ "or dispose of" ], if: dispose }
+        - " the alcoholic beverage. The People have the burden of proving beyond a reasonable doubt that the defendant was not following such instructions. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_did_not_unlawfully

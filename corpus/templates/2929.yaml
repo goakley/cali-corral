@@ -1,0 +1,160 @@
+# CALCRIM No. 2929. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2929"
+title: "Trespass After Making Credible Threat (Pen. Code, § 601(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "0ed1b90a2fd085b64608e04ae8fa783aad547706a77be9144631e4724d7ce478"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 601(a)”?"
+  - id: for_safety_his_her
+    type: boolean
+    prompt: "Include “or for the safety of (his/her) immediate family”?"
+  - id: real_property_next_residence
+    type: boolean
+    prompt: "Include “, or the real property next to the residence of the threatened person,”?"
+  - id: element_3_alternative
+    type: choice
+    options: [ { id: o1, label: "3A—entered home" }, { id: o2, label: "3B—entered workplace" } ]
+    prompt: "Which alternative for element 3?"
+  - id: for_safety_his_her_2
+    type: boolean
+    prompt: "Include “or for the safety of his or her immediate family”?"
+  - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
+  - id: loss_consciousness
+    type: multi
+    options:
+      - { id: o1, label: "loss of consciousness" }
+      - { id: o2, label: concussion }
+      - { id: o3, label: "bone fracture" }
+      - id: o4
+        label: "protracted loss or impairment of function of any bodily member or organ"
+      - { id: o5, label: "a wound requiring extensive suturing" }
+      - { id: o6, label: "serious disfigurement" }
+    prompt: "Which apply? (one or more)"
+  - id: real_property_next_residence_2
+    type: boolean
+    prompt: "Include “or the real property next to the residence”?"
+  - id: residence_real_property_next
+    type: choice
+    options:
+      - { id: o1, label: "residence [or the real property next to the residence]" }
+      - { id: o2, label: workplace }
+    prompt: "Choose one"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: who_regularly_lived_there
+    type: boolean
+    prompt: "Include “or who regularly lived there within the six months before the alleged…”?"
+  - id: immediate_family_means_spouse
+    type: boolean
+    prompt: "Include “Immediate family means (a) a spouse, parent, or child; (b) a grandchi…”?"
+  - id: threat_may_be_made
+    type: boolean
+    prompt: "Include “A threat may be made electronically by using a telephone, cellular te…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with trespass after making a credible threat "
+    - opt: [ "in violation of Penal Code section 601", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant made a credible threat to cause serious bodily injury to another person" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant made the threat with the intent to place the other person in reasonable fear for "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " safety "
+          - opt:
+              - "or for the safety of "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " immediate family"
+            if: for_safety_his_her
+        end: ";"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—entered home"
+            elements:
+              - n: "3"
+                text:
+                  - "Within 30 days of making the threat, the defendant unlawfully entered the threatened person’s residence"
+                  - opt: [ ", or the real property next to the residence of the threatened person," ]
+                    if: real_property_next_residence
+                  - " without a lawful purpose and with the intent to carry out the threat against the target of the threat"
+                end: "."
+          - note: "Alternative 3B—entered workplace"
+            elements:
+              - n: "3"
+                text:
+                  - "Within 30 days of making the threat, the defendant unlawfully entered the workplace of the threatened person, knowing that the place "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " entered was the threatened person’s workplace, and tried to locate that person without a lawful purpose and with the intent to carry out the threat"
+                end: "."
+        and: "AND"
+  - - "A "
+    - { em: "credible threat" }
+    - " is one that causes the target of the threat to reasonably fear for his or her safety "
+    - { opt: [ "or for the safety of his or her immediate family" ], if: for_safety_his_her_2 }
+    - " and one that the maker of the threat appears able to carry out."
+  - - "A credible threat may be made orally, in writing, or electronically or may be implied by a pattern of conduct or a combination of statements and conduct."
+  - - "A "
+    - { em: "serious bodily injury" }
+    - " means a serious impairment of physical condition. Such an injury may include"
+    - { opt: [ ", but is not limited to" ], if: but_is_not_limited }
+    - ": "
+    - any: loss_consciousness
+      options:
+        - [ "loss of consciousness" ]
+        - [ concussion ]
+        - [ "bone fracture" ]
+        - [ "protracted loss or impairment of function of any bodily member or organ" ]
+        - [ "a wound requiring extensive suturing" ]
+        - [ { sep: and }, " serious disfigurement" ]
+    - "."
+  - - "To decide whether the defendant unlawfully entered the threatened person’s "
+    - choice: residence_real_property_next
+      options:
+        - - "residence "
+          - opt: [ "or the real property next to the residence" ]
+            if: real_property_next_residence_2
+        - [ workplace ]
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on unlawful entry."
+  - - opt:
+        - { em: "Immediate family" }
+        - " means "
+        - "("
+        - a
+        - ")"
+        - " a spouse, parent, or child; "
+        - "("
+        - b
+        - ")"
+        - " a grandchild, grandparent, brother, or sister related by blood or marriage; and "
+        - "("
+        - c
+        - ")"
+        - " a person who regularly lives in the household "
+        - opt: [ "or who regularly lived there within the six months before the alleged incident" ]
+          if: who_regularly_lived_there
+        - "."
+      if: immediate_family_means_spouse
+  - - opt:
+        - "A threat may be made "
+        - { em: electronically }
+        - " by using a telephone, cellular telephone, pager, computer, video recorder, fax machine, or other similar electronic communication device."
+      if: threat_may_be_made

@@ -1,0 +1,124 @@
+# CALCRIM No. 2951. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2951"
+title: "Negligent Control of Attack Dog (Pen. Code, § 399.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "1c49ed4ecdcbb551e2b65c92da3ee77f329722b929b48e77171c30e3334643b0"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: owning
+    type: multi
+    options: [ { id: o1, label: owning }, { id: o2, label: controlling } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 399.5”?"
+  - id: owned
+    type: multi
+    options: [ { id: o1, label: owned }, { id: o2, label: "had custody or control of" } ]
+    prompt: "Which apply? (one or more)"
+  - id: bit_someone_on_two
+    type: choice
+    options:
+      - { id: o1, label: "bit someone on two separate occasions" }
+      - { id: o2, label: "caused substantial physical injury to ___" }
+    prompt: "Choose one"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“___ took all the precautions that a reasonable pe…”)?"
+  - id: was_were
+    type: choice
+    options: [ { id: o1, label: was }, { id: o2, label: were } ]
+    prompt: "Choose one"
+  - id: under_age_five
+    type: multi
+    options:
+      - { id: o1, label: "under the age of five years" }
+      - { id: o2, label: "incapable of taking reasonable precautions because ___" }
+    prompt: "Which apply? (one or more)"
+  - id: if_people_have_proved
+    type: boolean
+    prompt: "Include “If the People have proved that ___ (was/were) (under the age of five…”?"
+  - id: does_something_that
+    type: multi
+    options:
+      - id: o1
+        label: "does something that a reasonably careful person would not do in the same situat…"
+      - id: o2
+        label: "fails to do something that a reasonably careful person would do in the same sit…"
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to use ordinary care in "
+    - { any: owning, options: [ [ owning ], [ { sep: or }, " controlling" ] ] }
+    - " an attack dog "
+    - { opt: [ "in violation of Penal Code section 399.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: owned, options: [ [ owned ], [ { sep: or }, " had custody or control of" ] ] }
+          - " a dog trained to fight, attack, or kill"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew or reasonably should have known that the dog was vicious or dangerous"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant failed to use ordinary care in "
+          - { any: owning, options: [ [ owning ], [ { sep: or }, " controlling" ] ] }
+          - " the dog"
+        end: ";"
+      - n: "4"
+        text:
+          - "As a result of the defendant’s failure to use ordinary care, the dog "
+          - choice: bit_someone_on_two
+            options:
+              - [ "bit someone on two separate occasions" ]
+              - - "caused substantial physical injury to "
+                - { field: "text.name_s_person_s", hint: "insert name[s] of person[s] allegedly attacked" }
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 unless alleged victim not capable of taking precautions; see Bench Notes."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - { field: "text.name_s_person_s", hint: "insert name[s] of person[s] allegedly attacked" }
+          - " took all the precautions that a reasonable person would have taken in the same situation"
+        end: "."
+        and: "AND"
+        if: element_5
+  - - opt:
+        - "If the People have proved that "
+        - { field: "text.name_s_person_s", hint: "insert name[s] of person[s] allegedly attacked" }
+        - " "
+        - { choice: was_were, options: [ [ was ], [ were ] ] }
+        - " "
+        - any: under_age_five
+          options:
+            - [ "under the age of five years" ]
+            - - { sep: or }
+              - " incapable of taking reasonable precautions because "
+              - { field: "text.reason_for_incapacity", hint: "insert reason for incapacity" }
+        - ", then the People do not need to prove item 5 and you do not have to find that "
+        - { pronoun: defendant, forms: [ he, she, they ] }
+        - " took all the precautions that a reasonable person would have taken in the same situation."
+      if: if_people_have_proved
+  - - "Using "
+    - { em: "ordinary care" }
+    - " means using reasonable care to prevent reasonably foreseeable harm to someone else. A person fails to use ordinary care if he or she "
+    - any: does_something_that
+      options:
+        - [ "does something that a reasonably careful person would not do in the same situation" ]
+        - - { sep: or }
+          - " fails to do something that a reasonably careful person would do in the same situation"
+    - "."

@@ -1,0 +1,83 @@
+# CALCRIM No. 2932. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2932"
+title: "Trespass: Entry Into Dwelling (Pen. Code, § 602.5(a) & (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "d82f4d22331031c5b5e1774f003fd9d0454e50eb8ec36bcc6e3f53affb025ab8"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 602.5”?"
+  - { id: other, type: boolean, prompt: "Include “or other”?" }
+  - id: dwelling_house
+    type: multi
+    options:
+      - { id: o1, label: "dwelling house" }
+      - { id: o2, label: apartment }
+      - { id: o3, label: "[or other] residential place" }
+    prompt: "Which apply? (one or more)"
+  - id: owner
+    type: multi
+    options:
+      - { id: o1, label: owner }
+      - { id: o2, label: "owner’s agent" }
+      - { id: o3, label: "person in lawful possession of the property" }
+    prompt: "Which apply? (one or more)"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant was not a public officer or employe…”)?"
+  - id: agent_is_person_who
+    type: boolean
+    prompt: "Include “An agent is a person who is authorized to act for someone else in dea…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with trespassing "
+    - { opt: [ "in violation of Penal Code section 602.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully entered or remained in a noncommercial "
+          - any: dwelling_house
+            options:
+              - [ "dwelling house", { sep: "," } ]
+              - [ { sep: or }, " apartment", { sep: "," } ]
+              - [ { opt: [ "or other" ], if: other }, " residential place" ]
+          - " belonging to someone else"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant entered or remained without the consent of the "
+          - any: owner
+            options:
+              - [ owner, { sep: "," } ]
+              - [ { sep: or }, " owner’s agent", { sep: "," } ]
+              - [ { sep: or }, " person in lawful possession of the property" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 if evidence shows defendant may have been public officer."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant was not a public officer or employee acting in the lawful performance of "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties as a public officer or employee"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is a person who is authorized to act for someone else in dealings with third parties."
+      if: agent_is_person_who

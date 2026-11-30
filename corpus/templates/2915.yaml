@@ -1,0 +1,46 @@
+# CALCRIM No. 2915. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2915"
+title: "Loitering (Pen. Code, § 647(h))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "992a84e22d338a3e6f6a5cd4a2b443b959f4035546312b662d355215843cc8cb"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 647(h)”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with loitering "
+    - opt: [ "in violation of Penal Code section 647", "(", h, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant delayed, lingered, prowled, or wandered on the private property of someone else"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant was on that property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did not have a lawful purpose for being there"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant was on the property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit a crime if the opportunity arose"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant’s purpose for being on the property was to commit a crime if the opportunity arose"
+        end: "."
+        and: "AND"

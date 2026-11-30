@@ -216,7 +216,8 @@ export interface AltParagraph {
   /**
    * Printed end: "(;/.)", "(./;)", ".", ";", "" or, with the conjunction built in,
    * "(; [or]/.)" (";" before another, "; or" before the last, "." last) and
-   * "(; or/.)" ("; or" before another, "." last).
+   * "(; or/.)" ("; or" before another, "." last); 2952 prints it in square
+   * brackets, "[; or/.]", read the same way.
    */
   end: string;
   /** The end is printed after the bracket: "[…](; [or]/.)" (2572, 2578). */

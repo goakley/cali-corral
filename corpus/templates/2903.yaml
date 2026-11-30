@@ -1,0 +1,81 @@
+# CALCRIM No. 2903. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2903"
+title: "Damaging Wireless Communication Device (Pen. Code, § 591.5)"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New October 2026"
+  body_sha256: "899f15482c48900b269e4a90a3fcc2d3cded554b9cd35d25521872c8d510d67b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: removing
+    type: multi
+    options:
+      - { id: o1, label: removing }
+      - { id: o2, label: injuring }
+      - { id: o3, label: destroying }
+      - { id: o4, label: damaging }
+      - { id: o5, label: "obstructing the use of" }
+    prompt: "Which apply? (one or more)"
+  - id: any_public_safety_agency
+    type: boolean
+    prompt: "Include “or any public safety agency”?"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 591.5”?"
+  - id: removed
+    type: multi
+    options:
+      - { id: o1, label: removed }
+      - { id: o2, label: injured }
+      - { id: o3, label: destroyed }
+      - { id: o4, label: damaged }
+      - { id: o5, label: "obstructed the use of" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: removing
+      options:
+        - [ removing, { sep: "," } ]
+        - [ { sep: or }, " injuring", { sep: "," } ]
+        - [ { sep: or }, " destroying", { sep: "," } ]
+        - [ { sep: or }, " damaging", { sep: "," } ]
+        - [ { sep: or }, " obstructing the use of" ]
+    - " a wireless communication device with intent to prevent the device from being used to summon assistance or to notify law enforcement "
+    - { opt: [ "or any public safety agency" ], if: any_public_safety_agency }
+    - " of a crime "
+    - { opt: [ "in violation of Penal Code section 591.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant unlawfully "
+          - any: removed
+            options:
+              - [ removed, { sep: "," } ]
+              - [ { sep: or }, " injured", { sep: "," } ]
+              - [ { sep: or }, " destroyed", { sep: "," } ]
+              - [ { sep: or }, " damaged" ]
+              - [ { sep: or }, " obstructed the use of" ]
+          - " a wireless communication device"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to prevent "
+          - { field: "text.name_description_person", hint: "insert name/description of person" }
+          - " from using the device to summon assistance or to notify law enforcement "
+          - { opt: [ "or any public safety agency" ], if: any_public_safety_agency }
+          - " of a crime"
+        end: ";"
+      - { n: "3", text: [ "The defendant did so maliciously" ], end: ".", and: "AND" }
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."

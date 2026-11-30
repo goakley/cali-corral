@@ -1,0 +1,223 @@
+# CALCRIM No. 2965. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2965"
+title: "Parent Permitting Child to Consume Alcoholic Beverage: Causing Traffic Collision (Bus. & Prof. Code, § 25658.2)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "f7add3d8f02a8a589da220433517fd37f722539a7bd137e52193adbf35dcbc39"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_business_professions
+    type: boolean
+    prompt: "Include “in violation of Business and Professions Code section 25658.2”?"
+  - id: parent_guardian
+    type: choice
+    options: [ { id: o1, label: parent }, { id: o2, label: guardian } ]
+    prompt: "Choose one"
+  - id: who_was_in_company
+    type: boolean
+    prompt: "Include “or ___, who was in the company of ___, or both,”?"
+  - id: consume_alcoholic_beverage
+    type: multi
+    options:
+      - { id: o1, label: "consume an alcoholic beverage" }
+      - { id: o2, label: "use ___, a controlled substance," }
+    prompt: "Which apply? (one or more)"
+  - { id: and, type: boolean, prompt: "Include “and ___”?" }
+  - id: was_were
+    type: choice
+    options: [ { id: o1, label: was }, { id: o2, label: were } ]
+    prompt: "Choose one"
+  - { id: both, type: boolean, prompt: "Include “or ___, or both,”?" }
+  - id: consuming_alcoholic_beverage
+    type: multi
+    options:
+      - { id: o1, label: "consuming the alcoholic beverage" }
+      - { id: o2, label: "using the controlled substance" }
+    prompt: "Which apply? (one or more)"
+  - id: had_blood_alcohol
+    type: multi
+    options:
+      - id: o1
+        label: "had a blood-alcohol concentration of 0.05 percent or greater, as measured by a…"
+      - { id: o2, label: "was under the influence of a controlled substance" }
+    prompt: "Which apply? (one or more)"
+  - id: alcoholic_beverage_includes
+    type: boolean
+    prompt: "Include “An alcoholic beverage includes ___.”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of a traffic collision. An act cause…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: in_evaluating_test_results
+    type: boolean
+    prompt: "Include “In evaluating the test results in this case, you may consider whether…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with permitting a child to consume an alcoholic beverage at "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " home "
+    - opt: [ "in violation of Business and Professions Code section 25658.2" ]
+      if: in_violation_business_professions
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was the "
+          - { choice: parent_guardian, options: [ [ parent ], [ guardian ] ] }
+          - " of "
+          - { field: "defendant_child.name", hint: "insert name of defendant’s child" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant permitted "
+          - { field: "defendant_child.name", hint: "insert name of defendant’s child" }
+          - " "
+          - opt:
+              - "or "
+              - { field: "text.f4" }
+              - ", "
+              - { note: "insert name of other person under 18 years old" }
+              - " who was in the company of "
+              - { field: "defendant_child.name", hint: "insert name of defendant’s child" }
+              - ", or both,"
+            if: who_was_in_company
+          - " to "
+          - any: consume_alcoholic_beverage
+            options:
+              - [ "consume an alcoholic beverage" ]
+              - - { sep: or }
+                - " use "
+                - field: "text.controlled_substance_listed_in"
+                  hint: "insert controlled substance listed in Health & Saf. Code, § 11550"
+                - ", a controlled substance,"
+          - " in the defendant’s home"
+        end: ";"
+      - n: "3"
+        text:
+          - { field: "defendant_child.name", hint: "insert name of defendant’s child" }
+          - " "
+          - opt:
+              - "and "
+              - field: "text.name_other_person_under"
+                hint: "insert name of other person under 18 years old"
+            if: and
+          - " "
+          - { choice: was_were, options: [ [ was ], [ were ] ] }
+          - " under 18 years old at the time"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " permitting "
+          - { field: "defendant_child.name", hint: "insert name of defendant’s child" }
+          - " "
+          - opt:
+              - "or "
+              - field: "text.name_other_person_under"
+                hint: "insert name of other person under 18 years old"
+              - ", or both,"
+            if: both
+          - " to "
+          - any: consume_alcoholic_beverage
+            options:
+              - [ "consume an alcoholic beverage" ]
+              - - { sep: or }
+                - " use "
+                - field: "text.controlled_substance_listed_in"
+                  hint: "insert controlled substance listed in Health & Saf. Code, § 11550"
+                - ", a controlled substance,"
+          - " in the defendant’s home"
+        end: ";"
+      - n: "5"
+        text:
+          - "As a result of "
+          - any: consuming_alcoholic_beverage
+            options: [ [ "consuming the alcoholic beverage" ], [ { sep: or }, " using the controlled substance" ] ]
+          - ", "
+          - field: "text.name_defendant_child_other"
+            hint: "insert name of defendant’s child or other person under 18 years old"
+          - " "
+          - any: had_blood_alcohol
+            options:
+              - - "had a blood-alcohol concentration of 0.05 percent or greater, as measured by a chemical test"
+                - { sep: "," }
+              - [ { sep: or }, " was under the influence of a controlled substance" ]
+        end: ";"
+      - n: "6"
+        text:
+          - "The defendant allowed "
+          - field: "text.name_defendant_child_other"
+            hint: "insert name of defendant’s child or other person under 18 years old"
+          - " to drive a vehicle after leaving the defendant’s home"
+        end: ";"
+      - n: "7"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " allowing "
+          - field: "text.name_defendant_child_other"
+            hint: "insert name of defendant’s child or other person under 18 years old"
+          - " to drive a vehicle after leaving the defendant’s home"
+        end: ";"
+      - n: "8"
+        text:
+          - field: "text.name_defendant_child_other"
+            hint: "insert name of defendant’s child or other person under 18 years old"
+          - " caused a traffic collision while driving the vehicle"
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "alcoholic beverage" }
+    - " is a liquid or solid material intended to be consumed that contains one-half of 1 percent or more of alcohol by volume. "
+    - opt:
+        - "An "
+        - { em: "alcoholic beverage" }
+        - " includes "
+        - field: "text.type_s_beverage_s"
+          hint: "insert type[s] of beverage[s] from Bus. & Prof. Code, § 23004, e.g., wine, beer"
+        - "."
+      if: alcoholic_beverage_includes
+  - - "An act causes a traffic collision if the collision is the direct, natural, and probable consequence of the act and the collision would not have happened without the act. A "
+    - { em: "natural and probable consequence" }
+    - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all the circumstances established by the evidence."
+  - { note: "Defense: Good Faith Belief at Least 18" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that "
+        - { field: "person_under_18.name", hint: "insert name of person under 18" }
+        - " was at least 18 years old. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe that "
+        - { field: "person_under_18.name", hint: "insert name of person under 18" }
+        - " was at least 18 years old. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty
+  - - opt:
+        - "There may be more than one cause of a traffic collision. An act causes a collision only if it is a substantial factor in causing the collision. A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it does not need to be the only factor that causes the collision."
+      if: there_may_be_more
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - "In evaluating the test results in this case, you may consider whether or not the person administering the test or the agency maintaining the testing device followed the regulations of the California Department of Health Services."
+      if: in_evaluating_test_results
+people:
+  defendant_child: { label: "Defendant’s child", uses: [ name ] }
+  person_under_18: { label: "Person under 18", uses: [ name ] }

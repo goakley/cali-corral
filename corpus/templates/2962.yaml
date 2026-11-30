@@ -1,0 +1,250 @@
+# CALCRIM No. 2962. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2962"
+title: "Selling or Furnishing Alcoholic Beverage to Person Under 21 (Bus. & Prof. Code, § 25658(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006"
+  body_sha256: "91b05f8550cf47b45ba8d45f17e3bdb646eb01240a615a857b8e32c424e5af4e"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Elements 2 and 3 of the reliance defense print “[or (his/her) employee/[or] agent)]” with no opening parenthesis before “employee”; element 1 prints “(employee/[or] agent)”. Read as in element 1."
+    evidence: "calcrim-2026, PDF p. 2117, lines 2 and 6 (“[or (his/her) employee/ [or] agent)]”)"
+    status: confirmed
+  - id: e2
+    kind: structure
+    note: "The reliance defense's bracket closes after its element 3 (“…age and identity.]”), and the burden paragraph that ends the instruction prints a second “]” that closes nothing (“…not guilty of this crime.]”). The stray bracket is not shown, so the burden paragraph is always given. In 2963 and 2964 the defense's bracket runs through this paragraph instead, which suggests it belongs with the defense."
+    evidence: "calcrim-2026, PDF p. 2117, line 8 (“person under 21> age and identity.]”) and line 21 (“of this crime.]”)"
+    status: proposed
+  - id: e3
+    kind: punctuation
+    note: "The reliance defense prints the comma inside the last option, “(sold[,]/[or] furnished[,]/[or] given away,)]”, where the charge and element 1 print it after the parenthesis (“given away),]”). The jury text has the comma only after “given away”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 2116, line 33 (“away)[, or cause to be (sold[,]/ [or] furnished[,]/ [or] given away,)] an”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: selling
+    type: multi
+    options:
+      - { id: o1, label: selling }
+      - { id: o2, label: furnishing }
+      - { id: o3, label: "giving away" }
+    prompt: "Which apply? (one or more)"
+  - id: sold
+    type: multi
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: furnished }
+      - { id: o3, label: "given away" }
+    prompt: "Which apply? (one or more)"
+  - id: causing_be_sold_furnished
+    type: boolean
+    prompt: "Include “, or causing to be (sold[,]/[or] furnished[,]/[or] given away),”?"
+  - id: in_violation_business_professions
+    type: boolean
+    prompt: "Include “in violation of Business and Professions Code section 25658(a)”?"
+  - id: sold_2
+    type: multi
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: furnished }
+      - { id: o3, label: "gave away" }
+    prompt: "Which apply? (one or more)"
+  - id: caused_be_sold_furnished
+    type: boolean
+    prompt: "Include “, or caused to be (sold[,]/[or] furnished[,]/[or] given away),”?"
+  - id: alcoholic_beverage_includes
+    type: boolean
+    prompt: "Include “An alcoholic beverage includes ___.”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+  - id: sell
+    type: multi
+    options: [ { id: o1, label: sell }, { id: o2, label: furnish }, { id: o3, label: "give away" } ]
+    prompt: "Which apply? (one or more)"
+  - id: sold_3
+    type: multi
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: furnished }
+      - { id: o3, label: "given away," }
+    prompt: "Which apply? (one or more)"
+  - id: cause_be_sold_furnished
+    type: boolean
+    prompt: "Include “, or cause to be (sold[,]/[or] furnished[,]/[or] given away,)”?"
+  - id: employee
+    type: multi
+    options: [ { id: o1, label: employee }, { id: o2, label: agent } ]
+    prompt: "Which apply? (one or more)"
+  - id: his_her_employee_agent
+    type: boolean
+    prompt: "Include “or (his/her) (employee/[or] agent)”?"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant did not unlawfully (sell[,]/[or] furnish[,]/[…”?"
+  - id: including_driver_license_identification
+    type: boolean
+    prompt: "Include “including a driver’s license or an identification card issued to a pe…”?"
+  - id: agent_is_person_who
+    type: boolean
+    prompt: "Include “An agent is a person who is authorized to act for the defendant in de…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { opt: [ unlawfully ], if: unlawfully }
+    - " "
+    - any: selling
+      options:
+        - [ selling, { sep: "," } ]
+        - [ { sep: or }, " furnishing", { sep: "," } ]
+        - [ { sep: or }, " giving away" ]
+    - opt:
+        - ", or causing to be "
+        - any: sold
+          options:
+            - [ sold, { sep: "," } ]
+            - [ { sep: or }, " furnished", { sep: "," } ]
+            - [ { sep: or }, " given away" ]
+        - ","
+      if: causing_be_sold_furnished
+    - " an alcoholic beverage to a person under 21 years old "
+    - opt: [ "in violation of Business and Professions Code section 25658", "(", a, ")" ]
+      if: in_violation_business_professions
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " "
+          - any: sold_2
+            options: [ [ sold, { sep: "," } ], [ { sep: or }, " furnished", { sep: "," } ], [ { sep: or }, " gave away" ] ]
+          - opt:
+              - ", or caused to be "
+              - any: sold
+                options:
+                  - [ sold, { sep: "," } ]
+                  - [ { sep: or }, " furnished", { sep: "," } ]
+                  - [ { sep: or }, " given away" ]
+              - ","
+            if: caused_be_sold_furnished
+          - " an alcoholic beverage to "
+          - { field: "person_under_21.name", hint: "insert name of person under 21" }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { field: "person_under_21.name", hint: "insert name of person under 21" }
+          - " was under 21 years old"
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "alcoholic beverage" }
+    - " is a liquid or solid material intended to be consumed that contains one-half of 1 percent or more of alcohol by volume. "
+    - opt:
+        - "An "
+        - { em: "alcoholic beverage" }
+        - " includes "
+        - field: "text.type_s_beverage_s"
+          hint: "insert type[s] of beverage[s] from Bus. & Prof. Code, § 23004, e.g., wine, beer"
+        - "."
+      if: alcoholic_beverage_includes
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - { note: "Defense: Good Faith Belief at Least 21" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that "
+        - { field: "person_under_21.name", hint: "insert name of person under 21" }
+        - " was at least 21 years old. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe that "
+        - { field: "person_under_21.name", hint: "insert name of person under 21" }
+        - " was at least 21 years old. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty
+  - note: "Defense: Actual Reliance on Identification"
+    governs: [ defendant_did_not_unlawfully ]
+  - opt:
+      - - "The defendant did not unlawfully "
+        - any: sell
+          options: [ [ sell, { sep: "," } ], [ { sep: or }, " furnish", { sep: "," } ], [ { sep: or }, " give away" ] ]
+        - opt:
+            - ", or cause to be "
+            - any: sold_3
+              options:
+                - [ sold, { sep: "," } ]
+                - [ { sep: or }, " furnished", { sep: "," } ]
+                - [ { sep: or }, " given away,", { erratum: e3 } ]
+          if: cause_be_sold_furnished
+        - " an alcoholic beverage to a person under 21 years old if:"
+      - elements:
+          - n: "1"
+            text:
+              - "The defendant "
+              - opt:
+                  - "or "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " "
+                  - { any: employee, options: [ [ employee ], [ { sep: or }, " agent" ] ] }
+                if: his_her_employee_agent
+              - " demanded to see a government-issued document as evidence of "
+              - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
+              - " age and identity"
+            end: ";"
+          - n: "2"
+            text:
+              - { field: "person_under_21.name", hint: "insert name of person under 21" }
+              - " showed the defendant "
+              - opt:
+                  - "or "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " "
+                  - { any: employee, unopened: e1, options: [ [ employee ], [ { sep: or }, " agent" ] ] }
+                if: his_her_employee_agent
+              - " a government-issued document, or what appeared to be a government-issued document, as evidence of "
+              - { pronoun: person_under_21, forms: [ his, her ] }
+              - " age and identity"
+            end: ";"
+          - n: "3"
+            text:
+              - "The defendant "
+              - opt:
+                  - "or "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " "
+                  - { any: employee, unopened: e1, options: [ [ employee ], [ { sep: or }, " agent" ] ] }
+                if: his_her_employee_agent
+              - " actually relied on the document as evidence of "
+              - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
+              - " age and identity"
+            end: "."
+            and: "AND"
+    if: defendant_did_not_unlawfully
+  - - "As used here, a "
+    - { em: "government-issued document" }
+    - " is a document "
+    - opt:
+        - "including a driver’s license or an identification card issued to a person in the armed forces"
+      if: including_driver_license_identification
+    - " that has been, or appears to have been, issued by a government agency and contains the person’s name, date of birth, description, and picture. The government-issued document does not have to be genuine."
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is a person who is authorized to act for the defendant in dealings with other people."
+      if: agent_is_person_who
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not actually rely on a government-issued document, or what appeared to be a government-issued document, as evidence of "
+    - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
+    - " age and identity. If the People have not met this burden, you must find the defendant not guilty of this crime."
+    - { erratum: e2, printed: "]" }
+people: { person_under_21: { label: "Person under 21", uses: [ name ] } }

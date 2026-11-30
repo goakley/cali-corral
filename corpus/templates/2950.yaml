@@ -1,0 +1,177 @@
+# CALCRIM No. 2950. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2950"
+title: "Failing to Maintain Control of a Dangerous Animal (Pen. Code, § 399)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "bd63a64eed182db5b62c0c65baf7716b0b26ec90c64bd21774b9672d737d5959"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: injury_death
+    type: choice
+    options: [ { id: o1, label: injury }, { id: o2, label: death } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 399”?"
+  - id: owned
+    type: multi
+    options: [ { id: o1, label: owned }, { id: o2, label: "had custody or control of" } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—allowed to run free" }
+      - { id: o2, label: "3B—failed to use ordinary care" }
+    prompt: "Which alternative for element 3?"
+  - id: killed_caused_serious_bodily
+    type: choice
+    options: [ { id: o1, label: killed }, { id: o2, label: "caused serious bodily injury to" } ]
+    prompt: "Choose one"
+  - id: allowed_it_run_free
+    type: choice
+    options:
+      - { id: o1, label: "allowed it to run free" }
+      - { id: o2, label: "failed to use ordinary care in keeping it" }
+    prompt: "Choose one"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“___ took all the precautions that a reasonable pe…”)?"
+  - id: under_age_five_years
+    type: choice
+    options:
+      - { id: o1, label: "under the age of five years" }
+      - { id: o2, label: "incapable of taking reasonable precautions because ___" }
+    prompt: "Choose one"
+  - id: if_people_have_proved
+    type: boolean
+    prompt: "Include “If the People have proved that ___ was (under the age of five years/i…”?"
+  - id: someone_commits_act_willfully
+    type: boolean
+    prompt: "Include “Someone commits an act willfully when he or she does it willingly or…”?"
+  - id: does_something_that
+    type: multi
+    options:
+      - id: o1
+        label: "does something that a reasonably careful person would not do in the same situat…"
+      - id: o2
+        label: "fails to do something that a reasonably careful person would do in the same sit…"
+    prompt: "Which apply? (one or more)"
+  - id: using_ordinary_care_means
+    type: boolean
+    prompt: "Include “Using ordinary care means using reasonable care to prevent reasonably…”?"
+  - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
+  - id: loss_consciousness
+    type: multi
+    options:
+      - { id: o1, label: "loss of consciousness" }
+      - { id: o2, label: concussion }
+      - { id: o3, label: "bone fracture" }
+      - id: o4
+        label: "protracted loss or impairment of function of any bodily member or organ"
+      - { id: o5, label: "a wound requiring extensive suturing" }
+      - { id: o6, label: "serious disfigurement" }
+    prompt: "Which apply? (one or more)"
+  - id: serious_bodily_injury_means
+    type: boolean
+    prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with causing "
+    - { choice: injury_death, options: [ [ injury ], [ death ] ] }
+    - " by failing to maintain control of a dangerous animal "
+    - { opt: [ "in violation of Penal Code section 399" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: owned, options: [ [ owned ], [ { sep: or }, " had custody or control of" ] ] }
+          - " a dangerous animal"
+        end: ";"
+      - { n: "2", text: [ "The defendant knew that the animal was dangerous" ], end: ";" }
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—allowed to run free"
+            elements: [ { n: "3", text: [ "The defendant willfully allowed the animal to run free" ], end: ";" } ]
+          - note: "Alternative 3B—failed to use ordinary care"
+            elements:
+              - n: "3"
+                text: [ "The defendant failed to use ordinary care in keeping the animal" ]
+                end: ";"
+      - n: "4"
+        text:
+          - "The animal "
+          - choice: killed_caused_serious_bodily
+            options: [ [ killed ], [ "caused serious bodily injury to" ] ]
+          - " "
+          - field: "person_allegedly_attacked.name"
+            hint: "insert name of person allegedly attacked"
+          - " while the defendant "
+          - choice: allowed_it_run_free
+            options: [ [ "allowed it to run free" ], [ "failed to use ordinary care in keeping it" ] ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 unless alleged victim not capable of taking precautions; see Bench Notes."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - field: "person_allegedly_attacked.name"
+            hint: "insert name of person allegedly attacked"
+          - " took all the precautions that a reasonable person would have taken in the same situation"
+        end: "."
+        and: "AND"
+        if: element_5
+  - - opt:
+        - "If the People have proved that "
+        - field: "person_allegedly_attacked.name"
+          hint: "insert name of person allegedly attacked"
+        - " was "
+        - choice: under_age_five_years
+          options:
+            - [ "under the age of five years" ]
+            - - "incapable of taking reasonable precautions because "
+              - { field: "text.reason_for_incapacity", hint: "insert reason for incapacity" }
+        - ", then the People do not need to prove item 5 and you do not have to find that "
+        - { pronoun: person_allegedly_attacked, forms: [ he, she ] }
+        - " took all the precautions that a reasonable person would have taken in the same situation."
+      if: if_people_have_proved
+  - - opt:
+        - "Someone commits an act "
+        - { em: willfully }
+        - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+      if: someone_commits_act_willfully
+  - - opt:
+        - "Using "
+        - { em: "ordinary care" }
+        - " means using reasonable care to prevent reasonably foreseeable harm to someone else. A person fails to use ordinary care if he or she "
+        - any: does_something_that
+          options:
+            - [ "does something that a reasonably careful person would not do in the same situation" ]
+            - - { sep: or }
+              - " fails to do something that a reasonably careful person would do in the same situation"
+        - "."
+      if: using_ordinary_care_means
+  - - opt:
+        - "A "
+        - { em: "serious bodily injury" }
+        - " means a serious impairment of physical condition. Such an injury may include"
+        - { opt: [ ", but is not limited to" ], if: but_is_not_limited }
+        - ": "
+        - any: loss_consciousness
+          options:
+            - [ "loss of consciousness" ]
+            - [ concussion ]
+            - [ "bone fracture" ]
+            - [ "protracted loss or impairment of function of any bodily member or organ" ]
+            - [ "a wound requiring extensive suturing" ]
+            - [ { sep: and }, " serious disfigurement" ]
+        - "."
+      if: serious_bodily_injury_means
+people: { person_allegedly_attacked: { label: "Person allegedly attacked", uses: [ name ] } }

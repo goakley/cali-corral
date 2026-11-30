@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "in_count": true,
+    "removing": [
+      "o2",
+      "o4"
+    ],
+    "any_public_safety_agency": true,
+    "in_violation_penal_code": false,
+    "removed": [
+      "o1",
+      "o3",
+      "o5"
+    ]
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_description_person": "example name description person"
+  }
+}

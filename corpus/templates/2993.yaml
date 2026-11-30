@@ -1,0 +1,92 @@
+# CALCRIM No. 2993. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2993"
+title: "Receiving or Holding Bets (Pen. Code, § 337a(a)(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "028653cd96a882b9216cd5884f81e8957021320000ef6b7fc42b1bebdf5d6f6d"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: receiving
+    type: multi
+    options:
+      - { id: o1, label: receiving }
+      - { id: o2, label: holding }
+      - { id: o3, label: forwarding }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 337a(a)(3)”?"
+  - id: received
+    type: multi
+    options:
+      - { id: o1, label: received }
+      - { id: o2, label: held }
+      - { id: o3, label: forwarded }
+    prompt: "Which apply? (one or more)"
+  - { id: something_valuable, type: boolean, prompt: "Include “or something valuable”?" }
+  - id: pay_money_winner
+    type: multi
+    options:
+      - { id: o1, label: "pay money to the winner" }
+      - { id: o2, label: "give the winner something of value" }
+    prompt: "Which apply? (one or more)"
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: bet_includes_wager_made
+    type: boolean
+    prompt: "Include “A bet includes a wager made on the outcome of any actual or purported…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that the event that was bet on actually take plac…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: receiving
+      options:
+        - [ receiving, { sep: "," } ]
+        - [ { sep: or }, " holding", { sep: "," } ]
+        - [ { sep: or }, " forwarding" ]
+    - " bets "
+    - opt: [ "in violation of Penal Code section 337a", "(", a, ")", "(", "3", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: received
+            options: [ [ received, { sep: "," } ], [ { sep: or }, " held", { sep: "," } ], [ { sep: or }, " forwarded" ] ]
+          - " money "
+          - { opt: [ "or something valuable" ], if: something_valuable }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that it was given to "
+          - { pronoun: defendant, forms: [ him, her ] }
+          - " as a bet"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: bet }
+    - " is a wager or agreement between two or more people that if an uncertain future event happens, the loser will "
+    - any: pay_money_winner
+      options: [ [ "pay money to the winner" ], [ { sep: or }, " give the winner something of value" ] ]
+    - ". "
+    - opt:
+        - "A bet includes a wager made on the outcome of any actual or purported event, including but not limited to any kind of sporting contest "
+        - opt:
+            - "or "
+            - field: "text.description_event_from_pen"
+              hint: "insert description of event from Pen. Code, § 337a"
+          if: or
+        - "."
+      if: bet_includes_wager_made
+    - " "
+    - opt: [ "It is not necessary that the event that was bet on actually take place." ]
+      if: it_is_not_necessary

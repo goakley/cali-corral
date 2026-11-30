@@ -1,0 +1,57 @@
+{
+  "answers": {
+    "owning": [
+      "o1",
+      "o2"
+    ],
+    "was_were": "o2",
+    "defense_alternative": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "owner_owner_agent_person": "o3",
+    "enclosed_by_fence": [
+      "o1",
+      "o2"
+    ],
+    "enters_residence_without": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "trespasser_is_someone_who": true,
+    "provoking_includes_but_is": true,
+    "choice": true,
+    "was_were_not": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "people_have_burden_proving": true,
+    "was_were_trespassing": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "defendant_has_burden_proving": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "person_attacked": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "other_definition_trespasser_see": "example other definition trespasser see"
+  }
+}

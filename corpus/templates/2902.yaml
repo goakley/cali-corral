@@ -1,0 +1,140 @@
+# CALCRIM No. 2902. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2902"
+title: "Damaging Phone or Electrical Line (Pen. Code, § 591)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015, September 2019"
+  body_sha256: "edd2a953ce444f94d22fa01810f7219ea33fabd0bb56f08cd6cdada4eadee11b"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a electrical”. Reproduced as printed. (3 places.)"
+    evidence: "calcrim-2026, PDF p. 2087, lines 4–5, 11–12 and 15–16 (“a (telegraph/telephone/cable television/electrical) line”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: taking_down
+    type: multi
+    options:
+      - { id: o1, label: "taking down" }
+      - { id: o2, label: removing }
+      - { id: o3, label: damaging }
+      - { id: o4, label: disconnecting }
+      - { id: o5, label: cutting }
+      - { id: o6, label: obstructing }
+      - { id: o7, label: severing }
+      - { id: o8, label: "making an unauthorized connection to" }
+    prompt: "Which apply? (one or more)"
+  - id: telegraph_telephone_cable_television
+    type: choice
+    options:
+      - { id: o1, label: telegraph }
+      - { id: o2, label: telephone }
+      - { id: o3, label: "cable television" }
+      - { id: o4, label: electrical }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 591”?"
+  - id: took_down
+    type: multi
+    options:
+      - { id: o1, label: "took down" }
+      - { id: o2, label: removed }
+      - { id: o3, label: damaged }
+      - { id: o4, label: obstructed }
+      - { id: o5, label: disconnected }
+      - { id: o6, label: cut }
+    prompt: "Which apply? (one or more)"
+  - { id: part, type: boolean, prompt: "Include “part of”?" }
+  - id: mechanical_equipment_connected_line
+    type: boolean
+    prompt: "Include “or mechanical equipment connected to the line”?"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—removed, damaged, or obstructed" }
+      - { id: o2, label: "1B—severed" }
+      - { id: o3, label: "1C—unauthorized connection" }
+    prompt: "Which alternative for element 1?"
+  - id: as_used_here_mechanical
+    type: boolean
+    prompt: "Include “As used here, mechanical equipment includes a telephone.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: taking_down
+      options:
+        - [ "taking down", { sep: "," } ]
+        - [ { sep: or }, " removing ", { sep: "," } ]
+        - [ { sep: or }, " damaging", { sep: "," } ]
+        - [ { sep: or }, " disconnecting" ]
+        - [ { sep: or }, " cutting" ]
+        - [ { sep: or }, " obstructing" ]
+        - [ severing ]
+        - [ "making an unauthorized connection to" ]
+    - " a "
+    - choice: telegraph_telephone_cable_television
+      options: [ [ telegraph ], [ telephone ], [ "cable television" ], [ electrical ] ]
+    - { erratum: e1 }
+    - " line "
+    - { opt: [ "in violation of Penal Code section 591" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—removed, damaged, or obstructed"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant unlawfully "
+                  - any: took_down
+                    options:
+                      - [ "took down", { sep: "," } ]
+                      - [ { sep: or }, " removed", { sep: "," } ]
+                      - [ { sep: or }, " damaged", { sep: "," } ]
+                      - [ { sep: or }, " obstructed" ]
+                      - [ { sep: or }, " disconnected" ]
+                      - [ { sep: or }, " cut" ]
+                  - " "
+                  - { opt: [ "part of" ], if: part }
+                  - " a "
+                  - choice: telegraph_telephone_cable_television
+                    options: [ [ telegraph ], [ telephone ], [ "cable television" ], [ electrical ] ]
+                  - { erratum: e1 }
+                  - " line "
+                  - opt: [ "or mechanical equipment connected to the line" ]
+                    if: mechanical_equipment_connected_line
+                end: ";"
+          - note: "Alternative 1B—severed"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant unlawfully severed a wire of a "
+                  - choice: telegraph_telephone_cable_television
+                    options: [ [ telegraph ], [ telephone ], [ "cable television" ], [ electrical ] ]
+                  - { erratum: e1 }
+                  - " line"
+                end: ";"
+          - note: "Alternative 1C—unauthorized connection"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant unlawfully made an unauthorized connection with "
+                  - { opt: [ "part of" ], if: part }
+                  - " a line used to conduct electricity "
+                  - opt: [ "or mechanical equipment connected to the line" ]
+                    if: mechanical_equipment_connected_line
+                end: ";"
+      - { n: "2", text: [ "The defendant did so maliciously" ], end: ".", and: "AND" }
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."
+  - - opt: [ "As used here, ", { em: "mechanical equipment" }, " includes a telephone." ]
+      if: as_used_here_mechanical

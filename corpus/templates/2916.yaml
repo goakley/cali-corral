@@ -1,0 +1,68 @@
+# CALCRIM No. 2916. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2916"
+title: "Loitering: Peeking (Pen. Code, § 647(i))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "df80a44d0cf9ccb755e531289552bc720cc5027225ed0d87cb9812afb3302680"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: building
+    type: multi
+    options: [ { id: o1, label: building }, { id: o2, label: structure } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 647(i)”?"
+  - id: building_structure_is_inhabited
+    type: boolean
+    prompt: "Include “A (building/[or] structure) is inhabited if someone uses it as a dwel…”?"
+  - id: building_structure_is_not
+    type: boolean
+    prompt: "Include “A (building/[or] structure) is not inhabited if the former residents…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with peeking in the door or window of an inhabited "
+    - { any: building, options: [ [ building ], [ { sep: or }, " structure" ] ] }
+    - " "
+    - opt: [ "in violation of Penal Code section 647", "(", i, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant delayed, lingered, prowled, or wandered on the private property of someone else"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant was on that property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did not have a lawful purpose for being there"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant was on the property, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " peeked in the door or window of an inhabited building or structure"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { any: building, options: [ [ building ], [ { sep: or }, " structure" ] ] }
+        - " is "
+        - { em: inhabited }
+        - " if someone uses it as a dwelling, whether or not someone is inside at the time of the alleged peeking."
+      if: building_structure_is_inhabited
+  - - opt:
+        - "A "
+        - { any: building, options: [ [ building ], [ { sep: or }, " structure" ] ] }
+        - " is "
+        - { em: "not inhabited" }
+        - " if the former residents have moved out and do not intend to return, even if some personal property remains inside."
+      if: building_structure_is_not

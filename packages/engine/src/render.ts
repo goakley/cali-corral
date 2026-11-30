@@ -521,10 +521,13 @@ function renderElements(
     const finalAlt = p.selected[p.selected.length - 1]!;
     const isFinal = (oi: number, k: number): boolean =>
       last && oi === finalAlt && k === g.options[oi]!.elements.length - 1;
+    // Unbracketed alternatives given together print nothing between them (2917).
+    const together = g.bare === true && g.or === undefined;
     if (g.sequential) {
       // Each alternative takes its own number, keeping its printed letters.
       p.selected.forEach((oi, j) => {
-        if (j > 0) out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.or ?? "OR") }] });
+        if (j > 0 && !together)
+          out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.or ?? "OR") }] });
         n++;
         g.options[oi]!.elements.forEach((e, k) => {
           inner(e, k);
@@ -542,7 +545,8 @@ function renderElements(
     }
     n++;
     p.selected.forEach((oi, j) => {
-      if (j > 0) out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.or ?? "OR") }] });
+      if (j > 0 && !together)
+        out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.or ?? "OR") }] });
       g.options[oi]!.elements.forEach((e, k) => {
         inner(e, k);
         push(
@@ -618,7 +622,7 @@ function altParagraphRuns(
           : k === sel.length - 2
             ? "; or"
             : ";"
-        : o.end === "(; or/.)"
+        : o.end === "(; or/.)" || o.end === "[; or/.]"
           ? final
             ? "."
             : "; or"

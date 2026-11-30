@@ -1,0 +1,272 @@
+# CALCRIM No. 2964. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2964"
+title: "Purchasing Alcoholic Beverage for Person Under 21: Resulting in Death or Great Bodily Injury (Bus. & Prof. Code, § 25658(a) & (c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, October 2025"
+  body_sha256: "f05018edf6dbcb4a3e92f5c54873df654be382bf22c26196c495fd984d387618"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Elements 2 and 3 of the reliance defense print “[or (his/her) employee/[or] agent)]” with no opening parenthesis before “employee”; element 1 prints “(employee/[or] agent)”. Read as in element 1."
+    evidence: "calcrim-2026, PDF p. 2123, lines 19 and 23 (“[or (his/her) employee/ [or] agent)]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: furnishing
+    type: multi
+    options:
+      - { id: o1, label: furnishing }
+      - { id: o2, label: giving }
+      - { id: o3, label: "giving away" }
+    prompt: "Which apply? (one or more)"
+  - id: purchasing_alcoholic_beverage
+    type: multi
+    options:
+      - { id: o1, label: "purchasing an alcoholic beverage for" }
+      - id: o2
+        label: "(furnishing[,]/[or] giving[,]/[or] giving away) an alcoholic beverage to"
+    prompt: "Which apply? (one or more)"
+  - id: death
+    type: multi
+    options: [ { id: o1, label: death }, { id: o2, label: "great bodily injury" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_business_professions
+    type: boolean
+    prompt: "Include “in violation of Business and Professions Code section 25658”?"
+  - id: furnished
+    type: multi
+    options:
+      - { id: o1, label: furnished }
+      - { id: o2, label: gave }
+      - { id: o3, label: "gave away" }
+    prompt: "Which apply? (one or more)"
+  - id: purchased_alcoholic_beverage
+    type: multi
+    options:
+      - { id: o1, label: "purchased an alcoholic beverage for" }
+      - { id: o2, label: "(furnished[,]/[or] gave[,]/[or] gave away) an alcoholic beverage to" }
+    prompt: "Which apply? (one or more)"
+  - id: himself_herself
+    type: multi
+    options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "another person" } ]
+    prompt: "Which apply? (one or more)"
+  - id: alcoholic_beverage_includes
+    type: boolean
+    prompt: "Include “An alcoholic beverage includes ___.”?"
+  - id: great_bodily_injury_is
+    type: boolean
+    prompt: "Include “Great bodily injury is significant or substantial physical injury. It…”?"
+  - id: death_2
+    type: multi
+    options: [ { id: o1, label: death }, { id: o2, label: injury } ]
+    prompt: "Which apply? (one or more)"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of (death/[or] great bodily injury).…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+  - id: employee
+    type: multi
+    options: [ { id: o1, label: employee }, { id: o2, label: agent } ]
+    prompt: "Which apply? (one or more)"
+  - id: his_her_employee_agent
+    type: boolean
+    prompt: "Include “or (his/her) (employee/[or] agent)”?"
+  - id: including_driver_license_identification
+    type: boolean
+    prompt: "Include “including a driver’s license or an identification card issued to a pe…”?"
+  - id: agent_is_person_who
+    type: boolean
+    prompt: "Include “An agent is a person who is authorized to act for the defendant in de…”?"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant did not unlawfully furnish an alcoholic bever…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { opt: [ unlawfully ], if: unlawfully }
+    - " "
+    - any: purchasing_alcoholic_beverage
+      options:
+        - [ "purchasing an alcoholic beverage for", { sep: "," } ]
+        - - { sep: or }
+          - " "
+          - any: furnishing
+            options:
+              - [ furnishing, { sep: "," } ]
+              - [ { sep: or }, " giving", { sep: "," } ]
+              - [ { sep: or }, " giving away" ]
+          - " an alcoholic beverage to"
+          - { sep: "," }
+    - " a person under 21 years old causing "
+    - { any: death, options: [ [ death ], [ { sep: or }, " great bodily injury" ] ] }
+    - " "
+    - opt: [ "in violation of Business and Professions Code section 25658" ]
+      if: in_violation_business_professions
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " "
+          - any: purchased_alcoholic_beverage
+            options:
+              - [ "purchased an alcoholic beverage for", { sep: "," } ]
+              - - { sep: or }
+                - " "
+                - any: furnished
+                  options: [ [ furnished, { sep: "," } ], [ { sep: or }, " gave", { sep: "," } ], [ { sep: or }, " gave away" ] ]
+                - " an alcoholic beverage to"
+                - { sep: "," }
+          - " "
+          - { field: "person_under_21.name", hint: "insert name of person under 21" }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { field: "person_under_21.name", hint: "insert name of person under 21" }
+          - " was under 21 years old"
+        end: ";"
+      - n: "3"
+        text:
+          - { field: "person_under_21.name", hint: "insert name of person under 21" }
+          - " consumed the alcoholic beverage"
+        end: ";"
+      - n: "4"
+        text:
+          - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
+          - " consumption of the alcoholic beverage caused "
+          - { any: death, options: [ [ death ], [ { sep: or }, " great bodily injury" ] ] }
+          - " to "
+          - any: himself_herself
+            options:
+              - [ { pronoun: person_under_21, forms: [ himself, herself ], bare: true } ]
+              - [ { sep: or }, " another person" ]
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "alcoholic beverage" }
+    - " is a liquid or solid material intended to be consumed that contains one-half of 1 percent or more of alcohol by volume. "
+    - opt:
+        - "An "
+        - { em: "alcoholic beverage" }
+        - " includes "
+        - field: "text.type_s_beverage_s"
+          hint: "insert type[s] of beverage[s] from Bus. & Prof. Code, § 23004, e.g., wine, beer"
+        - "."
+      if: alcoholic_beverage_includes
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " is significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_is
+  - - "An act causes "
+    - { any: death, options: [ [ death ], [ { sep: or }, " great bodily injury" ] ] }
+    - " if the "
+    - { any: death_2, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+    - " is the direct, natural, and probable consequence of the act and the "
+    - { any: death_2, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+    - " would not have happened without the act. A "
+    - { em: "natural and probable consequence" }
+    - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all the circumstances established by the evidence."
+  - - opt:
+        - "There may be more than one cause of "
+        - { any: death, options: [ [ death ], [ { sep: or }, " great bodily injury" ] ] }
+        - ". An act causes "
+        - { any: death_2, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+        - " only if it is a substantial factor in causing the "
+        - { any: death_2, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+        - ". A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it does not need to be the only factor that causes the "
+        - { any: death_2, options: [ [ death ], [ { sep: or }, " injury" ] ] }
+        - "."
+      if: there_may_be_more
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - { note: "Defense: Good Faith Belief at Least 21" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that "
+        - { field: "person_under_21.name", hint: "insert name of person under 21" }
+        - " was at least 21 years old. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe that "
+        - { field: "person_under_21.name", hint: "insert name of person under 21" }
+        - " was at least 21 years old. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty
+  - note: "Defense: Actual Reliance on Identification"
+    governs: [ defendant_did_not_unlawfully ]
+  - opt:
+      - - "The defendant did not unlawfully furnish an alcoholic beverage to a person under 21 years old if:"
+      - elements:
+          - n: "1"
+            text:
+              - "The defendant "
+              - opt:
+                  - "or "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " "
+                  - { any: employee, options: [ [ employee ], [ { sep: or }, " agent" ] ] }
+                if: his_her_employee_agent
+              - " demanded to see a government-issued document as evidence of "
+              - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
+              - " age and identity"
+            end: ";"
+          - n: "2"
+            text:
+              - { field: "person_under_21.name", hint: "insert name of person under 21" }
+              - " showed the defendant "
+              - opt:
+                  - "or "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " "
+                  - { any: employee, unopened: e1, options: [ [ employee ], [ { sep: or }, " agent" ] ] }
+                if: his_her_employee_agent
+              - " a government-issued document, or what appeared to be a government-issued document, as evidence of "
+              - { pronoun: person_under_21, forms: [ his, her ] }
+              - " age and identity"
+            end: ";"
+          - n: "3"
+            text:
+              - "The defendant "
+              - opt:
+                  - "or "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " "
+                  - { any: employee, unopened: e1, options: [ [ employee ], [ { sep: or }, " agent" ] ] }
+                if: his_her_employee_agent
+              - " actually relied on the document as evidence of "
+              - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
+              - " age and identity"
+            end: "."
+            and: "AND"
+      - - "As used here, a "
+        - { em: "government-issued document" }
+        - " is a document "
+        - opt:
+            - "including a driver’s license or an identification card issued to a person in the armed forces"
+          if: including_driver_license_identification
+        - " that has been, or appears to have been, issued by a government agency and contains the person’s name, date of birth, description, and picture. The government-issued document does not have to be genuine."
+      - - opt:
+            - "An "
+            - { em: agent }
+            - " is a person who is authorized to act for the defendant in dealings with other people."
+          if: agent_is_person_who
+      - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not actually rely on a government-issued document, or what appeared to be a government-issued document, as evidence of "
+        - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
+        - " age and identity. If the People have not met this burden, you must find the defendant not guilty of this crime."
+    if: defendant_did_not_unlawfully
+people: { person_under_21: { label: "Person under 21", uses: [ name ] } }

@@ -1,0 +1,53 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_business_professions": false,
+    "parent_guardian": "o1",
+    "who_was_in_company": false,
+    "consume_alcoholic_beverage": [
+      "o1"
+    ],
+    "and": false,
+    "was_were": "o1",
+    "both": false,
+    "consuming_alcoholic_beverage": [
+      "o1"
+    ],
+    "had_blood_alcohol": [
+      "o2"
+    ],
+    "alcoholic_beverage_includes": true,
+    "defendant_is_not_guilty": false,
+    "there_may_be_more": true,
+    "under_law_person_becomes": false,
+    "in_evaluating_test_results": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "defendant_child": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    },
+    "person_under_18": {
+      "name": "Riley Placeholder",
+      "title": "highway patrol officer",
+      "agency": "the Department of Fish and Wildlife",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "controlled_substance_listed_in": "example controlled substance listed in",
+    "f4": "example f4",
+    "name_defendant_child_other": "example name defendant child other",
+    "name_other_person_under": "example name other person under",
+    "type_s_beverage_s": "example type s beverage s"
+  }
+}

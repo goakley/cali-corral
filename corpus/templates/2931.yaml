@@ -1,0 +1,82 @@
+# CALCRIM No. 2931. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2931"
+title: "Trespass: Unlawfully Occupying Property (Pen. Code, § 602(m))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2026"
+  body_sha256: "89f67dd51a97901d6dfb12ed4a8f61446032e91a07833a513d2bb4b73615a472"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 602(m)”?"
+  - id: land
+    type: multi
+    options: [ { id: o1, label: land }, { id: o2, label: "a building" } ]
+    prompt: "Which apply? (one or more)"
+  - id: owner
+    type: multi
+    options:
+      - { id: o1, label: owner }
+      - { id: o2, label: "owner’s agent" }
+      - { id: o3, label: "person in lawful possession of the property" }
+    prompt: "Which apply? (one or more)"
+  - id: land_2
+    type: multi
+    options: [ { id: o1, label: land }, { id: o2, label: building } ]
+    prompt: "Which apply? (one or more)"
+  - id: agent_is_person_who
+    type: boolean
+    prompt: "Include “An agent is a person who is authorized to act for someone else in dea…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with trespassing "
+    - opt: [ "in violation of Penal Code section 602", "(", m, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully entered "
+          - { any: land, options: [ [ land ], [ { sep: or }, " a building" ] ] }
+          - " belonging to someone else without the consent of the "
+          - any: owner
+            options:
+              - [ owner, { sep: "," } ]
+              - [ { sep: or }, " owner’s agent", { sep: "," } ]
+              - [ { sep: or }, " person in lawful possession of the property" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "After the defendant entered, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " occupied the "
+          - { any: land_2, options: [ [ land ], [ { sep: or }, " building" ] ] }
+          - " without the consent of the "
+          - any: owner
+            options:
+              - [ owner, { sep: "," } ]
+              - [ { sep: or }, " owner’s agent", { sep: "," } ]
+              - [ { sep: or }, " person in lawful possession of the property" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant occupied some part of the "
+          - { any: land_2, options: [ [ land ], [ { sep: or }, " building" ] ] }
+          - " continuously until removed"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is a person who is authorized to act for someone else in dealings with third parties."
+      if: agent_is_person_who

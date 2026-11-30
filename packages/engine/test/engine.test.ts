@@ -501,6 +501,61 @@ describe("conditions", () => {
       "Decide whether:\n\nThe defendant acted with intent.",
     );
   });
+  it("gives unbracketed alternatives together with nothing between them (2917)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            {
+              alt: "one",
+              bare: true,
+              options: [
+                { elements: [{ n: "1A", text: "Lingered", end: ";" }] },
+                { elements: [{ n: "1B", text: "Remained", end: ";" }] },
+              ],
+            },
+            { n: "2", text: "Two", end: ".", and: "AND" },
+          ],
+        },
+      ],
+      [multiQ("one", "a", "b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["1A. Lingered;", "1B. Remained;", "AND", "2. Two."]);
+    expect(jury(t, { answers: { one: ["a", "b"] } })).toBe(
+      "1A. Lingered;\n\n1B. Remained;\n\nAND\n\n2. Two.",
+    );
+    expect(jury(t, { answers: { one: ["b"] } })).toBe("1. Remained;\n\nAND\n\n2. Two.");
+  });
+  it('reads "[; or/.]" printed after the bracket as "(; or/.)" (2952)', () => {
+    const t = tpl(
+      [
+        "Not guilty if:",
+        {
+          alts: "defense",
+          options: [
+            { text: "Sam was trespassing", end: "[; or/.]", endOutside: true },
+            { text: "Sam provoked the dog", end: "[; or/.]", endOutside: true },
+            { text: "The dog was working", end: "." },
+          ],
+        },
+      ],
+      [multiQ("defense", "a", "b", "c")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "Not guilty if:",
+      "[Sam was trespassing][; or/.]",
+      "[Sam provoked the dog][; or/.]",
+      "[The dog was working.]",
+    ]);
+    expect(jury(t, { answers: { defense: ["a", "c"] } })).toBe(
+      "Not guilty if:\n\nSam was trespassing; or\n\nThe dog was working.",
+    );
+    expect(jury(t, { answers: { defense: ["b"] } })).toBe(
+      "Not guilty if:\n\nSam provoked the dog.",
+    );
+  });
   it('labels "(2A/1)" as 2A after an unlettered element, else by number (2623)', () => {
     const t = tpl(
       [

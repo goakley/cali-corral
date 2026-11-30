@@ -1,0 +1,163 @@
+# CALCRIM No. 2982. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2982"
+title: "Persuading, Luring, or Transporting a Minor Under 14 Years of Age (Pen. Code, § 272(b)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006"
+  body_sha256: "394d4e835d7027803b618fd91d2570891212a6ee53b7fda8986200b9ebc70b51"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 272(b)(1)”?"
+  - id: attempt_persuade_lure_transport
+    type: boolean
+    prompt: "Include “, or attempt to persuade, lure, or transport,”?"
+  - id: legal_guardian_custodian
+    type: boolean
+    prompt: "Include “, legal guardian, or custodian”?"
+  - id: home
+    type: multi
+    options:
+      - { id: o1, label: "___’s home" }
+      - id: o2
+        label: "any location known by ___’s parent[, legal guardian, or custodian] as a place w…"
+    prompt: "Which apply? (one or more)"
+  - { id: legal_guardian, type: boolean, prompt: "Include “or legal guardian”?" }
+  - id: element_9
+    type: boolean
+    prompt: "Include element 9 (“The defendant was not acting in an emergency situ…”)?"
+  - id: contact_communication_includes_use
+    type: boolean
+    prompt: "Include “Contact or communication includes the use of a telephone or the Inter…”?"
+  - id: internet_means_global_information
+    type: boolean
+    prompt: "Include “Internet means the global information system that is logically linked…”?"
+  - id: emergency_situation_is_situation
+    type: boolean
+    prompt: "Include “An emergency situation is a situation where a child is threatened wit…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with persuading, luring, or transporting a minor who is under 14 years of age "
+    - opt: [ "in violation of Penal Code section 272", "(", b, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant contacted or communicated with "
+          - { field: "minor.name", hint: "insert name of minor" }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " an adult stranger to the minor"
+        end: ";"
+      - n: "3"
+        text:
+          - { field: "minor.name", hint: "insert name of minor" }
+          - " was under 14 years of age at the time"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " contacting or communicating with "
+          - { field: "minor.name", hint: "insert name of minor" }
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant knew or reasonably should have known that "
+          - { field: "minor.name", hint: "insert name of minor" }
+          - " was under 14 years of age at the time"
+        end: ";"
+      - n: "6"
+        text:
+          - "The defendant contacted or communicated with "
+          - { field: "minor.name", hint: "insert name of minor" }
+          - " with the intent to persuade, lure, or transport"
+          - opt: [ ", or attempt to persuade, lure, or transport," ]
+            if: attempt_persuade_lure_transport
+          - " "
+          - { pronoun: minor, forms: [ him, her ] }
+          - ", for any purpose, away from "
+          - any: home
+            options:
+              - [ { field: "minor.name", hint: "insert name of minor", possessive: "’s" }, " home" ]
+              - - { sep: or }
+                - " any location known by "
+                - { field: "minor.name", hint: "insert name of minor", possessive: "’s" }
+                - " parent"
+                - { opt: [ ", legal guardian, or custodian" ], if: legal_guardian_custodian }
+                - " as a place where the child is located"
+        end: ";"
+      - n: "7"
+        text:
+          - "The defendant did not have the express consent of "
+          - { field: "minor.name", hint: "insert name of minor", possessive: "’s" }
+          - " parent "
+          - { opt: [ "or legal guardian" ], if: legal_guardian }
+        end: ";"
+      - n: "8"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to avoid the consent of "
+          - { field: "minor.name", hint: "insert name of minor", possessive: "’s" }
+          - " parent "
+          - { opt: [ "or legal guardian" ], if: legal_guardian }
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 9 when instructing on an emergency situation."
+        governs: [ element_9 ]
+      - n: "9"
+        text: [ "The defendant was not acting in an emergency situation" ]
+        end: "."
+        and: "AND"
+        if: element_9
+  - - "An "
+    - { em: "adult stranger" }
+    - " is a person at least 21 years old who has no substantial relationship with the child or is merely a casual acquaintance, or who has established or promoted a relationship with the child for the primary purpose of victimization."
+  - - { em: "Express consent" }
+    - " means oral or written permission that is positive, direct, and unequivocal, requiring no inference or implication to supply its meaning."
+  - - opt:
+        - { em: "Contact" }
+        - " or "
+        - { em: communication }
+        - " includes the use of a telephone or the Internet."
+      if: contact_communication_includes_use
+  - - opt:
+        - { em: "Internet" }
+        - " means the global information system that is logically linked together by a globally unique address space based on the Internet Protocol "
+        - "("
+        - "IP"
+        - ")"
+        - ", or its subsequent extensions, and that is able to support communications using the Transmission Control Protocol/Internet Protocol "
+        - "("
+        - "TCP/IP"
+        - ")"
+        - " suite, or its subsequent extensions, or other IP-compatible protocols, and that provides, uses, or makes accessible, either publicly or privately, high-level services layered on the communications and related infrastructure described in this definition."
+      if: internet_means_global_information
+  - - opt:
+        - "An "
+        - { em: "emergency situation" }
+        - " is a situation where a child is threatened with imminent bodily, emotional, or psychological harm."
+      if: emergency_situation_is_situation
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+people: { minor: { label: "Minor", uses: [ name ] } }

@@ -1,0 +1,82 @@
+# CALCRIM No. 2961. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2961"
+title: "Purchase of Alcoholic Beverage by Person Under 21 (Bus. & Prof. Code, § 25658(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "af454856941b5b0afa2e47d80d91c9580270fbcf5f031dd35af25824f42aa3c2"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: drinking_consuming
+    type: choice
+    options: [ { id: o1, label: drinking }, { id: o2, label: consuming } ]
+    prompt: "Choose one"
+  - id: purchasing
+    type: multi
+    options: [ { id: o1, label: purchasing }, { id: o2, label: "(drinking/consuming)" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_business_professions
+    type: boolean
+    prompt: "Include “in violation of Business and Professions Code section 25658(b)”?"
+  - id: drank_consumed
+    type: choice
+    options: [ { id: o1, label: drank }, { id: o2, label: consumed } ]
+    prompt: "Choose one"
+  - id: element_1_alternative
+    type: choice
+    options: [ { id: o1, label: "1A—purchased" }, { id: o2, label: "1B—drank or consumed" } ]
+    prompt: "Which alternative for element 1?"
+  - id: alcoholic_beverage_includes
+    type: boolean
+    prompt: "Include “An alcoholic beverage includes ___.”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: purchasing
+      options:
+        - [ purchasing ]
+        - [ { sep: or }, " ", { choice: drinking_consuming, options: [ [ drinking ], [ consuming ] ] } ]
+    - " an alcoholic beverage when under 21 years old "
+    - opt: [ "in violation of Business and Professions Code section 25658", "(", b, ")" ]
+      if: in_violation_business_professions
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—purchased"
+            elements: [ { n: "1", text: [ "The defendant purchased an alcoholic beverage" ], end: ";" } ]
+          - note: "Alternative 1B—drank or consumed"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - { choice: drank_consumed, options: [ [ drank ], [ consumed ] ] }
+                  - " an alcoholic beverage at a business that was lawfully licensed to sell alcoholic beverages"
+                end: ";"
+      - n: "2"
+        text: [ "At the time, the defendant was under 21 years old" ]
+        end: "."
+        and: "AND"
+  - - "An "
+    - { em: "alcoholic beverage" }
+    - " is a liquid or solid material intended to be consumed that contains one-half of 1 percent or more of alcohol by volume. "
+    - opt:
+        - "An "
+        - { em: "alcoholic beverage" }
+        - " includes "
+        - field: "text.type_s_beverage_s"
+          hint: "insert type[s] of beverage[s] from Bus. & Prof. Code, § 23004, e.g., wine, beer"
+        - "."
+      if: alcoholic_beverage_includes
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

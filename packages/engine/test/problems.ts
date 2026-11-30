@@ -12,7 +12,7 @@ import type { Block, Element, ElementItem, RenderInput, Template } from "../src/
 import { toInlines } from "../src/walk.ts";
 
 /** Slashes CALCRIM prints as literal text, outside any alternative. */
-const ALLOWED_SLASH = /\b(and\/or|social\/interpersonal)\b/gi;
+const ALLOWED_SLASH = /\b(and\/or|social\/interpersonal|Protocol\/Internet|TCP\/IP)\b/gi;
 
 /** Problems in one rendered block's text. */
 export function textProblems(text: string): string[] {

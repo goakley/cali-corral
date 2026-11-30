@@ -643,6 +643,43 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [2846](review/2800.md) | Proof of Unreported Taxable Income: Must Still Prove Elements of Offense | machine-checked |
 | [2860](review/2800.md) | Defense: Good Faith Belief Conduct Legal | machine-checked |
 | [2861](review/2800.md) | Defense: Reliance on Professional Advice | machine-checked |
+| [2900](review/2900.md) | Vandalism (Pen. Code, § 594) | machine-checked |
+| [2901](review/2900.md) | Vandalism: Amount of Damage (Pen. Code, § 594(b)(1)) | machine-checked |
+| [2902](review/2900.md) | Damaging Phone or Electrical Line (Pen. Code, § 591) | machine-checked |
+| [2903](review/2900.md) | Damaging Wireless Communication Device (Pen. Code, § 591.5) | machine-checked |
+| [2915](review/2900.md) | Loitering (Pen. Code, § 647(h)) | machine-checked |
+| [2916](review/2900.md) | Loitering: Peeking (Pen. Code, § 647(i)) | machine-checked |
+| [2917](review/2900.md) | Loitering: About School (Pen. Code, § 653b) | machine-checked |
+| [2929](review/2900.md) | Trespass After Making Credible Threat (Pen. Code, § 601(a)) | machine-checked |
+| [2930](review/2900.md) | Trespass: To Interfere With Business (Pen. Code, § 602(k)) | machine-checked |
+| [2931](review/2900.md) | Trespass: Unlawfully Occupying Property (Pen. Code, § 602(m)) | machine-checked |
+| [2932](review/2900.md) | Trespass: Entry Into Dwelling (Pen. Code, § 602.5(a) & (b)) | machine-checked |
+| [2933](review/2900.md) | Trespass: Person Present (Pen. Code, § 602.5(b)) | machine-checked |
+| [2950](review/2900.md) | Failing to Maintain Control of a Dangerous Animal (Pen. Code, § 399) | machine-checked |
+| [2951](review/2900.md) | Negligent Control of Attack Dog (Pen. Code, § 399.5) | machine-checked |
+| [2952](review/2900.md) | Defenses: Negligent Control of Attack Dog (Pen. Code, § 399.5(c)) | machine-checked |
+| [2953](review/2900.md) | Cruelty to Animals (Pen. Code, § 597(a)) | machine-checked |
+| [2960](review/2900.md) | Possession of Alcoholic Beverage by Person Under 21 (Bus. & Prof. Code, § 25662(a)) | machine-checked |
+| [2961](review/2900.md) | Purchase of Alcoholic Beverage by Person Under 21 (Bus. & Prof. Code, § 25658(b)) | machine-checked |
+| [2962](review/2900.md) | Selling or Furnishing Alcoholic Beverage to Person Under 21 (Bus. & Prof. Code, § 25658(a)) | machine-checked |
+| [2963](review/2900.md) | Permitting Person Under 21 to Consume Alcoholic Beverage (Bus. & Prof. Code, § 25658(d)) | machine-checked |
+| [2964](review/2900.md) | Purchasing Alcoholic Beverage for Person Under 21: Resulting in Death or Great Bodily Injury (Bus. & Prof. Code, § 25658(a) & (c)) | machine-checked |
+| [2965](review/2900.md) | Parent Permitting Child to Consume Alcoholic Beverage: Causing Traffic Collision (Bus. & Prof. Code, § 25658.2) | machine-checked |
+| [2966](review/2900.md) | Disorderly Conduct: Under the Influence in Public (Pen. Code, § 647(f)) | machine-checked |
+| [2980](review/2900.md) | Contributing to Delinquency of Minor (Pen. Code, § 272) | machine-checked |
+| [2981](review/2900.md) | Failure to Provide (Pen. Code, § 270) | machine-checked |
+| [2982](review/2900.md) | Persuading, Luring, or Transporting a Minor Under 14 Years of Age (Pen. Code, § 272(b)(1)) | machine-checked |
+| [2990](review/2900.md) | Bookmaking (Pen. Code, § 337a(a)(1)) | machine-checked |
+| [2991](review/2900.md) | Pool Selling (Pen. Code, § 337a(a)(1)) | machine-checked |
+| [2992](review/2900.md) | Keeping a Place for Recording Bets (Pen. Code, § 337a(a)(2)) | machine-checked |
+| [2993](review/2900.md) | Receiving or Holding Bets (Pen. Code, § 337a(a)(3)) | machine-checked |
+| [2994](review/2900.md) | Recording Bets (Pen. Code, § 337a(a)(4)) | machine-checked |
+| [2995](review/2900.md) | Permitting Place to Be Used for Betting Activities (Pen. Code, § 337a(a)(5)) | machine-checked |
+| [2996](review/2900.md) | Betting or Wagering (Pen. Code, § 337a(a)(6)) | machine-checked |
+| [2997](review/2900.md) | Money Laundering (Pen. Code, § 186.10) | machine-checked |
+| [3001](review/3000.md) | Failure to Appear While on Bail (Pen. Code, § 1320.5) | machine-checked |
+| [3002](review/3000.md) | Failure to Appear While on Own Recognizance Release (Pen. Code, § 1320) | machine-checked |
+| [3010](review/3000.md) | Eavesdropping or Recording Confidential Communication (Pen. Code, § 632(a)) | machine-checked |
 | [3470](review/3400.md) | Right to Self-Defense or Defense of Another (Non-Homicide) | approved |
 | [3517](review/3500.md) | Deliberations and Completion of Verdict Forms: For Use When Lesser Included Offenses and Greater Crimes Are Not Separately Charged and the Jury Receives Guilty and Not Guilty Verdict Forms for Greater and Lesser Offenses (Non-Homicide) | machine-checked |
 | [3550](review/3500.md) | Pre-Deliberation Instructions | machine-checked |

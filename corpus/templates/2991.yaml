@@ -1,0 +1,46 @@
+# CALCRIM No. 2991. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2991"
+title: "Pool Selling (Pen. Code, § 337a(a)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "718c0ddacdbeb1f75809684fa152a76709e26ce385e4c7cab6519e43e4b985bb"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 337a(a)(1)”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that the event that is the subject of a betting p…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with pool selling "
+    - opt: [ "in violation of Penal Code section 337a", "(", a, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant sold or distributed shares or chances in a betting pool" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " acted, the defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " selling or distributing shares or chances in a betting pool"
+        end: "."
+        and: "AND"
+  - - "The defendant does not need to be involved in selling or distributing shares or chances as a business or occupation. A single act that violates the statute is sufficient. "
+    - opt:
+        - "It is not necessary that the event that is the subject of a betting pool actually take place."
+      if: it_is_not_necessary

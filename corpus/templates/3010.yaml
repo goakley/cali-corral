@@ -1,0 +1,108 @@
+# CALCRIM No. 3010. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3010"
+title: "Eavesdropping or Recording Confidential Communication (Pen. Code, § 632(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2022"
+  body_sha256: "5b9eea1710cb7042c6d51a9971c0e32ebcc3247112f71917a725ef975a8ca4dc"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 632(a)”?"
+  - id: conversation_communication
+    type: choice
+    options: [ { id: o1, label: conversation }, { id: o2, label: communication } ]
+    prompt: "Choose one"
+  - id: an_or_a
+    type: choice
+    options: [ { id: o1, label: an }, { id: o2, label: a } ]
+    prompt: "Choose one"
+  - id: electronic_amplifying_recording
+    type: choice
+    options: [ { id: o1, label: "electronic amplifying" }, { id: o2, label: recording } ]
+    prompt: "Choose one"
+  - { id: other, type: boolean, prompt: "Include “other”?" }
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The defendant was not an officer, agent, or emplo…”)?"
+  - id: confidential_communication_does_not
+    type: boolean
+    prompt: "Include “A confidential communication does not include a communication made in…”?"
+  - { id: individual_plural, type: boolean, prompt: "Include the “s” in “individual[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with using an electronic device to eavesdrop on or to record a confidential communication "
+    - opt: [ "in violation of Penal Code section 632", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intentionally listened to or recorded a "
+          - { choice: conversation_communication, options: [ [ conversation ], [ communication ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant listened to or recorded the "
+          - { choice: conversation_communication, options: [ [ conversation ], [ communication ] ] }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " used "
+          - { choice: an_or_a, options: [ [ an ], [ a ] ] }
+          - " "
+          - choice: electronic_amplifying_recording
+            options: [ [ "electronic amplifying" ], [ recording ] ]
+          - " device"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant listened to or recorded the "
+          - { choice: conversation_communication, options: [ [ conversation ], [ communication ] ] }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did not have the consent of all the individuals who were party to the "
+          - { choice: conversation_communication, options: [ [ conversation ], [ communication ] ] }
+        end: ";"
+      - n: "4"
+        text:
+          - "At least one of the "
+          - { opt: [ other ], if: other }
+          - " individuals who were party to the "
+          - { choice: conversation_communication, options: [ [ conversation ], [ communication ] ] }
+          - " intended that the "
+          - { choice: conversation_communication, options: [ [ conversation ], [ communication ] ] }
+          - " be confidential"
+        end: ";"
+      - n: "5"
+        text:
+          - "The individual"
+          - { opt: [ s ], if: individual_plural }
+          - " who intended that the "
+          - { choice: conversation_communication, options: [ [ conversation ], [ communication ] ] }
+          - " be confidential had objectively reasonable grounds to believe that the "
+          - { choice: conversation_communication, options: [ [ conversation ], [ communication ] ] }
+          - " would be confidential"
+        end: "(;/.)"
+        and: "[AND]"
+      - n: "6"
+        text:
+          - "The defendant was not an officer, agent, or employee of a public communications utility company acting in the lawful performance of "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties"
+        end: "."
+        and: "[AND]"
+        if: element_6
+        andOutside: true
+        note: "Give element 6 if evidence shows defendant may have been an officer, agent, or employee of a public communications utility."
+  - - opt:
+        - "A "
+        - { em: "confidential communication" }
+        - " does not include a communication made in a public gathering or in any legislative, judicial, executive, or administrative proceeding open to the public, or in any other circumstance in which the parties to the communication may reasonably expect that the communication may be overheard or recorded."
+      if: confidential_communication_does_not

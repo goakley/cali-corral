@@ -1,0 +1,920 @@
+# CALCRIM No. 2980. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2980"
+title: "Contributing to Delinquency of Minor (Pen. Code, § 272)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2015, August 2016"
+  body_sha256: "26acf0a9ea2fae869f7a77ea90edbff5fb5e3b7a24c85cf88bc4cf51d0a59b18"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The bullet on obscene matter opens “(Depicting a child in/[,] [or] (K/k)nowingly (developing/…” but never closes the outer list: “…[or] exchanging,) any (film/…” closes only the list of verbs. Read as closing before “any”: “(Depicting a child in/[,] [or] Knowingly (developing/…/exchanging,)) any (film/…/slide)”."
+    evidence: "calcrim-2026, PDF p. 2138, line 42 (“• [(Depicting a child in/[,] [or] (K/k)nowingly (developing/[,]”) and p. 2139, line 3 (“through electronic or digital media/[,] [or] exchanging,) any (film/”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 272”?"
+  - id: element_1
+    type: boolean
+    prompt: "Give Alternative A (caused or encouraged minor to come under jurisdiction of juvenile court), elements 1–2?"
+  - id: committed_act
+    type: multi
+    options: [ { id: o1, label: "committed an act" }, { id: o2, label: "failed to perform a duty" } ]
+    prompt: "Which apply? (one or more)"
+  - id: doing_so
+    type: multi
+    options: [ { id: o1, label: "doing so" }, { id: o2, label: "failing to do so" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: causing
+    type: multi
+    options: [ { id: o1, label: causing }, { id: o2, label: encouraging } ]
+    prompt: "Which apply? (one or more)"
+  - id: caused
+    type: multi
+    options:
+      - { id: o1, label: caused }
+      - { id: o2, label: encouraged }
+      - { id: o3, label: "contributed to (causing/[or] encouraging)" }
+    prompt: "Which apply? (one or more)"
+  - { id: continue_be, type: boolean, prompt: "Include “or continue to be”?" }
+  - id: dependent_delinquent
+    type: choice
+    options: [ { id: o1, label: dependent }, { id: o2, label: delinquent } ]
+    prompt: "Choose one"
+  - id: act
+    type: multi
+    options:
+      - { id: o1, label: act }
+      - { id: o2, label: "failure to act" }
+      - { id: o3, label: threat }
+      - { id: o4, label: command }
+      - { id: o5, label: persuasion }
+    prompt: "Which apply? (one or more)"
+  - id: minor_delinquent_child_juvenile
+    type: choice
+    options:
+      - { id: o1, label: minor }
+      - { id: o2, label: "delinquent child of the juvenile court" }
+      - { id: o3, label: "dependent child of the juvenile court" }
+    prompt: "Choose one"
+  - id: do_any_act_follow
+    type: choice
+    options:
+      - { id: o1, label: "Do any act" }
+      - { id: o2, label: "Follow any course of conduct" }
+      - { id: o3, label: "Live in a way" }
+    prompt: "Choose one"
+  - id: defendant_by_act_failure
+    type: boolean
+    prompt: "Give Alternative B (induced minor to come or remain under jurisdiction of juvenile court or not to follow court order)?"
+  - { id: either, type: boolean, prompt: "Include “either”?" }
+  - id: general_criminal_intent
+    type: multi
+    options: [ { id: o1, label: "general criminal intent" }, { id: o2, label: "criminal negligence" } ]
+    prompt: "Which apply? (one or more)"
+  - id: fail_do_required_act
+    type: boolean
+    prompt: "Include “or fail to do the required act”?"
+  - id: in_order_act_with
+    type: boolean
+    prompt: "Include “In order to act with general criminal intent, a person must not only…”?"
+  - id: criminal_negligence_involves_more
+    type: boolean
+    prompt: "Give the paragraph beginning “Criminal negligence involves more than ordinary carelessnes…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - { id: legal_guardian, type: boolean, prompt: "Include “or legal guardian”?" }
+  - id: parent_legal_guardian_has
+    type: boolean
+    prompt: "Include “A parent [or legal guardian] has a duty to exercise reasonable care,…”?"
+  - id: guardian_means_legal_guardian
+    type: boolean
+    prompt: "Include “A guardian means the legal guardian of a child.”?"
+  - { id: guardian, type: boolean, prompt: "Include “or guardian”?" }
+  - id: minor_may_become_dependent
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if his or her parent [or guardia…”?"
+  - id: manner_in_which_less
+    type: boolean
+    prompt: "Include “The manner in which a less serious injury, if any, was inflicted, any…”?"
+  - id: serious_physical_harm_does
+    type: boolean
+    prompt: "Include “Serious physical harm does not include reasonable and age-appropriate…”?"
+  - { id: one_following, type: boolean, prompt: "Include “one of the following”?" }
+  - id: element_1_2
+    type: boolean
+    prompt: "Include element 1 (“The failure or inability of his or her parent [or…”)?"
+  - id: element_1_3
+    type: boolean
+    prompt: "Include element (1/2) (“The willful or negligent failure of his or her pa…”)?"
+  - id: element_1_4
+    type: boolean
+    prompt: "Include element (1/2/3) (“The inability of his or her parent [or guardian]…”)?"
+  - { id: guardian_2, type: boolean, prompt: "Include “or guardian’s”?" }
+  - id: mental_illness
+    type: multi
+    options:
+      - { id: o1, label: "mental illness" }
+      - { id: o2, label: "developmental disability" }
+      - { id: o3, label: "substance abuse" }
+    prompt: "Which apply? (one or more)"
+  - id: minor_cannot_become_dependent
+    type: boolean
+    prompt: "Include “A minor cannot become a dependent child based only on the fact that t…”?"
+  - id: deference_must_be_given
+    type: boolean
+    prompt: "Give the paragraph beginning “Deference must be given to a parent’s [or guardian’s] decis…”?"
+  - id: minor_may_be_dependent
+    type: boolean
+    prompt: "Include “A minor may be a dependent child only as long as necessary to protect…”?"
+  - id: minor_may_become_dependent_2
+    type: boolean
+    prompt: "Give the paragraph beginning “A minor may become a dependent child if he or she has suffe…”?"
+  - id: his_her_parent
+    type: multi
+    options:
+      - { id: o1, label: "his or her parent’s [or guardian’s] conduct" }
+      - id: o2
+        label: "the lack of a parent [or guardian] who is capable of providing appropriate care"
+    prompt: "Which apply? (one or more)"
+  - id: however_minor_cannot_become
+    type: boolean
+    prompt: "Include “However, a minor cannot become a dependent child on this basis if the…”?"
+  - id: minor_may_become_dependent_3
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if (his or her parent’s [or guar…”?"
+  - id: parent
+    type: multi
+    options: [ { id: o1, label: parent }, { id: o2, label: guardian } ]
+    prompt: "Which apply? (one or more)"
+  - id: his_her_parent_2
+    type: multi
+    options:
+      - { id: o1, label: "his or her (parent/[or] guardian)" }
+      - { id: o2, label: "a member of his or her household" }
+    prompt: "Which apply? (one or more)"
+  - id: minor_may_become_dependent_4
+    type: boolean
+    prompt: "Give the paragraph beginning “A minor may become a dependent child if he or she:”?"
+  - id: minor_may_become_dependent_5
+    type: boolean
+    prompt: "Give the paragraph beginning “A minor may become a dependent child if he or she is under…”?"
+  - id: minor_may_become_dependent_6
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if his or her parent [or guardia…”?"
+  - id: minor_may_become_dependent_7
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if he or she has been left witho…”?"
+  - id: minor_may_become_dependent_8
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if he or she has been voluntaril…”?"
+  - id: minor_may_become_dependent_9
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if his or her parent [or guardia…”?"
+  - id: minor_may_become_dependent_10
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if his or her relative or other…”?"
+  - id: minor_may_become_dependent_11
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if he or she has been freed for…”?"
+  - id: minor_may_become_dependent_12
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if he or she has been subjected…”?"
+  - id: minor_may_become_dependent_13
+    type: boolean
+    prompt: "Include “A minor may become a dependent child if his or her sibling has been a…”?"
+  - id: delinquent_child_is_minor
+    type: boolean
+    prompt: "Include “A delinquent child is a minor whom a court has found to have committe…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: delinquent_child_is_also
+    type: boolean
+    prompt: "Include “A delinquent child is [also] a minor who has violated a curfew based…”?"
+  - id: guardian_custodian
+    type: boolean
+    prompt: "Include “or guardian or custodian”?"
+  - id: delinquent_child_is_also_2
+    type: boolean
+    prompt: "Include “A delinquent child is [also] a minor who persistently or habitually r…”?"
+  - id: delinquent_child_is_also_3
+    type: boolean
+    prompt: "Include “A delinquent child is [also] a minor who ___.”?"
+  - id: rape
+    type: multi
+    options:
+      - { id: o1, label: rape }
+      - { id: o2, label: "statutory rape" }
+      - { id: o3, label: "rape in concert" }
+      - { id: o4, label: incest }
+      - { id: o5, label: sodomy }
+      - { id: o6, label: "lewd or lascivious acts on a child" }
+      - { id: o7, label: "oral copulation" }
+      - { id: o8, label: "sexual penetration" }
+      - { id: o9, label: "child molestation" }
+      - { id: o10, label: "employing a minor to perform obscene acts" }
+      - id: o11
+        label: "preparing, selling, or distributing obscene matter depicting a minor"
+    prompt: "Which apply? (one or more)"
+  - id: sexual_abuse_includes_rape
+    type: boolean
+    prompt: "Include “Sexual abuse includes (rape[,]/[and] statutory rape[,]/[and] rape in…”?"
+  - id: parent_guardian
+    type: choice
+    options: [ { id: o1, label: parent }, { id: o2, label: guardian }, { id: o3, label: "___" } ]
+    prompt: "Choose one"
+  - id: that_one_those
+    type: choice
+    options: [ { id: o1, label: that }, { id: o2, label: "one of those" } ]
+    prompt: "Choose one"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: or
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: any_penetration_however_slight
+    type: boolean
+    prompt: "Include “Any penetration, however slight, of the vagina or anal opening of one…”?"
+  - id: or_2
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: any_sexual_contact_between
+    type: boolean
+    prompt: "Include “Any sexual contact between the genitals or anal opening of one person…”?"
+  - id: unless_it_is_done
+    type: boolean
+    prompt: "Include “, unless it is done for a valid medical purpose”?"
+  - id: or_3
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: any_intrusion_by_one
+    type: boolean
+    prompt: "Include “Any intrusion by one person into the genitals or anal opening of anot…”?"
+  - id: or_4
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: or_5
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: however_sexual_abuse_does
+    type: boolean
+    prompt: "Include “However, sexual abuse does not include touching that may be reasonabl…”?"
+  - id: intentional_touching_genitals_intimate
+    type: boolean
+    prompt: "Include “The intentional touching of the genitals or intimate parts (including…”?"
+  - id: or_6
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: intentional_masturbation_perpetrator_genitals
+    type: boolean
+    prompt: "Include “The intentional masturbation of the perpetrator’s genitals in the chi…”?"
+  - id: someone_who_knows_that
+    type: choice
+    options:
+      - id: o1
+        label: "someone who knows that he or she is aiding, assisting, employing, using, persua…"
+      - id: o2
+        label: "a person responsible for a child’s welfare who knows that he or she is permitti…"
+    prompt: "Choose one"
+  - id: assist_others_engage_in
+    type: boolean
+    prompt: "Include “, or assist others to engage in,”?"
+  - id: prostitution
+    type: multi
+    options:
+      - { id: o1, label: prostitution }
+      - { id: o2, label: "a live performance involving obscene sexual conduct" }
+      - id: o3
+        label: "posing or modeling, alone or with others, for purposes of preparing a film, pho…"
+    prompt: "Which apply? (one or more)"
+  - id: or_7
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: parent_2
+    type: multi
+    options:
+      - { id: o1, label: parent }
+      - { id: o2, label: guardian }
+      - { id: o3, label: "foster parent" }
+      - id: o4
+        label: "licensed administrator or employee of a public or private residential home, res…"
+    prompt: "Which apply? (one or more)"
+  - id: or_8
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: person_responsible_for_child
+    type: boolean
+    prompt: "Include “A person responsible for a child’s welfare is a (parent[,]/[or] guard…”?"
+  - id: conduct_by_someone_who
+    type: boolean
+    prompt: "Include “Conduct by (someone who knows that he or she is aiding, assisting, em…”?"
+  - id: sexual_trafficking_child
+    type: multi
+    options:
+      - { id: o1, label: "the sexual trafficking of a child" }
+      - id: o2
+        label: "providing food, shelter, or payment to a child in exchange for the performance…"
+    prompt: "Which apply? (one or more)"
+  - id: commercial_sexual_exploitation_including
+    type: boolean
+    prompt: "Include “Commercial sexual exploitation including (the sexual trafficking of a…”?"
+  - id: developing
+    type: multi
+    options:
+      - { id: o1, label: developing }
+      - { id: o2, label: duplicating }
+      - { id: o3, label: printing }
+      - { id: o4, label: downloading }
+      - { id: o5, label: streaming }
+      - { id: o6, label: "accessing through electronic or digital media" }
+      - { id: o7, label: "[or] exchanging," }
+    prompt: "Which apply? (one or more)"
+  - id: depicting_child_in
+    type: multi
+    options:
+      - { id: o1, label: "Depicting a child in" }
+      - id: o2
+        label: "[or] (K/k)nowingly (developing/[,] duplicating/[,] printing/[,] downloading/[,]…"
+    prompt: "Which apply? (one or more)"
+  - id: film
+    type: multi
+    options:
+      - { id: o1, label: film }
+      - { id: o2, label: photograph }
+      - { id: o3, label: videotape }
+      - { id: o4, label: "video recording" }
+      - { id: o5, label: negative }
+      - { id: o6, label: "[or] slide" }
+    prompt: "Which apply? (one or more)"
+  - id: conduct_by_person
+    type: multi
+    options:
+      - id: o1
+        label: "conduct by a person engaged in legitimate medical, scientific, or educational a…"
+      - { id: o2, label: "lawful conduct between spouses" }
+      - { id: o3, label: "conduct by a person engaged in law enforcement activities" }
+      - id: o4
+        label: "conduct by an employee engaged in work for a commercial film developer while ac…"
+    prompt: "Which apply? (one or more)"
+  - id: however_sexual_abuse_does_2
+    type: boolean
+    prompt: "Include “However, sexual abuse does not include (conduct by a person engaged i…”?"
+  - id: depicting_child_in_k
+    type: boolean
+    prompt: "Include “(Depicting a child in/[,] [or] (K/k)nowingly (developing/[,] duplicat…”?"
+  - id: sexual_abuse_also_includes
+    type: boolean
+    prompt: "Give the paragraph beginning “Sexual abuse also includes, but is not limited to, the foll…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with contributing to the delinquency of a minor "
+    - { opt: [ "in violation of Penal Code section 272" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - note: "Alternative A—caused or encouraged minor to come under jurisdiction of juvenile court"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: committed_act
+            options: [ [ "committed an act" ], [ { sep: or }, " failed to perform a duty" ] ]
+        end: ";"
+        if: element_1
+        span: start
+      - n: "2"
+        text:
+          - "In "
+          - { any: doing_so, options: [ [ "doing so" ], [ { sep: or }, " failing to do so" ] ] }
+          - { opt: [ "," ], if: choice }
+          - " the defendant "
+          - any: caused
+            options:
+              - [ caused, { sep: "," } ]
+              - [ { sep: or }, " encouraged", { sep: "," } ]
+              - - { sep: or }
+                - " contributed to "
+                - { any: causing, options: [ [ causing ], [ { sep: or }, " encouraging" ] ] }
+          - " a minor to become "
+          - { opt: [ "or continue to be" ], if: continue_be }
+          - " a "
+          - { choice: dependent_delinquent, options: [ [ "dependent " ], [ delinquent ] ] }
+          - " child of the juvenile court"
+        end: "."
+        and: "AND"
+        if: element_1
+        span: end
+      - note: "Alternative B—induced minor to come or remain under jurisdiction of juvenile court or not to follow court order"
+  - opt:
+      - - "The defendant by "
+        - any: act
+          options:
+            - [ act, { sep: "," } ]
+            - [ { sep: or }, " failure to act", { sep: "," } ]
+            - [ { sep: or }, " threat", { sep: "," } ]
+            - [ { sep: or }, " command", { sep: "," } ]
+            - [ { sep: or }, " persuasion" ]
+        - " induced or tried to induce a "
+        - choice: minor_delinquent_child_juvenile
+          options:
+            - [ minor ]
+            - [ "delinquent child of the juvenile court" ]
+            - [ "dependent child of the juvenile court" ]
+        - " to do either of the following:"
+      - elements:
+          - n: "1"
+            text: [ "Fail or refuse to conform to a lawful order of the juvenile court" ]
+            end: ";"
+          - n: "2"
+            text:
+              - choice: do_any_act_follow
+                options: [ [ "Do any act" ], [ "Follow any course of conduct" ], [ "Live in a way" ] ]
+              - " that would cause or obviously tend to cause that person to become or remain a "
+              - { choice: dependent_delinquent, options: [ [ "dependent " ], [ delinquent ] ] }
+              - " child of the juvenile court"
+            end: "."
+            and: "OR"
+    if: defendant_by_act_failure
+  - - "In order to commit this crime, a person must act with "
+    - { opt: [ either ], if: either }
+    - " "
+    - any: general_criminal_intent
+      options: [ [ "general criminal intent" ], [ { sep: or }, " criminal negligence" ] ]
+    - "."
+  - - opt:
+        - "In order to act with "
+        - { em: "general criminal intent," }
+        - " a person must not only commit the prohibited act "
+        - { opt: [ "or fail to do the required act" ], if: fail_do_required_act }
+        - ", but must do so intentionally or on purpose. However, it is not required that he or she intend to break the law."
+      if: in_order_act_with
+  - opt:
+      - - { em: "Criminal negligence" }
+        - " involves more than ordinary carelessness, inattention, or mistake in judgment. A person acts with criminal negligence when:"
+      - elements:
+          - n: "1"
+            text:
+              - "He or she acts in a reckless way that creates a high risk of death or great bodily injury"
+            end: ";"
+          - n: "2"
+            text: [ "A reasonable person would have known that acting in that way would create such a risk" ]
+            end: "."
+            and: "AND"
+      - - "In other words, a person acts with criminal negligence when the way he or she acts is so different from the way an ordinarily careful person would act in the same situation that his or her act amounts to disregard for human life or indifference to the consequences of that act."
+    if: criminal_negligence_involves_more
+  - [ "A ", { em: minor }, " is a person under 18 years old." ]
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - "A parent "
+        - { opt: [ "or legal guardian" ], if: legal_guardian }
+        - " has a duty to exercise reasonable care, supervision, protection, and control over his or her minor child."
+      if: parent_legal_guardian_has
+  - - opt: [ "A ", { em: guardian }, " means the legal guardian of a child." ]
+      if: guardian_means_legal_guardian
+  - { note: "A. Dependent Child Defined: Physical Abuse" }
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if his or her parent "
+        - { opt: [ "or guardian" ], if: guardian }
+        - " has intentionally inflicted serious physical harm on him or her, or there is a substantial risk that the parent "
+        - { opt: [ "or guardian" ], if: guardian }
+        - " will do so."
+      if: minor_may_become_dependent
+  - - opt:
+        - "The manner in which a less serious injury, if any, was inflicted, any history of repeated infliction of injuries on the child or the child’s siblings, or a combination of these and other actions by the parent or guardian may be relevant to whether the child is at substantial risk of serious physical harm."
+      if: manner_in_which_less
+  - - opt:
+        - { em: "Serious physical harm" }
+        - " does not include reasonable and age-appropriate spanking of the buttocks when there is no evidence of serious physical injury."
+      if: serious_physical_harm_does
+  - { note: "B. Dependent Child Defined: Neglect", governs: [ minor_may_become_dependent_2 ] }
+  - opt:
+      - - "A minor may become a "
+        - { em: "dependent child" }
+        - " if he or she has suffered, or is at substantial risk of suffering, serious physical harm or illness as a result of "
+        - { opt: [ "one of the following" ], if: one_following }
+        - ":"
+      - elements:
+          - n: "1"
+            text:
+              - "The failure or inability of his or her parent "
+              - { opt: [ "or guardian" ], if: guardian }
+              - " to adequately supervise or protect the child"
+            end: "(;/.)"
+            if: element_1_2
+            label: bracketed
+          - n: "(1/2)"
+            text:
+              - "The willful or negligent failure of his or her parent "
+              - { opt: [ "or guardian" ], if: guardian }
+              - " to provide the child with adequate food, clothing, shelter, or medical treatment"
+            end: "(;/.)"
+            and: "[OR]"
+            if: element_1_3
+            label: bracketed
+          - n: "(1/2/3)"
+            text:
+              - "The inability of his or her parent "
+              - { opt: [ "or guardian" ], if: guardian }
+              - " to provide regular care for the child due to the parent’s "
+              - { opt: [ "or guardian’s" ], if: guardian_2 }
+              - " "
+              - any: mental_illness
+                options:
+                  - [ "mental illness", { sep: "," } ]
+                  - [ { sep: or }, " developmental disability", { sep: "," } ]
+                  - [ { sep: or }, " substance abuse" ]
+            end: "."
+            and: "[OR]"
+            if: element_1_4
+            label: bracketed
+      - - opt:
+            - "A minor cannot become a dependent child based only on the fact that there is a lack of emergency shelter for the minor’s family."
+          if: minor_cannot_become_dependent
+      - opt:
+          - - "Deference must be given to a parent’s "
+            - { opt: [ "or guardian’s" ], if: guardian_2 }
+            - " decision to give medical treatment, nontreatment, or spiritual treatment through prayer alone in accordance with the tenets and practices of a recognized church or religious denomination, by one of its accredited practitioners. A minor cannot be found to be a dependent child unless such a finding is necessary to protect the minor from suffering serious physical harm or illness. The following factors may bear on such a determination:"
+          - elements:
+              - n: "1"
+                text:
+                  - "The nature of the treatment proposed by the parent "
+                  - { opt: [ "or guardian" ], if: guardian }
+                end: ";"
+              - n: "2"
+                text:
+                  - "The risks, if any, to the child posed by the course of treatment or nontreatment proposed by the parent "
+                  - { opt: [ "or guardian" ], if: guardian }
+                end: ";"
+              - n: "3"
+                text:
+                  - "The risks, if any, of any alternative course of treatment being proposed for the child by someone other than the parent "
+                  - { opt: [ "or guardian" ], if: guardian }
+                end: ";"
+              - n: "4"
+                text:
+                  - "The likely success of the course of treatment or nontreatment proposed by the parent "
+                  - { opt: [ "or guardian" ], if: guardian }
+                end: "."
+                and: "AND"
+        if: deference_must_be_given
+      - - opt:
+            - "A minor may be a dependent child only as long as necessary to protect him or her from the risk of suffering serious physical harm or illness."
+          if: minor_may_be_dependent
+    if: minor_may_become_dependent_2
+  - { note: "C. Dependent Child Defined: Serious Emotional Damage" }
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if "
+        - any: his_her_parent
+          options:
+            - - "his or her parent’s "
+              - { opt: [ "or guardian’s" ], if: guardian_2 }
+              - " conduct"
+              - { sep: "," }
+            - - { sep: or }
+              - " the lack of a parent "
+              - { opt: [ "or guardian" ], if: guardian }
+              - " who is capable of providing appropriate care"
+              - { sep: "," }
+        - " has caused the minor to suffer serious emotional damage or to face a substantial risk of suffering serious emotional damage. "
+        - { em: "Serious emotional damage" }
+        - " may be shown by severe anxiety, depression, withdrawal, or unruly, aggressive behavior toward himself, herself, or others. "
+        - opt:
+            - "However, a minor cannot become a "
+            - { em: "dependent child" }
+            - " on this basis if the parent "
+            - { opt: [ "or guardian" ], if: guardian }
+            - " willfully fails to provide mental health treatment to the minor based on a sincerely held religious belief and a less-intrusive intervention is available."
+          if: however_minor_cannot_become
+      if: minor_may_become_dependent_3
+  - note: "D. Dependent Child Defined: Sexually Abused"
+    governs: [ minor_may_become_dependent_4 ]
+  - opt:
+      - [ "A minor may become a ", { em: "dependent child" }, " if he or she:" ]
+      - elements:
+          - { n: "1", text: [ "Has been sexually abused" ], end: ";" }
+          - n: "2"
+            text:
+              - "Faces a substantial risk of being sexually abused by "
+              - any: his_her_parent_2
+                options:
+                  - [ "his or her ", { any: parent, options: [ [ parent ], [ { sep: or }, " guardian" ] ] } ]
+                  - [ { sep: or }, " a member of his or her household" ]
+            end: ";"
+          - n: "3"
+            text:
+              - "Has a parent "
+              - { opt: [ "or guardian" ], if: guardian }
+              - " who has failed to adequately protect him or her from sexual abuse when the parent "
+              - { opt: [ "or guardian" ], if: guardian }
+              - " knew or reasonably should have known that the child was in danger of sexual abuse"
+            end: "."
+            and: "OR"
+    if: minor_may_become_dependent_4
+  - note: "E. Dependent Child Defined: Severe Physical Abuse Under Age Five"
+    governs: [ minor_may_become_dependent_5 ]
+  - opt:
+      - - "A minor may become a "
+        - { em: "dependent child" }
+        - " if he or she is under five years old and has suffered severe physical abuse by a parent or by any person known by the parent if the parent knew or reasonably should have known that the person was physically abusing the child."
+      - [ "As used here, the term ", { em: "severe physical abuse" }, " means any of the following:" ]
+      - elements:
+          - n: "1"
+            text:
+              - "A single act of abuse that causes physical trauma of sufficient severity that, if left untreated, would cause permanent physical disfigurement, permanent physical disability, or death"
+            end: ";"
+          - n: "2"
+            text:
+              - "A single act of sexual abuse that causes significant bleeding, deep bruising, or significant external or internal swelling"
+            end: ";"
+          - n: "3"
+            text:
+              - "More than one act of physical abuse, each of which causes bleeding, deep bruising, significant external or internal swelling, bone fracture, or unconsciousness"
+            end: ";"
+          - n: "4"
+            text: [ "The willful, prolonged failure to provide adequate food" ]
+            end: "."
+            and: "OR"
+    if: minor_may_become_dependent_5
+  - { note: "F. Dependent Child Defined: Parent or Guardian Caused Death" }
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if his or her parent "
+        - { opt: [ "or guardian" ], if: guardian }
+        - " caused the death of another child through abuse or neglect."
+      if: minor_may_become_dependent_6
+  - { note: "G. Dependent Child Defined: Left Without Support" }
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if he or she has been left without any provision for support."
+      if: minor_may_become_dependent_7
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if he or she has been voluntarily surrendered according to law and has not been reclaimed within the 14-day period following that surrender."
+      if: minor_may_become_dependent_8
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if his or her parent "
+        - { opt: [ "or guardian" ], if: guardian }
+        - " has been incarcerated or institutionalized and cannot arrange for the child’s care."
+      if: minor_may_become_dependent_9
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if his or her relative or other adult custodian with whom he or she resides or has been left is unwilling or unable to provide care or support for the child, the parent’s whereabouts are unknown, and reasonable efforts to locate the parent have been unsuccessful."
+      if: minor_may_become_dependent_10
+  - { note: "H. Dependent Child Defined: Freed for Adoption" }
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if he or she has been freed for adoption by one or both parents for 12 months by either relinquishment or termination of parental rights, or an adoption petition has not been granted."
+      if: minor_may_become_dependent_11
+  - { note: "I. Dependent Child Defined: Acts of Cruelty" }
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if he or she has been subjected to an act or acts of cruelty by "
+        - any: his_her_parent_2
+          options:
+            - [ "his or her ", { any: parent, options: [ [ parent ], [ { sep: or }, " guardian" ] ] } ]
+            - [ { sep: or }, " a member of his or her household" ]
+        - ", or the parent "
+        - { opt: [ "or guardian" ], if: guardian }
+        - " has failed to adequately protect the child from an act or acts of cruelty when the parent "
+        - { opt: [ "or guardian" ], if: guardian }
+        - " knew or reasonably should have known that the child was in danger of being subjected to an act or acts of cruelty."
+      if: minor_may_become_dependent_12
+  - { note: "J. Dependent Child Defined: Sibling Abused" }
+  - - opt:
+        - "A minor may become a "
+        - { em: "dependent child" }
+        - " if his or her sibling has been abused or neglected, as explained above, and there is a substantial risk that the child will be abused or neglected in the same way. The circumstances surrounding the abuse or neglect of the sibling, the mental condition of the parent "
+        - { opt: [ "or guardian" ], if: guardian }
+        - ", and other factors may bear on whether there is a substantial risk to the child."
+      if: minor_may_become_dependent_13
+  - { note: "Delinquent Child Defined" }
+  - - opt:
+        - "A "
+        - { em: "delinquent child" }
+        - " is a minor whom a court has found to have committed a crime."
+      if: delinquent_child_is_minor
+  - - opt:
+        - "A "
+        - { em: "delinquent child" }
+        - " is "
+        - { opt: [ also ], if: also }
+        - " a minor who has violated a curfew based solely on age."
+      if: delinquent_child_is_also
+  - - opt:
+        - "A "
+        - { em: "delinquent child" }
+        - " is "
+        - { opt: [ also ], if: also }
+        - " a minor who persistently or habitually refuses to obey the reasonable and proper orders or directions of his or her parent "
+        - { opt: [ "or guardian or custodian" ], if: guardian_custodian }
+        - ", or who is beyond the control of that person."
+      if: delinquent_child_is_also_2
+  - - opt:
+        - "A "
+        - { em: "delinquent child" }
+        - " is "
+        - { opt: [ also ], if: also }
+        - " a minor who "
+        - field: "text.other_grounds_for_delinquency"
+          hint: "insert other grounds for delinquency from Welf. & Inst. Code, § 601"
+        - "."
+      if: delinquent_child_is_also_3
+  - { note: "Sexual Abuse Defined" }
+  - - opt:
+        - { em: "Sexual abuse" }
+        - " includes "
+        - any: rape
+          options:
+            - [ rape, { sep: "," } ]
+            - [ { sep: and }, " statutory rape", { sep: "," } ]
+            - [ { sep: and }, " rape in concert", { sep: "," } ]
+            - [ { sep: and }, " incest", { sep: "," } ]
+            - [ { sep: and }, " sodomy", { sep: "," } ]
+            - [ { sep: and }, " lewd or lascivious acts on a child", { sep: "," } ]
+            - [ { sep: and }, " oral copulation", { sep: "," } ]
+            - [ { sep: and }, " sexual penetration ", { sep: "," } ]
+            - [ { sep: and }, " child molestation", { sep: "," } ]
+            - [ { sep: and }, " employing a minor to perform obscene acts", { sep: "," } ]
+            - [ { sep: and }, " preparing, selling, or distributing obscene matter depicting a minor" ]
+        - "."
+      if: sexual_abuse_includes_rape
+  - - "To decide whether the "
+    - choice: parent_guardian
+      options:
+        - [ parent ]
+        - [ guardian ]
+        - - field: "text.description_person_alleged_have"
+            hint: "insert description of person alleged to have committed abuse"
+    - " committed "
+    - { choice: that_one_those, options: [ [ that ], [ "one of those" ] ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - opt:
+      - [ { em: "Sexual abuse" }, " also includes, but is not limited to, the following:" ]
+      - bullet:
+          - opt:
+              - "Any penetration, however slight, of the vagina or anal opening of one person by the penis of another person, whether or not semen is emitted"
+              - { choice: or, options: [ [ ";" ], [ "." ] ] }
+            if: any_penetration_however_slight
+      - bullet:
+          - opt:
+              - "Any sexual contact between the genitals or anal opening of one person and the mouth or tongue of another person"
+              - { choice: or_2, options: [ [ ";" ], [ "." ] ] }
+            if: any_sexual_contact_between
+      - bullet:
+          - opt:
+              - "Any intrusion by one person into the genitals or anal opening of another person, including the use of any object for this purpose"
+              - { opt: [ ", unless it is done for a valid medical purpose" ], if: unless_it_is_done }
+              - { choice: or_3, options: [ [ ";" ], [ "." ] ] }
+            if: any_intrusion_by_one
+      - bullet:
+          - opt:
+              - "The intentional touching of the genitals or intimate parts "
+              - "("
+              - "including the breasts, genital area, groin, inner thighs, and buttocks"
+              - ")"
+              - ", or the clothing covering them, of a child, or of the perpetrator by a child, for purposes of sexual arousal or gratification"
+              - { choice: or_4, options: [ [ ";" ], [ "." ] ] }
+              - " "
+              - opt:
+                  - "However, "
+                  - { em: "sexual abuse" }
+                  - " does not include touching that may be reasonably construed as normal caretaker responsibilities, interactions with, or demonstrations of affection for the child, or acts performed for a valid medical purpose"
+                  - { choice: or_5, options: [ [ ";" ], [ "." ] ] }
+                if: however_sexual_abuse_does
+            if: intentional_touching_genitals_intimate
+      - bullet:
+          - opt:
+              - "The intentional masturbation of the perpetrator’s genitals in the child’s presence"
+              - { choice: or_6, options: [ [ ";" ], [ "." ] ] }
+            if: intentional_masturbation_perpetrator_genitals
+      - bullet:
+          - opt:
+              - "Conduct by "
+              - choice: someone_who_knows_that
+                options:
+                  - - "someone who knows that he or she is aiding, assisting, employing, using, persuading, inducing, or coercing"
+                  - - "a person responsible for a child’s welfare who knows that he or she is permitting or encouraging"
+              - " a child to engage in"
+              - { opt: [ ", or assist others to engage in," ], if: assist_others_engage_in }
+              - " "
+              - any: prostitution
+                options:
+                  - [ prostitution, { sep: "," } ]
+                  - [ { sep: or }, " a live performance involving obscene sexual conduct", { sep: "," } ]
+                  - - { sep: or }
+                    - " posing or modeling, alone or with others, for purposes of preparing a film, photograph, negative, slide, drawing, painting, or other pictorial depiction involving obscene sexual conduct"
+              - { choice: or_7, options: [ [ ";" ], [ "." ] ] }
+              - " "
+              - opt:
+                  - "A "
+                  - { em: "person responsible for a child’s welfare" }
+                  - " is a "
+                  - any: parent_2
+                    options:
+                      - [ parent, { sep: "," } ]
+                      - [ { sep: or }, " guardian", { sep: "," } ]
+                      - [ { sep: or }, " foster parent", { sep: "," } ]
+                      - - { sep: or }
+                        - " licensed administrator or employee of a public or private residential home, residential school, or other residential institution"
+                  - { choice: or_8, options: [ [ ";" ], [ "." ] ] }
+                if: person_responsible_for_child
+            if: conduct_by_someone_who
+      - bullet:
+          - opt:
+              - "Commercial sexual exploitation including "
+              - any: sexual_trafficking_child
+                options:
+                  - [ "the sexual trafficking of a child" ]
+                  - - { sep: or }
+                    - " providing food, shelter, or payment to a child in exchange for the performance of "
+                    - field: "text.description_sex_act_s"
+                      hint: "insert description of sex act[s] specified in Penal Code sections 11165.1 or 236.1"
+              - "."
+            if: commercial_sexual_exploitation_including
+      - bullet:
+          - opt:
+              - any: depicting_child_in
+                unclosed: e1
+                options:
+                  - [ "Depicting a child in" ]
+                  - - { sep: "," }
+                    - " "
+                    - { sep: or }
+                    - " "
+                    - { when: [ "!depicting_child_in~o1", "depicting_child_in~o1" ], options: [ [ "K" ], [ k ] ] }
+                    - "nowingly "
+                    - any: developing
+                      options:
+                        - [ developing ]
+                        - [ { sep: "," }, " duplicating" ]
+                        - [ { sep: "," }, " printing" ]
+                        - [ { sep: "," }, " downloading" ]
+                        - [ { sep: "," }, " streaming" ]
+                        - [ { sep: "," }, " accessing through electronic or digital media" ]
+                        - [ { sep: "," }, " ", { sep: or }, " exchanging," ]
+              - " any "
+              - any: film
+                options:
+                  - [ film ]
+                  - [ { sep: "," }, " photograph" ]
+                  - [ { sep: "," }, " videotape" ]
+                  - [ { sep: "," }, " video recording" ]
+                  - [ { sep: "," }, " negative" ]
+                  - [ { sep: "," }, " ", { sep: or }, " slide" ]
+              - " knowing that it shows a child engaged in an act of obscene sexual conduct. "
+              - opt:
+                  - "However, "
+                  - { em: "sexual abuse" }
+                  - " does not include "
+                  - any: conduct_by_person
+                    options:
+                      - - "conduct by a person engaged in legitimate medical, scientific, or educational activities"
+                        - { sep: ";" }
+                      - [ { sep: or }, " lawful conduct between spouses", { sep: ";" } ]
+                      - [ "conduct by a person engaged in law enforcement activities", { sep: ";" } ]
+                      - - { sep: or }
+                        - " conduct by an employee engaged in work for a commercial film developer while acting within the scope of his or her employment and as instructed by his or her employer, provided that the employee has no financial interest in the commercial developer who employs him or her"
+                  - "."
+                if: however_sexual_abuse_does_2
+            if: depicting_child_in_k
+    if: sexual_abuse_also_includes

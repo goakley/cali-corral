@@ -1,0 +1,93 @@
+# CALCRIM No. 2917. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2917"
+title: "Loitering: About School (Pen. Code, § 653b)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009"
+  body_sha256: "0cf6d4a0e3b8671f5238beaf23b0a2eeb5b2ac32ba250aa264837026d8f2ee2c"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Element 1B ends with a stray “]” that closes no bracket (“…section 653(b)>)];”). The stray bracket is not shown."
+    evidence: "calcrim-2026, PDF p. 2092, line 18 (“name of other official named in Penal Code section 653(b)>)];”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: school_children_attend
+    type: multi
+    options:
+      - { id: o1, label: "a school children attend" }
+      - { id: o2, label: "a public place where children normally congregate" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 653b”?"
+  - id: chief_administrative_official_that
+    type: choice
+    options:
+      - { id: o1, label: "the chief administrative official of that school" }
+      - { id: o2, label: "___" }
+    prompt: "Choose one"
+  - id: school
+    type: multi
+    options: [ { id: o1, label: school }, { id: o2, label: "public place" } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_1_alternative
+    type: multi
+    options: [ { id: o1, label: "1A" }, { id: o2, label: "1B" } ]
+    prompt: "Which alternatives for element 1? (one or both)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with loitering at or near "
+    - any: school_children_attend
+      options:
+        - [ "a school children attend" ]
+        - [ { sep: or }, " a public place where children normally congregate" ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 653b" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - note: "If the court concludes that both loitering as defined in 1A and the conduct defined in 1B are required pursuant to the statute, give both 1A and 1B if the defendant is charged with the conduct described in 1B. Otherwise, give either 1A or 1B, as appropriate."
+  - elements:
+      - alt: element_1_alternative
+        bare: true
+        options:
+          - elements:
+              - n: "1A"
+                text:
+                  - "The defendant delayed, lingered, or idled at or near "
+                  - any: school_children_attend
+                    options:
+                      - [ "a school children attend" ]
+                      - [ { sep: or }, " a public place where children normally congregate" ]
+                end: ";"
+          - elements:
+              - n: "1B"
+                text:
+                  - "The defendant entered, reentered, or remained at "
+                  - any: school_children_attend
+                    options:
+                      - [ "a school children attend" ]
+                      - [ { sep: or }, " a public place where children normally congregate" ]
+                  - " within 72 hours after having been asked to leave by "
+                  - choice: chief_administrative_official_that
+                    options:
+                      - [ "the chief administrative official of that school" ]
+                      - - field: "text.name_other_official_named"
+                          hint: "insert name of other official named in Penal Code section 653(b)"
+                  - { erratum: e1, printed: "]" }
+                end: ";"
+      - n: "2"
+        text:
+          - "The defendant did not have a lawful purpose for being at or near the "
+          - { any: school, options: [ [ school ], [ { sep: or }, " public place" ] ] }
+        end: ";"
+      - n: "3"
+        text: [ "The defendant intended to commit a crime if the opportunity arose" ]
+        end: "."
+        and: "AND"

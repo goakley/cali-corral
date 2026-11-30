@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "land": [
+      "o1"
+    ],
+    "property_right": false,
+    "owner_land": [
+      "o1",
+      "o3"
+    ],
+    "damage_someone_else": [
+      "o2"
+    ],
+    "damage_someone_else_2": [
+      "o1"
+    ],
+    "agent_is_person_who": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

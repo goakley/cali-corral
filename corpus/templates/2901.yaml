@@ -1,0 +1,43 @@
+# CALCRIM No. 2901. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2901"
+title: "Vandalism: Amount of Damage (Pen. Code, § 594(b)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2014, August 2016"
+  body_sha256: "edd038e834b57a159a801cb68ef223a7fee6c8f0ec9722e678e106769a8fb939"
+review: "machine-checked"
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: in_each_count_in_2
+    type: choice
+    options: [ { id: o1, label: "in each count" }, { id: o2, label: "in Count[s] ___" } ]
+    prompt: "Choose one"
+  - id: in_each_count_in
+    type: boolean
+    prompt: "Include “(in each count/in Count[s] ___)”?"
+  - id: if_you_decide_that
+    type: boolean
+    prompt: "Include “If you decide that the amount of damage was $400 or more, you must th…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of vandalism "
+    - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: in_count_s
+    - ", you must then decide whether the People have proved that the amount of damage caused by the vandalism "
+    - opt:
+        - choice: in_each_count_in_2
+          options: [ [ "in each count" ], [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f2" } ] ]
+      if: in_each_count_in
+    - " was $400 or more. "
+    - opt:
+        - "If you decide that the amount of damage was $400 or more, you must then decide whether the People have proved that the damage "
+        - opt:
+            - choice: in_each_count_in_2
+              options: [ [ "in each count" ], [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ] ]
+          if: in_each_count_in
+        - " was also $10,000 or more."
+      if: if_you_decide_that
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

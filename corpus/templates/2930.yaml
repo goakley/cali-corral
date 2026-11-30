@@ -1,0 +1,99 @@
+# CALCRIM No. 2930. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2930"
+title: "Trespass: To Interfere With Business (Pen. Code, § 602(k))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "fa6de5dbb9f913719f3f66abd14d577ae2a868620a886f1e010ac96ed2177e94"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 602(k)”?"
+  - id: land
+    type: multi
+    options: [ { id: o1, label: land }, { id: o2, label: "a building" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: property_right, type: boolean, prompt: "Include “or property right”?" }
+  - id: owner_land
+    type: multi
+    options:
+      - { id: o1, label: "owner of the land" }
+      - { id: o2, label: "owner’s agent" }
+      - { id: o3, label: "person in lawful possession of the land" }
+    prompt: "Which apply? (one or more)"
+  - id: damage_someone_else
+    type: multi
+    options:
+      - { id: o1, label: "to damage someone else’s property [or property right]" }
+      - id: o2
+        label: "to interfere with, obstruct, or damage a lawful business or occupation carried…"
+    prompt: "Which apply? (one or more)"
+  - id: damage_someone_else_2
+    type: multi
+    options:
+      - { id: o1, label: "damage someone else’s property [or property right]" }
+      - id: o2
+        label: "interfere with, obstruct, or damage a lawful business or occupation carried on…"
+    prompt: "Which apply? (one or more)"
+  - id: agent_is_person_who
+    type: boolean
+    prompt: "Include “An agent is a person who is authorized to act for someone else in dea…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with trespassing "
+    - opt: [ "in violation of Penal Code section 602", "(", k, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully entered "
+          - { any: land, options: [ [ land ], [ { sep: or }, " a building" ] ] }
+          - " belonging to someone else"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant entered, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended "
+          - any: damage_someone_else
+            options:
+              - [ "to damage someone else’s property ", { opt: [ "or property right" ], if: property_right } ]
+              - - { sep: or }
+                - " to interfere with, obstruct, or damage a lawful business or occupation carried on by the "
+                - any: owner_land
+                  options:
+                    - [ "owner of the land", { sep: "," } ]
+                    - [ { sep: or }, " owner’s agent", { sep: "," } ]
+                    - [ { sep: or }, " person in lawful possession of the land" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant actually did "
+          - any: damage_someone_else_2
+            options:
+              - [ "damage someone else’s property ", { opt: [ "or property right" ], if: property_right } ]
+              - - { sep: or }
+                - " interfere with, obstruct, or damage a lawful business or occupation carried on by the "
+                - any: owner_land
+                  options:
+                    - [ "owner of the land", { sep: "," } ]
+                    - [ { sep: or }, " owner’s agent", { sep: "," } ]
+                    - [ { sep: or }, " person in lawful possession of the land" ]
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is a person who is authorized to act for someone else in dealings with third parties."
+      if: agent_is_person_who

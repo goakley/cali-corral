@@ -1,0 +1,81 @@
+# CALCRIM No. 2900. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2900"
+title: "Vandalism (Pen. Code, § 594)"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, February 2013, August 2013, September 2019, October 2026"
+  body_sha256: "6e721c476356a9b716fc70d2706582f75e1401ba37838472e92e39ffe1188a18"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 594”?"
+  - id: defaced_with_graffiti
+    type: multi
+    options:
+      - { id: o1, label: "defaced with graffiti or with other inscribed material" }
+      - { id: o2, label: damaged }
+      - { id: o3, label: destroyed }
+    prompt: "Which apply? (one or more)"
+  - id: real
+    type: multi
+    options: [ { id: o1, label: real }, { id: o2, label: personal } ]
+    prompt: "Which apply? (one or more)"
+  - id: did_not_own_property
+    type: choice
+    options:
+      - { id: o1, label: "did not own the property" }
+      - { id: o2, label: "owned the property with someone else" }
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The amount of damage caused by the vandalism was…”)?"
+  - id: amount_damage_includes_repair
+    type: boolean
+    prompt: "Include “Amount of damage includes the repair or replacement cost for the vand…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with vandalism "
+    - { opt: [ "in violation of Penal Code section 594" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant maliciously "
+          - any: defaced_with_graffiti
+            options:
+              - [ "defaced with graffiti or with other inscribed material", { sep: "," } ]
+              - [ { sep: or }, " damaged", { sep: "," } ]
+              - [ { sep: or }, " destroyed" ]
+          - " "
+          - { any: real, options: [ [ real ], [ { sep: or }, " personal" ] ] }
+          - " property"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - choice: did_not_own_property
+            options: [ [ "did not own the property" ], [ "owned the property with someone else" ] ]
+        end: "(;/.)"
+        and: "[AND]"
+      - { note: "See Bench Notes regarding when to give element 3.", governs: [ element_3 ] }
+      - n: "3"
+        text: [ "The amount of damage caused by the vandalism was $400 or more" ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - opt:
+        - { em: "Amount of damage" }
+        - " includes the repair or replacement cost for the vandalized property."
+      if: amount_damage_includes_repair
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."
+  - - { em: "Graffiti or other inscribed material" }
+    - " includes an unauthorized inscription, word, figure, mark, or design that is written, marked, etched, scratched, drawn, or painted on real or personal property."

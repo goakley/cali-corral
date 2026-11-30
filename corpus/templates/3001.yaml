@@ -1,0 +1,75 @@
+# CALCRIM No. 3001. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3001"
+title: "Failure to Appear While on Bail (Pen. Code, § 1320.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2018"
+  body_sha256: "78b36e6e4631f5a8413c44047918874ceafa44e12404430568fc1b9fa57c2808"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 1320.5”?"
+  - id: charged_with_convicted
+    type: choice
+    options: [ { id: o1, label: "charged with" }, { id: o2, label: "convicted of" } ]
+    prompt: "Choose one"
+  - id: this_case_case_number
+    type: choice
+    options: [ { id: o1, label: "this case" }, { id: o2, label: "case number ___" } ]
+    prompt: "Choose one"
+  - id: this_that
+    type: choice
+    options: [ { id: o1, label: this }, { id: o2, label: that } ]
+    prompt: "Choose one"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant willfully failed to appear within 14 days o…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to appear while out of custody on bail "
+    - { opt: [ "in violation of Penal Code section 1320.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was "
+          - { choice: charged_with_convicted, options: [ [ "charged with" ], [ "convicted of" ] ] }
+          - " the commission of a felony in "
+          - choice: this_case_case_number
+            options: [ [ "this case" ], [ "case number ", { field: "text.f2" } ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant was released from custody on bail in "
+          - { choice: this_that, options: [ [ this ], [ that ] ] }
+          - " case"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant was required to appear in court at a specific date, time and place in "
+          - { choice: this_that, options: [ [ this ], [ that ] ] }
+          - " case"
+        end: ";"
+      - n: "4"
+        text: [ "The defendant willfully failed to appear in court as required" ]
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant willfully failed to appear in court as required, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did so in order to evade the process of the court"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "If you find the defendant willfully failed to appear within 14 days of the date assigned for appearance, you may, but are not required to, infer that the failure to appear was for the purpose of evading the process of the court."
+      if: if_you_find_defendant

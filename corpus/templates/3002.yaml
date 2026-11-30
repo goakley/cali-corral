@@ -1,0 +1,100 @@
+# CALCRIM No. 3002. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3002"
+title: "Failure to Appear While on Own Recognizance Release (Pen. Code, § 1320)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2018"
+  body_sha256: "8f1f0457c2de6e4ab67fd1f0febd73545534603191256b6e5eeb7127b4a3a92c"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: b
+    type: choice
+    options: [ { id: o1, label: "(a)" }, { id: o2, label: "(b)" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 1320((a)/(b))”?"
+  - id: charged_with_convicted
+    type: choice
+    options: [ { id: o1, label: "charged with" }, { id: o2, label: "convicted of" } ]
+    prompt: "Choose one"
+  - id: felony_misdemeanor
+    type: choice
+    options: [ { id: o1, label: felony }, { id: o2, label: misdemeanor } ]
+    prompt: "Choose one"
+  - id: this_case_case_number
+    type: choice
+    options: [ { id: o1, label: "this case" }, { id: o2, label: "case number ___" } ]
+    prompt: "Choose one"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant willfully failed to appear within 14 days o…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with failing to appear while released from custody on "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " own recognizance "
+    - opt:
+        - "in violation of Penal Code section 1320"
+        - { choice: b, options: [ [ "(", a, ")" ], [ "(", b, ")" ] ] }
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was "
+          - { choice: charged_with_convicted, options: [ [ "charged with" ], [ "convicted of" ] ] }
+          - " the commission of a "
+          - { choice: felony_misdemeanor, options: [ [ felony ], [ misdemeanor ] ] }
+          - " in "
+          - choice: this_case_case_number
+            options: [ [ "this case" ], [ "case number ", { field: "text.f2" } ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant was released from custody on "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " own recognizance pursuant to a signed written release"
+        end: ";"
+      - n: "3"
+        text: [ "The defendant willfully failed to appear in court as required" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant willfully failed to appear in court as required, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did so in order to evade the process of the court"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - [ "A ", { em: "signed written release" }, " must contain the following:" ]
+  - elements:
+      - n: "1"
+        text: [ "Defendant’s promise to appear as ordered by a judge or magistrate" ]
+        end: ";"
+      - n: "2"
+        text: [ "Defendant’s promise to obey all reasonable conditions imposed by a judge or magistrate" ]
+        end: ";"
+      - n: "3"
+        text: [ "Defendant’s promise not to leave the state without permission from the court" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "Defendant’s agreement to waive extradition if he or she fails to appear as required and is arrested outside the State of California"
+        end: ";"
+      - n: "5"
+        text:
+          - "Defendant’s acknowledgement that he or she has been informed of the consequences and penalties for violations of the conditions of release"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "If you find the defendant willfully failed to appear within 14 days of the date assigned for appearance, you may, but are not required to, infer that the failure to appear was for the purpose of evading the process of the court."
+      if: if_you_find_defendant

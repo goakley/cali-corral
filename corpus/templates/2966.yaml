@@ -1,0 +1,90 @@
+# CALCRIM No. 2966. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2966"
+title: "Disorderly Conduct: Under the Influence in Public (Pen. Code, § 647(f))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2019"
+  body_sha256: "d25b8b81b61388822a6c016690ab4edc86b3b0b08d5172cdd5d9a1c5a4e3fe97"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: alcohol
+    type: multi
+    options: [ { id: o1, label: alcohol }, { id: o2, label: "a drug" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 647(f)”?"
+  - id: alcohol_2
+    type: multi
+    options:
+      - { id: o1, label: alcohol }
+      - { id: o2, label: "a drug" }
+      - { id: o3, label: "a controlled substance" }
+      - { id: o4, label: toluene }
+    prompt: "Which apply? (one or more)"
+  - { id: safety_others, type: boolean, prompt: "Include “or the safety of others”?" }
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—unable to care for self" }
+      - { id: o2, label: "3B—obstructed public way" }
+    prompt: "Which alternative for element 3?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with being under the influence of "
+    - { any: alcohol, options: [ [ alcohol ], [ { sep: "and/or" }, " a drug" ] ] }
+    - " in public "
+    - opt: [ "in violation of Penal Code section 647", "(", f, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was willfully under the influence of "
+          - any: alcohol_2
+            options:
+              - [ alcohol, { sep: "," } ]
+              - [ { sep: "and/or" }, " a drug", { sep: "," } ]
+              - [ { sep: "and/or" }, " a controlled substance", { sep: "," } ]
+              - [ { sep: "and/or" }, " toluene" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant was under the influence, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " in a public place"
+        end: ";"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—unable to care for self"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant was unable to exercise care for "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " own safety "
+                  - { opt: [ "or the safety of others" ], if: safety_others }
+                end: "."
+          - note: "Alternative 3B—obstructed public way"
+            elements:
+              - n: "3"
+                text:
+                  - "Because the defendant was under the influence, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " interfered with, obstructed, or prevented the free use of a street, sidewalk, or other public way"
+                end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "As used here, a "
+    - { em: "public place" }
+    - " is a place that is open and accessible to anyone who wishes to go there."

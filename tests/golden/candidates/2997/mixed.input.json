@@ -1,0 +1,67 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "conducted": [
+      "o1"
+    ],
+    "element_2a": false,
+    "a": true,
+    "promote": [
+      "o2",
+      "o4"
+    ],
+    "element_4": true,
+    "element_2_alternative": [
+      "o2"
+    ],
+    "element_3_alternative": [
+      "o1"
+    ],
+    "any_national_bank_banking": "o2",
+    "deposit": [
+      "o1",
+      "o3",
+      "o5",
+      "o7"
+    ],
+    "currency": [
+      "o2"
+    ],
+    "money_united_states": [
+      "o1"
+    ],
+    "death": false,
+    "criminal_offense_punishable": [
+      "o1"
+    ],
+    "bank": [
+      "o2",
+      "o4",
+      "o6",
+      "o8"
+    ],
+    "any_other_foreign_financial": true,
+    "foreign_bank_draft_means": false,
+    "total": true,
+    "attempted": false,
+    "if_you_find_defendant": true,
+    "instrument_plural": false,
+    "transaction_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "alleged_minimum_value": "example alleged minimum value",
+    "alleged_top_limit": "example alleged top limit",
+    "appropriate_entity_from_pen": "example appropriate entity from pen",
+    "appropriate_item_from_pen": "example appropriate item from pen"
+  }
+}

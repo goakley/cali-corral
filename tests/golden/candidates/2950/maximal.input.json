@@ -1,0 +1,51 @@
+{
+  "answers": {
+    "in_count": true,
+    "injury_death": "o2",
+    "in_violation_penal_code": true,
+    "owned": [
+      "o1",
+      "o2"
+    ],
+    "element_3_alternative": "o2",
+    "killed_caused_serious_bodily": "o2",
+    "allowed_it_run_free": "o2",
+    "element_5": true,
+    "under_age_five_years": "o2",
+    "if_people_have_proved": true,
+    "someone_commits_act_willfully": true,
+    "does_something_that": [
+      "o1",
+      "o2"
+    ],
+    "using_ordinary_care_means": true,
+    "but_is_not_limited": true,
+    "loss_consciousness": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6"
+    ],
+    "serious_bodily_injury_means": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "person_allegedly_attacked": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "reason_for_incapacity": "example reason for incapacity"
+  }
+}

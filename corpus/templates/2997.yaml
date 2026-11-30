@@ -1,0 +1,289 @@
+# CALCRIM No. 2997. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2997"
+title: "Money Laundering (Pen. Code, § 186.10)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2009; Revised April 2010"
+  body_sha256: "fe3007f7a6c6e9127409359e38d2955ba84c1ae60f1f3231802d219afcab5010"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The definition of monetary instrument opens “(money of the United States of America/[or] ______ …” but never closes it (“…§ 186.9(d)>.”). Read as closing before the period."
+    evidence: "calcrim-2026, PDF p. 2164, line 15 (“[or] <insert appropriate item from Pen. Code, §186.9(d)>.”)"
+    status: confirmed
+  - id: e2
+    kind: punctuation
+    note: "Element 3A ends with “;” though it can end the list (when 3B and element 4 are not given); 3B ends “(;/.)”. Reproduced as printed: when 3A ends the list it ends with “;”."
+    evidence: "calcrim-2026, PDF p. 2163, lines 24–26 (“[3A. When the defendant did so, (he/she) intended to (promote/ [or]” … “activity;]”)"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 186.10”?"
+  - id: conducted
+    type: multi
+    options: [ { id: o1, label: conducted }, { id: o2, label: "attempted to conduct" } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_2a
+    type: boolean
+    prompt: "Include element 2A (“The financial transaction involved [a] monetary i…”)?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: promote
+    type: multi
+    options:
+      - { id: o1, label: promote }
+      - { id: o2, label: manage }
+      - { id: o3, label: establish }
+      - { id: o4, label: "carry on" }
+      - { id: o5, label: facilitate }
+    prompt: "Which apply? (one or more)"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The attorney defendant accepted a fee for represe…”)?"
+  - id: element_2_alternative
+    type: multi
+    options: [ { id: o1, label: "2B" }, { id: o2, label: "2C" } ]
+    prompt: "Which alternative for element 2?"
+  - id: element_3_alternative
+    type: multi
+    options: [ { id: o1, label: "3A" }, { id: o2, label: "3B" } ]
+    prompt: "Which alternative for element 3?"
+  - id: any_national_bank_banking
+    type: choice
+    options: [ { id: o1, label: "any national bank or banking institution" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: deposit
+    type: multi
+    options:
+      - { id: o1, label: deposit }
+      - { id: o2, label: withdrawal }
+      - { id: o3, label: transfer }
+      - { id: o4, label: bailment }
+      - { id: o5, label: loan }
+      - { id: o6, label: pledge }
+      - { id: o7, label: payment }
+      - { id: o8, label: exchange }
+    prompt: "Which apply? (one or more)"
+  - id: currency
+    type: multi
+    options:
+      - { id: o1, label: currency }
+      - { id: o2, label: "a monetary instrument" }
+      - { id: o3, label: "the electronic, wire, magnetic, or manual transfer" }
+    prompt: "Which apply? (one or more)"
+  - id: money_united_states
+    type: multi
+    options: [ { id: o1, label: "money of the United States of America" }, { id: o2, label: "___" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: death, type: boolean, prompt: "Include “death or”?" }
+  - id: criminal_offense_punishable
+    type: multi
+    options:
+      - id: o1
+        label: "a criminal offense punishable under the laws of the state of California by [dea…"
+      - id: o2
+        label: "a criminal offense committed in another jurisdiction, which, under the laws of…"
+    prompt: "Which apply? (one or more)"
+  - id: bank
+    type: multi
+    options:
+      - { id: o1, label: bank }
+      - { id: o2, label: "savings and loan" }
+      - { id: o3, label: "casa de cambio" }
+      - { id: o4, label: "credit union" }
+      - { id: o5, label: "currency dealer or exchanger" }
+      - { id: o6, label: "check cashing business" }
+      - { id: o7, label: "money transmitter" }
+      - { id: o8, label: "insurance company" }
+      - { id: o9, label: "investment or private bank" }
+    prompt: "Which apply? (one or more)"
+  - id: any_other_foreign_financial
+    type: boolean
+    prompt: "Include “or any other foreign financial institution that provides similar fina…”?"
+  - id: foreign_bank_draft_means
+    type: boolean
+    prompt: "Include “Foreign bank draft means a bank draft or check issued or made out by…”?"
+  - { id: total, type: boolean, prompt: "Include “total”?" }
+  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of this crime, you must then determi…”?"
+  - { id: instrument_plural, type: boolean, prompt: "Include the “s” in “instrument[s]”?" }
+  - id: transaction_plural
+    type: boolean
+    prompt: "Include the “s” in “transaction[s]”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with money laundering "
+    - { opt: [ "in violation of Penal Code section 186.10" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: conducted, options: [ [ conducted ], [ { sep: or }, " attempted to conduct" ] ] }
+          - " one or more financial transactions involving at least one monetary instrument through at least one financial institution"
+        end: ";"
+      - { note: "Give 2A when only one transaction is alleged.", governs: [ element_2a ] }
+      - n: "2A"
+        text:
+          - "The financial transaction involved "
+          - { opt: [ a ], if: a }
+          - " monetary instrument"
+          - { opt: [ s ], if: instrument_plural }
+          - " with a total value of more than $5,000"
+        end: ";"
+        if: element_2a
+      - note: "Give 2B and/or 2C as appropriate when multiple transactions are alleged."
+        governs: [ element_2_alternative ]
+      - alt: element_2_alternative
+        or: "[OR]"
+        options:
+          - elements:
+              - n: "2B"
+                text:
+                  - "The defendant "
+                  - { any: conducted, options: [ [ conducted ], [ { sep: or }, " attempted to conduct" ] ] }
+                  - " the financial transactions within a seven-day period and the monetary instrument"
+                  - { opt: [ s ], if: instrument_plural }
+                  - " involved had a total value of more than $5,000"
+                end: ";"
+          - elements:
+              - n: "2C"
+                text:
+                  - "The defendant "
+                  - { any: conducted, options: [ [ conducted ], [ { sep: or }, " attempted to conduct" ] ] }
+                  - " the financial transactions within a 30-day period and the monetary instrument"
+                  - { opt: [ s ], if: instrument_plural }
+                  - " involved had a total value of more than $25,000"
+                end: ";"
+      - alt: element_3_alternative
+        or: "[OR]"
+        options:
+          - note: "Give 3A, 3B, or both, as appropriate."
+            elements:
+              - n: "3A"
+                text:
+                  - "When the defendant did so, "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to "
+                  - any: promote
+                    options:
+                      - [ promote ]
+                      - [ { sep: or }, " manage" ]
+                      - [ { sep: or }, " establish" ]
+                      - [ { sep: or }, " carry on" ]
+                      - [ { sep: or }, " facilitate" ]
+                  - " criminal activity"
+                  - { erratum: e2 }
+                end: ";"
+          - elements:
+              - n: "3B"
+                text:
+                  - "The defendant knew that the monetary instrument"
+                  - { opt: [ s ], if: instrument_plural }
+                  - " represented the proceeds of criminal activity or "
+                  - { when: [ "!instrument_plural", instrument_plural ], options: [ was, were ] }
+                  - " derived directly or indirectly from the proceeds of criminal activity"
+                end: "(;/.)"
+        and: "[AND]"
+      - n: "4"
+        text:
+          - "The attorney defendant accepted a fee for representing a client in a criminal investigation or proceeding and accepted the monetary instrument with the intent to disguise or aid in disguising the source of the funds or the nature of the criminal activity"
+        end: "."
+        and: "[AND]"
+        if: element_4
+        andOutside: true
+        note: "Give element 4 as appropriate if the defendant is an attorney."
+  - - { em: "Conducting" }
+    - " includes, but is not limited to, initiating, participating in, or concluding a transaction."
+  - - { em: "Financial institution" }
+    - " means "
+    - choice: any_national_bank_banking
+      options:
+        - [ "any national bank or banking institution" ]
+        - - field: "text.appropriate_entity_from_pen"
+            hint: "insert appropriate entity from Pen. Code, § 186.9(b)"
+    - " located or doing business in the state of California."
+  - - "A "
+    - { em: transaction }
+    - " includes the "
+    - any: deposit
+      options:
+        - [ deposit ]
+        - [ { sep: or }, " withdrawal" ]
+        - [ { sep: or }, " transfer" ]
+        - [ { sep: or }, " bailment" ]
+        - [ { sep: or }, " loan" ]
+        - [ { sep: or }, " pledge" ]
+        - [ { sep: or }, " payment" ]
+        - [ { sep: or }, " exchange" ]
+    - " of "
+    - any: currency
+      options:
+        - [ currency ]
+        - [ { sep: or }, " a monetary instrument" ]
+        - [ { sep: or }, " the electronic, wire, magnetic, or manual transfer" ]
+    - " of funds between accounts by, through, or to, a financial institution."
+  - - "A "
+    - { em: "monetary instrument" }
+    - " means "
+    - any: money_united_states
+      unclosed: e1
+      options:
+        - [ "money of the United States of America" ]
+        - - { sep: or }
+          - " "
+          - field: "text.appropriate_item_from_pen"
+            hint: "insert appropriate item from Pen. Code, § 186.9(d)"
+    - "."
+  - - { em: "Criminal activity" }
+    - " means "
+    - any: criminal_offense_punishable
+      options:
+        - - "a criminal offense punishable under the laws of the state of California by "
+          - { opt: [ "death or" ], if: death }
+          - " imprisonment in the state prison"
+        - - { sep: or }
+          - " a criminal offense committed in another jurisdiction, which, under the laws of that jurisdiction is punishable by death or imprisonment for a term exceeding one year"
+    - "."
+  - - opt:
+        - { em: "Foreign bank draft" }
+        - " means a bank draft or check issued or made out by a foreign "
+        - any: bank
+          options:
+            - [ bank ]
+            - [ { sep: or }, " savings and loan" ]
+            - [ { sep: or }, " casa de cambio" ]
+            - [ { sep: or }, " credit union" ]
+            - [ { sep: or }, " currency dealer or exchanger" ]
+            - [ { sep: or }, " check cashing business" ]
+            - [ { sep: or }, " money transmitter" ]
+            - [ { sep: or }, " insurance company" ]
+            - [ { sep: or }, " investment or private bank" ]
+        - " "
+        - opt: [ "or any other foreign financial institution that provides similar financial services," ]
+          if: any_other_foreign_financial
+        - " on an account in the name of the foreign bank or foreign financial institution held at a bank or other financial institution located in the United States or a territory of the United States."
+      if: foreign_bank_draft_means
+  - note: "Give the following paragraph if a sentence enhancement is alleged pursuant to Pen. Code, § 186.10(c)."
+  - - opt:
+        - "If you find the defendant guilty of this crime, you must then determine whether the "
+        - { opt: [ total ], if: total }
+        - " value of the "
+        - { opt: [ attempted ], if: attempted }
+        - " transaction"
+        - { opt: [ s ], if: transaction_plural }
+        - " was more than "
+        - { field: "text.alleged_minimum_value", hint: "insert alleged minimum value" }
+        - " but less than "
+        - { field: "text.alleged_top_limit", hint: "insert alleged top limit" }
+        - ". The People have the burden of proving this additional allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."
+      if: if_you_find_defendant

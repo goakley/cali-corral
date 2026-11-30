@@ -1,0 +1,71 @@
+# CALCRIM No. 2953. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2953"
+title: "Cruelty to Animals (Pen. Code, § 597(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2012; Revised February 2014"
+  body_sha256: "b71335b9dd87379de750437d3cf35ce199404eeac76d7f2684a00e088f2339be"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Element 1 prints a stray “)” after “a living animal” (“…killed) a living animal);”). The stray parenthesis is not shown."
+    evidence: "calcrim-2026, PDF p. 2111, line 7 (“wounded[,]/ [or] killed) a living animal);”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 597(a)”?"
+  - id: maimed
+    type: multi
+    options:
+      - { id: o1, label: maimed }
+      - { id: o2, label: mutilated }
+      - { id: o3, label: tortured }
+      - { id: o4, label: wounded }
+      - { id: o5, label: killed }
+    prompt: "Which apply? (one or more)"
+  - id: torture_means_every_act
+    type: boolean
+    prompt: "Include “Torture means every act, failure to act, or neglect that causes or pe…”?"
+  - id: maiming_means_disabling_disfiguring
+    type: boolean
+    prompt: "Include “Maiming means disabling or disfiguring an animal permanently or depri…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with cruelty to animals "
+    - opt: [ "in violation of Penal Code section 597", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: maimed
+            options:
+              - [ maimed, { sep: "," } ]
+              - [ { sep: or }, " mutilated", { sep: "," } ]
+              - [ { sep: or }, " tortured", { sep: "," } ]
+              - [ { sep: or }, " wounded", { sep: "," } ]
+              - [ { sep: or }, " killed" ]
+          - " a living animal"
+          - { erratum: e1, printed: ")" }
+        end: ";"
+      - { n: "2", text: [ "The defendant acted maliciously" ], end: ".", and: "AND" }
+  - - opt:
+        - { em: "Torture" }
+        - " means every act, failure to act, or neglect that causes or permits unnecessary or unjustifiable physical pain or suffering."
+      if: torture_means_every_act
+  - - opt:
+        - { em: "Maiming" }
+        - " means disabling or disfiguring an animal permanently or depriving it of a limb, organ, or other part of the body."
+      if: maiming_means_disabling_disfiguring
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to disturb, annoy, or injure an animal."

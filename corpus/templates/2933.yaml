@@ -1,0 +1,21 @@
+# CALCRIM No. 2933. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2933"
+title: "Trespass: Person Present (Pen. Code, § 602.5(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "8b88f3442ee93fcf113234772aca99ca363ff5a5d3f19e2a563ba378acadfa6d"
+review: "machine-checked"
+questions:
+  - id: other_person_authorized_be
+    type: boolean
+    prompt: "Include “or other person authorized to be in the dwelling”?"
+body:
+  - - "If you find the defendant guilty of trespassing, you must then decide whether the People have proved that a resident "
+    - opt: [ "or other person authorized to be in the dwelling" ]
+      if: other_person_authorized_be
+    - " was present at some time while the defendant was trespassing."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

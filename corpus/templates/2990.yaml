@@ -1,0 +1,70 @@
+# CALCRIM No. 2990. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2990"
+title: "Bookmaking (Pen. Code, § 337a(a)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "689c70ce4b54c4af3683fc62bea33849c961053a24384f1bb3b8c6f7c73fd951"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 337a(a)(1)”?"
+  - id: pay_money_winner
+    type: multi
+    options:
+      - { id: o1, label: "pay money to the winner" }
+      - { id: o2, label: "give the winner something of value" }
+    prompt: "Which apply? (one or more)"
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: bet_includes_wager_made
+    type: boolean
+    prompt: "Include “A bet includes a wager made on the outcome of any actual or purported…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that the event that was bet on actually take plac…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with bookmaking "
+    - opt: [ "in violation of Penal Code section 337a", "(", a, ")", "(", "1", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant engaged in bookmaking" ], end: ";" }
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " engaging in bookmaking"
+        end: "."
+        and: "AND"
+  - - { em: "Bookmaking" }
+    - " includes the taking of bets, either orally or recorded in writing. The defendant does not need to be involved in betting as a business or occupation. The taking of one bet is sufficient."
+  - - "A "
+    - { em: bet }
+    - " is a wager or agreement between two or more people that if an uncertain future event happens, the loser will "
+    - any: pay_money_winner
+      options: [ [ "pay money to the winner" ], [ { sep: or }, " give the winner something of value" ] ]
+    - ". "
+    - opt:
+        - "A bet includes a wager made on the outcome of any actual or purported event, including but not limited to any kind of sporting contest "
+        - opt:
+            - "or "
+            - field: "text.description_event_from_pen"
+              hint: "insert description of event from Pen. Code, § 337a"
+          if: or
+        - "."
+      if: bet_includes_wager_made
+    - " "
+    - opt: [ "It is not necessary that the event that was bet on actually take place." ]
+      if: it_is_not_necessary

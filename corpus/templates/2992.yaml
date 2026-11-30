@@ -1,0 +1,163 @@
+# CALCRIM No. 2992. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2992"
+title: "Keeping a Place for Recording Bets (Pen. Code, § 337a(a)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "6ff392022061e7752cf87468e664b166ac22342e917175731b481272aaef9fbb"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: registering, type: boolean, prompt: "Include “or registering”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 337a(a)(2)”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
+  - id: book
+    type: multi
+    options:
+      - { id: o1, label: book }
+      - { id: o2, label: paper }
+      - { id: o3, label: apparatus }
+      - { id: o4, label: device }
+      - { id: o5, label: paraphernalia }
+    prompt: "Which apply? (one or more)"
+  - { id: register, type: boolean, prompt: "Include “or register”?" }
+  - id: room
+    type: multi
+    options:
+      - { id: o1, label: room }
+      - { id: o2, label: building }
+      - { id: o3, label: stand }
+      - { id: o4, label: shed }
+      - { id: o5, label: tenement }
+      - { id: o6, label: tent }
+      - { id: o7, label: booth }
+      - { id: o8, label: float }
+      - { id: o9, label: vessel }
+      - { id: o10, label: vehicle }
+      - { id: o11, label: enclosure }
+    prompt: "Which apply? (one or more)"
+  - id: pay_money_winner
+    type: multi
+    options:
+      - { id: o1, label: "pay money to the winner" }
+      - { id: o2, label: "give the winner something of value" }
+    prompt: "Which apply? (one or more)"
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: bet_includes_wager_made
+    type: boolean
+    prompt: "Include “A bet includes a wager made on the outcome of any actual or purported…”?"
+  - id: it_is_not_necessary
+    type: boolean
+    prompt: "Include “It is not necessary that the event that was bet on actually take plac…”?"
+  - id: recording_registering_bet_does
+    type: boolean
+    prompt: "Include “Recording [or registering] a bet does not require the type of registe…”?"
+  - id: it_is_not_required
+    type: boolean
+    prompt: "Include “It is not required that any bets actually be made.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with keeping a place for the purpose of recording "
+    - { opt: [ "or registering" ], if: registering }
+    - " bets or shares in a betting pool "
+    - opt: [ "in violation of Penal Code section 337a", "(", a, ")", "(", "2", ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant kept or occupied a place for any period of time" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant kept or occupied the place for the purpose of recording "
+          - { opt: [ "or registering" ], if: registering }
+          - " bets or shares in a betting pool"
+        end: ";"
+      - n: "3"
+        text:
+          - "The place contained "
+          - { opt: [ { choice: a_or_an, options: [ [ a ], [ an ] ] } ], if: a_an }
+          - " "
+          - any: book
+            options:
+              - [ book, { sep: "," } ]
+              - [ { sep: or }, " paper", { sep: "," } ]
+              - [ { sep: or }, " apparatus", { sep: "," } ]
+              - [ { sep: or }, " device", { sep: "," } ]
+              - [ { sep: or }, " paraphernalia" ]
+          - " to record "
+          - { opt: [ "or register" ], if: register }
+          - " bets or shares in a betting pool"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant possessed the "
+          - any: book
+            options:
+              - [ book, { sep: "," } ]
+              - [ { sep: or }, " paper", { sep: "," } ]
+              - [ { sep: or }, " apparatus", { sep: "," } ]
+              - [ { sep: or }, " device", { sep: "," } ]
+              - [ { sep: or }, " paraphernalia" ]
+          - " for the purpose of recording "
+          - { opt: [ "or registering" ], if: registering }
+          - " bets or shares in a betting pool"
+        end: "."
+        and: "AND"
+  - - "As used here, a "
+    - { em: place }
+    - " means the whole or part of any "
+    - any: room
+      options:
+        - [ room, { sep: "," } ]
+        - [ { sep: or }, " building", { sep: "," } ]
+        - [ { sep: or }, " stand", { sep: "," } ]
+        - [ { sep: or }, " shed", { sep: "," } ]
+        - [ { sep: or }, " tenement", { sep: "," } ]
+        - [ { sep: or }, " tent", { sep: "," } ]
+        - [ { sep: or }, " booth", { sep: "," } ]
+        - [ { sep: or }, " float", { sep: "," } ]
+        - [ { sep: or }, " vessel", { sep: "," } ]
+        - [ { sep: or }, " vehicle", { sep: "," } ]
+        - [ { sep: or }, " enclosure" ]
+    - " of any kind."
+  - - "A "
+    - { em: bet }
+    - " is a wager or agreement between two or more people that if an uncertain future event happens, the loser will "
+    - any: pay_money_winner
+      options: [ [ "pay money to the winner" ], [ { sep: or }, " give the winner something of value" ] ]
+    - ". "
+    - opt:
+        - "A bet includes a wager made on the outcome of any actual or purported event, including but not limited to any kind of sporting contest "
+        - opt:
+            - "or "
+            - field: "text.description_event_from_pen"
+              hint: "insert description of event from Pen. Code, § 337a"
+          if: or
+        - "."
+      if: bet_includes_wager_made
+    - " "
+    - opt: [ "It is not necessary that the event that was bet on actually take place." ]
+      if: it_is_not_necessary
+  - - { em: "Recording" }
+    - " "
+    - { opt: [ "or registering" ], if: registering }
+    - " a bet means making a notation on paper, or using any other material or device, to allow winnings on the bet to be distributed in the future. "
+    - opt:
+        - { em: "Recording" }
+        - " "
+        - { opt: [ "or registering" ], if: registering }
+        - " a bet does not require the type of registering or recording that occurs in a legitimate business establishment."
+      if: recording_registering_bet_does
+  - [ { opt: [ "It is not required that any bets actually be made." ], if: it_is_not_required } ]

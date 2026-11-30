@@ -1,0 +1,180 @@
+# CALCRIM No. 2952. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2952"
+title: "Defenses: Negligent Control of Attack Dog (Pen. Code, § 399.5(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "154a84318cbb50f09ed8a1ea3350ea0b40ac38b7872aab34b7856b892b5dcb9e"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Alternatives A and B print their end in square brackets, “[; or/.]”, where CALCRIM elsewhere uses parentheses, “(; or/.)”. Read as “(; or/.)”: “; or” before another chosen alternative, “.” on the last."
+    evidence: "calcrim-2026, PDF p. 2109, lines 8 and 12 (“dog][; or/.]”, “injuries][; or/.]”)"
+    status: proposed
+people: { person_attacked: { label: "Person(s) allegedly attacked", uses: [ name ] } }
+questions:
+  - id: owning
+    type: multi
+    options: [ { id: o1, label: owning }, { id: o2, label: controlling } ]
+    prompt: "Which apply? (one or more)"
+  - id: was_were
+    type: choice
+    options: [ { id: o1, label: was }, { id: o2, label: were } ]
+    prompt: "Choose one"
+  - id: defense_alternative
+    type: multi
+    options:
+      - { id: o1, label: "A—trespassing" }
+      - { id: o2, label: "B—provocation" }
+      - { id: o3, label: "C—dog doing military or police work" }
+    prompt: "Which defenses? (one or more)"
+  - id: owner_owner_agent_person
+    type: choice
+    options:
+      - { id: o1, label: owner }
+      - { id: o2, label: "owner’s agent" }
+      - { id: o3, label: "person who lawfully possesses the property" }
+    prompt: "Choose one"
+  - id: enclosed_by_fence
+    type: multi
+    options:
+      - { id: o1, label: "enclosed by a fence" }
+      - { id: o2, label: "posted with “no trespassing” signs" }
+    prompt: "Which apply? (one or more)"
+  - id: enters_residence_without
+    type: multi
+    options:
+      - id: o1
+        label: "enters a residence without the consent of the (owner/owner’s agent/person who l…"
+      - id: o2
+        label: "enters land (enclosed by a fence/[or] posted with “no trespassing” signs) and r…"
+      - { id: o3, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: trespasser_is_someone_who
+    type: boolean
+    prompt: "Include “A trespasser is someone who (enters a residence without the consent o…”?"
+  - id: provoking_includes_but_is
+    type: boolean
+    prompt: "Include “Provoking includes, but is not limited to, approaching, in a threaten…”?"
+  - { id: choice, type: boolean, prompt: "Include “___”?" }
+  - id: was_were_not
+    type: multi
+    options:
+      - { id: o1, label: "___ (was/were) not trespassing" }
+      - { id: o2, label: "[___] did not provoke the dog" }
+      - { id: o3, label: "the dog was not being used in military or police work" }
+    prompt: "Which apply? (one or more)"
+  - id: people_have_burden_proving
+    type: boolean
+    prompt: "Include “The People have the burden of proving beyond a reasonable doubt that…”?"
+  - id: was_were_trespassing
+    type: multi
+    options:
+      - { id: o1, label: "___ (was/were) trespassing" }
+      - { id: o2, label: "[___] provoked the dog" }
+      - { id: o3, label: "the dog was being used in military or police work" }
+    prompt: "Which apply? (one or more)"
+  - id: defendant_has_burden_proving
+    type: boolean
+    prompt: "Include “The defendant has the burden of proving this defense by a preponderan…”?"
+body:
+  - - "You must find the defendant not guilty of failing to use ordinary care in "
+    - { any: owning, options: [ [ owning ], [ { sep: or }, " controlling" ] ] }
+    - " an attack dog if:"
+  - alts: defense_alternative
+    options:
+      - note: "Alternative A—trespassing"
+        text:
+          - { field: "person_attacked.name", hint: "insert name[s] of person[s] allegedly attacked" }
+          - " "
+          - { choice: was_were, options: [ [ was ], [ were ] ] }
+          - " trespassing at the time "
+          - { pronoun: person_attacked, forms: [ he, she, they ] }
+          - " "
+          - { agree: person_attacked, sg: was, pl: were, alt: true }
+          - " bitten by the dog"
+          - { erratum: e1 }
+        end: "[; or/.]"
+        endOutside: true
+      - note: "Alternative B—provocation"
+        text:
+          - { field: "person_attacked.name", hint: "insert name[s] of person[s] allegedly attacked" }
+          - " provoked the dog or otherwise contributed to "
+          - { pronoun: person_attacked, forms: [ his, her, their ] }
+          - " own injuries"
+        end: "[; or/.]"
+        endOutside: true
+      - note: "Alternative C—dog doing military or police work"
+        text:
+          - "The dog was being used in military or police work and the biting occurred while the dog was actually performing in that capacity"
+        end: "."
+  - - opt:
+        - "A "
+        - { em: trespasser }
+        - " is someone who "
+        - any: enters_residence_without
+          options:
+            - - "enters a residence without the consent of the "
+              - choice: owner_owner_agent_person
+                options: [ [ owner ], [ "owner’s agent" ], [ "person who lawfully possesses the property" ] ]
+              - { sep: "," }
+            - - { sep: or }
+              - " enters land "
+              - any: enclosed_by_fence
+                options: [ [ "enclosed by a fence" ], [ { sep: or }, " posted with “no trespassing” signs" ] ]
+              - " and refuses to leave the property when requested to do so by the "
+              - choice: owner_owner_agent_person
+                options: [ [ owner ], [ "owner’s agent" ], [ "person who lawfully possesses the property" ] ]
+              - { sep: "," }
+            - - { sep: or }
+              - " "
+              - field: "text.other_definition_trespasser_see"
+                hint: "insert other definition of trespasser, see Pen. Code, § 602 et seq."
+        - "."
+      if: trespasser_is_someone_who
+  - - opt:
+        - { em: "Provoking" }
+        - " includes, but is not limited to, approaching, in a threatening manner, the owner or custodian of a dog held on a leash so that the dog reacts in a protective manner."
+      if: provoking_includes_but_is
+  - { note: "Alternative A—reasonable doubt standard" }
+  - - opt:
+        - "The People have the burden of proving beyond a reasonable doubt that "
+        - any: was_were_not
+          options:
+            - - { field: "person_attacked.name", hint: "insert name[s] of person[s] allegedly attacked" }
+              - " "
+              - { choice: was_were, options: [ [ was ], [ were ] ] }
+              - " not trespassing"
+              - { sep: "," }
+            - - { sep: or }
+              - " "
+              - opt: [ { field: "person_attacked.name", hint: "insert name[s] of person[s] allegedly attacked" } ]
+                if: choice
+              - " did not provoke the dog"
+              - { sep: "," }
+            - [ { sep: or }, " the dog was not being used in military or police work" ]
+        - ". If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: people_have_burden_proving
+  - { note: "Alternative B—preponderance standard" }
+  - - opt:
+        - "The defendant has the burden of proving this defense by a preponderance of the evidence. This is a different standard of proof than proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that "
+        - any: was_were_trespassing
+          options:
+            - - { field: "person_attacked.name", hint: "insert name[s] of person[s] allegedly attacked" }
+              - " "
+              - { choice: was_were, options: [ [ was ], [ were ] ] }
+              - " trespassing"
+              - { sep: "," }
+            - - { sep: or }
+              - " "
+              - opt: [ { field: "person_attacked.name", hint: "insert name[s] of person[s] allegedly attacked" } ]
+                if: choice
+              - " provoked the dog"
+              - { sep: "," }
+            - [ { sep: or }, " the dog was being used in military or police work" ]
+        - "."
+      if: defendant_has_burden_proving
