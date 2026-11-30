@@ -484,6 +484,52 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [2240](review/2200.md) | Failure to Appear (Veh. Code, § 40508(a)) | machine-checked |
 | [2241](review/2200.md) | Driver and Driving Defined (Veh. Code, § 305) | machine-checked |
 | [2242](review/2200.md) | Altering, Counterfeiting, Defacing, Destroying, Etc. Vehicle Identification Numbers (Veh. Code, § 10802) | machine-checked |
+| [2300](review/2300.md) | Sale, Transportation for Sale, etc., of Controlled Substance (Health & Saf. Code, §§ 11352, 11379) | machine-checked |
+| [2301](review/2300.md) | Offering to Sell, Transport for Sale, etc., a Controlled Substance (Health & Saf. Code, §§ 11352, 11379) | machine-checked |
+| [2302](review/2300.md) | Possession for Sale of Controlled Substance (Health & Saf. Code, §§ 11351, 11351.5, 11378, 11378.5) | machine-checked |
+| [2303](review/2300.md) | Possession of Controlled Substance While Armed With Firearm (Health & Saf. Code, § 11370.1) | machine-checked |
+| [2304](review/2300.md) | Simple Possession of Controlled Substance (Health & Saf. Code, §§ 11350, 11377) | machine-checked |
+| [2305](review/2300.md) | Defense: Momentary Possession of Controlled Substance | machine-checked |
+| [2306](review/2300.md) | Possession of Controlled Substance with Intent to Commit Sexual Assault (Health & Saf. Code, §§ 11350.5, 11377.5) | machine-checked |
+| [2307](review/2300.md) | Possession of Hard Drug With Prior Controlled Substance Convictions (Health & Saf. Code, § 11395) | machine-checked |
+| [2315](review/2300.md) | Sale of Substitute Substance (Health & Saf. Code, §§ 11355, 11382) | machine-checked |
+| [2316](review/2300.md) | Offer to Sell Substitute Substance (Health & Saf. Code, §§ 11355, 11382) | machine-checked |
+| [2320](review/2300.md) | Forged Prescription for Narcotic (Health & Saf. Code, § 11368) | machine-checked |
+| [2321](review/2300.md) | Forged Prescription for Narcotic: With Possession of Drug (Health & Saf. Code, § 11368) | machine-checked |
+| [2330](review/2300.md) | Manufacturing a Controlled Substance (Health & Saf. Code, §§ 11379.6(a), 11362.3) | machine-checked |
+| [2331](review/2300.md) | Offering to Manufacture a Controlled Substance (Health & Saf. Code, §§ 11379.6(a) & (c)) | machine-checked |
+| [2335](review/2300.md) | Possession With Intent to Manufacture Methamphetamine or N-ethylamphetamine (Health & Saf. Code, § 11383.5(a)) | machine-checked |
+| [2336](review/2300.md) | Possession With Intent to Manufacture PCP (Health & Saf. Code, § 11383(a)) | machine-checked |
+| [2337](review/2300.md) | Possession With Intent to Manufacture Methamphetamine (Health & Saf. Code, § 11383.5(b)(1)) | machine-checked |
+| [2338](review/2300.md) | Possession of Isomers or Precursors With Intent to Manufacture Controlled Substance (Health & Saf. Code, § 11383.5(c)–(f)) | machine-checked |
+| [2350](review/2300.md) | Sale, Furnishing, Administering or Importing of Cannabis (Health & Saf. Code, § 11360(a)) | machine-checked |
+| [2351](review/2300.md) | Offering to Sell, Furnish, etc., Cannabis (Health & Saf. Code, § 11360) | machine-checked |
+| [2352](review/2300.md) | Possession for Sale of Cannabis (Health & Saf. Code, § 11359) | machine-checked |
+| [2361](review/2300.md) | Transporting for Sale or Giving Away Cannabis: More Than 28.5 Grams (Health & Saf. Code, § 11360(a)) | machine-checked |
+| [2363](review/2300.md) | Offering or Attempting to Transport for Sale or Offering to Give Away Cannabis: More Than 28.5 Grams (Health & Saf. Code, § 11360(a)) | machine-checked |
+| [2364](review/2300.md) | Felony Cannabis Penalty Allegations (Health & Saf. Code, § 11360(a)(3)) | machine-checked |
+| [2370](review/2300.md) | Planting, etc., Cannabis (Health & Saf. Code, §§ 11358(c)–(d)) | machine-checked |
+| [2375](review/2300.md) | Simple Possession of Cannabis or Concentrated Cannabis: Misdemeanor (Health & Saf. Code, § 11357(b)) | machine-checked |
+| [2376](review/2300.md) | Simple Possession of Cannabis or Concentrated Cannabis on School Grounds: Misdemeanor (Health & Saf. Code, § 11357(c)) | machine-checked |
+| [2380](review/2300.md) | Sale, Furnishing, etc., of Controlled Substance to Minor (Health & Saf. Code, §§ 11353, 11354, 11380(a)) | machine-checked |
+| [2381](review/2300.md) | Offering to Sell, Furnish, etc., Controlled Substance to Minor (Health & Saf. Code, §§ 11353, 11354, 11380(a)) | machine-checked |
+| [2382](review/2300.md) | Employment of Minor to Sell Controlled Substance (Health & Saf. Code, §§ 11353, 11354) | machine-checked |
+| [2383](review/2300.md) | Use of Minor as Agent to Violate Controlled Substance Law (Health & Saf. Code, § 11380(a)) | machine-checked |
+| [2384](review/2300.md) | Inducing Minor to Violate Controlled Substance Laws (Health & Saf. Code, §§ 11353, 11354, 11380(a)) | machine-checked |
+| [2390](review/2300.md) | Sale, Furnishing, etc., of Cannabis to Minor (Health & Saf. Code, § 11361) | machine-checked |
+| [2391](review/2300.md) | Offering to Sell, Furnish, etc., Cannabis to Minor (Health & Saf. Code, § 11361) | machine-checked |
+| [2392](review/2300.md) | Employment of Minor to Sell, etc., Cannabis (Health & Saf. Code, § 11361(a)) | machine-checked |
+| [2393](review/2300.md) | Inducing Minor to Use Cannabis (Health & Saf. Code, § 11361(a)) | machine-checked |
+| [2400](review/2400.md) | Using or Being Under the Influence of Controlled Substance (Health & Saf. Code, § 11550) | machine-checked |
+| [2401](review/2400.md) | Aiding and Abetting Unlawful Use of Controlled Substance (Health & Saf. Code, § 11365) | machine-checked |
+| [2410](review/2400.md) | Possession of Controlled Substance Paraphernalia (Health & Saf. Code, § 11364) | machine-checked |
+| [2412](review/2400.md) | Fraudulently Obtaining a Hypodermic Needle or Syringe (Bus. & Prof. Code, § 4326(a)) | machine-checked |
+| [2413](review/2400.md) | Using or Permitting Improper Use of a Hypodermic Needle or Syringe (Bus. & Prof. Code, § 4326(b)) | machine-checked |
+| [2430](review/2400.md) | Possession of More Than $100,000 Related to Transaction Involving Controlled Substance: Proceeds (Health & Saf. Code, § 11370.6) | machine-checked |
+| [2431](review/2400.md) | Possession of More Than $100,000 Related to Transaction Involving Controlled Substance: Money to Purchase (Health & Saf. Code, § 11370.6) | machine-checked |
+| [2432](review/2400.md) | Attorney’s Possession of More Than $100,000 Related to Transaction Involving Controlled Substance (Health & Saf. Code, § 11370.6(b)) | machine-checked |
+| [2440](review/2400.md) | Maintaining a Place for Controlled Substance Sale or Use (Health & Saf. Code, § 11366) | machine-checked |
+| [2441](review/2400.md) | Use of False Compartment to Conceal Controlled Substance (Health & Saf. Code, § 11366.8) | machine-checked |
 | [2652](review/2600.md) | Resisting an Executive Officer in Performance of Duty (Pen. Code, § 69) | machine-checked |
 | [2670](review/2600.md) | Lawful Performance: Peace Officer | machine-checked |
 | [3470](review/3400.md) | Right to Self-Defense or Defense of Another (Non-Homicide) | approved |

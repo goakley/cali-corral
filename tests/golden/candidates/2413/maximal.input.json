@@ -1,0 +1,36 @@
+{
+  "answers": {
+    "in_count": true,
+    "using": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "needle": [
+      "o1",
+      "o2"
+    ],
+    "be_used": true,
+    "in_violation_business_professions": true,
+    "sell": [
+      "o1",
+      "o2"
+    ],
+    "used": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "defendant_may_have_either": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

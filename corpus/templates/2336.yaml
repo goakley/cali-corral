@@ -1,0 +1,87 @@
+# CALCRIM No. 2336. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2336"
+title: "Possession With Intent to Manufacture PCP (Health & Saf. Code, § 11383(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007"
+  body_sha256: a0f8def9fe89a2d7f68371c891768fa9edfeccdc4eeada3a855fc43dbd16ce9a
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11383(a)”?"
+  - id: piperidine_cyclohexanone_pyrrolidine_cyclohexanone
+    type: choice
+    options:
+      - { id: o1, label: "piperidine and cyclohexanone" }
+      - { id: o2, label: "pyrrolidine and cyclohexanone" }
+      - { id: o3, label: "morpholine and cyclohexanone" }
+    prompt: "Choose one"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing substances with the intent to manufacture phencyclidine "
+    - "("
+    - "PCP"
+    - ")"
+    - " "
+    - opt:
+        - "or "
+        - field: "text.analog_from_health_saf"
+          hint: "insert analog from Health & Saf. Code, § 11054(d)(22) or § 11055(e)(3)"
+      if: or
+    - " "
+    - opt: [ "in violation of Health and Safety Code section 11383", "(", a, ")" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed both "
+          - choice: piperidine_cyclohexanone_pyrrolidine_cyclohexanone
+            options:
+              - [ "piperidine and cyclohexanone" ]
+              - [ "pyrrolidine and cyclohexanone" ]
+              - [ "morpholine and cyclohexanone" ]
+          - " at the same time, either as individual substances or combined together in one substance"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant possessed those substances, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to use them to manufacture phencyclidine "
+          - "("
+          - "PCP"
+          - ")"
+          - " "
+          - opt:
+              - "or "
+              - field: "text.analog_from_health_saf"
+                hint: "insert analog from Health & Saf. Code, § 11054(d)(22) or § 11055(e)(3)"
+            if: or
+        end: "."
+        and: "AND"
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

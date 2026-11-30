@@ -1,0 +1,153 @@
+# CALCRIM No. 2301. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2301"
+title: "Offering to Sell, Transport for Sale, etc., a Controlled Substance (Health & Saf. Code, §§ 11352, 11379)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2014, August 2014, September 2017"
+  body_sha256: "e42ca49e823a848edc2ae9977c95c41c1c45fed1956f5483dfa6818c9a8c1d0d"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Element 2 is printed with “.” although “AND” and element 3 follow it. Rule 3 uses “;”."
+    evidence: "calcrim-2026, PDF p. 1593, line 14 (“controlled substance.” before “AND”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: sell_furnish_administer_give
+    type: choice
+    options:
+      - { id: o1, label: sell }
+      - { id: o2, label: furnish }
+      - { id: o3, label: administer }
+      - { id: o4, label: "give away" }
+      - { id: o5, label: "transport for sale" }
+      - { id: o6, label: import }
+    prompt: "Choose one"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—a listed controlled substance" }
+      - { id: o2, label: "3B—an analog of a controlled substance" }
+    prompt: "Which paragraph for element 3? (B if the substance is not listed in Health & Saf. Code, §§ 11054–11058)"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Has a chemical structure substantially similar to…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element (2/1) (“Has, is represented as having, or is intended to…”)?"
+  - id: in_order_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “In order to prove that the defendant is guilty of this crim…”?"
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging a contro…”?"
+  - id: person_transports_for_sale
+    type: boolean
+    prompt: "Include “A person transports for sale if he or she carries or moves something…”?"
+  - id: person_administers_substance_if
+    type: boolean
+    prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant actually possessed…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with offering to "
+    - choice: sell_furnish_administer_give
+      options: [ [ sell ], [ furnish ], [ administer ], [ "give away" ], [ "transport for sale" ], [ import ] ]
+    - " "
+    - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+    - ", a controlled substance "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " offered to "
+          - choice: sell_furnish_administer_give
+            options:
+              - [ sell ]
+              - [ furnish ]
+              - [ administer ]
+              - [ "give away" ]
+              - [ "transport for sale" ]
+              - [ "import into California" ]
+          - " a controlled substance"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant made the offer, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - choice: sell_furnish_administer_give
+            options: [ [ sell ], [ furnish ], [ administer ], [ "give away" ], [ "transport for sale" ], [ import ] ]
+          - " the controlled substance"
+          - { erratum: e1 }
+        end: "."
+      - alt: element_3_alternative
+        bare: true
+        options:
+          - elements:
+              - n: "3A"
+                text:
+                  - "The controlled substance was "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: "."
+                note: "If the controlled substance is not listed in the schedules set forth in sections 11054 through 11058 of the Health and Safety Code, give paragraph 3B and the definition of analog substance below instead of paragraph 3A."
+          - elements:
+              - n: "3B"
+                text:
+                  - "The controlled substance was an analog of "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: "."
+        and: "AND"
+  - opt:
+      - - "In order to prove that the defendant is guilty of this crime, the People must prove that "
+        - { field: "text.name_analog_drug", hint: "insert name of analog drug" }
+        - " is an analog of "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - ". An analog of a controlled substance:"
+      - elements:
+          - n: "1"
+            text:
+              - "Has a chemical structure substantially similar to the structure of a controlled substance"
+            end: "(./;)"
+            if: element_1
+          - n: "(2/1)"
+            text:
+              - "Has, is represented as having, or is intended to have a stimulant, depressant, or hallucinogenic effect on the central nervous system substantially similar to or greater than the effect of a controlled substance"
+            end: "."
+            and: "[OR]"
+            if: element_2
+            andOutside: true
+    if: in_order_prove_that
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging a controlled substance for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: transports }
+        - " for sale if he or she carries or moves something from one location to another, even if the distance is short."
+      if: person_transports_for_sale
+  - - opt:
+        - "A person "
+        - { em: administers }
+        - " a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+      if: person_administers_substance_if
+  - - opt:
+        - "The People do not need to prove that the defendant actually possessed the controlled substance."
+      if: people_do_not_need

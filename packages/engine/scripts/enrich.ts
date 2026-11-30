@@ -624,12 +624,18 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
       } else if ("elements" in b) {
         for (const it of b.elements) {
           if (isElement(it)) {
-            if (it.if !== undefined)
+            if (it.if !== undefined) {
+              // A paragraph numbered with a blank ("[______. …]", 2352) is
+              // named after its text; its number is computed.
+              const blank = /^_+$/.test(it.n);
               name(
                 resolve(it.if),
-                `element_${slug(it.n, 1).replace(/^q_/, "")}`,
-                `Include element ${it.n} (“${clip(plainText(it.text), 50)}”)?`,
+                blank ? slug(plainText(it.text), 4) : `element_${slug(it.n, 1).replace(/^q_/, "")}`,
+                blank
+                  ? `Include the paragraph “${clip(plainText(it.text), 60)}”?`
+                  : `Include element ${it.n} (“${clip(plainText(it.text), 50)}”)?`,
               );
+            }
             nameInlines(toInlines(it.text));
             if (it.continuation) {
               const labels = it.continuation.options.map((o) =>
@@ -645,10 +651,12 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
             }
           } else if (isGroup(it)) {
             const labels = it.options.map((o) => (o.note ?? "").replace(/^Alternative\s*/, ""));
-            const n = it.options[0]?.elements[0]?.n.replace(/\D.*$/, "") ?? "";
+            const printed = it.options[0]?.elements[0]?.n ?? "";
+            // "(4/5)A" (2300): the element is 4 or 5, depending on what is given.
+            const n = /^\((\d+(?:\/\d+)+)\)/.exec(printed)?.[1] ?? printed.replace(/\D.*$/, "");
             name(
               it.alt,
-              `element_${n || "x"}_alternative`,
+              `element_${n.replace(/\//g, "_") || "x"}_alternative`,
               `Which alternative for element ${n}?`,
               labels,
             );

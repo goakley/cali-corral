@@ -1,0 +1,143 @@
+# CALCRIM No. 2392. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2392"
+title: "Employment of Minor to Sell, etc., Cannabis (Health & Saf. Code, § 11361(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2018"
+  body_sha256: "58c1d432b0d49360f0876393bc299f0aa07f7998e1791d0d2e8a7495626d1266"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: hiring_employing_using
+    type: choice
+    options: [ { id: o1, label: hiring }, { id: o2, label: employing }, { id: o3, label: using } ]
+    prompt: "Choose one"
+  - id: transport_carry_sell_give
+    type: choice
+    options:
+      - { id: o1, label: transport }
+      - { id: o2, label: carry }
+      - { id: o3, label: sell }
+      - { id: o4, label: "give away" }
+      - { id: o5, label: "prepare for sale" }
+      - { id: o6, label: peddle }
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11361(a)”?"
+  - id: hired_employed_used
+    type: choice
+    options: [ { id: o1, label: hired }, { id: o2, label: employed }, { id: o3, label: used } ]
+    prompt: "Choose one"
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging the cann…”?"
+  - id: person_transports_something_if
+    type: boolean
+    prompt: "Include “A person transports something if he or she carries or moves it from o…”?"
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: transported_carried_sold_given
+    type: choice
+    options:
+      - { id: o1, label: transported }
+      - { id: o2, label: carried }
+      - { id: o3, label: sold }
+      - { id: o4, label: "given away" }
+      - { id: o5, label: "prepared for sale" }
+      - { id: o6, label: peddled }
+    prompt: "Choose one"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { choice: hiring_employing_using, options: [ [ hiring ], [ employing ], [ using ] ] }
+    - " someone under 18 years of age to "
+    - choice: transport_carry_sell_give
+      options: [ [ transport ], [ carry ], [ sell ], [ "give away" ], [ "prepare for sale" ], [ peddle ] ]
+    - " cannabis, a controlled substance "
+    - opt: [ "in violation of Health and Safety Code section 11361", "(", a, ")" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { choice: hired_employed_used, options: [ [ hired ], [ employed ], [ used ] ] }
+          - " "
+          - { field: "person_hired.name", hint: "insert name of person hired" }
+        end: ";"
+      - n: "2"
+        text:
+          - { field: "person_hired.name", hint: "insert name of person hired" }
+          - " was "
+          - { choice: hired_employed_used, options: [ [ hired ], [ employed ], [ used ] ] }
+          - " to "
+          - choice: transport_carry_sell_give
+            options: [ [ transport ], [ carry ], [ sell ], [ "give away" ], [ "prepare for sale" ], [ peddle ] ]
+          - " cannabis, a controlled substance"
+        end: ";"
+      - { n: "3", text: [ "At that time, the defendant was 18 years of age or older" ], end: ";" }
+      - n: "4"
+        text:
+          - "At that time, "
+          - { field: "person_hired.name", hint: "insert name of person hired" }
+          - " was under 18 years of age"
+        end: ";"
+      - n: "5"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging the cannabis for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: transports }
+        - " something if he or she carries or moves it from one location to another, even if the distance is short."
+      if: person_transports_something_if
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. Industrial hemp may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance was to be "
+        - choice: transported_carried_sold_given
+          options: [ [ transported ], [ carried ], [ sold ], [ "given away" ], [ "prepared for sale" ], [ peddled ] ]
+        - ", only that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " aware that it was a controlled substance."
+      if: people_do_not_need
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+people: { person_hired: { label: "Person hired", uses: [ name ] } }

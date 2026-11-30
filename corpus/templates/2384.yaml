@@ -1,0 +1,163 @@
+# CALCRIM No. 2384. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2384"
+title: "Inducing Minor to Violate Controlled Substance Laws (Health & Saf. Code, §§ 11353, 11354, 11380(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2014, September 2017, September 2018"
+  body_sha256: "d25566b3d4eb1ead45e544a0e52b83e3b910fc065ef38b4070b5105e46d97c9f"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: soliciting_inducing_encouraging_intimidating
+    type: choice
+    options:
+      - { id: o1, label: soliciting }
+      - { id: o2, label: inducing }
+      - { id: o3, label: encouraging }
+      - { id: o4, label: intimidating }
+    prompt: "Choose one"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: solicited_induced_encouraged_intimidated
+    type: choice
+    options:
+      - { id: o1, label: solicited }
+      - { id: o2, label: induced }
+      - { id: o3, label: encouraged }
+      - { id: o4, label: intimidated }
+    prompt: "Choose one"
+  - { id: of, type: boolean, prompt: "Include “of”?" }
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—a listed controlled substance" }
+      - { id: o2, label: "2B—an analog of a controlled substance" }
+    prompt: "Which paragraph for element 2? (B if the substance is not listed in Health & Saf. Code, §§ 11054–11058)"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Has a chemical structure substantially similar to…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element (2/1) (“Has, is represented as having, or is intended to…”)?"
+  - id: in_order_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “In order to prove that the defendant is guilty of this crim…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: soliciting_inducing_encouraging_intimidating
+      options: [ [ soliciting ], [ inducing ], [ encouraging ], [ intimidating ] ]
+    - " someone under 18 years of age to commit the crime of "
+    - field: "text.description_health_safety_code"
+      hint: "insert description of Health and Safety Code violation alleged"
+    - " "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully "
+          - choice: solicited_induced_encouraged_intimidated
+            options: [ [ solicited ], [ induced ], [ encouraged ], [ intimidated ] ]
+          - " "
+          - { field: "person_solicited.name", hint: "insert name of person solicited" }
+          - " to commit the crime of "
+          - field: "text.description_health_safety_code"
+            hint: "insert description of Health and Safety Code violation alleged"
+          - " "
+          - { opt: [ of ], if: of }
+          - " a controlled substance"
+        end: ";"
+      - note: "If the controlled substance is not listed in the schedules set forth in sections 11054 through 11058 of the Health and Safety Code, give paragraph 2B and the definition of analog substance below instead of paragraph 2A."
+        governs: [ element_2_alternative ]
+      - alt: element_2_alternative
+        bare: true
+        options:
+          - elements:
+              - n: "2A"
+                text:
+                  - "The controlled substance was "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: ";"
+          - elements:
+              - n: "2B"
+                text:
+                  - "The controlled substance was an analog of "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: ";"
+      - n: "3"
+        text:
+          - "The defendant intended that "
+          - { field: "person_solicited.name", hint: "insert name of person solicited" }
+          - " would commit that crime"
+        end: ";"
+      - { n: "4", text: [ "At that time, the defendant was 18 years of age or older" ], end: ";" }
+      - n: "5"
+        text:
+          - "At that time, "
+          - { field: "person_solicited.name", hint: "insert name of person solicited" }
+          - " was under 18 years of age"
+        end: "."
+        and: "AND"
+  - opt:
+      - - "In order to prove that the defendant is guilty of this crime, the People must prove that "
+        - { field: "text.name_analog_drug", hint: "insert name of analog drug" }
+        - " is an analog of "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - ". An analog of a controlled substance:"
+      - elements:
+          - n: "1"
+            text:
+              - "Has a chemical structure substantially similar to the structure of a controlled substance"
+            end: "(./;)"
+            if: element_1
+          - n: "(2/1)"
+            text:
+              - "Has, is represented as having, or is intended to have a stimulant, depressant, or hallucinogenic effect on the central nervous system substantially similar to or greater than the effect of a controlled substance"
+            end: "."
+            and: "[OR]"
+            if: element_2
+            andOutside: true
+    if: in_order_prove_that
+  - - "To decide whether the defendant intended that "
+    - { field: "person_solicited.name", hint: "insert name of person solicited" }
+    - " would commit the crime of "
+    - field: "text.description_health_safety_code"
+      hint: "insert description of Health and Safety Code violation alleged"
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on that crime."
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - { note: "Defense: Good Faith Belief Over 18" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that "
+        - { field: "person_solicited.name", hint: "insert name of person solicited" }
+        - " was 18 years of age or older. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe that "
+        - { field: "person_solicited.name", hint: "insert name of person solicited" }
+        - " was at least 18 years of age. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty
+people: { person_solicited: { label: "Person solicited", uses: [ name ] } }

@@ -1,0 +1,158 @@
+# CALCRIM No. 2376. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2376"
+title: "Simple Possession of Cannabis or Concentrated Cannabis on School Grounds: Misdemeanor (Health & Saf. Code, § 11357(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, April 2010, October 2010, February 2015, September 2018"
+  body_sha256: "91c1a1d39b6f427b04809c37ed2f3269a0714034f44c1b0b0385c6df4f26fc79"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: cannabis_concentrated_cannabis
+    type: choice
+    options: [ { id: o1, label: cannabis }, { id: o2, label: "concentrated cannabis" } ]
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11357(c)”?"
+  - id: q_28_5_grams_8
+    type: choice
+    options: [ { id: o1, label: "28.5 grams" }, { id: o2, label: "8 grams" } ]
+    prompt: "Choose one"
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “as charged in Count[s] ___”?"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: cannabis_does_not_include_2
+    type: boolean
+    prompt: "Include “Cannabis does not include the weight of any other ingredient combined…”?"
+  - id: concentrated_cannabis_means_separated
+    type: boolean
+    prompt: "Include “Concentrated cannabis means the separated resin, whether crude or pur…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: agreeing_buy_controlled_substance
+    type: boolean
+    prompt: "Include “Agreeing to buy a controlled substance does not, by itself, mean that…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing "
+    - choice: cannabis_concentrated_cannabis
+      options: [ [ cannabis ], [ "concentrated cannabis" ] ]
+    - ", a controlled substance, on the grounds of a school "
+    - opt: [ "in violation of Health and Safety Code section 11357", "(", c, ")" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant possessed a controlled substance" ], end: ";" }
+      - { n: "2", text: [ "The defendant knew of its presence" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The controlled substance was "
+          - choice: cannabis_concentrated_cannabis
+            options: [ [ cannabis ], [ "concentrated cannabis" ] ]
+        end: ";"
+      - n: "5"
+        text:
+          - "The "
+          - choice: cannabis_concentrated_cannabis
+            options: [ [ cannabis ], [ "concentrated cannabis" ] ]
+          - " was in a usable amount but not more than "
+          - { choice: q_28_5_grams_8, options: [ [ "28.5 grams" ], [ "8 grams" ] ] }
+        end: ";"
+      - n: "6"
+        text:
+          - "The defendant possessed the "
+          - choice: cannabis_concentrated_cannabis
+            options: [ [ cannabis ], [ "concentrated cannabis" ] ]
+          - " on the grounds of or inside a school providing instruction in any grade from kindergarten through 12, when the school was open for classes or school-related programs"
+        end: "."
+        and: "AND"
+  - { note: "Sentencing Factor on defendant’s age" }
+  - - "If you find the defendant guilty of this crime "
+    - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f2" } ]
+      if: as_charged_in_count
+    - ", you must then decide whether the People have proved the additional allegation that when the defendant possessed "
+    - choice: cannabis_concentrated_cannabis
+      options: [ [ cannabis ], [ "concentrated cannabis" ] ]
+    - ", "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " 18 years of age or older."
+  - - "A "
+    - { em: "usable amount" }
+    - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+    - { opt: [ "or debris" ], if: debris }
+    - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. Industrial hemp may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt:
+        - "Cannabis does not include the weight of any other ingredient combined with cannabis to prepare topical or oral administrations, food, drink, or other product."
+      if: cannabis_does_not_include_2
+  - - opt:
+        - { em: "Concentrated cannabis" }
+        - " means the separated resin, whether crude or purified, from the cannabis plant."
+      if: concentrated_cannabis_means_separated
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_do_not_need
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Agreeing to buy a controlled substance does not, by itself, mean that a person has control over that substance."
+      if: agreeing_buy_controlled_substance
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

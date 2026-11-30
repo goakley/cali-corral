@@ -1,0 +1,98 @@
+# CALCRIM No. 2393. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2393"
+title: "Inducing Minor to Use Cannabis (Health & Saf. Code, § 11361(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2018"
+  body_sha256: "8239ba50264986988a3b7c5e737b3a4e3e99e7616b71ec709ad187b76699edb3"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11361(a)”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: encouraged_persuaded_solicited_intimidated
+    type: choice
+    options:
+      - { id: o1, label: encouraged }
+      - { id: o2, label: persuaded }
+      - { id: o3, label: solicited }
+      - { id: o4, label: intimidated }
+      - { id: o5, label: induced }
+    prompt: "Choose one"
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with inducing someone under 18 years of age to use cannabis "
+    - opt: [ "in violation of Health and Safety Code section 11361", "(", a, ")" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " "
+          - choice: encouraged_persuaded_solicited_intimidated
+            options: [ [ encouraged ], [ persuaded ], [ solicited ], [ intimidated ], [ induced ] ]
+          - " "
+          - { field: "person_solicited.name", hint: "insert name of person solicited" }
+          - " to use cannabis"
+        end: ";"
+      - n: "2"
+        text: [ "At that time, the defendant was at least 18 years of age or older" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "At that time, "
+          - { field: "person_solicited.name", hint: "insert name of person solicited" }
+          - " was under 18 years of age"
+        end: "."
+        and: "AND"
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. It may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - { note: "Defense: Good Faith Belief Over 18" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that "
+        - { field: "person_solicited.name", hint: "insert name of person solicited" }
+        - " was at least 18 years of age. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe that "
+        - { field: "person_solicited.name", hint: "insert name of person solicited" }
+        - " was at least 18 years of age. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty
+people: { person_solicited: { label: "Person solicited", uses: [ name ] } }

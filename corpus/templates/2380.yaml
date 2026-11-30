@@ -1,0 +1,202 @@
+# CALCRIM No. 2380. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2380"
+title: "Sale, Furnishing, etc., of Controlled Substance to Minor (Health & Saf. Code, §§ 11353, 11354, 11380(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2010, February 2014, September 2017"
+  body_sha256: "2948a669fa3eb03c9a816f5f97e118a31f0eb531759f43c34cbb1b2b6aecce03"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: selling_furnishing_administering_giving
+    type: choice
+    options:
+      - { id: o1, label: selling }
+      - { id: o2, label: furnishing }
+      - { id: o3, label: administering }
+      - { id: o4, label: "giving away" }
+    prompt: "Choose one"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: sold_furnished_administered_gave
+    type: choice
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: furnished }
+      - { id: o3, label: administered }
+      - { id: o4, label: "gave away" }
+    prompt: "Choose one"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“The controlled substance was in a usable amount”)?"
+  - id: element_6_alternative
+    type: choice
+    options:
+      - { id: o1, label: "6A—a listed controlled substance" }
+      - { id: o2, label: "6B—an analog of a controlled substance" }
+    prompt: "Which paragraph for element 6? (B if the substance is not listed in Health & Saf. Code, §§ 11054–11058)"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Has a chemical structure substantially similar to…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element (2/1) (“Has, is represented as having, or is intended to…”)?"
+  - id: in_order_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “In order to prove that the defendant is guilty of this crim…”?"
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging ___ for…”?"
+  - id: person_administers_substance_if
+    type: boolean
+    prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: usable_amount_is_quantity
+    type: boolean
+    prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: sell_it_furnish_it
+    type: choice
+    options:
+      - { id: o1, label: "sell it" }
+      - { id: o2, label: "furnish it" }
+      - { id: o3, label: "administer it" }
+      - { id: o4, label: "give it away" }
+    prompt: "Choose one"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to (sell i…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: selling_furnishing_administering_giving
+      options: [ [ selling ], [ furnishing ], [ administering ], [ "giving away" ] ]
+    - " "
+    - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+    - ", a controlled substance, to someone under 18 years of age "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " "
+          - choice: sold_furnished_administered_gave
+            options: [ [ sold ], [ furnished ], [ administered ], [ "gave away" ] ]
+          - " a controlled substance to "
+          - { field: "recipient.name", hint: "insert name of alleged recipient" }
+        end: ";"
+      - n: "2"
+        text: [ "The defendant knew of the presence of the controlled substance" ]
+        end: ";"
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: ";"
+      - { n: "4", text: [ "At that time, the defendant was 18 years of age or older" ], end: ";" }
+      - n: "5"
+        text:
+          - "At that time, "
+          - { field: "recipient.name", hint: "insert name of alleged recipient" }
+          - " was under 18 years of age"
+        end: ";"
+      - alt: element_6_alternative
+        bare: true
+        options:
+          - elements:
+              - n: "6A"
+                text:
+                  - "The controlled substance was "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: "(;/.)"
+                note: "If the controlled substance is not listed in the schedules set forth in sections 11054 through 11058 of the Health and Safety Code, give paragraph 6B and the definition of analog substance below instead of paragraph 6A."
+          - elements:
+              - n: "6B"
+                text:
+                  - "The controlled substance was an analog of "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 7 when instructing on usable amount; see Bench Notes."
+        governs: [ element_7 ]
+      - n: "7"
+        text: [ "The controlled substance was in a usable amount" ]
+        end: "."
+        and: "AND"
+        if: element_7
+  - opt:
+      - - "In order to prove that the defendant is guilty of this crime, the People must prove that "
+        - { field: "text.name_analog_drug", hint: "insert name of analog drug" }
+        - " is an analog of "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - ". An analog of a controlled substance:"
+      - elements:
+          - n: "1"
+            text:
+              - "Has a chemical structure substantially similar to the structure of a controlled substance"
+            end: "(./;)"
+            if: element_1
+          - n: "(2/1)"
+            text:
+              - "Has, is represented as having, or is intended to have a stimulant, depressant, or hallucinogenic effect on the central nervous system substantially similar to or greater than the effect of a controlled substance"
+            end: "."
+            and: "[OR]"
+            if: element_2
+            andOutside: true
+    if: in_order_prove_that
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - " for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: administers }
+        - " a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+      if: person_administers_substance_if
+  - - opt:
+        - "A "
+        - { em: "usable amount" }
+        - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+        - { opt: [ "or debris" ], if: debris }
+        - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+      if: usable_amount_is_quantity
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: sold_furnished_administered_gave
+          options: [ [ sold ], [ furnished ], [ administered ], [ "gave away" ] ]
+        - "."
+      if: people_do_not_need
+  - - opt:
+        - "A person does not have to actually hold or touch something to "
+        - choice: sell_it_furnish_it
+          options: [ [ "sell it" ], [ "furnish it" ], [ "administer it" ], [ "give it away" ] ]
+        - ". It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+people: { recipient: { label: "Recipient", uses: [ name ] } }

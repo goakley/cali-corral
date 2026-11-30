@@ -298,6 +298,99 @@ describe("conditions", () => {
       "If the People prove that:\n\n1. One;\n\nAND\n\n2. Two;\n\nthen you may conclude so.",
     );
   });
+  it("joins an optional block that opens mid-paragraph (2330)", () => {
+    const t = tpl(
+      [
+        "Lead sentence.",
+        {
+          opt: [
+            "Thus, if:",
+            {
+              elements: [
+                { n: "1", text: "One", end: ";" },
+                { n: "2", text: "Two", end: ".", and: "AND" },
+              ],
+            },
+          ],
+          if: "thus",
+          joined: true,
+        },
+      ],
+      [bool("thus")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["Lead sentence. [Thus, if:", "1. One;", "AND", "2. Two.]"]);
+    expect(jury(t, { answers: { thus: true } })).toBe(
+      "Lead sentence. Thus, if:\n\n1. One;\n\nAND\n\n2. Two.",
+    );
+    expect(jury(t, { answers: { thus: false } })).toBe("Lead sentence.");
+  });
+  it("prints a number outside its alternative's bracket in a bare group (2432)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: ";" },
+            {
+              alt: "five",
+              or: "[OR]",
+              bare: true,
+              and: "AND",
+              options: [
+                {
+                  note: "A. First",
+                  elements: [{ n: "2A", text: "Aa", end: "(;/.)", label: "outside" }],
+                },
+                {
+                  note: "B. Second",
+                  elements: [{ n: "2B", text: "Bb", end: ".", label: "outside" }],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      [multiQ("five", "a", "b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. One;",
+      "AND",
+      "<A. First>",
+      "2A. [Aa(;/.)]",
+      "[OR]",
+      "<B. Second>",
+      "2B. [Bb.]",
+    ]);
+    expect(jury(t, { answers: { five: ["b"] } })).toBe("1. One;\n\nAND\n\n2. Bb.");
+  });
+  it('reproduces a closing bracket printed after a space, "2. ][" (2441)', () => {
+    const t = {
+      ...tpl(
+        [
+          {
+            elements: [
+              { n: "1", text: "One", end: "(;/.)", if: "one", label: "outside" as const },
+              {
+                n: "2",
+                text: "Two",
+                end: ".",
+                and: "OR",
+                if: "two",
+                label: "with-and" as const,
+                strayClose: "e1",
+              },
+            ],
+          },
+        ],
+        [bool("one"), bool("two")],
+      ),
+      errata: [{ id: "e1", kind: "structure" as const, note: "x", status: "confirmed" as const }],
+    };
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["1. [One(;/.)]", "[OR", "2. ][Two.]"]);
+    expect(jury(t, { answers: { one: true, two: true } })).toBe("1. One;\n\nOR\n\n2. Two.");
+  });
   it("rejects malformed expressions", () => {
     expect(() => parseCondition("a &")).toThrow(ConditionError);
     expect(() => parseCondition("a b")).toThrow(ConditionError);

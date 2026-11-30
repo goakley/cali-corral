@@ -1,0 +1,39 @@
+{
+  "answers": {
+    "in_count": true,
+    "opening": [
+      "o1",
+      "o2"
+    ],
+    "sale": [
+      "o1",
+      "o2"
+    ],
+    "controlled_substance": [
+      "o1",
+      "o2"
+    ],
+    "in_violation_health_safety": true,
+    "opened": [
+      "o1",
+      "o2"
+    ],
+    "sell": [
+      "o1",
+      "o2",
+      "o3"
+    ]
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_drug": "example name drug"
+  }
+}

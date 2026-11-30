@@ -240,6 +240,9 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - `style: bullet` makes a bullet sub-list whose items are elements, with computed ends and printed conjunctions (2140, 2141: "• …;" / "[AND]" / "• …(;/.)"). Items labeled "(a)" are lettered and kept as printed. The drafter treats bullets and "(a)" lines as elements only inside an open element list.
 - Bracketed alternatives of one element printed without notes ("[1A. …;]" / "[OR]" / "[1B. …;]", 520, 2181) form a group, so that given together they read "1A. …; OR 1B. …". A group's `when` condition gives or omits it without adding brackets (2181's 3A–3C, given only for section 2800.2). A label printed "[3/4]." is computed like any number.
 - A paragraph with `keepCase: true` finishes the sentence of the list above it and keeps its printed lowercase start (2220: "1. …;" … "3. …;" / "then you may …").
+- Unbracketed alternatives of one element printed back to back ("5A. …;" / "5B. …;", chosen by the note before them, 2302 and seven others) form a `bare` pick-one group. A label such as "(4/5)A" or "(4/5/6)" (2300) or a blank "[______. …]" (2352, 2364, 2370, "sequentially number them") is computed like any number. In a bare group an element may print its number outside its bracket (`label: outside`, "5A. […]", 2432).
+- An optional block with `joined: true` opens mid-paragraph: its first paragraph continues the line before it, in source and in jury text (2330: "…substance. [Thus, the defendant is guilty … that:").
+- `strayClose: <erratum>` on a `with-and` element prints "2. ][text]" for "2.] [text]" (2441).
 - The built-in flag `@repeat` is always false in v1; it guards "<Repeat for each …>" placeholder lines (1850, 1851).
 
 ### 4.7 Errata and links to other instructions

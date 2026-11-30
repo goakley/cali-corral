@@ -499,6 +499,9 @@
             "if": {
               "$ref": "#/$defs/condition"
             },
+            "joined": {
+              "const": true
+            },
             "unclosed": {
               "$ref": "#/$defs/id"
             },
@@ -651,6 +654,9 @@
           "enum": ["outside", "bracketed", "with-and"]
         },
         "strayOpen": {
+          "$ref": "#/$defs/id"
+        },
+        "strayClose": {
           "$ref": "#/$defs/id"
         },
         "span": {

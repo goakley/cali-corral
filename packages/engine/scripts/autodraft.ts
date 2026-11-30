@@ -311,7 +311,15 @@ class Drafter {
           typeof x.opt[0] === "string"
         ) {
           const sep = `[${x.opt[0]}]`;
-          if (SEP_RE.test(sep) && (k === first || k === lastK)) {
+          // A trailing run of connectors counts too: "planting[,] [or]/" (2370).
+          const isSep = (y: Inline | undefined): boolean =>
+            typeof y === "object" &&
+            "opt" in y &&
+            y.opt.length === 1 &&
+            typeof y.opt[0] === "string" &&
+            SEP_RE.test(`[${y.opt[0]}]`);
+          const trailing = a.slice(k + 1).every((y) => blank(y) || isSep(y));
+          if (SEP_RE.test(sep) && (k === first || k === lastK || trailing)) {
             this.dropQuestion(x.if);
             usesSep = true;
             out.push({ sep: x.opt[0] });
@@ -348,7 +356,7 @@ class Drafter {
 // Block parsing
 
 const EL_RE =
-  /^(\d+[A-Z]?(?:i{1,3}v?)?|\(\d+\/\d+\)|\[\d+\/\d+\]|\([A-H](?:\/[A-H])+\)|[a-h]|[A-H]\d?|[A-H]\(\d\))\. (.*)$|^(\(\d+\)|\([a-h]\)|•) (.*)$/s;
+  /^(\d+[A-Z]?(?:i{1,3}v?)?|_{3,}|\(\d+(?:\/\d+)+\)[A-Z]?|\[\d+\/\d+\]|\([A-H](?:\/[A-H])+\)|[a-h]|[A-H]\d?|[A-H]\(\d\))\. (.*)$|^(\(\d+\)|\([a-h]\)|•) (.*)$/s;
 
 /** Numbering style of a printed element label. */
 function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" | "paren" | "bullet" {
@@ -615,19 +623,50 @@ function draft(rec: ExtractedRecord): Template {
    */
   function groupLetteredAlternatives(items: ElementItem[]): ElementItem[] {
     const out: ElementItem[] = [];
-    const key = (it: ElementItem | undefined): string | undefined =>
-      it && isElement(it) && it.if !== undefined && !it.paras
-        ? /^(\d+)[A-Z]$/.exec(it.n)?.[1]
+    const num = (it: ElementItem | undefined): string | undefined =>
+      it && isElement(it) && !it.paras
+        ? /^(\d+|\(\d+(?:\/\d+)+\))[A-Z]$/.exec(it.n)?.[1]
         : undefined;
     for (let k = 0; k < items.length; k++) {
       const first = items[k]!;
-      const num = key(first);
+      const n0 = num(first);
+      // Unbracketed "5A. …;" / "5B. …;" printed back to back are alternatives
+      // chosen by the note before them (2302: "give paragraph 5B … instead of
+      // paragraph 5A"): one bare pick-one group.
+      if (n0 !== undefined && (first as Element).if === undefined) {
+        const run: Element[] = [first as Element];
+        let j = k + 1;
+        while (
+          num(items[j]) === n0 &&
+          (items[j] as Element).if === undefined &&
+          (items[j] as Element).and === undefined
+        )
+          run.push(items[j++] as Element);
+        if (run.length >= 2) {
+          const group: ElementGroup = {
+            alt: d.q(
+              "choice",
+              run.map((e) => e.n),
+            ),
+            bare: true,
+            options: run.map((e) => ({ elements: [e] })),
+          };
+          if (run[0]!.and !== undefined) {
+            group.and = run[0]!.and;
+            delete run[0]!.and;
+          }
+          out.push(group);
+          k += run.length - 1;
+          continue;
+        }
+      }
       const run: Element[] = [];
-      if (num !== undefined) {
+      if (n0 !== undefined && (first as Element).if !== undefined) {
         run.push(first as Element);
         let j = k + 1;
         while (
-          key(items[j]) === num &&
+          num(items[j]) === n0 &&
+          (items[j] as Element).if !== undefined &&
           ((items[j] as Element).and === "[OR]" || (items[j] as Element).and === "OR")
         )
           run.push(items[j++] as Element);
@@ -738,7 +777,7 @@ function draft(rec: ExtractedRecord): Template {
       // (2140's "4. … duties:" / "(a) …" / bullets); elsewhere it is a paragraph.
       const isEl =
         (EL_RE.test(s) && (list !== null || !/^(?:•|\([a-h]\)) /.test(s))) ||
-        /^\[(\d+[A-Z]?|\(\d+\/\d+\))\. /.test(s);
+        /^\[(\d+[A-Z]?|\(\d+\/\d+\)|_{3,})\. /.test(s);
       // labeled alternatives: <Alternative 1A—…> [1A. …] [OR] <Alternative 1B—…> [1B. …]
       if (ALT_NOTE.test(s)) {
         const g = parseGroup(p);

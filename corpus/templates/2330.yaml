@@ -1,0 +1,125 @@
+# CALCRIM No. 2330. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2330"
+title: "Manufacturing a Controlled Substance (Health & Saf. Code, §§ 11379.6(a), 11362.3)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2018"
+  body_sha256: "ba59939463554c9adcd3c5e95a47363ab66c0d2d1e7a34acc63beb892ca788d0"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: manufacturing_compounding_converting_producing
+    type: choice
+    options:
+      - { id: o1, label: manufacturing }
+      - { id: o2, label: compounding }
+      - { id: o3, label: converting }
+      - { id: o4, label: producing }
+      - { id: o5, label: deriving }
+      - { id: o6, label: processing }
+      - { id: o7, label: preparing }
+    prompt: "Choose one"
+  - id: q_11379_6_11362_3
+    type: choice
+    options: [ { id: o1, label: "11379.6" }, { id: o2, label: "11362.3" } ]
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section (11379.6/11362.3)”?"
+  - id: manufactured_compounded_converted_produced
+    type: choice
+    options:
+      - { id: o1, label: manufactured }
+      - { id: o2, label: compounded }
+      - { id: o3, label: converted }
+      - { id: o4, label: produced }
+      - { id: o5, label: derived }
+      - { id: o6, label: processed }
+      - { id: o7, label: prepared }
+    prompt: "Choose one"
+  - id: chemical_extraction_independent_chemical
+    type: boolean
+    prompt: "Include “The chemical extraction or independent chemical synthesis may be done…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: thus_defendant_is_guilty
+    type: boolean
+    prompt: "Give the paragraph beginning “Thus, the defendant is guilty of this crime if the People h…”?"
+  - id: people_do_not_need_2
+    type: boolean
+    prompt: "Give the paragraph beginning “The People do not need to prove that the defendant complete…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: manufacturing_compounding_converting_producing
+      options:
+        - [ manufacturing ]
+        - [ compounding ]
+        - [ converting ]
+        - [ producing ]
+        - [ deriving ]
+        - [ processing ]
+        - [ preparing ]
+    - " "
+    - field: "text.concentrated_cannabis_controlled_substance"
+      hint: "insert concentrated cannabis or a controlled substance from Health & Saf. Code, §§ 11054, 11055, 11056, 11057, or 11058"
+    - ", a controlled substance "
+    - opt:
+        - "in violation of Health and Safety Code section "
+        - { choice: q_11379_6_11362_3, options: [ [ "11379.6" ], [ "11362.3" ] ] }
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: manufactured_compounded_converted_produced
+            options:
+              - [ manufactured ]
+              - [ compounded ]
+              - [ converted ]
+              - [ produced ]
+              - [ derived ]
+              - [ processed ]
+              - [ prepared ]
+          - " a controlled substance, specifically "
+          - { field: "text.controlled_substance", hint: "insert controlled substance" }
+          - ", using chemical extraction or independent chemical synthesis"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: "."
+        and: "[AND]"
+  - - opt:
+        - "The chemical extraction or independent chemical synthesis may be done either directly or indirectly."
+      if: chemical_extraction_independent_chemical
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance was involved, only that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " aware that it was a controlled substance."
+      if: people_do_not_need
+  - opt:
+      - - "The People do not need to prove that the defendant completed the process of manufacturing or producing a controlled substance. Rather, the People must prove that the defendant knowingly participated in the beginning or intermediate steps to process or make a controlled substance."
+      - opt:
+          - [ "Thus, the defendant is guilty of this crime if the People have proved that:" ]
+          - elements:
+              - n: "1"
+                text:
+                  - "The defendant engaged in the synthesis, processing, or preparation of a chemical that is not itself a controlled substance"
+                end: ";"
+              - n: "2"
+                text:
+                  - "The defendant knew that the chemical was going to be used in the manufacture of a controlled substance"
+                end: "."
+                and: "AND"
+        if: thus_defendant_is_guilty
+        joined: true
+    if: people_do_not_need_2

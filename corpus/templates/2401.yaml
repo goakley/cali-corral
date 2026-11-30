@@ -1,0 +1,104 @@
+# CALCRIM No. 2401. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2401"
+title: "Aiding and Abetting Unlawful Use of Controlled Substance (Health & Saf. Code, § 11365)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "4ff0a9cb99d4222423fbb6dec1305faca4f263e17089f237aa4759ec29c23a5c"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11365”?"
+  - id: visited
+    type: multi
+    options: [ { id: o1, label: visited }, { id: o2, label: "was present in" } ]
+    prompt: "Which apply? (one or more)"
+  - id: smoking
+    type: multi
+    options: [ { id: o1, label: smoking }, { id: o2, label: using } ]
+    prompt: "Which apply? (one or more)"
+  - id: smoke
+    type: multi
+    options: [ { id: o1, label: smoke }, { id: o2, label: use } ]
+    prompt: "Which apply? (one or more)"
+  - id: if_you_conclude_that
+    type: boolean
+    prompt: "Include “If you conclude that the defendant was present at the scene of the cr…”?"
+  - id: person_who_aids_abets
+    type: boolean
+    prompt: "Give the paragraph beginning “A person who aids and abets a crime is not guilty of that c…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with aiding and abetting unlawful use of a controlled substance in a place "
+    - opt: [ "in violation of Health and Safety Code section 11365" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully and intentionally "
+          - { any: visited, options: [ [ visited ], [ { sep: or }, " was present in" ] ] }
+          - " a place where someone else was "
+          - { any: smoking, options: [ [ smoking ], [ { sep: or }, " using" ] ] }
+          - " "
+          - field: "text.controlled_substance_specified_in"
+            hint: "insert controlled substance specified in Health & Saf. Code, § 11365"
+          - ", a controlled substance"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that the other person intended to "
+          - { any: smoke, options: [ [ smoke ], [ { sep: or }, " use" ] ] }
+          - " the controlled substance"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant intended to aid and abet the other person in "
+          - { any: smoking, options: [ [ smoking ], [ { sep: or }, " using" ] ] }
+          - " the controlled substance"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant did or said something that did in fact aid and abet the other person in "
+          - { any: smoking, options: [ [ smoking ], [ { sep: or }, " using" ] ] }
+          - " the controlled substance"
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " words or conduct aided and abetted the other person in "
+          - { any: smoking, options: [ [ smoking ], [ { sep: or }, " using" ] ] }
+          - " the controlled substance"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "Someone "
+    - { em: "aids and abets" }
+    - " a crime if, before or during the commission of the crime, he or she knows of the perpetrator’s unlawful purpose and he or she specifically intends to, and does in fact, aid, facilitate, promote, encourage, or instigate the perpetrator’s commission of that crime."
+  - - opt:
+        - "If you conclude that the defendant was present at the scene of the crime or failed to prevent the crime, you may consider that fact in determining whether the defendant was an aider and abettor. However, the fact that a person is present at the scene of a crime or fails to prevent the crime does not, by itself, make him or her an aider and abettor."
+      if: if_you_conclude_that
+  - opt:
+      - - "A person who aids and abets a crime is not guilty of that crime if he or she withdraws before the crime is committed. To withdraw, a person must do two things:"
+      - elements:
+          - n: "1"
+            text:
+              - "He or she must notify everyone else he or she knows is involved in the commission of the crime that he or she is no longer participating. The notification must be made early enough to prevent the commission of the crime"
+            end: ";"
+          - n: "2"
+            text:
+              - "He or she must do everything reasonably within his or her power to prevent the crime from being committed. He or she does not have to actually prevent the crime"
+            end: "."
+            and: "AND"
+      - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not withdraw. If the People have not met this burden, you may not find the defendant guilty under an aiding and abetting theory."
+    if: person_who_aids_abets

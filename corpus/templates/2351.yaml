@@ -1,0 +1,141 @@
+# CALCRIM No. 2351. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2351"
+title: "Offering to Sell, Furnish, etc., Cannabis (Health & Saf. Code, § 11360)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised December 2008, February 2015, September 2018"
+  body_sha256: bfc41cc8111f30df1d65d04f3ce3dd8e7a7bbe3889cb30e4deb41a2ff550a174
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: sell
+    type: multi
+    options:
+      - { id: o1, label: sell }
+      - { id: o2, label: furnish }
+      - { id: o3, label: administer }
+      - { id: o4, label: import }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11360”?"
+  - id: sell_2
+    type: multi
+    options:
+      - { id: o1, label: sell }
+      - { id: o2, label: furnish }
+      - { id: o3, label: administer }
+      - { id: o4, label: "import into California" }
+    prompt: "Which apply? (one or more)"
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “as charged in Count[s] ___”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging cannabis…”?"
+  - id: person_administers_substance_if
+    type: boolean
+    prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant actually possessed…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with offering to "
+    - any: sell
+      options:
+        - [ sell, { sep: "," } ]
+        - [ { sep: or }, " furnish", { sep: "," } ]
+        - [ { sep: or }, " administer", { sep: "," } ]
+        - [ { sep: or }, " import" ]
+    - " cannabis, a controlled substance "
+    - opt: [ "in violation of Health and Safety Code section 11360" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant offered to "
+          - any: sell_2
+            options:
+              - [ sell, { sep: "," } ]
+              - [ { sep: or }, " furnish", { sep: "," } ]
+              - [ { sep: or }, " administer", { sep: "," } ]
+              - [ { sep: or }, " import into California" ]
+          - " cannabis, a controlled substance"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant made the offer, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - any: sell
+            options:
+              - [ sell, { sep: "," } ]
+              - [ { sep: or }, " furnish", { sep: "," } ]
+              - [ { sep: or }, " administer", { sep: "," } ]
+              - [ { sep: or }, " import" ]
+          - " the controlled substance"
+        end: "."
+        and: "AND"
+  - { note: "Sentencing Factor on defendant’s age" }
+  - - "If you find the defendant guilty of this crime "
+    - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f2" } ]
+      if: as_charged_in_count
+    - ", you must then decide whether the People have proved the additional allegation that when the defendant offered to "
+    - any: sell
+      options:
+        - [ sell, { sep: "," } ]
+        - [ { sep: or }, " furnish", { sep: "," } ]
+        - [ { sep: or }, " administer", { sep: "," } ]
+        - [ { sep: or }, " import" ]
+    - " cannabis, "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " 18 years of age or older."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging cannabis for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: administers }
+        - " a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+      if: person_administers_substance_if
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. Industrial hemp may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt: [ "The People do not need to prove that the defendant actually possessed the cannabis." ]
+      if: people_do_not_need

@@ -1,0 +1,264 @@
+# CALCRIM No. 2352. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2352"
+title: "Possession for Sale of Cannabis (Health & Saf. Code, § 11359)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised December 2008, October 2010, February 2015, February 2016, September 2018"
+  body_sha256: "8d93a8225c92e3b1cc6fd07bd976b0aa40046e7f35ae01763f779ec63e9447b2"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The third numbered paragraph prints its end “(./;)” after the closing bracket (“…Penal Code section 667.>](./;)”). Treated as part of the optional paragraph. The blank is printed in parentheses, “(______)”, which the jury text keeps."
+    evidence: "calcrim-2026, PDF p. 1641, lines 4–8"
+    status: confirmed
+  - id: e2
+    kind: structure
+    note: "The two section 11359(d) paragraphs print their “[___.” labels in white (invisible), so the visible text has no labels and no opening bracket; only the closing “]” after “…would be doing.” is visible. Reproduced as visible: unnumbered paragraphs joined by AND, read as one optional block."
+    evidence: "calcrim-2026, PDF p. 1641, lines 11–21 (white “[___.” at lines 11 and 17)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11359”?"
+  - id: sell_it
+    type: multi
+    options: [ { id: o1, label: "to sell it" }, { id: o2, label: "that someone else sell it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “as charged in Count[s] ___”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of this crime [as charged in Count[s…”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved (this/these) allegatio…”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “for each crime”?" }
+  - id: sold_to_minor
+    type: boolean
+    prompt: "Include the paragraph “When the defendant possessed cannabis, (he/she) knew that (he/she)…”?"
+  - id: selling
+    type: multi
+    options: [ { id: o1, label: selling }, { id: o2, label: "attempting to sell" } ]
+    prompt: "Which apply? (one or more)"
+  - id: two_prior_convictions
+    type: boolean
+    prompt: "Include the paragraph “The defendant has at least two prior convictions for possession of…”?"
+  - id: prior_registrable_offense
+    type: boolean
+    prompt: "Include the paragraph “The defendant has at least one prior conviction for (___)…”?"
+  - id: hired_employed_used
+    type: choice
+    options: [ { id: o1, label: hired }, { id: o2, label: employed }, { id: o3, label: used } ]
+    prompt: "Choose one"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: cultivate
+    type: multi
+    options:
+      - { id: o1, label: cultivate }
+      - { id: o2, label: transport }
+      - { id: o3, label: carry }
+      - { id: o4, label: sell }
+      - { id: o5, label: "offer to sell" }
+      - { id: o6, label: "give away" }
+      - { id: o7, label: "prepare for sale" }
+      - { id: o8, label: peddle }
+    prompt: "Which apply? (one or more)"
+  - id: defendant_was_21_years
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant was 21 years of age or older when (he/she) (h…”?"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: agreeing_buy_controlled_substance
+    type: boolean
+    prompt: "Include “Agreeing to buy a controlled substance does not, by itself, mean that…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing for sale cannabis, a controlled substance "
+    - opt: [ "in violation of Health and Safety Code section 11359" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant possessed a controlled substance" ], end: ";" }
+      - { n: "2", text: [ "The defendant knew of its presence" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant possessed the controlled substance, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended "
+          - { any: sell_it, options: [ [ "to sell it" ], [ { sep: or }, " that someone else sell it" ] ] }
+        end: ";"
+      - { n: "5", text: [ "The controlled substance was cannabis" ], end: ";" }
+      - { n: "6", text: [ "The controlled substance was in a usable amount" ], end: ".", and: "AND" }
+  - { note: "Sentencing Factor on defendant’s age" }
+  - - "If you find the defendant guilty of this crime "
+    - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f2" } ]
+      if: as_charged_in_count
+    - ", you must then decide whether the People have proved the additional allegation that when the defendant possessed cannabis for sale, "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " 18 years of age or older."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - "If you find the defendant guilty of this crime "
+        - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+          if: as_charged_in_count
+        - ", and you find that the defendant was 18 years of age or older, then you must decide whether the People have proved the following allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - "."
+      if: if_you_find_defendant
+    - " "
+    - opt:
+        - "You must decide whether the People have proved "
+        - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+        - " allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " and return a separate finding for each allegation."
+      if: you_must_decide_whether
+  - - "To prove "
+    - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+    - " allegation"
+    - { opt: [ s ], if: allegation_plural }
+    - " "
+    - { opt: [ "for each crime" ], if: for_each_crime }
+    - ", the People must prove that:"
+  - note: "Insert the appropriate bracketed paragraphs if the defendant is charged under one of the paragraphs of Health and Safety Code section 11359(c) and sequentially number them as appropriate"
+    governs: [ sold_to_minor, two_prior_convictions, prior_registrable_offense ]
+  - elements:
+      - n: "______"
+        text:
+          - "When the defendant possessed cannabis, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " "
+          - { any: selling, options: [ [ selling ], [ { sep: or }, " attempting to sell" ] ] }
+          - " cannabis to another person under the age of 18 years"
+        end: "(./;)"
+        if: sold_to_minor
+      - n: "______"
+        text: [ "The defendant has at least two prior convictions for possession of cannabis for sale" ]
+        end: "(./;)"
+        if: two_prior_convictions
+      - n: "______"
+        text:
+          - "The defendant has at least one prior conviction for "
+          - "("
+          - { field: "text.prior_offense" }
+          - ")"
+          - " "
+          - note: "insert description of offense requiring registration pursuant to Penal Code section 290 or for an offense specified in clause (iv) of subparagraph (c) of paragraph (2) of subdivision (e) of Penal Code section 667."
+          - { erratum: e1, printed: "]" }
+        end: "(./;)"
+        if: prior_registrable_offense
+        unclosed: e1
+      - note: "Insert the following bracketed paragraphs if defendant is charged with violating Health and Safety Code section 11359(d)"
+  - opt:
+      - - "The defendant was 21 years of age or older when "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { choice: hired_employed_used, options: [ [ hired ], [ employed ], [ used ] ] }
+        - " a person 20 years of age or younger to "
+        - { opt: [ unlawfully ], if: unlawfully }
+        - " "
+        - any: cultivate
+          options:
+            - [ cultivate, { sep: "," } ]
+            - [ { sep: or }, " transport", { sep: "," } ]
+            - [ { sep: or }, " carry", { sep: "," } ]
+            - [ { sep: or }, " sell", { sep: "," } ]
+            - [ { sep: or }, " offer to sell", { sep: "," } ]
+            - [ { sep: or }, " give away", { sep: "," } ]
+            - [ { sep: or }, " prepare for sale", { sep: "," } ]
+            - [ { sep: or }, " peddle" ]
+        - " cannabis;"
+      - "AND"
+      - - "When the defendant "
+        - { choice: hired_employed_used, options: [ [ hired ], [ employed ], [ used ] ] }
+        - " a person 20 years of age or younger to "
+        - { opt: [ unlawfully ], if: unlawfully }
+        - " "
+        - any: cultivate
+          options:
+            - [ cultivate, { sep: "," } ]
+            - [ { sep: or }, " transport", { sep: "," } ]
+            - [ { sep: or }, " carry", { sep: "," } ]
+            - [ { sep: or }, " sell", { sep: "," } ]
+            - [ { sep: or }, " offer to sell", { sep: "," } ]
+            - [ { sep: or }, " give away", { sep: "," } ]
+            - [ { sep: or }, " prepare for sale", { sep: "," } ]
+            - [ { sep: or }, " peddle" ]
+        - " cannabis, "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " knew that person’s age and the tasks that the person would be doing."
+    if: defendant_was_21_years
+    unopened: e2
+  - - { em: "Selling" }
+    - " for the purpose of this instruction means exchanging the cannabis for money, services, or anything of value."
+  - - "A "
+    - { em: "usable amount" }
+    - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+    - { opt: [ "or debris" ], if: debris }
+    - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. Industrial hemp may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Agreeing to buy a controlled substance does not, by itself, mean that a person has control over that substance."
+      if: agreeing_buy_controlled_substance

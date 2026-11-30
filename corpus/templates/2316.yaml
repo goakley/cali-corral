@@ -1,0 +1,92 @@
+# CALCRIM No. 2316. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2316"
+title: "Offer to Sell Substitute Substance (Health & Saf. Code, §§ 11355, 11382)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "2dd512f27152da8850d20322352f8c7d64c88bd20befd694d586c994b5d92eba"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: sell_transport_administer_give
+    type: choice
+    options:
+      - { id: o1, label: sell }
+      - { id: o2, label: transport }
+      - { id: o3, label: administer }
+      - { id: o4, label: give }
+      - { id: o5, label: furnish }
+      - { id: o6, label: deliver }
+    prompt: "Choose one"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging a noncon…”?"
+  - id: person_transports_something_if
+    type: boolean
+    prompt: "Include “A person transports something if he or she carries or moves it from o…”?"
+  - id: person_administers_substance_if
+    type: boolean
+    prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant actually possessed…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with intending to "
+    - choice: sell_transport_administer_give
+      options: [ [ sell ], [ transport ], [ administer ], [ give ], [ furnish ], [ deliver ] ]
+    - " a noncontrolled substance in lieu of "
+    - { field: "text.name_controlled_substance", hint: "insert name of controlled substance" }
+    - " "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " offered to "
+          - choice: sell_transport_administer_give
+            options: [ [ sell ], [ transport ], [ administer ], [ give ], [ furnish ], [ deliver ] ]
+          - " "
+          - { field: "text.name_controlled_substance", hint: "insert name of controlled substance" }
+          - ", a controlled substance"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant made the offer, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - choice: sell_transport_administer_give
+            options: [ [ sell ], [ transport ], [ administer ], [ give ], [ furnish ], [ deliver ] ]
+          - " a noncontrolled substance in lieu of "
+          - { field: "text.name_controlled_substance", hint: "insert name of controlled substance" }
+        end: "."
+        and: "AND"
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging a noncontrolled substance for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: transports }
+        - " something if he or she carries or moves it from one location to another, even if the distance is short."
+      if: person_transports_something_if
+  - - opt:
+        - "A person "
+        - { em: administers }
+        - " a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+      if: person_administers_substance_if
+  - - opt:
+        - "The People do not need to prove that the defendant actually possessed the noncontrolled substance."
+      if: people_do_not_need

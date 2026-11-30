@@ -1,0 +1,93 @@
+# CALCRIM No. 2400. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2400"
+title: "Using or Being Under the Influence of Controlled Substance (Health & Saf. Code, § 11550)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006"
+  body_sha256: "239c58d4d8bce728594fe053023a559c1a77190c711cb46bad41643980816ab2"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: using
+    type: multi
+    options: [ { id: o1, label: using }, { id: o2, label: "being under the influence of" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11550”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: short_time_before_his
+    type: boolean
+    prompt: "Include “, a short time before (his/her) arrest”?"
+  - id: someone_is_under_influence
+    type: boolean
+    prompt: "Include “Someone is under the influence of a controlled substance if that pers…”?"
+  - { id: naturopathic_doctor, type: boolean, prompt: "Include “naturopathic doctor”?" }
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of (using/[or] being under the influence…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: using, options: [ [ using ], [ { sep: or }, " being under the influence of" ] ] }
+    - " "
+    - field: "text.controlled_substance_listed_in"
+      hint: "insert controlled substance listed in Health & Saf. Code, § 11550"
+    - ", a controlled substance "
+    - opt: [ "in violation of Health and Safety Code section 11550" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - { note: "Alternative A—use of controlled substance" }
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " used "
+          - field: "text.controlled_substance_listed_in"
+            hint: "insert controlled substance listed in Health & Saf. Code, § 11550"
+          - ", a controlled substance"
+          - opt: [ ", a short time before ", { pronoun: defendant, forms: [ his, her ] }, " arrest" ]
+            if: short_time_before_his
+        end: "(;/.)"
+      - n: "(1/2)"
+        text:
+          - "The defendant was willfully "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " under the influence of "
+          - field: "text.controlled_substance_listed_in"
+            hint: "insert controlled substance listed in Health & Saf. Code, § 11550"
+          - ", a controlled substance, when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " arrested"
+        end: "."
+        and: "[OR]"
+        note: "Alternative B—under the influence of controlled substance"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "Someone is "
+        - { em: "under the influence of a controlled substance" }
+        - " if that person has taken or used a controlled substance that has appreciably affected the person’s nervous system, brain, or muscles or has created in the person a detectable abnormal mental or physical condition."
+      if: someone_is_under_influence
+  - { note: "Defense: Prescription" }
+  - - opt:
+        - "The defendant is not guilty of "
+        - { any: using, options: [ [ using ], [ { sep: or }, " being under the influence of" ] ] }
+        - " "
+        - field: "text.controlled_substance_listed_in"
+          hint: "insert controlled substance listed in Health & Saf. Code, § 11550"
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had a valid prescription for that substance written by a physician, dentist, podiatrist, "
+        - { opt: [ "naturopathic doctor" ], if: naturopathic_doctor }
+        - " or veterinarian licensed to practice in California. The People have the burden of proving beyond a reasonable doubt that the defendant did not have a valid prescription. If the People have not met this burden, you must find the defendant not guilty."
+      if: defendant_is_not_guilty

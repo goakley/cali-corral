@@ -1,0 +1,103 @@
+# CALCRIM No. 2306. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2306"
+title: "Possession of Controlled Substance with Intent to Commit Sexual Assault (Health & Saf. Code, §§ 11350.5, 11377.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New September 2017; Revised March 2022"
+  body_sha256: "5ac4c6baac76d8f317d02081426c655ec246282e949725ca31afda84ddd6772e"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "A comma is printed before the optional “[in violation of Health and Safety Code section[s] …]”, so without that phrase the sentence ends “…crimes,.”. Reproduced as printed; rule 10 covers only a following comma (see QUESTIONS.md Q7)."
+    evidence: "calcrim-2026, PDF p. 1607, line 8 (“…of the Penal Code>, [in violation of Health and”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: health_safety_code_section
+    type: multi
+    options: [ { id: o1, label: "11350.5" }, { id: o2, label: "11377.5" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section[s] (11350.5[,]/[and/or…”?"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: usable_amount_is_quantity
+    type: boolean
+    prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - { id: section_plural, type: boolean, prompt: "Include the “s” in “section[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possession of "
+    - field: "text.type_controlled_substance_from"
+      hint: "insert type of controlled substance from sections 11056(c)(11), (g), 11054(e)(3); or 11057(d)(13) of the Health and Safety Code"
+    - ", a controlled substance, with intent to commit "
+    - field: "text.description_alleged_target_crime"
+      hint: "insert description of alleged target crime or crimes from sections 243.4, 261, 286, 287, or 289 of the Penal Code"
+    - ", "
+    - { erratum: e1 }
+    - opt:
+        - "in violation of Health and Safety Code section"
+        - { opt: [ s ], if: section_plural }
+        - " "
+        - { any: health_safety_code_section, options: [ [ "11350.5", { sep: "," } ], [ { sep: "and/or" }, " 11377.5" ] ] }
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant possessed a controlled substance" ], end: ";" }
+      - { n: "2", text: [ "The defendant knew of its presence" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant possessed the controlled substance, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to use it to commit "
+          - field: "text.description_alleged_target_crime"
+            hint: "insert description of alleged target crime or crimes from sections 243.4, 261, 286, 287, or 289 of the Penal Code"
+        end: ";"
+      - n: "5"
+        text:
+          - "The controlled substance was "
+          - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        end: ";"
+      - { n: "6", text: [ "The controlled substance was in a usable amount" ], end: "." }
+  - - opt:
+        - "A "
+        - { em: "usable amount" }
+        - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+        - { opt: [ "or debris" ], if: debris }
+        - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+      if: usable_amount_is_quantity
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_do_not_need
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

@@ -1,0 +1,121 @@
+# CALCRIM No. 2431. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2431"
+title: "Possession of More Than $100,000 Related to Transaction Involving Controlled Substance: Money to Purchase (Health & Saf. Code, § 11370.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: e4b8427302b4a9b4ee3a18d3138fce66e132355edc0e172a69c458c735aae7b1
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11370.6”?"
+  - id: cash
+    type: multi
+    options: [ { id: o1, label: cash }, { id: o2, label: "___" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: or
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: whether_defendant_had_paid
+    type: boolean
+    prompt: "Include “Whether the defendant had paid employment(;/.)”?"
+  - id: or_2
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: opinion_controlled_substances_expert
+    type: boolean
+    prompt: "Include “The opinion of a controlled substances expert on the source of the (c…”?"
+  - id: documents_ledgers_if_any
+    type: boolean
+    prompt: "Include “Documents or ledgers, if any, that show sales of controlled substance…”?"
+  - id: in_determining_whether_not
+    type: boolean
+    prompt: "Give the paragraph beginning “In determining whether or not the defendant is guilty of th…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - { id: substance_plural, type: boolean, prompt: "Include the “s” in “substance[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with the unlawful possession of more than $100,000 intended for purchasing a controlled substance "
+    - opt: [ "in violation of Health and Safety Code section 11370.6" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed more than $100,000 in "
+          - any: cash
+            options:
+              - [ cash ]
+              - - { sep: or }
+                - " "
+                - field: "text.type_s_negotiable_instrument"
+                  hint: "insert type[s] of negotiable instrument[s]"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant intended to use the "
+          - any: cash
+            options:
+              - [ cash ]
+              - - { sep: or }
+                - " "
+                - field: "text.type_s_negotiable_instrument"
+                  hint: "insert type[s] of negotiable instrument[s]"
+          - " to unlawfully purchase "
+          - field: "text.name_s_controlled_substance"
+            hint: "insert name[s] of controlled substance[s]"
+          - ", "
+          - { opt: [ a ], if: a }
+          - " controlled substance"
+          - { opt: [ s ], if: substance_plural }
+        end: ";"
+      - n: "3"
+        text: [ "The defendant committed an act in substantial furtherance of the purchase" ]
+        end: "."
+        and: "AND"
+  - opt:
+      - - "In determining whether or not the defendant is guilty of this crime, you may consider, in addition to any other relevant evidence:"
+      - - opt: [ "Whether the defendant had paid employment", { choice: or, options: [ [ ";" ], [ "." ] ] } ]
+          if: whether_defendant_had_paid
+      - - opt:
+            - "The opinion of a controlled substances expert on the source of the "
+            - any: cash
+              options:
+                - [ cash ]
+                - - { sep: or }
+                  - " "
+                  - field: "text.type_s_negotiable_instrument"
+                    hint: "insert type[s] of negotiable instrument[s]"
+            - { choice: or_2, options: [ [ ";" ], [ "." ] ] }
+          if: opinion_controlled_substances_expert
+      - - opt: [ "Documents or ledgers, if any, that show sales of controlled substances." ]
+          if: documents_ledgers_if_any
+      - [ "You must decide the significance, if any, of this evidence." ]
+    if: in_determining_whether_not
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

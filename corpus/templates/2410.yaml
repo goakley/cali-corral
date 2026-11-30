@@ -1,0 +1,155 @@
+# CALCRIM No. 2410. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2410"
+title: "Possession of Controlled Substance Paraphernalia (Health & Saf. Code, § 11364)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2010, April 2011, August 2015, September 2018, February 2026"
+  body_sha256: "f609b4dd4f13ca707ca77d64e60c2cd3038c728b43d181fb1a1d00fe4d9edc3a"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The burden paragraph after the authorized-possession defense ends with a “]” that has no opening bracket; the defense paragraphs before it close their own bracket. The paragraph is printed outside any bracket, so it is always given; the stray “]” is not shown. (It may have been meant as part of the optional defense.)"
+    evidence: "calcrim-2026, PDF p. 1696, line 5 (“must find the defendant not guilty of this crime.]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11364”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following items: _…”?"
+  - { id: a_4, type: boolean, prompt: "Include “a”?" }
+  - id: needle_s
+    type: multi
+    options: [ { id: o1, label: "needle[s]" }, { id: o2, label: "syringe[s]" } ]
+    prompt: "Which apply? (one or more)"
+  - id: it_them
+    type: choice
+    options: [ { id: o1, label: it }, { id: o2, label: them } ]
+    prompt: "Choose one"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant did not unlawfully possess [a] hypodermic (ne…”?"
+  - { id: substance_plural, type: boolean, prompt: "Include the “s” in “substance[s]”?" }
+  - { id: needle_plural, type: boolean, prompt: "Include the “s” in “needle[s]”?" }
+  - { id: syringe_plural, type: boolean, prompt: "Include the “s” in “syringe[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing an object that can be used to unlawfully inject or smoke "
+    - field: "text.controlled_substance_s_referenced"
+      hint: "insert controlled substance(s) referenced in Health & Saf. Code, § 11364"
+    - " , "
+    - { opt: [ a ], if: a }
+    - " controlled substance"
+    - { opt: [ s ], if: substance_plural }
+    - " "
+    - opt: [ "in violation of Health and Safety Code section 11364" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " possessed an object used for unlawfully injecting or smoking "
+          - field: "text.controlled_substance_s_referenced"
+            hint: "insert controlled substance(s) referenced in Health & Saf. Code, § 11364"
+          - " , "
+          - { opt: [ a ], if: a_2 }
+          - " controlled substance"
+          - { opt: [ s ], if: substance_plural }
+        end: ";"
+      - { n: "2", text: [ "The defendant knew of the object’s presence" ], end: ";" }
+      - n: "3"
+        text:
+          - "The defendant knew it to be an object used for unlawfully injecting or smoking "
+          - { opt: [ a ], if: a_3 }
+          - " controlled substance"
+          - { opt: [ s ], if: substance_plural }
+        end: "."
+        and: "AND"
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant possessed the following items: "
+        - field: "text.each_specific_item_paraphernalia"
+          hint: "insert each specific item of paraphernalia when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant possessed at least one of these items and you all agree on which item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant
+  - note: "Defense: Authorized Possession for Personal Use"
+    governs: [ defendant_did_not_unlawfully ]
+  - opt:
+      - - "The defendant did not unlawfully possess "
+        - { opt: [ a ], if: a_4 }
+        - " hypodermic "
+        - any: needle_s
+          options:
+            - [ needle, { opt: [ s ], if: needle_plural } ]
+            - [ { sep: or }, " syringe", { opt: [ s ], if: syringe_plural } ]
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " legally authorized to possess "
+        - { choice: it_them, options: [ [ it ], [ them ] ] }
+        - ". The defendant was legally authorized to possess "
+        - { choice: it_them, options: [ [ it ], [ them ] ] }
+        - " if:"
+      - elements:
+          - n: "1"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " possessed the "
+              - any: needle_s
+                options:
+                  - [ needle, { opt: [ s ], if: needle_plural } ]
+                  - [ { sep: or }, " syringe", { opt: [ s ], if: syringe_plural } ]
+              - " for personal use"
+            end: ";"
+          - n: "2"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " obtained "
+              - { choice: it_them, options: [ [ it ], [ them ] ] }
+              - " from "
+              - field: "text.source_authorized_by_health"
+                hint: "insert source authorized by Health & Safety Code section 11364(c)"
+            end: "."
+            and: "[AND]"
+    if: defendant_did_not_unlawfully
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant was not legally authorized to possess the hypodermic "
+    - any: needle_s
+      options:
+        - [ needle, { opt: [ s ], if: needle_plural } ]
+        - [ { sep: or }, " syringe", { opt: [ s ], if: syringe_plural } ]
+    - ". If the People have not met this burden, you must find the defendant not guilty of this crime."
+    - { erratum: e1, printed: "]" }

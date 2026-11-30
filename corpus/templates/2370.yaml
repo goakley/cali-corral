@@ -1,0 +1,217 @@
+# CALCRIM No. 2370. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2370"
+title: "Planting, etc., Cannabis (Health & Saf. Code, §§ 11358(c)–(d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, April 2010, February 2015, September 2018"
+  body_sha256: "a2d631d5def3dd49fb0f9365753092b84894df756ae4cea4e5cc312de07e5c31"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The first blank-numbered paragraph is a choice, “(The defendant’s conduct caused ______ <…>/The defendant intentionally … public resources;)”, with its “;” printed inside the second alternative only. The first alternative ends with no punctuation, and the second keeps “;” even when it ends the list. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 1653, line 38 (“or other public resources;)]”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: planting
+    type: multi
+    options:
+      - { id: o1, label: planting }
+      - { id: o2, label: cultivating }
+      - { id: o3, label: harvesting }
+      - { id: o4, label: drying }
+      - { id: o5, label: processing }
+    prompt: "Which apply? (one or more)"
+  - { id: any_part_thereof, type: boolean, prompt: "Include “or any part thereof,”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11358 ___”?"
+  - id: planted
+    type: multi
+    options:
+      - { id: o1, label: planted }
+      - { id: o2, label: cultivated }
+      - { id: o3, label: harvested }
+      - { id: o4, label: dried }
+      - { id: o5, label: processed }
+    prompt: "Which apply? (one or more)"
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “as charged in Count[s] ___”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of ___ [as charged in Count[s] ___],…”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved (this/these) allegatio…”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “for each crime”?" }
+  - id: conduct_paragraph
+    type: boolean
+    prompt: "Include the paragraph “(The defendant’s conduct caused ___/The defendant intention…”?"
+  - id: conduct_caused
+    type: choice
+    options:
+      - { id: o1, label: "The defendant’s conduct caused ___" }
+      - id: o2
+        label: "The defendant intentionally or with gross negligence caused substantial environ…"
+    prompt: "Choose one"
+  - id: two_prior_convictions
+    type: boolean
+    prompt: "Include the paragraph “The defendant has at least two prior convictions for ___”?"
+  - id: prior_registrable_offense
+    type: boolean
+    prompt: "Include the paragraph “The defendant has at least one prior conviction for ___”?"
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: planting
+      options:
+        - [ planting, { sep: "," }, " ", { sep: or } ]
+        - [ cultivating, { sep: "," }, " ", { sep: or } ]
+        - [ harvesting, { sep: "," }, " ", { sep: or } ]
+        - [ drying, { sep: "," }, " ", { sep: or } ]
+        - [ processing ]
+    - " more than six living cannabis plants, "
+    - { opt: [ "or any part thereof," ], if: any_part_thereof }
+    - " a controlled substance "
+    - opt:
+        - "in violation of Health and Safety Code section 11358 "
+        - field: "text.appropriate_subsection_s_statute"
+          hint: "insert appropriate subsection[s] of statute"
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: planted
+            options:
+              - [ planted, { sep: "," }, " ", { sep: or } ]
+              - [ cultivated, { sep: "," }, " ", { sep: or } ]
+              - [ harvested, { sep: "," }, " ", { sep: or } ]
+              - [ dried, { sep: "," }, " ", { sep: or } ]
+              - [ processed ]
+          - " more than six cannabis plants"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that the substance "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - any: planted
+            options:
+              - [ planted, { sep: "," }, " ", { sep: or } ]
+              - [ cultivated, { sep: "," }, " ", { sep: or } ]
+              - [ harvested, { sep: "," }, " ", { sep: or } ]
+              - [ dried, { sep: "," }, " ", { sep: or } ]
+              - [ processed ]
+          - " was cannabis"
+        end: "."
+        and: "AND"
+  - { note: "Sentencing Factor on defendant’s age" }
+  - - "If you find the defendant guilty of this crime "
+    - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+      if: as_charged_in_count
+    - ", you must then decide whether the People have proved the additional allegation that when the defendant "
+    - any: planted
+      options:
+        - [ planted, { sep: "," }, " ", { sep: or } ]
+        - [ cultivated, { sep: "," }, " ", { sep: or } ]
+        - [ harvested, { sep: "," }, " ", { sep: or } ]
+        - [ dried, { sep: "," }, " ", { sep: or } ]
+        - [ processed ]
+    - " more than six cannabis plants, "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " 18 years of age or older."
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt:
+        - "If you find the defendant guilty of "
+        - { field: "text.offense_s", hint: "insert offense[s]" }
+        - " "
+        - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f5" } ]
+          if: as_charged_in_count
+        - ", you must then decide whether the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - "."
+      if: if_you_find_defendant
+    - " "
+    - opt:
+        - "You must decide whether the People have proved "
+        - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+        - " allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "To prove "
+    - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+    - " allegation"
+    - { opt: [ s ], if: allegation_plural }
+    - " "
+    - { opt: [ "for each crime" ], if: for_each_crime }
+    - ", the People must prove that:"
+  - note: "Give the next paragraph if defendant is charged with violating a subsection of Health & Safety Code section 11358(d)"
+  - elements:
+      - n: "______"
+        text:
+          - choice: conduct_caused
+            options:
+              - - "The defendant’s conduct caused "
+                - field: "text.description_statutory_violation_specified"
+                  hint: "insert description of statutory violation specified in Health & Safety Code section 11358(d)(3)"
+              - - "The defendant intentionally or with gross negligence caused substantial environmental harm to public lands or other public resources;"
+          - { erratum: e1 }
+        end: ""
+        if: conduct_paragraph
+      - note: "Give the appropriate paragraphs below if defendant has prior convictions specified in Health & Safety Code section 11358(d)(1–2)"
+        governs: [ two_prior_convictions ]
+      - n: "______"
+        text:
+          - "The defendant has at least two prior convictions for "
+          - field: "text.description_prior_convictions_for"
+            hint: "insert description of prior convictions for this crime"
+        end: "(./;)"
+        if: two_prior_convictions
+      - n: "______"
+        text:
+          - "The defendant has at least one prior conviction for "
+          - field: "text.description_offense_s_specified"
+            hint: "insert description of offense[s] specified in clause (iv) of subparagraph (C) of paragraph (2) of subdivision (e) of Section 667 of the Penal Code or an offense requiring registration pursuant to subdivision (c) of Section 290 of the Penal Code"
+        end: "."
+        if: prior_registrable_offense
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. It may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include

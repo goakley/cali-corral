@@ -299,11 +299,21 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
       noteUnbalanced(b, ctx);
       // Only the optional block's last list can be followed by a continuation.
       const cont = ctx.continued;
+      const into: RenderedBlock[] = b.joined ? [] : out;
       b.opt.forEach((x, k) => {
         ctx.continued = k === b.opt.length - 1 ? cont : false;
-        renderBlock(x, ctx, out);
+        renderBlock(x, ctx, into);
       });
       ctx.continued = cont;
+      if (b.joined) {
+        // The first paragraph continues the paragraph before it.
+        const prev = out.at(-1);
+        const [first, ...rest] = into;
+        if (prev?.kind === "p" && first?.kind === "p") {
+          prev.runs.push({ text: " " }, ...first.runs);
+          out.push(...rest);
+        } else out.push(...into);
+      }
     }
     return;
   }

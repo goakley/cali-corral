@@ -1,0 +1,34 @@
+{
+  "answers": {
+    "in_count": true,
+    "or": true,
+    "in_violation_health_safety": true,
+    "substance_containing": true,
+    "ephedrine": [
+      "o1",
+      "o2"
+    ],
+    "any_salts_isomers_salts": true,
+    "element_1_alternative": "o2",
+    "two_more_people_may": true,
+    "control_over_it": [
+      "o1",
+      "o2"
+    ],
+    "person_does_not_have": true,
+    "substance_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "analog_from_health_saf": "example analog from health saf",
+    "substances_from_health_saf": "example substances from health saf"
+  }
+}

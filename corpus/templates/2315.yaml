@@ -1,0 +1,113 @@
+# CALCRIM No. 2315. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2315"
+title: "Sale of Substitute Substance (Health & Saf. Code, §§ 11355, 11382)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "4a072820189600436254c6bb67a7eb25ca3dc0b3880854cfe9499982ab8012df"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: selling_transporting_administering_giving
+    type: choice
+    options:
+      - { id: o1, label: selling }
+      - { id: o2, label: transporting }
+      - { id: o3, label: administering }
+      - { id: o4, label: giving }
+      - { id: o5, label: furnishing }
+      - { id: o6, label: delivering }
+    prompt: "Choose one"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: agreed_consented_offered_arranged
+    type: choice
+    options:
+      - { id: o1, label: agreed }
+      - { id: o2, label: consented }
+      - { id: o3, label: offered }
+      - { id: o4, label: arranged }
+      - { id: o5, label: negotiated }
+    prompt: "Choose one"
+  - id: sell_transport_administer_give
+    type: choice
+    options:
+      - { id: o1, label: sell }
+      - { id: o2, label: transport }
+      - { id: o3, label: administer }
+      - { id: o4, label: give }
+      - { id: o5, label: furnish }
+      - { id: o6, label: deliver }
+    prompt: "Choose one"
+  - id: sold_transported_administered_gave
+    type: choice
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: transported }
+      - { id: o3, label: administered }
+      - { id: o4, label: gave }
+      - { id: o5, label: furnished }
+      - { id: o6, label: delivered }
+    prompt: "Choose one"
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging the subs…”?"
+  - id: person_transports_something_if
+    type: boolean
+    prompt: "Include “A person transports something if he or she carries or moves it from o…”?"
+  - id: person_administers_substance_if
+    type: boolean
+    prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: selling_transporting_administering_giving
+      options: [ [ selling ], [ transporting ], [ administering ], [ giving ], [ furnishing ], [ delivering ] ]
+    - " a substance in lieu of "
+    - { field: "text.name_controlled_substance", hint: "insert name of controlled substance" }
+    - " "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: agreed_consented_offered_arranged
+            options: [ [ agreed ], [ consented ], [ offered ], [ arranged ], [ negotiated ] ]
+          - " to "
+          - choice: sell_transport_administer_give
+            options: [ [ sell ], [ transport ], [ administer ], [ give ], [ furnish ], [ deliver ] ]
+          - " "
+          - { field: "text.name_controlled_substance", hint: "insert name of controlled substance" }
+          - ", a controlled substance"
+        end: ";"
+      - n: "2"
+        text:
+          - "After doing so, the defendant "
+          - choice: sold_transported_administered_gave
+            options: [ [ sold ], [ transported ], [ administered ], [ gave ], [ furnished ], [ delivered ] ]
+          - " a substance in lieu of "
+          - { field: "text.name_controlled_substance", hint: "insert name of controlled substance" }
+        end: "."
+        and: "AND"
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging the substance for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: transports }
+        - " something if he or she carries or moves it from one location to another, even if the distance is short."
+      if: person_transports_something_if
+  - - opt:
+        - "A person "
+        - { em: administers }
+        - " a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+      if: person_administers_substance_if

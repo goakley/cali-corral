@@ -1,0 +1,79 @@
+# CALCRIM No. 2440. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2440"
+title: "Maintaining a Place for Controlled Substance Sale or Use (Health & Saf. Code, § 11366)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009, October 2010"
+  body_sha256: a66b41f1521f45efb47f0eac589a64c8e78f079606fbb794c1a50b8e15790c52
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: opening
+    type: multi
+    options: [ { id: o1, label: opening }, { id: o2, label: maintaining } ]
+    prompt: "Which apply? (one or more)"
+  - id: sale
+    type: multi
+    options: [ { id: o1, label: sale }, { id: o2, label: use } ]
+    prompt: "Which apply? (one or more)"
+  - id: controlled_substance
+    type: multi
+    options: [ { id: o1, label: "controlled substance" }, { id: o2, label: "narcotic drug" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11366”?"
+  - id: opened
+    type: multi
+    options: [ { id: o1, label: opened }, { id: o2, label: maintained } ]
+    prompt: "Which apply? (one or more)"
+  - id: sell
+    type: multi
+    options:
+      - { id: o1, label: sell }
+      - { id: o2, label: "give away" }
+      - { id: o3, label: "allow others to use" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: opening, options: [ [ opening ], [ { sep: or }, " maintaining" ] ] }
+    - " a place for the "
+    - { any: sale, options: [ [ sale ], [ { sep: or }, " use" ] ] }
+    - " of a "
+    - any: controlled_substance
+      options: [ [ "controlled substance" ], [ { sep: or }, " narcotic drug" ] ]
+    - " "
+    - opt: [ "in violation of Health and Safety Code section 11366" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: opened, options: [ [ opened ], [ { sep: or }, " maintained" ] ] }
+          - " a place"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - { any: opened, options: [ [ opened ], [ { sep: or }, " maintained" ] ] }
+          - " the place with the intent to "
+          - any: sell
+            options:
+              - [ sell, { sep: "," } ]
+              - [ { sep: or }, " give away", { sep: "," } ]
+              - [ { sep: or }, " allow others to use" ]
+          - " a "
+          - any: controlled_substance
+            options: [ [ "controlled substance" ], [ { sep: or }, " narcotic drug" ] ]
+          - ", specifically "
+          - { field: "text.name_drug", hint: "insert name of drug" }
+          - ", on a continuous or repeated basis at that place"
+        end: "."
+        and: "AND"

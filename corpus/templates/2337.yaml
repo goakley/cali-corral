@@ -1,0 +1,110 @@
+# CALCRIM No. 2337. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2337"
+title: "Possession With Intent to Manufacture Methamphetamine (Health & Saf. Code, § 11383.5(b)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007"
+  body_sha256: c46d589395f352ec1ecb77eda7e5541677e76c8cd812fce3460c923f4f33103e
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11383.5(b)(1)”?"
+  - id: substance_containing
+    type: boolean
+    prompt: "Include “a substance containing”?"
+  - id: ephedrine
+    type: multi
+    options: [ { id: o1, label: ephedrine }, { id: o2, label: pseudoephedrine } ]
+    prompt: "Which apply? (one or more)"
+  - id: any_salts_isomers_salts
+    type: boolean
+    prompt: "Include “or any salts, isomers, or salts of isomers of (ephedrine/[or] pseudoe…”?"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—ephedrine or pseudoephedrine" }
+      - { id: o2, label: "1B—other listed substances" }
+    prompt: "Which alternative for element 1?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - { id: substance_plural, type: boolean, prompt: "Include the “s” in “substance[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing substances with the intent to manufacture methamphetamine "
+    - opt:
+        - "or "
+        - field: "text.analog_from_health_saf"
+          hint: "insert analog from Health & Saf. Code, § 11055(d)"
+      if: or
+    - " "
+    - opt: [ "in violation of Health and Safety Code section 11383.5", "(", b, ")", "(", "1", ")" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—ephedrine or pseudoephedrine"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant possessed "
+                  - { opt: [ "a substance containing" ], if: substance_containing }
+                  - " "
+                  - { any: ephedrine, options: [ [ ephedrine ], [ { sep: or }, " pseudoephedrine" ] ] }
+                  - " "
+                  - opt:
+                      - "or any salts, isomers, or salts of isomers of "
+                      - { any: ephedrine, options: [ [ ephedrine ], [ { sep: or }, " pseudoephedrine" ] ] }
+                    if: any_salts_isomers_salts
+                end: ";"
+          - note: "Alternative 1B—other listed substances"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant possessed both "
+                  - field: "text.substances_from_health_saf"
+                    hint: "insert substances from Health & Saf. Code, § 11383(c)"
+                  - " at the same time, either as individual substances or combined together in one substance"
+                end: ";"
+      - n: "2"
+        text:
+          - "When the defendant possessed "
+          - { when: [ "!substance_plural", substance_plural ], options: [ that, those ] }
+          - " substance"
+          - { opt: [ s ], if: substance_plural }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to use "
+          - { when: [ "!substance_plural", substance_plural ], options: [ it, them ] }
+          - " to manufacture methamphetamine "
+          - opt:
+              - "or "
+              - field: "text.analog_from_health_saf"
+                hint: "insert analog from Health & Saf. Code, § 11055(d)"
+            if: or
+        end: "."
+        and: "AND"
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

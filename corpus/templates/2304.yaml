@@ -1,0 +1,143 @@
+# CALCRIM No. 2304. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2304"
+title: "Simple Possession of Controlled Substance (Health & Saf. Code, §§ 11350, 11377)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, October 2010, February 2014, August 2015, September 2017"
+  body_sha256: "d82d3bcdad73272195a73df36ff5bf16512a87262d1da1e0c167a568f24e09f8"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: element_4_alternative
+    type: choice
+    options:
+      - { id: o1, label: "4A—a listed controlled substance" }
+      - { id: o2, label: "4B—an analog of a controlled substance" }
+    prompt: "Which paragraph for element 4? (B if the substance is not listed in Health & Saf. Code, §§ 11054–11058)"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Has a chemical structure substantially similar to…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element (2/1) (“Has, is represented as having, or is intended to…”)?"
+  - id: in_order_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “In order to prove that the defendant is guilty of this crim…”?"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something, to posses…”?"
+  - id: agreeing_buy_controlled_substance
+    type: boolean
+    prompt: "Include “Agreeing to buy a controlled substance does not, by itself, mean that…”?"
+  - { id: naturopathic_doctor, type: boolean, prompt: "Include “naturopathic doctor”?" }
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of possessing ___ if (he/she) had a valid…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing "
+    - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+    - ", a controlled substance "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " possessed a controlled substance"
+        end: ";"
+      - { n: "2", text: [ "The defendant knew of its presence" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: ";"
+      - note: "If the controlled substance is not listed in the schedules set forth in sections 11054 through 11058 of the Health and Safety Code, give paragraph 4B and the definition of analog substance below instead of paragraph 4A."
+        governs: [ element_4_alternative ]
+      - alt: element_4_alternative
+        bare: true
+        options:
+          - elements:
+              - n: "4A"
+                text:
+                  - "The controlled substance was "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: ";"
+          - elements:
+              - n: "4B"
+                text:
+                  - "The controlled substance was an analog of "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: ";"
+      - { n: "5", text: [ "The controlled substance was in a usable amount" ], end: ".", and: "AND" }
+  - opt:
+      - - "In order to prove that the defendant is guilty of this crime, the People must prove that "
+        - { field: "text.name_analog_drug", hint: "insert name of analog drug" }
+        - " is an analog of "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - ". An analog of a controlled substance:"
+      - elements:
+          - n: "1"
+            text:
+              - "Has a chemical structure substantially similar to the structure of a controlled substance"
+            end: "(./;)"
+            if: element_1
+          - n: "(2/1)"
+            text:
+              - "Has, is represented as having, or is intended to have a stimulant, depressant, or hallucinogenic effect on the central nervous system substantially similar to or greater than the effect of a controlled substance"
+            end: "."
+            and: "[OR]"
+            if: element_2
+            andOutside: true
+    if: in_order_prove_that
+  - - "A "
+    - { em: "usable amount" }
+    - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+    - { opt: [ "or debris" ], if: debris }
+    - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_do_not_need
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something, to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Agreeing to buy a controlled substance does not, by itself, mean that a person has control over that substance."
+      if: agreeing_buy_controlled_substance
+  - { note: "Defense: Prescription" }
+  - - opt:
+        - "The defendant is not guilty of possessing "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had a valid, written prescription for that substance from a physician, dentist, podiatrist, "
+        - { opt: [ "naturopathic doctor" ], if: naturopathic_doctor }
+        - ", or veterinarian licensed to practice in California. The People have the burden of proving beyond a reasonable doubt that the defendant did not have a valid prescription. If the People have not met this burden, you must find the defendant not guilty of possessing a controlled substance."
+      if: defendant_is_not_guilty

@@ -1,0 +1,81 @@
+# CALCRIM No. 2413. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2413"
+title: "Using or Permitting Improper Use of a Hypodermic Needle or Syringe (Bus. & Prof. Code, § 4326(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "3ba5e0f194b354a019422aae856d8700a8b3a5f7250bd4c3e00fe46aed97790e"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: using
+    type: multi
+    options:
+      - { id: o1, label: using }
+      - { id: o2, label: permitting }
+      - { id: o3, label: causing }
+    prompt: "Which apply? (one or more)"
+  - id: needle
+    type: multi
+    options: [ { id: o1, label: needle }, { id: o2, label: syringe } ]
+    prompt: "Which apply? (one or more)"
+  - { id: be_used, type: boolean, prompt: "Include “to be used”?" }
+  - id: in_violation_business_professions
+    type: boolean
+    prompt: "Include “in violation of Business and Professions Code section 4326(b)”?"
+  - id: sell
+    type: multi
+    options: [ { id: o1, label: sell }, { id: o2, label: furnish } ]
+    prompt: "Which apply? (one or more)"
+  - id: used
+    type: multi
+    options: [ { id: o1, label: used }, { id: o2, label: permitted }, { id: o3, label: caused } ]
+    prompt: "Which apply? (one or more)"
+  - id: defendant_may_have_either
+    type: boolean
+    prompt: "Include “The defendant may have either directly or indirectly caused the hypod…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: using
+      options: [ [ using, { sep: "," } ], [ { sep: or }, " permitting", { sep: "," } ], [ { sep: or }, " causing" ] ]
+    - " a hypodermic "
+    - { any: needle, options: [ [ needle ], [ { sep: or }, " syringe" ] ] }
+    - " "
+    - { opt: [ "to be used" ], if: be_used }
+    - " for a purpose other than the one for which it had been obtained "
+    - opt: [ "in violation of Business and Professions Code section 4326", "(", b, ")" ]
+      if: in_violation_business_professions
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant obtained a hypodermic "
+          - { any: needle, options: [ [ needle ], [ { sep: or }, " syringe" ] ] }
+          - " from someone who had a license to "
+          - { any: sell, options: [ [ sell ], [ { sep: or }, " furnish" ] ] }
+          - " the "
+          - { any: needle, options: [ [ needle ], [ { sep: or }, " syringe" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - any: used
+            options: [ [ used, { sep: "," } ], [ { sep: or }, " permitted", { sep: "," } ], [ { sep: or }, " caused" ] ]
+          - " that hypodermic "
+          - { any: needle, options: [ [ needle ], [ { sep: or }, " syringe" ] ] }
+          - " "
+          - { opt: [ "to be used" ], if: be_used }
+          - " for a purpose other than the one for which it had been obtained"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "The defendant may have either directly or indirectly caused the hypodermic "
+        - { any: needle, options: [ [ needle ], [ { sep: or }, " syringe" ] ] }
+        - " to be used for a purpose other than the one for which it had been obtained."
+      if: defendant_may_have_either

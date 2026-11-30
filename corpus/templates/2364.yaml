@@ -1,0 +1,228 @@
+# CALCRIM No. 2364. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2364"
+title: "Felony Cannabis Penalty Allegations (Health & Saf. Code, § 11360(a)(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New September 2018"
+  body_sha256: "1585f353e03d4118a1c5a25c17d1c73ddd3dfe98a4a8756281c619f1785a4b87"
+review: "machine-checked"
+questions:
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “as charged in Count[s] ___”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved (this/these) allegatio…”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “for each crime”?" }
+  - id: element_choice
+    type: boolean
+    prompt: "Include element ______ (“The defendant has at least one prior conviction f…”)?"
+  - id: element_choice_2
+    type: boolean
+    prompt: "Include element ______ (“The defendant has at least two prior convictions…”)?"
+  - id: element_choice_3
+    type: boolean
+    prompt: "Include element ______ (“When committing that crime, the defendant knew th…”)?"
+  - id: element_choice_4
+    type: boolean
+    prompt: "Include element ______ (“The defendant (imported/[or] offered to import/[o…”)?"
+  - id: imported
+    type: multi
+    options:
+      - { id: o1, label: imported }
+      - { id: o2, label: "offered to import" }
+      - { id: o3, label: "attempted to import" }
+    prompt: "Which apply? (one or more)"
+  - id: more_than_28_5
+    type: choice
+    options:
+      - { id: o1, label: "more than 28.5 grams of cannabis" }
+      - { id: o2, label: "more than 4 grams of concentrated cannabis" }
+    prompt: "Choose one"
+  - id: element_choice_5
+    type: boolean
+    prompt: "Include element ______ (“The defendant (transported for sale/[or] offered…”)?"
+  - id: transported_for_sale
+    type: multi
+    options:
+      - { id: o1, label: "transported for sale" }
+      - { id: o2, label: "offered to transport for sale" }
+      - { id: o3, label: "attempted to transport for sale" }
+    prompt: "Which apply? (one or more)"
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging the cann…”?"
+  - id: person_administers_substance_if
+    type: boolean
+    prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: cannabis_does_not_include_2
+    type: boolean
+    prompt: "Include “Cannabis does not include the weight of any other ingredient combined…”?"
+  - id: concentrated_cannabis_means_separated
+    type: boolean
+    prompt: "Include “Concentrated cannabis means the separated resin, whether crude or pur…”?"
+  - id: sold_furnished_administered_imported
+    type: choice
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: furnished }
+      - { id: o3, label: administered }
+      - { id: o4, label: imported }
+    prompt: "Choose one"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: sell_furnish_administer_import
+    type: choice
+    options:
+      - { id: o1, label: sell }
+      - { id: o2, label: furnish }
+      - { id: o3, label: administer }
+      - { id: o4, label: import }
+    prompt: "Choose one"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to (sell/f…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - - "If you find the defendant guilty of "
+    - { field: "text.offense_s", hint: "insert offense[s]" }
+    - " "
+    - opt: [ "as charged in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f2" } ]
+      if: as_charged_in_count
+    - ", you must then decide whether the People have proved the additional allegation"
+    - { opt: [ s ], if: allegation_plural }
+    - ". "
+    - opt:
+        - "You must decide whether the People have proved "
+        - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+        - " allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "To prove "
+    - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+    - " allegation"
+    - { opt: [ s ], if: allegation_plural }
+    - " "
+    - { opt: [ "for each crime" ], if: for_each_crime }
+    - ", the People must prove that:"
+  - note: "Give the following paragraph if the defendant is charged under Health & Safety Code section 11360(a)(3)(A)"
+  - elements:
+      - n: "______"
+        text:
+          - "The defendant has at least one prior conviction for "
+          - field: "text.description_offense_requiring_registration"
+            hint: "insert description of offense requiring registration pursuant to Penal Code section 290(c) or for an offense specified in Penal Code section 667(e)(2)(C)(iv)"
+        end: "(./;)"
+        if: element_choice
+      - note: "Give the following paragraph if the defendant is charged under Health & Safety Code section 11360(a)(3)(B)"
+        governs: [ element_choice_2 ]
+      - n: "______"
+        text:
+          - "The defendant has at least two prior convictions for "
+          - field: "text.description_offense_specified_in"
+            hint: "insert description of offense specified in Health & Safety Code sections 11360(a) and 11360(a)(2)"
+        end: "(./;)"
+        if: element_choice_2
+      - note: "Give the following paragraph if the defendant is charged under Health & Safety Code section 11360(a)(3)(C)"
+        governs: [ element_choice_3 ]
+      - n: "______"
+        text:
+          - "When committing that crime, the defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " selling, furnishing, administering, giving away, attempting to sell, or offering to sell, furnish, administer, or give away cannabis to a person under the age of 18 years"
+        end: "(./;)"
+        if: element_choice_3
+      - note: "Give the following paragraphs if the defendant is charged under Health & Safety Code section 11360(a)(3)(D)"
+        governs: [ element_choice_4 ]
+      - n: "______"
+        text:
+          - "The defendant "
+          - any: imported
+            options: [ [ imported ], [ { sep: or }, " offered to import" ], [ { sep: or }, " attempted to import" ] ]
+          - " "
+          - choice: more_than_28_5
+            options: [ [ "more than 28.5 grams of cannabis" ], [ "more than 4 grams of concentrated cannabis" ] ]
+          - " into California"
+        end: "(./;)"
+        if: element_choice_4
+      - n: "______"
+        text:
+          - "The defendant "
+          - any: transported_for_sale
+            options:
+              - [ "transported for sale" ]
+              - [ { sep: or }, " offered to transport for sale" ]
+              - [ { sep: or }, " attempted to transport for sale" ]
+          - " "
+          - choice: more_than_28_5
+            options: [ [ "more than 28.5 grams of cannabis" ], [ "more than 4 grams of concentrated cannabis" ] ]
+          - " out of California"
+        end: "."
+        and: "[OR]"
+        if: element_choice_5
+        andOutside: true
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging the cannabis for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person administers a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+      if: person_administers_substance_if
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. It may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt:
+        - "Cannabis does not include the weight of any other ingredient combined with cannabis to prepare topical or oral administrations, food, drink, or other product."
+      if: cannabis_does_not_include_2
+  - - opt:
+        - "Concentrated cannabis means the separated resin, whether crude or purified, from cannabis."
+      if: concentrated_cannabis_means_separated
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: sold_furnished_administered_imported
+          options: [ [ sold ], [ furnished ], [ administered ], [ imported ] ]
+        - "."
+      if: people_do_not_need
+  - - opt:
+        - "A person does not have to actually hold or touch something to "
+        - choice: sell_furnish_administer_import
+          options: [ [ sell ], [ furnish ], [ administer ], [ import ] ]
+        - " it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - "The People have the burden of proving an allegation beyond a reasonable doubt. If the People have not met that burden as to an allegation, you must find that allegation has not been proved."

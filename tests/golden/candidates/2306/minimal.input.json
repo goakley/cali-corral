@@ -1,0 +1,32 @@
+{
+  "answers": {
+    "in_count": false,
+    "health_safety_code_section": [
+      "o1"
+    ],
+    "in_violation_health_safety": false,
+    "debris": false,
+    "usable_amount_is_quantity": false,
+    "people_do_not_need": false,
+    "two_more_people_may": false,
+    "control_over_it": [
+      "o1"
+    ],
+    "person_does_not_have": false,
+    "section_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_alleged_target_crime": "example description alleged target crime",
+    "type_controlled_substance": "example type controlled substance",
+    "type_controlled_substance_from": "example type controlled substance from"
+  }
+}

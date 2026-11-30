@@ -240,6 +240,12 @@ export interface NoteBlock {
 export interface OptBlock extends Unbalanced {
   opt: Block[];
   if: Condition;
+  /**
+   * The bracket opens mid-paragraph: the block's first paragraph is printed
+   * on the same line as the paragraph before it (2330: "…a controlled
+   * substance. [Thus, the defendant is guilty … that:" / "1. …" … "2. ….]]").
+   */
+  joined?: true;
 }
 
 /** A numbered element list. */
@@ -389,6 +395,11 @@ export interface Element extends Unbalanced {
   paras?: Omit<AltParagraphsBlock, never>;
   /** Erratum id: the official text prints a stray "[" before this element's number. */
   strayOpen?: string;
+  /**
+   * Erratum id: with `label: with-and`, the bracket closing the conjunction is
+   * printed after a space, "2. ][…" rather than "2.] […" (2441).
+   */
+  strayClose?: string;
   /**
    * A drafter note printed after the conjunction line and before the element
    * ("[AND]", "<Give element 5 when …>", "[5. …]"). Never rendered.

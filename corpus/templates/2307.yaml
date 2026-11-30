@@ -1,0 +1,123 @@
+# CALCRIM No. 2307. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2307"
+title: "Possession of Hard Drug With Prior Controlled Substance Convictions (Health & Saf. Code, § 11395)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2025"
+  body_sha256: "0a744f437c88f61b554de65bec267e5ec77ad15307351ae0ee524997fc09520c"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “, in violation of Health and Safety Code section 11395,”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - { id: violation, type: boolean, prompt: "Include “and a violation of ___”?" }
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something, to posses…”?"
+  - id: agreeing_buy_drug_does
+    type: boolean
+    prompt: "Include “Agreeing to buy a drug does not, by itself, mean that a person has co…”?"
+  - { id: naturopathic_doctor, type: boolean, prompt: "Include “naturopathic doctor”?" }
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of possessing ___ if (he/she) had a valid…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - opt: [ ", in violation of Health and Safety Code section 11395," ]
+      if: in_violation_health_safety
+    - " with possessing "
+    - field: "text.substance_specified_in_health"
+      hint: "insert substance specified in Health & Saf. Code, § 11395(e)"
+    - " with two or more prior drug-related convictions."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " possessed "
+          - field: "text.substance_specified_in_health"
+            hint: "insert substance specified in Health & Saf. Code, § 11395(e)"
+        end: ";"
+      - { n: "2", text: [ "The defendant knew of its presence" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The "
+          - field: "text.substance_specified_in_health"
+            hint: "insert substance specified in Health & Saf. Code, § 11395(e)"
+          - " was in a usable amount"
+        end: ";"
+      - n: "5"
+        text:
+          - "The defendant was previously convicted of a violation of "
+          - { field: "text.f5" }
+          - { opt: [ "," ], if: choice }
+          - " "
+          - { note: "insert applicable drug offense listed in Health and Safety Code, § 11395(c)" }
+          - " "
+          - { opt: [ and ], if: and }
+          - " a violation of "
+          - field: "text.applicable_drug_offense_listed"
+            hint: "insert applicable drug offense listed in Health and Safety Code, § 11395(c)"
+          - " "
+          - opt:
+              - "and a violation of "
+              - field: "text.applicable_drug_offense_listed_2"
+                hint: "insert applicable drug offense listed in Health and Safety Code, § 11395(c); repeat as necessary"
+            if: violation
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "usable amount" }
+    - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+    - { opt: [ "or debris" ], if: debris }
+    - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific drug "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_do_not_need
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something, to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Agreeing to buy a drug does not, by itself, mean that a person has control over that drug."
+      if: agreeing_buy_drug_does
+  - { note: "Defense: Prescription" }
+  - - opt:
+        - "The defendant is not guilty of possessing "
+        - field: "text.drug_specified_in_health"
+          hint: "insert drug specified in Health & Saf. Code, § 11395(e)"
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had a valid, written prescription for that substance from a physician, dentist, podiatrist, "
+        - { opt: [ "naturopathic doctor" ], if: naturopathic_doctor }
+        - ", or veterinarian licensed to practice in California. The People have the burden of proving beyond a reasonable doubt that the defendant did not have a valid prescription. If the People have not met this burden, you must find the defendant not guilty."
+      if: defendant_is_not_guilty

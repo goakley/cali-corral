@@ -1,0 +1,142 @@
+# CALCRIM No. 2303. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2303"
+title: "Possession of Controlled Substance While Armed With Firearm (Health & Saf. Code, § 11370.1)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, October 2010, August 2013, February 2014, September 2017, September 2024*"
+  body_sha256: ce54ccf7be8928ccdd6c2afff2e4225755831a17417dc8c9a7db0ff2c58edde7
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: element_4a
+    type: boolean
+    prompt: "Include element 4A (“The controlled substance was ___”)?"
+  - id: element_4b
+    type: boolean
+    prompt: "Include element 4B (“The controlled substance was an analog of ___”)?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Has a chemical structure substantially similar to…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element (2/1) (“Has, is represented as having, or is intended to…”)?"
+  - id: in_order_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “In order to prove that the defendant is guilty of this crim…”?"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: agreeing_buy_controlled_substance
+    type: boolean
+    prompt: "Include “Agreeing to buy a controlled substance does not, by itself, mean that…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing "
+    - field: "text.type_controlled_substance_specified"
+      hint: "insert type of controlled substance specified in Health & Saf. Code, § 11370.1"
+    - ", a controlled substance, while armed with a firearm "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " possessed a controlled substance"
+        end: ";"
+      - { n: "2", text: [ "The defendant knew of its presence" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: ";"
+      - note: "If the controlled substance is not listed in the schedules set forth in sections 11054 through 11058 of the Health and Safety Code, give paragraph 4B and the definition of analog substance below instead of paragraph 4A."
+        governs: [ element_4a ]
+      - n: "4A"
+        text:
+          - "The controlled substance was "
+          - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        end: ";"
+        if: element_4a
+      - n: "4B"
+        text:
+          - "The controlled substance was an analog of "
+          - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        end: ";"
+        if: element_4b
+      - { n: "5", text: [ "The controlled substance was in a usable amount" ], end: ";" }
+      - n: "6"
+        text:
+          - "While possessing that controlled substance, the defendant had a loaded, operable firearm available for immediate offensive or defensive use"
+        end: ";"
+      - n: "7"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the firearm available for immediate offensive or defensive use"
+        end: "."
+        and: "AND"
+  - opt:
+      - - "In order to prove that the defendant is guilty of this crime, the People must prove that "
+        - { field: "text.name_analog_drug", hint: "insert name of analog drug" }
+        - " is an analog of "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - ". An analog of a controlled substance:"
+      - elements:
+          - n: "1"
+            text:
+              - "Has a chemical structure substantially similar to the structure of a controlled substance"
+            end: "(./;)"
+            if: element_1
+          - n: "(2/1)"
+            text:
+              - "Has, is represented as having, or is intended to have a stimulant, depressant, or hallucinogenic effect on the central nervous system substantially similar to or greater than the effect of a controlled substance"
+            end: "."
+            and: "[OR]"
+            if: element_2
+            andOutside: true
+    if: in_order_prove_that
+  - [ "Knowledge that an available firearm is loaded and operable is not required." ]
+  - - "A "
+    - { em: firearm }
+    - " is any device designed to be used as a weapon, from which a projectile is expelled or discharged through a barrel by the force of an explosion or other form of combustion."
+  - - "A "
+    - { em: "usable amount" }
+    - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+    - { opt: [ "or debris" ], if: debris }
+    - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_do_not_need
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Agreeing to buy a controlled substance does not, by itself, mean that a person has control over that substance."
+      if: agreeing_buy_controlled_substance

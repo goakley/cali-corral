@@ -1,0 +1,215 @@
+# CALCRIM No. 2441. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2441"
+title: "Use of False Compartment to Conceal Controlled Substance (Health & Saf. Code, § 11366.8)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2025"
+  body_sha256: "8665b118468a66d3f677c4d6a6398c6deceb4e3d72e5010bf3c92e8d33ae5b71"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Element 2 prints the bracket that closes “[OR” after a space and directly before the bracket of its text: “2. ][The defendant…” rather than “2.] [The defendant…”. Jury text is not affected."
+    evidence: "calcrim-2026, PDF p. 1711, line 16 (“2. ][The defendant (designed/constructed/built/altered/fabricated/”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: possessing_using_controlling_2
+    type: choice
+    options:
+      - { id: o1, label: possessing }
+      - { id: o2, label: using }
+      - { id: o3, label: controlling }
+    prompt: "Choose one"
+  - id: designing_constructing_building_altering
+    type: choice
+    options:
+      - { id: o1, label: designing }
+      - { id: o2, label: constructing }
+      - { id: o3, label: building }
+      - { id: o4, label: altering }
+      - { id: o5, label: fabricating }
+      - { id: o6, label: installing }
+      - { id: o7, label: attaching }
+    prompt: "Choose one"
+  - id: possessing_using_controlling
+    type: multi
+    options:
+      - { id: o1, label: "(possessing/using/controlling)" }
+      - id: o2
+        label: "(designing/constructing/building/altering/fabricating/installing/attaching)"
+    prompt: "Which apply? (one or more)"
+  - id: store_conceal_smuggle_transport
+    type: choice
+    options:
+      - { id: o1, label: store }
+      - { id: o2, label: conceal }
+      - { id: o3, label: smuggle }
+      - { id: o4, label: transport }
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11366.8”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“The defendant (possessed/used/controlled) a false…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“The defendant (designed/constructed/built/…) a false compartment…”)?"
+  - id: designed_constructed_built
+    type: choice
+    options:
+      - { id: o1, label: designed }
+      - { id: o2, label: constructed }
+      - { id: o3, label: built }
+      - { id: o4, label: altered }
+      - { id: o5, label: fabricated }
+      - { id: o6, label: installed }
+      - { id: o7, label: attached }
+    prompt: "Choose one"
+  - id: for_in_to
+    type: choice
+    options: [ { id: o1, label: for }, { id: o2, label: in }, { id: o3, label: to } ]
+    prompt: "Choose one"
+  - id: possessed_used_controlled
+    type: choice
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: used }
+      - { id: o3, label: controlled }
+    prompt: "Choose one"
+  - { id: otherwise, type: boolean, prompt: "Include “otherwise”?" }
+  - id: conceal
+    type: multi
+    options:
+      - { id: o1, label: conceal }
+      - { id: o2, label: hide }
+      - { id: o3, label: "[otherwise] prevent discovery of" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: false_modified_altered_2
+    type: choice
+    options: [ { id: o1, label: "false" }, { id: o2, label: modified }, { id: o3, label: altered } ]
+    prompt: "Choose one"
+  - id: modified_altered_changed
+    type: choice
+    options:
+      - { id: o1, label: modified }
+      - { id: o2, label: altered }
+      - { id: o3, label: changed }
+    prompt: "Choose one"
+  - id: false_modified_altered
+    type: multi
+    options:
+      - { id: o1, label: "(a/an) (false/modified/altered) fuel tank" }
+      - id: o2
+        label: "original factory equipment of a vehicle that is (modified/altered/changed)"
+      - id: o3
+        label: "a compartment, space, or box that is added to, or made or created from, existin…"
+    prompt: "Which apply? (one or more)"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: possessing_using_controlling
+      options:
+        - - choice: possessing_using_controlling_2
+            options: [ [ possessing ], [ using ], [ controlling ] ]
+        - - { sep: or }
+          - " "
+          - choice: designing_constructing_building_altering
+            options:
+              - [ designing ]
+              - [ constructing ]
+              - [ building ]
+              - [ altering ]
+              - [ fabricating ]
+              - [ installing ]
+              - [ attaching ]
+    - " a false compartment with the intent to "
+    - choice: store_conceal_smuggle_transport
+      options: [ [ store ], [ conceal ], [ smuggle ], [ transport ] ]
+    - " a controlled substance in a vehicle "
+    - opt: [ "in violation of Health and Safety Code section 11366.8" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - { note: "A. Possessed, Used, Controlled" }
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { choice: possessed_used_controlled, options: [ [ possessed ], [ used ], [ controlled ] ] }
+          - " a false compartment with the intent to "
+          - choice: store_conceal_smuggle_transport
+            options: [ [ store ], [ conceal ], [ smuggle ], [ transport ] ]
+          - " a controlled substance in the false compartment in a vehicle"
+        end: "(;/.)"
+        if: element_1
+        label: outside
+      - n: "2"
+        text:
+          - "The defendant "
+          - choice: designed_constructed_built
+            options: [ [ designed ], [ constructed ], [ built ], [ altered ], [ fabricated ], [ installed ], [ attached ] ]
+          - " a false compartment "
+          - { choice: for_in_to, options: [ [ for ], [ in ], [ to ] ] }
+          - " a vehicle with the intent to "
+          - choice: store_conceal_smuggle_transport
+            options: [ [ store ], [ conceal ], [ smuggle ], [ transport ] ]
+          - " a controlled substance in it"
+        end: "."
+        and: "OR"
+        if: element_2
+        label: with-and
+        note: "B. Designed, Built, etc."
+        strayClose: e1
+  - - "A "
+    - { em: "false compartment" }
+    - " is any box, container, space, or enclosure that is added or attached to the original factory equipment of a vehicle and intended or designed to "
+    - any: conceal
+      options:
+        - [ conceal, { sep: "," } ]
+        - [ hide, { sep: "," } ]
+        - [ { sep: or }, " ", { opt: [ otherwise ], if: otherwise }, " prevent discovery of" ]
+    - " any controlled substance. A false compartment may be "
+    - any: false_modified_altered
+      options:
+        - - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - { choice: false_modified_altered_2, options: [ [ "false" ], [ modified ], [ altered ] ] }
+          - " fuel tank"
+          - { sep: "," }
+        - - "original factory equipment of a vehicle that is "
+          - { choice: modified_altered_changed, options: [ [ modified ], [ altered ], [ changed ] ] }
+          - { sep: "," }
+        - - { sep: or }
+          - " a compartment, space, or box that is added to, or made or created from, existing compartments, spaces, or boxes within a vehicle"
+    - "."
+  - - "A "
+    - { em: vehicle }
+    - " includes any car, truck, bus, aircraft, boat, ship, yacht, or vessel."
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

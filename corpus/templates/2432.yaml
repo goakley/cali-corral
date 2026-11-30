@@ -1,0 +1,235 @@
+# CALCRIM No. 2432. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2432"
+title: "Attorney’s Possession of More Than $100,000 Related to Transaction Involving Controlled Substance (Health & Saf. Code, § 11370.6(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "2f5b16744efa4e7ec1af16fa6668fba7c1979b1e163a641c4ed120225edb5d76"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11370.6(b)”?"
+  - id: is_was
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: was } ]
+    prompt: "Choose one"
+  - id: cash
+    type: multi
+    options: [ { id: o1, label: cash }, { id: o2, label: "___" } ]
+    prompt: "Which apply? (one or more)"
+  - id: was_were
+    type: choice
+    options: [ { id: o1, label: was }, { id: o2, label: were } ]
+    prompt: "Choose one"
+  - id: sale_possession_for_sale
+    type: choice
+    options:
+      - { id: o1, label: sale }
+      - { id: o2, label: "possession for sale" }
+      - { id: o3, label: transportation }
+      - { id: o4, label: manufacture }
+      - { id: o5, label: "offer to sell" }
+      - { id: o6, label: "offer to manufacture" }
+    prompt: "Choose one"
+  - { id: of, type: boolean, prompt: "Include “of”?" }
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: of_2, type: boolean, prompt: "Include “of”?" }
+  - id: element_5_alternative
+    type: multi
+    options: [ { id: o1, label: "5A—intent to participate" }, { id: o2, label: "5B—intent to disguise source" } ]
+    prompt: "Which alternative for element 5? (one or both)"
+  - { id: the, type: boolean, prompt: "Include “the”?" }
+  - id: california_state_bar
+    type: choice
+    options: [ { id: o1, label: "California State Bar" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: or
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: whether_defendant_had_paid
+    type: boolean
+    prompt: "Include “Whether the defendant had paid employment(;/.)”?"
+  - id: or_2
+    type: choice
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Choose one"
+  - id: opinion_controlled_substances_expert
+    type: boolean
+    prompt: "Include “The opinion of a controlled substances expert on the source of the (c…”?"
+  - id: documents_ledgers_if_any
+    type: boolean
+    prompt: "Include “Documents or ledgers, if any, that show sales of controlled substance…”?"
+  - id: in_determining_whether_not
+    type: boolean
+    prompt: "Give the paragraph beginning “In determining whether or not the defendant is guilty of th…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - { id: substance_plural, type: boolean, prompt: "Include the “s” in “substance[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with being an attorney who knowingly accepted more than $100,000 from a client who obtained it from a transaction involving a controlled substance "
+    - opt: [ "in violation of Health and Safety Code section 11370.6", "(", b, ")" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant ", { choice: is_was, options: [ [ is ], [ was ] ] }, " an attorney" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant accepted a fee of more than $100,000 in "
+          - any: cash
+            options:
+              - [ cash ]
+              - - { sep: or }
+                - " "
+                - field: "text.type_s_negotiable_instrument"
+                  hint: "insert type[s] of negotiable instrument[s]"
+          - " for representing a client in a criminal investigation or proceeding"
+        end: ";"
+      - n: "3"
+        text:
+          - "The "
+          - any: cash
+            options:
+              - [ cash ]
+              - - { sep: or }
+                - " "
+                - field: "text.type_s_negotiable_instrument"
+                  hint: "insert type[s] of negotiable instrument[s]"
+          - " "
+          - { choice: was_were, options: [ [ was ], [ were ] ] }
+          - " obtained from the "
+          - choice: sale_possession_for_sale
+            options:
+              - [ sale ]
+              - [ "possession for sale" ]
+              - [ transportation ]
+              - [ manufacture ]
+              - [ "offer to sell" ]
+              - [ "offer to manufacture" ]
+          - " "
+          - { opt: [ of ], if: of }
+          - " "
+          - field: "text.name_s_controlled_substance"
+            hint: "insert name[s] of controlled substance[s]"
+          - ", "
+          - { opt: [ a ], if: a }
+          - " controlled substance"
+          - { opt: [ s ], if: substance_plural }
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant knew that the "
+          - any: cash
+            options:
+              - [ cash ]
+              - - { sep: or }
+                - " "
+                - field: "text.type_s_negotiable_instrument"
+                  hint: "insert type[s] of negotiable instrument[s]"
+          - " "
+          - { choice: was_were, options: [ [ was ], [ were ] ] }
+          - " obtained from the "
+          - choice: sale_possession_for_sale
+            options:
+              - [ sale ]
+              - [ "possession for sale" ]
+              - [ transportation ]
+              - [ manufacture ]
+              - [ "offer to sell" ]
+              - [ "offer to manufacture" ]
+          - " of the controlled substance"
+        end: ";"
+      - alt: element_5_alternative
+        or: "[OR]"
+        bare: true
+        options:
+          - note: "A. Intent to Participate"
+            elements:
+              - n: "5A"
+                text:
+                  - "The defendant accepted the "
+                  - any: cash
+                    options:
+                      - [ cash ]
+                      - - { sep: or }
+                        - " "
+                        - field: "text.type_s_negotiable_instrument"
+                          hint: "insert type[s] of negotiable instrument[s]"
+                  - " with the intent to participate in the client’s "
+                  - choice: sale_possession_for_sale
+                    options:
+                      - [ sale ]
+                      - [ "possession for sale" ]
+                      - [ transportation ]
+                      - [ manufacture ]
+                      - [ "offer to sell" ]
+                      - [ "offer to manufacture" ]
+                  - " "
+                  - { opt: [ of ], if: of_2 }
+                  - " a controlled substance"
+                end: "(;/.)"
+                label: outside
+          - note: "B. Intent to Disguise Source"
+            elements:
+              - n: "5B"
+                text:
+                  - "The defendant accepted the money with the intent to disguise or aid in disguising the source of the funds or the nature of the criminal activity"
+                end: "."
+                label: outside
+        and: "AND"
+  - - "An "
+    - { em: attorney }
+    - " is someone licensed by "
+    - { opt: [ the ], if: the }
+    - " "
+    - choice: california_state_bar
+      options:
+        - [ "California State Bar" ]
+        - - field: "text.name_licensing_state_country"
+            hint: "insert name of licensing state or country"
+    - " to practice law."
+  - opt:
+      - - "In determining whether or not the defendant is guilty of this crime, you may consider, in addition to any other relevant evidence:"
+      - - opt: [ "Whether the defendant had paid employment", { choice: or, options: [ [ ";" ], [ "." ] ] } ]
+          if: whether_defendant_had_paid
+      - - opt:
+            - "The opinion of a controlled substances expert on the source of the "
+            - any: cash
+              options:
+                - [ cash ]
+                - - { sep: or }
+                  - " "
+                  - field: "text.type_s_negotiable_instrument"
+                    hint: "insert type[s] of negotiable instrument[s]"
+            - { choice: or_2, options: [ [ ";" ], [ "." ] ] }
+          if: opinion_controlled_substances_expert
+      - - opt: [ "Documents or ledgers, if any, that show sales of controlled substances." ]
+          if: documents_ledgers_if_any
+      - [ "You must decide the significance, if any, of this evidence." ]
+    if: in_determining_whether_not
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

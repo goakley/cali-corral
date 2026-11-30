@@ -61,7 +61,23 @@ function wrap(open: string, s: string, close: string, u: Unbalanced): string {
 const unbracketed = (s: string): string => s.replace(/^\[|\]$/g, "");
 
 function blocks(bs: Block[]): string[] {
-  return bs.flatMap(block);
+  const out: string[] = [];
+  for (const b of bs) {
+    const lines = block(b);
+    // An optional block opening mid-paragraph (2330) continues the line before it.
+    if (
+      typeof b === "object" &&
+      !Array.isArray(b) &&
+      "opt" in b &&
+      b.joined &&
+      out.length &&
+      lines.length
+    ) {
+      out[out.length - 1] += " " + lines[0]!;
+      out.push(...lines.slice(1));
+    } else out.push(...lines);
+  }
+  return out;
 }
 
 function block(b: Block): string[] {
@@ -125,13 +141,20 @@ function elementLines(e: Element): string[] {
   const body = `${inlines(e.text)}${e.end}`;
   const stray = e.strayOpen ? "[" : "";
   const note = e.note !== undefined ? [`<${e.note}>`] : [];
-  const wrapped = (s: string): string => (e.if !== undefined ? wrap("[", s, "]", e) : s);
+  // An element in a group may print its number outside its alternative's
+  // bracket ("5A. […]", 2432): `label: outside` then brackets the body.
+  const wrapped = (s: string): string =>
+    e.if !== undefined || e.label === "outside" ? wrap("[", s, "]", e) : s;
   if (e.label === "outside")
     return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}${e.n}. ${wrapped(body)}`];
   if (e.label === "bracketed")
     return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}[${e.n}.] ${wrapped(body)}`];
   if (e.label === "with-and")
-    return [`[${unbracketed(e.and ?? "")}`, ...note, `${e.n}.] ${wrapped(body)}`];
+    return [
+      `[${unbracketed(e.and ?? "")}`,
+      ...note,
+      e.strayClose ? `${e.n}. ]${wrapped(body)}` : `${e.n}.] ${wrapped(body)}`,
+    ];
   // "(1)", "(a)" and "•" labels are printed without a period.
   const line = /^\([\da-z]+\)$|^•$/.test(e.n)
     ? `${stray}${e.n} ${body}`

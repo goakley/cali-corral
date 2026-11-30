@@ -1,0 +1,135 @@
+# CALCRIM No. 2321. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2321"
+title: "Forged Prescription for Narcotic: With Possession of Drug (Health & Saf. Code, § 11368)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2010"
+  body_sha256: ee1d5d0e397ac3983cc3428b207563d17df13e98f0834313c7eee3d50bcc6907
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: obtaining_possessing
+    type: choice
+    options: [ { id: o1, label: obtaining }, { id: o2, label: possessing } ]
+    prompt: "Choose one"
+  - { id: obtained, type: boolean, prompt: "Include “obtained”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: forged
+    type: multi
+    options:
+      - { id: o1, label: forged }
+      - { id: o2, label: fictitious }
+      - { id: o3, label: altered }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11368”?"
+  - id: obtained_possessed
+    type: choice
+    options: [ { id: o1, label: obtained }, { id: o2, label: possessed } ]
+    prompt: "Choose one"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: agreeing_buy_narcotic_drug
+    type: boolean
+    prompt: "Include “Agreeing to buy a narcotic drug does not, by itself, mean that a pers…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { choice: obtaining_possessing, options: [ [ obtaining ], [ possessing ] ] }
+    - " a narcotic drug "
+    - { opt: [ obtained ], if: obtained }
+    - " with "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - any: forged
+      options: [ [ forged, { sep: "," } ], [ fictitious, { sep: "," } ], [ { sep: or }, " altered" ] ]
+    - " prescription "
+    - opt: [ "in violation of Health and Safety Code section 11368" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { choice: obtained_possessed, options: [ [ obtained ], [ possessed ] ] }
+          - " a narcotic drug"
+        end: ";"
+      - { n: "2", text: [ "The defendant knew of its presence" ], end: ";" }
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a narcotic drug" ]
+        end: ";"
+      - { n: "4", text: [ "The narcotic drug was in a usable amount" ], end: ";" }
+      - n: "5"
+        text:
+          - "The narcotic drug was obtained by using "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: forged
+            options: [ [ forged, { sep: "," } ], [ fictitious, { sep: "," } ], [ { sep: or }, " altered" ] ]
+          - " prescription"
+        end: ";"
+      - n: "6"
+        text:
+          - "The defendant knew that the narcotic was obtained using "
+          - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+          - " "
+          - any: forged
+            options: [ [ forged, { sep: "," } ], [ fictitious, { sep: "," } ], [ { sep: or }, " altered" ] ]
+          - " prescription"
+        end: "."
+        and: "AND"
+  - - field: "text.name_description_narcotic_from"
+      hint: "insert name or description of narcotic from Health & Saf. Code, § 11019"
+    - " is a "
+    - { em: "narcotic drug" }
+    - "."
+  - - "A "
+    - { em: "usable amount" }
+    - " is a quantity that is enough to be used by someone as a narcotic drug. Useless traces "
+    - { opt: [ "or debris" ], if: debris }
+    - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific narcotic drug "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_do_not_need
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Agreeing to buy a narcotic drug does not, by itself, mean that a person has control over that substance."
+      if: agreeing_buy_narcotic_drug

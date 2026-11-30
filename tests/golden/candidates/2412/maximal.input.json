@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "in_count": true,
+    "needle": [
+      "o1",
+      "o2"
+    ],
+    "in_violation_business_professions": true,
+    "used_fraud": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "person_uses_fraud_when": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_conduct_in_violation": "example description conduct in violation"
+  }
+}

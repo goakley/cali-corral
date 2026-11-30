@@ -80,15 +80,23 @@ body:
           - " someone else"
         end: ";"
       - { n: "5", text: [ "All of the following were true" ], end: ":", and: "AND" }
-  - - "("
-    - a
-    - ")"
-    - " There was at least one lighted red lamp visible from the front of the peace officer’s vehicle;"
-  - [ "(", b, ")", " The defendant either saw or reasonably should have seen the lamp;" ]
-  - [ "(", c, ")", " The peace officer’s vehicle was sounding a siren as reasonably necessary;" ]
-  - [ "(", d, ")", " The peace officer’s vehicle was distinctively marked;" ]
-  - "AND"
-  - [ "(", e, ")", " The peace officer was wearing a distinctive uniform." ]
+  - elements:
+      - n: "(a)"
+        text:
+          - "There was at least one lighted red lamp visible from the front of the peace officer’s vehicle"
+        end: ";"
+      - n: "(b)"
+        text: [ "The defendant either saw or reasonably should have seen the lamp" ]
+        end: ";"
+      - n: "(c)"
+        text: [ "The peace officer’s vehicle was sounding a siren as reasonably necessary" ]
+        end: ";"
+      - { n: "(d)", text: [ "The peace officer’s vehicle was distinctively marked" ], end: ";" }
+      - n: "(e)"
+        text: [ "The peace officer was wearing a distinctive uniform" ]
+        end: "."
+        and: "AND"
+    style: alpha
   - - opt:
         - "A person employed as a police officer by "
         - { field: "officer.agency", hint: "insert name of agency that employs police officer" }

@@ -1,0 +1,129 @@
+# CALCRIM No. 2320. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2320"
+title: "Forged Prescription for Narcotic (Health & Saf. Code, § 11368)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: bd7e0fbcf56acfd14c351d53bf0e03ac7bc59f5bc27a98160d15eb1afc9ffee9
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: forging_altering
+    type: choice
+    options: [ { id: o1, label: forging }, { id: o2, label: altering } ]
+    prompt: "Choose one"
+  - id: forged_altered
+    type: choice
+    options: [ { id: o1, label: "a forged" }, { id: o2, label: "an altered" } ]
+    prompt: "Choose one"
+  - { id: attempting_use, type: boolean, prompt: "Include “or attempting to use”?" }
+  - id: forging_altering_prescription_giving
+    type: choice
+    options:
+      - { id: o1, label: "(forging/altering) a prescription" }
+      - { id: o2, label: "giving someone (a forged/an altered) prescription" }
+      - { id: o3, label: "using [or attempting to use] (a forged/an altered) prescription" }
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11368”?"
+  - id: forged_altered_2
+    type: choice
+    options: [ { id: o1, label: forged }, { id: o2, label: altered } ]
+    prompt: "Choose one"
+  - id: prescription_with_forged_fictitious
+    type: choice
+    options:
+      - { id: o1, label: "a prescription with a forged or fictitious signature" }
+      - { id: o2, label: "an altered prescription" }
+    prompt: "Choose one"
+  - { id: attempted_use, type: boolean, prompt: "Include “or attempted to use”?" }
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—forged or altered" }
+      - { id: o2, label: "1B—issued" }
+      - { id: o3, label: "1C—used or attempted to use" }
+    prompt: "Which alternative for element 1?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant knew that the (signature on the pre…”)?"
+  - id: signature_on_prescription_was
+    type: choice
+    options:
+      - { id: o1, label: "signature on the prescription was forged or fictitious" }
+      - { id: o2, label: "prescription was altered" }
+    prompt: "Choose one"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: forging_altering_prescription_giving
+      options:
+        - [ { choice: forging_altering, options: [ [ forging ], [ altering ] ] }, " a prescription" ]
+        - - "giving someone "
+          - choice: forged_altered
+            options: [ [ "a forged" ], [ "an altered" ] ]
+            link: { q: forging_altering_prescription_giving, map: [ o2, o3 ] }
+          - " prescription"
+        - - "using "
+          - { opt: [ "or attempting to use" ], if: attempting_use }
+          - " "
+          - choice: forged_altered
+            options: [ [ "a forged" ], [ "an altered" ] ]
+            link: { q: forging_altering_prescription_giving, map: [ o2, o3 ] }
+          - " prescription"
+    - " for a narcotic drug "
+    - opt: [ "in violation of Health and Safety Code section 11368" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—forged or altered"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - choice: forged_altered_2
+                    options: [ [ forged ], [ altered ] ]
+                    link: { q: forging_altering_prescription_giving, map: [ o2, o3 ] }
+                  - " a prescription"
+                end: ";"
+          - note: "Alternative 1B—issued"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant gave someone "
+                  - choice: prescription_with_forged_fictitious
+                    options: [ [ "a prescription with a forged or fictitious signature" ], [ "an altered prescription" ] ]
+                end: ";"
+          - note: "Alternative 1C—used or attempted to use"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant used "
+                  - { opt: [ "or attempted to use" ], if: attempted_use }
+                  - " "
+                  - "("
+                  - "a prescription with a forged or fictitious signature"
+                  - ")"
+                  - " to obtain drugs"
+                end: ";"
+      - { n: "2", text: [ "The prescription was for a narcotic drug" ], end: "(;/.)", and: "[AND]" }
+      - { note: "Give element 3 when giving alternative 1B or 1C.", governs: [ element_3 ] }
+      - n: "3"
+        text:
+          - "The defendant knew that the "
+          - choice: signature_on_prescription_was
+            options: [ [ "signature on the prescription was forged or fictitious" ], [ "prescription was altered" ] ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - field: "text.name_description_narcotic_from"
+      hint: "insert name or description of narcotic from Health & Saf. Code, § 11019"
+    - " is a narcotic drug."

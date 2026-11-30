@@ -82,20 +82,23 @@ body:
         text: [ "The defendant willfully failed to perform one or more of the following duties" ]
         end: ":"
         and: "AND"
-  - [ "(", a, ")", " To cause the vehicle to immediately stop at the scene of the accident;" ]
-  - "OR"
-  - - "("
-    - b
-    - ")"
-    - " To provide the owner or person in control of the damaged property with "
-    - { pronoun: defendant, forms: [ his, her ] }
-    - " name and current residence address "
-    - opt:
-        - "and the name and address of the driver of the vehicle the defendant "
-        - { opt: [ "owned and" ], if: owned }
-        - " was a passenger in"
-      if: name_address_driver_vehicle
-    - "."
+  - elements:
+      - n: "(a)"
+        text: [ "To cause the vehicle to immediately stop at the scene of the accident" ]
+        end: ";"
+      - n: "(b)"
+        text:
+          - "To provide the owner or person in control of the damaged property with "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " name and current residence address "
+          - opt:
+              - "and the name and address of the driver of the vehicle the defendant "
+              - { opt: [ "owned and" ], if: owned }
+              - " was a passenger in"
+            if: name_address_driver_vehicle
+        end: "."
+        and: "OR"
+    style: alpha
   - - "The "
     - { choice: owner_passenger_in_control, options: [ [ owner ], [ "passenger in control" ] ] }
     - " may provide the required information in one of two ways:"

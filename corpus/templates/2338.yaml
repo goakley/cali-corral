@@ -1,0 +1,111 @@
+# CALCRIM No. 2338. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2338"
+title: "Possession of Isomers or Precursors With Intent to Manufacture Controlled Substance (Health & Saf. Code, § 11383.5(c)–(f))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007"
+  body_sha256: "308bdfd336c67b3c77eacf6c8850147e25127851dad64858e287414840f358d3"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - { id: or_2, type: boolean, prompt: "Include “or ___”?" }
+  - id: methamphetamine_n_ethylamphetamine_phencyclidine
+    type: choice
+    options:
+      - { id: o1, label: "methamphetamine [or ___]" }
+      - { id: o2, label: "N-ethylamphetamine" }
+      - { id: o3, label: "phencyclidine (PCP) [or ___]" }
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11383.5”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - { id: substance_plural, type: boolean, prompt: "Include the “s” in “substance[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing substances with the intent to manufacture "
+    - choice: methamphetamine_n_ethylamphetamine_phencyclidine
+      options:
+        - - "methamphetamine "
+          - opt:
+              - "or "
+              - field: "text.analog_methamphetamine_from_health"
+                hint: "insert analog of methamphetamine from Health & Saf. Code, § 11055(d)"
+            if: or
+        - [ "N-ethylamphetamine" ]
+        - - "phencyclidine "
+          - "("
+          - "PCP"
+          - ")"
+          - " "
+          - opt:
+              - "or "
+              - field: "text.analog_pcp_from_health"
+                hint: "insert analog of PCP from Health & Saf. Code, § 11054(d) or § 11055(e)"
+            if: or_2
+    - " "
+    - opt: [ "in violation of Health and Safety Code section 11383.5" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed "
+          - field: "text.name_description_substance_s"
+            hint: "insert name or description of substance[s] from Health & Saf. Code, § 11383.5(c), (d), (e), or (f)"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant possessed "
+          - { when: [ "!substance_plural", substance_plural ], options: [ that, those ] }
+          - " substance"
+          - { opt: [ s ], if: substance_plural }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to use "
+          - { when: [ "!substance_plural", substance_plural ], options: [ it, them ] }
+          - " to manufacture "
+          - choice: methamphetamine_n_ethylamphetamine_phencyclidine
+            options:
+              - - "methamphetamine "
+                - opt:
+                    - "or "
+                    - field: "text.analog_methamphetamine_from_health"
+                      hint: "insert analog of methamphetamine from Health & Saf. Code, § 11055(d)"
+                  if: or
+              - [ "N-ethylamphetamine" ]
+              - - "phencyclidine "
+                - "("
+                - "PCP"
+                - ")"
+                - " "
+                - opt:
+                    - "or "
+                    - field: "text.analog_pcp_from_health"
+                      hint: "insert analog of PCP from Health & Saf. Code, § 11054(d) or § 11055(e)"
+                  if: or_2
+        end: "."
+        and: "AND"
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

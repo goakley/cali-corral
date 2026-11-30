@@ -1,0 +1,64 @@
+# CALCRIM No. 2412. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2412"
+title: "Fraudulently Obtaining a Hypodermic Needle or Syringe (Bus. & Prof. Code, § 4326(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: cb7918bf66d6d620e0f6cb566bd444e5d7d7085f62ddfa051a8f7eac38f9d89d
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: needle
+    type: multi
+    options: [ { id: o1, label: needle }, { id: o2, label: syringe } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_business_professions
+    type: boolean
+    prompt: "Include “in violation of Business and Professions Code section 4326(a)”?"
+  - id: used_fraud
+    type: multi
+    options:
+      - { id: o1, label: "used fraud" }
+      - { id: o2, label: "used a forged or fictitious name" }
+      - { id: o3, label: "violated the law by ___" }
+    prompt: "Which apply? (one or more)"
+  - id: person_uses_fraud_when
+    type: boolean
+    prompt: "Include “A person uses fraud when he or she makes a false statement, misrepres…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with fraudulently obtaining a hypodermic "
+    - { any: needle, options: [ [ needle ], [ { sep: or }, " syringe" ] ] }
+    - " "
+    - opt: [ "in violation of Business and Professions Code section 4326", "(", a, ")" ]
+      if: in_violation_business_professions
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant obtained a hypodermic "
+          - { any: needle, options: [ [ needle ], [ { sep: or }, " syringe" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "To do so, the defendant "
+          - any: used_fraud
+            options:
+              - [ "used fraud", { sep: "," } ]
+              - [ { sep: or }, " used a forged or fictitious name", { sep: "," } ]
+              - - { sep: or }
+                - " violated the law by "
+                - field: "text.description_conduct_in_violation"
+                  hint: "insert description of conduct in violation of statute"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A person "
+        - { em: "uses fraud" }
+        - " when he or she makes a false statement, misrepresents information, hides the truth, or otherwise does something with the intent to deceive."
+      if: person_uses_fraud_when

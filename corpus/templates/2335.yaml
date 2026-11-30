@@ -1,0 +1,72 @@
+# CALCRIM No. 2335. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2335"
+title: "Possession With Intent to Manufacture Methamphetamine or N-ethylamphetamine (Health & Saf. Code, § 11383.5(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007"
+  body_sha256: "8cffd0cbe083a897586537defdc47cb55384854e87ae51920ce0073fb555e07b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: methamphetamine_n_ethylamphetamine
+    type: choice
+    options: [ { id: o1, label: methamphetamine }, { id: o2, label: "N-ethylamphetamine" } ]
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11383.5(a)”?"
+  - id: methylamine_phenyl_2_propanone
+    type: choice
+    options:
+      - { id: o1, label: "methylamine and phenyl-2-propanone" }
+      - { id: o2, label: "ethylamine and phenyl-2-propanone" }
+    prompt: "Choose one"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing substances with the intent to manufacture "
+    - choice: methamphetamine_n_ethylamphetamine
+      options: [ [ methamphetamine ], [ "N-ethylamphetamine" ] ]
+    - " "
+    - opt: [ "in violation of Health and Safety Code section 11383.5", "(", a, ")" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed both "
+          - choice: methylamine_phenyl_2_propanone
+            options: [ [ "methylamine and phenyl-2-propanone" ], [ "ethylamine and phenyl-2-propanone" ] ]
+          - " at the same time"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant possessed both those substances, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to use them to manufacture "
+          - choice: methamphetamine_n_ethylamphetamine
+            options: [ [ methamphetamine ], [ "N-ethylamphetamine" ] ]
+        end: "."
+        and: "AND"
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have

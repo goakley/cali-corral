@@ -1,0 +1,121 @@
+# CALCRIM No. 2391. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2391"
+title: "Offering to Sell, Furnish, etc., Cannabis to Minor (Health & Saf. Code, § 11361)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2018"
+  body_sha256: "694f60fd739e7294d879d75f0d3ce0d0bc3c412604aa17b76863609f122eb7f9"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: sell_furnish_administer_give
+    type: choice
+    options:
+      - { id: o1, label: sell }
+      - { id: o2, label: furnish }
+      - { id: o3, label: administer }
+      - { id: o4, label: "give away" }
+    prompt: "Choose one"
+  - id: q_18_14
+    type: choice
+    options: [ { id: o1, label: "18" }, { id: o2, label: "14" } ]
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11361”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging the cann…”?"
+  - id: person_administers_substance_if
+    type: boolean
+    prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant actually possessed…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with offering to "
+    - choice: sell_furnish_administer_give
+      options: [ [ sell ], [ furnish ], [ administer ], [ "give away" ] ]
+    - " cannabis, a controlled substance, to someone under "
+    - { choice: q_18_14, options: [ [ "18" ], [ "14" ] ] }
+    - " years of age "
+    - opt: [ "in violation of Health and Safety Code section 11361" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " offered to "
+          - choice: sell_furnish_administer_give
+            options: [ [ sell ], [ furnish ], [ administer ], [ "give away" ] ]
+          - " cannabis, a controlled substance, to "
+          - { field: "recipient.name", hint: "insert name of alleged recipient" }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant made the offer, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - choice: sell_furnish_administer_give
+            options: [ [ sell ], [ furnish ], [ administer ], [ "give away" ] ]
+          - " the controlled substance"
+        end: ";"
+      - { n: "3", text: [ "At that time, the defendant was 18 years of age or older" ], end: ";" }
+      - n: "4"
+        text:
+          - "At that time, "
+          - { field: "recipient.name", hint: "insert name of alleged recipient" }
+          - " was under "
+          - { choice: q_18_14, options: [ [ "18" ], [ "14" ] ] }
+          - " years of age"
+        end: "."
+        and: "AND"
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging the cannabis for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: administers }
+        - " a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+      if: person_administers_substance_if
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. It may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - opt: [ "The People do not need to prove that the defendant actually possessed the cannabis." ]
+      if: people_do_not_need
+people: { recipient: { label: "Recipient", uses: [ name ] } }

@@ -1,0 +1,77 @@
+# CALCRIM No. 2331. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2331"
+title: "Offering to Manufacture a Controlled Substance (Health & Saf. Code, §§ 11379.6(a) & (c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "0490bd7207b8e9c9c2e1b449fbeb93af9c853e2b9520b7337e35c57bdf5aaf06"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: manufacture_compound_convert_produce
+    type: choice
+    options:
+      - { id: o1, label: manufacture }
+      - { id: o2, label: compound }
+      - { id: o3, label: convert }
+      - { id: o4, label: produce }
+      - { id: o5, label: derive }
+      - { id: o6, label: process }
+      - { id: o7, label: prepare }
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11379.6”?"
+  - id: intent_use_chemical_extraction
+    type: boolean
+    prompt: "Include “The intent to use chemical extraction or chemical synthesis includes…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with offering to "
+    - choice: manufacture_compound_convert_produce
+      options: [ [ manufacture ], [ compound ], [ convert ], [ produce ], [ derive ], [ process ], [ prepare ] ]
+    - " "
+    - field: "text.controlled_substance_from_health"
+      hint: "insert controlled substance from Health & Saf. Code, §§ 11054, 11055, 11056, 11057, or 11058"
+    - ", a controlled substance "
+    - opt: [ "in violation of Health and Safety Code section 11379.6" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant offered to "
+          - choice: manufacture_compound_convert_produce
+            options: [ [ manufacture ], [ compound ], [ convert ], [ produce ], [ derive ], [ process ], [ prepare ] ]
+          - " a controlled substance, specifically "
+          - { field: "text.controlled_substance", hint: "insert controlled substance" }
+          - ", intending to use chemical extraction or independent chemical synthesis"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant made the offer, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - choice: manufacture_compound_convert_produce
+            options: [ [ manufacture ], [ compound ], [ convert ], [ produce ], [ derive ], [ process ], [ prepare ] ]
+          - " the controlled substance"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "The intent to use chemical extraction or chemical synthesis includes the intent to use such methods directly or indirectly."
+      if: intent_use_chemical_extraction
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance was involved, only that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " aware that it was a controlled substance."
+      if: people_do_not_need

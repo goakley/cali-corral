@@ -1,0 +1,184 @@
+# CALCRIM No. 2390. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2390"
+title: "Sale, Furnishing, etc., of Cannabis to Minor (Health & Saf. Code, § 11361)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2010, September 2018"
+  body_sha256: "d72a1e10556b5ede90028409f4ddf9f8dced13b143611b97acdd168d1213bf25"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "Element 5 is printed with “;” although element 6 is optional, so element 5 can end the list (“(;/.)” was probably meant). Rule 3 uses “.” when it is last."
+    evidence: "calcrim-2026, PDF p. 1679, line 19 (“under (18/14) years of age;”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: selling_furnishing_administering_giving
+    type: choice
+    options:
+      - { id: o1, label: selling }
+      - { id: o2, label: furnishing }
+      - { id: o3, label: administering }
+      - { id: o4, label: "giving away" }
+    prompt: "Choose one"
+  - id: age_limit
+    type: choice
+    options: [ { id: o1, label: "18" }, { id: o2, label: "14" } ]
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11361”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: sold_furnished_administered_gave
+    type: choice
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: furnished }
+      - { id: o3, label: administered }
+      - { id: o4, label: "gave away" }
+    prompt: "Choose one"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The cannabis was in a usable amount”)?"
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging the cann…”?"
+  - id: person_administers_substance_if
+    type: boolean
+    prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
+  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: usable_amount_is_quantity
+    type: boolean
+    prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: sell_it_furnish_it
+    type: choice
+    options:
+      - { id: o1, label: "sell it" }
+      - { id: o2, label: "furnish it" }
+      - { id: o3, label: "administer it" }
+      - { id: o4, label: "give it away" }
+    prompt: "Choose one"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to (sell i…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - choice: selling_furnishing_administering_giving
+      options: [ [ selling ], [ furnishing ], [ administering ], [ "giving away" ] ]
+    - " cannabis, a controlled substance, to someone under "
+    - { choice: age_limit, options: [ [ "18" ], [ "14" ] ] }
+    - " years of age "
+    - opt: [ "in violation of Health and Safety Code section 11361" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " "
+          - choice: sold_furnished_administered_gave
+            options: [ [ sold ], [ furnished ], [ administered ], [ "gave away" ] ]
+          - " cannabis, a controlled substance, to "
+          - { field: "recipient.name", hint: "insert name of alleged recipient" }
+        end: ";"
+      - n: "2"
+        text: [ "The defendant knew of the presence of the controlled substance" ]
+        end: ";"
+      - n: "3"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: ";"
+      - { n: "4", text: [ "At that time, the defendant was 18 years of age or older" ], end: ";" }
+      - n: "5"
+        text:
+          - "At that time, "
+          - { field: "recipient.name", hint: "insert name of alleged recipient" }
+          - " was under "
+          - { choice: age_limit, options: [ [ "18" ], [ "14" ] ] }
+          - " years of age"
+          - { erratum: e1 }
+        end: ";"
+        and: "[AND]"
+      - note: "Give element 6 when instructing on usable amount; see Bench Notes."
+        governs: [ element_6 ]
+      - n: "6"
+        text: [ "The cannabis was in a usable amount" ]
+        end: "."
+        and: "AND"
+        if: element_6
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging the cannabis for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: administers }
+        - " a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+      if: person_administers_substance_if
+  - - opt:
+        - "A "
+        - { em: "usable amount" }
+        - " is a quantity that is enough to be used by someone as a controlled substance. Useless traces "
+        - { opt: [ "or debris" ], if: debris }
+        - " are not usable amounts. On the other hand, a usable amount does not have to be enough, in either amount or strength, to affect the user."
+      if: usable_amount_is_quantity
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. It may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: sold_furnished_administered_gave
+          options: [ [ sold ], [ furnished ], [ administered ], [ "gave away" ] ]
+        - "."
+      if: people_do_not_need
+  - - opt:
+        - "A person does not have to actually hold or touch something to "
+        - choice: sell_it_furnish_it
+          options: [ [ "sell it" ], [ "furnish it" ], [ "administer it" ], [ "give it away" ] ]
+        - ". It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+people: { recipient: { label: "Recipient", uses: [ name ] } }

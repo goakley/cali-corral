@@ -1,0 +1,163 @@
+# CALCRIM No. 2383. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2383"
+title: "Use of Minor as Agent to Violate Controlled Substance Law (Health & Saf. Code, § 11380(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2014, September 2017"
+  body_sha256: "cf4ee625fa3f1524abea24979c4e9983cdbc55a99bc8e096aace7ea766037010"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: transport_sell_give_away
+    type: choice
+    options:
+      - { id: o1, label: transport }
+      - { id: o2, label: sell }
+      - { id: o3, label: "give away" }
+      - { id: o4, label: possess }
+      - { id: o5, label: "possess for sale" }
+    prompt: "Choose one"
+  - id: in_violation_health_safety
+    type: boolean
+    prompt: "Include “in violation of Health and Safety Code section 11380(a)”?"
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—a listed controlled substance" }
+      - { id: o2, label: "3B—an analog of a controlled substance" }
+    prompt: "Which paragraph for element 3? (B if the substance is not listed in Health & Saf. Code, §§ 11054–11058)"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Has a chemical structure substantially similar to…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element (2/1) (“Has, is represented as having, or is intended to…”)?"
+  - id: in_order_prove_that
+    type: boolean
+    prompt: "Give the paragraph beginning “In order to prove that the defendant is guilty of this crim…”?"
+  - id: selling_for_purpose_this
+    type: boolean
+    prompt: "Include “Selling for the purpose of this instruction means exchanging a contro…”?"
+  - id: person_transports_for_sale
+    type: boolean
+    prompt: "Include “A person transports for sale if he or she carries or moves something…”?"
+  - id: transported_sold_given_away
+    type: choice
+    options:
+      - { id: o1, label: transported }
+      - { id: o2, label: sold }
+      - { id: o3, label: "given away" }
+      - { id: o4, label: possessed }
+      - { id: o5, label: "possessed for sale" }
+    prompt: "Choose one"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with using someone under 18 years of age as an agent to "
+    - choice: transport_sell_give_away
+      options: [ [ transport ], [ sell ], [ "give away" ], [ possess ], [ "possess for sale" ] ]
+    - " "
+    - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+    - ", a controlled substance "
+    - opt: [ "in violation of Health and Safety Code section 11380", "(", a, ")" ]
+      if: in_violation_health_safety
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant used "
+          - { field: "person_hired.name", hint: "insert name of person hired" }
+          - " as an agent"
+        end: ";"
+      - n: "2"
+        text:
+          - { field: "person_hired.name", hint: "insert name of person hired" }
+          - " was used by the defendant to "
+          - choice: transport_sell_give_away
+            options: [ [ transport ], [ sell ], [ "give away" ], [ possess ], [ "possess for sale" ] ]
+          - " a controlled substance"
+        end: ";"
+      - note: "If the controlled substance is not listed in the schedules set forth in sections 11054 through 11058 of the Health and Safety Code, give paragraph 3B and the definition of analog substance below instead of paragraph 3A."
+        governs: [ element_3_alternative ]
+      - alt: element_3_alternative
+        bare: true
+        options:
+          - elements:
+              - n: "3A"
+                text:
+                  - "The controlled substance was "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: ";"
+          - elements:
+              - n: "3B"
+                text:
+                  - "The controlled substance was an analog of "
+                  - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+                end: ";"
+      - { n: "4", text: [ "At that time, the defendant was 18 years of age or older" ], end: ";" }
+      - n: "5"
+        text:
+          - "At that time, "
+          - { field: "person_hired.name", hint: "insert name of person hired" }
+          - " was under 18 years of age"
+        end: ";"
+      - n: "6"
+        text: [ "The defendant knew of the substance’s nature or character as a controlled substance" ]
+        end: "."
+        and: "AND"
+  - opt:
+      - - "In order to prove that the defendant is guilty of this crime, the People must prove that "
+        - { field: "text.name_analog_drug", hint: "insert name of analog drug" }
+        - " is an analog of "
+        - { field: "text.type_controlled_substance", hint: "insert type of controlled substance" }
+        - ". An analog of a controlled substance:"
+      - elements:
+          - n: "1"
+            text:
+              - "Has a chemical structure substantially similar to the structure of a controlled substance"
+            end: "(./;)"
+            if: element_1
+          - n: "(2/1)"
+            text:
+              - "Has, is represented as having, or is intended to have a stimulant, depressant, or hallucinogenic effect on the central nervous system substantially similar to or greater than the effect of a controlled substance"
+            end: "."
+            and: "[OR]"
+            if: element_2
+            andOutside: true
+    if: in_order_prove_that
+  - - "An "
+    - { em: agent }
+    - " is a person who is authorized to act for the defendant in dealings with other people."
+  - - opt:
+        - { em: "Selling" }
+        - " for the purpose of this instruction means exchanging a controlled substance for money, services, or anything of value."
+      if: selling_for_purpose_this
+  - - opt:
+        - "A person "
+        - { em: transports }
+        - " for sale if he or she carries or moves something from one location to another, even if the distance is short."
+      if: person_transports_for_sale
+  - - opt:
+        - "The People do not need to prove that the defendant knew which specific controlled substance was to be "
+        - choice: transported_sold_given_away
+          options: [ [ transported ], [ sold ], [ "given away" ], [ possessed ], [ "possessed for sale" ] ]
+        - ", only that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " aware that it was a controlled substance."
+      if: people_do_not_need
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+people: { person_hired: { label: "Person hired", uses: [ name ] } }

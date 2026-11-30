@@ -1,0 +1,32 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_health_safety": true,
+    "visited": [
+      "o1",
+      "o2"
+    ],
+    "smoking": [
+      "o1",
+      "o2"
+    ],
+    "smoke": [
+      "o1",
+      "o2"
+    ],
+    "if_you_conclude_that": true,
+    "person_who_aids_abets": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "controlled_substance_specified_in": "example controlled substance specified in"
+  }
+}
