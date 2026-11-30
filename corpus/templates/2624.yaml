@@ -1,0 +1,199 @@
+# CALCRIM No. 2624. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2624"
+title: "Threatening a Witness After Testimony or Information Given (Pen. Code, § 140(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2012, March 2021, March 2024"
+  body_sha256: "a4b2812a2d101bcbfaf561f555a61478631b842adfd6b5011fc9af2eb8e8ee72"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: using_force
+    type: multi
+    options: [ { id: o1, label: "using force" }, { id: o2, label: "threatening to use force" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 140(a)”?"
+  - id: assistance
+    type: multi
+    options: [ { id: o1, label: assistance }, { id: o2, label: information } ]
+    prompt: "Which apply? (one or more)"
+  - id: law_enforcement_officer_public
+    type: choice
+    options: [ { id: o1, label: "law enforcement officer" }, { id: o2, label: "public prosecutor" } ]
+    prompt: "Choose one"
+  - id: criminal_case_juvenile_court
+    type: choice
+    options: [ { id: o1, label: "criminal case" }, { id: o2, label: "juvenile court case" } ]
+    prompt: "Choose one"
+  - id: used_force
+    type: multi
+    options:
+      - { id: o1, label: "used force" }
+      - { id: o2, label: "threatened to use force or violence against ___" }
+      - { id: o3, label: "threatened to take, damage, or destroy the property of ___" }
+    prompt: "Which apply? (one or more)"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant consciously disregarded a substanti…”)?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: force_violence_taking_damage
+    type: choice
+    options:
+      - { id: o1, label: "force or violence" }
+      - { id: o2, label: "taking, damage or destruction of property" }
+    prompt: "Choose one"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: local_police_department
+    type: multi
+    options:
+      - { id: o1, label: "local police department" }
+      - { id: o2, label: "sheriff’s office" }
+      - { id: o3, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: officer_employee_local_police
+    type: boolean
+    prompt: "Include “An officer or employee of (a/an) (local police department[,]/[or] she…”?"
+  - id: a_or_an_or
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an }, { id: o3, label: the } ]
+    prompt: "Choose one"
+  - id: prosecutor_attorney
+    type: choice
+    options: [ { id: o1, label: "prosecutor’s" }, { id: o2, label: "attorney’s" } ]
+    prompt: "Choose one"
+  - id: district_attorney_office
+    type: multi
+    options:
+      - { id: o1, label: "district attorney’s office" }
+      - { id: o2, label: "Attorney General’s office" }
+      - { id: o3, label: "city (prosecutor’s/attorney’s) office" }
+    prompt: "Which apply? (one or more)"
+  - id: lawyer_employed_by_district
+    type: boolean
+    prompt: "Include “A lawyer employed by (a/an/the) (district attorney’s office[,]/[or] A…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the threat was communicated to _…”?"
+  - { id: threat_plural, type: boolean, prompt: "Include the “s” in “threat[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: using_force
+      options: [ [ "using force" ], [ { sep: or }, " threatening to use force" ] ]
+    - " against a witness "
+    - opt: [ "in violation of Penal Code section 140", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - field: "targeted_person.name"
+            hint: "insert name/description of person allegedly targeted"
+          - " gave "
+          - { any: assistance, options: [ [ assistance ], [ { sep: or }, " information" ] ] }
+          - " to a "
+          - choice: law_enforcement_officer_public
+            options: [ [ "law enforcement officer" ], [ "public prosecutor" ] ]
+          - " in a "
+          - choice: criminal_case_juvenile_court
+            options: [ [ "criminal case" ], [ "juvenile court case" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant willfully "
+          - any: used_force
+            options:
+              - [ "used force" ]
+              - - { sep: or }
+                - " threatened to use force or violence against "
+                - field: "targeted_person.name"
+                  hint: "insert name/description of person allegedly targeted"
+              - - { sep: or }
+                - " threatened to take, damage, or destroy the property of "
+                - field: "targeted_person.name"
+                  hint: "insert name/description of person allegedly targeted"
+          - " because "
+          - { pronoun: targeted_person, forms: [ he, she ] }
+          - " had given that "
+          - { any: assistance, options: [ [ assistance ], [ { sep: or }, " information" ] ] }
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give the following language if the violation is based on a threat"
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant consciously disregarded a substantial risk that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " conduct would be understood as "
+          - { opt: [ a ], if: a }
+          - " threat"
+          - { opt: [ s ], if: threat_plural }
+        end: ";"
+        if: element_3
+        span: start
+      - n: "4"
+        text:
+          - "A reasonable person in a similar situation with similar knowledge would interpret the threat, in light of the context and surrounding circumstances, as a serious expression of intent to commit an act of unlawful "
+          - choice: force_violence_taking_damage
+            options: [ [ "force or violence" ], [ "taking, damage or destruction of property" ] ]
+        end: "."
+        and: "AND"
+        if: element_3
+        span: end
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "An officer or employee of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - any: local_police_department
+          options:
+            - [ "local police department", { sep: "," } ]
+            - [ { sep: or }, " sheriff’s office", { sep: "," } ]
+            - - { sep: or }
+              - " "
+              - field: "text.title_agency_peace_officer"
+                hint: "insert title of agency of peace officer enumerated in Pen. Code, § 13519(b)"
+        - " is a "
+        - { em: "law enforcement officer" }
+        - "."
+      if: officer_employee_local_police
+  - - opt:
+        - "A lawyer employed by "
+        - { choice: a_or_an_or, options: [ [ a ], [ an ], [ the ] ] }
+        - " "
+        - any: district_attorney_office
+          options:
+            - [ "district attorney’s office", { sep: "," } ]
+            - [ { sep: or }, " Attorney General’s office", { sep: "," } ]
+            - - { sep: or }
+              - " city "
+              - { choice: prosecutor_attorney, options: [ [ "prosecutor’s" ], [ "attorney’s" ] ] }
+              - " office"
+        - " to prosecute cases is a "
+        - { em: "public prosecutor" }
+        - "."
+      if: lawyer_employed_by_district
+  - - opt:
+        - "The People do not need to prove that the threat was communicated to "
+        - field: "targeted_person.name"
+          hint: "insert name/description of person allegedly targeted"
+        - " or that "
+        - { pronoun: targeted_person, forms: [ he, she ] }
+        - " "
+        - { agree: targeted_person, sg: was, pl: were }
+        - " aware of the threat."
+      if: people_do_not_need
+people:
+  targeted_person: { label: "Person allegedly targeted", uses: [ name ] }

@@ -547,6 +547,7 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [2541](review/2500.md) | Carrying Firearm: Stolen Firearm (Pen. Code, §§ 25400(c)(2), 25850(c)(2)) | machine-checked |
 | [2542](review/2500.md) | Carrying Firearm: Active Participant in Criminal Street Gang (Pen. Code, §§ 25400(c)(3), 25850(c)(3)) | machine-checked |
 | [2543](review/2500.md) | Carrying Firearm: Not in Lawful Possession (Pen. Code, §§ 25400(c)(4), 25850(c)(4)) | machine-checked |
+| [2544](review/2500.md) | Carrying Firearm: Possession of Firearm Prohibited Due to Conviction, Court Order, or Mental Illness (Pen. Code, §§ 25400(c)(4), 25850(c)(4)) | machine-checked |
 | [2545](review/2500.md) | Carrying Loaded Firearm: Not Registered Owner (Pen. Code, § 25850(c)(6)) | machine-checked |
 | [2546](review/2500.md) | Carrying Concealed Firearm: Not Registered Owner and Weapon Loaded (Pen. Code, § 25400(c)(6)) | machine-checked |
 | [2560](review/2500.md) | Possession, etc., of Assault Weapon or .50 BMG Rifle (Pen. Code, §§ 30605, 30600) | machine-checked |
@@ -554,15 +555,18 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [2562](review/2500.md) | Possession, etc., of Assault Weapon or .50 BMG Rifle While Committing Other Offense—Charged Only as Enhancement (Pen. Code, § 30615) | machine-checked |
 | [2570](review/2500.md) | Possession of Destructive Device (Pen. Code, § 18710) | machine-checked |
 | [2571](review/2500.md) | Carrying or Placing Explosive or Destructive Device on Common Carrier (Pen. Code, § 18725) | machine-checked |
+| [2572](review/2500.md) | Possession of Explosive or Destructive Device in Specified Place (Pen. Code, § 18715) | machine-checked |
 | [2573](review/2500.md) | Possession, Explosion, etc., of Explosive or Destructive Device With Intent to Injure or Damage (Pen. Code, § 18740) | machine-checked |
 | [2574](review/2500.md) | Sale or Transportation of Destructive Device (Pen. Code, § 18730) | machine-checked |
 | [2575](review/2500.md) | Offer to Sell Destructive Device (Pen. Code, § 18730) | machine-checked |
 | [2576](review/2500.md) | Explosion of Explosive or Destructive Device With Intent to Murder (Pen. Code, § 18745) | machine-checked |
 | [2577](review/2500.md) | Explosion of Explosive or Destructive Device Causing Bodily Injury (Pen. Code, § 18750) | machine-checked |
+| [2578](review/2500.md) | Explosion of Explosive or Destructive Device Causing Death, Mayhem, or Great Bodily Injury (Pen. Code, § 18755) | machine-checked |
 | [2579](review/2500.md) | Possession of Materials to Make Destructive Device or Explosive (Pen. Code, § 18720) | machine-checked |
 | [2590](review/2500.md) | Armed Criminal Action (Pen. Code, § 25800) | machine-checked |
 | [2591](review/2500.md) | Possession of Ammunition by Person Prohibited From Possessing Firearm Due to Conviction or Mental Illness (Pen. Code, § 30305(a)) | machine-checked |
 | [2592](review/2500.md) | Possession of Ammunition by Person Prohibited From Possessing Firearm Due to Court Order (Pen. Code, § 30305(a)) | machine-checked |
+| [2593](review/2500.md) | Purchase, Possession, or Use of Tear Gas or Tear Gas Weapon (Pen. Code, § 22810(a), (e)(1), (g)) | machine-checked |
 | [2600](review/2600.md) | Giving or Offering a Bribe to an Executive Officer (Pen. Code, § 67) | machine-checked |
 | [2601](review/2600.md) | Giving or Offering a Bribe to a Ministerial Officer (Pen. Code, § 67.5) | machine-checked |
 | [2602](review/2600.md) | Giving or Offering a Bribe to a Ministerial Officer: Value of Thing Offered (Pen. Code, § 67.5(b)) | machine-checked |
@@ -573,6 +577,8 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [2620](review/2600.md) | Using Force or Threatening a Witness Before Testimony or Information Given (Pen. Code, § 137(b)) | machine-checked |
 | [2621](review/2600.md) | Influencing a Witness by Fraud (Pen. Code, § 137(b)) | machine-checked |
 | [2622](review/2600.md) | Intimidating a Witness (Pen. Code, § 136.1(a) & (b)) | machine-checked |
+| [2623](review/2600.md) | Intimidating a Witness: Sentencing Factors (Pen. Code, § 136.1(c)) | machine-checked |
+| [2624](review/2600.md) | Threatening a Witness After Testimony or Information Given (Pen. Code, § 140(a)) | machine-checked |
 | [2630](review/2600.md) | Evidence Tampering by Peace Officer or Other Person (Pen. Code, § 141) | machine-checked |
 | [2640](review/2600.md) | Perjury (Pen. Code, § 118) | machine-checked |
 | [2641](review/2600.md) | Perjury by False Affidavit (Pen. Code, § 118a) | machine-checked |

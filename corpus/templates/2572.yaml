@@ -1,0 +1,279 @@
+# CALCRIM No. 2572. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2572"
+title: "Possession of Explosive or Destructive Device in Specified Place (Pen. Code, § 18715)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, September 2019"
+  body_sha256: "56da0650a02ed7ab10e8ced06074c75627a9e722f6b50e37b3c26f0d68532650"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Alternative 2B's list “(theater[,]/hall[,]/… /[or] private habitation]” has no closing parenthesis; read as closing before the bracket."
+    evidence: "calcrim-2026, PDF p. 1809, line 18 (“[or] other public building/ [or] private habitation](;[ or]/.)”)"
+    status: confirmed
+  - id: e2
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a other public building”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 1809, line 17 (“[in or near a (theater[,]/ hall[,]/ …”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: explosive
+    type: multi
+    options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in
+    type: multi
+    options: [ { id: o1, label: in }, { id: o2, label: on }, { id: o3, label: near } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 18715”?"
+  - id: substance
+    type: multi
+    options: [ { id: o1, label: substance }, { id: o2, label: device } ]
+    prompt: "Which apply? (one or more)"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - { id: is_explosive, type: boolean, prompt: "Include “___ is an explosive.”?" }
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: explosive_2
+    type: multi
+    options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_explosive_destructive
+    type: boolean
+    prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
+  - id: explosive_3
+    type: multi
+    options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the (explosive/[or] destructive…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: explosive_s
+    type: multi
+    options: [ { id: o1, label: "explosive[s]" }, { id: o2, label: "destructive device[s]" } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following (explosi…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+  - { id: explosive_plural, type: boolean, prompt: "Include the “s” in “explosive[s]”?" }
+  - { id: device_plural, type: boolean, prompt: "Include the “s” in “device[s]”?" }
+  - id: place
+    type: multi
+    options:
+      - { id: o1, label: "2A—on a public street or highway" }
+      - { id: o2, label: "2B—in or near a public building or private habitation" }
+      - { id: o3, label: "2C—in, on, or near a passenger vehicle" }
+      - { id: o4, label: "2D—in, on, or near another public place" }
+    prompt: "Where was the defendant? (one or more)"
+  - id: theater
+    type: multi
+    options:
+      - { id: o1, label: theater }
+      - { id: o2, label: hall }
+      - { id: o3, label: school }
+      - { id: o4, label: college }
+      - { id: o5, label: church }
+      - { id: o6, label: hotel }
+      - { id: o7, label: "other public building" }
+      - { id: o8, label: "private habitation" }
+    prompt: "Which apply? (one or more)"
+  - id: plane
+    type: multi
+    options:
+      - { id: o1, label: plane }
+      - { id: o2, label: "passenger train" }
+      - { id: o3, label: car }
+      - { id: o4, label: "cable road or cable car" }
+      - { id: o5, label: "boat carrying paying passengers" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with recklessly or maliciously possessing "
+    - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+    - " "
+    - { any: in, options: [ [ in, { sep: "," } ], [ on, { sep: "," } ], [ { sep: or }, " near" ] ] }
+    - " "
+    - field: "text.type_place_alleged_from"
+      hint: "insert type of place alleged from Pen. Code, § 18715"
+    - " "
+    - { opt: [ "in violation of Penal Code section 18715" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant recklessly or maliciously possessed "
+          - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "At the time the defendant possessed the "
+          - { any: substance, options: [ [ substance ], [ { sep: or }, " device" ] ] }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+        end: ""
+        and: "AND"
+  - alts: place
+    keepCase: true
+    options:
+      - note: "2A."
+        text: [ "on a public street or highway" ]
+        end: "(; [or]/.)"
+        endOutside: true
+      - note: "2B."
+        text:
+          - "in or near a "
+          - any: theater
+            unclosed: e1
+            options:
+              - [ theater, { sep: "," } ]
+              - [ hall, { sep: "," } ]
+              - [ school, { sep: "," } ]
+              - [ college, { sep: "," } ]
+              - [ church, { sep: "," } ]
+              - [ hotel, { sep: "," } ]
+              - [ { sep: or }, " other public building" ]
+              - [ { sep: or }, " private habitation" ]
+          - { erratum: e2 }
+        end: "(; [or]/.)"
+        endOutside: true
+      - note: "2C."
+        text:
+          - "in, on, or near a "
+          - any: plane
+            options:
+              - [ plane, { sep: "," } ]
+              - [ "passenger train", { sep: "," } ]
+              - [ car, { sep: "," } ]
+              - [ "cable road or cable car", { sep: "," } ]
+              - [ "boat carrying paying passengers" ]
+        end: "(; or/.)"
+        endOutside: true
+      - note: "2D."
+        text: [ "in, on, or near another public place ordinarily passed by human beings" ]
+        end: "."
+        endOutside: true
+  - - "A person acts "
+    - { em: recklessly }
+    - " when "
+    - "("
+    - "1"
+    - ")"
+    - " he or she is aware that his or her actions present a substantial and unjustifiable risk, "
+    - "("
+    - "2"
+    - ")"
+    - " he or she ignores that risk, and "
+    - "("
+    - "3"
+    - ")"
+    - " the person’s behavior is grossly different from what a reasonable person would have done in the same situation."
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 12000"
+        - " is an "
+        - { em: explosive }
+        - "."
+      if: is_explosive
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_from_pen_code"
+          hint: "insert definition from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a "
+        - { em: "destructive device" }
+        - "."
+      if: is_destructive_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: explosive_2
+          options: [ [ { em: explosive } ], [ { sep: and }, " ", { em: "destructive device" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction."
+      if: term_s_explosive_destructive
+  - - opt:
+        - "The People do not need to prove that the "
+        - { any: explosive_3, options: [ [ explosive ], [ { sep: or }, " destructive device" ] ] }
+        - " was set to explode."
+      if: people_do_not_need
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant possessed the following "
+        - any: explosive_s
+          options:
+            - [ explosive, { opt: [ s ], if: explosive_plural } ]
+            - [ { sep: or }, " destructive device", { opt: [ s ], if: device_plural } ]
+        - ": "
+        - field: "text.description_each_explosive_destructive"
+          hint: "insert description of each explosive or destructive device when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant possessed at least one of the alleged items and you all agree on which alleged item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant

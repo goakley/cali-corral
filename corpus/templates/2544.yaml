@@ -1,0 +1,192 @@
+# CALCRIM No. 2544. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2544"
+title: "Carrying Firearm: Possession of Firearm Prohibited Due to Conviction, Court Order, or Mental Illness (Pen. Code, §§ 25400(c)(4), 25850(c)(4))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, February 2012"
+  body_sha256: "633cbd14ce5949a3bf2dd2c130ea401ddf1211174065ba01d8949bb6a30d76b5"
+review: "machine-checked"
+questions:
+  - id: on_his_her_person
+    type: choice
+    options: [ { id: o1, label: "on (his/her) person" }, { id: o2, label: "within a vehicle" } ]
+    prompt: "Choose one"
+  - id: carrying_concealed_firearm
+    type: multi
+    options:
+      - { id: o1, label: "carrying a concealed firearm (on (his/her) person/within a vehicle)" }
+      - { id: o2, label: "causing a firearm to be carried concealed within a vehicle" }
+      - { id: o3, label: "carrying a loaded firearm" }
+    prompt: "Which apply? (one or more)"
+  - { id: under_count_s, type: boolean, prompt: "Include “under Count[s] ___”?" }
+  - id: prohibition
+    type: choice
+    options:
+      - { id: o1, label: "1A—mental illness or SVP status" }
+      - { id: o2, label: "1B (and 2B)—court order" }
+      - { id: o3, label: "1C (and 2C)—conviction" }
+    prompt: "Why was the defendant prohibited from possessing a firearm?"
+  - id: own_purchase_receive_possess
+    type: choice
+    options:
+      - { id: o1, label: own }
+      - { id: o2, label: purchase }
+      - { id: o3, label: receive }
+      - { id: o4, label: possess }
+    prompt: "Choose one"
+  - id: element_2b
+    type: boolean
+    prompt: "Give element 2B (“The defendant knew about the court’s order”)? (restraining orders; not probation orders)"
+  - id: felony_two_offenses_brandishing
+    type: choice
+    options:
+      - { id: o1, label: "a felony" }
+      - { id: o2, label: "two offenses of brandishing a firearm" }
+      - { id: o3, label: "the crime of ___" }
+    prompt: "Choose one"
+  - id: element_2c
+    type: boolean
+    prompt: "Give element 2C (prior conviction within 10 years / defendant under 30)? (misdemeanor convictions or juvenile findings)"
+  - id: carried_firearm_caused_firearm
+    type: choice
+    options:
+      - { id: o1, label: "carried the firearm" }
+      - { id: o2, label: "caused the firearm to be carried concealed in a vehicle" }
+    prompt: "Choose one"
+  - id: previous_conviction_was_within
+    type: choice
+    options:
+      - id: o1
+        label: "The previous conviction was within 10 years of the date the defendant (carried…"
+      - id: o2
+        label: "The defendant was less than 30 years old at the time (he/she) (carried the fire…"
+    prompt: "Choose one"
+  - id: juvenile_court_finding_is
+    type: boolean
+    prompt: "Include “A juvenile court finding is the same as a conviction.”?"
+  - id: conviction_is_same_as
+    type: boolean
+    prompt: "Include “A conviction of ___ is the same as a conviction for a felony.”?"
+  - id: own
+    type: multi
+    options:
+      - { id: o1, label: own }
+      - { id: o2, label: purchase }
+      - { id: o3, label: receive }
+      - { id: o4, label: possess }
+    prompt: "Which apply? (one or more)"
+  - id: defendant_was_previously_convicted
+    type: choice
+    options:
+      - { id: o1, label: "the defendant was previously convicted of a crime" }
+      - id: o2
+        label: "a court ordered the defendant not to (own[,]/purchase[,]/receive[,]/[or] posses…"
+    prompt: "Choose one"
+  - id: for_limited_purpose
+    type: boolean
+    prompt: "Include “or for the limited purpose of ___”?"
+  - id: you_may_consider_evidence
+    type: boolean
+    prompt: "Include “You may consider evidence, if any, that (the defendant was previously…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of unlawfully "
+    - any: carrying_concealed_firearm
+      options:
+        - - "carrying a concealed firearm "
+          - choice: on_his_her_person
+            options: [ [ "on ", { pronoun: defendant, forms: [ his, her ] }, " person" ], [ "within a vehicle" ] ]
+          - { sep: "," }
+        - [ "causing a firearm to be carried concealed within a vehicle", { sep: "," } ]
+        - [ { sep: or }, " carrying a loaded firearm" ]
+    - " "
+    - opt: [ "under Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: under_count_s
+    - ", you must then decide whether the People have proved the additional allegation that the defendant was prohibited by law from possessing a firearm."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - { note: "Alternative 1A—prohibited due to mental illness or SVP status" }
+  - - opt:
+        - "The defendant "
+        - field: "text.description_from_welf_inst"
+          hint: "insert description from Welf. & Inst. Code, § 8100 or 8103"
+        - "."
+      if: "prohibition=o1"
+  - note: "Alternatives 1B & 2B—prohibited by court order. Give both elements 1B and 2B in cases involving restraining orders. For probation orders, give only 1B."
+  - elements:
+      - n: "1"
+        text:
+          - "A court had ordered that the defendant not "
+          - choice: own_purchase_receive_possess
+            options: [ [ own ], [ purchase ], [ receive ], [ possess ] ]
+          - " a firearm"
+        end: "(;/.)"
+        if: "prohibition=o2"
+      - n: "2"
+        text: [ "The defendant knew about the court’s order" ]
+        end: "."
+        and: "AND"
+        if: "prohibition=o2 & element_2b"
+      - note: "Alternatives 1C & 2C—prohibited due to conviction. Give both elements 1C and 2C in cases involving misdemeanor convictions or juvenile findings. For all other cases involving prior convictions, give 1C only."
+        governs: [ prohibition, element_2c ]
+      - n: "1"
+        text:
+          - "The defendant had previously been convicted of "
+          - choice: felony_two_offenses_brandishing
+            options:
+              - [ "a felony" ]
+              - [ "two offenses of brandishing a firearm" ]
+              - - "the crime of "
+                - field: "text.misdemeanor_offense_from_pen"
+                  hint: "insert misdemeanor offense from Pen. Code, § 29805 or 23515, or a juvenile finding from Pen. Code, § 29820(a)(2)"
+        end: "(;/.)"
+        if: "prohibition=o3"
+      - n: "2"
+        text:
+          - choice: previous_conviction_was_within
+            options:
+              - - "The previous conviction was within 10 years of the date the defendant "
+                - choice: carried_firearm_caused_firearm
+                  options: [ [ "carried the firearm" ], [ "caused the firearm to be carried concealed in a vehicle" ] ]
+                - "."
+              - - "The defendant was less than 30 years old at the time "
+                - { pronoun: defendant, forms: [ he, she ] }
+                - " "
+                - choice: carried_firearm_caused_firearm
+                  options: [ [ "carried the firearm" ], [ "caused the firearm to be carried concealed in a vehicle" ] ]
+                - "."
+        end: ""
+        and: "AND"
+        if: "prohibition=o3 & element_2c"
+  - - opt: [ "A juvenile court finding is the same as a conviction." ]
+      if: juvenile_court_finding_is
+  - - opt:
+        - "A conviction of "
+        - field: "text.name_offense_from_other"
+          hint: "insert name of offense from other state or federal offense"
+        - " is the same as a conviction for a felony."
+      if: conviction_is_same_as
+  - - opt:
+        - "You may consider evidence, if any, that "
+        - choice: defendant_was_previously_convicted
+          options:
+            - [ "the defendant was previously convicted of a crime" ]
+            - - "a court ordered the defendant not to "
+              - any: own
+                options:
+                  - [ own, { sep: "," } ]
+                  - [ purchase, { sep: "," } ]
+                  - [ receive, { sep: "," } ]
+                  - [ { sep: or }, " possess" ]
+              - " a firearm"
+        - " only in deciding whether the People have proved this allegation "
+        - opt:
+            - "or for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., assessing defendant’s credibility"
+          if: for_limited_purpose
+        - ". Do not consider such evidence for any other purpose."
+      if: you_may_consider_evidence
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find this allegation has not been proved."

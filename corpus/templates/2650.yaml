@@ -147,11 +147,11 @@ body:
       - n: "5"
         text:
           - "The person threatened reasonably feared for "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: victim, forms: [ his, her ] }
           - " safety "
           - opt:
               - "or for the safety of "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: victim, forms: [ his, her ] }
               - " immediate family"
             if: for_safety_his_her
         end: "(;/.)"
@@ -165,7 +165,7 @@ body:
             hint: "insert title of person specified in Pen. Code, § 76(d) or (e)"
             possessive: "’s"
           - " performance of "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: victim, forms: [ his, her ] }
           - " "
           - { em: "job duties" }
         end: "."

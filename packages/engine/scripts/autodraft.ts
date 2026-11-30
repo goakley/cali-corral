@@ -356,7 +356,7 @@ class Drafter {
 // Block parsing
 
 const EL_RE =
-  /^(\d+[A-Z]?(?:i{1,3}v?)?|_{3,}|\(\d+(?:\/\d+)+\)[A-Z]?|\[\d+\/\d+\]|\([A-H](?:\/[A-H])+\)|[a-h]|[A-H]\d?|[A-H]\(\d\))\. (.*)$|^(\(\d+\)|\([a-h]\)|•) (.*)$/s;
+  /^(\d+[A-Z]?(?:i{1,3}v?)?|_{3,}|\(\d+(?:\/\d+)+\)[A-Z]?|\(\d+[A-Z]\/\d+\)|\[\d+\/\d+\]|\([A-H](?:\/[A-H])+\)|[a-h]|[A-H]\d?|[A-H]\(\d\))\. (.*)$|^(\(\d+\)|\([a-h]\)|•) (.*)$/s;
 
 /** Numbering style of a printed element label. */
 function labelStyle(n: string): "number" | "alpha" | "upper" | "prefixed" | "paren" | "bullet" {
@@ -777,7 +777,7 @@ function draft(rec: ExtractedRecord): Template {
       // (2140's "4. … duties:" / "(a) …" / bullets); elsewhere it is a paragraph.
       const isEl =
         (EL_RE.test(s) && (list !== null || !/^(?:•|\([a-h]\)) /.test(s))) ||
-        /^\[(\d+[A-Z]?|\(\d+\/\d+\)|_{3,})\. /.test(s);
+        /^\[(\d+[A-Z]?|\(\d+\/\d+\)|\(\d+[A-Z]\/\d+\)|_{3,})\. /.test(s);
       // labeled alternatives: <Alternative 1A—…> [1A. …] [OR] <Alternative 1B—…> [1B. …]
       if (ALT_NOTE.test(s)) {
         const g = parseGroup(p);
@@ -918,13 +918,29 @@ function draft(rec: ExtractedRecord): Template {
             const lines = run.slice();
             lines[0] = lines[0]!.slice(1);
             lines[lines.length - 1] = lines[lines.length - 1]!.slice(0, -1);
-            if (lines.every((l) => EL_RE.test(l))) {
+            // A conjunction line may sit between two of them (2624: "[3. …;" /
+            // "AND" / "4. ….]"); it is printed before the element after it.
+            const ok = lines.every(
+              (l, k) =>
+                EL_RE.test(l) ||
+                (CONJ.has(l) && k > 0 && k < lines.length - 1 && !CONJ.has(lines[k - 1]!)),
+            );
+            if (ok && EL_RE.test(lines[0]!) && EL_RE.test(lines[lines.length - 1]!)) {
               const q = d.q("boolean");
-              lines.forEach((l, k) => {
-                const e = parseElement(l, q);
-                e.span = k === 0 ? "start" : k === lines.length - 1 ? "end" : "middle";
+              const els = lines.filter((l) => !CONJ.has(l));
+              let pending: string | undefined;
+              let k = 0;
+              for (const l of lines) {
+                if (CONJ.has(l)) {
+                  pending = l;
+                  continue;
+                }
+                const e = parseElement(l, q, pending);
+                pending = undefined;
+                e.span = k === 0 ? "start" : k === els.length - 1 ? "end" : "middle";
                 list!.push(e);
-              });
+                k++;
+              }
               p = close + 1;
               continue;
             }

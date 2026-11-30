@@ -1,0 +1,73 @@
+{
+  "answers": {
+    "in_count": true,
+    "purchasing": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "tear_gas": [
+      "o1",
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "purchased": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "item_containing_tear": [
+      "o1",
+      "o2"
+    ],
+    "item_weapon": "o2",
+    "contained_tear_gas_was": "o2",
+    "element_3_ground": "o2",
+    "was_not_acting_in": "o2",
+    "projectile_tear_gas_by": "o2",
+    "could_expel_projectile": [
+      "o1",
+      "o2"
+    ],
+    "tear_gas_weapon_is": true,
+    "also": true,
+    "tear_gas_weapon_also": true,
+    "tear_gas_weapon_does": true,
+    "pepper_spray_is_type": true,
+    "two_more_people_may": true,
+    "control_over_it": [
+      "o1",
+      "o2"
+    ],
+    "person_does_not_have": true,
+    "tear_gas_tear_gas": "o2",
+    "people_allege_that_defendant": true,
+    "tear_gas_2": [
+      "o1",
+      "o2"
+    ],
+    "defendant_used_tear_gas": true,
+    "person_employed_as_police": true,
+    "person_employed_by_is": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "applicable_offense": "example applicable offense",
+    "description_each_tear_gas": "example description each tear gas",
+    "description_facts_necessary_make": "example description facts necessary make"
+  }
+}

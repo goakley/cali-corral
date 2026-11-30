@@ -1,0 +1,46 @@
+{
+  "answers": {
+    "on_his_her_person": "o2",
+    "carrying_concealed_firearm": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "under_count_s": true,
+    "prohibition": "o3",
+    "own_purchase_receive_possess": "o4",
+    "element_2b": true,
+    "felony_two_offenses_brandishing": "o3",
+    "element_2c": true,
+    "carried_firearm_caused_firearm": "o2",
+    "previous_conviction_was_within": "o2",
+    "juvenile_court_finding_is": true,
+    "conviction_is_same_as": true,
+    "own": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "defendant_was_previously_convicted": "o2",
+    "for_limited_purpose": true,
+    "you_may_consider_evidence": true,
+    "count_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_from_welf_inst": "example description from welf inst",
+    "f1": "example f1",
+    "misdemeanor_offense_from_pen": "example misdemeanor offense from pen",
+    "name_offense_from_other": "example name offense from other",
+    "other_permitted_purpose_e": "example other permitted purpose e"
+  }
+}

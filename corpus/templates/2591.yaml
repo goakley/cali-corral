@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised February 2012"
   body_sha256: "70e42f983aa828d6b3cca4ece8203551d5f641597b19e5ee5ab184b9b6ead1b4"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article “a” is printed before a choice whose first two options carry their own (“convicted of a (a felony/a misdemeanor/…)”), so those choices read “a a felony” and “a a misdemeanor”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 1840, line 3 (“defendant was previously convicted of a (a felony/a misdemeanor/two”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -185,6 +191,7 @@ body:
             - - "the crime of "
               - field: "text.misdemeanor_offense_from_pen"
                 hint: "insert misdemeanor offense from Pen. Code, § 29805 or 23515, or a juvenile finding from Pen. Code, § 29820"
+        - { erratum: e1 }
         - ". This stipulation means that you must accept this fact as proved."
       if: defendant_people_have_stipulated
   - { note: "Alternative A—limiting instruction when stipulation as to conviction" }

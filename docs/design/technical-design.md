@@ -243,6 +243,8 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - Unbracketed alternatives of one element printed back to back ("5A. …;" / "5B. …;", chosen by the note before them, 2302 and seven others) form a `bare` pick-one group. A label such as "(4/5)A" or "(4/5/6)" (2300) or a blank "[______. …]" (2352, 2364, 2370, "sequentially number them") is computed like any number. In a bare group an element may print its number outside its bracket (`label: outside`, "5A. […]", 2432).
 - An optional block with `joined: true` opens mid-paragraph: its first paragraph continues the line before it, in source and in jury text (2330: "…substance. [Thus, the defendant is guilty … that:").
 - `strayClose: <erratum>` on a `with-and` element prints "2. ][text]" for "2.] [text]" (2441).
+- Alternative paragraphs may print their end after the bracket (`endOutside`, "[…](; [or]/.)") with the conjunction built into the end: "(; [or]/.)" gives ";" before another chosen paragraph, "; or" before the last and "." on the last; "(; or/.)" gives "; or" before another (2572, 2578). Such a block may have no conjunction line (`or` omitted) and, with `keepCase`, start lowercase when it finishes the sentence before it (2572: "2. … (he/she) was" / "on a public street or highway; or" …).
+- A label printed "(2A/1)" (2623) reads "2A" when an unlettered element comes before it, and otherwise takes the computed number. A bracket may span elements with a conjunction line between them (2624: "[3. …;" / "AND" / "4. ….]").
 - The built-in flag `@repeat` is always false in v1; it guards "<Repeat for each …>" placeholder lines (1850, 1851).
 
 ### 4.7 Errata and links to other instructions

@@ -127,9 +127,11 @@ function element(e: Element): string[] {
 
 function altParagraphs(b: AltParagraphsBlock, label?: string): string[] {
   return b.options.flatMap((o, k) => [
-    ...(k > 0 ? [b.or] : []),
+    ...(k > 0 && b.or !== undefined ? [b.or] : []),
     ...(o.note !== undefined ? [`<${o.note}>`] : []),
-    `${b.bulleted ? "• " : ""}${k === 0 && label !== undefined ? `${label}. ` : ""}[${inlines(o.text)}${o.end}]`,
+    `${b.bulleted ? "• " : ""}${k === 0 && label !== undefined ? `${label}. ` : ""}${
+      o.endOutside ? `[${inlines(o.text)}]${o.end}` : `[${inlines(o.text)}${o.end}]`
+    }`,
   ]);
 }
 

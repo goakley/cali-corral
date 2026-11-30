@@ -1,0 +1,44 @@
+{
+  "answers": {
+    "acted_maliciously": true,
+    "and": false,
+    "acted_in_furtherance": [
+      "o1",
+      "o3"
+    ],
+    "acted_in_furtherance_conspiracy": false,
+    "element_1": true,
+    "element_2a": false,
+    "element_2b": true,
+    "witness": [
+      "o2"
+    ],
+    "element_2c": true,
+    "money": [
+      "o2"
+    ],
+    "in_order_obtain": [
+      "o1"
+    ],
+    "instruction_s_explain_s": false,
+    "person_acts_maliciously_when": true,
+    "this_each": "o2",
+    "for_any_allegation": true,
+    "this": "o2",
+    "allegation_plural": true,
+    "instruction_plural": false,
+    "explain_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "instruction_number_s": "example instruction number s"
+  }
+}

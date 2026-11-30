@@ -480,7 +480,13 @@ function renderElements(
         pa !== undefined && p.e.if === undefined && !pa.startsWith("[") && p.e.label !== "with-and";
       if (!plain && i > 0 && pa !== undefined && (literal || (atEnd && count >= 2)))
         out.push({ kind: "conj", depth, runs: [{ text: unbracket(pa) }] });
-      push(p.e, ++n, last);
+      // "(2A/1)" (2623): "2A" after an unlettered element such as 1, else the
+      // computed number.
+      const pick = /^\((\d+[A-Z])\/\d+\)$/.exec(p.e.n);
+      const plainBefore = positions
+        .slice(0, idx)
+        .some((q) => q.kind === "element" && !/^\(\d+[A-Z]\/\d+\)$/.test(q.e.n));
+      push(p.e, ++n, last, pick && plainBefore ? pick[1] : undefined);
       return;
     }
     const g = p.g;
@@ -582,9 +588,23 @@ function altParagraphRuns(
   sel.forEach((i, k) => {
     const o = b.options[i]!;
     const depth = first?.depth ?? 0;
-    if (k > 0) out.push({ kind: "conj", depth, runs: [{ text: unbracket(b.or) }] });
+    if (k > 0 && b.or !== undefined)
+      out.push({ kind: "conj", depth, runs: [{ text: unbracket(b.or) }] });
     const runs = inlines(o.text, ctx, { question: b.alts }, undefined);
-    const end = computeEnd(o.end, last && k === sel.length - 1);
+    const final = k === sel.length - 1;
+    // Ends with the conjunction built in (2572, 2578).
+    const end =
+      o.end === "(; [or]/.)"
+        ? final
+          ? "."
+          : k === sel.length - 2
+            ? "; or"
+            : ";"
+        : o.end === "(; or/.)"
+          ? final
+            ? "."
+            : "; or"
+          : computeEnd(o.end, last && final);
     if (end) runs.push({ text: end });
     if (b.bulleted) {
       out.push({ kind: "bullet", depth: 1, runs });
@@ -594,7 +614,7 @@ function altParagraphRuns(
       const blk: RenderedBlock = { kind: "element", depth, number: first.number, runs };
       if (first.label !== undefined) blk.label = first.label;
       out.push(blk);
-    } else out.push({ kind: "p", depth, runs });
+    } else out.push({ kind: "p", depth, runs, ...(b.keepCase ? { keepCase: true as const } : {}) });
   });
   return out;
 }

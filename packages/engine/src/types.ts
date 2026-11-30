@@ -198,7 +198,13 @@ export type Block =
  */
 export interface AltParagraphsBlock {
   alts: string;
-  or: string;
+  /** The conjunction line between alternatives; absent when the ends carry it ("(; [or]/.)", 2578). */
+  or?: string;
+  /**
+   * The alternatives finish the sentence before them and start lowercase
+   * (2572: "2. … (he/she) was" / "[on a public street or highway](; [or]/.)").
+   */
+  keepCase?: true;
   options: AltParagraph[];
   /** Each alternative is a bullet printed before its bracket: "• […]" (1403). */
   bulleted?: true;
@@ -207,8 +213,14 @@ export interface AltParagraphsBlock {
 export interface AltParagraph {
   note?: string;
   text: Inline[] | string;
-  /** Printed end inside the bracket: "(;/.)", ".", ";" or "". */
+  /**
+   * Printed end: "(;/.)", ".", ";", "" or, with the conjunction built in,
+   * "(; [or]/.)" (";" before another, "; or" before the last, "." last) and
+   * "(; or/.)" ("; or" before another, "." last).
+   */
   end: string;
+  /** The end is printed after the bracket: "[…](; [or]/.)" (2572, 2578). */
+  endOutside?: true;
 }
 
 export interface ParagraphBlock {

@@ -9,11 +9,17 @@ source:
   revision_line: "New January 2006; Revised September 2020, March 2023, February 2025, February 2026"
   body_sha256: "0703b9ff60d03b1b97b95651834cf436ee1bfdc9823c53f8526f223d8eadf241"
 review: "machine-checked"
+people: { dissuaded_person: { label: "Person the defendant sought to dissuade", uses: [ name ] } }
 errata:
   - id: e1
     kind: structure
     note: "The last bullet of the witness definition prints an extra “[” before “Who has been served…” (“[OR / • [Who … court.]]”), leaving the definition's opening bracket unclosed. 2610–2612 print “• Who has been served…]]”; read the same way, with the extra bracket not shown."
     evidence: "calcrim-2026, PDF p. 1877, line 21 (“• [Who has been served with a subpoena issued under the authority”)"
+    status: confirmed
+  - id: e2
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a indictment”, “a information”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 1876, line 23 (“that a (complaint/indictment/information/probation”)"
     status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -150,7 +156,7 @@ body:
                       - [ "tried to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
                       - [ { any: prevented, options: [ [ prevented ], [ { sep: or }, " discouraged" ] ] } ]
                   - " "
-                  - field: "text.name_description_person_defendant"
+                  - field: "dissuaded_person.name"
                     hint: "insert name/description of person defendant allegedly sought to influence"
                   - " from "
                   - { any: attending, options: [ [ attending ], [ { sep: or }, " giving testimony at" ] ] }
@@ -168,13 +174,13 @@ body:
                       - [ "tried to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
                       - [ { any: prevented, options: [ [ prevented ], [ { sep: or }, " discouraged" ] ] } ]
                   - " "
-                  - field: "text.name_description_person_defendant"
+                  - field: "dissuaded_person.name"
                     hint: "insert name/description of person defendant allegedly sought to influence"
                   - " from making a report that "
                   - choice: he_she_someone_else
-                    options: [ [ { pronoun: defendant, forms: [ he, she ], bare: true } ], [ "someone else" ] ]
+                    options: [ [ { pronoun: dissuaded_person, forms: [ he, she ], bare: true } ], [ "someone else" ] ]
                   - " "
-                  - { agree: defendant, sg: was, pl: were, onlyIf: "he_she_someone_else=o1" }
+                  - { agree: dissuaded_person, sg: was, pl: were, onlyIf: "he_she_someone_else=o1" }
                   - " a victim of a crime to "
                   - field: "text.type_official_specified_in"
                     hint: "insert type of official specified in Pen. Code, § 136.1(b)(1)"
@@ -198,7 +204,7 @@ body:
                       - [ "tried to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
                       - [ { any: prevented, options: [ [ prevented ], [ { sep: or }, " discouraged" ] ] } ]
                   - " "
-                  - field: "text.name_description_person_defendant"
+                  - field: "dissuaded_person.name"
                     hint: "insert name/description of person defendant allegedly sought to influence"
                   - " from cooperating or providing information so that a "
                   - choice: complaint_indictment_information_probation
@@ -208,6 +214,7 @@ body:
                       - [ information ]
                       - [ "probation violation" ]
                       - [ "parole violation" ]
+                  - { erratum: e2 }
                   - " could be sought and prosecuted, and from helping to prosecute that action"
                 end: ";"
           - note: "Alternative 1D—causing arrest"
@@ -220,7 +227,7 @@ body:
                       - [ "tried to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
                       - [ { any: prevented, options: [ [ prevented ], [ { sep: or }, " discouraged" ] ] } ]
                   - " "
-                  - field: "text.name_description_person_defendant"
+                  - field: "dissuaded_person.name"
                     hint: "insert name/description of person defendant allegedly sought to influence"
                   - " from "
                   - any: arresting
@@ -235,7 +242,7 @@ body:
                 end: ";"
       - n: "2"
         text:
-          - field: "text.name_description_person_defendant"
+          - field: "dissuaded_person.name"
             hint: "insert name/description of person defendant allegedly sought to influence"
           - " was a "
           - { any: witness, options: [ [ witness ], [ { sep: or }, " crime victim" ] ] }
@@ -252,7 +259,7 @@ body:
               - [ "trying to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
               - [ { any: preventing, options: [ [ preventing ], [ { sep: or }, " discouraging" ] ] } ]
           - " "
-          - field: "text.name_description_person_defendant"
+          - field: "dissuaded_person.name"
             hint: "insert name/description of person defendant allegedly sought to influence"
           - " from "
           - field: "text.appropriate_description_from_element"
@@ -274,7 +281,11 @@ body:
         - ":"
       - elements:
           - note: "Give the appropriate bracketed paragraph[s]."
-            governs: [ knows_about_existence, declaration_under_oath, reported_crime_peace, served_with_subpoena ]
+            governs:
+              - knows_about_existence
+              - declaration_under_oath
+              - reported_crime_peace
+              - served_with_subpoena
           - n: "•"
             text: [ "Who knows about the existence or nonexistence of facts relating to a crime" ]
             end: "(;/.)"

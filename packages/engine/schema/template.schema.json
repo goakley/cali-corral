@@ -697,7 +697,7 @@
     "altParagraphs": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["alts", "or", "options"],
+      "required": ["alts", "options"],
       "properties": {
         "alts": {
           "$ref": "#/$defs/id"
@@ -720,12 +720,18 @@
                 "$ref": "#/$defs/content"
               },
               "end": {
-                "enum": [";", ".", "(;/.)", ""]
+                "enum": [";", ".", "(;/.)", "(; [or]/.)", "(; or/.)", ""]
+              },
+              "endOutside": {
+                "const": true
               }
             }
           }
         },
         "bulleted": {
+          "const": true
+        },
+        "keepCase": {
           "const": true
         }
       }

@@ -391,6 +391,57 @@ describe("conditions", () => {
     expect(renderSource(t)).toEqual(["1. [One(;/.)]", "[OR", "2. ][Two.]"]);
     expect(jury(t, { answers: { one: true, two: true } })).toBe("1. One;\n\nOR\n\n2. Two.");
   });
+  it("computes ends with a built-in conjunction printed after the bracket (2572, 2578)", () => {
+    const t = tpl(
+      [
+        "He was",
+        {
+          alts: "place",
+          keepCase: true,
+          options: [
+            { text: "on a street", end: "(; [or]/.)", endOutside: true },
+            { text: "in a hall", end: "(; [or]/.)", endOutside: true },
+            { text: "on a train", end: "(; or/.)", endOutside: true },
+            { text: "near a public place", end: ".", endOutside: true },
+          ],
+        },
+      ],
+      [multiQ("place", "a", "b", "c", "d")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "He was",
+      "[on a street](; [or]/.)",
+      "[in a hall](; [or]/.)",
+      "[on a train](; or/.)",
+      "[near a public place].",
+    ]);
+    expect(jury(t, { answers: { place: ["a", "b", "d"] } })).toBe(
+      "He was\n\non a street;\n\nin a hall; or\n\nnear a public place.",
+    );
+    expect(jury(t, { answers: { place: ["c", "d"] } })).toBe(
+      "He was\n\non a train; or\n\nnear a public place.",
+    );
+    expect(jury(t, { answers: { place: ["b"] } })).toBe("He was\n\nin a hall.");
+  });
+  it('labels "(2A/1)" as 2A after an unlettered element, else by number (2623)', () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: "(;/.)", if: "one" },
+            { n: "(2A/1)", text: "Aa", end: "(;/.)", if: "a" },
+            { n: "(2B/2)", text: "Bb", end: ".", if: "b" },
+          ],
+        },
+      ],
+      [bool("one"), bool("a"), bool("b")],
+    );
+    expect(jury(t, { answers: { one: true, a: true, b: true } })).toBe(
+      "1. One;\n\n2A. Aa;\n\n2B. Bb.",
+    );
+    expect(jury(t, { answers: { one: false, a: true, b: true } })).toBe("1. Aa;\n\n2. Bb.");
+  });
   it("rejects malformed expressions", () => {
     expect(() => parseCondition("a &")).toThrow(ConditionError);
     expect(() => parseCondition("a b")).toThrow(ConditionError);

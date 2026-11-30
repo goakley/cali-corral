@@ -1,0 +1,59 @@
+{
+  "answers": {
+    "in_count": true,
+    "using_force": [
+      "o1",
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "assistance": [
+      "o1",
+      "o2"
+    ],
+    "law_enforcement_officer_public": "o2",
+    "criminal_case_juvenile_court": "o2",
+    "used_force": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "element_3": true,
+    "a": true,
+    "force_violence_taking_damage": "o2",
+    "a_or_an": "o2",
+    "local_police_department": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "officer_employee_local_police": true,
+    "a_or_an_or": "o3",
+    "prosecutor_attorney": "o2",
+    "district_attorney_office": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "lawyer_employed_by_district": true,
+    "people_do_not_need": true,
+    "threat_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "targeted_person": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "title_agency_peace_officer": "example title agency peace officer"
+  }
+}

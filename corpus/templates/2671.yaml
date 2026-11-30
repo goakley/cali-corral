@@ -20,9 +20,9 @@ questions:
     prompt: "Which apply? (one or more)"
 body:
   - - "The People have the burden of proving beyond a reasonable doubt that "
-    - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+    - { field: "officer.name", hint: "insert name, excluding title" }
     - " was lawfully performing "
-    - { pronoun: defendant, forms: [ his, her ] }
+    - { pronoun: officer, forms: [ his, her ] }
     - " duties as a custodial officer. If the People have not met this burden, you must find the defendant not guilty of "
     - field: "text.name_s_all_offense"
       hint: "insert name[s] of all offense[s] with lawful performance as an element"
@@ -48,3 +48,5 @@ body:
     - "2"
     - ")"
     - " uses no more force than a reasonable person in the same situation would believe is necessary for his or her protection."
+people:
+  officer: { label: "Custodial officer", uses: [ name ] }

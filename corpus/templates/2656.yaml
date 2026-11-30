@@ -9,6 +9,13 @@ source:
   revision_line: "New January 2006; Revised June 2007, August 2016, October 2021, February 2026*"
   body_sha256: "4c5d93fcbcfc902ea8bea1bf522e1ce8319fd345328feb4c3d3a109feb1025ea"
 review: "machine-checked"
+people: { officer: { label: "Officer", uses: [ agency, name ] } }
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a emergency medical technician”. Reproduced as printed. (4 places.)"
+    evidence: "calcrim-2026, PDF p. 1918, lines 4, 11 and 38, and p. 1919, line 18 (“a (peace officer/public officer/emergency medical technician)”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: resisting
@@ -102,8 +109,9 @@ body:
     - " a "
     - choice: peace_officer_public_officer
       options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
+    - { erratum: e1 }
     - " in the performance or attempted performance of "
-    - { pronoun: defendant, forms: [ his, her ] }
+    - { pronoun: officer, forms: [ his, her ] }
     - " duties "
     - opt: [ "in violation of Penal Code section 148", "(", a, ")" ]
       if: in_violation_penal_code
@@ -112,17 +120,18 @@ body:
   - elements:
       - n: "1"
         text:
-          - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+          - { field: "officer.name", hint: "insert name, excluding title" }
           - " was "
           - { choice: a_or_an, options: [ [ a ], [ an ] ] }
           - " "
           - choice: peace_officer_public_officer
             options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
           - " lawfully performing or attempting to perform "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: officer, forms: [ his, her ] }
           - " duties as a "
           - choice: peace_officer_public_officer
             options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
+          - { erratum: e1 }
         end: ";"
       - n: "2"
         text:
@@ -133,7 +142,7 @@ body:
               - [ { sep: or }, " obstructed", { sep: "," } ]
               - [ { sep: or }, " delayed" ]
           - " "
-          - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+          - { field: "officer.name", hint: "insert name, excluding title" }
           - " in the performance or attempted performance of those duties"
         end: ";"
       - n: "3"
@@ -141,14 +150,14 @@ body:
           - "When the defendant acted, "
           - { pronoun: defendant, forms: [ he, she ] }
           - " knew, or reasonably should have known, that "
-          - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+          - { field: "officer.name", hint: "insert name, excluding title" }
           - " was "
           - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
           - " "
           - choice: peace_officer_public_officer
             options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
           - " performing or attempting to perform "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: officer, forms: [ his, her ] }
           - " duties"
         end: "."
         and: "AND"
@@ -203,6 +212,7 @@ body:
             - [ { em: "peace officer" } ]
             - [ { em: "public officer" } ]
             - [ { em: "emergency medical technician" } ]
+        - { erratum: e1 }
         - " while the officer is in a public place or the person taking the photograph or making the recording is in a place where he or she has the right to be is not, by itself, a crime."
       if: taking_photograph_making_audio
   - note: "When lawful performance is an issue, give the following paragraph and CALCRIM No. 2670, Lawful Performance: Peace Officer."
@@ -228,7 +238,7 @@ body:
                 - [ { sep: or }, " obstructed", { sep: "," } ]
                 - [ { sep: or }, " delayed" ]
             - " "
-            - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+            - { field: "officer.name", hint: "insert name, excluding title" }
             - " by doing the following: "
             - field: "text.description_acts_when_multiple"
               hint: "insert description of acts when multiple acts alleged"
@@ -243,6 +253,7 @@ body:
         - " a "
         - choice: peace_officer_public_officer
           options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
+        - { erratum: e1 }
         - " who was lawfully performing his or her duties, and you all agree on which act "
         - { pronoun: defendant, forms: [ he, she ] }
         - " committed."
@@ -256,4 +267,3 @@ body:
             - [ { sep: or }, " delayed" ]
         - " the officer if all the other requirements are met."
       if: if_person_intentionally_goes
-people: { officer: { label: "Officer", uses: [ agency ] } }

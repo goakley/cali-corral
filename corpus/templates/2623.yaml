@@ -1,0 +1,151 @@
+# CALCRIM No. 2623. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2623"
+title: "Intimidating a Witness: Sentencing Factors (Pen. Code, § 136.1(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2020, March 2023"
+  body_sha256: "663ea3f5dc131f05e22aaa4278b46cccd794530e6cccbdcbcec8f50c736f2e13"
+review: "machine-checked"
+questions:
+  - { id: acted_maliciously, type: boolean, prompt: "Include “acted maliciously”?" }
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: acted_in_furtherance
+    type: multi
+    options:
+      - { id: o1, label: "acted in furtherance of a conspiracy" }
+      - { id: o2, label: "used or threatened to use force" }
+      - { id: o3, label: "acted to obtain money or something of value" }
+    prompt: "Which apply? (one or more)"
+  - id: acted_in_furtherance_conspiracy
+    type: boolean
+    prompt: "Include “(acted in furtherance of a conspiracy/[or] used or threatened to use…”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“The defendant acted maliciously”)?"
+  - id: element_2a
+    type: boolean
+    prompt: "Include element (2A/1) (“The defendant acted with the intent to assist in…”)?"
+  - id: element_2b
+    type: boolean
+    prompt: "Include element (2B/2) (“The defendant used force or threatened, either di…”)?"
+  - id: witness
+    type: multi
+    options:
+      - { id: o1, label: witness }
+      - { id: o2, label: victim }
+      - { id: o3, label: "person other than (him/her)self" }
+    prompt: "Which apply? (one or more)"
+  - id: element_2c
+    type: boolean
+    prompt: "Include element (2C/3) (“The defendant acted (in order to obtain (money/[o…”)?"
+  - id: money
+    type: multi
+    options: [ { id: o1, label: money }, { id: o2, label: "something of value" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_order_obtain
+    type: multi
+    options:
+      - { id: o1, label: "in order to obtain (money/[or] something of value)" }
+      - { id: o2, label: "at the request of someone else in exchange for something of value" }
+    prompt: "Which apply? (one or more)"
+  - id: instruction_s_explain_s
+    type: boolean
+    prompt: "Include “Instruction[s] ___ explain[s] when someone is acting in a conspiracy…”?"
+  - id: person_acts_maliciously_when
+    type: boolean
+    prompt: "Include “A person acts maliciously when he or she unlawfully intends to annoy,…”?"
+  - id: this_each
+    type: choice
+    options: [ { id: o1, label: this }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - { id: for_any_allegation, type: boolean, prompt: "Include “for any allegation”?" }
+  - id: this
+    type: choice
+    options: [ { id: o1, label: this }, { id: o2, label: the } ]
+    prompt: "Choose one"
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+  - id: instruction_plural
+    type: boolean
+    prompt: "Include the “s” in “Instruction[s]”?"
+  - { id: explain_plural, type: boolean, prompt: "Include the “s” in “explain[s]”?" }
+body:
+  - - "If you find the defendant guilty of intimidating a witness, you must then decide whether the People have proved the additional allegation"
+    - { opt: [ s ], if: allegation_plural }
+    - " that the defendant "
+    - { opt: [ "acted maliciously" ], if: acted_maliciously }
+    - " "
+    - { opt: [ and ], if: and }
+    - " "
+    - opt:
+        - any: acted_in_furtherance
+          options:
+            - [ "acted in furtherance of a conspiracy" ]
+            - [ { sep: or }, " used or threatened to use force" ]
+            - [ { sep: or }, " acted to obtain money or something of value" ]
+      if: acted_in_furtherance_conspiracy
+    - "."
+  - - "To prove "
+    - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+    - " allegation"
+    - { opt: [ s ], if: allegation_plural }
+    - ", the People must prove that:"
+  - elements:
+      - { n: "1", text: [ "The defendant acted maliciously" ], end: "(;/.)", if: element_1 }
+      - n: "(2A/1)"
+        text: [ "The defendant acted with the intent to assist in a conspiracy to intimidate a witness" ]
+        end: "(;/.)"
+        and: "[AND]"
+        if: element_2a
+        andOutside: true
+        note: "Alternative A—furtherance of a conspiracy"
+      - { note: "Alternative B—used or threatened force", governs: [ element_2b ] }
+      - n: "(2B/2)"
+        text:
+          - "The defendant used force or threatened, either directly or indirectly, to use force or violence on the person or property of a "
+          - any: witness
+            options:
+              - [ witness, { sep: "," } ]
+              - [ { sep: or }, " victim", { sep: "," } ]
+              - [ { sep: or }, " person other than ", { pronoun: defendant, forms: [ him, her ] }, self ]
+        end: "(;/.)"
+        if: element_2b
+      - { note: "Alternative C—financial gain", governs: [ element_2c ] }
+      - n: "(2C/3)"
+        text:
+          - "The defendant acted "
+          - any: in_order_obtain
+            options:
+              - - "in order to obtain "
+                - { any: money, options: [ [ money ], [ { sep: or }, " something of value" ] ] }
+              - [ { sep: or }, " at the request of someone else in exchange for something of value" ]
+        end: "."
+        if: element_2c
+  - - opt:
+        - "Instruction"
+        - { opt: [ s ], if: instruction_plural }
+        - " "
+        - { field: "text.instruction_number_s", hint: "insert instruction number[s]" }
+        - " explain"
+        - { opt: [ s ], if: explain_plural }
+        - " when someone is acting in a conspiracy to intimidate a witness. You must apply "
+        - { when: [ "!instruction_plural", instruction_plural ], options: [ that, those ] }
+        - " instruction"
+        - { opt: [ s ], if: instruction_plural }
+        - " when you decide whether the People have proved this additional allegation. "
+        - note: "The court must modify and give Instruction 415, et seq., explaining the law of conspiracy as it applies to the facts of the particular case."
+      if: instruction_s_explain_s
+  - - opt:
+        - "A person acts "
+        - { em: maliciously }
+        - " when he or she unlawfully intends to annoy, harm, or injure someone else in any way, or intends to interfere in any way with the orderly administration of justice."
+      if: person_acts_maliciously_when
+  - - "The People have the burden of proving "
+    - { choice: this_each, options: [ [ this ], [ each ] ] }
+    - " allegation beyond a reasonable doubt. If the People have not met this burden "
+    - { opt: [ "for any allegation" ], if: for_any_allegation }
+    - ", you must find that "
+    - { choice: this, options: [ [ this ], [ the ] ] }
+    - " allegation has not been proved."

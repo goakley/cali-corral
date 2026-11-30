@@ -1,0 +1,256 @@
+# CALCRIM No. 2593. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2593"
+title: "Purchase, Possession, or Use of Tear Gas or Tear Gas Weapon (Pen. Code, § 22810(a), (e)(1), (g))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2025"
+  body_sha256: "90b5e51b89118bf0e8b03d61ecdc7fc2913057173160ef4913b00d2134c04fa6"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: purchasing
+    type: multi
+    options:
+      - { id: o1, label: purchasing }
+      - { id: o2, label: possessing }
+      - { id: o3, label: using }
+    prompt: "Which apply? (one or more)"
+  - id: tear_gas
+    type: multi
+    options: [ { id: o1, label: "tear gas" }, { id: o2, label: "a tear gas weapon" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 22810”?"
+  - id: purchased
+    type: multi
+    options:
+      - { id: o1, label: purchased }
+      - { id: o2, label: possessed }
+      - { id: o3, label: used }
+    prompt: "Which apply? (one or more)"
+  - id: item_containing_tear
+    type: multi
+    options:
+      - { id: o1, label: "an item containing tear gas" }
+      - { id: o2, label: "a tear gas weapon" }
+    prompt: "Which apply? (one or more)"
+  - id: item_weapon
+    type: choice
+    options: [ { id: o1, label: item }, { id: o2, label: weapon } ]
+    prompt: "Choose one"
+  - id: contained_tear_gas_was
+    type: choice
+    options: [ { id: o1, label: "contained tear gas" }, { id: o2, label: "was a tear gas weapon" } ]
+    prompt: "Choose one"
+  - id: element_3_ground
+    type: choice
+    options:
+      - { id: o1, label: "prohibited grounds related to the defendant" }
+      - { id: o2, label: "prohibited characteristics of the tear gas weapon" }
+    prompt: "Which ground for element 3?"
+  - id: was_not_acting_in
+    type: choice
+    options:
+      - { id: o1, label: "was not acting in self-defense" }
+      - { id: o2, label: "had been convicted of ___" }
+    prompt: "Choose one"
+  - id: projectile_tear_gas_by
+    type: choice
+    options:
+      - { id: o1, label: "a projectile" }
+      - { id: o2, label: "tear gas by any method other than an aerosol spray" }
+    prompt: "Choose one"
+  - id: could_expel_projectile
+    type: multi
+    options:
+      - id: o1
+        label: "could expel (a projectile/tear gas by any method other than an aerosol spray)"
+      - { id: o2, label: "contained more than 2.5 ounces net weight of aerosol spray" }
+    prompt: "Which apply? (one or more)"
+  - id: tear_gas_weapon_is
+    type: boolean
+    prompt: "Include “A tear gas weapon is a shell, cartridge, or bomb capable of being dis…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: tear_gas_weapon_also
+    type: boolean
+    prompt: "Include “A tear gas weapon [also] means a revolver, pistol, fountain pen gun,…”?"
+  - id: tear_gas_weapon_does
+    type: boolean
+    prompt: "Include “A tear gas weapon does not include a device regularly manufactured an…”?"
+  - id: pepper_spray_is_type
+    type: boolean
+    prompt: "Include “Pepper spray is a type of tear gas.”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: tear_gas_tear_gas
+    type: choice
+    options: [ { id: o1, label: "tear gas" }, { id: o2, label: "tear gas weapons" } ]
+    prompt: "Choose one"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following (tear ga…”?"
+  - id: tear_gas_2
+    type: multi
+    options: [ { id: o1, label: "tear gas" }, { id: o2, label: "tear gas weapon" } ]
+    prompt: "Which apply? (one or more)"
+  - id: defendant_used_tear_gas
+    type: boolean
+    prompt: "Include “The defendant used (tear gas/[or] a tear gas weapon) against a peace…”?"
+  - id: person_employed_as_police
+    type: boolean
+    prompt: "Include “A person employed as a police officer by ___ is a peace officer.”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully "
+    - any: purchasing
+      options:
+        - [ purchasing, { sep: "," } ]
+        - [ { sep: or }, " possessing", { sep: "," } ]
+        - [ { sep: or }, " using" ]
+    - " "
+    - { any: tear_gas, options: [ [ "tear gas" ], [ { sep: or }, " a tear gas weapon" ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 22810" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: purchased
+            options: [ [ purchased, { sep: "," } ], [ { sep: or }, " possessed", { sep: "," } ], [ { sep: or }, " used" ] ]
+          - " "
+          - any: item_containing_tear
+            options: [ [ "an item containing tear gas" ], [ { sep: or }, " a tear gas weapon" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant "
+          - any: purchased
+            options: [ [ purchased, { sep: "," } ], [ { sep: or }, " possessed", { sep: "," } ], [ { sep: or }, " used" ] ]
+          - " the "
+          - { choice: item_weapon, options: [ [ item ], [ weapon ] ] }
+          - ", the defendant knew that it "
+          - choice: contained_tear_gas_was
+            options: [ [ "contained tear gas" ], [ "was a tear gas weapon" ] ]
+        end: ";"
+      - alt: element_3_ground
+        and: "AND"
+        options:
+          - note: "prohibited grounds related to defendant"
+            elements:
+              - n: "3"
+                text:
+                  - "When the defendant "
+                  - any: purchased
+                    options: [ [ purchased, { sep: "," } ], [ { sep: or }, " possessed", { sep: "," } ], [ { sep: or }, " used" ] ]
+                  - " the "
+                  - { choice: item_weapon, options: [ [ item ], [ weapon ] ] }
+                  - ", the defendant "
+                  - choice: was_not_acting_in
+                    options:
+                      - [ "was not acting in self-defense" ]
+                      - - "had been convicted of "
+                        - { field: "text.applicable_offense", hint: "insert applicable offense" }
+                end: "."
+          - note: "prohibited characteristics of a tear gas weapon"
+            elements:
+              - n: "3"
+                text:
+                  - "The tear gas weapon "
+                  - any: could_expel_projectile
+                    options:
+                      - - "could expel "
+                        - choice: projectile_tear_gas_by
+                          options: [ [ "a projectile" ], [ "tear gas by any method other than an aerosol spray" ] ]
+                      - [ { sep: or }, " contained more than 2.5 ounces net weight of aerosol spray" ]
+                end: "."
+  - - { em: "Tear gas" }
+    - " is a liquid, gaseous, or solid substance intended to produce temporary physical discomfort or permanent injury when vaporized or otherwise dispersed in the air."
+  - - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " is a shell, cartridge, or bomb capable of being discharged or exploded to release or emit tear gas."
+      if: tear_gas_weapon_is
+    - " "
+    - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " "
+        - { opt: [ also ], if: also }
+        - " means a revolver, pistol, fountain pen gun, billy, or other device, portable or fixed, intended specifically to project or release tear gas."
+      if: tear_gas_weapon_also
+    - " "
+    - opt:
+        - "A "
+        - { em: "tear gas weapon" }
+        - " does not include a device regularly manufactured and sold for use with firearm ammunition."
+      if: tear_gas_weapon_does
+  - [ { opt: [ "Pepper spray is a type of tear gas." ], if: pepper_spray_is_type } ]
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant possessed the following "
+        - { choice: tear_gas_tear_gas, options: [ [ "tear gas" ], [ "tear gas weapons" ] ] }
+        - ": "
+        - field: "text.description_each_tear_gas"
+          hint: "insert description of each tear gas or tear gas weapon when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - any: purchased
+          options: [ [ purchased, { sep: "," } ], [ { sep: or }, " possessed", { sep: "," } ], [ { sep: or }, " used" ] ]
+        - " at least one of the alleged items, and you all agree on which alleged item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: purchased
+          options: [ [ purchased, { sep: "," } ], [ { sep: or }, " possessed", { sep: "," } ], [ { sep: or }, " used" ] ]
+        - "."
+      if: people_allege_that_defendant
+  - { note: "sentence enhancement under Pen. Code, § 22810(g)(2)" }
+  - - opt:
+        - "The defendant used "
+        - { any: tear_gas, options: [ [ "tear gas" ], [ { sep: or }, " a tear gas weapon" ] ] }
+        - " against a peace officer engaged in the performance of official duties and, when the defendant used the "
+        - { any: tear_gas_2, options: [ [ "tear gas" ], [ { sep: or }, " tear gas weapon" ] ] }
+        - ", the defendant knew or reasonably should have known that the person was a peace officer."
+      if: defendant_used_tear_gas
+  - - opt:
+        - "A person employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_employed_as_police
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+people: { officer: { label: "Officer", uses: [ agency ] } }

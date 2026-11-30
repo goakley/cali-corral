@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised June 2007, September 2024"
   body_sha256: "3464f7db93054edd514f14e5e201024e9d395d1248406a5e4f369210e631eaaf"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a arbitrator”, “a umpire”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 1860, line 37 (“[A judicial officer includes a (juror[,]/ [or] judge [,]/ [or] referee[,]/ [or]”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: requesting
@@ -215,6 +221,7 @@ body:
               - " "
               - { opt: [ other ], if: other }
               - " person authorized by law to hear or determine any question or controversy"
+        - { erratum: e1 }
         - "."
       if: judicial_officer_includes_juror
   - - opt:
