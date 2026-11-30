@@ -556,6 +556,102 @@ describe("conditions", () => {
       "Not guilty if:\n\nSam provoked the dog.",
     );
   });
+  it('shows "AND [EITHER]" as AND EITHER only before more than one alternative (3102)', () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "One", end: ";" },
+            {
+              alt: "two",
+              or: "[OR]",
+              and: "AND [EITHER]",
+              options: [
+                { elements: [{ n: "2[A]", text: "Aa", end: "(;/.)" }] },
+                { elements: [{ n: "2[B]", text: "Bb", end: "." }] },
+              ],
+            },
+          ],
+        },
+      ],
+      [multiQ("two", "a", "b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. One;",
+      "AND [EITHER]",
+      "[2[A]. Aa(;/.)]",
+      "[OR]",
+      "[2[B]. Bb.]",
+    ]);
+    expect(jury(t, { answers: { two: ["a", "b"] } })).toBe(
+      "1. One;\n\nAND EITHER\n\n2A. Aa;\n\nOR\n\n2B. Bb.",
+    );
+    expect(jury(t, { answers: { two: ["b"] } })).toBe("1. One;\n\nAND\n\n2. Bb.");
+  });
+  it('treats "[or ]" with the space inside the bracket as a series connector (1704, 3225)', () => {
+    const t = tpl(
+      [
+        [
+          "He ",
+          {
+            any: "act",
+            options: [
+              ["struck", { sep: "," }],
+              [{ sep: "or " }, "stabbed", { sep: "," }],
+              [{ sep: "or " }, "hit"],
+            ],
+          },
+          ".",
+        ],
+      ],
+      [multiQ("act", "a", "b", "c")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["He (struck[,]/[or ]stabbed[,]/[or ]hit)."]);
+    expect(jury(t, { answers: { act: ["a", "b", "c"] } })).toBe("He struck, stabbed, or hit.");
+    expect(jury(t, { answers: { act: ["a", "c"] } })).toBe("He struck or hit.");
+  });
+  it("finishes an element's lead-in with alternative paragraphs (3218)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            {
+              n: "1",
+              text: "In the crime, the defendant",
+              end: "",
+              paras: {
+                alts: "how",
+                or: "[OR]",
+                keepCase: true,
+                options: [
+                  { note: "alone", text: "sold property", end: ";" },
+                  { note: "in concert", text: "acted with another person", end: ";" },
+                ],
+              },
+            },
+            { n: "2", text: "Two", end: ".", and: "AND" },
+          ],
+        },
+      ],
+      [multiQ("how", "a", "b")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "1. In the crime, the defendant",
+      "<alone>",
+      "[sold property;]",
+      "[OR]",
+      "<in concert>",
+      "[acted with another person;]",
+      "AND",
+      "2. Two.",
+    ]);
+    expect(jury(t, { answers: { how: ["b"] } })).toBe(
+      "1. In the crime, the defendant\n\nacted with another person;\n\nAND\n\n2. Two.",
+    );
+  });
   it('labels "(2A/1)" as 2A after an unlettered element, else by number (2623)', () => {
     const t = tpl(
       [

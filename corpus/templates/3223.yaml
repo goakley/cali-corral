@@ -1,0 +1,20 @@
+# CALCRIM No. 3223. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3223"
+title: "Reckless Driving With Specified Injury (Veh. Code, § 23105(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2013; Revised August 2016"
+  body_sha256: "85161f59e75a111feb8fa83fa851429b99f958a39e1c43b86f63d343ef8d50da"
+review: "machine-checked"
+questions: []
+body:
+  - - "If you find the defendant guilty of reckless driving, you must then decide whether the People have proved the additional allegation that when the defendant committed that crime, "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " caused someone else to suffer "
+    - field: "text.injury_injuries_specified_in"
+      hint: "insert injury or injuries specified in Veh. Code § 23105(b)"
+    - "."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

@@ -1,0 +1,95 @@
+# CALCRIM No. 3227. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3227"
+title: "Aggravating Factor: Induced Others to Participate or Occupied Position of Leadership or Dominance"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026*"
+  body_sha256: "f19601cda64f5cc4826c2a38d1667bf24dfdc36f43e12c2708ee9c6f85aaa9fd"
+review: "machine-checked"
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_in
+    type: boolean
+    prompt: "Include “The People have alleged [in Count[s] ___] that the defendant induced…”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether"
+        - { opt: [ ", for each crime," ], if: for_each_crime }
+        - " the People have proved the additional allegation that the defendant induced others to participate in committing the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " or occupied a position of leadership or dominance of other participants in the commission of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+          if: in_count_s
+        - " that the defendant induced others to participate in committing the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " or occupied a position of leadership or dominance of other participants in the commission of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+      if: people_have_alleged_in
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant induced others to participate in the commission of the crime"
+          - { opt: [ s ], if: crime_plural }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant occupied a position of leadership or dominance over other participants during commission of the crime"
+          - { opt: [ s ], if: crime_plural }
+        end: "."
+        and: "OR"
+  - [ { em: "Induced" }, " means persuaded, convinced, influenced, or instructed." ]
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant either induced others to participate or occupied a position of leadership or dominance. However, all of you do not need to agree on which act"
+    - { opt: [ s ], if: act_plural }
+    - " or conduct constitutes inducing others to participate or occupying a position of leadership or dominance."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s conduct was distinctively worse than an ordinary commission of the underlying crime."
+  - - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

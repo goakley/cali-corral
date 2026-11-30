@@ -1,0 +1,230 @@
+# CALCRIM No. 3218. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3218"
+title: "Value of Stolen Property Sold, Exchanged, or Returned (Pen. Code, § 12022.10)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2025"
+  body_sha256: "34331c86769e096bfb41b611a7a12418c6b57f44101942471499ef14fdc72459"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "In the “acted in concert” alternative of element 1, “[who attempted to (sell[,]/[or] exchange[,]/[or] return property]” never closes its list. Read as “(sell/exchange/return) property”."
+    evidence: "calcrim-2026, PDF p. 2283, line 22 (“attempted to (sell[,]/[ or] exchange[,]/[ or] return property] for”)"
+    status: confirmed
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crimes_s
+    type: boolean
+    prompt: "Include “or the lesser crimes[s] of ___”?"
+  - id: sold
+    type: multi
+    options:
+      - { id: o1, label: sold }
+      - { id: o2, label: exchanged }
+      - { id: o3, label: returned }
+    prompt: "Which apply? (one or more)"
+  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: shoplifting
+    type: multi
+    options:
+      - { id: o1, label: shoplifting }
+      - { id: o2, label: theft }
+      - { id: o3, label: burglary }
+    prompt: "Which apply? (one or more)"
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: sell
+    type: multi
+    options: [ { id: o1, label: sell }, { id: o2, label: exchange }, { id: o3, label: return } ]
+    prompt: "Which apply? (one or more)"
+  - id: sold_exchanged_returned_2
+    type: multi
+    options:
+      - { id: o1, label: "(sold[,]/[or] exchanged[,]/[or] returned) property" }
+      - { id: o2, label: "attempted to (sell[,]/[or] exchange[,]/[or] return) property" }
+    prompt: "Which apply? (one or more)"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: who_attempted_sell_exchange
+    type: boolean
+    prompt: "Include “who attempted to (sell[,]/[or] exchange[,]/[or] return) property”?"
+  - id: sold_exchanged_returned
+    type: multi
+    options:
+      - id: o1
+        label: "((sold[,]/[or] exchanged[,]/[or] returned) property/[or] attempted to (sell[,]/…"
+      - { id: o2, label: "defendant acted in concert" }
+    prompt: "Which apply? (one or more)"
+  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
+  - id: sale
+    type: multi
+    options: [ { id: o1, label: sale }, { id: o2, label: exchange }, { id: o3, label: return } ]
+    prompt: "Which apply? (one or more)"
+  - { id: an_3, type: boolean, prompt: "Include “an”?" }
+  - { id: combined, type: boolean, prompt: "Include “combined”?" }
+  - id: in_deciding_value_property
+    type: boolean
+    prompt: "Include “In deciding the value of the property, you may add together the value…”?"
+  - id: when_computing_property_value
+    type: boolean
+    prompt: "Include “When computing the property value according to this instruction, do n…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crimes_plural, type: boolean, prompt: "Include the “s” in “crimes[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crimes"
+        - { opt: [ s ], if: crimes_plural }
+        - " of "
+        - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+      if: lesser_crimes_s
+    - ", you must then decide whether the People have proved the additional allegation that the defendant "
+    - any: sold
+      options: [ [ sold, { sep: "," } ], [ { sep: or }, " exchanged", { sep: "," } ], [ { sep: or }, " returned" ] ]
+    - " property for value that had been obtained through "
+    - { opt: [ an ], if: an }
+    - " act"
+    - { opt: [ s ], if: act_plural }
+    - " of "
+    - any: shoplifting
+      options:
+        - [ shoplifting, { sep: "," } ]
+        - [ { sep: or }, " theft", { sep: "," } ]
+        - [ { sep: or }, " burglary" ]
+    - " from a retail business and the value of that property was more than $"
+    - { field: "text.amount_alleged", hint: "insert amount alleged" }
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "In the commission "
+          - { opt: [ "or attempted commission" ], if: attempted_commission }
+          - " of the crime"
+          - { opt: [ s ], if: crime_plural }
+          - ", the defendant"
+        end: ""
+        paras:
+          alts: sold_exchanged_returned
+          keepCase: true
+          or: "[OR]"
+          options:
+            - note: "defendant acted alone"
+              text:
+                - any: sold_exchanged_returned_2
+                  options:
+                    - - any: sold
+                        options: [ [ sold, { sep: "," } ], [ { sep: or }, " exchanged", { sep: "," } ], [ { sep: or }, " returned" ] ]
+                      - " property"
+                    - - { sep: or }
+                      - " attempted to "
+                      - any: sell
+                        options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ { sep: or }, " return" ] ]
+                      - " property"
+                - " for value"
+              end: ";"
+            - note: "defendant acted in concert"
+              text:
+                - "acted together with another person who "
+                - any: sold
+                  options: [ [ sold, { sep: "," } ], [ { sep: or }, " exchanged", { sep: "," } ], [ { sep: or }, " returned" ] ]
+                - " property for value "
+                - { opt: [ or ], if: or }
+                - " "
+                - opt:
+                    - "who attempted to "
+                    - any: sell
+                      unclosed: e1
+                      options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ { sep: or }, " return" ] ]
+                    - " property"
+                  if: who_attempted_sell_exchange
+                - " for value"
+              end: ";"
+      - n: "2"
+        text:
+          - "This property had been obtained through "
+          - { opt: [ an ], if: an_2 }
+          - " act"
+          - { opt: [ s ], if: act_plural }
+          - " of "
+          - any: shoplifting
+            options:
+              - [ shoplifting, { sep: "," } ]
+              - [ { sep: or }, " theft", { sep: "," } ]
+              - [ { sep: or }, " burglary" ]
+          - " from a retail business"
+        end: ";"
+      - n: "3"
+        text:
+          - "At the time of the "
+          - { opt: [ attempted ], if: attempted }
+          - " "
+          - any: sale
+            options: [ [ sale, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ { sep: or }, " return" ] ]
+          - " of the property for value, the defendant knew that the property had been obtained though "
+          - { opt: [ an ], if: an_3 }
+          - " act"
+          - { opt: [ s ], if: act_plural }
+          - " of "
+          - any: shoplifting
+            options:
+              - [ shoplifting, { sep: "," } ]
+              - [ { sep: or }, " theft", { sep: "," } ]
+              - [ { sep: or }, " burglary" ]
+          - " from a retail business"
+        end: ";"
+      - n: "4"
+        text:
+          - "The "
+          - { opt: [ combined ], if: combined }
+          - " value of the property was greater than $"
+          - { field: "text.amount_alleged", hint: "insert amount alleged" }
+        end: "."
+        and: "AND"
+  - - opt:
+        - "In deciding the value of the property, you may add together the value of property in Count"
+        - { opt: [ s ], if: count_plural }
+        - " "
+        - field: "text.specify_all_counts_that"
+          hint: "specify all counts that jury may use to compute cumulative total loss"
+        - " to determine whether the total value was more than $"
+        - { field: "text.amount_alleged", hint: "insert amount alleged" }
+        - " if the People prove that the crimes arose from a common scheme or plan."
+      if: in_deciding_value_property
+  - - opt:
+        - "When computing the property value according to this instruction, do not count any property more than once simply because it is mentioned in more than one count, if the property mentioned in those counts refers to the same property with respect to the same victim."
+      if: when_computing_property_value
+  - - "The People are not required to prove that the defendant committed the underlying act"
+    - { opt: [ s ], if: act_plural }
+    - " of "
+    - any: shoplifting
+      options:
+        - [ shoplifting, { sep: "," } ]
+        - [ { sep: or }, " theft", { sep: "," } ]
+        - [ { sep: or }, " burglary" ]
+    - "."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

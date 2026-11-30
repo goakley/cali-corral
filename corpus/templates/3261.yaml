@@ -1,0 +1,228 @@
+# CALCRIM No. 3261. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3261"
+title: "While Committing a Felony: Defined—Escape Rule"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, August 2013, September 2024*"
+  body_sha256: "efea35f76ff5d3f28768149e2a5d0ccad04f1b470951a385440ae7c91c6a78fe"
+review: "machine-checked"
+questions:
+  - { id: attempting_commit, type: boolean, prompt: "Include “or attempting to commit”?" }
+  - { id: attempted_robbery, type: boolean, prompt: "Include “or attempted robbery”?" }
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - id: and_2
+    type: multi
+    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
+    prompt: "Which apply? (one or more)"
+  - id: he_she_they_has
+    type: boolean
+    prompt: "Include “(He/She/They) (has/have) unchallenged possession of the property(; [a…”?"
+  - id: he_she_they_is
+    type: boolean
+    prompt: "Include “(He/She/They) (is/are) no longer in continuous physical control of th…”?"
+  - id: crime_robbery_attempted_robbery
+    type: boolean
+    prompt: "Give the paragraph beginning “The crime of robbery [or attempted robbery] continues until…”?"
+  - { id: attempted_burglary, type: boolean, prompt: "Include “or attempted burglary”?" }
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: has_have_unchallenged_possession
+    type: boolean
+    prompt: "Include “, and (has/have) unchallenged possession of the property”?"
+  - id: crime_burglary_attempted_burglary
+    type: boolean
+    prompt: "Include “The crime of burglary [or attempted burglary] continues until the per…”?"
+  - { id: attempted, type: boolean, prompt: "Include “or attempted ___”?" }
+  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: is_are_no_longer
+    type: boolean
+    prompt: "Include “, and (is/are) no longer in continuous physical control of the person…”?"
+  - id: crime_attempted_continues_until
+    type: boolean
+    prompt: "Include “The crime of ___ [or attempted ___] continues until the perpetrator[s…”?"
+  - id: attempted_kidnapping
+    type: boolean
+    prompt: "Include “or attempted kidnapping”?"
+  - id: crime_kidnapping_attempted_kidnapping
+    type: boolean
+    prompt: "Include “The crime of kidnapping [or attempted kidnapping] continues until the…”?"
+  - { id: attempted_2, type: boolean, prompt: "Include “or attempted ___”?" }
+  - id: crime_attempted_continues_until_2
+    type: boolean
+    prompt: "Include “The crime of ___ [or attempted ___] continues until the perpetrator[s…”?"
+  - id: perpetrator_plural
+    type: boolean
+    prompt: "Include the “s” in “perpetrator[s]”?"
+body:
+  - - "The People must prove that "
+    - field: "text.allegation_e_g_defendant"
+      hint: "insert allegation, e.g., the defendant personally used a firearm"
+    - " while committing "
+    - { opt: [ "or attempting to commit" ], if: attempting_commit }
+    - " "
+    - { field: "text.felony_felonies", hint: "insert felony or felonies" }
+    - "."
+  - { note: "Give one or more bracketed paragraphs below depending on crime[s] alleged." }
+  - { note: "Robbery", governs: [ crime_robbery_attempted_robbery ] }
+  - opt:
+      - - "The crime of robbery "
+        - { opt: [ "or attempted robbery" ], if: attempted_robbery }
+        - " continues until the perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " actually reached a place of temporary safety."
+      - - "The perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " reached a place of temporary safet"
+        - { em: y }
+        - " if:"
+      - bullet:
+          - { pronoun: perpetrator, forms: [ "He", "She", "They" ] }
+          - " "
+          - { agree: perpetrator, sg: has, pl: have, alt: true }
+          - " successfully escaped from the scene; "
+          - { opt: [ and ], if: and }
+      - bullet:
+          - { pronoun: perpetrator, forms: [ "He", "She", "They" ] }
+          - " "
+          - { agree: perpetrator, sg: is, pl: are, alt: true }
+          - " not or "
+          - { choice: is_are, options: [ [ is ], [ are ] ] }
+          - " no longer being chased"
+          - { any: and_2, options: [ [ "; ", { sep: and } ], [ "." ] ] }
+      - bullet:
+          - opt:
+              - { pronoun: perpetrator, forms: [ "He", "She", "They" ] }
+              - " "
+              - { agree: perpetrator, sg: has, pl: have, alt: true }
+              - " unchallenged possession of the property"
+              - { any: and_2, options: [ [ "; ", { sep: and } ], [ "." ] ] }
+            if: he_she_they_has
+      - bullet:
+          - opt:
+              - { pronoun: perpetrator, forms: [ "He", "She", "They" ] }
+              - " "
+              - { agree: perpetrator, sg: is, pl: are, alt: true }
+              - " no longer in continuous physical control of the person who is the target of the robbery."
+            if: he_she_they_is
+    if: crime_robbery_attempted_robbery
+  - { note: "Burglary" }
+  - - opt:
+        - "The crime of burglary "
+        - { opt: [ "or attempted burglary" ], if: attempted_burglary }
+        - " continues until the perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " actually reached a place of temporary safety. The perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " reached a place of temporary safety if "
+        - { pronoun: perpetrator, forms: [ he, she, they ] }
+        - " "
+        - { agree: perpetrator, sg: has, pl: have, alt: true }
+        - " successfully escaped from the scene"
+        - { opt: [ "," ], if: choice }
+        - " "
+        - { opt: [ and ], if: and }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
+        - " no longer being chased"
+        - opt:
+            - ", and "
+            - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+            - " unchallenged possession of the property"
+          if: has_have_unchallenged_possession
+        - "."
+      if: crime_burglary_attempted_burglary
+  - { note: "Sexual Assault" }
+  - - opt:
+        - "The crime of "
+        - { field: "text.sexual_assault_alleged", hint: "insert sexual assault alleged" }
+        - " "
+        - opt:
+            - "or attempted "
+            - { field: "text.sexual_assault_alleged", hint: "insert sexual assault alleged" }
+          if: attempted
+        - " continues until the perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " actually reached a place of temporary safety. The perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " reached a place of temporary safety if "
+        - { pronoun: perpetrator, forms: [ he, she, they ] }
+        - " "
+        - { agree: perpetrator, sg: has, pl: have, alt: true }
+        - " successfully escaped from the scene"
+        - { opt: [ "," ], if: choice_2 }
+        - " "
+        - { opt: [ and ], if: and }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
+        - " no longer being chased"
+        - opt:
+            - ", and "
+            - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
+            - " no longer in continuous physical control of the person who was the target of the crime"
+          if: is_are_no_longer
+        - "."
+      if: crime_attempted_continues_until
+  - { note: "Kidnapping" }
+  - - opt:
+        - "The crime of kidnapping "
+        - { opt: [ "or attempted kidnapping" ], if: attempted_kidnapping }
+        - " continues until the perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " actually reached a place of temporary safety. The perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " reached a place of temporary safety if "
+        - { pronoun: perpetrator, forms: [ he, she, they ] }
+        - " "
+        - { agree: perpetrator, sg: has, pl: have, alt: true }
+        - " successfully escaped from the scene, "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
+        - " no longer being chased, and "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
+        - " no longer in continuous physical control of the person kidnapped."
+      if: crime_kidnapping_attempted_kidnapping
+  - { note: "Other Felony" }
+  - - opt:
+        - "The crime of "
+        - { field: "text.felony_alleged", hint: "insert felony alleged" }
+        - " "
+        - opt: [ "or attempted ", { field: "text.felony_alleged", hint: "insert felony alleged" } ]
+          if: attempted_2
+        - " continues until the perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " actually reached a place of temporary safety. The perpetrator"
+        - { opt: [ s ], if: perpetrator_plural }
+        - " "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
+        - " reached a place of temporary safety if "
+        - { pronoun: perpetrator, forms: [ he, she, they ] }
+        - " "
+        - { agree: perpetrator, sg: has, pl: have, alt: true }
+        - " successfully escaped from the scene and "
+        - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
+        - " no longer being chased."
+      if: crime_attempted_continues_until_2
+people: { perpetrator: { label: "Perpetrator(s)" } }

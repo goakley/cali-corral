@@ -1,0 +1,189 @@
+# CALCRIM No. 3149. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3149"
+title: "Personally Used Firearm: Intentional Discharge Causing Injury or Death (Pen. Code, §§ 667.61(e)(3), 12022.53(d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, September 2020, September 2022, October 2025"
+  body_sha256: "039331d1ef3dfadb9a5659b76b3f3e3ecc28cb859b65a45e287bbba898bb3f3c"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: great_bodily_injury
+    type: multi
+    options: [ { id: o1, label: "great bodily injury" }, { id: o2, label: death } ]
+    prompt: "Which apply? (one or more)"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: great_bodily_injury_2
+    type: multi
+    options: [ { id: o1, label: "great bodily injury to" }, { id: o2, label: "the death of" } ]
+    prompt: "Which apply? (one or more)"
+  - id: who_was_not_accomplice
+    type: boolean
+    prompt: "Include “who was not an accomplice to the crime”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction.”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: injury
+    type: multi
+    options: [ { id: o1, label: injury }, { id: o2, label: death } ]
+    prompt: "Which apply? (one or more)"
+  - id: act_causes_great_bodily
+    type: boolean
+    prompt: "Include “An act causes (great bodily injury/[or] death) if the (injury/[or] de…”?"
+  - id: there_may_be_more
+    type: boolean
+    prompt: "Include “There may be more than one cause of (great bodily injury/[or] death).…”?"
+  - id: charged_against_intended_by
+    type: choice
+    options: [ { id: o1, label: "charged against" }, { id: o2, label: "intended by" } ]
+    prompt: "Choose one"
+  - id: which_intentional_discharge_firearm
+    type: boolean
+    prompt: "Include “of which the intentional discharge of a firearm was a natural and pro…”?"
+  - id: aid_facilitate_promote
+    type: multi
+    options:
+      - id: o1
+        label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
+      - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
+    prompt: "Which apply? (one or more)"
+  - id: person_is_accomplice_if
+    type: boolean
+    prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - field: "text.name_s_alleged_lesser"
+          hint: "insert name[s] of alleged lesser offense[s]"
+      if: lesser_crime_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant personally and intentionally discharged a firearm during that crime causing "
+    - { any: great_bodily_injury, options: [ [ "great bodily injury" ], [ { sep: or }, " death" ] ] }
+    - ". "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant personally discharged a firearm during the commission "
+          - { opt: [ "or attempted commission" ], if: attempted_commission }
+          - " of that crime"
+        end: ";"
+      - { n: "2", text: [ "The defendant intended to discharge the firearm" ], end: ";" }
+      - n: "3"
+        text:
+          - "The defendant’s act caused "
+          - any: great_bodily_injury_2
+            options: [ [ "great bodily injury to" ], [ { sep: or }, " the death of" ] ]
+          - " a person "
+          - { opt: [ "who was not an accomplice to the crime" ], if: who_was_not_accomplice }
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt: [ "The term ", { em: firearm }, " is defined in another instruction." ]
+      if: term_firearm_is_defined
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "An act causes "
+        - { any: great_bodily_injury, options: [ [ "great bodily injury" ], [ { sep: or }, " death" ] ] }
+        - " if the "
+        - { any: injury, options: [ [ injury ], [ { sep: or }, " death" ] ] }
+        - " is the direct, "
+        - { em: "natural and probable consequence" }
+        - " of the act and the "
+        - { any: injury, options: [ [ injury ], [ { sep: or }, " death" ] ] }
+        - " would not have happened without the act. A "
+        - { em: "natural and probable consequence" }
+        - " is one that a reasonable person would know is likely to happen if nothing unusual intervenes. In deciding whether a consequence is natural and probable, consider all the circumstances established by the evidence."
+      if: act_causes_great_bodily
+  - - opt:
+        - "There may be more than one cause of "
+        - { any: great_bodily_injury, options: [ [ "great bodily injury" ], [ { sep: or }, " death" ] ] }
+        - ". An act causes "
+        - { any: injury, options: [ [ injury ], [ { sep: or }, " death" ] ] }
+        - " only if it is a substantial factor in causing the "
+        - { any: injury, options: [ [ injury ], [ { sep: or }, " death" ] ] }
+        - ". A "
+        - { em: "substantial factor" }
+        - " is more than a trivial or remote factor. However, it does not need to be the only factor that causes the "
+        - { any: injury, options: [ [ injury ], [ { sep: or }, " death" ] ] }
+        - "."
+      if: there_may_be_more
+  - opt:
+      - - "A person is an "
+        - { em: accomplice }
+        - " if he or she is subject to prosecution for the identical crime "
+        - { choice: charged_against_intended_by, options: [ [ "charged against" ], [ "intended by" ] ] }
+        - " the defendant "
+        - opt:
+            - "of which the intentional discharge of a firearm was a "
+            - { em: "natural and probable consequence" }
+          if: which_intentional_discharge_firearm
+        - ". A person is subject to prosecution if he or she committed the crime or if:"
+      - elements:
+          - n: "1"
+            text: [ "He or she knew of the criminal purpose of the person who committed the crime" ]
+            end: ";"
+          - n: "2"
+            text:
+              - "He or she intended to, and did in fact, "
+              - any: aid_facilitate_promote
+                options:
+                  - [ "aid, facilitate, promote, encourage, or instigate the commission of the crime" ]
+                  - [ { sep: or }, " participate in a criminal conspiracy to commit the crime" ]
+            end: "."
+            and: "AND"
+    if: person_is_accomplice_if
+  - note: "If there is an issue in the case over whether the defendant used the firearm “during the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

@@ -324,7 +324,10 @@ export interface ElementGroup extends Unbalanced {
   alt: string;
   or?: string;
   options: ElementAlternative[];
-  /** Conjunction printed before the group, as for an element. */
+  /**
+   * Conjunction printed before the group, as for an element. "AND [EITHER]"
+   * (3102) shows EITHER only when more than one alternative is given.
+   */
   and?: string;
   /** Conjunction printed as its own line before the group's brackets. */
   andOutside?: true;

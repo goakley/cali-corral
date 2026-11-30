@@ -1,0 +1,131 @@
+# CALCRIM No. 3238. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3238"
+title: "Aggravating Factor: Unsatisfactory Prior Performance on Probation, Supervision, or Parole"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2026"
+  body_sha256: "ca86adb37438a8225fb9b46f874b6f0c5be6827e6d8abb5fdd2f9e431d7a4ca4"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___[,]”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - id: probation
+    type: multi
+    options:
+      - { id: o1, label: probation }
+      - { id: o2, label: "mandatory supervision" }
+      - { id: o3, label: "postrelease community supervision" }
+      - { id: o4, label: parole }
+    prompt: "Which apply? (one or more)"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_that
+    type: boolean
+    prompt: "Include “The People have alleged that ___’s prior performance on (probation[,]…”?"
+  - { id: specific, type: boolean, prompt: "Include “a specific”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+  - id: demonstrate_plural
+    type: boolean
+    prompt: "Include the “s” in “demonstrate[s]”?"
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt:
+            - "in Count"
+            - { opt: [ s ], if: count_plural }
+            - " "
+            - { field: "text.f1" }
+            - { opt: [ "," ], if: choice }
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether the People have proved the additional allegation that "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - "’s prior performance on "
+        - any: probation
+          options:
+            - [ probation, { sep: "," } ]
+            - [ { sep: or }, " mandatory supervision", { sep: "," } ]
+            - [ { sep: or }, " postrelease community supervision", { sep: "," } ]
+            - [ { sep: or }, " parole" ]
+        - " was unsatisfactory."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged that "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - "’s prior performance on "
+        - any: probation
+          options:
+            - [ probation, { sep: "," } ]
+            - [ { sep: or }, " mandatory supervision", { sep: "," } ]
+            - [ { sep: or }, " postrelease community supervision", { sep: "," } ]
+            - [ { sep: or }, " parole" ]
+        - " was unsatisfactory."
+      if: people_have_alleged_that
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant had previously been placed on "
+          - any: probation
+            options:
+              - [ probation, { sep: "," } ]
+              - [ { sep: or }, " mandatory supervision", { sep: "," } ]
+              - [ { sep: or }, " postrelease community supervision", { sep: "," } ]
+              - [ { sep: or }, " parole" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant’s performance on "
+          - any: probation
+            options:
+              - [ probation, { sep: "," } ]
+              - [ { sep: or }, " mandatory supervision", { sep: "," } ]
+              - [ { sep: or }, " postrelease community supervision", { sep: "," } ]
+              - [ { sep: or }, " parole" ]
+          - " was unsatisfactory"
+        end: "."
+        and: "AND"
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s prior performance on "
+    - { opt: [ "a specific" ], if: specific }
+    - " "
+    - any: probation
+      options:
+        - [ probation, { sep: "," } ]
+        - [ { sep: or }, " mandatory supervision", { sep: "," } ]
+        - [ { sep: or }, " postrelease community supervision", { sep: "," } ]
+        - [ { sep: or }, " parole" ]
+    - " was unsatisfactory. However, all of you do not need to agree on which act"
+    - { opt: [ s ], if: act_plural }
+    - " or conduct demonstrate"
+    - { opt: [ s ], if: demonstrate_plural }
+    - " that the prior performance was unsatisfactory."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

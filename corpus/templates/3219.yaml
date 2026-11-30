@@ -1,0 +1,75 @@
+# CALCRIM No. 3219. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3219"
+title: "Acting in Concert to Take, Damage, or Destroy Property (Pen. Code, § 12022.65)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2025"
+  body_sha256: "4538168023fd4db82118f491abfce7e0fb5f7f12065b06ad05d8c202dfd534b1"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crimes_s
+    type: boolean
+    prompt: "Include “or the lesser crimes[s] of ___”?"
+  - id: take
+    type: multi
+    options:
+      - { id: o1, label: take }
+      - { id: o2, label: "attempt to take" }
+      - { id: o3, label: damage }
+      - { id: o4, label: destroy }
+    prompt: "Which apply? (one or more)"
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crimes_plural, type: boolean, prompt: "Include the “s” in “crimes[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crimes"
+        - { opt: [ s ], if: crimes_plural }
+        - " of "
+        - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+      if: lesser_crimes_s
+    - ", you must then decide whether the People have proved the additional allegation that the defendant acted together with two or more persons to "
+    - any: take
+      options:
+        - [ take, { sep: "," } ]
+        - [ { sep: or }, " attempt to take", { sep: "," } ]
+        - [ { sep: or }, " damage", { sep: "," } ]
+        - [ { sep: or }, " destroy" ]
+    - " any property."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - - "In the commission "
+    - { opt: [ "or attempted commission" ], if: attempted_commission }
+    - " of the crime, the defendant acted together with two or more other people to "
+    - any: take
+      options:
+        - [ take, { sep: "," } ]
+        - [ { sep: or }, " attempt to take", { sep: "," } ]
+        - [ { sep: or }, " damage", { sep: "," } ]
+        - [ { sep: or }, " destroy" ]
+    - " property."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

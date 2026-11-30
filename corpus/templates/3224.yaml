@@ -1,0 +1,308 @@
+# CALCRIM No. 3224. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3224"
+title: "Aggravating Factor: Great Violence, Great Bodily Harm, or High Degree of Cruelty, Viciousness, or Callousness"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026"
+  body_sha256: "efa691f95251ca7c319142fa462058b53c1a730085b2c18d4880c4e1ad193b49"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The unanimity paragraph's last optional phrase, “[show a high degree of cruelty, viciousness, or callousness.”, has no closing bracket. Read as closing before the period."
+    evidence: "calcrim-2026, PDF p. 2295, lines 18–19 (“great bodily harm)][ or][ show a high degree of cruelty, viciousness, or” / “callousness.”)"
+    status: confirmed
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: other_2
+    type: choice
+    options: [ { id: o1, label: other }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: other, type: boolean, prompt: "Include “(other/an)”?" }
+  - id: great_violence
+    type: multi
+    options:
+      - { id: o1, label: "great violence" }
+      - { id: o2, label: "great bodily harm" }
+      - { id: o3, label: "threat[s] of great bodily harm" }
+      - id: o4
+        label: "[(other/an)] act[s] revealing a high degree of cruelty, viciousness, or callous…"
+    prompt: "Which apply? (one or more)"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_that
+    type: boolean
+    prompt: "Include “The People have alleged that the crime[s] [in Count[s] ___] involved…”?"
+  - id: used_great_violence
+    type: multi
+    options:
+      - { id: o1, label: "used great violence" }
+      - { id: o2, label: "inflicted great bodily harm" }
+      - { id: o3, label: "threatened to inflict great bodily harm" }
+      - id: o4
+        label: "committed (other/an) act[s] showing a high degree of cruelty, viciousness, or c…"
+    prompt: "Which apply? (one or more)"
+  - id: type_level
+    type: choice
+    options: [ { id: o1, label: type }, { id: o2, label: level } ]
+    prompt: "Choose one"
+  - id: violence
+    type: multi
+    options:
+      - { id: o1, label: violence }
+      - { id: o2, label: "bodily harm" }
+      - { id: o3, label: "threat of bodily harm" }
+      - { id: o4, label: "cruelty, viciousness, or callousness" }
+    prompt: "Which apply? (one or more)"
+  - id: great_violence_2
+    type: multi
+    options:
+      - { id: o1, label: "great violence" }
+      - { id: o2, label: cruelty }
+      - { id: o3, label: viciousness }
+      - { id: o4, label: callousness }
+    prompt: "Which apply? (one or more)"
+  - id: for_crime_have_been
+    type: boolean
+    prompt: "Include “For the crime to have been committed with (great violence[,]/[or ]cru…”?"
+  - id: great_bodily_harm_means
+    type: boolean
+    prompt: "Include “Great bodily harm means significant or substantial physical injury. I…”?"
+  - id: threat_great_bodily_harm
+    type: boolean
+    prompt: "Include “Threat of great bodily harm means the threat of significant or substa…”?"
+  - id: viciousness_means_dangerously_aggressive
+    type: boolean
+    prompt: "Include “Viciousness means dangerously aggressive or marked by violence or fer…”?"
+  - id: act_discloses_cruelty_when
+    type: boolean
+    prompt: "Include “An act discloses cruelty when it demonstrates the deliberate inflicti…”?"
+  - id: act_discloses_callousness_when
+    type: boolean
+    prompt: "Include “An act discloses callousness when it demonstrates a lack of sympathy…”?"
+  - { id: other_3, type: boolean, prompt: "Include “other”?" }
+  - id: used_great_violence_2
+    type: multi
+    options:
+      - { id: o1, label: "used great violence" }
+      - { id: o2, label: "inflicted great bodily harm" }
+      - { id: o3, label: "threatened to inflict great bodily harm" }
+      - id: o4
+        label: "committed [other] acts showing a high degree of cruelty, viciousness, or callou…"
+    prompt: "Which apply? (one or more)"
+  - id: use_great_violence
+    type: multi
+    options:
+      - { id: o1, label: "use of great violence" }
+      - { id: o2, label: "infliction of great bodily harm" }
+      - { id: o3, label: "threat to inflict great bodily harm" }
+    prompt: "Which apply? (one or more)"
+  - id: constitutes_use_great_violence
+    type: boolean
+    prompt: "Include “constitutes the (use of great violence[,]/[or ]infliction of great bo…”?"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: show_high_degree_cruelty
+    type: boolean
+    prompt: "Include “show a high degree of cruelty, viciousness, or callousness”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+  - { id: threat_plural, type: boolean, prompt: "Include the “s” in “threat[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+  - { id: victim_plural, type: boolean, prompt: "Include the “s” in “victim[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether"
+        - { opt: [ ", for each crime," ], if: for_each_crime }
+        - " the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " that the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+          if: in_count_s
+        - " involved "
+        - any: great_violence
+          options:
+            - [ "great violence", { sep: "," } ]
+            - [ { sep: "or " }, "great bodily harm", { sep: "," } ]
+            - - { sep: "or " }
+              - threat
+              - { opt: [ s ], if: threat_plural }
+              - " of great bodily harm"
+              - { sep: "," }
+            - - { sep: "or " }
+              - { opt: [ { choice: other_2, options: [ [ other ], [ an ] ] } ], if: other }
+              - " act"
+              - { opt: [ s ], if: act_plural }
+              - " revealing a high degree of cruelty, viciousness, or callousness"
+        - "."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged that the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f4" } ]
+          if: in_count_s
+        - " involved "
+        - any: great_violence
+          options:
+            - [ "great violence", { sep: "," } ]
+            - [ { sep: "or " }, "great bodily harm", { sep: "," } ]
+            - - { sep: "or " }
+              - threat
+              - { opt: [ s ], if: threat_plural }
+              - " of great bodily harm"
+              - { sep: "," }
+            - - { sep: "or " }
+              - { opt: [ { choice: other_2, options: [ [ other ], [ an ] ] } ], if: other }
+              - " act"
+              - { opt: [ s ], if: act_plural }
+              - " revealing a high degree of cruelty, viciousness, or callousness"
+        - "."
+      if: people_have_alleged_that
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "During the commission of the crime"
+          - { opt: [ s ], if: crime_plural }
+          - ", the defendant "
+          - any: used_great_violence
+            options:
+              - [ "used great violence", { sep: "," } ]
+              - [ { sep: "or " }, "inflicted great bodily harm", { sep: "," } ]
+              - [ { sep: "or " }, "threatened to inflict great bodily harm", { sep: "," } ]
+              - - { sep: "or " }
+                - "committed "
+                - { choice: other_2, options: [ [ other ], [ an ] ] }
+                - " act"
+                - { opt: [ s ], if: act_plural }
+                - " showing a high degree of cruelty, viciousness, or callousness"
+        end: ";"
+      - n: "2"
+        text:
+          - "The "
+          - { choice: type_level, options: [ [ type ], [ level ] ] }
+          - " of "
+          - any: violence
+            options:
+              - [ violence, { sep: "," } ]
+              - [ { sep: "or " }, "bodily harm", { sep: "," } ]
+              - [ { sep: "or " }, "threat of bodily harm", { sep: "," } ]
+              - [ { sep: "or " }, "cruelty, viciousness, or callousness" ]
+          - " was distinctively worse than what was necessary to commit the crime"
+          - { opt: [ s ], if: crime_plural }
+        end: "."
+        and: "AND"
+  - - opt:
+        - "For the crime to have been committed with "
+        - any: great_violence_2
+          options:
+            - [ "great violence", { sep: "," } ]
+            - [ { sep: "or " }, cruelty, { sep: "," } ]
+            - [ { sep: "or " }, viciousness, { sep: "," } ]
+            - [ { sep: "or " }, callousness ]
+        - ", no one needs to actually have been injured by the defendant’s act. But if someone was injured, you may consider that fact, along with all the other evidence, in deciding whether the defendant committed the crime with "
+        - any: great_violence_2
+          options:
+            - [ "great violence", { sep: "," } ]
+            - [ { sep: "or " }, cruelty, { sep: "," } ]
+            - [ { sep: "or " }, viciousness, { sep: "," } ]
+            - [ { sep: "or " }, callousness ]
+        - "."
+      if: for_crime_have_been
+  - - opt:
+        - { em: "Great bodily harm" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_harm_means
+  - - opt:
+        - { em: "Threat of great bodily harm" }
+        - " means the threat of significant or substantial physical injury. It is a threatened injury that would result in greater than moderate harm."
+      if: threat_great_bodily_harm
+  - - opt:
+        - { em: "Viciousness" }
+        - " means dangerously aggressive or marked by violence or ferocity. "
+        - { em: "Viciousness" }
+        - " is not the same as violence. For example, some acts which may be described as vicious do not involve violence at all, but rather involve acts such as deceit and slander. On the other hand, many violent acts do not indicate viciousness, but instead show frustration, justifiable rage, or self-defense."
+      if: viciousness_means_dangerously_aggressive
+  - - opt:
+        - "An act discloses "
+        - { em: cruelty }
+        - " when it demonstrates the deliberate infliction of physical or mental suffering."
+      if: act_discloses_cruelty_when
+  - - opt:
+        - "An act discloses "
+        - { em: callousness }
+        - " when it demonstrates a lack of sympathy for the suffering of, or harm to, the victim"
+        - { opt: [ s ], if: victim_plural }
+        - "."
+      if: act_discloses_callousness_when
+  - - "You may not find the allegation true unless all of you agree that the People have proved at least one of the following: that the defendant "
+    - any: used_great_violence_2
+      options:
+        - [ "used great violence", { sep: "," } ]
+        - [ { sep: "or " }, "inflicted great bodily harm", { sep: "," } ]
+        - [ { sep: "or " }, "threatened to inflict great bodily harm", { sep: "," } ]
+        - - { sep: "or " }
+          - "committed "
+          - { opt: [ other ], if: other_3 }
+          - " acts showing a high degree of cruelty, viciousness, or callousness"
+    - ". However, you need not all agree on the act"
+    - { opt: [ s ], if: act_plural }
+    - " or conduct that "
+    - opt:
+        - "constitutes the "
+        - any: use_great_violence
+          options:
+            - [ "use of great violence", { sep: "," } ]
+            - [ { sep: "or " }, "infliction of great bodily harm", { sep: "," } ]
+            - [ { sep: "or " }, "threat to inflict great bodily harm" ]
+      if: constitutes_use_great_violence
+    - " "
+    - { opt: [ or ], if: or }
+    - " "
+    - opt: [ "show a high degree of cruelty, viciousness, or callousness" ]
+      if: show_high_degree_cruelty
+      unclosed: e1
+    - "."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s conduct was distinctively worse than an ordinary commission of the underlying crime."
+  - - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

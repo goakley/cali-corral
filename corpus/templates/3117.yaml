@@ -1,0 +1,138 @@
+# CALCRIM No. 3117. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3117"
+title: "Armed With Firearm: Knowledge That Coparticipant Armed (Pen. Code, § 12022(d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, February 2012"
+  body_sha256: "a576065ed5f5efea427397d96b24a2d44be155d944bd05aa1c17129a5aabb481"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: attempts_commit, type: boolean, prompt: "Include “or attempts to commit”?" }
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction.”?"
+  - id: firearm_does_not_need
+    type: boolean
+    prompt: "Include “A firearm does not need to be in working order if it was designed to…”?"
+  - id: firearm_does_not_need_2
+    type: boolean
+    prompt: "Include “A firearm does not need to be loaded.”?"
+  - id: has_firearm_available
+    type: boolean
+    prompt: "Include “or has a firearm available”?"
+  - { id: has_it_available, type: boolean, prompt: "Include “or has it available”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - field: "text.name_s_alleged_lesser"
+          hint: "insert name[s] of alleged lesser offense[s]"
+      if: lesser_crime_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant knew that someone who was a principal was armed with a firearm in the commission "
+    - { opt: [ "or attempted commission" ], if: attempted_commission }
+    - " of that crime. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "Someone who was a principal in the crime was armed with a firearm during the commission "
+          - { opt: [ "or attempted commission" ], if: attempted_commission }
+          - " of that crime"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant was also a principal in the crime and knew that the other person was armed with a firearm"
+        end: "."
+        and: "AND"
+  - - "A person is a "
+    - { em: principal }
+    - " in a crime if he or she directly commits "
+    - { opt: [ "or attempts to commit" ], if: attempts_commit }
+    - " the crime or if he or she aids and abets someone else who commits "
+    - { opt: [ "or attempts to commit" ], if: attempts_commit }
+    - " the crime."
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt: [ "The term ", { em: firearm }, " is defined in another instruction." ]
+      if: term_firearm_is_defined
+  - - opt:
+        - "A firearm does not need to be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_does_not_need
+    - " "
+    - { opt: [ "A firearm does not need to be loaded." ], if: firearm_does_not_need_2 }
+  - [ "A principal is ", { em: armed }, " with a firearm when that person:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "Carries a firearm "
+          - { opt: [ "or has a firearm available" ], if: has_firearm_available }
+          - " for use in either offense or defense in connection with the crime"
+          - { opt: [ s ], if: crime_plural }
+          - " charged in Count"
+          - { opt: [ s ], if: count_plural }
+          - " "
+          - { field: "text.f3" }
+          - " "
+          - opt:
+              - "or the lesser crime"
+              - { opt: [ s ], if: crime_plural }
+              - " of "
+              - field: "text.name_s_alleged_lesser"
+                hint: "insert name[s] of alleged lesser offense[s]"
+            if: lesser_crime_s
+        end: ";"
+      - n: "2"
+        text:
+          - "Knows that he or she is carrying the firearm "
+          - { opt: [ "or has it available" ], if: has_it_available }
+        end: "."
+        and: "AND"
+  - note: "If there is an issue in the case over whether the principal was armed with the firearm “in the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

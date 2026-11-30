@@ -1,0 +1,96 @@
+# CALCRIM No. 3176. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3176"
+title: "Sex Offenses: Sentencing Factors—Aggravated Mayhem (Pen. Code, § 667.61(d)(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "ed18ef781264ec031d63ca526df5a8ea85eab20c7afe380c9a48dd494671d874"
+review: "machine-checked"
+questions:
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: disabled_disfigured_someone
+    type: multi
+    options:
+      - { id: o1, label: "disabled or disfigured someone permanently" }
+      - id: o2
+        label: "deprived someone else of a limb, organ, or other part of (his/her) body"
+    prompt: "Which apply? (one or more)"
+  - id: permanently_disable_disfigure
+    type: multi
+    options:
+      - { id: o1, label: "permanently disable or disfigure the other person" }
+      - id: o2
+        label: "deprive the other person of a limb, organ, or other part of (his/her) body"
+    prompt: "Which apply? (one or more)"
+  - id: disfiguring_injury_may_be
+    type: boolean
+    prompt: "Include “A disfiguring injury may be permanent even if it can be repaired by m…”?"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the defendant intended to kill.”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - field: "text.counts_charging_sex_offense"
+      hint: "insert counts charging sex offense[s] from Pen. Code, § 667.61(c)"
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that, while committing that crime, the defendant also committed aggravated mayhem. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "During the commission of the crime, the defendant unlawfully and maliciously "
+          - any: disabled_disfigured_someone
+            options:
+              - [ "disabled or disfigured someone permanently" ]
+              - - { sep: or }
+                - " deprived someone else of a limb, organ, or other part of "
+                - { pronoun: other_person, forms: [ his, her ] }
+                - " body"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - any: permanently_disable_disfigure
+            options:
+              - [ "permanently disable or disfigure the other person" ]
+              - - { sep: or }
+                - " deprive the other person of a limb, organ, or other part of "
+                - { pronoun: other_person, forms: [ his, her ] }
+                - " body"
+        end: ";"
+      - n: "3"
+        text:
+          - "Under the circumstances, the defendant’s act showed extreme indifference to the physical or psychological well-being of the other person"
+        end: "."
+        and: "AND"
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."
+  - - opt:
+        - "A disfiguring injury may be "
+        - { em: permanent }
+        - " even if it can be repaired by medical procedures."
+      if: disfiguring_injury_may_be
+  - - opt: [ "The People do not have to prove that the defendant intended to kill." ]
+      if: people_do_not_have
+  - note: "If there is an issue in the case over whether the mayhem was committed “during the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+people: { other_person: { label: "Other person" } }

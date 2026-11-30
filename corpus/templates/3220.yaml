@@ -1,0 +1,192 @@
+# CALCRIM No. 3220. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3220"
+title: "Amount of Loss (Pen. Code, § 12022.6)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2009, April 2010, August 2016; Revoked March 2021; Restored and Revised October 2025"
+  body_sha256: "1e096377618af56dd7a6de3a37f37851ae7c580b54841eb99108dc46ac0c7ce7"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crimes_s
+    type: boolean
+    prompt: "Include “or the lesser crimes[s] of ___”?"
+  - id: taken
+    type: multi
+    options:
+      - { id: o1, label: taken }
+      - { id: o2, label: damaged }
+      - { id: o3, label: destroyed }
+    prompt: "Which apply? (one or more)"
+  - id: taken_damaged_destroyed
+    type: boolean
+    prompt: "Include “(taken[,]/[or] damaged[,]/[or] destroyed)”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“In the commission [or attempted commission] of th…”)?"
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: took
+    type: multi
+    options: [ { id: o1, label: took }, { id: o2, label: damaged }, { id: o3, label: destroyed } ]
+    prompt: "Which apply? (one or more)"
+  - { id: total, type: boolean, prompt: "Include “total”?" }
+  - id: taking
+    type: multi
+    options:
+      - { id: o1, label: taking }
+      - { id: o2, label: damaging }
+      - { id: o3, label: destroying }
+    prompt: "Which apply? (one or more)"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Give the paragraph beginning “If you find the defendant guilty of more than one crime, yo…”?"
+  - id: when_computing_amount_loss
+    type: boolean
+    prompt: "Include “When computing the amount of loss according to this instruction, do n…”?"
+  - id: property_value_loss_amount_2
+    type: choice
+    options:
+      - { id: o1, label: "The property value and" }
+      - { id: o2, label: "or loss amount was greater than $ ___." }
+    prompt: "Choose one"
+  - id: property_value_loss_amount
+    type: boolean
+    prompt: "Include “The property value and/or loss amount was greater than $ ___.”?"
+  - id: if_you_find_defendant_3
+    type: choice
+    options:
+      - id: o1
+        label: "If you find the defendant guilty of more than one felony violation of receiving…"
+      - id: o2
+        label: "or loss amount in Count[s] ___ to determine whether the total value and"
+      - id: o3
+        label: "or loss amount was more than $___ if the People prove that the crimes arose fro…"
+    prompt: "Choose one"
+  - id: if_you_find_defendant_2
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of more than one felony violation of…”?"
+  - id: value_property_is_fair
+    type: boolean
+    prompt: "Include “The value of property is the fair market value of the property.”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crimes_plural, type: boolean, prompt: "Include the “s” in “crimes[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crimes"
+        - { opt: [ s ], if: crimes_plural }
+        - " of "
+        - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+      if: lesser_crimes_s
+    - ", you must then decide whether the People have proved the additional allegation that the value of the property "
+    - opt:
+        - any: taken
+          options: [ [ taken, { sep: "," } ], [ { sep: or }, " damaged", { sep: "," } ], [ { sep: or }, " destroyed" ] ]
+      if: taken_damaged_destroyed
+    - " was more than $ "
+    - { field: "text.amount_alleged", hint: "insert amount alleged" }
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - { note: "Alternative A: took, damaged, or destroyed property" }
+  - elements:
+      - n: "1"
+        text:
+          - "In the commission "
+          - { opt: [ "or attempted commission" ], if: attempted_commission }
+          - " of the crime, the defendant "
+          - any: took
+            options: [ [ took, { sep: "," } ], [ { sep: or }, " damaged", { sep: "," } ], [ { sep: or }, " destroyed" ] ]
+          - " property"
+        end: ";"
+        if: element_1
+        span: start
+      - n: "2"
+        text:
+          - "The "
+          - { opt: [ total ], if: total }
+          - " loss caused by the defendant’s "
+          - any: taking
+            options:
+              - [ taking, { sep: "," } ]
+              - [ { sep: or }, " damaging", { sep: "," } ]
+              - [ { sep: or }, " destroying" ]
+          - " the property was greater than $"
+          - { field: "text.amount_alleged", hint: "insert amount alleged" }
+        end: "."
+        and: "AND"
+        if: element_1
+        span: end
+  - opt:
+      - - "If you find the defendant guilty of more than one crime, you may add together the loss suffered by each victim in Count"
+        - { opt: [ s ], if: count_plural }
+        - " "
+        - field: "text.specify_all_counts_that"
+          hint: "specify all counts that jury may use to compute cumulative total loss"
+        - " to determine whether the total losses to all the victims were more than $"
+        - { field: "text.amount_alleged", hint: "insert amount alleged" }
+        - " if the People prove that:"
+      - elements:
+          - n: "A"
+            text:
+              - "The defendant "
+              - any: took
+                options: [ [ took, { sep: "," } ], [ { sep: or }, " damaged", { sep: "," } ], [ { sep: or }, " destroyed" ] ]
+              - " property in each crime"
+            end: ";"
+          - { n: "B", text: [ "The losses arose from a common scheme or plan" ], end: ".", and: "AND" }
+        style: upper
+    if: if_you_find_defendant
+  - - opt:
+        - "When computing the amount of loss according to this instruction, do not count any taking, damage, or destruction more than once simply because it is mentioned in more than one count, if the taking, damage, or destruction mentioned in those counts refers to the same taking, damage, or destruction with respect to the same victim."
+      if: when_computing_amount_loss
+  - { note: "Alternative B: Penal Code section 496 violation(s)" }
+  - - opt:
+        - choice: property_value_loss_amount_2
+          options:
+            - [ "The property value and" ]
+            - - "or loss amount was greater than $ "
+              - { field: "text.amount_alleged", hint: "insert amount alleged" }
+              - "."
+          bare: true
+      if: property_value_loss_amount
+  - - opt:
+        - choice: if_you_find_defendant_3
+          options:
+            - - "If you find the defendant guilty of more than one felony violation of receiving stolen property, you may combine the stolen property value and"
+            - - "or loss amount in Count"
+              - { opt: [ s ], if: count_plural }
+              - " "
+              - field: "text.specify_all_counts_that"
+                hint: "specify all counts that jury may use to compute cumulative total loss"
+              - " to determine whether the total value and"
+            - - "or loss amount was more than $"
+              - { field: "text.amount_alleged", hint: "insert amount alleged" }
+              - " if the People prove that the crimes arose from a common scheme or plan."
+          bare: true
+      if: if_you_find_defendant_2
+  - - opt: [ "The value of property is the fair market value of the property." ]
+      if: value_property_is_fair
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

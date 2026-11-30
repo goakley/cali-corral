@@ -1,0 +1,113 @@
+# CALCRIM No. 3226. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3226"
+title: "Aggravating Factor: Particularly Vulnerable Victim"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026*"
+  body_sha256: "117059b8d643c2cf466853604ad70fd32df959a0d83474da4044d6106a7e852a"
+review: "machine-checked"
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_in
+    type: boolean
+    prompt: "Include “The People have alleged [in Count[s] ___] that ___ was a particularly…”?"
+  - id: suffered
+    type: multi
+    options: [ { id: o1, label: suffered }, { id: o2, label: "was threatened with suffering" } ]
+    prompt: "Which apply? (one or more)"
+  - id: you_may_not_find
+    type: boolean
+    prompt: "Include “You may not find vulnerability based solely on ___, which is an eleme…”?"
+  - { id: for_each_victim, type: boolean, prompt: "Include “and for each victim”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether"
+        - { opt: [ ", for each crime," ], if: for_each_crime }
+        - " the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " that "
+        - { field: "victim.name", hint: "insert name of victim" }
+        - " was a particularly vulnerable victim."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f4" } ]
+          if: in_count_s
+        - " that "
+        - { field: "victim.name", hint: "insert name of victim" }
+        - " was a particularly vulnerable victim."
+      if: people_have_alleged_in
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { field: "victim.name", hint: "insert name of victim" }
+          - " "
+          - any: suffered
+            options: [ [ suffered ], [ { sep: "or " }, "was threatened with suffering" ] ]
+          - " a loss, injury, or harm as the result of the crime"
+          - { opt: [ s ], if: crime_plural }
+        end: ";"
+      - n: "2"
+        text: [ { field: "victim.name", hint: "insert name of victim" }, " was particularly vulnerable" ]
+        end: "."
+        and: "AND"
+  - - { em: "Particularly vulnerable" }
+    - " includes being defenseless, unguarded, unprotected, or otherwise susceptible to the defendant’s criminal act to a special or unusual degree."
+  - - "In determining whether "
+    - { field: "victim.name", hint: "insert name of victim" }
+    - " was "
+    - { em: "particularly vulnerable" }
+    - ", you should consider all of the circumstances surrounding the commission of the crime, including the characteristics of "
+    - { field: "victim.name", hint: "insert name of victim" }
+    - " and the manner and setting in which the crime was committed."
+  - - opt:
+        - "You may not find vulnerability based solely on "
+        - { field: "text.element_offense", hint: "insert element of the offense" }
+        - ", which is an element of "
+        - { field: "text.offense", hint: "insert offense" }
+        - "."
+      if: you_may_not_find
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the victim was particularly vulnerable. However, you do not have to agree on which facts show that the victim was particularly vulnerable."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s conduct was distinctively worse than an ordinary commission of the underlying crime."
+  - - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime "
+    - { opt: [ "and for each victim" ], if: for_each_victim }
+    - ". The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+people: { victim: { label: "Victim", uses: [ name ] } }

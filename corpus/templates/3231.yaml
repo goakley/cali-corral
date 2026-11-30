@@ -1,0 +1,170 @@
+# CALCRIM No. 3231. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3231"
+title: "Aggravating Factor: Great Monetary Value"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026*"
+  body_sha256: "57c77d89ade3c04043dec3279b77ca629cc6f68aef5edac6f3dd7a2f3cbf9700"
+review: "machine-checked"
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
+  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: actual, type: boolean, prompt: "Include “actual”?" }
+  - id: taking
+    type: multi
+    options: [ { id: o1, label: taking }, { id: o2, label: damage } ]
+    prompt: "Which apply? (one or more)"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: or_2, type: boolean, prompt: "Include “or”?" }
+  - id: people_have_alleged_that
+    type: boolean
+    prompt: "Include “The People have alleged that the crime[s] [in Count[s] ___] involved…”?"
+  - id: attempted_take
+    type: multi
+    options:
+      - { id: o1, label: "attempted to take" }
+      - { id: o2, label: "actually took" }
+      - { id: o3, label: damaged }
+    prompt: "Which apply? (one or more)"
+  - id: in_determining_whether_monetary
+    type: boolean
+    prompt: "Include “In determining whether the monetary value was great, you may consider…”?"
+  - id: item_damage
+    type: choice
+    options: [ { id: o1, label: item }, { id: o2, label: damage } ]
+    prompt: "Choose one"
+  - id: attempted_take_2
+    type: multi
+    options:
+      - { id: o1, label: "attempted to take" }
+      - { id: o2, label: took }
+      - { id: o3, label: caused }
+    prompt: "Which apply? (one or more)"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether"
+        - { opt: [ ", for each crime," ], if: for_each_crime }
+        - " the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " that the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+          if: in_count_s
+        - " involved "
+        - { opt: [ { choice: a_or_an, options: [ [ a ], [ an ] ] } ], if: a_an }
+        - " "
+        - { opt: [ attempted ], if: attempted }
+        - " "
+        - { opt: [ or ], if: or }
+        - " "
+        - { opt: [ actual ], if: actual }
+        - " "
+        - { any: taking, options: [ [ taking ], [ { sep: or }, " damage" ] ] }
+        - " of great monetary value."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged that the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f4" } ]
+          if: in_count_s
+        - " involved "
+        - { opt: [ { choice: a_or_an_2, options: [ [ a ], [ an ] ] } ], if: a_an }
+        - " "
+        - { opt: [ attempted ], if: attempted }
+        - " "
+        - { opt: [ or ], if: or_2 }
+        - " "
+        - { opt: [ actual ], if: actual }
+        - " "
+        - { any: taking, options: [ [ taking ], [ { sep: or }, " damage" ] ] }
+        - " of great monetary value."
+      if: people_have_alleged_that
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "During the commission of the crime"
+          - { opt: [ s ], if: crime_plural }
+          - ", the defendant "
+          - any: attempted_take
+            options: [ [ "attempted to take" ], [ { sep: "or " }, "actually took" ], [ damaged ] ]
+          - " "
+          - { field: "text.description_item", hint: "insert description of item" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The monetary value of the "
+          - field: "text.description_item_damage_item"
+            hint: "insert description of item or damage to item"
+          - " was great"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "In determining whether the "
+        - { em: "monetary value" }
+        - " was "
+        - { em: great }
+        - ", you may consider all evidence presented on the issue of value."
+      if: in_determining_whether_monetary
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the "
+    - { choice: item_damage, options: [ [ item ], [ damage ] ] }
+    - " that the defendant "
+    - any: attempted_take_2
+      options: [ [ "attempted to take" ], [ "took " ], [ { sep: or }, " caused" ] ]
+    - " was of great monetary value. However, all of you do not need to agree on a specific monetary value."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s conduct was distinctively worse than an ordinary commission of the underlying crime."
+  - - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

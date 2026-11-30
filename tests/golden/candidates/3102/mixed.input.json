@@ -1,0 +1,43 @@
+{
+  "answers": {
+    "out_prison_custody": [
+      "o1"
+    ],
+    "q_5_10": "o2",
+    "element_2_alternative": [
+      "o1"
+    ],
+    "prison_term_may_have": false,
+    "following_escape": [
+      "o1"
+    ],
+    "person_is_still_serving": false,
+    "escape": [
+      "o1"
+    ],
+    "if_person_is_returned": false,
+    "is_placed_back": [
+      "o1"
+    ],
+    "person_is_also_in": false,
+    "a_or_the": "o1",
+    "a_the": false,
+    "state_prison_federal_penal": "o1",
+    "prison_term_includes_commitment": false,
+    "conviction_is_same_as": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_prior_conviction": "example description prior conviction",
+    "name_hospital_other_institution": "example name hospital other institution",
+    "name_offense_from_other": "example name offense from other"
+  }
+}

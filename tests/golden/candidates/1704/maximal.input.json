@@ -4,7 +4,6 @@
     "a": true,
     "in_violation_penal_code": true,
     "a_2": true,
-    "or": true,
     "bar": true,
     "s": true,
     "programming_device_duplicating_device": "o2",
@@ -54,7 +53,10 @@
       "o19"
     ],
     "a_3": true,
-    "theft": "o2",
+    "theft": [
+      "o1",
+      "o2"
+    ],
     "will_give_have_given": "o2",
     "decide_whether_defendant_intended": true,
     "people_allege_that_defendant": true,

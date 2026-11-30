@@ -1,0 +1,107 @@
+# CALCRIM No. 3221. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3221"
+title: "Aggravated White Collar Crime (Pen. Code, § 186.11(a)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised December 2008"
+  body_sha256: "e0809755bbb45a0b1b39384f27a93ef7ed0c36ea464e2cfe0b7055a76886f13e"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crimes_s
+    type: boolean
+    prompt: "Include “or the lesser crimes[s] of ___”?"
+  - id: involved_taking
+    type: multi
+    options:
+      - { id: o1, label: "involved the taking of" }
+      - { id: o2, label: "resulted in the loss by another person or entity of" }
+    prompt: "Which apply? (one or more)"
+  - id: fraud_is_material_element
+    type: boolean
+    prompt: "Include “Fraud is a material element of ___.”?"
+  - id: embezzlement_is_material_element
+    type: boolean
+    prompt: "Include “Embezzlement is a material element of ___.”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crimes_plural, type: boolean, prompt: "Include the “s” in “crimes[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crimes"
+        - { opt: [ s ], if: crimes_plural }
+        - " of "
+        - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+      if: lesser_crimes_s
+    - ", you must then decide whether the People have proved the additional allegation that the defendant engaged in a pattern of related felony conduct that "
+    - any: involved_taking
+      options:
+        - [ "involved the taking of" ]
+        - [ { sep: or }, " resulted in the loss by another person or entity of" ]
+    - " more than $"
+    - { field: "text.amount_alleged", hint: "insert amount alleged" }
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant committed two or more related felonies, specifically "
+          - field: "text.names_alleged_felonies_descriptions"
+            hint: "insert names of alleged felonies and descriptions if necessary"
+        end: ";"
+      - n: "2"
+        text:
+          - "Fraud or embezzlement was a material element of at least two related felonies committed by the defendant"
+        end: ";"
+      - n: "3"
+        text: [ "The related felonies involved a pattern of related felony conduct" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The pattern of related felony conduct "
+          - any: involved_taking
+            options:
+              - [ "involved the taking of" ]
+              - [ { sep: or }, " resulted in the loss by another person or entity of" ]
+          - " more than $"
+          - { field: "text.amount_alleged", hint: "insert amount alleged" }
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "pattern of related felony conduct" }
+    - " means engaging in at least two felonies that have the same or similar purpose, result, principals, victims, or methods of commission, or are otherwise interrelated by distinguishing characteristics, and that are not isolated events."
+  - - { em: "Related felonies" }
+    - " are felonies committed against two or more separate victims, or against the same victim on two or more separate occasions."
+  - - opt:
+        - "Fraud is a material element of "
+        - { field: "text.name_alleged_felony", hint: "insert name of alleged felony" }
+        - "."
+      if: fraud_is_material_element
+  - - opt:
+        - "Embezzlement is a material element of "
+        - { field: "text.name_alleged_felony", hint: "insert name of alleged felony" }
+        - "."
+      if: embezzlement_is_material_element
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

@@ -1,0 +1,198 @@
+# CALCRIM No. 3162. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3162"
+title: "Great Bodily Injury: Age of Victim (Pen. Code, § 12022.7(c) & (d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, December 2008, September 2020, March 2024,* October 2025"
+  body_sha256: "afcb568cf29ad16b286530aa7dec7265075824ce7cea59ba23f7520ce6492043"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: under_age_5_years
+    type: choice
+    options:
+      - { id: o1, label: "under the age of 5 years" }
+      - { id: o2, label: "70 years of age or older" }
+    prompt: "Choose one"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“___ was not an accomplice to the crime”)?"
+  - id: committing_crime_is_not
+    type: boolean
+    prompt: "Include “Committing the crime of ___ is not by itself the infliction of great…”?"
+  - id: element_3_alternative
+    type: multi
+    options: [ { id: o1, label: "3A" }, { id: o2, label: "3B" } ]
+    prompt: "Which alternative for element 3?"
+  - id: if_you_conclude_that
+    type: boolean
+    prompt: "Give the paragraph beginning “If you conclude that more than one person assaulted ___ and…”?"
+  - id: aid_facilitate_promote
+    type: multi
+    options:
+      - id: o1
+        label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
+      - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
+    prompt: "Which apply? (one or more)"
+  - id: person_is_accomplice_if
+    type: boolean
+    prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - field: "text.name_s_alleged_lesser"
+          hint: "insert name[s] of alleged lesser offense[s]"
+      if: lesser_crime_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant personally inflicted great bodily injury on someone who was "
+    - choice: under_age_5_years
+      options: [ [ "under the age of 5 years" ], [ "70 years of age or older" ] ]
+    - ". "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant personally inflicted great bodily injury on "
+          - { field: "injured_person.name", hint: "insert name of injured person" }
+          - " during the commission "
+          - { opt: [ "or attempted commission" ], if: attempted_commission }
+          - " of the crime"
+        end: ";"
+      - n: "2"
+        text:
+          - "At that time, "
+          - { field: "injured_person.name", hint: "insert name of injured person" }
+          - " was "
+          - choice: under_age_5_years
+            options: [ [ "under the age of 5 years" ], [ "70 years of age or older" ] ]
+        end: "(./;)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on whether injured person was an accomplice."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - { field: "injured_person.name", hint: "insert name of injured person" }
+          - " was not an accomplice to the crime"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - opt:
+        - "Committing the crime of "
+        - { field: "text.sexual_offense_charged", hint: "insert sexual offense charged" }
+        - " is not by itself the infliction of great bodily injury."
+      if: committing_crime_is_not
+  - { note: "Group Assault", governs: [ if_you_conclude_that ] }
+  - opt:
+      - - "If you conclude that more than one person assaulted "
+        - { field: "injured_person.name", hint: "insert name of injured person" }
+        - " and you cannot decide which person caused which injury, you may conclude that the defendant personally inflicted great bodily injury on "
+        - { field: "injured_person.name", hint: "insert name of injured person" }
+        - " if the People have proved that:"
+      - elements:
+          - n: "1"
+            text:
+              - "Two or more people, acting at the same time, assaulted "
+              - { field: "injured_person.name", hint: "insert name of injured person" }
+              - " and inflicted great bodily injury on "
+              - { pronoun: injured_person, forms: [ him, her ] }
+            end: ";"
+          - n: "2"
+            text:
+              - "The defendant personally used physical force on "
+              - { field: "injured_person.name", hint: "insert name of injured person" }
+              - " during the group assault"
+            end: ";"
+          - alt: element_3_alternative
+            or: "[OR]"
+            options:
+              - elements:
+                  - n: "3A"
+                    text:
+                      - "The amount or type of physical force the defendant used on "
+                      - { field: "injured_person.name", hint: "insert name of injured person" }
+                      - " was enough that it alone could have caused "
+                      - { field: "injured_person.name", hint: "insert name of injured person" }
+                      - " to suffer great bodily injury"
+                    end: "(;/.)"
+              - elements:
+                  - n: "3B"
+                    text:
+                      - "The physical force that the defendant used on "
+                      - { field: "injured_person.name", hint: "insert name of injured person" }
+                      - " was sufficient in combination with the force used by the others to cause "
+                      - { field: "injured_person.name", hint: "insert name of injured person" }
+                      - " to suffer great bodily injury"
+                    end: "."
+            and: "AND"
+      - - "The defendant must have applied substantial force to "
+        - { field: "injured_person.name", hint: "insert name of injured person" }
+        - ". If that force could not have caused or contributed to the great bodily injury, then it was not substantial."
+    if: if_you_conclude_that
+  - opt:
+      - - "A person is an "
+        - { em: accomplice }
+        - " if he or she is subject to prosecution for the identical crime charged against the defendant. Someone is subject to prosecution if he or she personally committed the crime or if:"
+      - elements:
+          - n: "1"
+            text: [ "He or she knew of the criminal purpose of the person who committed the crime" ]
+            end: ";"
+          - n: "2"
+            text:
+              - "He or she intended to, and did in fact, "
+              - any: aid_facilitate_promote
+                options:
+                  - [ "aid, facilitate, promote, encourage, or instigate the commission of the crime" ]
+                  - [ { sep: or }, " participate in a criminal conspiracy to commit the crime" ]
+            end: "."
+            and: "AND"
+    if: person_is_accomplice_if
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - note: "If there is an issue in the case over whether the defendant inflicted the injury “during the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+people: { injured_person: { label: "Injured person", uses: [ name ] } }

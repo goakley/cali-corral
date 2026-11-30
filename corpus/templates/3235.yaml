@@ -1,0 +1,110 @@
+# CALCRIM No. 3235. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3235"
+title: "Aggravating Factor: Numerous or Increasingly Serious Prior Convictions or Sustained Juvenile Delinquency Petitions"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2026"
+  body_sha256: "d09d5c079fb85cbf98007953d12e6558b86bb8ae728e66c791e2b28e5ec6efa7"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___[,]”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - id: convictions
+    type: multi
+    options:
+      - { id: o1, label: convictions }
+      - { id: o2, label: "sustained juvenile delinquency petitions" }
+    prompt: "Which apply? (one or more)"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_that
+    type: boolean
+    prompt: "Include “The People have alleged that ___’s prior (convictions/[or] sustained…”?"
+  - id: criminal_convictions
+    type: multi
+    options:
+      - { id: o1, label: "criminal convictions" }
+      - { id: o2, label: "sustained juvenile delinquency petitions" }
+    prompt: "Which apply? (one or more)"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt:
+            - "in Count"
+            - { opt: [ s ], if: count_plural }
+            - " "
+            - { field: "text.f1" }
+            - { opt: [ "," ], if: choice }
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether the People have proved the additional allegation that "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - "’s prior "
+        - any: convictions
+          options: [ [ convictions ], [ { sep: or }, " sustained juvenile delinquency petitions" ] ]
+        - " are numerous or of increasing seriousness."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged that "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - "’s prior "
+        - any: convictions
+          options: [ [ convictions ], [ { sep: or }, " sustained juvenile delinquency petitions" ] ]
+        - " are numerous or of increasing seriousness."
+      if: people_have_alleged_that
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant has numerous prior "
+          - any: criminal_convictions
+            options: [ [ "criminal convictions" ], [ { sep: or }, " sustained juvenile delinquency petitions" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant’s prior "
+          - any: criminal_convictions
+            options: [ [ "criminal convictions" ], [ { sep: or }, " sustained juvenile delinquency petitions" ] ]
+          - " are of increasing seriousness"
+        end: "."
+        and: "OR"
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s prior "
+    - any: criminal_convictions
+      options: [ [ "criminal convictions" ], [ { sep: or }, " sustained juvenile delinquency petitions" ] ]
+    - " are numerous or of increasing seriousness. However, all of you do not need to agree how many "
+    - any: criminal_convictions
+      options: [ [ "criminal convictions" ], [ { sep: or }, " sustained juvenile delinquency petitions" ] ]
+    - " qualify as numerous or which prior "
+    - any: criminal_convictions
+      options: [ [ "criminal convictions" ], [ { sep: or }, " sustained juvenile delinquency petitions" ] ]
+    - " were of increasing seriousness."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

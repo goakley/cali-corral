@@ -1,0 +1,20 @@
+# CALCRIM No. 3251. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3251"
+title: "Enhancement, Sentencing Factor, or Specific Factual Issue: Template—Bifurcated Trial"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "a40f5067bca4036be73e8b632b13084109f00dd4ab38a0ab05ea5b886836836c"
+review: "machine-checked"
+questions: []
+body:
+  - - "The People have alleged that "
+    - field: "text.description_enhancement_sentencing_factor"
+      hint: "insert description of enhancement, sentencing factor, or factual issue"
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - { note: "Insert elements required." }
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

@@ -136,6 +136,11 @@ function altParagraphs(b: AltParagraphsBlock, label?: string): string[] {
 }
 
 function elementLines(e: Element): string[] {
+  if (e.paras && toInlines(e.text).some((x) => x !== "")) {
+    const lead = `${e.n}. ${inlines(e.text)}${e.end}`;
+    const lines = [lead, ...altParagraphs(e.paras)];
+    return e.and !== undefined ? [e.and, ...lines] : lines;
+  }
   if (e.paras) {
     const lines = altParagraphs(e.paras, e.n);
     return e.and !== undefined ? [e.and, ...lines] : lines;

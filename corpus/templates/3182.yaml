@@ -1,0 +1,41 @@
+# CALCRIM No. 3182. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3182"
+title: "Sex Offenses: Sentencing Factors—Tying or Binding (Pen. Code, § 667.61(e)(5))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "0eb59ddf03b48dc165e77878aa20c62b52c3f2e4a1affb96c6730528d2a6ed5f"
+review: "machine-checked"
+questions:
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - field: "text.counts_charging_sex_offense"
+      hint: "insert counts charging sex offense[s] from Pen. Code, § 667.61(c)"
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant tied or bound "
+    - field: "text.name_s_alleged_victim"
+      hint: "insert name[s] of alleged victim[s] or other person[s]"
+    - " during the commission of "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - ". "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - note: "If there is an issue in the case as to whether the tying or binding occurred “during the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

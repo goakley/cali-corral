@@ -1,0 +1,50 @@
+{
+  "answers": {
+    "in_count_s": true,
+    "attempting_commit_that_those": false,
+    "lesser_crime_s": true,
+    "for_each_crime": false,
+    "if_you_find_defendant": true,
+    "people_have_alleged_that": false,
+    "fired": [
+      "o1"
+    ],
+    "struck": [
+      "o2",
+      "o4"
+    ],
+    "strike": [
+      "o1",
+      "o3"
+    ],
+    "knowingly_carried_weapon": [
+      "o2",
+      "o4",
+      "o6"
+    ],
+    "device_instrument_object_that": true,
+    "you_must_decide_whether": false,
+    "crime_plural": true,
+    "count_plural": false,
+    "allegation_plural": true,
+    "act_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description": "example description",
+    "description_weapon": "example description weapon",
+    "f1": "example f1",
+    "f4": "example f4",
+    "f6": "example f6",
+    "f7": "example f7",
+    "lesser_offense_s": "example lesser offense s"
+  }
+}

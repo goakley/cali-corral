@@ -1,0 +1,247 @@
+# CALCRIM No. 3116. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3116"
+title: "Armed With Firearm: Assault Weapon, Machine Gun, or .50 BMG Rifle (Pen. Code, § 12022(a)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, February 2012"
+  body_sha256: "a4ad033ec95ead6dbdee359f6a5ab2ca9488327a36d1073e67271048237f4c54"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: assault_weapon_machine_gun
+    type: choice
+    options:
+      - { id: o1, label: "an assault weapon" }
+      - { id: o2, label: "a machine gun" }
+      - { id: o3, label: "a .50 BMG rifle" }
+    prompt: "Choose one"
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: attempts_commit, type: boolean, prompt: "Include “or attempts to commit”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.type_weapon_from_pen"
+    prompt: "Choose one"
+  - id: is_assault_weapon
+    type: boolean
+    prompt: "Include “(A/An) ___ is an assault weapon.”?"
+  - id: shoots
+    type: multi
+    options:
+      - { id: o1, label: shoots }
+      - { id: o2, label: "is designed to shoot" }
+      - { id: o3, label: "can readily be restored to shoot" }
+    prompt: "Which apply? (one or more)"
+  - id: machine_gun_is_any
+    type: boolean
+    prompt: "Include “A machine gun is any weapon that (shoots[,]/[or] is designed to shoot…”?"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.name_weapon_deemed_by"
+    prompt: "Choose one"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: is_also_machine_gun
+    type: boolean
+    prompt: "Include “(A/An) ___ is [also] a machine gun.”?"
+  - id: that_is_not_assault
+    type: boolean
+    prompt: "Include “and that is not an assault weapon or a machine gun”?"
+  - id: q_50_bmg_rifle_is
+    type: boolean
+    prompt: "Give the paragraph beginning “A .50 BMG rifle is a center fire rifle that can fire a .50…”?"
+  - id: term_assault_weapon_machine
+    type: boolean
+    prompt: "Include “The term (assault weapon/machine gun/.50 BMG rifle) is defined in ano…”?"
+  - id: assault_weapon_machine_gun_2
+    type: boolean
+    prompt: "Include “(An assault weapon/A machine gun/A .50 BMG rifle) does not need to be…”?"
+  - id: assault_weapon_machine_gun_3
+    type: boolean
+    prompt: "Include “(An assault weapon/A machine gun/A .50 BMG rifle) does not need to be…”?"
+  - id: has_assault_weapon_machine
+    type: boolean
+    prompt: "Include “or has (an assault weapon/a machine gun/a .50 BMG rifle) available”?"
+  - { id: has_it_available, type: boolean, prompt: "Include “or has it available”?" }
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“Knows or reasonably should know that the weapon h…”)?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - field: "text.name_s_alleged_lesser"
+          hint: "insert name[s] of alleged lesser offense[s]"
+      if: lesser_crime_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that one of the principals was armed with "
+    - choice: assault_weapon_machine_gun
+      options: [ [ "an assault weapon" ], [ "a machine gun" ], [ "a .50 BMG rifle" ] ]
+    - " in the commission "
+    - { opt: [ "or attempted commission" ], if: attempted_commission }
+    - " of that crime. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "A person is a "
+    - { em: principal }
+    - " in a crime if he or she directly commits "
+    - { opt: [ "or attempts to commit" ], if: attempts_commit }
+    - " the crime or if he or she aids and abets someone else who commits "
+    - { opt: [ "or attempts to commit" ], if: attempts_commit }
+    - " the crime."
+  - - opt:
+        - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - field: "text.type_weapon_from_pen"
+          hint: "insert type of weapon from Pen. Code, § 30510 or description from § 30515"
+        - " is an "
+        - { em: "assault weapon" }
+        - "."
+      if: is_assault_weapon
+  - - opt:
+        - "A "
+        - { em: "machine gun" }
+        - " is any weapon that "
+        - any: shoots
+          options:
+            - [ shoots, { sep: "," } ]
+            - [ { sep: or }, " is designed to shoot", { sep: "," } ]
+            - [ { sep: or }, " can readily be restored to shoot" ]
+        - " automatically more than one shot by a single function of the trigger and without manual reloading."
+      if: machine_gun_is_any
+    - " "
+    - opt:
+        - { choice: a_or_an_2, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - field: "text.name_weapon_deemed_by"
+          hint: "insert name of weapon deemed by the federal Bureau of Alcohol, Tobacco, and Firearms as readily convertible to a machine gun"
+        - " is "
+        - { opt: [ also ], if: also }
+        - " a "
+        - { em: "machine gun." }
+      if: is_also_machine_gun
+  - opt:
+      - - "A "
+        - { em: ".50 BMG rifle" }
+        - " is a center fire rifle that can fire a .50 BMG cartridge "
+        - { opt: [ "and that is not an assault weapon or a machine gun" ], if: that_is_not_assault }
+        - ". A "
+        - { em: ".50 BMG cartridge" }
+        - " is a cartridge that is designed and intended to be fired from a center fire rifle and that has all three of the following characteristics:"
+      - elements:
+          - n: "1"
+            text: [ "The overall length is 5.54 inches from the base to the tip of the bullet" ]
+            end: ";"
+          - n: "2"
+            text: [ "The bullet diameter for the cartridge is from .510 to, and including, .511 inch" ]
+            end: ";"
+          - n: "3"
+            text:
+              - "The case base diameter for the cartridge is from .800 inch to, and including, .804 inch"
+            end: "."
+            and: "AND"
+    if: q_50_bmg_rifle_is
+  - - opt:
+        - "The term "
+        - choice: assault_weapon_machine_gun
+          options: [ [ { em: "assault weapon" } ], [ { em: "machine gun" } ], [ { em: ".50 BMG rifle" } ] ]
+        - " is defined in another instruction."
+      if: term_assault_weapon_machine
+  - - opt:
+        - choice: assault_weapon_machine_gun
+          options: [ [ "An assault weapon" ], [ "A machine gun" ], [ "A .50 BMG rifle" ] ]
+        - " does not need to be in working order if it was designed to shoot and appears capable of shooting."
+      if: assault_weapon_machine_gun_2
+    - " "
+    - opt:
+        - choice: assault_weapon_machine_gun
+          options: [ [ "An assault weapon" ], [ "A machine gun" ], [ "A .50 BMG rifle" ] ]
+        - " does not need to be loaded."
+      if: assault_weapon_machine_gun_3
+  - - "A principal is "
+    - { em: armed }
+    - " with "
+    - choice: assault_weapon_machine_gun
+      options: [ [ "an assault weapon" ], [ "a machine gun" ], [ "a .50 BMG rifle" ] ]
+    - " when that person:"
+  - elements:
+      - n: "1"
+        text:
+          - "Carries "
+          - choice: assault_weapon_machine_gun
+            options: [ [ "an assault weapon" ], [ "a machine gun" ], [ "a .50 BMG rifle" ] ]
+          - " "
+          - opt:
+              - "or has "
+              - choice: assault_weapon_machine_gun
+                options: [ [ "an assault weapon" ], [ "a machine gun" ], [ "a .50 BMG rifle" ] ]
+              - " available"
+            if: has_assault_weapon_machine
+          - " for use in either offense or defense in connection with the crime"
+          - { opt: [ s ], if: crime_plural }
+          - " charged in Count"
+          - { opt: [ s ], if: count_plural }
+          - " "
+          - { field: "text.f5" }
+          - " "
+          - opt:
+              - "or the lesser crime"
+              - { opt: [ s ], if: crime_plural }
+              - " of "
+              - field: "text.name_s_alleged_lesser"
+                hint: "insert name[s] of alleged lesser offense[s]"
+            if: lesser_crime_s
+        end: ";"
+      - n: "2"
+        text:
+          - "Knows that he or she is carrying the weapon "
+          - { opt: [ "or has it available" ], if: has_it_available }
+        end: "(./;)"
+        and: "[AND]"
+      - { note: "See Bench Notes regarding element 3.", governs: [ element_3 ] }
+      - n: "3"
+        text:
+          - "Knows or reasonably should know that the weapon has characteristics that make it "
+          - choice: assault_weapon_machine_gun
+            options: [ [ "an assault weapon" ], [ "a machine gun" ], [ "a .50 BMG rifle" ] ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - note: "If there is an issue in the case over whether the principal was armed with the firearm “in the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

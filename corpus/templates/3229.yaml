@@ -1,0 +1,307 @@
+# CALCRIM No. 3229. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3229"
+title: "Aggravating Factor: Threatened, Prevented, Dissuaded, Etc. Witnesses"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026*"
+  body_sha256: "832df1030fb96d223c0b08e4c0fed772dbeb8f2901d54d1dcb467d2d9e4d2d64"
+review: "machine-checked"
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: threatened_witnesses
+    type: multi
+    options:
+      - { id: o1, label: "threatened witnesses" }
+      - { id: o2, label: "unlawfully prevented or dissuaded witnesses from testifying" }
+      - { id: o3, label: "suborned perjury" }
+      - { id: o4, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_that
+    type: boolean
+    prompt: "Include “The People have alleged that the defendant [in Count[s] ___] (threate…”?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - id: threatened_witness_es
+    type: multi
+    options:
+      - { id: o1, label: "threatened [a ]witness[es]" }
+      - { id: o2, label: "prevented [a ]witness[es] from testifying" }
+      - { id: o3, label: "dissuaded [a ]witness[es] from testifying" }
+      - { id: o4, label: "suborned perjury" }
+      - { id: o5, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: person_defendant_reasonably_believed
+    type: boolean
+    prompt: "Include “or a person the defendant reasonably believed to be someone”?"
+  - id: peace_officer
+    type: multi
+    options:
+      - { id: o1, label: "peace officer" }
+      - { id: o2, label: prosecutor }
+      - { id: o3, label: "probation or parole officer" }
+      - { id: o4, label: "correctional officer" }
+      - { id: o5, label: "judicial officer" }
+    prompt: "Which apply? (one or more)"
+  - id: who_knows_about
+    type: multi
+    options:
+      - { id: o1, label: "Give the appropriate bracketed paragraph[s]." }
+      - { id: o2, label: "Whose declaration under oath has been or may be received as evidence" }
+      - id: o3
+        label: "Who has reported a crime to a (peace officer[,]/[or] prosecutor[,]/[or] probati…"
+    prompt: "Which apply? (one or more)"
+  - id: element_choice
+    type: boolean
+    prompt: "Include element • (“Who has been served with a subpoena issued under…”)?"
+  - id: as_used_here_witness
+    type: boolean
+    prompt: "Give the paragraph beginning “As used here, witness means someone [or a person the defend…”?"
+  - id: threat_may_be_oral
+    type: boolean
+    prompt: "Include “A threat may be oral or written and may be implied by a pattern of co…”?"
+  - id: defendant_does_not_have
+    type: boolean
+    prompt: "Include “The defendant does not have to communicate the threat directly to the…”?"
+  - id: intend_have_someone_else
+    type: boolean
+    prompt: "Include “or intend to have someone else do so”?"
+  - id: someone_who_intends_that
+    type: boolean
+    prompt: "Include “Someone who intends that a statement be understood as a threat does n…”?"
+  - id: dissuaded_means_persuaded_advised
+    type: boolean
+    prompt: "Include “Dissuaded means persuaded or advised not to do something.”?"
+  - { id: a_4, type: boolean, prompt: "Include “a”?" }
+  - id: suborned_perjury_means_encouraged
+    type: boolean
+    prompt: "Include “Suborned perjury means encouraged, induced, or assisted witnesses to…”?"
+  - id: induced_means_persuaded_convinced
+    type: boolean
+    prompt: "Include “Induced means persuaded, convinced, influenced, or instructed.”?"
+  - { id: a_5, type: boolean, prompt: "Include “a”?" }
+  - { id: a_6, type: boolean, prompt: "Include “a”?" }
+  - { id: a_7, type: boolean, prompt: "Include “a”?" }
+  - { id: a_8, type: boolean, prompt: "Include “a”?" }
+  - { id: a_9, type: boolean, prompt: "Include “a”?" }
+  - { id: a_10, type: boolean, prompt: "Include “a”?" }
+  - id: threatening_witness_es
+    type: multi
+    options:
+      - { id: o1, label: "threatening [a ]witness[es]" }
+      - { id: o2, label: "preventing [a ]witness[es] from testifying" }
+      - { id: o3, label: "dissuading [a ]witness[es] from testifying" }
+      - { id: o4, label: "suborning perjury" }
+      - { id: o5, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+  - { id: witness_plural, type: boolean, prompt: "Include the “s” in “witness[s]”?" }
+  - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether"
+        - { opt: [ ", for each crime," ], if: for_each_crime }
+        - " the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " that the defendant "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+          if: in_count_s
+        - " "
+        - any: threatened_witnesses
+          options:
+            - [ "threatened witnesses", { sep: "," } ]
+            - [ { sep: "or " }, "unlawfully prevented or dissuaded witnesses from testifying", { sep: "," } ]
+            - [ { sep: "or " }, "suborned perjury", { sep: "," } ]
+            - - { sep: "or " }
+              - field: "text.other_illegal_activity_that"
+                hint: "insert other illegal activity that interfered with the judicial process"
+        - "."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged that the defendant "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f5" } ]
+          if: in_count_s
+        - " "
+        - any: threatened_witnesses
+          options:
+            - [ "threatened witnesses", { sep: "," } ]
+            - [ { sep: "or " }, "unlawfully prevented or dissuaded witnesses from testifying", { sep: "," } ]
+            - [ { sep: "or " }, "suborned perjury", { sep: "," } ]
+            - - { sep: "or " }
+              - field: "text.other_illegal_activity_that"
+                hint: "insert other illegal activity that interfered with the judicial process"
+        - "."
+      if: people_have_alleged_that
+  - - "To prove this allegation, the People must prove that the defendant "
+    - any: threatened_witness_es
+      options:
+        - [ "threatened ", { opt: [ "a " ], if: a }, witness, { opt: [ es ], if: witness_plural } ]
+        - - { sep: "or " }
+          - "prevented "
+          - { opt: [ "a " ], if: a_2 }
+          - witness
+          - { opt: [ es ], if: witness_plural }
+          - " from testifying"
+        - - { sep: "or " }
+          - "dissuaded "
+          - { opt: [ "a " ], if: a_3 }
+          - witness
+          - { opt: [ es ], if: witness_plural }
+          - " from testifying"
+        - [ { sep: "or " }, "suborned perjury" ]
+        - - { sep: "or " }
+          - field: "text.other_illegal_activity_that"
+            hint: "insert other illegal activity that interfered with the judicial process"
+    - "."
+  - opt:
+      - - "As used here, "
+        - { em: witness }
+        - " means someone "
+        - opt: [ "or a person the defendant reasonably believed to be someone" ]
+          if: person_defendant_reasonably_believed
+        - ":"
+      - alts: who_knows_about
+        or: "[OR]"
+        options:
+          - note: "Give the appropriate bracketed paragraph[s]."
+            text: [ "Who knows about the existence or nonexistence of facts relating to a crime" ]
+            end: "(;/.)"
+          - text: [ "Whose declaration under oath has been or may be received as evidence" ]
+            end: "(;/.)"
+          - text:
+              - "Who has reported a crime to a "
+              - any: peace_officer
+                options:
+                  - [ "peace officer", { sep: "," } ]
+                  - [ { sep: or }, " prosecutor", { sep: "," } ]
+                  - [ { sep: or }, " probation or parole officer", { sep: "," } ]
+                  - [ { sep: or }, " correctional officer", { sep: "," } ]
+                  - [ { sep: or }, " judicial officer" ]
+            end: "(;/.)"
+        bulleted: true
+      - elements:
+          - n: "•"
+            text:
+              - "Who has been served with a subpoena issued under the authority of any state or federal court"
+            end: "."
+            and: "OR"
+            if: element_choice
+        style: bullet
+    if: as_used_here_witness
+  - - opt:
+        - "A threat may be oral or written and may be implied by a pattern of conduct or a combination of statements and conduct."
+      if: threat_may_be_oral
+  - - opt:
+        - "The defendant does not have to communicate the threat directly to the intended victim, but may do so through someone else."
+      if: defendant_does_not_have
+  - - opt:
+        - "Someone who intends that a statement be understood as a threat does not have to actually intend to carry out the threatened act "
+        - { opt: [ "or intend to have someone else do so" ], if: intend_have_someone_else }
+        - "."
+      if: someone_who_intends_that
+  - - opt: [ { em: "Dissuaded" }, " means persuaded or advised not to do something." ]
+      if: dissuaded_means_persuaded_advised
+  - - opt:
+        - { em: "Suborned perjury" }
+        - " means encouraged, induced, or assisted witnesses to willfully make "
+        - { opt: [ "a " ], if: a_4 }
+        - "false statement"
+        - { opt: [ s ], if: statement_plural }
+        - " under oath. In order to find that the defendant suborned perjury, the People must prove, beyond a reasonable doubt, not only that the sworn statement was actually false, but also that the defendant, at the time "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " encouraged, induced, or assisted the witness"
+        - "("
+        - es
+        - ")"
+        - " to make the statement, knew that it was false."
+      if: suborned_perjury_means_encouraged
+  - - opt: [ { em: "Induced" }, " means persuaded, convinced, influenced, or instructed." ]
+      if: induced_means_persuaded_convinced
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant "
+    - any: threatened_witness_es
+      options:
+        - [ "threatened ", { opt: [ "a " ], if: a_5 }, witness, { opt: [ es ], if: witness_plural } ]
+        - - { sep: "or " }
+          - "prevented "
+          - { opt: [ "a " ], if: a_6 }
+          - witness
+          - { opt: [ es ], if: witness_plural }
+          - " from testifying"
+        - - { sep: "or " }
+          - "dissuaded "
+          - { opt: [ "a " ], if: a_7 }
+          - witness
+          - { opt: [ es ], if: witness_plural }
+          - " from testifying"
+        - [ { sep: "or " }, "suborned perjury" ]
+        - - { sep: "or " }
+          - field: "text.other_illegal_activity_that"
+            hint: "insert other illegal activity that interfered with the judicial process"
+    - ". However, all of you do not need to agree on which act"
+    - { opt: [ s ], if: act_plural }
+    - " or conduct constitutes "
+    - any: threatening_witness_es
+      options:
+        - [ "threatening ", { opt: [ "a " ], if: a_8 }, witness, { opt: [ es ], if: witness_plural } ]
+        - - { sep: "or " }
+          - "preventing "
+          - { opt: [ "a " ], if: a_9 }
+          - witness
+          - { opt: [ es ], if: witness_plural }
+          - " from testifying"
+        - - { sep: "or " }
+          - "dissuading "
+          - { opt: [ "a " ], if: a_10 }
+          - witness
+          - { opt: [ es ], if: witness_plural }
+          - " from testifying"
+        - [ { sep: "or " }, "suborning perjury" ]
+        - - { sep: "or " }
+          - field: "text.other_illegal_activity_that"
+            hint: "insert other illegal activity that interfered with the judicial process"
+    - "."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s conduct was distinctively worse than an ordinary commission of the underlying crime."
+  - - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

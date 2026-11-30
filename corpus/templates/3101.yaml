@@ -1,0 +1,68 @@
+# CALCRIM No. 3101. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3101"
+title: "Prior Conviction: Bifurcated Trial (Pen. Code, §§ 1025, 1158)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2020, March 2022"
+  body_sha256: "06c3fcede07a3ba49c7dfec878f03d152f374e8ae0382ddf50f5ecb0314eb7ac"
+review: "machine-checked"
+questions:
+  - id: another_other
+    type: choice
+    options: [ { id: o1, label: another }, { id: o2, label: other } ]
+    prompt: "Choose one"
+  - id: for_which_judgment_was
+    type: boolean
+    prompt: "Include “for which judgment was entered”?"
+  - { id: and, type: boolean, prompt: "Include “AND”?" }
+  - id: in_deciding_whether_people
+    type: boolean
+    prompt: "Include “In deciding whether the People have proved the allegation[s], conside…”?"
+  - id: any
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: any } ]
+    prompt: "Choose one"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: exhibit_plural, type: boolean, prompt: "Include the “s” in “exhibit[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - - "The People have alleged that the defendant was previously convicted of "
+    - { choice: another_other, options: [ [ another ], [ other ] ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - ". It has already been determined that the defendant is the person named in exhibit"
+    - { opt: [ s ], if: exhibit_plural }
+    - " "
+    - field: "text.number_s_description_s"
+      hint: "insert number[s] or description[s] of exhibit[s]"
+    - ". You must decide whether the evidence proves that the defendant was convicted of the alleged crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - [ "The People allege that the defendant has been convicted of:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A violation of "
+          - { field: "text.code_section_s_alleged", hint: "insert code section[s] alleged" }
+          - ", "
+          - { opt: [ "for which judgment was entered" ], if: for_which_judgment_was }
+          - " on "
+          - { field: "text.date_conviction_judgment", hint: "insert date of conviction/judgment" }
+          - ", in the "
+          - { field: "text.name_court", hint: "insert name of court" }
+          - ", Case Number "
+          - { field: "text.docket_case_number", hint: "insert docket or case number" }
+        end: "(;/.)"
+        label: bracketed
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged." } ], if: and } ]
+  - - opt:
+        - "In deciding whether the People have proved the allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - ", consider only the evidence presented in this proceeding. Do not consider your verdict or any evidence from the earlier part of the trial."
+      if: in_deciding_whether_people
+  - - "You may not return a finding that "
+    - { choice: any, options: [ [ the ], [ any ] ] }
+    - " alleged conviction has or has not been proved unless all 12 of you agree on that finding."

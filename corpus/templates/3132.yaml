@@ -1,0 +1,105 @@
+# CALCRIM No. 3132. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3132"
+title: "Personally Armed With Firearm: Unlawfully Armed When Arrested (Pen. Code, § 1203.06(a)(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, February 2012"
+  body_sha256: "c3f6980f9b0aac0b9a634c41773569e16c2554d54c094deca0ffab0c3762038d"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction.”?"
+  - id: firearm_does_not_need
+    type: boolean
+    prompt: "Include “A firearm does not need to be in working order if it was designed to…”?"
+  - id: firearm_does_not_need_2
+    type: boolean
+    prompt: "Include “A firearm does not need to be loaded.”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - field: "text.name_s_alleged_lesser"
+          hint: "insert name[s] of alleged lesser offense[s]"
+      if: lesser_crime_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant was unlawfully armed with a firearm when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " arrested for that crime. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was personally armed with a firearm when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " arrested for the crime"
+        end: ";"
+      - { n: "2", text: [ "The defendant possessed the firearm unlawfully" ], end: ".", and: "AND" }
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt: [ "The term ", { em: firearm }, " is defined in another instruction." ]
+      if: term_firearm_is_defined
+  - - opt:
+        - "A firearm does not need to be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_does_not_need
+    - " "
+    - { opt: [ "A firearm does not need to be loaded." ], if: firearm_does_not_need_2 }
+  - [ "A person is ", { em: armed }, " with a firearm when that person:" ]
+  - elements:
+      - n: "1"
+        text: [ "Carries a firearm or has a firearm available for use in either offense or defense" ]
+        end: ";"
+      - n: "2"
+        text: [ "Knows that he or she is carrying the firearm or has it available for use" ]
+        end: "."
+        and: "AND"
+  - - "Other instructions explain what is necessary for the People to prove that the defendant possessed the firearm unlawfully. You must apply those instructions when you decide whether the People have proved this additional allegation."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

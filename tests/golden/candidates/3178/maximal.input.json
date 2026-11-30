@@ -1,0 +1,36 @@
+{
+  "answers": {
+    "for_each_crime": true,
+    "you_must_decide_whether": true,
+    "room_within_inhabited_house": true,
+    "house_room_within_inhabited": "o5",
+    "room_within_house": true,
+    "house_room_within_house": "o5",
+    "before_he_she_escaped": true,
+    "structure_garage_office": "o4",
+    "house_includes_any_structure": true,
+    "who_was_not_his": true,
+    "using_force_duress_menace": "o3",
+    "defendant_intended_commit_rape": true,
+    "will_give_have_given": "o2",
+    "decide_whether_defendant_intended": true,
+    "person_has_reached_place": true,
+    "crime_plural": true,
+    "count_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "counts_charging_sex_offense": "example counts charging sex offense",
+    "description": "example description",
+    "sex_offense_s_from": "example sex offense s from",
+    "sex_offense_s_other": "example sex offense s other"
+  }
+}

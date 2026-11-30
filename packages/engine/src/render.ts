@@ -432,6 +432,17 @@ function renderElements(
   const before = continues ? 1 : 0;
   const push = (e: Element, number: number, last: boolean, label?: string): void => {
     noteUnbalanced(e, ctx);
+    // A lead-in finished by alternative paragraphs (3218: "1. In the
+    // commission of the crime, the defendant" / "[sold … property for value;]"
+    // [OR] "[acted together with another person …;]").
+    if (e.paras && toInlines(e.text).some((x) => x !== "")) {
+      const lead = inlines(e.text, ctx, undefined, undefined);
+      if (e.end) lead.push({ text: e.end });
+      const blk: RenderedBlock = { kind: "element", depth, number, runs: lead };
+      if (label !== undefined) blk.label = label;
+      out.push(blk, ...altParagraphRuns(e.paras, ctx, undefined, last));
+      return;
+    }
     if (e.paras) {
       out.push(
         ...altParagraphRuns(
@@ -510,8 +521,16 @@ function renderElements(
     const g = p.g;
     noteUnbalanced(g, ctx);
     for (const oi of p.selected) noteUnbalanced(g.options[oi]!, ctx);
-    if (!plain && atEnd && count >= 2 && g.and !== undefined)
-      out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.and) }] });
+    if (!plain && atEnd && count >= 2 && g.and !== undefined) {
+      // "AND [EITHER]" (3102): EITHER only when more than one alternative follows.
+      const text =
+        g.and === "AND [EITHER]"
+          ? p.selected.length > 1
+            ? "AND EITHER"
+            : "AND"
+          : unbracket(g.and);
+      out.push({ kind: "conj", depth, runs: [{ text }] });
+    }
     // A conjunction printed between the parts of one alternative ("5A. …; AND 5B. …").
     const inner = (e: Element, k: number): void => {
       if (k > 0 && e.and !== undefined)
@@ -555,7 +574,7 @@ function renderElements(
           isFinal(oi, k),
           style === "alpha" || style === "upper"
             ? letterLabel(style, n, e.n)
-            : `${n}${e.n.replace(/^\d+/, "")}`,
+            : `${n}${e.n.replace(/^\d+/, "").replace(/^\[([A-Z])\]$/, "$1")}`,
         );
       });
     });
@@ -831,7 +850,7 @@ function anyNode(n: AnyNode, ctx: Ctx): Run[] {
     if (rank > 0) {
       runs.push(textRun(" ", origin));
       if (word !== undefined && (!hasComma || rank === count - 1))
-        runs.push(textRun(word + " ", origin));
+        runs.push(textRun(word.trim() + " ", origin));
     }
     runs.push(...inlines(opt, ctx, origin, { rank, count, hasCommaSeps: hasComma }));
     if (hasComma && count >= 3 && rank < count - 1) runs.push(textRun(comma, origin));

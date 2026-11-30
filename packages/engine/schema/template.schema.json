@@ -593,7 +593,7 @@
           }
         },
         "and": {
-          "enum": ["AND", "[AND]", "OR", "[OR]"]
+          "enum": ["AND", "[AND]", "OR", "[OR]", "AND [EITHER]"]
         },
         "andOutside": {
           "const": true

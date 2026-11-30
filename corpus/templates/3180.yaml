@@ -1,0 +1,303 @@
+# CALCRIM No. 3180. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3180"
+title: "Sex Offenses: Sentencing Factors—Burglary (Pen. Code, § 667.61(e)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "bbefd68a4763be607bfd056867c93903d7b07390bc7753f5a0488afea33dcee5"
+review: "machine-checked"
+questions:
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: room_within_inhabited_house
+    type: boolean
+    prompt: "Include “or a room within an inhabited house”?"
+  - id: house_room_within_inhabited
+    type: choice
+    options:
+      - { id: o1, label: "house [or a room within an inhabited house]" }
+      - { id: o2, label: vessel }
+      - { id: o3, label: "floating home" }
+      - { id: o4, label: "trailer coach" }
+      - { id: o5, label: "part of a building" }
+    prompt: "Choose one"
+  - id: building_inhabited_house_room
+    type: choice
+    options:
+      - { id: o1, label: "a building" }
+      - id: o2
+        label: "an inhabited (house [or a room within an inhabited house]/vessel/floating home/…"
+    prompt: "Choose one"
+  - id: room_within_house
+    type: boolean
+    prompt: "Include “or a room within the house”?"
+  - id: building_house_room_within
+    type: choice
+    options:
+      - { id: o1, label: building }
+      - { id: o2, label: "house [or a room within the house]" }
+      - { id: o3, label: vessel }
+      - { id: o4, label: "floating home" }
+      - { id: o5, label: "trailer coach" }
+      - { id: o6, label: "part of a building" }
+    prompt: "Choose one"
+  - id: theft
+    type: multi
+    options: [ { id: o1, label: theft }, { id: o2, label: "___" } ]
+    prompt: "Which apply? (one or more)"
+  - id: before_he_she_escaped
+    type: boolean
+    prompt: "Include “before (he/she) escaped to a place of temporary safety”?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“When the defendant committed ___, the building wa…”)?"
+  - id: house_room_within_inhabited_2
+    type: boolean
+    prompt: "Include “A (house [or a room within an inhabited house]/vessel/floating home/t…”?"
+  - id: structure_garage_office
+    type: choice
+    options:
+      - { id: o1, label: structure }
+      - { id: o2, label: garage }
+      - { id: o3, label: office }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: house_includes_any_structure
+    type: boolean
+    prompt: "Include “A house includes any (structure/garage/office/___) that is attached t…”?"
+  - { id: by_larceny, type: boolean, prompt: "Include “by larceny”?" }
+  - id: remove_it_from_owner
+    type: boolean
+    prompt: "Include “or to remove it from the owner’s possession for so extended a period…”?"
+  - id: defendant_intended_commit_theft
+    type: boolean
+    prompt: "Include “The defendant intended to commit theft [by larceny] if (he/she) inten…”?"
+  - { id: who_was_not_his, type: boolean, prompt: "Include “who was not his wife”?" }
+  - id: using_force_duress_menace
+    type: choice
+    options:
+      - id: o1
+        label: "using force, duress, menace, or fear of immediate and unlawful bodily injury to…"
+      - id: o2
+        label: "threatening to retaliate against her or against a third person with a reasonabl…"
+      - id: o3
+        label: "threatening to have her or a third person incarcerated, arrested, or deported"
+    prompt: "Choose one"
+  - id: defendant_intended_commit_rape
+    type: boolean
+    prompt: "Include “The defendant intended to commit rape if he intended to have sexual i…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: decide_whether_defendant_intended
+    type: boolean
+    prompt: "Include “To decide whether the defendant intended to commit ___, please refer…”?"
+  - id: person_has_reached_place
+    type: boolean
+    prompt: "Include “A person has reached a place of temporary safety if (he/she) has succ…”?"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the defendant actually committed…”?"
+  - id: burglary_was_committed_if
+    type: boolean
+    prompt: "Include “The burglary was committed if the defendant entered with the intent t…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant intended to commit (theft/[or] _…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - field: "text.counts_charging_sex_offense"
+      hint: "insert counts charging sex offense[s] from Pen. Code, § 667.61(c)"
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant committed the crime during the commission of a burglary. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant entered "
+          - choice: building_inhabited_house_room
+            options:
+              - [ "a building" ]
+              - - "an inhabited "
+                - choice: house_room_within_inhabited
+                  options:
+                    - - "house "
+                      - { opt: [ "or a room within an inhabited house" ], if: room_within_inhabited_house }
+                    - [ vessel ]
+                    - [ "floating home" ]
+                    - [ "trailer coach" ]
+                    - [ "part of a building" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant entered the "
+          - choice: building_house_room_within
+            options:
+              - [ building ]
+              - [ "house ", { opt: [ "or a room within the house" ], if: room_within_house } ]
+              - [ vessel ]
+              - [ "floating home" ]
+              - [ "trailer coach" ]
+              - [ "part of a building" ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit "
+          - any: theft
+            options:
+              - [ theft ]
+              - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+        end: ";"
+      - n: "3"
+        text:
+          - "After the defendant entered the "
+          - choice: building_house_room_within
+            options:
+              - [ building ]
+              - [ "house ", { opt: [ "or a room within the house" ], if: room_within_house } ]
+              - [ vessel ]
+              - [ "floating home" ]
+              - [ "trailer coach" ]
+              - [ "part of a building" ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " committed "
+          - field: "text.sex_offense_s_from"
+            hint: "insert sex offense[s] from Pen. Code, § 667.61(c)"
+          - " "
+          - opt:
+              - "before "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " escaped to a place of temporary safety"
+            if: before_he_she_escaped
+        end: "(./;)"
+        and: "[AND]"
+      - note: "Give element 4 only if prosecution alleges defendant entered a building that does not meet definition of inhabited dwelling."
+        governs: [ element_4 ]
+      - n: "4"
+        text:
+          - "When the defendant committed "
+          - field: "text.sex_offense_s_from"
+            hint: "insert sex offense[s] from Pen. Code, § 667.61(c)"
+          - ", the building was closed to the public"
+        end: "."
+        and: "AND"
+        if: element_4
+  - - opt:
+        - "A "
+        - choice: house_room_within_inhabited
+          options:
+            - - "house "
+              - { opt: [ "or a room within an inhabited house" ], if: room_within_inhabited_house }
+            - [ vessel ]
+            - [ "floating home" ]
+            - [ "trailer coach" ]
+            - [ "part of a building" ]
+        - " is "
+        - { em: inhabited }
+        - " if someone uses it as a dwelling, whether or not someone is inside at the time of the alleged entry."
+      if: house_room_within_inhabited_2
+  - - opt:
+        - "A "
+        - { em: house }
+        - " includes any "
+        - choice: structure_garage_office
+          options:
+            - [ structure ]
+            - [ garage ]
+            - [ office ]
+            - [ { field: "text.description", hint: "insert description" } ]
+        - " that is attached to the house and functionally connected with it."
+      if: house_includes_any_structure
+  - { note: "Alternative A—theft" }
+  - - opt:
+        - "The defendant intended to commit theft "
+        - { opt: [ "by larceny" ], if: by_larceny }
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended to take property owned by someone else, without the owner’s consent, to deprive the owner of it permanently "
+        - opt:
+            - "or to remove it from the owner’s possession for so extended a period of time that the owner would be deprived of a major portion of the value or enjoyment of the property"
+          if: remove_it_from_owner
+        - ", to move the property, even a small distance, and to keep it for any period of time, however brief."
+      if: defendant_intended_commit_theft
+  - { note: "Alternative B—rape by force, fear, or threats" }
+  - - opt:
+        - "The defendant intended to commit rape if he intended to have sexual intercourse with a woman "
+        - { opt: [ "who was not his wife" ], if: who_was_not_his }
+        - ", without her consent, by "
+        - choice: using_force_duress_menace
+          options:
+            - - "using force, duress, menace, or fear of immediate and unlawful bodily injury to her or to another person"
+            - - "threatening to retaliate against her or against a third person with a reasonable possibility that the threat would be carried out"
+            - [ "threatening to have her or a third person incarcerated, arrested, or deported" ]
+        - "."
+      if: defendant_intended_commit_rape
+  - { note: "Alternative C—other felony" }
+  - - opt:
+        - "To decide whether the defendant intended to commit "
+        - field: "text.other_felony_felonies_alleged"
+          hint: "insert other felony/felonies alleged"
+        - ", please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+      if: decide_whether_defendant_intended
+  - - opt:
+        - "A person has "
+        - { em: "reached a place of temporary safety" }
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: has, pl: have }
+        - " successfully escaped from the scene of the crime and is no longer being pursued."
+      if: person_has_reached_place
+  - - opt:
+        - "The burglary was committed if the defendant entered with the intent to commit "
+        - any: theft
+          options:
+            - [ theft ]
+            - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+        - ". The defendant does not need to have actually committed that crime as long as "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " entered with the intent to do so. "
+        - opt:
+            - "The People do not have to prove that the defendant actually committed "
+            - any: theft
+              options:
+                - [ theft ]
+                - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+            - "."
+          if: people_do_not_have
+      if: burglary_was_committed_if
+  - - opt:
+        - "The People allege that the defendant intended to commit "
+        - any: theft
+          options:
+            - [ theft ]
+            - [ { sep: or }, " ", { field: "text.one_more_felonies", hint: "insert one or more felonies" } ]
+        - ". You may not find this allegation true unless you all agree that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended to commit one of those crimes at the time of the entry. You do not need to all agree on which one of those crimes "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " intended."
+      if: people_allege_that_defendant
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

@@ -1,0 +1,91 @@
+# CALCRIM No. 3201. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3201"
+title: "Controlled Substance: Quantity—Manufacture of Controlled Substance (Health & Saf. Code, § 11379.8)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "b6eb2747362b3d06849cbc86df1139f6a3d98d83585a88022082540434993285"
+review: "machine-checked"
+questions:
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: manufacturing
+    type: choice
+    options: [ { id: o1, label: manufacturing }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: weight_volume
+    type: choice
+    options: [ { id: o1, label: weight }, { id: o2, label: volume } ]
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant was substantially involved in the d…”)?"
+  - id: in_deciding_whether_required
+    type: boolean
+    prompt: "Include “In deciding whether the required (weight/volume) has been proved, do…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - field: "text.counts_charging_manufacturing_processing"
+      hint: "insert counts charging manufacturing or processing of controlled substance"
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the crime involved more than a specified amount of the controlled substance. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A substance used in, to be used in, or produced during the "
+          - choice: manufacturing
+            options:
+              - [ manufacturing ]
+              - - field: "text.description_alleged_other_process"
+                  hint: "insert description of alleged other process"
+          - " process contained "
+          - field: "text.controlled_substance_from_health"
+            hint: "insert controlled substance from Health & Saf. Code, §§ 11054–11058"
+        end: ";"
+      - n: "2"
+        text:
+          - "The substance containing "
+          - { field: "text.controlled_substance", hint: "insert controlled substance" }
+          - " was more than "
+          - { field: "text.quantity_alleged", hint: "insert quantity alleged" }
+          - " by "
+          - { choice: weight_volume, options: [ [ weight ], [ volume ] ] }
+        end: "(./;)"
+        and: "[AND]"
+      - note: "Give element 3 if enhancement alleged in conspiracy count."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant was substantially involved in the direction or supervision of, or in a significant portion of the financing of, the "
+          - choice: manufacturing
+            options:
+              - [ manufacturing ]
+              - - field: "text.description_alleged_other_process"
+                  hint: "insert description of alleged other process"
+          - " of "
+          - { field: "text.controlled_substance", hint: "insert controlled substance" }
+        end: "."
+        and: "AND"
+        if: element_3
+  - - opt:
+        - "In deciding whether the required "
+        - { choice: weight_volume, options: [ [ weight ], [ volume ] ] }
+        - " has been proved, do not take into account plant or vegetable material."
+      if: in_deciding_whether_required
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

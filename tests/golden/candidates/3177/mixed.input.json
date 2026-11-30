@@ -1,0 +1,24 @@
+{
+  "answers": {
+    "for_each_crime": true,
+    "you_must_decide_whether": false,
+    "it_is_not_required": true,
+    "someone_acts_for_purpose": false,
+    "someone_acts_for_purpose_2": true,
+    "someone_acts_with_sadistic": false,
+    "crime_plural": true,
+    "count_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "counts_charging_sex_offense": "example counts charging sex offense"
+  }
+}

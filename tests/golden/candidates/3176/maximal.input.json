@@ -1,0 +1,36 @@
+{
+  "answers": {
+    "for_each_crime": true,
+    "you_must_decide_whether": true,
+    "disabled_disfigured_someone": [
+      "o1",
+      "o2"
+    ],
+    "permanently_disable_disfigure": [
+      "o1",
+      "o2"
+    ],
+    "disfiguring_injury_may_be": true,
+    "people_do_not_have": true,
+    "crime_plural": true,
+    "count_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "other_person": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "counts_charging_sex_offense": "example counts charging sex offense"
+  }
+}

@@ -127,7 +127,9 @@ function matchAngle(s: string, start: number): number {
 /** Marks an option that is a bound pronoun (removed before output). */
 const PRONOUN_MARK = "\u0000pronoun";
 const PRONOUN_PAIRS = new Set(["he/she", "him/her", "his/her", "his/hers", "himself/herself"]);
-const SEP_RE = /^\[(or|and|nor|and\/or|\s*,\s*|;)\]$/;
+// A word connector may be printed with a space inside its bracket: "[or ]"
+// (1704, 3225), "[ or]" (3218).
+const SEP_RE = /^\[(\s*(?:or|and|nor|and\/or)\s*|\s*,\s*|;)\]$/;
 
 class Drafter {
   questions: Question[] = [];

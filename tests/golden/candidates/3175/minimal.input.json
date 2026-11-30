@@ -1,0 +1,29 @@
+{
+  "answers": {
+    "for_each_crime": false,
+    "you_must_decide_whether": false,
+    "made_him_her_move": false,
+    "element_5": false,
+    "crime_plural": false,
+    "count_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "victim": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "counts_charging_sex_offense": "example counts charging sex offense",
+    "sex_offense_s_from": "example sex offense s from"
+  }
+}

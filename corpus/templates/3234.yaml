@@ -1,0 +1,102 @@
+# CALCRIM No. 3234. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3234"
+title: "Aggravating Factor: Serious Danger to Society"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026"
+  body_sha256: "a96599b59d6dcf9417bffad818c48b116e3779b555a1ebe84900254714280adc"
+review: "machine-checked"
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_that
+    type: boolean
+    prompt: "Include “The People have alleged that ___ has engaged in violent conduct, to w…”?"
+  - id: defendant_background
+    type: boolean
+    prompt: "Include “and the defendant’s background”?"
+  - id: as_well_as_evidence
+    type: boolean
+    prompt: "Include “as well as evidence about the defendant’s background”?"
+  - id: determine_whether_defendant_is
+    type: boolean
+    prompt: "Include “To determine whether the defendant is a serious danger to society, yo…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether the People have proved the additional allegation that "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - " has engaged in violent conduct, to wit: "
+        - { field: "text.description_conduct", hint: "insert description of conduct" }
+        - ", which indicates "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: is, pl: are }
+        - " a serious danger to society."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged that "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - " has engaged in violent conduct, to wit: "
+        - { field: "text.description_conduct", hint: "insert description of conduct" }
+        - ", which indicates "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: is, pl: are }
+        - " a serious danger to society."
+      if: people_have_alleged_that
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant has engaged in violent conduct" ], end: ";" }
+      - n: "2"
+        text:
+          - "The violent conduct, considered in light of all the evidence presented "
+          - { opt: [ "and the defendant’s background" ], if: defendant_background }
+          - ", shows that the defendant is a serious danger to society"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "To determine whether the defendant is a serious danger to society, you may consider the defendant’s conduct before or after commission of the crime "
+        - opt: [ "as well as evidence about the defendant’s background" ]
+          if: as_well_as_evidence
+        - "."
+      if: determine_whether_defendant_is
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant engaged in violent conduct that shows "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: is, pl: are }
+    - " a serious danger to society. However, all of you do not need to agree on which violent conduct shows that the defendant is a serious danger to society."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

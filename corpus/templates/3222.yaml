@@ -1,0 +1,144 @@
+# CALCRIM No. 3222. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3222"
+title: "Characteristics of Victim (Pen. Code, §§ 667.9(a) & (b), 667.10(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2011"
+  body_sha256: "df5d97b71e8af0784b9c355a752eae897c5e2e85f3fc5ba59087176d6b0ccf92"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crimes_s
+    type: boolean
+    prompt: "Include “or the lesser crimes[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: q_65_years_age
+    type: multi
+    options:
+      - { id: o1, label: "65 years of age or older" }
+      - { id: o2, label: "under the age of 14 years" }
+      - { id: o3, label: blind }
+      - { id: o4, label: deaf }
+      - { id: o5, label: "developmentally disabled" }
+      - { id: o6, label: paraplegic }
+      - { id: o7, label: quadriplegic }
+    prompt: "Which apply? (one or more)"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - id: developmentally_disabled_means_severe
+    type: boolean
+    prompt: "Give the paragraph beginning “Developmentally disabled means a severe, chronic disability…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crimes_plural, type: boolean, prompt: "Include the “s” in “crimes[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crimes"
+        - { opt: [ s ], if: crimes_plural }
+        - " of "
+        - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+      if: lesser_crimes_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant committed that crime against a person who was "
+    - any: q_65_years_age
+      options:
+        - [ "65 years of age or older" ]
+        - [ "under the age of 14 years" ]
+        - [ blind ]
+        - [ deaf ]
+        - [ "developmentally disabled" ]
+        - [ paraplegic ]
+        - [ { sep: or }, " quadriplegic" ]
+    - ". "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "At the time of the crime, "
+          - { field: "victim.name", hint: "insert name of alleged victim" }
+          - " was "
+          - any: q_65_years_age
+            options:
+              - [ "65 years of age or older" ]
+              - [ "under the age of 14 years" ]
+              - [ blind ]
+              - [ deaf ]
+              - [ "developmentally disabled" ]
+              - [ paraplegic ]
+              - [ { sep: or }, " quadriplegic" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "At that time, the defendant knew or reasonably should have known that "
+          - { field: "victim.name", hint: "insert name of alleged victim" }
+          - " was "
+          - any: q_65_years_age
+            options:
+              - [ "65 years of age or older" ]
+              - [ "under the age of 14 years" ]
+              - [ blind ]
+              - [ deaf ]
+              - [ "developmentally disabled" ]
+              - [ paraplegic ]
+              - [ { sep: or }, " quadriplegic" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - opt:
+      - - { em: "Developmentally disabled" }
+        - " means a severe, chronic disability of a person that:"
+      - elements:
+          - n: "1"
+            text:
+              - "Is attributable to a mental or physical impairment or a combination of mental and physical impairments"
+            end: ";"
+          - { n: "2", text: [ "Is likely to continue indefinitely" ], end: ";" }
+          - n: "3"
+            text:
+              - "Results in substantial functional limitation in three or more of the following abilities"
+            end: ":"
+            and: "AND"
+      - elements:
+          - { n: a, text: [ "To care for one’s self" ], end: ";" }
+          - { n: b, text: [ "To understand and express language" ], end: ";" }
+          - { n: c, text: [ "To learn" ], end: ";" }
+          - { n: d, text: [ "To be independently mobile" ], end: ";" }
+          - { n: e, text: [ "To engage in self-direction" ], end: ";" }
+          - { n: f, text: [ "To live independently" ], end: ";" }
+          - { n: g, text: [ "To be economically self-sufficient" ], end: ".", and: "OR" }
+        style: alpha
+    if: developmentally_disabled_means_severe
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+people: { victim: { label: "Victim", uses: [ name ] } }

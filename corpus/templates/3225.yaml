@@ -1,0 +1,174 @@
+# CALCRIM No. 3225. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3225"
+title: "Aggravating Factor: Armed or Used Weapon"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026*"
+  body_sha256: "7861da672219559c9b669a0ae51551b5be1eaace5d4c056359aa7f0efd206c39"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The list “(struck[,]/[or ]stabbed[,]/[or ]slashed[,]/[or ]hit][,]/…” closes with a square bracket instead of a parenthesis. Read as “(struck/…/hit)”; the stray “]” is not shown."
+    evidence: "calcrim-2026, PDF p. 2298, line 19 (“(struck[,]/ [or ]stabbed[,]/ [or ]slashed[,]/ [or ]hit][,]/ [or ]attempted to”)"
+    status: confirmed
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_that
+    type: boolean
+    prompt: "Include “The People have alleged that the defendant was armed with or used a w…”?"
+  - id: fired
+    type: multi
+    options: [ { id: o1, label: fired }, { id: o2, label: "attempted to fire" } ]
+    prompt: "Which apply? (one or more)"
+  - id: struck
+    type: multi
+    options:
+      - { id: o1, label: struck }
+      - { id: o2, label: stabbed }
+      - { id: o3, label: slashed }
+      - { id: o4, label: hit }
+    prompt: "Which apply? (one or more)"
+  - id: strike
+    type: multi
+    options:
+      - { id: o1, label: strike }
+      - { id: o2, label: stab }
+      - { id: o3, label: slash }
+      - { id: o4, label: hit }
+    prompt: "Which apply? (one or more)"
+  - id: knowingly_carried_weapon
+    type: multi
+    options:
+      - { id: o1, label: "knowingly carried a weapon" }
+      - { id: o2, label: "knowingly had a weapon available for use" }
+      - { id: o3, label: "intentionally displayed a weapon in a menacing manner" }
+      - { id: o4, label: "intentionally (fired/[or ]attempted to fire) a weapon" }
+      - { id: o5, label: "intentionally (struck[,]/[or ]stabbed[,]/[or ]slashed[,]/[or ]hit)]" }
+      - id: o6
+        label: "attempted to (strike[,]/[or ]stab[,]/[or ]slash[,]/[or ]hit) another person wit…"
+    prompt: "Which apply? (one or more)"
+  - id: device_instrument_object_that
+    type: boolean
+    prompt: "Include “A device, instrument, or object that is capable of being used to infl…”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether"
+        - { opt: [ ", for each crime," ], if: for_each_crime }
+        - " the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " that the defendant was armed with or used a weapon, to wit: "
+        - { field: "text.description_weapon", hint: "insert description of weapon" }
+        - ", during commission of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " in Count"
+        - { opt: [ s ], if: count_plural }
+        - " "
+        - { field: "text.f4" }
+        - "."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged that the defendant was armed with or used a weapon, to wit: "
+        - { field: "text.description_weapon", hint: "insert description of weapon" }
+        - ", during commission of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f6" } ]
+          if: in_count_s
+        - "."
+      if: people_have_alleged_that
+  - - "To prove this allegation, the People must prove that the defendant, while committing the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " "
+    - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f7" } ]
+      if: in_count_s
+    - ", "
+    - any: knowingly_carried_weapon
+      options:
+        - [ "knowingly carried a weapon", { sep: "," } ]
+        - [ { sep: "or " }, "knowingly had a weapon available for use", { sep: "," } ]
+        - [ { sep: "or " }, "intentionally displayed a weapon in a menacing manner", { sep: "," } ]
+        - - { sep: "or " }
+          - "intentionally "
+          - { any: fired, options: [ [ fired ], [ { sep: "or " }, "attempted to fire" ] ] }
+          - " a weapon"
+          - { sep: "," }
+        - - { sep: "or " }
+          - "intentionally "
+          - any: struck
+            unclosed: e1
+            options:
+              - [ struck, { sep: "," } ]
+              - [ { sep: "or " }, stabbed, { sep: "," } ]
+              - [ { sep: "or " }, slashed, { sep: "," } ]
+              - [ { sep: "or " }, hit ]
+          - { erratum: e1, printed: "]" }
+          - { sep: "," }
+        - - { sep: "or " }
+          - "attempted to "
+          - any: strike
+            options:
+              - [ strike, { sep: "," } ]
+              - [ { sep: "or " }, stab, { sep: "," } ]
+              - [ { sep: "or " }, slash, { sep: "," } ]
+              - [ { sep: "or " }, hit ]
+          - " another person with a weapon"
+    - "."
+  - - opt:
+        - "A device, instrument, or object that is capable of being used to inflict injury or death may be a "
+        - { em: weapon }
+        - ". In determining whether "
+        - { field: "text.description", hint: "insert description" }
+        - " was a "
+        - { em: weapon }
+        - ", you may consider the totality of circumstances, including the manner in which it was used or possessed."
+      if: device_instrument_object_that
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant was either armed or used a weapon. However, all of you do not need to agree on which act"
+    - { opt: [ s ], if: act_plural }
+    - " or conduct constitutes the arming or use of a weapon."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s conduct was distinctively worse than an ordinary commission of the underlying crime."
+  - - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

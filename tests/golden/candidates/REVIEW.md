@@ -680,6 +680,62 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [3001](review/3000.md) | Failure to Appear While on Bail (Pen. Code, § 1320.5) | machine-checked |
 | [3002](review/3000.md) | Failure to Appear While on Own Recognizance Release (Pen. Code, § 1320) | machine-checked |
 | [3010](review/3000.md) | Eavesdropping or Recording Confidential Communication (Pen. Code, § 632(a)) | machine-checked |
+| [3100](review/3100.md) | Prior Conviction: Nonbifurcated Trial (Pen. Code, §§ 1025, 1158) | machine-checked |
+| [3101](review/3100.md) | Prior Conviction: Bifurcated Trial (Pen. Code, §§ 1025, 1158) | machine-checked |
+| [3102](review/3100.md) | Prior Conviction: Prison Prior | machine-checked |
+| [3103](review/3100.md) | Prior Conviction: Factual Issue for Jury (Pen. Code, §§ 1025, 1158) | machine-checked |
+| [3115](review/3100.md) | Armed With Firearm (Pen. Code, § 12022(a)(1)) | machine-checked |
+| [3116](review/3100.md) | Armed With Firearm: Assault Weapon, Machine Gun, or .50 BMG Rifle (Pen. Code, § 12022(a)(2)) | machine-checked |
+| [3117](review/3100.md) | Armed With Firearm: Knowledge That Coparticipant Armed (Pen. Code, § 12022(d)) | machine-checked |
+| [3130](review/3100.md) | Personally Armed With Deadly Weapon (Pen. Code, § 12022.3) | machine-checked |
+| [3131](review/3100.md) | Personally Armed With Firearm (Pen. Code, §§ 1203.06(b)(3), 12022(c), 12022.3(b)) | machine-checked |
+| [3132](review/3100.md) | Personally Armed With Firearm: Unlawfully Armed When Arrested (Pen. Code, § 1203.06(a)(3)) | machine-checked |
+| [3145](review/3100.md) | Personally Used Deadly Weapon (Pen. Code, §§ 667.61(e)(3), 1192.7(c)(23), 12022(b)(1) & (2), 12022.3) | machine-checked |
+| [3146](review/3100.md) | Personally Used Firearm (Pen. Code, §§ 667.5(c)(8), 667.61(e)(4), 1203.06, 1192.7(c)(8), 12022.3, 12022.5, 12022.53(b)) | machine-checked |
+| [3147](review/3100.md) | Personally Used Firearm: Assault Weapon, Machine Gun, or .50 BMG Rifle (Pen. Code, § 12022.5(b)) | machine-checked |
+| [3148](review/3100.md) | Personally Used Firearm: Intentional Discharge (Pen. Code, § 12022.53(c)) | machine-checked |
+| [3149](review/3100.md) | Personally Used Firearm: Intentional Discharge Causing Injury or Death (Pen. Code, §§ 667.61(e)(3), 12022.53(d)) | machine-checked |
+| [3150](review/3100.md) | Personally Used Firearm: Intentional Discharge and Discharge Causing Injury or Death—Both Charged (Pen. Code, §§ 667.61(e)(3), 12022.53(d)) | machine-checked |
+| [3160](review/3100.md) | Great Bodily Injury (Pen. Code, §§ 667.5(c)(8), 667.61(d)(6), 1192.7(c)(8), 12022.7, 12022.8) | machine-checked |
+| [3161](review/3100.md) | Great Bodily Injury: Causing Victim to Become Comatose or Paralyzed (Pen. Code, § 12022.7(b)) | machine-checked |
+| [3162](review/3100.md) | Great Bodily Injury: Age of Victim (Pen. Code, § 12022.7(c) & (d)) | machine-checked |
+| [3163](review/3100.md) | Great Bodily Injury: Domestic Violence (Pen. Code, § 12022.7(e)) | machine-checked |
+| [3175](review/3100.md) | Sex Offenses: Sentencing Factors—Aggravated Kidnapping (Pen. Code, § 667.61(d)(2)) | machine-checked |
+| [3176](review/3100.md) | Sex Offenses: Sentencing Factors—Aggravated Mayhem (Pen. Code, § 667.61(d)(3)) | machine-checked |
+| [3177](review/3100.md) | Sex Offenses: Sentencing Factors—Torture (Pen. Code, § 667.61(d)(3)) | machine-checked |
+| [3178](review/3100.md) | Sex Offenses: Sentencing Factors—Burglary With Intent to Commit Sex Offense (Pen. Code, § 667.61(d)(4)) | machine-checked |
+| [3179](review/3100.md) | Sex Offenses: Sentencing Factors—Kidnapping (Pen. Code, § 667.61(e)(1)) | machine-checked |
+| [3180](review/3100.md) | Sex Offenses: Sentencing Factors—Burglary (Pen. Code, § 667.61(e)(2)) | machine-checked |
+| [3181](review/3100.md) | Sex Offenses: Sentencing Factors—Multiple Victims (Pen. Code, § 667.61(e)(4)) | machine-checked |
+| [3182](review/3100.md) | Sex Offenses: Sentencing Factors—Tying or Binding (Pen. Code, § 667.61(e)(5)) | machine-checked |
+| [3183](review/3100.md) | Sex Offenses: Sentencing Factors—Administered Controlled Substance (Pen. Code, § 667.61(e)(6)) | machine-checked |
+| [3185](review/3100.md) | Sex Offenses: Sentencing Factors—Using Force or Fear Against Minor Under 14 Years/14 Years or Older (Pen. Code, §§ 264.1(b), 286(c)(2)(B) & (C), 286(d)(2) & (3), 287(c)(2)(B) & (C), 287(d)(2) & (3), 289(a)(1)(B) & (C)) | machine-checked |
+| [3200](review/3200.md) | Controlled Substance: Quantity (Pen. Code, §§ 1203.07(a)(1), (2) & (4); Health & Saf. Code, §§ 11352.5, 11370.4) | machine-checked |
+| [3201](review/3200.md) | Controlled Substance: Quantity—Manufacture of Controlled Substance (Health & Saf. Code, § 11379.8) | machine-checked |
+| [3218](review/3200.md) | Value of Stolen Property Sold, Exchanged, or Returned (Pen. Code, § 12022.10) | machine-checked |
+| [3219](review/3200.md) | Acting in Concert to Take, Damage, or Destroy Property (Pen. Code, § 12022.65) | machine-checked |
+| [3220](review/3200.md) | Amount of Loss (Pen. Code, § 12022.6) | machine-checked |
+| [3221](review/3200.md) | Aggravated White Collar Crime (Pen. Code, § 186.11(a)(1)) | machine-checked |
+| [3222](review/3200.md) | Characteristics of Victim (Pen. Code, §§ 667.9(a) & (b), 667.10(a)) | machine-checked |
+| [3223](review/3200.md) | Reckless Driving With Specified Injury (Veh. Code, § 23105(a)) | machine-checked |
+| [3224](review/3200.md) | Aggravating Factor: Great Violence, Great Bodily Harm, or High Degree of Cruelty, Viciousness, or Callousness | machine-checked |
+| [3225](review/3200.md) | Aggravating Factor: Armed or Used Weapon | machine-checked |
+| [3226](review/3200.md) | Aggravating Factor: Particularly Vulnerable Victim | machine-checked |
+| [3227](review/3200.md) | Aggravating Factor: Induced Others to Participate or Occupied Position of Leadership or Dominance | machine-checked |
+| [3228](review/3200.md) | Aggravating Factor: Induced Minor to Commit or Assist | machine-checked |
+| [3229](review/3200.md) | Aggravating Factor: Threatened, Prevented, Dissuaded, Etc. Witnesses | machine-checked |
+| [3230](review/3200.md) | Aggravating Factor: Planning, Sophistication, or Professionalism | machine-checked |
+| [3231](review/3200.md) | Aggravating Factor: Great Monetary Value | machine-checked |
+| [3232](review/3200.md) | Aggravating Factor: Large Quantity of Contraband | machine-checked |
+| [3233](review/3200.md) | Aggravating Factor: Position of Trust or Confidence | machine-checked |
+| [3234](review/3200.md) | Aggravating Factor: Serious Danger to Society | machine-checked |
+| [3235](review/3200.md) | Aggravating Factor: Numerous or Increasingly Serious Prior Convictions or Sustained Juvenile Delinquency Petitions | machine-checked |
+| [3237](review/3200.md) | Aggravating Factor: Probation, Mandatory Supervision, Postrelease Community Supervision, or Parole When Crime Was Committed | machine-checked |
+| [3238](review/3200.md) | Aggravating Factor: Unsatisfactory Prior Performance on Probation, Supervision, or Parole | machine-checked |
+| [3250](review/3200.md) | Enhancement, Sentencing Factor, or Specific Factual Issue: Template | machine-checked |
+| [3251](review/3200.md) | Enhancement, Sentencing Factor, or Specific Factual Issue: Template—Bifurcated Trial | machine-checked |
+| [3260](review/3200.md) | Duty of Jury: Verdict Form for Enhancement, Sentencing Factor, or Prior Conviction | machine-checked |
+| [3261](review/3200.md) | While Committing a Felony: Defined—Escape Rule | machine-checked |
 | [3470](review/3400.md) | Right to Self-Defense or Defense of Another (Non-Homicide) | approved |
 | [3517](review/3500.md) | Deliberations and Completion of Verdict Forms: For Use When Lesser Included Offenses and Greater Crimes Are Not Separately Charged and the Jury Receives Guilty and Not Guilty Verdict Forms for Greater and Lesser Offenses (Non-Homicide) | machine-checked |
 | [3550](review/3500.md) | Pre-Deliberation Instructions | machine-checked |

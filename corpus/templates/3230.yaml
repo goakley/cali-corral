@@ -1,0 +1,89 @@
+# CALCRIM No. 3230. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3230"
+title: "Aggravating Factor: Planning, Sophistication, or Professionalism"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026*"
+  body_sha256: "63177155302f0ef68bd5aa974147b70e41145419293ce11665e0c08d3070d4b3"
+review: "machine-checked"
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_in
+    type: boolean
+    prompt: "Include “The People have alleged [in Count[s] ___] that the offense was carrie…”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved (this/these) allegatio…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether"
+        - { opt: [ ", for each crime," ], if: for_each_crime }
+        - " the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " that the offense was carried out with planning, sophistication, or professionalism."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+          if: in_count_s
+        - " that the offense was carried out with planning, sophistication, or professionalism."
+      if: people_have_alleged_in
+  - - "To prove this allegation, the People must prove that the defendant’s manner of committing the crime involved planning, sophistication, or professionalism."
+  - - "Whether the manner of committing the crime involves "
+    - { em: "planning, sophistication, or professionalism" }
+    - " depends on the totality of the circumstances surrounding the offense."
+  - [ { em: "Planning" }, " refers to conduct before the crime, preparing for its commission." ]
+  - - { em: "Sophistication" }
+    - " refers to conduct demonstrating knowledge or awareness of the complexities or details involved in committing the crime."
+  - - { em: "Professionalism" }
+    - " refers to conduct demonstrating particular experience or expertise."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s manner of committing the crime involved planning, sophistication, or professionalism. However, all of you do not need to agree on which act"
+    - { opt: [ s ], if: act_plural }
+    - " or conduct demonstrates that the manner of committing the crime involves planning, sophistication, or professionalism."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s conduct was distinctively worse than an ordinary commission of the underlying crime."
+  - - opt:
+        - "You must decide whether the People have proved "
+        - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
+        - " allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

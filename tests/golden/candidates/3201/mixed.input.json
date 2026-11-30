@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "for_each_crime": true,
+    "you_must_decide_whether": false,
+    "manufacturing": "o1",
+    "weight_volume": "o2",
+    "element_3": true,
+    "in_deciding_whether_required": false,
+    "crime_plural": true,
+    "count_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "controlled_substance": "example controlled substance",
+    "controlled_substance_from_health": "example controlled substance from health",
+    "counts_charging_manufacturing_processing": "example counts charging manufacturing processing",
+    "description_alleged_other_process": "example description alleged other process",
+    "quantity_alleged": "example quantity alleged"
+  }
+}

@@ -1,0 +1,120 @@
+# CALCRIM No. 3185. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3185"
+title: "Sex Offenses: Sentencing Factors—Using Force or Fear Against Minor Under 14 Years/14 Years or Older (Pen. Code, §§ 264.1(b), 286(c)(2)(B) & (C), 286(d)(2) & (3), 287(c)(2)(B) & (C), 287(d)(2) & (3), 289(a)(1)(B) & (C))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New October 2021"
+  body_sha256: "42187ea6ab64fc8848ac7e6774e51a0169b2b22c0182108426e284ab8ed763a2"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - { id: another_person, type: boolean, prompt: "Include “to another person”?" }
+  - id: force
+    type: multi
+    options:
+      - { id: o1, label: force }
+      - { id: o2, label: violence }
+      - { id: o3, label: duress }
+      - { id: o4, label: menace }
+      - { id: o5, label: "fear of immediate and unlawful bodily injury [to another person]" }
+    prompt: "Which apply? (one or more)"
+  - id: force_violence_duress_menace
+    type: boolean
+    prompt: "Include “(force[,]/[or] violence[,]/[or] duress[,]/[or] menace[,]/[or] fear of…”?"
+  - id: force_2
+    type: multi
+    options: [ { id: o1, label: force }, { id: o2, label: violence } ]
+    prompt: "Which apply? (one or more)"
+  - id: force_violence_against_will
+    type: boolean
+    prompt: "Include “(force/[or] violence) and against the will of”?"
+  - id: force_3
+    type: multi
+    options:
+      - { id: o1, label: force }
+      - { id: o2, label: "fear of immediate and unlawful bodily injury [to another person]" }
+    prompt: "Which apply? (one or more)"
+  - id: force_fear_immediate_unlawful
+    type: boolean
+    prompt: "Include “(force/[or] fear of immediate and unlawful bodily injury [to another…”?"
+  - id: under_age_14_years
+    type: choice
+    options:
+      - { id: o1, label: "under the age of 14 years" }
+      - { id: o2, label: "14 years of age or older" }
+    prompt: "Choose one"
+  - id: minor_is_person_under
+    type: boolean
+    prompt: "Include “A minor is a person under the age of 18.”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that when the defendant committed "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - ", the defendant used"
+  - note: "Violations of Pen. Code §§ 286(c)(2)(B) & (C), 287(c)(2)(B) & (C), 289(a)(1)(B) & (C)"
+  - - opt:
+        - any: force
+          options:
+            - [ force, { sep: "," } ]
+            - [ { sep: or }, " violence", { sep: "," } ]
+            - [ { sep: or }, " duress", { sep: "," } ]
+            - [ { sep: or }, " menace", { sep: "," } ]
+            - - { sep: or }
+              - " fear of immediate and unlawful bodily injury "
+              - { opt: [ "to another person" ], if: another_person }
+        - " on"
+      if: force_violence_duress_menace
+  - { note: "Violations of Pen. Code § 264.1(b)" }
+  - - opt:
+        - { any: force_2, options: [ [ force ], [ { sep: or }, " violence" ] ] }
+        - " and against the will of"
+      if: force_violence_against_will
+  - { note: "Violations of Pen. Code §§ 286(d)(2) & (3) and 287(d)(2) & (3)" }
+  - - opt:
+        - any: force_3
+          options:
+            - [ force ]
+            - - { sep: or }
+              - " fear of immediate and unlawful bodily injury "
+              - { opt: [ "to another person" ], if: another_person }
+        - " on"
+      if: force_fear_immediate_unlawful
+  - - "a minor who was "
+    - choice: under_age_14_years
+      options: [ [ "under the age of 14 years" ], [ "14 years of age or older" ] ]
+    - "."
+  - - opt: [ "A ", { em: minor }, " is a person under the age of 18." ]
+      if: minor_is_person_under
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

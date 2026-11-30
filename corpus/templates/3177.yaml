@@ -1,0 +1,94 @@
+# CALCRIM No. 3177. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3177"
+title: "Sex Offenses: Sentencing Factors—Torture (Pen. Code, § 667.61(d)(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2020, October 2025"
+  body_sha256: "34de64060793a7653db666a9eb5e19279bf448d0507e10d216c1a814155a1901"
+review: "machine-checked"
+questions:
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: it_is_not_required
+    type: boolean
+    prompt: "Include “It is not required that a victim actually suffer pain.”?"
+  - id: someone_acts_for_purpose
+    type: boolean
+    prompt: "Include “Someone acts for the purpose of extortion if he or she intends to (1)…”?"
+  - id: someone_acts_for_purpose_2
+    type: boolean
+    prompt: "Include “Someone acts for the purpose of extortion if he or she (1) intends to…”?"
+  - id: someone_acts_with_sadistic
+    type: boolean
+    prompt: "Include “Someone acts with a sadistic purpose if he or she intends to inflict…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - field: "text.counts_charging_sex_offense"
+      hint: "insert counts charging sex offense[s] from Pen. Code, § 667.61(c)"
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that, while committing that crime, the defendant also committed torture. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "During the commission of the crime, the defendant inflicted great bodily injury on someone else"
+        end: ";"
+      - n: "2"
+        text:
+          - "When inflicting the injury, the defendant intended to cause cruel or extreme pain and suffering for the purpose of revenge, extortion, or persuasion or for any sadistic purpose"
+        end: "."
+        and: "AND"
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - opt: [ "It is not required that a victim actually suffer pain." ]
+      if: it_is_not_required
+  - - opt:
+        - "Someone acts for the purpose of "
+        - { em: extortion }
+        - " if he or she intends to "
+        - "("
+        - "1"
+        - ")"
+        - " obtain a person’s property with the person’s consent and "
+        - "("
+        - "2"
+        - ")"
+        - " obtain the person’s consent through the use of force or fear."
+      if: someone_acts_for_purpose
+  - - opt:
+        - "Someone acts for the purpose of "
+        - { em: extortion }
+        - " if he or she "
+        - "("
+        - "1"
+        - ")"
+        - " intends to get a public official to do an official act and "
+        - "("
+        - "2"
+        - ")"
+        - " uses force or fear to make the official do the act. An "
+        - { em: "official act" }
+        - " is an act that an officer does in his or her official capacity using the authority of his or her public office."
+      if: someone_acts_for_purpose_2
+  - - opt:
+        - "Someone acts with a "
+        - { em: "sadistic purpose" }
+        - " if he or she intends to inflict pain on someone else in order to experience pleasure himself or herself."
+      if: someone_acts_with_sadistic
+  - note: "If there is an issue in the case over whether the torture was inflicted “during the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

@@ -1,0 +1,106 @@
+# CALCRIM No. 3200. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3200"
+title: "Controlled Substance: Quantity (Pen. Code, §§ 1203.07(a)(1), (2) & (4); Health & Saf. Code, §§ 11352.5, 11370.4)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "e2d14814b51a22e2e6d67dd6c41bc040a0ded216ddd54b70f0ebcc0e483b38dc"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - { id: more_than, type: boolean, prompt: "Include “more than”?" }
+  - { id: more, type: boolean, prompt: "Include “or more”?" }
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: weight_volume
+    type: choice
+    options: [ { id: o1, label: weight }, { id: o2, label: volume } ]
+    prompt: "Choose one"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“The defendant was substantially involved in the p…”)?"
+  - id: in_deciding_whether_required
+    type: boolean
+    prompt: "Include “In deciding whether the required (weight/volume) has been proved, do…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+      if: lesser_crime_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the crime involved "
+    - { opt: [ "more than" ], if: more_than }
+    - " a specified amount "
+    - { opt: [ "or more" ], if: more }
+    - " of the controlled substance. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - field: "text.conduct_alleged_e_g"
+            hint: "insert conduct alleged, e.g., sold or conspired to sell"
+          - " "
+          - { opt: [ "more than" ], if: more_than }
+          - " "
+          - { field: "text.quantity_alleged", hint: "insert quantity alleged" }
+          - " by "
+          - { choice: weight_volume, options: [ [ weight ], [ volume ] ] }
+          - " "
+          - { opt: [ "or more" ], if: more }
+          - " of a substance containing "
+          - { field: "text.controlled_substance", hint: "insert controlled substance" }
+        end: "(./;)"
+        label: bracketed
+      - note: "Give element 2 if enhancement alleged in conspiracy count."
+        governs: [ element_2 ]
+      - n: "2"
+        text:
+          - "The defendant was substantially involved in the planning, direction, execution, or financing of the "
+          - { field: "text.conduct_alleged_e_g_2", hint: "insert conduct alleged, e.g., sale" }
+          - " of the "
+          - { field: "text.controlled_substance", hint: "insert controlled substance" }
+        end: "."
+        and: "AND"
+        if: element_2
+  - - opt:
+        - "In deciding whether the required "
+        - { choice: weight_volume, options: [ [ weight ], [ volume ] ] }
+        - " has been proved, do not take into account plant or vegetable material."
+      if: in_deciding_whether_required
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

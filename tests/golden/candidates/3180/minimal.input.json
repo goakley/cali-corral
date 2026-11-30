@@ -1,0 +1,49 @@
+{
+  "answers": {
+    "for_each_crime": false,
+    "you_must_decide_whether": false,
+    "room_within_inhabited_house": false,
+    "house_room_within_inhabited": "o1",
+    "building_inhabited_house_room": "o1",
+    "room_within_house": false,
+    "building_house_room_within": "o1",
+    "theft": [
+      "o1"
+    ],
+    "before_he_she_escaped": false,
+    "element_4": false,
+    "house_room_within_inhabited_2": false,
+    "structure_garage_office": "o1",
+    "house_includes_any_structure": false,
+    "by_larceny": false,
+    "remove_it_from_owner": false,
+    "defendant_intended_commit_theft": false,
+    "who_was_not_his": false,
+    "using_force_duress_menace": "o1",
+    "defendant_intended_commit_rape": false,
+    "will_give_have_given": "o1",
+    "decide_whether_defendant_intended": false,
+    "person_has_reached_place": false,
+    "people_do_not_have": false,
+    "burglary_was_committed_if": false,
+    "people_allege_that_defendant": false,
+    "crime_plural": false,
+    "count_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "counts_charging_sex_offense": "example counts charging sex offense",
+    "description": "example description",
+    "one_more_felonies": "example one more felonies",
+    "other_felony_felonies_alleged": "example other felony felonies alleged",
+    "sex_offense_s_from": "example sex offense s from"
+  }
+}

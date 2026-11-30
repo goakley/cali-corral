@@ -1,0 +1,81 @@
+# CALCRIM No. 3237. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3237"
+title: "Aggravating Factor: Probation, Mandatory Supervision, Postrelease Community Supervision, or Parole When Crime Was Committed"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New October 2026"
+  body_sha256: "fef730bb5775937ab7a4090f72507abc8d312fef7f695a45cad16cc294eaf0b2"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___[,]”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crimes_s
+    type: boolean
+    prompt: "Include “or the lesser crimes[s] of ___”?"
+  - id: probation_mandatory_supervision_postrelease
+    type: choice
+    options:
+      - { id: o1, label: probation }
+      - { id: o2, label: "mandatory supervision" }
+      - { id: o3, label: "postrelease community supervision" }
+      - { id: o4, label: parole }
+    prompt: "Choose one"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_that
+    type: boolean
+    prompt: "Include “The People have alleged that ___ was on (probation/mandatory supervis…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crimes_plural, type: boolean, prompt: "Include the “s” in “crimes[s]”?" }
+body:
+  - { note: "nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt:
+            - "in Count"
+            - { opt: [ s ], if: count_plural }
+            - " "
+            - { field: "text.f1" }
+            - { opt: [ "," ], if: choice }
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crimes"
+            - { opt: [ s ], if: crimes_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense(s)" }
+          if: lesser_crimes_s
+        - ", you must then decide whether the People have proved the additional allegation that "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - " was on "
+        - choice: probation_mandatory_supervision_postrelease
+          options: [ [ probation ], [ "mandatory supervision" ], [ "postrelease community supervision" ], [ parole ] ]
+        - " when the defendant committed the crime."
+      if: if_you_find_defendant
+  - { note: "bifurcated trial" }
+  - - opt:
+        - "The People have alleged that "
+        - { field: "defendant.name", hint: "insert name of defendant" }
+        - " was on "
+        - choice: probation_mandatory_supervision_postrelease
+          options: [ [ probation ], [ "mandatory supervision" ], [ "postrelease community supervision" ], [ parole ] ]
+        - " when the defendant committed the crime."
+      if: people_have_alleged_that
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

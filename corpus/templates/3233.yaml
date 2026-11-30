@@ -1,0 +1,106 @@
+# CALCRIM No. 3233. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3233"
+title: "Aggravating Factor: Position of Trust or Confidence"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New March 2023; Revised March 2024,* February 2025,* February 2026*"
+  body_sha256: "cd03dd4e01a51bc67fc831a302a90ee67c53401519a62ef6d5da42c2102b7645"
+review: "machine-checked"
+questions:
+  - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
+  - id: people_have_alleged_in
+    type: boolean
+    prompt: "Include “The People have alleged [in Count[s] ___] that the defendant took adv…”?"
+  - id: prior_during
+    type: choice
+    options: [ { id: o1, label: "Prior to" }, { id: o2, label: "During" } ]
+    prompt: "Choose one"
+  - id: had_developed
+    type: choice
+    options: [ { id: o1, label: had }, { id: o2, label: developed } ]
+    prompt: "Choose one"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+  - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
+body:
+  - { note: "Introductory paragraph for nonbifurcated trial" }
+  - - opt:
+        - "If you find the defendant guilty of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " charged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+          if: in_count_s
+        - " "
+        - opt:
+            - "or of attempting to commit "
+            - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+            - " crime"
+            - { opt: [ s ], if: crime_plural }
+          if: attempting_commit_that_those
+        - " "
+        - opt:
+            - "or the lesser crime"
+            - { opt: [ s ], if: crime_plural }
+            - " of "
+            - { field: "text.lesser_offense_s", hint: "insert lesser offense[s]" }
+          if: lesser_crime_s
+        - ", you must then decide whether"
+        - { opt: [ ", for each crime," ], if: for_each_crime }
+        - " the People have proved the additional allegation"
+        - { opt: [ s ], if: allegation_plural }
+        - " that the defendant took advantage of a position of trust or confidence to commit the crime."
+      if: if_you_find_defendant
+  - { note: "Introductory paragraph for bifurcated trial" }
+  - - opt:
+        - "The People have alleged "
+        - opt: [ "in Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f3" } ]
+          if: in_count_s
+        - " that the defendant took advantage of a position of trust or confidence to commit the crime."
+      if: people_have_alleged_in
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { choice: prior_during, options: [ [ "Prior to" ], [ "During" ] ] }
+          - " the commission of the crime, the defendant "
+          - { choice: had_developed, options: [ [ had ], [ developed ] ] }
+          - " a relationship with "
+          - { field: "victim_other_person.name", hint: "insert name of victim or other person" }
+        end: ";"
+      - n: "2"
+        text:
+          - "This relationship allowed the defendant to occupy a position of trust or caused "
+          - { field: "victim_other_person.name", hint: "insert name of victim or other person" }
+          - " to have confidence in the defendant"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant took advantage of this position of trust or confidence to commit the crime"
+        end: "."
+        and: "AND"
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant took advantage of a position of trust or confidence with the victim to commit the crime. However, all of you do not need to agree on which act"
+    - { opt: [ s ], if: act_plural }
+    - " or conduct constitutes the taking advantage of a position of trust or confidence to commit the crime."
+  - - "You may not find the allegation true unless all of you agree that the People have proved that the defendant’s conduct was distinctively worse than an ordinary commission of the underlying crime."
+  - - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+people: { victim_other_person: { label: "Victim or other person", uses: [ name ] } }

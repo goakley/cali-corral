@@ -1,0 +1,40 @@
+# CALCRIM No. 3260. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3260"
+title: "Duty of Jury: Verdict Form for Enhancement, Sentencing Factor, or Prior Conviction"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2026"
+  body_sha256: "da721b215d6479746f7f5d0d11fa28f1936ea4600a15c1b991023f3a696cd5dd"
+review: "machine-checked"
+questions:
+  - id: a_or
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+  - id: any_this
+    type: choice
+    options: [ { id: o1, label: any }, { id: o2, label: this } ]
+    prompt: "Choose one"
+  - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
+  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+body:
+  - - "You have been given "
+    - { choice: a_or, options: [ [ a ], [ { field: "text.number", hint: "insert number" } ] ] }
+    - " verdict form"
+    - { opt: [ s ], if: form_plural }
+    - " for the "
+    - { opt: [ additional ], if: additional }
+    - " allegation"
+    - { opt: [ s ], if: allegation_plural }
+    - " that "
+    - field: "text.enhancement_sentencing_factor_prior"
+      hint: "insert enhancement, sentencing factor, and/or prior conviction allegation"
+    - ". Your verdict must be unanimous. This means that, to return a verdict, all of you must agree. If you reach a verdict on "
+    - { choice: any_this, options: [ [ any ], [ this ] ] }
+    - " "
+    - { opt: [ additional ], if: additional }
+    - " allegation, complete the verdict form for that allegation and notify the bailiff."

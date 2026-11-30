@@ -1,0 +1,86 @@
+# CALCRIM No. 3100. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3100"
+title: "Prior Conviction: Nonbifurcated Trial (Pen. Code, §§ 1025, 1158)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2018, September 2020, March 2022"
+  body_sha256: "dabb3d754fe99cde10d8a249c654383e7c0055a33a2af7a3e14a3d9732312d86"
+review: "machine-checked"
+questions:
+  - id: another_other
+    type: choice
+    options: [ { id: o1, label: another }, { id: o2, label: other } ]
+    prompt: "Choose one"
+  - id: for_which_judgment_was
+    type: boolean
+    prompt: "Include “for which judgment was entered”?"
+  - { id: and, type: boolean, prompt: "Include “AND .”?" }
+  - id: for_limited_purpose
+    type: boolean
+    prompt: "Include “or for the limited purpose of ___”?"
+  - id: consider_evidence_presented_on
+    type: boolean
+    prompt: "Include “Consider the evidence presented on this allegation only when deciding…”?"
+  - id: you_must_consider_each
+    type: boolean
+    prompt: "Include “You must consider each alleged conviction separately.”?"
+  - id: each
+    type: choice
+    options: [ { id: o1, label: the }, { id: o2, label: each } ]
+    prompt: "Choose one"
+  - id: for_any_alleged_conviction
+    type: boolean
+    prompt: "Include “for any alleged conviction”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: exhibit_plural, type: boolean, prompt: "Include the “s” in “exhibit[s]”?" }
+body:
+  - - "If you find the defendant guilty of a crime, you must also decide whether the People have proved the additional allegation that the defendant was previously convicted of "
+    - { choice: another_other, options: [ [ another ], [ other ] ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - ". It has already been determined that the defendant is the person named in exhibit"
+    - { opt: [ s ], if: exhibit_plural }
+    - " "
+    - field: "text.number_s_description_s"
+      hint: "insert number[s] or description[s] of exhibit[s]"
+    - ". You must decide whether the evidence proves that the defendant was convicted of the alleged crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - [ "The People allege that the defendant has been convicted of:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A violation of "
+          - { field: "text.code_section_alleged", hint: "insert code section alleged" }
+          - ", "
+          - { opt: [ "for which judgment was entered" ], if: for_which_judgment_was }
+          - " on "
+          - { field: "text.date_conviction_judgment", hint: "insert date of conviction/judgment" }
+          - ", in the "
+          - { field: "text.name_court", hint: "insert name of court" }
+          - ", in Case Number "
+          - { field: "text.docket_case_number", hint: "insert docket or case number" }
+        end: "(;/.)"
+        label: bracketed
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: and } ]
+  - - opt:
+        - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " alleged "
+        - opt:
+            - "or for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., assessing credibility of the defendant"
+          if: for_limited_purpose
+        - ". Do not consider this evidence as proof that the defendant committed any of the crimes with which he is currently charged or for any other purpose."
+      if: consider_evidence_presented_on
+  - - opt: [ "You must consider each alleged conviction separately." ]
+      if: you_must_consider_each
+    - " The People have the burden of proving "
+    - { choice: each, options: [ [ the ], [ each ] ] }
+    - " alleged conviction beyond a reasonable doubt. If the People have not met this burden "
+    - { opt: [ "for any alleged conviction" ], if: for_any_alleged_conviction }
+    - ", you must find that the alleged conviction has not been proved."

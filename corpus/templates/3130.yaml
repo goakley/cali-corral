@@ -1,0 +1,134 @@
+# CALCRIM No. 3130. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3130"
+title: "Personally Armed With Deadly Weapon (Pen. Code, § 12022.3)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised December 2008, February 2013, September 2019, September 2020, March 2022, October 2025"
+  body_sha256: "64c49c76a313e7d19f53ff3eb450cde925e69c011fd04a2b74c8d1b5f8e2cd15"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: that_is_inherently_deadly
+    type: boolean
+    prompt: "Include “that is inherently deadly or one”?"
+  - id: object_is_inherently_deadly
+    type: boolean
+    prompt: "Include “An object is inherently deadly if it is deadly or dangerous in the or…”?"
+  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: where_person_who_possessed
+    type: boolean
+    prompt: "Include “where the person who possessed the object was going”?"
+  - { id: choice_3, type: boolean, prompt: "Include “,”?" }
+  - id: whether_object_was_changed
+    type: boolean
+    prompt: "Include “whether the object was changed from its standard form”?"
+  - id: any_other_evidence_that
+    type: boolean
+    prompt: "Include “and any other evidence that indicates whether the object would be use…”?"
+  - id: in_deciding_whether_object
+    type: boolean
+    prompt: "Include “In deciding whether an object is a deadly weapon, consider all the su…”?"
+  - id: has_deadly_weapon_available
+    type: boolean
+    prompt: "Include “or has a deadly weapon available”?"
+  - { id: has_it_available, type: boolean, prompt: "Include “or has it available”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - " "
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - field: "text.name_s_alleged_lesser"
+          hint: "insert name[s] of alleged lesser offense[s]"
+      if: lesser_crime_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant was personally armed with a deadly weapon in the commission "
+    - { opt: [ "or attempted commission" ], if: attempted_commission }
+    - " of that crime. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - "A "
+    - { em: "deadly weapon" }
+    - " is any object, instrument, or weapon "
+    - { opt: [ "that is inherently deadly or one" ], if: that_is_inherently_deadly }
+    - " that is used in such a way that it is capable of causing and likely to cause death or great bodily injury."
+  - - opt:
+        - "An object is "
+        - { em: "inherently deadly" }
+        - " if it is deadly or dangerous in the ordinary use for which it was designed."
+      if: object_is_inherently_deadly
+  - - opt:
+        - "In deciding whether an object is a deadly weapon, consider all the surrounding circumstances, including when and where the object was possessed"
+        - { opt: [ "," ], if: choice_2 }
+        - " "
+        - { opt: [ and ], if: and }
+        - " "
+        - opt: [ "where the person who possessed the object was going" ]
+          if: where_person_who_possessed
+        - { opt: [ "," ], if: choice_3 }
+        - " "
+        - { opt: [ and ], if: and }
+        - " "
+        - opt: [ "whether the object was changed from its standard form" ]
+          if: whether_object_was_changed
+        - " "
+        - opt:
+            - "and any other evidence that indicates whether the object would be used for a dangerous, rather than a harmless, purpose."
+          if: any_other_evidence_that
+      if: in_deciding_whether_object
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - [ "A person is ", { em: armed }, " with a deadly weapon when that person:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "Carries a deadly weapon "
+          - { opt: [ "or has a deadly weapon available" ], if: has_deadly_weapon_available }
+          - " for use in either offense or defense in connection with the crime"
+          - { opt: [ s ], if: crime_plural }
+          - " charged"
+        end: ";"
+      - n: "2"
+        text:
+          - "Knows that he or she is carrying the deadly weapon "
+          - { opt: [ "or has it available" ], if: has_it_available }
+        end: "."
+        and: "AND"
+  - note: "If there is an issue in the case over whether the defendant was armed with the weapon “in the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

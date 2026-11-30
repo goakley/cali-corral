@@ -1,0 +1,260 @@
+# CALCRIM No. 3163. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3163"
+title: "Great Bodily Injury: Domestic Violence (Pen. Code, § 12022.7(e))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, December 2008, September 2020, March 2024,* October 2025"
+  body_sha256: "484293f8abff3fae323f318d93995701ad802a45e82a93301fb3c20f61bb0a20"
+review: "machine-checked"
+questions:
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: attempting_commit_that_those
+    type: boolean
+    prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
+  - id: lesser_crime_s
+    type: boolean
+    prompt: "Include “or the lesser crime[s] of ___”?"
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: attempted_commission
+    type: boolean
+    prompt: "Include “or attempted commission”?"
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - id: people_must_also_prove
+    type: boolean
+    prompt: "Include “The People must also prove that ___ was not an accomplice to the crim…”?"
+  - id: adult_fully_emancipated_minor
+    type: choice
+    options: [ { id: o1, label: "an adult" }, { id: o2, label: "a fully emancipated minor" } ]
+    prompt: "Choose one"
+  - id: spouse
+    type: multi
+    options:
+      - { id: o1, label: spouse }
+      - { id: o2, label: "former spouse" }
+      - { id: o3, label: cohabitant }
+      - { id: o4, label: "former cohabitant" }
+      - { id: o5, label: "person with whom the defendant has had a child" }
+      - id: o6
+        label: "person with whom the defendant is having or has had a dating relationship"
+      - { id: o7, label: "person who was or is engaged to the defendant" }
+    prompt: "Which apply? (one or more)"
+  - id: term_dating_relationship_means
+    type: boolean
+    prompt: "Include “The term dating relationship means frequent, intimate associations pr…”?"
+  - id: husband_wife_domestic_partners
+    type: choice
+    options: [ { id: o1, label: "husband and wife" }, { id: o2, label: "domestic partners" } ]
+    prompt: "Choose one"
+  - id: term_cohabitants_means_two
+    type: boolean
+    prompt: "Include “The term cohabitants means two unrelated persons living together for…”?"
+  - id: fully_emancipated_minor_is
+    type: boolean
+    prompt: "Include “A fully emancipated minor is a person under the age of 18 who has gai…”?"
+  - id: committing_crime_is_not
+    type: boolean
+    prompt: "Include “Committing the crime of ___ is not by itself the infliction of great…”?"
+  - id: element_3_alternative
+    type: multi
+    options: [ { id: o1, label: "3A" }, { id: o2, label: "3B" } ]
+    prompt: "Which alternative for element 3?"
+  - id: if_you_conclude_that
+    type: boolean
+    prompt: "Give the paragraph beginning “If you conclude that more than one person assaulted ___ and…”?"
+  - id: aid_facilitate_promote
+    type: multi
+    options:
+      - id: o1
+        label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
+      - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
+    prompt: "Which apply? (one or more)"
+  - id: person_is_accomplice_if
+    type: boolean
+    prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"
+  - id: person_who_was_injured
+    type: boolean
+    prompt: "Include “The person who was injured does not have to be a person with whom the…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - { field: "text.f1" }
+    - { opt: [ "," ], if: choice }
+    - " "
+    - opt:
+        - "or of attempting to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+      if: attempting_commit_that_those
+    - " "
+    - opt:
+        - "or the lesser crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - field: "text.name_s_alleged_lesser"
+          hint: "insert name[s] of alleged lesser offense[s]"
+      if: lesser_crime_s
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant personally inflicted great bodily injury on "
+    - { field: "injured_person.name", hint: "insert name of injured person" }
+    - " during the commission "
+    - { opt: [ "or attempted commission" ], if: attempted_commission }
+    - " of that crime, under circumstances involving domestic violence. "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - - opt:
+        - "The People must also prove that "
+        - { field: "injured_person.name", hint: "insert name of injured person" }
+        - " was not an accomplice to the crime."
+      if: people_must_also_prove
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - { em: "Domestic violence" }
+    - " means abuse committed against "
+    - choice: adult_fully_emancipated_minor
+      options: [ [ "an adult" ], [ "a fully emancipated minor" ] ]
+    - " who is a "
+    - any: spouse
+      options:
+        - [ spouse, { sep: "," } ]
+        - [ { sep: or }, " former spouse", { sep: "," } ]
+        - [ { sep: or }, " cohabitant", { sep: "," } ]
+        - [ { sep: or }, " former cohabitant", { sep: "," } ]
+        - [ { sep: or }, " person with whom the defendant has had a child", { sep: "," } ]
+        - - { sep: or }
+          - " person with whom the defendant is having or has had a dating relationship"
+          - { sep: "," }
+        - [ { sep: or }, " person who was or is engaged to the defendant" ]
+    - "."
+  - - { em: "Abuse" }
+    - " means intentionally or recklessly causing or attempting to cause bodily injury, or placing another person in reasonable fear of imminent serious bodily injury to himself or herself or to someone else."
+  - - opt:
+        - "The term "
+        - { em: "dating relationship" }
+        - " means frequent, intimate associations primarily characterized by the expectation of affection or sexual involvement independent of financial considerations."
+      if: term_dating_relationship_means
+  - - opt:
+        - "The term "
+        - { em: cohabitants }
+        - " means two unrelated persons living together for a substantial period of time, resulting in some permanency of the relationship. Factors that may determine whether people are cohabiting include, but are not limited to "
+        - "("
+        - "1"
+        - ")"
+        - " sexual relations between the parties while sharing the same residence, "
+        - "("
+        - "2"
+        - ")"
+        - " sharing of income or expenses, "
+        - "("
+        - "3"
+        - ")"
+        - " joint use or ownership of property, "
+        - "("
+        - "4"
+        - ")"
+        - " the parties’ holding themselves out as "
+        - choice: husband_wife_domestic_partners
+          options: [ [ "husband and wife" ], [ "domestic partners" ] ]
+        - ", "
+        - "("
+        - "5"
+        - ")"
+        - " the continuity of the relationship, and "
+        - "("
+        - "6"
+        - ")"
+        - " the length of the relationship."
+      if: term_cohabitants_means_two
+  - - opt:
+        - "A "
+        - { em: "fully emancipated minor" }
+        - " is a person under the age of 18 who has gained certain adult rights by marrying, being on active duty for the United States armed services, or otherwise being declared emancipated under the law."
+      if: fully_emancipated_minor_is
+  - - opt:
+        - "Committing the crime of "
+        - { field: "text.sexual_offense_charged", hint: "insert sexual offense charged" }
+        - " is not by itself the infliction of great bodily injury."
+      if: committing_crime_is_not
+  - { note: "Group Assault", governs: [ if_you_conclude_that ] }
+  - opt:
+      - - "If you conclude that more than one person assaulted "
+        - { field: "injured_person.name", hint: "insert name of injured person" }
+        - " and you cannot decide which person caused which injury, you may conclude that the defendant personally inflicted great bodily injury on "
+        - { field: "injured_person.name", hint: "insert name of injured person" }
+        - " if the People have proved that:"
+      - elements:
+          - n: "1"
+            text:
+              - "Two or more people, acting at the same time, assaulted "
+              - { field: "injured_person.name", hint: "insert name of injured person" }
+              - " and inflicted great bodily injury on "
+              - { pronoun: injured_person, forms: [ him, her ] }
+            end: ";"
+          - n: "2"
+            text:
+              - "The defendant personally used physical force on "
+              - { field: "injured_person.name", hint: "insert name of injured person" }
+              - " during the group assault"
+            end: ";"
+          - alt: element_3_alternative
+            or: "[OR]"
+            options:
+              - elements:
+                  - n: "3A"
+                    text:
+                      - "The amount or type of physical force the defendant used on "
+                      - { field: "injured_person.name", hint: "insert name of injured person" }
+                      - " was enough that it alone could have caused "
+                      - { field: "injured_person.name", hint: "insert name of injured person" }
+                      - " to suffer great bodily injury"
+                    end: "(;/.)"
+              - elements:
+                  - n: "3B"
+                    text:
+                      - "The physical force that the defendant used on "
+                      - { field: "injured_person.name", hint: "insert name of injured person" }
+                      - " was sufficient in combination with the force used by the others to cause "
+                      - { field: "injured_person.name", hint: "insert name of injured person" }
+                      - " to suffer great bodily injury"
+                    end: "."
+            and: "AND"
+      - - "The defendant must have applied substantial force to "
+        - { field: "injured_person.name", hint: "insert name of injured person" }
+        - ". If that force could not have caused or contributed to the great bodily injury, then it was not substantial."
+    if: if_you_conclude_that
+  - opt:
+      - - "A person is an "
+        - { em: accomplice }
+        - " if he or she is subject to prosecution for the identical crime charged against the defendant. Someone is subject to prosecution if he or she personally committed the crime or if:"
+      - elements:
+          - n: "1"
+            text: [ "He or she knew of the criminal purpose of the person who committed the crime" ]
+            end: ";"
+          - n: "2"
+            text:
+              - "He or she intended to, and did in fact, "
+              - any: aid_facilitate_promote
+                options:
+                  - [ "aid, facilitate, promote, encourage, or instigate the commission of the crime" ]
+                  - [ { sep: or }, " participate in a criminal conspiracy to commit the crime" ]
+            end: "."
+            and: "AND"
+    if: person_is_accomplice_if
+  - note: "If there is an issue in the case over whether the defendant inflicted the injury “during the commission of” the offense, see Bench Notes."
+  - - opt:
+        - "The person who was injured does not have to be a person with whom the defendant had a relationship."
+      if: person_who_was_injured
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+people: { injured_person: { label: "Injured person", uses: [ name ] } }

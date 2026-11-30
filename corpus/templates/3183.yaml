@@ -1,0 +1,62 @@
+# CALCRIM No. 3183. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3183"
+title: "Sex Offenses: Sentencing Factors—Administered Controlled Substance (Pen. Code, § 667.61(e)(6))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2017"
+  body_sha256: "ec18d1fdb014cd661b7319541b658ac10bc0ec3f185d90008fa1f55e1c93e806"
+review: "machine-checked"
+questions:
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: you_must_decide_whether
+    type: boolean
+    prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - field: "text.counts_charging_sex_offense"
+      hint: "insert counts charging sex offense[s] from Pen. Code, § 667.61(c)"
+    - ", you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that the defendant administered a controlled substance to "
+    - { field: "text.name_s_alleged_victim", hint: "insert name[s] of alleged victim[s]" }
+    - " during the commission of "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - ". "
+    - opt:
+        - "You must decide whether the People have proved this allegation for each crime and return a separate finding for each crime."
+      if: you_must_decide_whether
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "In the commission of "
+          - field: "text.sex_offense_s_from"
+            hint: "insert sex offense[s] from Pen. Code, § 667.61(c)"
+          - ", the defendant administered "
+          - field: "text.controlled_substance_from_health"
+            hint: "insert controlled substance from Health & Saf. Code, §§ 11054–11058"
+          - " to "
+          - { field: "text.name_s_alleged_victim", hint: "insert name[s] of alleged victim[s]" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant did so for the purpose of committing "
+          - { field: "text.felony_alleged", hint: "insert felony alleged" }
+        end: "."
+        and: "AND"
+  - - "A person "
+    - { em: administers }
+    - " a substance if he or she applies it directly to the body of another person by injection, or by any other means, or causes the other person to inhale, ingest, or otherwise consume the substance."
+  - note: "If there is an issue in the case as to whether the defendant acted “during the commission of” the offense, see Bench Notes."
+  - - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
