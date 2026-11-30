@@ -1,0 +1,50 @@
+# CALCRIM No. 2671. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2671"
+title: "Lawful Performance: Custodial Officer"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2010"
+  body_sha256: "068d9704bb96dbb2355da97be36262d48092f94a1431489f8e848f14de11de25"
+review: "machine-checked"
+questions:
+  - id: restraining_person
+    type: multi
+    options:
+      - { id: o1, label: "restraining a person" }
+      - { id: o2, label: "overcoming a person’s resistance" }
+      - { id: o3, label: "preventing a person from escaping" }
+      - { id: o4, label: "defending him- or herself from a person" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The People have the burden of proving beyond a reasonable doubt that "
+    - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+    - " was lawfully performing "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " duties as a custodial officer. If the People have not met this burden, you must find the defendant not guilty of "
+    - field: "text.name_s_all_offense"
+      hint: "insert name[s] of all offense[s] with lawful performance as an element"
+    - "."
+  - - "A custodial officer is not lawfully performing his or her duties if he or she is using unreasonable or excessive force in his or her duties."
+  - [ "Special rules control the use of force." ]
+  - - "A custodial officer may use reasonable force in his or her duties to restrain a person, to overcome resistance, to prevent escape, or in self-defense."
+  - - "If a person knows, or reasonably should know, that a custodial officer is restraining him or her, that person must not use force or any weapon to resist an officer’s use of reasonable force."
+  - - "If a custodial officer uses unreasonable or excessive force while "
+    - any: restraining_person
+      options:
+        - [ "restraining a person" ]
+        - [ { sep: or }, " overcoming a person’s resistance" ]
+        - [ { sep: or }, " preventing a person from escaping" ]
+        - [ { sep: or }, " defending him- or herself from a person" ]
+    - ", that person may lawfully use reasonable force to defend himself or herself."
+  - - "A person uses reasonable force when he or she: "
+    - "("
+    - "1"
+    - ")"
+    - " uses that degree of force that he or she actually believes is reasonably necessary to protect himself or herself from the officer’s use of unreasonable or excessive force; and "
+    - "("
+    - "2"
+    - ")"
+    - " uses no more force than a reasonable person in the same situation would believe is necessary for his or her protection."

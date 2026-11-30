@@ -530,8 +530,74 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [2432](review/2400.md) | Attorney’s Possession of More Than $100,000 Related to Transaction Involving Controlled Substance (Health & Saf. Code, § 11370.6(b)) | machine-checked |
 | [2440](review/2400.md) | Maintaining a Place for Controlled Substance Sale or Use (Health & Saf. Code, § 11366) | machine-checked |
 | [2441](review/2400.md) | Use of False Compartment to Conceal Controlled Substance (Health & Saf. Code, § 11366.8) | machine-checked |
+| [2500](review/2500.md) | Illegal Possession, Etc. of Weapon | machine-checked |
+| [2501](review/2500.md) | Carrying Concealed Explosive or Dirk or Dagger (Pen. Code, §§ 21310, 16470) | machine-checked |
+| [2502](review/2500.md) | Possession, etc., of Switchblade Knife (Pen. Code, § 21510) | machine-checked |
+| [2503](review/2500.md) | Possession of Deadly Weapon With Intent to Assault (Pen. Code, § 17500) | machine-checked |
+| [2510](review/2500.md) | Possession of Firearm by Person Prohibited Due to Conviction—No Stipulation to Conviction (Pen. Code, §§ 29800, 29805, 29820, 29900) | machine-checked |
+| [2511](review/2500.md) | Possession of Firearm by Person Prohibited Due to Conviction—Stipulation to Conviction (Pen. Code, §§ 29800, 29805, 29820, 29900) | machine-checked |
+| [2512](review/2500.md) | Possession of Firearm by Person Prohibited by Court Order (Pen. Code, §§ 29815, 29825) | machine-checked |
+| [2513](review/2500.md) | Possession of Firearm by Person Addicted to a Narcotic Drug (Pen. Code, § 29800) | machine-checked |
+| [2514](review/2500.md) | Possession of Firearm by Person Prohibited by Statute: Self-Defense | machine-checked |
+| [2520](review/2500.md) | Carrying Concealed Firearm on Person (Pen. Code, § 25400(a)(2)) | machine-checked |
+| [2521](review/2500.md) | Carrying Concealed Firearm Within Vehicle (Pen. Code, § 25400(a)(1)) | machine-checked |
+| [2522](review/2500.md) | Carrying Concealed Firearm: Caused to Be Carried Within Vehicle (Pen. Code, § 25400(a)(3)) | machine-checked |
+| [2530](review/2500.md) | Carrying Loaded Firearm (Pen. Code, § 25850(a)) | machine-checked |
+| [2540](review/2500.md) | Carrying Firearm: Specified Convictions (Pen. Code, §§ 25400(a), 25850(c)) | machine-checked |
+| [2541](review/2500.md) | Carrying Firearm: Stolen Firearm (Pen. Code, §§ 25400(c)(2), 25850(c)(2)) | machine-checked |
+| [2542](review/2500.md) | Carrying Firearm: Active Participant in Criminal Street Gang (Pen. Code, §§ 25400(c)(3), 25850(c)(3)) | machine-checked |
+| [2543](review/2500.md) | Carrying Firearm: Not in Lawful Possession (Pen. Code, §§ 25400(c)(4), 25850(c)(4)) | machine-checked |
+| [2545](review/2500.md) | Carrying Loaded Firearm: Not Registered Owner (Pen. Code, § 25850(c)(6)) | machine-checked |
+| [2546](review/2500.md) | Carrying Concealed Firearm: Not Registered Owner and Weapon Loaded (Pen. Code, § 25400(c)(6)) | machine-checked |
+| [2560](review/2500.md) | Possession, etc., of Assault Weapon or .50 BMG Rifle (Pen. Code, §§ 30605, 30600) | machine-checked |
+| [2561](review/2500.md) | Possession, etc., of Assault Weapon or .50 BMG Rifle While Committing Other Offense—Charged as Separate Count and as Enhancement (Pen. Code, § 30615) | machine-checked |
+| [2562](review/2500.md) | Possession, etc., of Assault Weapon or .50 BMG Rifle While Committing Other Offense—Charged Only as Enhancement (Pen. Code, § 30615) | machine-checked |
+| [2570](review/2500.md) | Possession of Destructive Device (Pen. Code, § 18710) | machine-checked |
+| [2571](review/2500.md) | Carrying or Placing Explosive or Destructive Device on Common Carrier (Pen. Code, § 18725) | machine-checked |
+| [2573](review/2500.md) | Possession, Explosion, etc., of Explosive or Destructive Device With Intent to Injure or Damage (Pen. Code, § 18740) | machine-checked |
+| [2574](review/2500.md) | Sale or Transportation of Destructive Device (Pen. Code, § 18730) | machine-checked |
+| [2575](review/2500.md) | Offer to Sell Destructive Device (Pen. Code, § 18730) | machine-checked |
+| [2576](review/2500.md) | Explosion of Explosive or Destructive Device With Intent to Murder (Pen. Code, § 18745) | machine-checked |
+| [2577](review/2500.md) | Explosion of Explosive or Destructive Device Causing Bodily Injury (Pen. Code, § 18750) | machine-checked |
+| [2579](review/2500.md) | Possession of Materials to Make Destructive Device or Explosive (Pen. Code, § 18720) | machine-checked |
+| [2590](review/2500.md) | Armed Criminal Action (Pen. Code, § 25800) | machine-checked |
+| [2591](review/2500.md) | Possession of Ammunition by Person Prohibited From Possessing Firearm Due to Conviction or Mental Illness (Pen. Code, § 30305(a)) | machine-checked |
+| [2592](review/2500.md) | Possession of Ammunition by Person Prohibited From Possessing Firearm Due to Court Order (Pen. Code, § 30305(a)) | machine-checked |
+| [2600](review/2600.md) | Giving or Offering a Bribe to an Executive Officer (Pen. Code, § 67) | machine-checked |
+| [2601](review/2600.md) | Giving or Offering a Bribe to a Ministerial Officer (Pen. Code, § 67.5) | machine-checked |
+| [2602](review/2600.md) | Giving or Offering a Bribe to a Ministerial Officer: Value of Thing Offered (Pen. Code, § 67.5(b)) | machine-checked |
+| [2603](review/2600.md) | Requesting or Taking a Bribe (Pen. Code, §§ 68, 86, 93) | machine-checked |
+| [2610](review/2600.md) | Giving or Offering a Bribe to a Witness (Pen. Code, § 137(a)) | machine-checked |
+| [2611](review/2600.md) | Giving or Offering a Bribe to a Witness Not to Testify (Pen. Code, § 138(a)) | machine-checked |
+| [2612](review/2600.md) | Witness Receiving a Bribe (Pen. Code, § 138(b)) | machine-checked |
+| [2620](review/2600.md) | Using Force or Threatening a Witness Before Testimony or Information Given (Pen. Code, § 137(b)) | machine-checked |
+| [2621](review/2600.md) | Influencing a Witness by Fraud (Pen. Code, § 137(b)) | machine-checked |
+| [2622](review/2600.md) | Intimidating a Witness (Pen. Code, § 136.1(a) & (b)) | machine-checked |
+| [2630](review/2600.md) | Evidence Tampering by Peace Officer or Other Person (Pen. Code, § 141) | machine-checked |
+| [2640](review/2600.md) | Perjury (Pen. Code, § 118) | machine-checked |
+| [2641](review/2600.md) | Perjury by False Affidavit (Pen. Code, § 118a) | machine-checked |
+| [2650](review/2600.md) | Threatening a Public Official (Pen. Code, § 76) | machine-checked |
+| [2651](review/2600.md) | Trying to Prevent an Executive Officer From Performing Duty (Pen. Code, § 69) | machine-checked |
 | [2652](review/2600.md) | Resisting an Executive Officer in Performance of Duty (Pen. Code, § 69) | machine-checked |
+| [2653](review/2600.md) | Taking Firearm or Weapon While Resisting Peace Officer or Public Officer (Pen. Code, § 148(b) & (c)) | machine-checked |
+| [2654](review/2600.md) | Intentionally Taking or Attempting to Take Firearm From Peace Officer or Public Officer (Pen. Code, § 148(d)) | machine-checked |
+| [2655](review/2600.md) | Causing Death or Serious Bodily Injury While Resisting Peace Officer (Pen. Code, § 148.10(a) & (b)) | machine-checked |
+| [2656](review/2600.md) | Resisting Peace Officer, Public Officer, or EMT (Pen. Code, § 148(a)) | machine-checked |
 | [2670](review/2600.md) | Lawful Performance: Peace Officer | machine-checked |
+| [2671](review/2600.md) | Lawful Performance: Custodial Officer | machine-checked |
+| [2672](review/2600.md) | Lawful Performance: Resisting Unlawful Arrest With Force | machine-checked |
+| [2673](review/2600.md) | Pat-Down Search | machine-checked |
+| [2680](review/2600.md) | Courthouse Picketing (Pen. Code, § 169) | machine-checked |
+| [2681](review/2600.md) | Disturbance of Public Meeting (Pen. Code, § 403) | machine-checked |
+| [2682](review/2600.md) | Inciting a Riot (Pen. Code, § 404.6(a)) | machine-checked |
+| [2683](review/2600.md) | Participating in a Riot (Pen. Code, §§ 404, 405) | machine-checked |
+| [2684](review/2600.md) | Participating in a Rout (Pen. Code, §§ 406, 408) | machine-checked |
+| [2685](review/2600.md) | Participating in an Unlawful Assembly (Pen. Code, §§ 407, 408) | machine-checked |
+| [2686](review/2600.md) | Refusal to Disperse: Riot, Rout, or Unlawful Assembly (Pen. Code, §§ 407, 409) | machine-checked |
+| [2687](review/2600.md) | Refusal to Disperse: Intent to Commit Unlawful Act (Pen. Code, § 416(a)) | machine-checked |
+| [2688](review/2600.md) | Disturbing the Peace: Fighting or Challenging Someone to Fight (Pen. Code, §§ 415(1), 415.5(a)(1)) | machine-checked |
+| [2689](review/2600.md) | Disturbing the Peace: Loud and Unreasonable Noise (Pen. Code, §§ 415(2), 415.5(a)(2)) | machine-checked |
+| [2690](review/2600.md) | Disturbing the Peace: Offensive Words (Pen. Code, §§ 415(3), 415.5(a)(3)) | machine-checked |
 | [3470](review/3400.md) | Right to Self-Defense or Defense of Another (Non-Homicide) | approved |
 | [3517](review/3500.md) | Deliberations and Completion of Verdict Forms: For Use When Lesser Included Offenses and Greater Crimes Are Not Separately Charged and the Jury Receives Guilty and Not Guilty Verdict Forms for Greater and Lesser Offenses (Non-Homicide) | machine-checked |
 | [3550](review/3500.md) | Pre-Deliberation Instructions | machine-checked |

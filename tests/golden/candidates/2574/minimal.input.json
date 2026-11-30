@@ -1,0 +1,32 @@
+{
+  "answers": {
+    "in_count": false,
+    "selling_transporting": "o1",
+    "in_violation_penal_code": false,
+    "sold_transported": "o1",
+    "as_used_here_selling": false,
+    "person_transports_something_if": false,
+    "destructive_device_is": false,
+    "is_destructive_device": false,
+    "term_destructive_device_is": false,
+    "two_more_people_may": false,
+    "control_over_it": [
+      "o1"
+    ],
+    "person_does_not_have": false,
+    "defendant_did_not_unlawfully": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "definition_from_pen_code": "example definition from pen code",
+    "type_destructive_device_from": "example type destructive device from"
+  }
+}

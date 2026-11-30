@@ -1,0 +1,64 @@
+# CALCRIM No. 2546. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2546"
+title: "Carrying Concealed Firearm: Not Registered Owner and Weapon Loaded (Pen. Code, § 25400(c)(6))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "0040154791247810573f3557edeedd73abac25eacd175eb59debd4e447d5c59c"
+review: "machine-checked"
+questions:
+  - id: carrying_concealed_firearm_on
+    type: choice
+    options:
+      - { id: o1, label: "carrying a concealed firearm (on (his/her) person/within a vehicle)" }
+      - { id: o2, label: "causing a firearm to be carried concealed within a vehicle" }
+    prompt: "Choose one"
+  - { id: under_count_s, type: boolean, prompt: "Include “under Count[s] ___”?" }
+  - id: firearm_was_loaded_defendant
+    type: choice
+    options:
+      - { id: o1, label: "the firearm was loaded" }
+      - { id: o2, label: "the defendant possessed the firearm with ammunition" }
+    prompt: "Choose one"
+  - id: element_2_alternative
+    type: choice
+    options: [ { id: o1, label: "2A—firearm loaded" }, { id: o2, label: "2B—ammunition nearby" } ]
+    prompt: "Which alternative for element 2?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of unlawfully "
+    - choice: carrying_concealed_firearm_on
+      options:
+        - - "carrying a concealed firearm "
+          - choice: carrying_concealed_firearm_on
+            options: [ [ "on ", { pronoun: defendant, forms: [ his, her ] }, " person" ], [ "within a vehicle" ] ]
+        - [ "causing a firearm to be carried concealed within a vehicle" ]
+    - " "
+    - opt: [ "under Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: under_count_s
+    - ", you must then decide whether the People have proved the additional allegation that the defendant was not the registered owner of the firearm and "
+    - choice: firearm_was_loaded_defendant
+      options: [ [ "the firearm was loaded" ], [ "the defendant possessed the firearm with ammunition" ] ]
+    - "."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant is not listed with the Department of Justice as the registered owner of the firearm"
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—firearm loaded"
+            elements: [ { n: "2", text: [ "The firearm was loaded" ], end: "." } ]
+          - note: "Alternative 2B—ammunition nearby"
+            elements:
+              - n: "2"
+                text:
+                  - "The firearm and unexpended ammunition capable of being discharged from that firearm were either in the defendant’s immediate possession or readily accessible to "
+                  - { pronoun: defendant, forms: [ him, her ] }
+                end: "."
+        and: "AND"
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find this allegation has not been proved."

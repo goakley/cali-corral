@@ -1,0 +1,253 @@
+# CALCRIM No. 2571. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2571"
+title: "Carrying or Placing Explosive or Destructive Device on Common Carrier (Pen. Code, § 18725)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: a1ca83503fc9825fb72940b5fc5e6bfeaa6f9ff5ed821e89b998375dd36989a2
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: carrying
+    type: multi
+    options: [ { id: o1, label: carrying }, { id: o2, label: placing } ]
+    prompt: "Which apply? (one or more)"
+  - id: explosive
+    type: multi
+    options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: common_carrier_boat_plane
+    type: choice
+    options:
+      - { id: o1, label: "common carrier" }
+      - { id: o2, label: boat }
+      - { id: o3, label: plane }
+      - { id: o4, label: car }
+      - { id: o5, label: bus }
+      - { id: o6, label: "___" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 18725”?"
+  - id: carried
+    type: multi
+    options: [ { id: o1, label: carried }, { id: o2, label: placed } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: another
+    type: choice
+    options: [ { id: o1, label: "or another" }, { id: o2, label: a } ]
+    prompt: "Choose one"
+  - id: hand_baggage
+    type: multi
+    options:
+      - { id: o1, label: "hand baggage" }
+      - { id: o2, label: "a roll" }
+      - { id: o3, label: "(or another/a) container" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—carried or placed on common carrier" }
+      - { id: o2, label: "1B—carried or placed in baggage while on common carrier" }
+      - { id: o3, label: "1C—placed in baggage to be checked on common carrier" }
+    prompt: "Which alternative for element 1?"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - { id: is_explosive, type: boolean, prompt: "Include “___ is an explosive.”?" }
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: explosive_2
+    type: multi
+    options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_explosive_destructive
+    type: boolean
+    prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
+  - id: person_business_that_publicly
+    type: boolean
+    prompt: "Include “A person or business that publicly offers to carry only telegraphic m…”?"
+  - id: common_carrier_is_person
+    type: boolean
+    prompt: "Include “A common carrier is a person or business that publicly offers to carr…”?"
+  - { id: is_common_carrier, type: boolean, prompt: "Include “___ is a common carrier.”?" }
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: carrying, options: [ [ carrying ], [ { sep: or }, " placing" ] ] }
+    - " "
+    - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+    - " on "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - choice: common_carrier_boat_plane
+      options:
+        - [ "common carrier" ]
+        - [ boat ]
+        - [ plane ]
+        - [ car ]
+        - [ bus ]
+        - [ { field: "text.type_other_vehicle", hint: "insert type of other vehicle" } ]
+    - " that transports paying passengers "
+    - { opt: [ "in violation of Penal Code section 18725" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—carried or placed on common carrier"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully "
+                  - { any: carried, options: [ [ carried ], [ { sep: or }, " placed" ] ] }
+                  - " "
+                  - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+                  - " on "
+                  - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+                  - " "
+                  - choice: common_carrier_boat_plane
+                    options:
+                      - [ "common carrier" ]
+                      - [ boat ]
+                      - [ plane ]
+                      - [ car ]
+                      - [ bus ]
+                      - [ { field: "text.type_other_vehicle", hint: "insert type of other vehicle" } ]
+                  - " that transports paying passengers"
+                end: ";"
+          - note: "Alternative 1B—carried or placed in baggage while on common carrier"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully "
+                  - { any: carried, options: [ [ carried ], [ { sep: or }, " placed" ] ] }
+                  - " "
+                  - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+                  - " in "
+                  - any: hand_baggage
+                    options:
+                      - [ "hand baggage", { sep: "," } ]
+                      - [ "a roll", { sep: "," } ]
+                      - [ { choice: another, options: [ [ "or another" ], [ a ] ] }, " container" ]
+                  - " while on board "
+                  - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+                  - " "
+                  - choice: common_carrier_boat_plane
+                    options:
+                      - [ "common carrier" ]
+                      - [ boat ]
+                      - [ plane ]
+                      - [ car ]
+                      - [ bus ]
+                      - [ { field: "text.type_other_vehicle", hint: "insert type of other vehicle" } ]
+                  - " that transports paying passengers"
+                end: ";"
+          - note: "Alternative 1C—placed in baggage to be checked on common carrier"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant willfully placed "
+                  - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+                  - " in baggage that was later checked with a common carrier"
+                end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that the object that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { any: carried, options: [ [ carried ], [ { sep: or }, " placed" ] ] }
+          - " was "
+          - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 16460"
+        - " is an "
+        - { em: explosive }
+        - "."
+      if: is_explosive
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_from_pen_code"
+          hint: "insert definition from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a "
+        - { em: "destructive device." }
+      if: is_destructive_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: explosive_2
+          options: [ [ { em: explosive } ], [ { sep: and }, " ", { em: "destructive device" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction."
+      if: term_s_explosive_destructive
+  - - opt:
+        - "A "
+        - { em: "common carrier" }
+        - " is a person or business that publicly offers to carry persons, property, or messages. "
+        - opt:
+            - "A person or business that publicly offers to carry only telegraphic messages is not a common carrier."
+          if: person_business_that_publicly
+      if: common_carrier_is_person
+  - - opt:
+        - { field: "text.type_name_common_carrier", hint: "insert type or name of common carrier" }
+        - " is a "
+        - { em: "common carrier" }
+        - "."
+      if: is_common_carrier

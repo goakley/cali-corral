@@ -1,0 +1,263 @@
+# CALCRIM No. 2655. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2655"
+title: "Causing Death or Serious Bodily Injury While Resisting Peace Officer (Pen. Code, § 148.10(a) & (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, August 2016"
+  body_sha256: "98482980e66326723ed02525050c13273f9c39762412190e88990c5dc8c3812e"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: death_serious_bodily_injury
+    type: choice
+    options: [ { id: o1, label: "the death of" }, { id: o2, label: "serious bodily injury to" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 148.10”?"
+  - id: defendant
+    type: choice
+    options: [ { id: o1, label: "the defendant" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: willful_resistance_may_include
+    type: boolean
+    prompt: "Include “Willful resistance may include fleeing from the officer.”?"
+  - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
+  - id: loss_consciousness
+    type: multi
+    options:
+      - { id: o1, label: "loss of consciousness" }
+      - { id: o2, label: concussion }
+      - { id: o3, label: "bone fracture" }
+      - id: o4
+        label: "protracted loss or impairment of function of any bodily member or organ"
+      - { id: o5, label: "a wound requiring extensive suturing" }
+      - { id: o6, label: "serious disfigurement" }
+    prompt: "Which apply? (one or more)"
+  - id: serious_bodily_injury_means
+    type: boolean
+    prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_peace_officer"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - id: taking_photograph_making_audio
+    type: boolean
+    prompt: "Include “Taking a photograph or making an audio or video recording of an execu…”?"
+  - id: unlawfully_arresting_detaining
+    type: multi
+    options:
+      - { id: o1, label: "unlawfully arresting or detaining someone" }
+      - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
+    prompt: "Which apply? (one or more)"
+  - id: when_arrest_detention
+    type: multi
+    options:
+      - { id: o1, label: "when an arrest or detention is unlawful" }
+      - { id: o2, label: "when force is unreasonable or excessive" }
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_is_not
+    type: boolean
+    prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with causing "
+    - choice: death_serious_bodily_injury
+      options: [ [ "the death of" ], [ "serious bodily injury to" ] ]
+    - " a peace officer performing "
+    - { pronoun: officer, forms: [ his, her ] }
+    - " duties "
+    - { opt: [ "in violation of Penal Code section 148.10" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a peace officer lawfully performing or attempting to perform "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties as a peace officer"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant willfully resisted "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " in the performance of or the attempt to perform "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, that "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a peace officer performing or attempting to perform "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties"
+        end: ";"
+      - n: "4"
+        text:
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " actions were reasonable, based on the facts or circumstances confronting "
+          - { pronoun: officer, forms: [ him, her ] }
+          - " at the time"
+        end: ";"
+      - n: "5"
+        text:
+          - "The detention and arrest of "
+          - choice: defendant
+            options:
+              - [ "the defendant" ]
+              - - field: "text.name_person_other_than"
+                  hint: "insert name of person other than defendant who was arrested"
+          - " were lawful and there was probable cause to detain"
+        end: ";"
+      - n: "6"
+        text:
+          - "The defendant’s willful resistance caused "
+          - choice: death_serious_bodily_injury
+            options: [ [ "the death of" ], [ "serious bodily injury to" ] ]
+          - " "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 7 when instructing on self-defense or defense of another."
+        governs: [ element_7 ]
+      - n: "7"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_7
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - "In order to prove that "
+    - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+    - " "
+    - { choice: death_serious_bodily_injury, options: [ [ death ], [ "serious bodily injury" ] ] }
+    - " was "
+    - { em: caused }
+    - " by the defendant’s willful resistance, the People must prove that:"
+  - elements:
+      - n: "1"
+        text:
+          - "A reasonable person in the defendant’s position would have foreseen that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " willful resistance could begin a chain of events likely to result in the officer’s death or serious bodily injury"
+        end: ";"
+      - n: "2"
+        text:
+          - "Defendant’s willful resistance was a direct and substantial factor in causing "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " "
+          - { choice: death_serious_bodily_injury, options: [ [ death ], [ "serious bodily injury" ] ] }
+        end: ";"
+      - n: "3"
+        text:
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " "
+          - { choice: death_serious_bodily_injury, options: [ [ death ], [ "serious bodily injury" ] ] }
+          - " would not have happened if the defendant had not willfully resisted "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " from performing or attempting to perform "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "substantial factor" }
+    - " is more than a trivial or remote factor. However, it does not need to be the only factor that caused "
+    - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+    - " "
+    - { choice: death_serious_bodily_injury, options: [ [ death ], [ "serious bodily injury" ] ] }
+    - "."
+  - - opt: [ "Willful resistance may include fleeing from the officer." ]
+      if: willful_resistance_may_include
+  - - opt:
+        - "A "
+        - { em: "serious bodily injury" }
+        - " means a serious impairment of physical condition. Such an injury may include"
+        - { opt: [ ", but is not limited to" ], if: but_is_not_limited }
+        - ": "
+        - any: loss_consciousness
+          options:
+            - [ "loss of consciousness" ]
+            - [ concussion ]
+            - [ "bone fracture" ]
+            - [ "protracted loss or impairment of function of any bodily member or organ" ]
+            - [ "a wound requiring extensive suturing" ]
+            - [ { sep: and }, " serious disfigurement" ]
+        - "."
+      if: serious_bodily_injury_means
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - { field: "text.title_peace_officer", hint: "insert title of peace officer" }
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+  - - opt:
+        - "Taking a photograph or making an audio or video recording of an "
+        - { em: "executive officer" }
+        - " while the officer is in a public place or the person taking the photograph or making the recording is in a place where he or she has the right to be is not, by itself, a crime."
+      if: taking_photograph_making_audio
+  - note: "When lawful performance is an issue, give the following paragraph and Instruction 2670, Lawful Performance: Peace Officer."
+  - - opt:
+        - "A peace officer is not lawfully performing his or her duties if he or she is "
+        - any: unlawfully_arresting_detaining
+          options:
+            - [ "unlawfully arresting or detaining someone" ]
+            - [ { sep: or }, " using unreasonable or excessive force in his or her duties" ]
+        - ". Instruction 2670 explains "
+        - any: when_arrest_detention
+          options:
+            - [ "when an arrest or detention is unlawful" ]
+            - [ { sep: and }, " when force is unreasonable or excessive" ]
+        - "."
+      if: peace_officer_is_not
+people: { officer: { label: "Officer", uses: [ name, agency ] } }

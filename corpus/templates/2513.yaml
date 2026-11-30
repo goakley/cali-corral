@@ -1,0 +1,222 @@
+# CALCRIM No. 2513. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2513"
+title: "Possession of Firearm by Person Addicted to a Narcotic Drug (Pen. Code, § 29800)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, February 2026*"
+  body_sha256: "5bfaaaa55927350648ea35cb448f3bf86fc74f453ecdec044f57260eb4d560e7"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 29800”?"
+  - id: owned_purchased_received_possessed
+    type: choice
+    options:
+      - { id: o1, label: owned }
+      - { id: o2, label: purchased }
+      - { id: o3, label: received }
+      - { id: o4, label: possessed }
+    prompt: "Choose one"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction.”?"
+  - id: firearm_does_not_need
+    type: boolean
+    prompt: "Include “A firearm does not need to be in working order if it was designed to…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (owned/purchased/received/posses…”?"
+  - id: abandon
+    type: multi
+    options:
+      - { id: o1, label: abandon }
+      - { id: o2, label: "dispose of" }
+      - { id: o3, label: destroy }
+    prompt: "Which apply? (one or more)"
+  - id: if_you_conclude_that
+    type: boolean
+    prompt: "Give the paragraph beginning “If you conclude that the defendant possessed a firearm, tha…”?"
+  - id: found_firearm_took_firearm
+    type: choice
+    options:
+      - { id: o1, label: "found the firearm" }
+      - id: o2
+        label: "took the firearm from a person who was committing a crime against the defendant"
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“If the defendant was transporting the firearm to…”)?"
+  - id: if_you_conclude_that_2
+    type: boolean
+    prompt: "Give the paragraph beginning “If you conclude that the defendant possessed a firearm, tha…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully possessing a firearm "
+    - { opt: [ "in violation of Penal Code section 29800" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: owned_purchased_received_possessed
+            options: [ [ owned ], [ purchased ], [ received ], [ possessed ] ]
+          - " a firearm"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - choice: owned_purchased_received_possessed
+            options: [ [ owned ], [ purchased ], [ received ], [ possessed ] ]
+          - " the firearm"
+        end: ";"
+      - n: "3"
+        text:
+          - "At the time the defendant "
+          - choice: owned_purchased_received_possessed
+            options: [ [ owned ], [ purchased ], [ received ], [ possessed ] ]
+          - " the firearm, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " addicted to the use of a narcotic drug"
+        end: "."
+        and: "AND"
+  - - { field: "text.narcotic_drug_alleged", hint: "insert narcotic drug alleged" }
+    - " is a narcotic drug."
+  - [ "A person is ", { em: addicted }, " to the use of a narcotic drug if:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The person has become emotionally dependent on the drug in the sense that he or she experiences a compulsive need to continue its use"
+        end: ";"
+      - n: "2"
+        text:
+          - "The person has developed a tolerance to the drug’s effects and therefore requires larger and more potent doses"
+        end: ";"
+      - n: "3"
+        text:
+          - "The person has become physically dependent, suffering withdrawal symptoms if he or she is deprived of the drug"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt: [ "The term ", { em: firearm }, " is defined in another instruction." ]
+      if: term_firearm_is_defined
+  - - opt:
+        - "A firearm does not need to be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_does_not_need
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant "
+        - choice: owned_purchased_received_possessed
+          options: [ [ owned ], [ purchased ], [ received ], [ possessed ] ]
+        - " the following firearms: "
+        - field: "text.description_each_firearm_when"
+          hint: "insert description of each firearm when multiple firearms alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - choice: owned_purchased_received_possessed
+          options: [ [ owned ], [ purchased ], [ received ], [ possessed ] ]
+        - " at least one of the firearms, and you all agree on which firearm "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: owned_purchased_received_possessed
+          options: [ [ owned ], [ purchased ], [ received ], [ possessed ] ]
+        - "."
+      if: people_allege_that_defendant
+  - { note: "Defense: Momentary Possession", governs: [ if_you_conclude_that ] }
+  - opt:
+      - - "If you conclude that the defendant possessed a firearm, that possession was not unlawful if the defendant can prove the defense of momentary possession. In order to establish this defense, the defendant must prove that:"
+      - elements:
+          - n: "1"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " possessed the firearm only for a momentary or transitory period"
+            end: ";"
+          - n: "2"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " possessed the firearm in order to "
+              - any: abandon
+                options:
+                  - [ abandon, { sep: "," } ]
+                  - [ { sep: or }, " dispose of", { sep: "," } ]
+                  - [ { sep: or }, " destroy" ]
+              - " it"
+            end: ";"
+          - n: "3"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " did not intend to prevent law enforcement officials from seizing the firearm"
+            end: "."
+            and: "AND"
+      - - "The defendant has the burden of proving each element of this defense by a preponderance of the evidence. This is a different standard of proof than proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that each element of the defense is true. If the defendant has not met this burden, "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: has, pl: have }
+        - " not proved this defense."
+    if: if_you_conclude_that
+  - { note: "Defense: Justifiable Possession", governs: [ if_you_conclude_that_2 ] }
+  - opt:
+      - - "If you conclude that the defendant possessed a firearm, that possession was not unlawful if the defendant can prove that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " justified in possessing the firearm. In order to establish this defense, the defendant must prove that:"
+      - elements:
+          - n: "1"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " "
+              - choice: found_firearm_took_firearm
+                options:
+                  - [ "found the firearm" ]
+                  - [ "took the firearm from a person who was committing a crime against the defendant" ]
+            end: ";"
+          - n: "2"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " possessed the firearm no longer than was necessary to deliver or transport the firearm to a law enforcement agency for that agency to dispose of the weapon"
+            end: "(;/.)"
+            and: "[AND]"
+          - n: "3"
+            text:
+              - "If the defendant was transporting the firearm to a law enforcement agency, the defendant gave prior notice to the law enforcement agency that "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " would be delivering a firearm to the agency for disposal"
+            end: "."
+            and: "AND"
+            if: element_3
+    if: if_you_conclude_that_2
+  - - "The defendant has the burden of proving each element of this defense by a preponderance of the evidence. This is a different standard of proof than proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that each element of the defense is true."

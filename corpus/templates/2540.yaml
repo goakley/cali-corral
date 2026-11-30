@@ -1,0 +1,115 @@
+# CALCRIM No. 2540. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2540"
+title: "Carrying Firearm: Specified Convictions (Pen. Code, §§ 25400(a), 25850(c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: e1efc1bbd3e2508e92d5ca9b178e70999161ea8c4ee27b937faf49a6a5b8a4dc
+review: "machine-checked"
+questions:
+  - id: on_his_her_person
+    type: choice
+    options: [ { id: o1, label: "on (his/her) person" }, { id: o2, label: "within a vehicle" } ]
+    prompt: "Choose one"
+  - id: carrying_concealed_firearm
+    type: multi
+    options:
+      - { id: o1, label: "carrying a concealed firearm (on (his/her) person/within a vehicle)" }
+      - { id: o2, label: "causing a firearm to be carried concealed within a vehicle" }
+      - { id: o3, label: "carrying a loaded firearm" }
+    prompt: "Which apply? (one or more)"
+  - { id: under_count_s, type: boolean, prompt: "Include “under Count[s] ___”?" }
+  - id: felony_crime_s
+    type: choice
+    options: [ { id: o1, label: "a felony" }, { id: o2, label: "the crime[s] of ___" } ]
+    prompt: "Choose one"
+  - { id: and, type: boolean, prompt: "Include “AND .”?" }
+  - id: conviction_is_same_as
+    type: boolean
+    prompt: "Include “A conviction of ___ is the same as a conviction for a felony.”?"
+  - id: for_limited_purpose
+    type: boolean
+    prompt: "Include “or for the limited purpose of ___”?"
+  - id: consider_evidence_presented_on
+    type: boolean
+    prompt: "Include “Consider the evidence presented on this allegation only when deciding…”?"
+  - id: you_must_consider_each
+    type: boolean
+    prompt: "Include “You must consider each alleged conviction separately.”?"
+  - id: for_any_alleged_conviction
+    type: boolean
+    prompt: "Include “for any alleged conviction”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "If you find the defendant guilty of unlawfully "
+    - any: carrying_concealed_firearm
+      options:
+        - - "carrying a concealed firearm "
+          - choice: on_his_her_person
+            options: [ [ "on ", { pronoun: defendant, forms: [ his, her ] }, " person" ], [ "within a vehicle" ] ]
+          - { sep: "," }
+        - [ "causing a firearm to be carried concealed within a vehicle", { sep: "," } ]
+        - [ { sep: or }, " carrying a loaded firearm" ]
+    - " "
+    - opt: [ "under Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: under_count_s
+    - ", you must then decide whether the People have proved the additional allegation that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " previously convicted of "
+    - choice: felony_crime_s
+      options:
+        - [ "a felony" ]
+        - - "the crime"
+          - { opt: [ s ], if: crime_plural }
+          - " of "
+          - field: "text.one_more_weapons_offenses"
+            hint: "insert one or more weapons offenses punishable as a felony, crimes against the person or property, or narcotics and dangerous drug violations"
+    - ". It has already been determined that the defendant is the person named in exhibits "
+    - field: "text.numbers_descriptions_exhibits"
+      hint: "insert numbers or descriptions of exhibits"
+    - ". You must decide whether the evidence proves that the defendant was convicted of the alleged crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - [ "The People allege that the defendant has been convicted of:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "A violation of "
+          - { field: "text.code_section_alleged", hint: "insert code section alleged" }
+          - ", on "
+          - { field: "text.date_conviction", hint: "insert date of conviction" }
+          - ", in the "
+          - { field: "text.name_court", hint: "insert name of court" }
+          - ", in Case Number "
+          - { field: "text.docket_case_number", hint: "insert docket or case number" }
+        end: "(;/.)"
+        label: bracketed
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: and } ]
+  - - opt:
+        - "A conviction of "
+        - field: "text.name_offense_from_other"
+          hint: "insert name of offense from other state or federal offense"
+        - " is the same as a conviction for a felony."
+      if: conviction_is_same_as
+  - - opt:
+        - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " alleged "
+        - opt:
+            - "or for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., assessing credibility of the defendant"
+          if: for_limited_purpose
+        - ". Do not consider this evidence for any other purpose."
+      if: consider_evidence_presented_on
+  - - opt: [ "You must consider each alleged conviction separately." ]
+      if: you_must_consider_each
+    - " The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden "
+    - { opt: [ "for any alleged conviction" ], if: for_any_alleged_conviction }
+    - ", you must find that the alleged conviction has not been proved."

@@ -1,0 +1,137 @@
+# CALCRIM No. 2574. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2574"
+title: "Sale or Transportation of Destructive Device (Pen. Code, § 18730)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "7aee1af6e36abac22f5ad1b76290121a3c9db115368d037cbadcec2fc2ad12fa"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: selling_transporting
+    type: choice
+    options: [ { id: o1, label: selling }, { id: o2, label: transporting } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 18730”?"
+  - id: sold_transported
+    type: choice
+    options: [ { id: o1, label: sold }, { id: o2, label: transported } ]
+    prompt: "Choose one"
+  - id: as_used_here_selling
+    type: boolean
+    prompt: "Include “As used here, selling means exchanging something for money, services,…”?"
+  - id: person_transports_something_if
+    type: boolean
+    prompt: "Include “A person transports something if he or she carries or moves it from o…”?"
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: term_destructive_device_is
+    type: boolean
+    prompt: "Include “The term destructive device is defined in another instruction.”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may (sell/transport) something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to (sell/t…”?"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Include “The defendant did not unlawfully (sell/transport) a destructive devic…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { choice: selling_transporting, options: [ [ selling ], [ transporting ] ] }
+    - " a destructive device "
+    - { opt: [ "in violation of Penal Code section 18730" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { choice: sold_transported, options: [ [ sold ], [ transported ] ] }
+          - " a destructive device"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { choice: sold_transported, options: [ [ sold ], [ transported ] ] }
+          - " it"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew that what "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { choice: sold_transported, options: [ [ sold ], [ transported ] ] }
+          - " was a destructive device"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "As used here, "
+        - { em: selling }
+        - " means exchanging something for money, services, or anything of value."
+      if: as_used_here_selling
+  - - opt:
+        - "A person "
+        - { em: transports }
+        - " something if he or she carries or moves it from one location to another even if the distance is short."
+      if: person_transports_something_if
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_from_pen_code"
+          hint: "insert definition from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a "
+        - { em: "destructive device" }
+        - "."
+      if: is_destructive_device
+  - - opt: [ "The term ", { em: "destructive device" }, " is defined in another instruction." ]
+      if: term_destructive_device_is
+  - - opt:
+        - "Two or more people may "
+        - { choice: selling_transporting, options: [ [ sell ], [ transport ] ] }
+        - " something at the same time."
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to "
+        - { choice: selling_transporting, options: [ [ sell ], [ transport ] ] }
+        - " it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - { note: "Defense: Statutory Exception" }
+  - - opt:
+        - "The defendant did not unlawfully "
+        - { choice: selling_transporting, options: [ [ sell ], [ transport ] ] }
+        - " a destructive device if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " legally authorized to do so. The People have the burden of proving beyond a reasonable doubt that the defendant was not legally authorized to "
+        - { choice: selling_transporting, options: [ [ sell ], [ transport ] ] }
+        - " a destructive device. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_did_not_unlawfully

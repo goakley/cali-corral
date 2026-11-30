@@ -1,0 +1,49 @@
+{
+  "answers": {
+    "in_count": true,
+    "giving": [
+      "o2"
+    ],
+    "ministerial_officer_government_employee": "o3",
+    "in_violation_penal_code": false,
+    "gave": [
+      "o1"
+    ],
+    "a_or_an": "o2",
+    "state_california_city_county": "o3",
+    "officer_employee_appointee": "o2",
+    "someone_acting_on_officer": true,
+    "act": [
+      "o2",
+      "o4"
+    ],
+    "act_2": [
+      "o1",
+      "o3",
+      "o5"
+    ],
+    "ministerial_officer_is_officer": false,
+    "accepted_bribe": [
+      "o1",
+      "o3"
+    ],
+    "officer_employee_appointee_does": false,
+    "thing_offered_does_not": true,
+    "offering_bribe_does_not": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_alleged_conduct_in": "example description alleged conduct in",
+    "name_city": "example name city",
+    "name_county": "example name county",
+    "name_political_subdivision_from": "example name political subdivision from"
+  }
+}

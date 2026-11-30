@@ -1,0 +1,40 @@
+{
+  "answers": {
+    "on_his_her_person": "o2",
+    "carrying_concealed_firearm": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "under_count_s": true,
+    "felony_crime_s": "o2",
+    "and": true,
+    "conviction_is_same_as": true,
+    "for_limited_purpose": true,
+    "consider_evidence_presented_on": true,
+    "you_must_consider_each": true,
+    "for_any_alleged_conviction": true,
+    "count_plural": true,
+    "crime_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "code_section_alleged": "example code section alleged",
+    "date_conviction": "example date conviction",
+    "docket_case_number": "example docket case number",
+    "f1": "example f1",
+    "name_court": "example name court",
+    "name_offense_from_other": "example name offense from other",
+    "numbers_descriptions_exhibits": "example numbers descriptions exhibits",
+    "one_more_weapons_offenses": "example one more weapons offenses",
+    "other_permitted_purpose_e": "example other permitted purpose e"
+  }
+}

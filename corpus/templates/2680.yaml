@@ -1,0 +1,80 @@
+# CALCRIM No. 2680. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2680"
+title: "Courthouse Picketing (Pen. Code, § 169)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "73a1d306d3f114bc10b0ee39ca5e3e1001618e2d2a597d00b8cd56811b28e8d9"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: picketing
+    type: multi
+    options: [ { id: o1, label: picketing }, { id: o2, label: parading } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 169”?"
+  - id: picketed
+    type: multi
+    options: [ { id: o1, label: picketed }, { id: o2, label: paraded } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: judge
+    type: multi
+    options:
+      - { id: o1, label: judge }
+      - { id: o2, label: juror }
+      - { id: o3, label: witness }
+      - { id: o4, label: "officer of the court" }
+    prompt: "Which apply? (one or more)"
+  - id: interfere_with_obstruct
+    type: multi
+    options:
+      - { id: o1, label: "to interfere with, obstruct, or impede the administration of justice" }
+      - id: o2
+        label: "to influence (a/an) (judge[,]/[or] juror[,]/[or] witness[,]/[or] officer of the…"
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: picketing, options: [ [ picketing ], [ { sep: or }, " parading" ] ] }
+    - " near a courthouse "
+    - { opt: [ "in violation of Penal Code section 169" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: picketed, options: [ [ picketed ], [ { sep: or }, " paraded" ] ] }
+          - " in or near a state court building"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " did so with the intent "
+          - any: interfere_with_obstruct
+            options:
+              - [ "to interfere with, obstruct, or impede the administration of justice" ]
+              - - { sep: or }
+                - " to influence "
+                - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+                - " "
+                - any: judge
+                  options:
+                    - [ judge, { sep: "," } ]
+                    - [ { sep: or }, " juror", { sep: "," } ]
+                    - [ { sep: or }, " witness", { sep: "," } ]
+                    - [ { sep: or }, " officer of the court" ]
+                - " in the discharge of his or her duty"
+        end: "."
+        and: "AND"

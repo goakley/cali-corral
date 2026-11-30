@@ -1,0 +1,86 @@
+# CALCRIM No. 2687. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2687"
+title: "Refusal to Disperse: Intent to Commit Unlawful Act (Pen. Code, § 416(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "4e603536322af71796e9c474519942b166cf4134b8e7e39563bdfb9dd46a7eb7"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 416(a)”?"
+  - id: disturb_public_peace
+    type: multi
+    options: [ { id: o1, label: "disturb the public peace" }, { id: o2, label: "commit a crime" } ]
+    prompt: "Which apply? (one or more)"
+  - id: as_used_here_person
+    type: boolean
+    prompt: "Include “As used here, a person intends to disturb the public peace if he or s…”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.description"
+    prompt: "Choose one"
+  - id: immediately_commit_criminal
+    type: multi
+    options:
+      - { id: o1, label: "immediately commit criminal or violent acts" }
+      - { id: o2, label: "incite others to immediately commit acts of violence" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with refusal to disperse after being ordered to do so "
+    - opt: [ "in violation of Penal Code section 416", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant assembled with one or more other people" ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant intended to "
+          - any: disturb_public_peace
+            options: [ [ "disturb the public peace" ], [ { sep: or }, " commit a crime" ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "A public officer had probable cause to believe that the purpose of the assembly was unlawful"
+        end: ";"
+      - n: "4"
+        text: [ "The public officer lawfully warned the defendant to disperse" ]
+        end: ";"
+      - n: "5"
+        text: [ "The defendant willfully remained present at the location after the order to disperse" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "As used here, a person "
+        - { em: "intends to disturb the public peace" }
+        - " if he or she intends to commit overt acts that are themselves violent or that tend to incite others to violence."
+      if: as_used_here_person
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+    - " "
+    - { field: "text.description", hint: "insert description" }
+    - " is a "
+    - { em: "public officer." }
+  - - "A public officer "
+    - { em: "lawfully warns people to disperse" }
+    - " when the officer directs them, in the name of the People of the State, to immediately disperse. The officer is not required to use any particular words. However, the words used must be sufficient to inform a reasonable person that the officer is acting in an official capacity and ordering people to leave the area. In addition, the officer must communicate the order in a reasonable way that ensures that the order is heard."
+  - - "An officer has "
+    - { em: "probable cause" }
+    - " to believe that the purpose of the assembly is unlawful if the officer knows facts that would persuade someone of reasonable caution to believe that the people present intend to "
+    - any: immediately_commit_criminal
+      options:
+        - [ "immediately commit criminal or violent acts" ]
+        - [ { sep: or }, " incite others to immediately commit acts of violence" ]
+    - "."
+  - - "In deciding whether the officer has probable cause, consider evidence of the officer’s training and experience and all the circumstances the officer knew about at the time."

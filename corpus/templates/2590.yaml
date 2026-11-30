@@ -1,0 +1,91 @@
+# CALCRIM No. 2590. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2590"
+title: "Armed Criminal Action (Pen. Code, § 25800)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "3bd2a89e5475acd906a66aa91788c3ba046de6aa8f1b80d2d3d87d7fd29e5314"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 25800”?"
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“The defendant knew that the firearm was loaded”)?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction.”?"
+  - id: firearm_does_not_need
+    type: boolean
+    prompt: "Include “A firearm does not need to be in working order if it was designed to…”?"
+  - id: person_carries_firearm_when
+    type: boolean
+    prompt: "Include “A person carries a firearm when he or she has the firearm on his or h…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with carrying a loaded firearm with intent to commit a felony "
+    - { opt: [ "in violation of Penal Code section 25800" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant carried a firearm" ], end: ";" }
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " carrying the firearm"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant carried the firearm, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to commit "
+          - { field: "text.felony_alleged", hint: "insert felony alleged" }
+        end: ";"
+      - { n: "4", text: [ "The firearm was loaded" ], end: "(;/.)", and: "[AND]" }
+      - { note: "See Commentary regarding element 5.", governs: [ element_5 ] }
+      - n: "5"
+        text: [ "The defendant knew that the firearm was loaded" ]
+        end: "."
+        and: "AND"
+        if: element_5
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is expelled or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt: [ "The term ", { em: firearm }, " is defined in another instruction." ]
+      if: term_firearm_is_defined
+  - - "As used here, a firearm is "
+    - { em: loaded }
+    - " if the firearm and ammunition capable of being discharged from the firearm are in the immediate possession of the same person."
+  - { note: "See Commentary regarding this paragraph." }
+  - - opt:
+        - "A firearm does not need to be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_does_not_need
+  - { note: "See Commentary regarding this paragraph." }
+  - - opt:
+        - "A person "
+        - { em: carries }
+        - " a firearm when he or she has the firearm on his or her person or has it available for use in either offense or defense."
+      if: person_carries_firearm_when
+  - - "To decide whether the defendant intended to commit "
+    - { field: "text.felony_alleged", hint: "insert felony alleged" }
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on that crime."

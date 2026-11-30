@@ -1,0 +1,88 @@
+# CALCRIM No. 2561. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2561"
+title: "Possession, etc., of Assault Weapon or .50 BMG Rifle While Committing Other Offense—Charged as Separate Count and as Enhancement (Pen. Code, § 30615)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "8f3de4d98f6640d38f7925ce9f3bde6be9f634875660aa2f72b8cbf543e279ff"
+review: "machine-checked"
+questions:
+  - id: possessing_manufacturing_causing_be
+    type: choice
+    options:
+      - { id: o1, label: possessing }
+      - { id: o2, label: manufacturing }
+      - { id: o3, label: "causing to be manufactured" }
+      - { id: o4, label: distributing }
+      - { id: o5, label: transporting }
+      - { id: o6, label: importing }
+      - { id: o7, label: "keeping for sale" }
+      - { id: o8, label: "offering or exposing for sale" }
+      - { id: o9, label: giving }
+      - { id: o10, label: lending }
+    prompt: "Choose one"
+  - id: assault_weapon_50_bmg
+    type: choice
+    options: [ { id: o1, label: "an assault weapon" }, { id: o2, label: "a .50 BMG rifle" } ]
+    prompt: "Choose one"
+  - id: possessed_manufactured_caused_be
+    type: choice
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: manufactured }
+      - { id: o3, label: "caused to be manufactured" }
+      - { id: o4, label: distributed }
+      - { id: o5, label: transported }
+      - { id: o6, label: imported }
+      - { id: o7, label: "kept for sale" }
+      - { id: o8, label: "offered or exposed for sale" }
+      - { id: o9, label: gave }
+      - { id: o10, label: lent }
+    prompt: "Choose one"
+body:
+  - - "If you find the defendant guilty of both "
+    - choice: possessing_manufacturing_causing_be
+      options:
+        - [ possessing ]
+        - [ manufacturing ]
+        - [ "causing to be manufactured" ]
+        - [ distributing ]
+        - [ transporting ]
+        - [ importing ]
+        - [ "keeping for sale" ]
+        - [ "offering or exposing for sale" ]
+        - [ giving ]
+        - [ lending ]
+    - " "
+    - { choice: assault_weapon_50_bmg, options: [ [ "an assault weapon" ], [ "a .50 BMG rifle" ] ] }
+    - " under Count "
+    - { field: count }
+    - " and the crime of "
+    - { field: "text.other_offense_alleged", hint: "insert other offense alleged" }
+    - " under Count "
+    - { field: count }
+    - ", you must then decide whether the People have proved the additional allegation that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " committed the first crime while committing the second one."
+  - - "To prove this allegation, the People must prove that the defendant "
+    - choice: possessed_manufactured_caused_be
+      options:
+        - [ possessed ]
+        - [ manufactured ]
+        - [ "caused to be manufactured" ]
+        - [ distributed ]
+        - [ transported ]
+        - [ imported ]
+        - [ "kept for sale" ]
+        - [ "offered or exposed for sale" ]
+        - [ gave ]
+        - [ lent ]
+    - " "
+    - { choice: assault_weapon_50_bmg, options: [ [ "an assault weapon" ], [ "a .50 BMG rifle" ] ] }
+    - " while committing the crime of "
+    - { field: "text.other_offense_alleged", hint: "insert other offense alleged" }
+    - "."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find this allegation has not been proved."

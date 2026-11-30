@@ -1,0 +1,147 @@
+# CALCRIM No. 2576. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2576"
+title: "Explosion of Explosive or Destructive Device With Intent to Murder (Pen. Code, § 18745)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "91b8b137fc529d9726ef777d775873e18ec7d29e1649b6f754c303d53ba8297b"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: explode
+    type: multi
+    options: [ { id: o1, label: explode }, { id: o2, label: ignite } ]
+    prompt: "Which apply? (one or more)"
+  - id: exploding
+    type: multi
+    options:
+      - { id: o1, label: exploding }
+      - { id: o2, label: igniting }
+      - { id: o3, label: "attempting to (explode/[or] ignite)" }
+    prompt: "Which apply? (one or more)"
+  - id: explosive
+    type: multi
+    options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 18745”?"
+  - id: exploded
+    type: multi
+    options:
+      - { id: o1, label: exploded }
+      - { id: o2, label: ignited }
+      - { id: o3, label: "attempted to (explode/[or] ignite)" }
+    prompt: "Which apply? (one or more)"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - { id: is_explosive, type: boolean, prompt: "Include “___ is an explosive.”?" }
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: explosive_2
+    type: multi
+    options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_explosive_destructive
+    type: boolean
+    prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: exploding
+      options:
+        - [ exploding ]
+        - [ { sep: or }, " igniting" ]
+        - - { sep: or }
+          - " attempting to "
+          - { any: explode, options: [ [ explode ], [ { sep: or }, " ignite" ] ] }
+    - " "
+    - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+    - " with intent to commit murder "
+    - { opt: [ "in violation of Penal Code section 18745" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: exploded
+            options:
+              - [ exploded ]
+              - [ { sep: or }, " ignited" ]
+              - - { sep: or }
+                - " attempted to "
+                - { any: explode, options: [ [ explode ], [ { sep: or }, " ignite" ] ] }
+          - " "
+          - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant did so, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " acted with the intent to murder someone"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 12000"
+        - " is an "
+        - { em: explosive }
+        - "."
+      if: is_explosive
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_from_pen_code"
+          hint: "insert definition from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a "
+        - { em: "destructive device" }
+        - "."
+      if: is_destructive_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: explosive_2
+          options: [ [ { em: explosive } ], [ { sep: and }, " ", { em: "destructive device" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction."
+      if: term_s_explosive_destructive

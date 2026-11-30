@@ -145,8 +145,10 @@ function elementLines(e: Element): string[] {
   // bracket ("5A. […]", 2432): `label: outside` then brackets the body.
   const wrapped = (s: string): string =>
     e.if !== undefined || e.label === "outside" ? wrap("[", s, "]", e) : s;
+  // "(1)", "(a)" and "•" labels are printed without a period.
+  const lab = /^\([\da-z]+\)$|^•$/.test(e.n) ? e.n : `${e.n}.`;
   if (e.label === "outside")
-    return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}${e.n}. ${wrapped(body)}`];
+    return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}${lab} ${wrapped(body)}`];
   if (e.label === "bracketed")
     return [...(e.and !== undefined ? [e.and] : []), ...note, `${stray}[${e.n}.] ${wrapped(body)}`];
   if (e.label === "with-and")
@@ -155,10 +157,7 @@ function elementLines(e: Element): string[] {
       ...note,
       e.strayClose ? `${e.n}. ]${wrapped(body)}` : `${e.n}.] ${wrapped(body)}`,
     ];
-  // "(1)", "(a)" and "•" labels are printed without a period.
-  const line = /^\([\da-z]+\)$|^•$/.test(e.n)
-    ? `${stray}${e.n} ${body}`
-    : `${stray}${e.n}. ${body}`;
+  const line = `${stray}${lab} ${body}`;
   if (e.andOutside && e.and !== undefined) return [e.and, ...note, ...bracket([line], e)];
   const paras = e.and !== undefined ? [e.and, ...note, line] : [...note, line];
   if (e.span !== undefined) {

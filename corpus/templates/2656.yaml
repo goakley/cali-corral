@@ -1,0 +1,259 @@
+# CALCRIM No. 2656. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2656"
+title: "Resisting Peace Officer, Public Officer, or EMT (Pen. Code, § 148(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, August 2016, October 2021, February 2026*"
+  body_sha256: "4c5d93fcbcfc902ea8bea1bf522e1ce8319fd345328feb4c3d3a109feb1025ea"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: resisting
+    type: multi
+    options:
+      - { id: o1, label: resisting }
+      - { id: o2, label: obstructing }
+      - { id: o3, label: delaying }
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_public_officer
+    type: choice
+    options:
+      - { id: o1, label: "peace officer" }
+      - { id: o2, label: "public officer" }
+      - { id: o3, label: "emergency medical technician" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 148(a)”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: resisted
+    type: multi
+    options:
+      - { id: o1, label: resisted }
+      - { id: o2, label: obstructed }
+      - { id: o3, label: delayed }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: officer_employee_is_public
+    type: boolean
+    prompt: "Include “An officer or employee of ___ is a public officer.”?"
+  - id: emergency_medical_technician_is
+    type: boolean
+    prompt: "Include “An emergency medical technician is someone who holds a valid certific…”?"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_peace_officer_public"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - id: taking_photograph_making_audio
+    type: boolean
+    prompt: "Include “Taking a photograph or making an audio or video recording of a (peace…”?"
+  - id: unlawfully_arresting_detaining
+    type: multi
+    options:
+      - { id: o1, label: "unlawfully arresting or detaining someone" }
+      - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
+    prompt: "Which apply? (one or more)"
+  - id: when_arrest_detention
+    type: multi
+    options:
+      - { id: o1, label: "when an arrest or detention is unlawful" }
+      - { id: o2, label: "when force is unreasonable or excessive" }
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_is_not
+    type: boolean
+    prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"
+  - id: people_allege_that_defendant_2
+    type: boolean
+    prompt: "Include “The People allege that the defendant (resisted[,]/[or] obstructed[,]/…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “[The People allege that the defendant (resisted[,]/[or] obstructed[,]…”?"
+  - id: if_person_intentionally_goes
+    type: boolean
+    prompt: "Include “If a person intentionally goes limp, requiring an officer to drag or…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: resisting
+      options:
+        - [ resisting, { sep: "," } ]
+        - [ { sep: or }, " obstructing", { sep: "," } ]
+        - [ { sep: or }, " delaying" ]
+    - " a "
+    - choice: peace_officer_public_officer
+      options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
+    - " in the performance or attempted performance of "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " duties "
+    - opt: [ "in violation of Penal Code section 148", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+          - " was "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: peace_officer_public_officer
+            options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
+          - " lawfully performing or attempting to perform "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties as a "
+          - choice: peace_officer_public_officer
+            options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant willfully "
+          - any: resisted
+            options:
+              - [ resisted, { sep: "," } ]
+              - [ { sep: or }, " obstructed", { sep: "," } ]
+              - [ { sep: or }, " delayed" ]
+          - " "
+          - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+          - " in the performance or attempted performance of those duties"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, that "
+          - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+          - " was "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: peace_officer_public_officer
+            options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
+          - " performing or attempting to perform "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " duties"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "An officer or employee of "
+        - field: "text.name_state_local_government"
+          hint: "insert name of state or local government agency that employs public officer"
+        - " is a "
+        - { em: "public officer" }
+        - "."
+      if: officer_employee_is_public
+  - - opt:
+        - "An "
+        - { em: "emergency medical technician" }
+        - " is someone who holds a valid certificate as an emergency medical technician."
+      if: emergency_medical_technician_is
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+        - " "
+        - field: "text.title_peace_officer_public"
+          hint: "insert title of peace officer, public officer, or emergency medical technician"
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+  - - opt:
+        - "Taking a photograph or making an audio or video recording of a "
+        - choice: peace_officer_public_officer
+          options:
+            - [ { em: "peace officer" } ]
+            - [ { em: "public officer" } ]
+            - [ { em: "emergency medical technician" } ]
+        - " while the officer is in a public place or the person taking the photograph or making the recording is in a place where he or she has the right to be is not, by itself, a crime."
+      if: taking_photograph_making_audio
+  - note: "When lawful performance is an issue, give the following paragraph and CALCRIM No. 2670, Lawful Performance: Peace Officer."
+  - - opt:
+        - "A peace officer is not lawfully performing his or her duties if he or she is "
+        - any: unlawfully_arresting_detaining
+          options:
+            - [ "unlawfully arresting or detaining someone" ]
+            - [ { sep: or }, " using unreasonable or excessive force in his or her duties" ]
+        - ". Instruction 2670 explains "
+        - any: when_arrest_detention
+          options:
+            - [ "when an arrest or detention is unlawful" ]
+            - [ { sep: and }, " when force is unreasonable or excessive" ]
+        - "."
+      if: peace_officer_is_not
+  - - opt:
+        - opt:
+            - "The People allege that the defendant "
+            - any: resisted
+              options:
+                - [ resisted, { sep: "," } ]
+                - [ { sep: or }, " obstructed", { sep: "," } ]
+                - [ { sep: or }, " delayed" ]
+            - " "
+            - { field: "text.name_excluding_title", hint: "insert name, excluding title" }
+            - " by doing the following: "
+            - field: "text.description_acts_when_multiple"
+              hint: "insert description of acts when multiple acts alleged"
+            - "."
+          if: people_allege_that_defendant_2
+        - " You may not find the defendant guilty unless you all agree that the People have proved that the defendant committed at least one of the alleged acts of "
+        - any: resisting
+          options:
+            - [ resisting, { sep: "," } ]
+            - [ { sep: or }, " obstructing", { sep: "," } ]
+            - [ { sep: or }, " delaying" ]
+        - " a "
+        - choice: peace_officer_public_officer
+          options: [ [ "peace officer" ], [ "public officer" ], [ "emergency medical technician" ] ]
+        - " who was lawfully performing his or her duties, and you all agree on which act "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " committed."
+      if: people_allege_that_defendant
+  - - opt:
+        - "If a person intentionally goes limp, requiring an officer to drag or carry the person in order to accomplish a lawful arrest, that person may have willfully "
+        - any: resisted
+          options:
+            - [ resisted, { sep: "," } ]
+            - [ { sep: or }, " obstructed", { sep: "," } ]
+            - [ { sep: or }, " delayed" ]
+        - " the officer if all the other requirements are met."
+      if: if_person_intentionally_goes
+people: { officer: { label: "Officer", uses: [ agency ] } }

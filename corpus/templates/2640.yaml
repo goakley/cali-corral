@@ -1,0 +1,265 @@
+# CALCRIM No. 2640. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2640"
+title: "Perjury (Pen. Code, § 118)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: fcb559d60f873ae24e60282df4e106abb631e9f6b48255ac9b1f570be2e6f306
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 118”?"
+  - id: testify
+    type: multi
+    options:
+      - { id: o1, label: testify }
+      - { id: o2, label: declare }
+      - { id: o3, label: depose }
+      - { id: o4, label: certify }
+    prompt: "Which apply? (one or more)"
+  - id: tribunal
+    type: multi
+    options:
+      - { id: o1, label: tribunal }
+      - { id: o2, label: officer }
+      - { id: o3, label: person }
+    prompt: "Which apply? (one or more)"
+  - id: testified
+    type: multi
+    options:
+      - { id: o1, label: testified }
+      - { id: o2, label: declared }
+      - { id: o3, label: deposed }
+      - { id: o4, label: certified }
+    prompt: "Which apply? (one or more)"
+  - id: testimony
+    type: multi
+    options:
+      - { id: o1, label: testimony }
+      - { id: o2, label: declaration }
+      - { id: o3, label: deposition }
+      - { id: o4, label: certificate }
+    prompt: "Which apply? (one or more)"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—defendant took an oath" }
+      - { id: o2, label: "1B—defendant gave statement under penalty of perjury" }
+    prompt: "Which alternative for element 1?"
+  - id: oath_penalty_perjury
+    type: choice
+    options: [ { id: o1, label: oath }, { id: o2, label: "penalty of perjury" } ]
+    prompt: "Choose one"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The defendant signed and delivered (his/her) (dec…”)?"
+  - id: declaration
+    type: multi
+    options:
+      - { id: o1, label: declaration }
+      - { id: o2, label: deposition }
+      - { id: o3, label: certificate }
+    prompt: "Which apply? (one or more)"
+  - id: oath_is_affirmation_any
+    type: boolean
+    prompt: "Include “An oath is an affirmation or any other method authorized by law to af…”?"
+  - id: information_is_material_if
+    type: boolean
+    prompt: "Include “Information is material if it is probable that the information would…”?"
+  - id: information_is_material_if_2
+    type: boolean
+    prompt: "Include “Information is material if ___.”?"
+  - id: however_if_you_conclude
+    type: boolean
+    prompt: "Include “However, if you conclude, based on the defendant’s own testimony, tha…”?"
+  - id: you_may_not_find
+    type: boolean
+    prompt: "Include “You may not find the defendant guilty unless all of you agree that th…”?"
+  - id: that_oath_was
+    type: multi
+    options:
+      - { id: o1, label: "that the oath was given or taken in an irregular manner" }
+      - id: o2
+        label: "that the defendant did not go before or take the oath in the presence of the of…"
+    prompt: "Which apply? (one or more)"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense (that the oath was given or taken in an irregular…”?"
+  - id: when_person_makes_statement
+    type: boolean
+    prompt: "Include “When a person makes a statement, without qualification, that informat…”?"
+  - id: if_defendant_attempted_correct
+    type: boolean
+    prompt: "Include “If the defendant attempted to correct the statement after it was made…”?"
+  - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with perjury "
+    - { opt: [ "in violation of Penal Code section 118" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—defendant took an oath"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant took an oath to "
+                  - any: testify
+                    options:
+                      - [ testify, { sep: "," } ]
+                      - [ { sep: or }, " declare", { sep: "," } ]
+                      - [ { sep: or }, " depose", { sep: "," } ]
+                      - [ { sep: or }, " certify" ]
+                  - " truthfully before a competent "
+                  - any: tribunal
+                    options: [ [ tribunal, { sep: "," } ], [ { sep: or }, " officer", { sep: "," } ], [ { sep: or }, " person" ] ]
+                  - " under circumstances in which the oath of the State of California lawfully may be given"
+                end: ";"
+          - note: "Alternative 1B—defendant gave statement under penalty of perjury"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - any: testified
+                    options:
+                      - [ testified, { sep: "," } ]
+                      - [ { sep: or }, " declared", { sep: "," } ]
+                      - [ { sep: or }, " deposed", { sep: "," } ]
+                      - [ { sep: or }, " certified" ]
+                  - " under penalty of perjury under circumstances in which such "
+                  - any: testimony
+                    options:
+                      - [ testimony, { sep: "," } ]
+                      - [ { sep: or }, " declaration", { sep: "," } ]
+                      - [ { sep: or }, " deposition", { sep: "," } ]
+                      - [ { sep: or }, " certificate" ]
+                  - " was permitted by law"
+                end: ";"
+      - n: "2"
+        text:
+          - "When the defendant "
+          - any: testified
+            options:
+              - [ testified, { sep: "," } ]
+              - [ { sep: or }, " declared", { sep: "," } ]
+              - [ { sep: or }, " deposed", { sep: "," } ]
+              - [ { sep: or }, " certified" ]
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " willfully stated that the information was true even though "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew it was false"
+        end: ";"
+      - { n: "3", text: [ "The information was material" ], end: ";" }
+      - n: "4"
+        text:
+          - "The defendant knew "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " making the statement under "
+          - { choice: oath_penalty_perjury, options: [ [ oath ], [ "penalty of perjury" ] ] }
+        end: ";"
+      - n: "5"
+        text:
+          - "When the defendant made the false statement, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - any: testify
+            options:
+              - [ testify, { sep: "," } ]
+              - [ { sep: or }, " declare", { sep: "," } ]
+              - [ { sep: or }, " depose", { sep: "," } ]
+              - [ { sep: or }, " certify" ]
+          - " falsely while under "
+          - { choice: oath_penalty_perjury, options: [ [ oath ], [ "penalty of perjury" ] ] }
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 6 only if statement made in declaration, deposition, or certificate."
+        governs: [ element_6 ]
+      - n: "6"
+        text:
+          - "The defendant signed and delivered "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " "
+          - any: declaration
+            options:
+              - [ declaration, { sep: "," } ]
+              - [ { sep: or }, " deposition", { sep: "," } ]
+              - [ { sep: or }, " certificate" ]
+          - " to someone else intending that it be circulated or published as true"
+        end: "."
+        and: "AND"
+        if: element_6
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "An "
+        - { em: oath }
+        - " is an affirmation or any other method authorized by law to affirm the truth of a statement."
+      if: oath_is_affirmation_any
+  - - opt:
+        - "Information is "
+        - { em: material }
+        - " if it is probable that the information would influence the outcome of the proceedings, but it does not need to actually have an influence on the proceedings."
+      if: information_is_material_if
+  - - opt:
+        - "Information is "
+        - { em: material }
+        - " if "
+        - field: "text.appropriate_definition_see_bench"
+          hint: "insert appropriate definition; see Bench Notes"
+        - "."
+      if: information_is_material_if_2
+  - - "The People do not need to prove that the defendant knew that the information in "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " statement was material."
+  - - "You may not find the defendant’s statement was false based on the testimony of "
+    - { field: "witness.name", hint: "insert name of witness" }
+    - " alone. In addition to the testimony of "
+    - { field: "witness.name", hint: "insert name of witness" }
+    - ", there must be some other evidence that the defendant’s statement was false. This other evidence may be direct or indirect. "
+    - opt:
+        - "However, if you conclude, based on the defendant’s own testimony, that the allegedly false statement was in fact false, then additional evidence is not required."
+      if: however_if_you_conclude
+  - - "If the defendant actually believed that the statement was true, the defendant is not guilty of this crime even if the defendant’s belief was mistaken."
+  - - "The People allege that the defendant made the following false statement"
+    - { opt: [ s ], if: statement_plural }
+    - ": "
+    - { field: "text.alleged_statement_s", hint: "insert alleged statement[s]" }
+    - "."
+  - - opt:
+        - "You may not find the defendant guilty unless all of you agree that the People have proved that the defendant made at least one false statement and you all agree on which particular false statement the defendant made. The People do not need to prove that all the allegedly false statements were in fact false."
+      if: you_may_not_find
+  - - opt:
+        - "It is not a defense "
+        - any: that_oath_was
+          options:
+            - [ "that the oath was given or taken in an irregular manner" ]
+            - - { sep: or }
+              - " that the defendant did not go before or take the oath in the presence of the officer claiming to administer the oath"
+        - " as long as the defendant caused the officer administering the oath to certify that the oath had been taken."
+      if: it_is_not_defense
+  - - opt:
+        - "When a person makes a statement, without qualification, that information is true, but he or she does not know whether the information is true, the making of that statement is the same as saying something that the person knows is false."
+      if: when_person_makes_statement
+  - - opt:
+        - "If the defendant attempted to correct the statement after it was made, that attempt may show that the defendant did not intend to "
+        - any: testify
+          options:
+            - [ testify, { sep: "," } ]
+            - [ { sep: or }, " declare", { sep: "," } ]
+            - [ { sep: or }, " depose", { sep: "," } ]
+            - [ { sep: or }, " certify" ]
+        - " falsely. It is up to you to decide the meaning and importance of that conduct."
+      if: if_defendant_attempted_correct
+people: { witness: { label: "Witness", uses: [ name ] } }

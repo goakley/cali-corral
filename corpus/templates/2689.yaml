@@ -1,0 +1,83 @@
+# CALCRIM No. 2689. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2689"
+title: "Disturbing the Peace: Loud and Unreasonable Noise (Pen. Code, §§ 415(2), 415.5(a)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "6e2dd45dab9181ba7db15c6a8b34c7cd09a187efeaa73efad5ab57ad46a47705"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“The other person was in a building or on the grou…”)?"
+  - id: element_2_2
+    type: boolean
+    prompt: "Include element (2/3) (“The defendant was not (a registered student of th…”)?"
+  - id: registered_student_school
+    type: multi
+    options:
+      - { id: o1, label: "a registered student of the school" }
+      - { id: o2, label: "a person engaged in lawful employee-related activity" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with disturbing the peace "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant maliciously and willfully disturbed another person by causing loud and unreasonable noise"
+        end: "(;/.)"
+        label: bracketed
+      - note: "Give element 2 when instructing on Pen. Code, § 415.5(a)(2)."
+        governs: [ element_2 ]
+      - n: "2"
+        text:
+          - "The other person was in a building or on the grounds of "
+          - field: "text.description_school_from_pen"
+            hint: "insert description of school from Pen. Code, § 415.5"
+          - " at the time of the disturbance"
+        end: "(;/.)"
+        and: "[AND]"
+        if: element_2
+        andOutside: true
+      - note: "Give element 3 when instructing on Pen. Code, § 415.5(f)."
+        governs: [ element_2_2 ]
+      - n: "(2/3)"
+        text:
+          - "The defendant was not "
+          - any: registered_student_school
+            options:
+              - [ "a registered student of the school" ]
+              - [ { sep: or }, " a person engaged in lawful employee-related activity" ]
+        end: "."
+        and: "AND"
+        if: element_2_2
+  - - "Someone acts "
+    - { em: maliciously }
+    - " when he or she intentionally does a wrongful act or when he or she acts with the unlawful intent to annoy or injure someone else."
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "In order to "
+    - { em: "disturb another person by causing loud and unreasonable noise" }
+    - ", there must be either:"
+  - elements:
+      - { n: "1", text: [ "A clear and present danger of immediate violence" ], end: ";" }
+      - n: "2"
+        text:
+          - "The noise must be used for the purpose of disrupting lawful activities, rather than as a means to communicate"
+        end: "."
+        and: "OR"
+  - - "The People do not have to prove that the defendant intended to provoke a violent response."

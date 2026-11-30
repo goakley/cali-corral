@@ -1,0 +1,182 @@
+# CALCRIM No. 2651. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2651"
+title: "Trying to Prevent an Executive Officer From Performing Duty (Pen. Code, § 69)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2014, August 2016, September 2019, March 2021, September 2024"
+  body_sha256: "34ac00a965c0a30eea636c4c1f0ac7c64e0eacd8f8ad363a72e02e91f2bea500"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: prevent
+    type: multi
+    options: [ { id: o1, label: prevent }, { id: o2, label: deter } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 69”?"
+  - id: violence
+    type: multi
+    options: [ { id: o1, label: violence }, { id: o2, label: "a threat of violence" } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“A reasonable person in a similar situation with s…”)?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.title_e_g_peace"
+    prompt: "Choose one"
+  - id: is_executive_officer
+    type: boolean
+    prompt: "Include “(A/An) ___ is an executive officer.”?"
+  - id: photographing_recording_executive_officer
+    type: boolean
+    prompt: "Include “Photographing or recording an executive officer while the officer is…”?"
+  - id: defendant_does_not_have
+    type: boolean
+    prompt: "Include “The defendant does not have to communicate the threat directly to the…”?"
+  - id: intend_have_someone_else
+    type: boolean
+    prompt: "Include “or intend to have someone else do so”?"
+  - id: someone_who_intends_that
+    type: boolean
+    prompt: "Include “Someone who intends that a statement be understood as a threat does n…”?"
+  - id: sworn_member_authorized_by
+    type: boolean
+    prompt: "Include “A sworn member of ___, authorized by ___ to ___, is a peace officer.”?"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_officer_specified_in"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - id: unlawfully_arresting_detaining
+    type: multi
+    options:
+      - { id: o1, label: "unlawfully arresting or detaining someone" }
+      - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
+    prompt: "Which apply? (one or more)"
+  - id: when_arrest_detention
+    type: multi
+    options:
+      - { id: o1, label: "when an arrest or detention is unlawful" }
+      - { id: o2, label: "when force is unreasonable or excessive" }
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_is_not
+    type: boolean
+    prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with trying to "
+    - { any: prevent, options: [ [ prevent ], [ { sep: or }, " deter" ] ] }
+    - " an executive officer from performing that officer’s duty "
+    - { opt: [ "in violation of Penal Code section 69" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully and unlawfully used "
+          - { any: violence, options: [ [ violence ], [ { sep: or }, " a threat of violence" ] ] }
+          - " to try to "
+          - { any: prevent, options: [ [ prevent ], [ { sep: or }, " deter" ] ] }
+          - " an executive officer from performing the officer’s lawful duty"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - { any: prevent, options: [ [ prevent ], [ { sep: or }, " deter" ] ] }
+          - " the executive officer from performing the officer’s lawful duty"
+        end: ";"
+      - note: "Give the following language if the violation is based on a threat."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "A reasonable person in a similar situation with similar knowledge would interpret the threat, in light of the context and surrounding circumstances, as a serious expression of intent to commit an act of unlawful force or violence"
+        end: ";"
+        if: element_3
+      - n: "(3/4)"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that the person was an executive officer"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "An "
+    - { em: "executive officer" }
+    - " is a government official within the executive branch who may use his or her own discretion in performing his or her job duties. "
+    - opt:
+        - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - field: "text.title_e_g_peace"
+          hint: "insert title, e.g., peace officer, commissioner, etc."
+        - " is an "
+        - { em: "executive officer" }
+        - "."
+      if: is_executive_officer
+  - - "The executive officer does not need to be performing his or her job duties at the time the threat is communicated."
+  - - "A threat may be oral or written and may be implied by a pattern of conduct or a combination of statements and conduct."
+  - - opt:
+        - "Photographing or recording an "
+        - { em: "executive officer" }
+        - " while the officer is in a public place or while the person photographing or recording is in a place where he or she has the right to be is not, by itself, a crime."
+      if: photographing_recording_executive_officer
+  - - opt:
+        - "The defendant does not have to communicate the threat directly to the intended victim, but may do so through someone else. The defendant must, however, intend that "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " statement be taken as a threat by the intended victim."
+      if: defendant_does_not_have
+  - - opt:
+        - "Someone who intends that a statement be understood as a threat does not have to actually intend to carry out the threatened act "
+        - { opt: [ "or intend to have someone else do so" ], if: intend_have_someone_else }
+        - "."
+      if: someone_who_intends_that
+  - - opt:
+        - "A sworn member of "
+        - { field: "officer.agency", hint: "insert name of agency that employs peace officer" }
+        - ", authorized by "
+        - field: "text.appropriate_section_from_pen"
+          hint: "insert appropriate section from Pen. Code, § 830 et seq."
+        - " to "
+        - { field: "text.describe_statutory_authority", hint: "describe statutory authority" }
+        - ", is a "
+        - { em: "peace officer" }
+        - "."
+      if: sworn_member_authorized_by
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+        - " "
+        - field: "text.title_officer_specified_in"
+          hint: "insert title of officer specified in Pen. Code, § 830 et seq."
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+  - note: "When lawful performance is an issue, give the following paragraph and Instruction 2670, Lawful Performance: Peace Officer."
+  - - opt:
+        - "A peace officer is not lawfully performing his or her duties if he or she is "
+        - any: unlawfully_arresting_detaining
+          options:
+            - [ "unlawfully arresting or detaining someone" ]
+            - [ { sep: or }, " using unreasonable or excessive force in his or her duties" ]
+        - ". Instruction 2670 explains "
+        - any: when_arrest_detention
+          options:
+            - [ "when an arrest or detention is unlawful" ]
+            - [ { sep: and }, " when force is unreasonable or excessive" ]
+        - "."
+      if: peace_officer_is_not
+people: { officer: { label: "Officer", uses: [ agency ] } }

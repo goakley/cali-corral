@@ -1,0 +1,69 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": true,
+    "testify": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "tribunal": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "testified": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "testimony": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "element_1_alternative": "o2",
+    "oath_penalty_perjury": "o2",
+    "element_6": true,
+    "declaration": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "oath_is_affirmation_any": true,
+    "information_is_material_if": true,
+    "information_is_material_if_2": true,
+    "however_if_you_conclude": true,
+    "you_may_not_find": true,
+    "that_oath_was": [
+      "o1",
+      "o2"
+    ],
+    "it_is_not_defense": true,
+    "when_person_makes_statement": true,
+    "if_defendant_attempted_correct": true,
+    "statement_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "witness": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "alleged_statement_s": "example alleged statement s",
+    "appropriate_definition_see_bench": "example appropriate definition see bench"
+  }
+}

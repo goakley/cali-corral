@@ -1,0 +1,57 @@
+# CALCRIM No. 2685. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2685"
+title: "Participating in an Unlawful Assembly (Pen. Code, §§ 407, 408)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: fbc850eb2949c0532850b00128395647a5ffa45b3671c6d63f5223e41a451547
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 408”?"
+  - id: commit_crime
+    type: multi
+    options:
+      - { id: o1, label: "to commit a crime" }
+      - { id: o2, label: "to do a lawful act in a violent manner" }
+    prompt: "Which apply? (one or more)"
+  - id: when_two_more_people
+    type: boolean
+    prompt: "Include “When two or more people assemble to do a lawful act in a violent mann…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with participating in an unlawful assembly "
+    - { opt: [ "in violation of Penal Code section 408" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ "The defendant willfully participated in an unlawful assembly" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that the assembly was unlawful when "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " participated"
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "An "
+    - { em: unlawful }
+    - " assembly occurs when two or more people assemble together "
+    - any: commit_crime
+      options: [ [ "to commit a crime" ], [ { sep: or }, " to do a lawful act in a violent manner" ] ]
+    - "."
+  - - opt:
+        - "When two or more people assemble to do a lawful act in a violent manner, the assembly is not "
+        - { em: unlawful }
+        - " unless violence actually occurs or there is a clear and present danger that violence will occur immediately."
+      if: when_two_more_people

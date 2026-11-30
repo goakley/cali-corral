@@ -1,0 +1,234 @@
+# CALCRIM No. 2591. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2591"
+title: "Possession of Ammunition by Person Prohibited From Possessing Firearm Due to Conviction or Mental Illness (Pen. Code, § 30305(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "70e42f983aa828d6b3cca4ece8203551d5f641597b19e5ee5ab184b9b6ead1b4"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 30305(a)”?"
+  - id: owned_possessed_had_under
+    type: choice
+    options:
+      - { id: o1, label: owned }
+      - { id: o2, label: possessed }
+      - { id: o3, label: "had under (his/her) custody or control" }
+    prompt: "Choose one"
+  - id: felony_misdemeanor_two_offenses
+    type: choice
+    options:
+      - { id: o1, label: "a felony" }
+      - { id: o2, label: "a misdemeanor" }
+      - { id: o3, label: "two offenses of brandishing a firearm" }
+      - { id: o4, label: "the crime of ___" }
+    prompt: "Choose one"
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—prohibited due to mental illness or SVP status" }
+      - id: o2
+        label: "3B—prohibited due to conviction. Give both element 3B and element 4 in cases involving misdemeanor convictions or juvenile findings. For all other cases involving prior convictions, give 3B only."
+    prompt: "Which alternative for element 3?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 with 3B (misdemeanor conviction or juvenile finding) (“(The previous conviction was within 10 years of t…”)?"
+  - id: previous_conviction_was_within
+    type: choice
+    options:
+      - id: o1
+        label: "The previous conviction was within 10 years of the date the defendant possessed…"
+      - id: o2
+        label: "The defendant was less than 30 years old at the time (he/she) possessed the amm…"
+    prompt: "Choose one"
+  - id: juvenile_court_finding_is
+    type: boolean
+    prompt: "Include “A juvenile court finding is the same as a conviction.”?"
+  - id: conviction_is_same_as
+    type: boolean
+    prompt: "Include “A conviction of ___ is the same as a conviction for a felony.”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: defendant_people_have_stipulated
+    type: boolean
+    prompt: "Include “The defendant and the People have stipulated, or agreed, that the def…”?"
+  - id: except_for_limited_purpose
+    type: boolean
+    prompt: "Include “except for the limited purpose of ___”?"
+  - id: do_not_consider_this
+    type: boolean
+    prompt: "Include “Do not consider this fact for any other purpose [except for the limit…”?"
+  - id: for_limited_purpose
+    type: boolean
+    prompt: "Include “or for the limited purpose of ___”?"
+  - id: you_may_consider_evidence
+    type: boolean
+    prompt: "Include “You may consider evidence, if any, that the defendant was previously…”?"
+  - id: found_ammunition_took_ammunition
+    type: choice
+    options:
+      - { id: o1, label: "found the ammunition" }
+      - id: o2
+        label: "took the ammunition from a person who was committing a crime against the defend…"
+    prompt: "Choose one"
+  - id: if_you_conclude_that
+    type: boolean
+    prompt: "Give the paragraph beginning “If you conclude that the defendant possessed ammunition, th…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully possessing ammunition "
+    - opt: [ "in violation of Penal Code section 30305", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: owned_possessed_had_under
+            options:
+              - [ owned ]
+              - [ possessed ]
+              - [ "had under ", { pronoun: defendant, forms: [ his, her ] }, " custody or control" ]
+          - " ammunition"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - choice: owned_possessed_had_under
+            options:
+              - [ owned ]
+              - [ possessed ]
+              - [ "had under ", { pronoun: defendant, forms: [ his, her ] }, " custody or control" ]
+          - " the ammunition"
+        end: ";"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—prohibited due to mental illness or SVP status"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - field: "text.description_from_welf_inst"
+                    hint: "insert description from Welf. & Inst. Code, § 8100 or 8103"
+                end: "."
+          - note: "Alternative 3B—prohibited due to conviction. Give both element 3B and element 4 in cases involving misdemeanor convictions or juvenile findings. For all other cases involving prior convictions, give 3B only."
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant had previously been convicted of "
+                  - choice: felony_misdemeanor_two_offenses
+                    options:
+                      - [ "a felony" ]
+                      - [ "a misdemeanor" ]
+                      - [ "two offenses of brandishing a firearm" ]
+                      - - "the crime of "
+                        - field: "text.misdemeanor_offense_from_pen"
+                          hint: "insert misdemeanor offense from Pen. Code, § 29805 or 23515, or a juvenile finding from Pen. Code, § 29820"
+                end: "(;/.)"
+        and: "[AND]"
+      - n: "4"
+        text:
+          - choice: previous_conviction_was_within
+            options:
+              - - "The previous conviction was within 10 years of the date the defendant possessed the ammunition."
+              - - "The defendant was less than 30 years old at the time "
+                - { pronoun: defendant, forms: [ he, she ] }
+                - " possessed the ammunition."
+        end: ""
+        and: "AND"
+        if: "element_3_alternative=o2 & element_4"
+  - - { em: "Ammunition" }
+    - " means a bullet, cartridge, magazine, clip, speed loader, autoloader, or projectile capable of being fired from a firearm with a deadly consequence. "
+    - { em: "Ammunition" }
+    - " includes reloaded ammunition."
+  - - opt: [ "A juvenile court finding is the same as a conviction." ]
+      if: juvenile_court_finding_is
+  - - opt:
+        - "A conviction of "
+        - field: "text.name_offense_from_other"
+          hint: "insert name of offense from other state or federal offense"
+        - " is the same as a conviction for a felony."
+      if: conviction_is_same_as
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The defendant and the People have stipulated, or agreed, that the defendant was previously convicted of a "
+        - choice: felony_misdemeanor_two_offenses
+          options:
+            - [ "a felony" ]
+            - [ "a misdemeanor" ]
+            - [ "two offenses of brandishing a firearm" ]
+            - - "the crime of "
+              - field: "text.misdemeanor_offense_from_pen"
+                hint: "insert misdemeanor offense from Pen. Code, § 29805 or 23515, or a juvenile finding from Pen. Code, § 29820"
+        - ". This stipulation means that you must accept this fact as proved."
+      if: defendant_people_have_stipulated
+  - { note: "Alternative A—limiting instruction when stipulation as to conviction" }
+  - - opt:
+        - "Do not consider this fact for any other purpose "
+        - opt:
+            - "except for the limited purpose of "
+            - field: "text.other_permitted_purpose_e"
+              hint: "insert other permitted purpose, e.g., determining the defendant’s credibility"
+          if: except_for_limited_purpose
+        - ". Do not speculate about or discuss the nature of the conviction."
+      if: do_not_consider_this
+  - { note: "Alternative B—limiting instruction when no stipulation as to conviction" }
+  - - opt:
+        - "You may consider evidence, if any, that the defendant was previously convicted of a crime only in deciding whether the People have proved this element of the charged crime "
+        - opt:
+            - "or for the limited purpose of "
+            - field: "text.other_permitted_purpose_e_2"
+              hint: "insert other permitted purpose, e.g., assessing defendant’s credibility"
+          if: for_limited_purpose
+        - ". Do not consider such evidence for any other purpose."
+      if: you_may_consider_evidence
+  - { note: "Defense: Justifiable Possession", governs: [ if_you_conclude_that ] }
+  - opt:
+      - - "If you conclude that the defendant possessed ammunition, that possession was not unlawful if the defendant can prove that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " justified in possessing the ammunition. In order to establish this defense, the defendant must prove that:"
+      - elements:
+          - n: "1"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " "
+              - choice: found_ammunition_took_ammunition
+                options:
+                  - [ "found the ammunition" ]
+                  - [ "took the ammunition from a person who was committing a crime against the defendant" ]
+            end: ";"
+          - n: "2"
+            text:
+              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - " possessed the ammunition no longer than was necessary to deliver or transport the ammunition to a law enforcement agency for that agency to dispose of the ammunition"
+            end: "."
+            and: "AND"
+      - - "The defendant has the burden of proving each element of this defense by a preponderance of the evidence. This is a different standard of proof than proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that each element of the defense is true."
+    if: if_you_conclude_that

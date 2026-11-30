@@ -1,0 +1,229 @@
+# CALCRIM No. 2603. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2603"
+title: "Requesting or Taking a Bribe (Pen. Code, §§ 68, 86, 93)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, September 2024"
+  body_sha256: "3464f7db93054edd514f14e5e201024e9d395d1248406a5e4f369210e631eaaf"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: requesting
+    type: multi
+    options:
+      - { id: o1, label: requesting }
+      - { id: o2, label: taking }
+      - { id: o3, label: "agreeing to take" }
+    prompt: "Which apply? (one or more)"
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: executive_officer_ministerial_officer
+    type: choice
+    options:
+      - { id: o1, label: "executive officer" }
+      - { id: o2, label: "ministerial officer" }
+      - { id: o3, label: employee }
+      - { id: o4, label: appointee }
+      - { id: o5, label: "legislative officer" }
+      - { id: o6, label: "judicial officer" }
+    prompt: "Choose one"
+  - id: state_california_city_county
+    type: choice
+    options:
+      - { id: o1, label: "State of California" }
+      - { id: o2, label: "City of ___" }
+      - { id: o3, label: "County of ___" }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: requested
+    type: multi
+    options:
+      - { id: o1, label: requested }
+      - { id: o2, label: took }
+      - { id: o3, label: "agreed to take" }
+    prompt: "Which apply? (one or more)"
+  - id: act
+    type: multi
+    options:
+      - { id: o1, label: act }
+      - { id: o2, label: decision }
+      - { id: o3, label: vote }
+      - { id: o4, label: opinion }
+    prompt: "Which apply? (one or more)"
+  - id: is_executive_officer
+    type: boolean
+    prompt: "Include “A ___ is an executive officer.”?"
+  - id: executive_officer_is_government
+    type: boolean
+    prompt: "Include “An executive officer is a government official within the executive br…”?"
+  - id: ministerial_officer_is_officer
+    type: boolean
+    prompt: "Include “A ministerial officer is an officer who has a clear and mandatory dut…”?"
+  - id: assembly_senate
+    type: choice
+    options: [ { id: o1, label: "Assembly" }, { id: o2, label: "Senate" }, { id: o3, label: "___" } ]
+    prompt: "Choose one"
+  - id: legislative_officer_is_member
+    type: boolean
+    prompt: "Include “A legislative officer is a member of the (Assembly/Senate/___) of thi…”?"
+  - { id: other, type: boolean, prompt: "Include “other”?" }
+  - id: juror
+    type: multi
+    options:
+      - { id: o1, label: juror }
+      - { id: o2, label: judge }
+      - { id: o3, label: referee }
+      - { id: o4, label: commissioner }
+      - { id: o5, label: arbitrator }
+      - { id: o6, label: umpire }
+      - id: o7
+        label: "[other] person authorized by law to hear or determine any question or controver…"
+    prompt: "Which apply? (one or more)"
+  - id: judicial_officer_includes_juror
+    type: boolean
+    prompt: "Include “A judicial officer includes a (juror[,]/[or] judge [,]/[or] referee[,…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the other person actually consen…”?"
+  - id: requesting_agreeing_take_bribe
+    type: boolean
+    prompt: "Include “Requesting or agreeing to take a bribe does not require specific word…”?"
+  - id: people_do_not_need_2
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant made any effort to…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: requesting
+      options: [ [ requesting, { sep: "," } ], [ taking, { sep: "," } ], [ { sep: or }, " agreeing to take" ] ]
+    - " a bribe "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: executive_officer_ministerial_officer
+            options:
+              - [ "executive officer" ]
+              - [ "ministerial officer" ]
+              - [ employee ]
+              - [ appointee ]
+              - [ "legislative officer" ]
+              - [ "judicial officer" ]
+          - " of the "
+          - choice: state_california_city_county
+            options:
+              - [ "State of California" ]
+              - [ "City of ", { field: "text.name_city", hint: "insert name of city" } ]
+              - [ "County of ", { field: "text.name_county", hint: "insert name of county" } ]
+              - - field: "text.name_political_subdivision_from"
+                  hint: "insert name of political subdivision from Pen. Code, § 68"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - any: requested
+            options: [ [ requested, { sep: "," } ], [ took, { sep: "," } ], [ { sep: or }, " agreed to take" ] ]
+          - " a bribe"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant "
+          - any: requested
+            options: [ [ requested, { sep: "," } ], [ took, { sep: "," } ], [ { sep: or }, " agreed to take" ] ]
+          - " the bribe, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " represented that the bribe would unlawfully influence "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " official "
+          - any: act
+            options:
+              - [ act, { sep: "," } ]
+              - [ decision, { sep: "," } ]
+              - [ vote, { sep: "," } ]
+              - [ { sep: or }, " opinion" ]
+          - ". The representation may have been express or implied"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant acted with the corrupt intent that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " public or official duty would be unlawfully influenced"
+        end: "."
+        and: "AND"
+  - - "As used here, "
+    - { em: bribe }
+    - " means something of present or future value or advantage, or a promise to give such a thing, that is requested or taken with the corrupt intent that the public or official action, vote, decision, or opinion of the person to who is requesting, taking, or agreeing to take the bribe, will be unlawfully influenced."
+  - - "A person acts with "
+    - { em: "corrupt intent" }
+    - " when he or she acts to wrongfully gain a financial or other advantage for himself, herself, or someone else."
+  - - opt:
+        - "An "
+        - { em: "executive officer" }
+        - " is a government official within the executive branch who may use his or her own discretion in performing his or her job duties. "
+        - opt:
+            - "A "
+            - field: "text.title_e_g_police"
+              hint: "insert title, e.g., police officer, commissioner, etc."
+            - " is an executive officer."
+          if: is_executive_officer
+      if: executive_officer_is_government
+  - - opt:
+        - "A "
+        - { em: "ministerial officer" }
+        - " is an officer who has a clear and mandatory duty involving the performance of specific tasks without the exercise of discretion."
+      if: ministerial_officer_is_officer
+  - - opt:
+        - "A "
+        - { em: "legislative officer" }
+        - " is a member of the "
+        - choice: assembly_senate
+          options:
+            - [ "Assembly" ]
+            - [ "Senate" ]
+            - - field: "text.name_other_legislative_body"
+                hint: "insert name of other legislative body specified in Penal Code, § 86"
+        - " of this state."
+      if: legislative_officer_is_member
+  - - opt:
+        - "A "
+        - { em: "judicial officer" }
+        - " includes a "
+        - any: juror
+          options:
+            - [ juror, { sep: "," } ]
+            - [ { sep: or }, " judge ", { sep: "," } ]
+            - [ { sep: or }, " referee", { sep: "," } ]
+            - [ { sep: or }, " commissioner", { sep: "," } ]
+            - [ { sep: or }, " arbitrator ", { sep: "," } ]
+            - [ { sep: or }, " umpire", { sep: "," } ]
+            - - { sep: or }
+              - " "
+              - { opt: [ other ], if: other }
+              - " person authorized by law to hear or determine any question or controversy"
+        - "."
+      if: judicial_officer_includes_juror
+  - - opt:
+        - { em: "Requesting or agreeing to take a bribe" }
+        - " does not require specific words or behavior, as long as the language used and the circumstances clearly show that the person is seeking a bribe from someone else. "
+        - opt:
+            - "The People do not need to prove that the other person actually consented to give a bribe."
+          if: people_do_not_need
+      if: requesting_agreeing_take_bribe
+  - - opt:
+        - "The People do not need to prove that the defendant made any effort to follow through on the purpose for which the bribe was sought."
+      if: people_do_not_need_2

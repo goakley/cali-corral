@@ -1,0 +1,156 @@
+# CALCRIM No. 2630. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2630"
+title: "Evidence Tampering by Peace Officer or Other Person (Pen. Code, § 141)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2016"
+  body_sha256: "01c89c3229722b4b1d8d20940cd042250f63d921dd14bebbd513cf9f346e1e61"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 141”?"
+  - id: changed
+    type: multi
+    options:
+      - { id: o1, label: changed }
+      - { id: o2, label: planted }
+      - { id: o3, label: placed }
+      - { id: o4, label: made }
+      - { id: o5, label: hid }
+      - { id: o6, label: moved }
+    prompt: "Which apply? (one or more)"
+  - id: changing
+    type: multi
+    options:
+      - { id: o1, label: changing }
+      - { id: o2, label: planting }
+      - { id: o3, label: placing }
+      - { id: o4, label: making }
+      - { id: o5, label: hiding }
+      - { id: o6, label: moving }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.type_court_proceeding_specified"
+    prompt: "Choose one"
+  - id: someone_being_charged
+    type: multi
+    options:
+      - { id: o1, label: "someone being charged with a crime" }
+      - { id: o2, label: "the ___ being wrongfully produced as genuine or true in (a/an) ___" }
+    prompt: "Which apply? (one or more)"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“When the defendant acted, (he/she) was a peace of…”)?"
+  - id: sworn_member_authorized_by
+    type: boolean
+    prompt: "Include “A sworn member of ___, authorized by ___ to ___, is a peace officer.”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with tampering with evidence "
+    - { opt: [ "in violation of Penal Code section 141" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully, intentionally, and wrongfully "
+          - any: changed
+            options:
+              - [ changed, { sep: "," } ]
+              - [ { sep: or }, " planted", { sep: "," } ]
+              - [ { sep: or }, " placed", { sep: "," } ]
+              - [ { sep: or }, " made", { sep: "," } ]
+              - [ { sep: or }, " hid", { sep: "," } ]
+              - [ { sep: or }, " moved" ]
+          - " "
+          - field: "text.name_description_physical_matter"
+            hint: "insert name/description of physical matter at issue"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " "
+          - any: changing
+            options:
+              - [ changing, { sep: "," } ]
+              - [ { sep: or }, " planting", { sep: "," } ]
+              - [ { sep: or }, " placing", { sep: "," } ]
+              - [ { sep: or }, " making", { sep: "," } ]
+              - [ { sep: or }, " hiding", { sep: "," } ]
+              - [ { sep: or }, " moving" ]
+          - " the "
+          - field: "text.name_description_physical_matter"
+            hint: "insert name/description of physical matter at issue"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant "
+          - any: changed
+            options:
+              - [ changed, { sep: "," } ]
+              - [ { sep: or }, " planted", { sep: "," } ]
+              - [ { sep: or }, " placed", { sep: "," } ]
+              - [ { sep: or }, " made", { sep: "," } ]
+              - [ { sep: or }, " hid", { sep: "," } ]
+              - [ { sep: or }, " moved" ]
+          - " the "
+          - field: "text.name_description_physical_matter"
+            hint: "insert name/description of physical matter at issue"
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " action would result in "
+          - any: someone_being_charged
+            options:
+              - [ "someone being charged with a crime" ]
+              - - { sep: or }
+                - " the "
+                - field: "text.name_description_physical_matter"
+                  hint: "insert name/description of physical matter at issue"
+                - " being wrongfully produced as genuine or true in "
+                - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+                - " "
+                - field: "text.type_court_proceeding_specified"
+                  hint: "insert type of court proceeding specified in Pen. Code, § 141"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 4 if the defendant is charged under Pen. Code, § 141(b)."
+        governs: [ element_4 ]
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " a peace officer"
+        end: "."
+        and: "AND"
+        if: element_4
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - opt:
+        - "A sworn member of "
+        - { field: "officer.agency", hint: "insert name of agency that employs peace officer" }
+        - ", authorized by "
+        - field: "text.appropriate_section_from_pen"
+          hint: "insert appropriate section from Pen. Code, § 830 et seq."
+        - " to "
+        - { field: "text.describe_statutory_authority", hint: "describe statutory authority" }
+        - ", is a "
+        - { em: "peace officer" }
+        - "."
+      if: sworn_member_authorized_by
+people: { officer: { label: "Officer", uses: [ agency ] } }

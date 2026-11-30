@@ -1,0 +1,315 @@
+# CALCRIM No. 2542. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2542"
+title: "Carrying Firearm: Active Participant in Criminal Street Gang (Pen. Code, §§ 25400(c)(3), 25850(c)(3))"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, December 2008, February 2012, August 2013, February 2014, February 2016, March 2022, March 2023, September 2024, October 2026*"
+  body_sha256: adaacdfaaa0ca928d67363436db3eb3a333418c35be1dcc425d48a86bb02a4d9
+review: "machine-checked"
+questions:
+  - id: on_his_her_person
+    type: choice
+    options: [ { id: o1, label: "on (his/her) person" }, { id: o2, label: "within a vehicle" } ]
+    prompt: "Choose one"
+  - id: carrying_concealed_firearm
+    type: multi
+    options:
+      - { id: o1, label: "carrying a concealed firearm (on (his/her) person/within a vehicle)" }
+      - { id: o2, label: "causing a firearm to be carried concealed within a vehicle" }
+      - { id: o3, label: "carrying a loaded firearm" }
+    prompt: "Which apply? (one or more)"
+  - { id: under_count_s, type: boolean, prompt: "Include “under Count[s] ___”?" }
+  - id: carried_firearm
+    type: multi
+    options:
+      - { id: o1, label: "carried the firearm" }
+      - { id: o2, label: "caused the firearm to be carried concealed in a vehicle" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the defendant devoted all or a s…”?"
+  - id: will_give_have_given
+    type: choice
+    options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
+    prompt: "Choose one"
+  - id: decide_whether_organization_association
+    type: boolean
+    prompt: "Include “To decide whether the organization, association, or group has, as one…”?"
+  - { id: the, type: boolean, prompt: "Include “The”?" }
+  - id: having_having
+    type: choice
+    options: [ { id: o1, label: "Having" }, { id: o2, label: having } ]
+    prompt: "Choose one"
+  - id: commission
+    type: multi
+    options:
+      - { id: o1, label: "commission of" }
+      - { id: o2, label: "attempted commission of" }
+      - { id: o3, label: "conspiracy to commit" }
+      - { id: o4, label: "solicitation to commit" }
+      - { id: o5, label: "conviction of" }
+      - { id: o6, label: "(Having/having) a juvenile petition sustained for commission of" }
+    prompt: "Which apply? (one or more)"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: one_more_following_crimes
+    type: boolean
+    prompt: "Include “one or more of the following crimes”?"
+  - id: any_combination_two
+    type: multi
+    options:
+      - { id: o1, label: "any combination of two or more of the following crimes" }
+      - id: o2
+        label: "[or] two or more occurrences of [one or more of the following crimes]:"
+    prompt: "Which apply? (one or more)"
+  - { id: defendant, type: boolean, prompt: "Include “or the defendant”?" }
+  - id: decide_whether_member_gang
+    type: boolean
+    prompt: "Include “To decide whether a member of the gang [or the defendant] committed _…”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant guilty of a crime in this case, you may con…”?"
+  - id: you_may_not_consider
+    type: boolean
+    prompt: "Include “You may not consider evidence of the charged offense[s] in deciding w…”?"
+  - id: you_may_not_find
+    type: boolean
+    prompt: "Include “You may not find that there was a pattern of criminal gang activity u…”?"
+  - { id: any, type: boolean, prompt: "Include “any of”?" }
+  - id: if_all_these_requirements
+    type: boolean
+    prompt: "Include “If all of these requirements are proved, the defendant does not need…”?"
+  - id: if_you_conclude_that
+    type: boolean
+    prompt: "Include “If you conclude that defendant was present at the scene of the crime…”?"
+  - id: person_who_aids_abets
+    type: boolean
+    prompt: "Give the paragraph beginning “A person who aids and abets a crime is not guilty of that c…”?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+body:
+  - - "If you find the defendant guilty of unlawfully "
+    - any: carrying_concealed_firearm
+      options:
+        - - "carrying a concealed firearm "
+          - choice: on_his_her_person
+            options: [ [ "on ", { pronoun: defendant, forms: [ his, her ] }, " person" ], [ "within a vehicle" ] ]
+          - { sep: "," }
+        - [ "causing a firearm to be carried concealed within a vehicle", { sep: "," } ]
+        - [ { sep: or }, " carrying a loaded firearm" ]
+    - " "
+    - opt: [ "under Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: under_count_s
+    - ", you must then decide whether the People have proved the additional allegation that the defendant was an active participant in a criminal street gang."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "When the defendant "
+          - any: carried_firearm
+            options:
+              - [ "carried the firearm" ]
+              - [ { sep: or }, " caused the firearm to be carried concealed in a vehicle" ]
+          - ", the defendant was an active participant in a criminal street gang"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant participated in the gang, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that members of the gang engage in or have engaged in a pattern of criminal gang activity"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant willfully assisted, furthered, or promoted felonious criminal conduct by members of the gang either by"
+        end: ":"
+        and: "AND"
+  - elements:
+      - { n: a, text: [ "Directly and actively committing a felony offense" ], end: ";" }
+      - { n: b, text: [ "Aiding and abetting a felony offense" ], end: ".", and: "OR" }
+    style: alpha
+  - - "At least two members of that same gang must have participated in committing the felony offense. The defendant may count as one of those members if you find that the defendant was a member of the gang."
+  - - { em: "Active participation" }
+    - " means involvement with a criminal street gang in a way that is more than passive or in name only."
+  - - opt:
+        - "The People do not have to prove that the defendant devoted all or a substantial part of "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " time or efforts to the gang, or that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " an actual member of the gang."
+      if: people_do_not_have
+  - - "A "
+    - { em: "criminal street gang" }
+    - " is an ongoing organized association or group of three or more persons, whether formal or informal:"
+  - elements:
+      - { n: "1", text: [ "That has a common name or common identifying sign or symbol" ], end: ";" }
+      - n: "2"
+        text:
+          - "That has, as one or more of its primary activities, the commission of "
+          - field: "text.one_more_crimes_listed"
+            hint: "insert one or more crimes listed in Pen. Code, § 186.22(e)(1)"
+        end: ";"
+      - n: "3"
+        text:
+          - "Whose members collectively engage in or have engaged in a pattern of criminal gang activity"
+        end: "."
+        and: "AND"
+  - - "In order to qualify as a "
+    - { em: primary }
+    - " activity, the crime must be one of the group’s chief or principal activities rather than an occasional act committed by one or more persons who happen to be members of the group."
+  - note: "Give this paragraph only when the conduct that establishes the primary activity, i.e., predicate offenses, has not resulted in a conviction or sustained juvenile petition."
+  - - opt:
+        - "To decide whether the organization, association, or group has, as one of its primary activities, the commission of "
+        - field: "text.felony_felonies_from_pen"
+          hint: "insert felony or felonies from Pen. Code, § 186.22(e)(1)"
+        - ", please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+      if: decide_whether_organization_association
+  - [ "A ", { em: "pattern of criminal gang activity" }, ", as used here, means:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { opt: [ "The" ], if: the }
+          - " "
+          - any: commission
+            options:
+              - [ "commission of", { sep: "," } ]
+              - [ { sep: or }, " attempted commission of", { sep: "," } ]
+              - [ { sep: or }, " conspiracy to commit", { sep: "," } ]
+              - [ { sep: or }, " solicitation to commit", { sep: "," } ]
+              - [ { sep: or }, " conviction of", { sep: "," } ]
+              - - { sep: or }
+                - " "
+                - { choice: having_having, options: [ [ "Having" ], [ having ] ] }
+                - " a juvenile petition sustained for commission of"
+          - " "
+          - any: any_combination_two
+            options:
+              - [ "any combination of two or more of the following crimes" ]
+              - - { sep: "," }
+                - " "
+                - { opt: [ or ], if: or }
+                - " two or more occurrences of "
+                - { opt: [ "one or more of the following crimes" ], if: one_more_following_crimes }
+                - ":"
+          - " "
+          - field: "text.one_more_crimes_listed"
+            hint: "insert one or more crimes listed in Pen. Code, § 186.22(e)(1)"
+        end: ";"
+      - n: "2"
+        text: [ "At least one of those crimes was committed after September 26, 1988" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The most recent crime occurred within three years of one of the earlier crimes and within three years of the date of the currently charged offense"
+        end: ";"
+      - n: "4"
+        text:
+          - "The crimes were committed on separate occasions or were personally committed by two or more members"
+        end: ";"
+      - { n: "5", text: [ "The crimes commonly benefitted a criminal street gang" ], end: ";" }
+      - n: "6"
+        text: [ "The common benefit from the crimes was more than reputational" ]
+        end: "."
+        and: "AND"
+  - - "Examples of a common benefit that are more than reputational may include, but are not limited to, financial gain or motivation, retaliation, targeting a perceived or actual gang rival, or intimidation or silencing of a potential current or previous witness or informant."
+  - - "As used here, members "
+    - { em: "collectively engage in or have engaged in" }
+    - " a pattern of criminal gang activity when the crimes that make up the pattern of criminal gang activity can be connected to the gang as a whole. Collective engagement requires a connection between the crimes and the gang’s organizational structure or manner of governance, its primary activities, or its common goals and principles."
+  - note: "Give this paragraph only when the conduct that establishes the pattern of primary activity, i.e., predicate offenses, has not resulted in a conviction or sustained juvenile petition."
+  - - opt:
+        - "To decide whether a member of the gang "
+        - { opt: [ "or the defendant" ], if: defendant }
+        - " committed "
+        - field: "text.felony_felonies_from_pen"
+          hint: "insert felony or felonies from Pen. Code, § 186.22(e)(1)"
+        - ", please refer to the separate instructions that I "
+        - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+        - " you on "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - "."
+      if: decide_whether_member_gang
+  - - opt:
+        - "If you find the defendant guilty of a crime in this case, you may consider that crime in deciding whether one of the group’s primary activities was commission of that crime."
+      if: if_you_find_defendant
+  - - opt:
+        - "You may not consider evidence of the charged offense"
+        - { opt: [ s ], if: offense_plural }
+        - " in deciding whether a pattern of criminal gang activity has been established."
+      if: you_may_not_consider
+  - - opt:
+        - "You may not find that there was a pattern of criminal gang activity unless all of you agree that two or more crimes that satisfy these requirements were committed, but you do not have to all agree on which crimes were committed."
+      if: you_may_not_find
+  - - "As the term is used here, a "
+    - { em: "willful act" }
+    - " is one done willingly or on purpose."
+  - - { em: "Felonious criminal conduct" }
+    - " means committing or attempting to commit "
+    - { opt: [ "any of" ], if: any }
+    - " the following crime"
+    - { opt: [ s ], if: crime_plural }
+    - ": "
+    - field: "text.felony_felonies_by_gang"
+      hint: "insert felony or felonies by gang members that the defendant is alleged to have furthered, assisted, or promoted"
+    - "."
+  - - "To decide whether a member of the gang "
+    - { opt: [ "or the defendant" ], if: defendant }
+    - " committed "
+    - field: "text.felony_felonies_listed_immediately"
+      hint: "insert felony or felonies listed immediately above and crimes from Pen. Code, § 186.22(e)(1) inserted in definition of pattern of criminal gang activity"
+    - ", please refer to the separate instructions that I "
+    - { choice: will_give_have_given, options: [ [ "will give" ], [ "have given" ] ] }
+    - " you on "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - - "To prove that the defendant aided and abetted felonious criminal conduct by a member of the gang, the People must prove that:"
+  - elements:
+      - { n: "1", text: [ "A member of the gang committed the crime" ], end: ";" }
+      - n: "2"
+        text: [ "The defendant knew that the gang member intended to commit the crime" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "Before or during the commission of the crime, the defendant intended to aid and abet the gang member in committing the crime"
+        end: ";"
+      - n: "4"
+        text: [ "The defendant’s words or conduct did in fact aid and abet the commission of the crime" ]
+        end: "."
+        and: "AND"
+  - - "Someone "
+    - { em: "aids and abets" }
+    - " a crime if he or she knows of the perpetrator’s unlawful purpose and he or she specifically intends to, and does in fact, aid, facilitate, promote, encourage, or instigate the perpetrator’s commission of that crime."
+  - - opt:
+        - "If all of these requirements are proved, the defendant does not need to actually have been present when the crime was committed to be guilty as an aider and abettor."
+      if: if_all_these_requirements
+  - - opt:
+        - "If you conclude that defendant was present at the scene of the crime or failed to prevent the crime, you may consider that fact in determining whether the defendant was an aider and abettor. However, the fact that a person is present at the scene of a crime or fails to prevent the crime does not, by itself, make him or her an aider and abettor."
+      if: if_you_conclude_that
+  - opt:
+      - - "A person who aids and abets a crime is not guilty of that crime if he or she withdraws before the crime is committed. To withdraw, a person must do two things:"
+      - elements:
+          - n: "1"
+            text:
+              - "He or she must notify everyone else he or she knows is involved in the commission of the crime that he or she is no longer participating. The notification must be made early enough to prevent the commission of the crime"
+            end: ";"
+          - n: "2"
+            text:
+              - "He or she must do everything reasonably within his or her power to prevent the crime from being committed. He or she does not have to actually prevent the crime"
+            end: "."
+            and: "AND"
+      - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not withdraw. If the People have not met this burden, you may not find the defendant guilty under an aiding and abetting theory."
+    if: person_who_aids_abets
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find this allegation has not been proved."

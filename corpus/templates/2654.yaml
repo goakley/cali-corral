@@ -1,0 +1,329 @@
+# CALCRIM No. 2654. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2654"
+title: "Intentionally Taking or Attempting to Take Firearm From Peace Officer or Public Officer (Pen. Code, § 148(d))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "544382ef51877ffad841c5773ebc008e6d77d116bb8614cec22e29ef60e4e564"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: taking
+    type: multi
+    options: [ { id: o1, label: taking }, { id: o2, label: "attempting to take" } ]
+    prompt: "Which apply? (one or more)"
+  - id: peace_public
+    type: choice
+    options: [ { id: o1, label: peace }, { id: o2, label: public } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 148(d)”?"
+  - id: took_removed
+    type: multi
+    options: [ { id: o1, label: "took or removed" }, { id: o2, label: "attempted to take or remove" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: immediate_presence, type: boolean, prompt: "Include “or immediate presence”?" }
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: at_least_one, type: boolean, prompt: "Include “at least one of”?" }
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“The defendant unfastened ___’s holster strap”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“The defendant partially removed the firearm from…”)?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant released the safety on ___’s firearm”)?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“(a) The defendant said that (he/she) intended to…”)?"
+  - id: element_5_2
+    type: boolean
+    prompt: "Include element 5 (“(a) The defendant actually had (his/her) hand on…”)?"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The defendant’s fingerprint[s] (was/were) found o…”)?"
+  - id: element_7
+    type: boolean
+    prompt: "Include element 7 (“Physical evidence authenticated by a scientifical…”)?"
+  - id: element_8
+    type: boolean
+    prompt: "Include element 8 (“___’s firearm fell during a struggle and the defe…”)?"
+  - id: person_may_intend_take
+    type: boolean
+    prompt: "Include “A person may intend to take a weapon from an officer without intendin…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction to which you shoul…”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: officer_employee_is_public
+    type: boolean
+    prompt: "Include “An officer or employee of ___ is a public officer.”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_peace_public_officer"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - id: unlawfully_arresting_detaining
+    type: multi
+    options:
+      - { id: o1, label: "unlawfully arresting or detaining someone" }
+      - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
+    prompt: "Which apply? (one or more)"
+  - id: when_arrest_detention
+    type: multi
+    options:
+      - { id: o1, label: "when an arrest or detention is unlawful" }
+      - { id: o2, label: "when force is unreasonable or excessive" }
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_is_not
+    type: boolean
+    prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"
+  - id: fingerprint_plural
+    type: boolean
+    prompt: "Include the “s” in “fingerprint[s]”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with intentionally "
+    - { any: taking, options: [ [ taking ], [ { sep: or }, " attempting to take" ] ] }
+    - " a firearm from a "
+    - { choice: peace_public, options: [ [ peace ], [ public ] ] }
+    - " officer while the officer was performing "
+    - { pronoun: officer, forms: [ his, her ] }
+    - " duties "
+    - opt: [ "in violation of Penal Code section 148", "(", d, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a "
+          - { choice: peace_public, options: [ [ peace ], [ public ] ] }
+          - " officer lawfully performing "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties as a "
+          - { choice: peace_public, options: [ [ peace ], [ public ] ] }
+          - " officer"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - any: took_removed
+            options: [ [ "took or removed" ], [ { sep: or }, " attempted to take or remove" ] ]
+          - " a firearm from "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " person "
+          - { opt: [ "or immediate presence" ], if: immediate_presence }
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to take or remove the firearm from "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " person "
+          - { opt: [ "or immediate presence" ], if: immediate_presence }
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, that "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a "
+          - { choice: peace_public, options: [ [ peace ], [ public ] ] }
+          - " officer performing "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 when instructing on self-defense or defense of another."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_5
+  - - "To prove that the defendant intended to take or remove a firearm from "
+    - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+    - ", the People must prove "
+    - { opt: [ "at least one of" ], if: at_least_one }
+    - " the following:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant unfastened "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " holster strap"
+        end: "."
+        if: element_1
+      - n: "2"
+        text:
+          - "The defendant partially removed the firearm from "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " holster"
+        end: "."
+        if: element_2
+      - n: "3"
+        text:
+          - "The defendant released the safety on "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " firearm"
+        end: "."
+        if: element_3
+      - n: "4"
+        text:
+          - "("
+          - a
+          - ")"
+          - " The defendant said that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to remove the firearm from "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - "; "
+          - "("
+          - b
+          - ")"
+          - " the defendant actually touched the firearm; and "
+          - "("
+          - c
+          - ")"
+          - " an independent witness has given testimony that you believe, which supports the conclusion that the defendant made the statement about "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " intent and actually touched the firearm"
+        end: "."
+        if: element_4
+      - n: "5"
+        text:
+          - "("
+          - a
+          - ")"
+          - " The defendant actually had "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " hand on the firearm; "
+          - "("
+          - b
+          - ")"
+          - " the defendant tried to take it away from "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - ", who was holding it; and "
+          - "("
+          - c
+          - ")"
+          - " an independent witness has given testimony that you believe, which supports the conclusion that the defendant actually had "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " hand on the firearm and tried to take it away from the officer"
+        end: "."
+        if: element_5_2
+      - n: "6"
+        text:
+          - "The defendant’s fingerprint"
+          - { opt: [ s ], if: fingerprint_plural }
+          - " "
+          - { when: [ "!fingerprint_plural", fingerprint_plural ], options: [ was, were ] }
+          - " found on the firearm or holster"
+        end: "."
+        if: element_6
+      - n: "7"
+        text:
+          - "Physical evidence authenticated by a scientifically verifiable procedure establishes that the defendant touched the firearm"
+        end: "."
+        if: element_7
+      - n: "8"
+        text:
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " firearm fell during a struggle and the defendant attempted to pick it up"
+        end: "."
+        if: element_8
+    plain: true
+  - - opt:
+        - "A person may intend to take a weapon from an officer without intending to permanently deprive the officer of the firearm."
+      if: person_may_intend_take
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "The term "
+        - { em: firearm }
+        - " is defined in another instruction to which you should refer."
+      if: term_firearm_is_defined
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "An officer or employee of "
+        - field: "text.name_state_local_government"
+          hint: "insert name of state or local government agency that employs public officer"
+        - " is a "
+        - { em: "public officer" }
+        - "."
+      if: officer_employee_is_public
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - field: "text.title_peace_public_officer"
+          hint: "insert title of peace or public officer"
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+  - note: "When lawful performance is an issue, give the following paragraph and Instruction 2670, Lawful Performance: Peace Officer."
+  - - opt:
+        - "A peace officer is not lawfully performing his or her duties if he or she is "
+        - any: unlawfully_arresting_detaining
+          options:
+            - [ "unlawfully arresting or detaining someone" ]
+            - [ { sep: or }, " using unreasonable or excessive force in his or her duties" ]
+        - ". Instruction 2670 explains "
+        - any: when_arrest_detention
+          options:
+            - [ "when an arrest or detention is unlawful" ]
+            - [ { sep: and }, " when force is unreasonable or excessive" ]
+        - "."
+      if: peace_officer_is_not
+people: { officer: { label: "Officer", uses: [ name, agency ] } }

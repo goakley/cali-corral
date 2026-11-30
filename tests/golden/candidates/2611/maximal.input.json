@@ -1,0 +1,80 @@
+{
+  "answers": {
+    "in_count": true,
+    "giving": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "in_violation_penal_code": true,
+    "gave": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "witness": [
+      "o1",
+      "o2"
+    ],
+    "witness_2": [
+      "o1",
+      "o2"
+    ],
+    "someone_else_acting_on": true,
+    "witness_3": [
+      "o1",
+      "o2"
+    ],
+    "trial": [
+      "o1",
+      "o2"
+    ],
+    "person_defendant_reasonably_believed": true,
+    "peace_officer": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+    ],
+    "knows_about_existence": true,
+    "declaration_under_oath": true,
+    "reported_crime_peace": true,
+    "served_with_subpoena": true,
+    "as_used_here_witness": true,
+    "if_he_she": [
+      "o1",
+      "o2"
+    ],
+    "information_is_material_if": true,
+    "person_is_about_be": true,
+    "witness_4": [
+      "o1",
+      "o2"
+    ],
+    "trial_2": [
+      "o1",
+      "o2"
+    ],
+    "have_accepted_bribe": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "witness_person_giving_information": true,
+    "thing_offered_does_not": true,
+    "offering_bribe_does_not": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "type_other_judicial_proceeding": "example type other judicial proceeding"
+  }
+}

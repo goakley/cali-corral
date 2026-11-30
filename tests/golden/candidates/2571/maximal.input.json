@@ -1,0 +1,59 @@
+{
+  "answers": {
+    "in_count": true,
+    "carrying": [
+      "o1",
+      "o2"
+    ],
+    "explosive": [
+      "o1",
+      "o2"
+    ],
+    "a_or_an": "o2",
+    "common_carrier_boat_plane": "o6",
+    "in_violation_penal_code": true,
+    "carried": [
+      "o1",
+      "o2"
+    ],
+    "a_or_an_2": "o2",
+    "another": "o2",
+    "hand_baggage": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "a_or_an_3": "o2",
+    "element_1_alternative": "o3",
+    "explosive_is_any_substance": true,
+    "explosive_is_also_any": true,
+    "is_explosive": true,
+    "destructive_device_is": true,
+    "is_destructive_device": true,
+    "explosive_2": [
+      "o1",
+      "o2"
+    ],
+    "term_s_explosive_destructive": true,
+    "person_business_that_publicly": true,
+    "common_carrier_is_person": true,
+    "is_common_carrier": true,
+    "term_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "definition_from_pen_code": "example definition from pen code",
+    "type_destructive_device_from": "example type destructive device from",
+    "type_explosive_from_health": "example type explosive from health",
+    "type_name_common_carrier": "example type name common carrier",
+    "type_other_vehicle": "example type other vehicle"
+  }
+}

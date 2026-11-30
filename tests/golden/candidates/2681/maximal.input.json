@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "in_count": true,
+    "disturbing": [
+      "o1",
+      "o2"
+    ],
+    "in_violation_penal_code": true,
+    "implicit_customs_usages": [
+      "o1",
+      "o2"
+    ],
+    "customs": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "unlawfully": true,
+    "when_deciding_whether_defendant": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

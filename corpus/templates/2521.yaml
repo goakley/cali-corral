@@ -1,0 +1,88 @@
+# CALCRIM No. 2521. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2521"
+title: "Carrying Concealed Firearm Within Vehicle (Pen. Code, § 25400(a)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, March 2018, March 2021"
+  body_sha256: "3dedf30086d8264039e4af7b4bb4fa37da753a2e929845f6221b4322ee460af2"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 25400”?"
+  - id: firearm_capable_being_concealed_2
+    type: boolean
+    prompt: "Include “A firearm capable of being concealed on the person also includes any…”?"
+  - id: firearm_also_includes_any
+    type: boolean
+    prompt: "Include “A firearm also includes any rocket, rocket-propelled projectile launc…”?"
+  - id: firearm_capable_being_concealed
+    type: boolean
+    prompt: "Include “A firearm capable of being concealed on the person is any device desi…”?"
+  - id: term_firearm_capable_being
+    type: boolean
+    prompt: "Include “The term firearm capable of being concealed on the person is defined…”?"
+  - id: firearm_does_not_need
+    type: boolean
+    prompt: "Include “A firearm does not need to be in working order if it was designed to…”?"
+  - id: firearms_carried_openly_in
+    type: boolean
+    prompt: "Include “Firearms carried openly in belt holsters are not concealed.”?"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Include “The defendant did not unlawfully carry a concealed firearm with in a…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully carrying a concealed firearm within a vehicle "
+    - { opt: [ "in violation of Penal Code section 25400" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant carried within a vehicle a firearm capable of being concealed on the person"
+        end: ";"
+      - { n: "2", text: [ "The defendant knew the firearm was in the vehicle" ], end: ";" }
+      - { n: "3", text: [ "The firearm was substantially concealed within the vehicle" ], end: ";" }
+      - n: "4"
+        text: [ "The vehicle was under the defendant’s control or direction" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { em: "firearm capable of being concealed on the person" }
+        - " is any device designed to be used as a weapon, from which a projectile is expelled or discharged through a barrel by the force of an explosion or other form of combustion and that has a barrel less than 16 inches in length. "
+        - opt:
+            - "A "
+            - { em: "firearm capable of being concealed on the person" }
+            - " also includes any device that has a barrel 16 inches or more in length that is designed to be interchanged with a barrel less than 16 inches in length."
+          if: firearm_capable_being_concealed_2
+        - " "
+        - opt:
+            - "A "
+            - { em: firearm }
+            - " also includes any rocket, rocket-propelled projectile launcher, or similar device containing any explosive or incendiary material, whether or not the device is designed for emergency or distress signaling purposes."
+          if: firearm_also_includes_any
+      if: firearm_capable_being_concealed
+  - - opt:
+        - "The term "
+        - { em: "firearm capable of being concealed on the person" }
+        - " is defined in another instruction."
+      if: term_firearm_capable_being
+  - - opt:
+        - "A firearm does not need to be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_does_not_need
+  - - opt: [ "Firearms carried openly in belt holsters are not concealed." ]
+      if: firearms_carried_openly_in
+  - { note: "Defense: Statutory Exemption" }
+  - - opt:
+        - "The defendant did not unlawfully carry a concealed firearm with in a vehicle if "
+        - field: "text.defense_from_pen_code"
+          hint: "insert defense from Pen. Code, §§ 25450, 25510, 25525, 25600, 25605, or 25610"
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant unlawfully carried a concealed firearm within a vehicle. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_did_not_unlawfully

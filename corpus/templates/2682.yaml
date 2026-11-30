@@ -1,0 +1,86 @@
+# CALCRIM No. 2682. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2682"
+title: "Inciting a Riot (Pen. Code, § 404.6(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "0ac8cf247350c6ee0174f01b9e78211579e25db556f6b319e86dcb58e02e52a6"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 404.6(a)”?"
+  - id: did_act_engaged
+    type: multi
+    options:
+      - { id: o1, label: "did an act or engaged in conduct that encouraged a riot" }
+      - { id: o2, label: "urged others to commit acts of force or violence" }
+      - { id: o3, label: "urged others to burn or destroy property" }
+    prompt: "Which apply? (one or more)"
+  - id: riot_would_occur
+    type: multi
+    options:
+      - { id: o1, label: "a riot would occur" }
+      - { id: o2, label: "acts of force or violence would happen" }
+      - { id: o3, label: "property would be burned or destroyed" }
+    prompt: "Which apply? (one or more)"
+  - id: rioted
+    type: multi
+    options:
+      - { id: o1, label: rioted }
+      - { id: o2, label: "committed acts of force or violence" }
+      - { id: o3, label: "burned or destroyed property" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that anyone actually (rioted/[or] com…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with inciting a riot "
+    - opt: [ "in violation of Penal Code section 404.6", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: did_act_engaged
+            options:
+              - [ "did an act or engaged in conduct that encouraged a riot", { sep: "," } ]
+              - [ { sep: or }, " urged others to commit acts of force or violence", { sep: "," } ]
+              - [ { sep: or }, " urged others to burn or destroy property" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant acted at a time and place and under circumstances that produced a clear, present, and immediate danger that "
+          - any: riot_would_occur
+            options:
+              - [ "a riot would occur" ]
+              - [ { sep: or }, " acts of force or violence would happen" ]
+              - [ { sep: or }, " property would be burned or destroyed" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to cause a riot"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: riot }
+    - " occurs when two or more people, acting together and without legal authority, disturb the public peace by using force or violence or by threatening to use force or violence with the immediate ability to carry out those threats."
+  - - opt:
+        - "The People do not have to prove that anyone actually "
+        - any: rioted
+          options:
+            - [ rioted ]
+            - [ { sep: or }, " committed acts of force or violence" ]
+            - [ { sep: or }, " burned or destroyed property" ]
+        - "."
+      if: people_do_not_have

@@ -1,0 +1,191 @@
+# CALCRIM No. 2601. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2601"
+title: "Giving or Offering a Bribe to a Ministerial Officer (Pen. Code, § 67.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "2f122681d8bd8c639e01f111520b509251d680bf45c601c4608830e713932c4c"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: giving
+    type: multi
+    options: [ { id: o1, label: giving }, { id: o2, label: offering } ]
+    prompt: "Which apply? (one or more)"
+  - id: ministerial_officer_government_employee
+    type: choice
+    options:
+      - { id: o1, label: "ministerial officer" }
+      - { id: o2, label: "government employee" }
+      - { id: o3, label: "government appointee" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 67.5”?"
+  - id: gave
+    type: multi
+    options: [ { id: o1, label: gave }, { id: o2, label: offered } ]
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: state_california_city_county
+    type: choice
+    options:
+      - { id: o1, label: "State of California" }
+      - { id: o2, label: "City of ___" }
+      - { id: o3, label: "County of ___" }
+      - { id: o4, label: "___" }
+    prompt: "Choose one"
+  - id: officer_employee_appointee
+    type: choice
+    options:
+      - { id: o1, label: "officer’s" }
+      - { id: o2, label: "employee’s" }
+      - { id: o3, label: "appointee’s" }
+    prompt: "Choose one"
+  - id: someone_acting_on_officer
+    type: boolean
+    prompt: "Include “or to someone acting on the (officer’s/employee’s/appointee’s) behalf”?"
+  - id: act
+    type: multi
+    options:
+      - { id: o1, label: act }
+      - { id: o2, label: decision }
+      - { id: o3, label: vote }
+      - { id: o4, label: opinion }
+      - { id: o5, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: act_2
+    type: multi
+    options:
+      - { id: o1, label: act }
+      - { id: o2, label: decision }
+      - { id: o3, label: vote }
+      - { id: o4, label: opinion }
+      - { id: o5, label: proceeding }
+    prompt: "Which apply? (one or more)"
+  - id: ministerial_officer_is_officer
+    type: boolean
+    prompt: "Include “A ministerial officer is an officer who has a clear and mandatory dut…”?"
+  - id: accepted_bribe
+    type: multi
+    options:
+      - { id: o1, label: "accepted the bribe" }
+      - { id: o2, label: "performed the requested act" }
+      - { id: o3, label: "deliberately failed to perform a duty" }
+    prompt: "Which apply? (one or more)"
+  - id: officer_employee_appointee_does
+    type: boolean
+    prompt: "Include “The (officer/employee/appointee) does not need to have (accepted the…”?"
+  - id: thing_offered_does_not
+    type: boolean
+    prompt: "Include “The thing offered does not need to actually be given, exist at the ti…”?"
+  - id: offering_bribe_does_not
+    type: boolean
+    prompt: "Give the paragraph beginning “Offering a bribe does not require specific words or behavio…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: giving, options: [ [ giving ], [ { sep: or }, " offering" ] ] }
+    - " a bribe to a "
+    - choice: ministerial_officer_government_employee
+      options: [ [ "ministerial officer" ], [ "government employee" ], [ "government appointee" ] ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 67.5" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: gave, options: [ [ gave ], [ { sep: or }, " offered" ] ] }
+          - " a bribe to "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - choice: ministerial_officer_government_employee
+            options: [ [ "ministerial officer" ], [ employee ], [ appointee ] ]
+          - " of the "
+          - choice: state_california_city_county
+            options:
+              - [ "State of California" ]
+              - [ "City of ", { field: "text.name_city", hint: "insert name of city" } ]
+              - [ "County of ", { field: "text.name_county", hint: "insert name of county" } ]
+              - - field: "text.name_political_subdivision_from"
+                  hint: "insert name of political subdivision from Pen. Code, § 67.5"
+          - " "
+          - opt:
+              - "or to someone acting on the "
+              - choice: officer_employee_appointee
+                options: [ [ "officer’s" ], [ "employee’s" ], [ "appointee’s" ] ]
+              - " behalf"
+            if: someone_acting_on_officer
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant acted with the corrupt intent to unlawfully influence that "
+          - choice: officer_employee_appointee
+            options: [ [ "officer’s" ], [ "employee’s" ], [ "appointee’s" ] ]
+          - " official "
+          - any: act
+            options:
+              - [ act, { sep: "," } ]
+              - [ decision, { sep: "," } ]
+              - [ vote, { sep: "," } ]
+              - [ opinion, { sep: "," } ]
+              - - { sep: or }
+                - " "
+                - field: "text.description_alleged_conduct_in"
+                  hint: "insert description of alleged conduct in other proceeding"
+        end: "."
+        and: "AND"
+  - - "As used here, "
+    - { em: bribe }
+    - " means something of present or future value or advantage, or a promise to give such a thing, that is given or offered with the corrupt intent to unlawfully influence the public or official action, vote, decision, or opinion of the person to whom the bribe is given."
+  - - "A person acts with "
+    - { em: "corrupt intent" }
+    - " when he or she acts to wrongfully gain a financial or other advantage for himself, herself, or someone else."
+  - - "The official "
+    - any: act_2
+      options:
+        - [ act, { sep: "," } ]
+        - [ decision, { sep: "," } ]
+        - [ vote, { sep: "," } ]
+        - [ opinion, { sep: "," } ]
+        - [ { sep: or }, " proceeding" ]
+    - " the defendant sought to influence must have related to an existing subject that could have been brought before the "
+    - choice: ministerial_officer_government_employee
+      options: [ [ officer ], [ employee ], [ appointee ] ]
+    - " in his or her official capacity. It does not have to relate to a duty specifically given by statute to that "
+    - choice: ministerial_officer_government_employee
+      options: [ [ officer ], [ employee ], [ appointee ] ]
+    - "."
+  - - opt:
+        - "A "
+        - { em: "ministerial officer" }
+        - " is an officer who has a clear and mandatory duty involving the performance of specific tasks without the exercise of discretion."
+      if: ministerial_officer_is_officer
+  - - opt:
+        - "The "
+        - choice: ministerial_officer_government_employee
+          options: [ [ officer ], [ employee ], [ appointee ] ]
+        - " does not need to have "
+        - any: accepted_bribe
+          options:
+            - [ "accepted the bribe", { sep: "," } ]
+            - [ { sep: or }, " performed the requested act", { sep: "," } ]
+            - [ { sep: or }, " deliberately failed to perform a duty" ]
+        - "."
+      if: officer_employee_appointee_does
+  - opt:
+      - - { em: "Offering a bribe" }
+        - " does not require specific words or behavior, as long as the language used and the circumstances clearly show an intent to bribe."
+      - - opt:
+            - "The thing offered does not need to actually be given, exist at the time it is offered, or have a specific value."
+          if: thing_offered_does_not
+    if: offering_bribe_does_not

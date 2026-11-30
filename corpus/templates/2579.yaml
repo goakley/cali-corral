@@ -1,0 +1,173 @@
+# CALCRIM No. 2579. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2579"
+title: "Possession of Materials to Make Destructive Device or Explosive (Pen. Code, § 18720)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: a71866aeb29f0e36e680b33a3b6e64f8f03149584a994c6e2e30ae0c9225227f
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: substance
+    type: multi
+    options:
+      - { id: o1, label: substance }
+      - { id: o2, label: material }
+      - { id: o3, label: "combination of substances and materials" }
+    prompt: "Which apply? (one or more)"
+  - id: explosive
+    type: multi
+    options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 18720”?"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - { id: is_explosive, type: boolean, prompt: "Include “___ is an explosive.”?" }
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: explosive_2
+    type: multi
+    options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_explosive_destructive
+    type: boolean
+    prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Include “The defendant did not unlawfully possess a (substance[,]/[or] materia…”?"
+  - { id: item_plural, type: boolean, prompt: "Include the “s” in “item[s]”?" }
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully possessing a "
+    - any: substance
+      options:
+        - [ substance, { sep: "," } ]
+        - [ { sep: or }, " material", { sep: "," } ]
+        - [ { sep: or }, " combination of substances and materials" ]
+    - " with the intent to make "
+    - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+    - " "
+    - { opt: [ "in violation of Penal Code section 18720" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed a "
+          - any: substance
+            options:
+              - [ substance, { sep: "," } ]
+              - [ { sep: or }, " material", { sep: "," } ]
+              - [ { sep: or }, " combination of substances and materials" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant possessed "
+          - { when: [ "!item_plural", item_plural ], options: [ that, those ] }
+          - " item"
+          - { opt: [ s ], if: item_plural }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to make "
+          - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+        end: "."
+        and: "AND"
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 12000"
+        - " is an "
+        - { em: explosive }
+        - "."
+      if: is_explosive
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_from_pen_code"
+          hint: "insert definition from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a "
+        - { em: "destructive device" }
+        - "."
+      if: is_destructive_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: explosive_2
+          options: [ [ { em: explosive } ], [ { sep: and }, " ", { em: "destructive device" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction."
+      if: term_s_explosive_destructive
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - { note: "Defense: Permit" }
+  - - opt:
+        - "The defendant did not unlawfully possess a "
+        - any: substance
+          options:
+            - [ substance, { sep: "," } ]
+            - [ { sep: or }, " material", { sep: "," } ]
+            - [ { sep: or }, " combination of substances and materials" ]
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " had a valid permit to make "
+        - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant did not have a valid permit to make "
+        - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+        - ". If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_did_not_unlawfully

@@ -1,0 +1,235 @@
+# CALCRIM No. 2653. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2653"
+title: "Taking Firearm or Weapon While Resisting Peace Officer or Public Officer (Pen. Code, § 148(b) & (c))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, August 2016"
+  body_sha256: "38f1c43b71279cc754b9f4f74b9b399c746c8b76735b31c0b6edf87cd0be3ad8"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: firearm_weapon
+    type: choice
+    options: [ { id: o1, label: firearm }, { id: o2, label: weapon } ]
+    prompt: "Choose one"
+  - id: peace_public
+    type: choice
+    options: [ { id: o1, label: peace }, { id: o2, label: public } ]
+    prompt: "Choose one"
+  - id: resisting
+    type: multi
+    options:
+      - { id: o1, label: resisting }
+      - { id: o2, label: obstructing }
+      - { id: o3, label: delaying }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 148”?"
+  - id: resisted
+    type: multi
+    options:
+      - { id: o1, label: resisted }
+      - { id: o2, label: obstructed }
+      - { id: o3, label: delayed }
+    prompt: "Which apply? (one or more)"
+  - { id: immediate_presence, type: boolean, prompt: "Include “or immediate presence”?" }
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction to which you shoul…”?"
+  - id: person_who_is_employed
+    type: boolean
+    prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
+  - id: person_employed_by_is
+    type: boolean
+    prompt: "Include “A person employed by ___ is a peace officer if ___.”?"
+  - id: officer_employee_is_public
+    type: boolean
+    prompt: "Include “An officer or employee of ___ is a public officer.”?"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_peace_public_officer"
+    prompt: "Choose one"
+  - id: duties_include
+    type: boolean
+    prompt: "Include “The duties of (a/an) ___ include ___.”?"
+  - id: peace_officer
+    type: multi
+    options: [ { id: o1, label: "peace officer" }, { id: o2, label: "public officer" } ]
+    prompt: "Which apply? (one or more)"
+  - id: taking_photograph_making_audio
+    type: boolean
+    prompt: "Include “Taking a photograph or making an audio or video recording of a (peace…”?"
+  - id: unlawfully_arresting_detaining
+    type: multi
+    options:
+      - { id: o1, label: "unlawfully arresting or detaining someone" }
+      - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
+    prompt: "Which apply? (one or more)"
+  - id: when_arrest_detention
+    type: multi
+    options:
+      - { id: o1, label: "when an arrest or detention is unlawful" }
+      - { id: o2, label: "when force is unreasonable or excessive" }
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_is_not
+    type: boolean
+    prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with taking a "
+    - { choice: firearm_weapon, options: [ [ firearm ], [ weapon ] ] }
+    - " from a "
+    - { choice: peace_public, options: [ [ peace ], [ public ] ] }
+    - " officer while "
+    - any: resisting
+      options: [ [ resisting, { sep: "," } ], [ obstructing, { sep: "," } ], [ { sep: or }, " delaying" ] ]
+    - " the officer in performing or attempting to perform "
+    - { pronoun: officer, forms: [ his, her ] }
+    - " duties "
+    - { opt: [ "in violation of Penal Code section 148" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a "
+          - { choice: peace_public, options: [ [ peace ], [ public ] ] }
+          - " officer lawfully performing or attempting to perform "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties as a "
+          - { choice: peace_public, options: [ [ peace ], [ public ] ] }
+          - " officer"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant willfully "
+          - any: resisted
+            options: [ [ resisted, { sep: "," } ], [ obstructed, { sep: "," } ], [ { sep: or }, " delayed" ] ]
+          - " "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " in the performance of or attempt to perform those duties"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew, or reasonably should have known, that "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - " was a "
+          - { choice: peace_public, options: [ [ peace ], [ public ] ] }
+          - " officer performing or attempting to perform "
+          - { pronoun: officer, forms: [ his, her ] }
+          - " duties"
+        end: ";"
+      - n: "4"
+        text:
+          - "While the defendant "
+          - any: resisted
+            options: [ [ resisted, { sep: "," } ], [ obstructed, { sep: "," } ], [ { sep: or }, " delayed" ] ]
+          - " "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title" }
+          - ", the defendant took or removed a "
+          - { choice: firearm_weapon, options: [ [ firearm ], [ weapon ] ] }
+          - " from "
+          - { field: "officer.name", hint: "insert officer’s name, excluding title", possessive: "’s" }
+          - " person "
+          - { opt: [ "or immediate presence" ], if: immediate_presence }
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 when instructing on self-defense or defense of another."
+        governs: [ element_5 ]
+      - n: "5"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "."
+        and: "AND"
+        if: element_5
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose. It is not required that he or she intend to break the law, hurt someone else, or gain any advantage."
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is discharged or expelled through a barrel by the force of an explosion or other form of combustion."
+      if: firearm_is_any_device
+  - - opt:
+        - "The term "
+        - { em: firearm }
+        - " is defined in another instruction to which you should refer."
+      if: term_firearm_is_defined
+  - - opt:
+        - "A person who is employed as a police officer by "
+        - { field: "officer.agency", hint: "insert name of agency that employs police officer" }
+        - " is a "
+        - { em: "peace officer" }
+        - "."
+      if: person_who_is_employed
+  - - opt:
+        - "A person employed by "
+        - field: "officer.agency"
+          hint: "insert name of agency that employs peace officer, e.g., “the Department of Fish and Wildlife”"
+        - " is a "
+        - { em: "peace officer" }
+        - " if "
+        - field: "text.description_facts_necessary_make"
+          hint: "insert description of facts necessary to make employee a peace officer, e.g., “designated by the director of the agency as a peace officer”"
+        - "."
+      if: person_employed_by_is
+  - - opt:
+        - "An officer or employee of "
+        - field: "text.name_state_local_government"
+          hint: "insert name of state or local government agency that employs public officer"
+        - " is a "
+        - { em: "public officer" }
+        - "."
+      if: officer_employee_is_public
+  - - opt:
+        - "The duties of "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - field: "text.title_peace_public_officer"
+          hint: "insert title of peace or public officer"
+        - " include "
+        - { field: "text.job_duties", hint: "insert job duties" }
+        - "."
+      if: duties_include
+  - - opt:
+        - "Taking a photograph or making an audio or video recording of a "
+        - any: peace_officer
+          options: [ [ { em: "peace officer" } ], [ { sep: or }, " ", { em: "public officer" } ] ]
+        - " while the officer is in a public place or the person taking the photograph or making the recording is in a place where he or she has the right to be is not, by itself, a crime."
+      if: taking_photograph_making_audio
+  - note: "When lawful performance is an issue, give the following paragraph and Instruction 2670, Lawful Performance: Peace Officer."
+  - - opt:
+        - "A peace officer is not lawfully performing his or her duties if he or she is "
+        - any: unlawfully_arresting_detaining
+          options:
+            - [ "unlawfully arresting or detaining someone" ]
+            - [ { sep: or }, " using unreasonable or excessive force in his or her duties" ]
+        - ". Instruction 2670 explains "
+        - any: when_arrest_detention
+          options:
+            - [ "when an arrest or detention is unlawful" ]
+            - [ { sep: and }, " when force is unreasonable or excessive" ]
+        - "."
+      if: peace_officer_is_not
+people: { officer: { label: "Officer", uses: [ name, agency ] } }

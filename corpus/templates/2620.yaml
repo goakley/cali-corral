@@ -1,0 +1,201 @@
+# CALCRIM No. 2620. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2620"
+title: "Using Force or Threatening a Witness Before Testimony or Information Given (Pen. Code, § 137(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "903f1b8f56aa7c7127798503cf5cb0d9899f4272f2052214fe78e2064aa38192"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: using_force
+    type: multi
+    options: [ { id: o1, label: "using force" }, { id: o2, label: "threatening to use force" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: testimony
+    type: multi
+    options: [ { id: o1, label: testimony }, { id: o2, label: information } ]
+    prompt: "Which apply? (one or more)"
+  - id: give_false_testimony
+    type: multi
+    options:
+      - { id: o1, label: "give false (testimony/[or] information)" }
+      - { id: o2, label: "withhold true (testimony/[or] information)" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 137(b)”?"
+  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: used_force
+    type: multi
+    options: [ { id: o1, label: "used force" }, { id: o2, label: "threatened to use force" } ]
+    prompt: "Which apply? (one or more)"
+  - id: used_force_2
+    type: multi
+    options: [ { id: o1, label: "used force" }, { id: o2, label: "made the threat" } ]
+    prompt: "Which apply? (one or more)"
+  - id: give_false_testimony_2
+    type: multi
+    options: [ { id: o1, label: "give false testimony" }, { id: o2, label: "withhold true testimony" } ]
+    prompt: "Which apply? (one or more)"
+  - id: give_false_material
+    type: multi
+    options:
+      - { id: o1, label: "give false material information about a crime to" }
+      - { id: o2, label: "withhold true material information about a crime from" }
+    prompt: "Which apply? (one or more)"
+  - id: element_2_alternative
+    type: choice
+    options:
+      - { id: o1, label: "2A—to give or withhold testimony" }
+      - { id: o2, label: "2B—to give or withhold information" }
+    prompt: "Which alternative for element 2?"
+  - id: person_makes_threat_force
+    type: boolean
+    prompt: "Include “A person makes a threat of force when he or she communicates to someo…”?"
+  - id: information_is_material_if
+    type: boolean
+    prompt: "Include “Information is material if it is significant or important.”?"
+  - id: a_or_the
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "The" } ]
+    prompt: "Choose one"
+  - id: district_attorney
+    type: multi
+    options:
+      - { id: o1, label: "district attorney" }
+      - { id: o2, label: "deputy district attorney" }
+      - { id: o3, label: "city attorney" }
+      - { id: o4, label: "deputy city attorney" }
+      - { id: o5, label: "Attorney General" }
+      - { id: o6, label: "deputy attorney general" }
+      - { id: o7, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: district_attorney_deputy_district
+    type: boolean
+    prompt: "Include “(A/The) (district attorney[,]/[or] deputy district attorney[,]/[or] c…”?"
+  - id: testimony_information
+    type: choice
+    options: [ { id: o1, label: testimony }, { id: o2, label: information } ]
+    prompt: "Choose one"
+  - id: gave_false_testimony
+    type: multi
+    options:
+      - { id: o1, label: "gave false (testimony/information)" }
+      - { id: o2, label: "withheld true (testimony/information)" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that ___ actually (gave false (testim…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: using_force
+      options: [ [ "using force" ], [ { sep: or }, " threatening to use force" ] ]
+    - " against a person to cause that person "
+    - { opt: [ "or someone else" ], if: someone_else }
+    - " to "
+    - any: give_false_testimony
+      options:
+        - - "give false "
+          - { any: testimony, options: [ [ testimony ], [ { sep: or }, " information" ] ] }
+        - - { sep: or }
+          - " withhold true "
+          - { any: testimony, options: [ [ testimony ], [ { sep: or }, " information" ] ] }
+    - " "
+    - opt: [ "in violation of Penal Code section 137", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { opt: [ unlawfully ], if: unlawfully }
+          - " "
+          - { any: used_force, options: [ [ "used force" ], [ { sep: or }, " threatened to use force" ] ] }
+          - " against "
+          - field: "text.name_description_person_allegedly"
+            hint: "insert name/description of person allegedly targeted"
+        end: ";"
+      - alt: element_2_alternative
+        options:
+          - note: "Alternative 2A—to give or withhold testimony"
+            elements:
+              - n: "2"
+                text:
+                  - "When the defendant "
+                  - { any: used_force_2, options: [ [ "used force" ], [ { sep: or }, " made the threat" ] ] }
+                  - ", "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to cause "
+                  - field: "text.name_description_person_defendant"
+                    hint: "insert name/description of person defendant allegedly sought to influence"
+                  - " to "
+                  - any: give_false_testimony_2
+                    options: [ [ "give false testimony" ], [ { sep: or }, " withhold true testimony" ] ]
+                end: "."
+          - note: "Alternative 2B—to give or withhold information"
+            elements:
+              - n: "2"
+                text:
+                  - "When the defendant "
+                  - { any: used_force_2, options: [ [ "used force" ], [ { sep: or }, " made the threat" ] ] }
+                  - ", "
+                  - { pronoun: defendant, forms: [ he, she ] }
+                  - " intended to cause "
+                  - field: "text.name_description_person_defendant"
+                    hint: "insert name/description of person defendant allegedly sought to influence"
+                  - " to "
+                  - any: give_false_material
+                    options:
+                      - [ "give false material information about a crime to" ]
+                      - [ { sep: or }, " withhold true material information about a crime from" ]
+                  - " a law enforcement official"
+                end: "."
+        and: "AND"
+  - - opt:
+        - "A person "
+        - { em: "makes a threat of force" }
+        - " when he or she communicates to someone else a believable threat of unlawful injury to a person or property."
+      if: person_makes_threat_force
+  - - opt: [ "Information is ", { em: material }, " if it is significant or important." ]
+      if: information_is_material_if
+  - - opt:
+        - { choice: a_or_the, options: [ [ "A" ], [ "The" ] ] }
+        - " "
+        - any: district_attorney
+          options:
+            - [ "district attorney", { sep: "," } ]
+            - [ { sep: or }, " deputy district attorney", { sep: "," } ]
+            - [ { sep: or }, " city attorney", { sep: "," } ]
+            - [ { sep: or }, " deputy city attorney", { sep: "," } ]
+            - [ { sep: or }, " Attorney General", { sep: "," } ]
+            - [ { sep: or }, " deputy attorney general", { sep: "," } ]
+            - - { sep: or }
+              - " "
+              - field: "text.title_peace_officer_included"
+                hint: "insert title of peace officer included in Pen. Code, § 830 et seq."
+        - " is a "
+        - { em: "law enforcement official" }
+        - "."
+      if: district_attorney_deputy_district
+  - - opt:
+        - "The People do not need to prove that "
+        - field: "text.name_description_person_defendant"
+          hint: "insert name/description of person defendant allegedly sought to influence"
+        - " actually "
+        - any: gave_false_testimony
+          options:
+            - - "gave false "
+              - { choice: testimony_information, options: [ [ testimony ], [ information ] ] }
+            - - { sep: or }
+              - " withheld true "
+              - { choice: testimony_information, options: [ [ testimony ], [ information ] ] }
+        - "."
+      if: people_do_not_need

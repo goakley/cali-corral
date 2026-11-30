@@ -1,0 +1,77 @@
+# CALCRIM No. 2681. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2681"
+title: "Disturbance of Public Meeting (Pen. Code, § 403)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "694ff4646e231547d2a856be6f0495028111dd8e79ae701c691a38c7c936e364"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: disturbing
+    type: multi
+    options: [ { id: o1, label: disturbing }, { id: o2, label: "breaking up" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 403”?"
+  - id: implicit_customs_usages
+    type: multi
+    options:
+      - { id: o1, label: "implicit customs or usages of" }
+      - { id: o2, label: "explicit rules for governing" }
+    prompt: "Which apply? (one or more)"
+  - id: customs
+    type: multi
+    options: [ { id: o1, label: customs }, { id: o2, label: usages }, { id: o3, label: rules } ]
+    prompt: "Which apply? (one or more)"
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: when_deciding_whether_defendant
+    type: boolean
+    prompt: "Include “When deciding whether the defendant knew or reasonably should have kn…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: disturbing, options: [ [ disturbing ], [ { sep: or }, " breaking up" ] ] }
+    - " a public meeting "
+    - { opt: [ "in violation of Penal Code section 403" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant intentionally committed acts that violated "
+          - any: implicit_customs_usages
+            options: [ [ "implicit customs or usages of" ], [ { sep: or }, " explicit rules for governing" ] ]
+          - " a public meeting"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew or reasonably should have known that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " acts violated those "
+          - any: customs
+            options: [ [ customs, { sep: "," } ], [ { sep: or }, " usages", { sep: "," } ], [ { sep: or }, " rules" ] ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant’s acts substantially "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " interfered with the conduct of the meeting"
+        end: "."
+        and: "AND"
+  - - "You may not find the defendant guilty of this crime unless you find that the defendant’s acts themselves, not the message or expressive content of the acts, substantially interfered with the conduct of the meeting."
+  - - opt:
+        - "When deciding whether the defendant knew or reasonably should have known that "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " acts violated the "
+        - any: implicit_customs_usages
+          options: [ [ "implicit customs or usages of" ], [ { sep: or }, " explicit rules for governing" ] ]
+        - " the meeting, you may consider whether someone warned or requested the defendant to stop "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " activities."
+      if: when_deciding_whether_defendant

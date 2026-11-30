@@ -1,0 +1,233 @@
+# CALCRIM No. 2573. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2573"
+title: "Possession, Explosion, etc., of Explosive or Destructive Device With Intent to Injure or Damage (Pen. Code, § 18740)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "8fb80ccdc02d1ee3755092f5dd02af819d8f3899e9e1d043c2b625392e43a447"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: explode
+    type: multi
+    options: [ { id: o1, label: explode }, { id: o2, label: ignite } ]
+    prompt: "Which apply? (one or more)"
+  - id: possessing
+    type: multi
+    options:
+      - { id: o1, label: possessing }
+      - { id: o2, label: exploding }
+      - { id: o3, label: igniting }
+      - { id: o4, label: "attempting to (explode/[or] ignite)" }
+    prompt: "Which apply? (one or more)"
+  - id: explosive
+    type: multi
+    options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: injure_intimidate_terrify
+    type: multi
+    options:
+      - { id: o1, label: "to injure, intimidate, or terrify another person" }
+      - { id: o2, label: "to wrongfully damage or destroy someone else’s property" }
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 18740”?"
+  - id: possessed
+    type: multi
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: exploded }
+      - { id: o3, label: ignited }
+      - { id: o4, label: "attempted to (explode/[or] ignite)" }
+    prompt: "Which apply? (one or more)"
+  - id: explosive_is_any_substance
+    type: boolean
+    prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
+  - id: explosive_is_also_any
+    type: boolean
+    prompt: "Include “An explosive is also any substance whose main purpose is to be combin…”?"
+  - { id: is_explosive, type: boolean, prompt: "Include “___ is an explosive.”?" }
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: explosive_2
+    type: multi
+    options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
+    prompt: "Which apply? (one or more)"
+  - id: term_s_explosive_destructive
+    type: boolean
+    prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: explosive_s
+    type: multi
+    options: [ { id: o1, label: "explosive[s]" }, { id: o2, label: "destructive device[s]" } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (possessed/[or] exploded/[or] ig…”?"
+  - { id: term_plural, type: boolean, prompt: "Include the “s” in “term[s]”?" }
+  - { id: explosive_plural, type: boolean, prompt: "Include the “s” in “explosive[s]”?" }
+  - { id: device_plural, type: boolean, prompt: "Include the “s” in “device[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - any: possessing
+      options:
+        - [ possessing ]
+        - [ { sep: or }, " exploding" ]
+        - [ { sep: or }, " igniting" ]
+        - - { sep: or }
+          - " attempting to "
+          - { any: explode, options: [ [ explode ], [ { sep: or }, " ignite" ] ] }
+    - " "
+    - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+    - " with intent "
+    - any: injure_intimidate_terrify
+      options:
+        - [ "to injure, intimidate, or terrify another person" ]
+        - [ { sep: or }, " to wrongfully damage or destroy someone else’s property" ]
+    - " "
+    - { opt: [ "in violation of Penal Code section 18740" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - any: possessed
+            options:
+              - [ possessed ]
+              - [ { sep: or }, " exploded" ]
+              - [ { sep: or }, " ignited" ]
+              - - { sep: or }
+                - " attempted to "
+                - { any: explode, options: [ [ explode ], [ { sep: or }, " ignite" ] ] }
+          - " "
+          - { any: explosive, options: [ [ "an explosive" ], [ { sep: or }, " a destructive device" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "At the time the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended "
+          - any: injure_intimidate_terrify
+            options:
+              - [ "to injure, intimidate, or terrify another person" ]
+              - [ { sep: or }, " to wrongfully damage or destroy someone else’s property" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is any substance, or combination of substances, "
+        - "("
+        - "1"
+        - ")"
+        - " whose main or common purpose is to detonate or rapidly combust and "
+        - "("
+        - "2"
+        - ")"
+        - " which is capable of a relatively instantaneous or rapid release of gas and heat."
+      if: explosive_is_any_substance
+  - - opt:
+        - "An "
+        - { em: explosive }
+        - " is also any substance whose main purpose is to be combined with other substances to create a new substance that can release gas and heat rapidly or relatively instantaneously."
+      if: explosive_is_also_any
+  - - opt:
+        - field: "text.type_explosive_from_health"
+          hint: "insert type of explosive from Health & Saf. Code, § 12000"
+        - " is an "
+        - { em: explosive }
+        - "."
+      if: is_explosive
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_from_pen_code"
+          hint: "insert definition from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a "
+        - { em: "destructive device" }
+        - "."
+      if: is_destructive_device
+  - - opt:
+        - "The term"
+        - { opt: [ s ], if: term_plural }
+        - " "
+        - any: explosive_2
+          options: [ [ { em: explosive } ], [ { sep: and }, " ", { em: "destructive device" } ] ]
+        - " "
+        - { when: [ "!term_plural", term_plural ], options: [ is, are ] }
+        - " defined in another instruction."
+      if: term_s_explosive_destructive
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant "
+        - any: possessed
+          options:
+            - [ possessed ]
+            - [ { sep: or }, " exploded" ]
+            - [ { sep: or }, " ignited" ]
+            - - { sep: or }
+              - " attempted to "
+              - { any: explode, options: [ [ explode ], [ { sep: or }, " ignite" ] ] }
+        - " the following "
+        - any: explosive_s
+          options:
+            - [ explosive, { opt: [ s ], if: explosive_plural } ]
+            - [ { sep: or }, " destructive device", { opt: [ s ], if: device_plural } ]
+        - ": "
+        - field: "text.description_each_explosive_destructive"
+          hint: "insert description of each explosive or destructive device when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - any: possessed
+          options:
+            - [ possessed ]
+            - [ { sep: or }, " exploded" ]
+            - [ { sep: or }, " ignited" ]
+            - - { sep: or }
+              - " attempted to "
+              - { any: explode, options: [ [ explode ], [ { sep: or }, " ignite" ] ] }
+        - " at least one of the alleged items, and you all agree on which alleged item "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - any: possessed
+          options:
+            - [ possessed ]
+            - [ { sep: or }, " exploded" ]
+            - [ { sep: or }, " ignited" ]
+            - - { sep: or }
+              - " attempted to "
+              - { any: explode, options: [ [ explode ], [ { sep: or }, " ignite" ] ] }
+        - "."
+      if: people_allege_that_defendant

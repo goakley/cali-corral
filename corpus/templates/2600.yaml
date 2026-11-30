@@ -1,0 +1,152 @@
+# CALCRIM No. 2600. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2600"
+title: "Giving or Offering a Bribe to an Executive Officer (Pen. Code, § 67)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2024"
+  body_sha256: ef819a1034373628ef5b26f0c063137896995ad956c35a6977058d072d89bbeb
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: giving
+    type: multi
+    options: [ { id: o1, label: giving }, { id: o2, label: offering } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 67”?"
+  - id: gave
+    type: multi
+    options: [ { id: o1, label: gave }, { id: o2, label: offered } ]
+    prompt: "Which apply? (one or more)"
+  - id: someone_acting_on_officer
+    type: boolean
+    prompt: "Include “or someone acting on the officer’s behalf”?"
+  - id: act
+    type: multi
+    options:
+      - { id: o1, label: act }
+      - { id: o2, label: decision }
+      - { id: o3, label: vote }
+      - { id: o4, label: opinion }
+      - { id: o5, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - { id: or_2, type: boolean, prompt: "Include “or ___”?" }
+  - id: act_2
+    type: multi
+    options:
+      - { id: o1, label: act }
+      - { id: o2, label: decision }
+      - { id: o3, label: vote }
+      - { id: o4, label: opinion }
+      - { id: o5, label: proceeding }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.title_e_g_police"
+    prompt: "Choose one"
+  - id: is_executive_officer
+    type: boolean
+    prompt: "Include “(A/An) ___ is an executive officer.”?"
+  - id: accepted_bribe
+    type: multi
+    options:
+      - { id: o1, label: "accepted the bribe" }
+      - { id: o2, label: "performed the requested act" }
+      - { id: o3, label: "deliberately failed to perform a duty" }
+    prompt: "Which apply? (one or more)"
+  - id: executive_officer_does_not
+    type: boolean
+    prompt: "Include “The executive officer does not need to have (accepted the bribe[,]/[o…”?"
+  - id: thing_offered_does_not
+    type: boolean
+    prompt: "Include “The thing offered does not need to actually be given, exist at the ti…”?"
+  - id: offering_bribe_does_not
+    type: boolean
+    prompt: "Give the paragraph beginning “Offering a bribe does not require specific words or behavio…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with "
+    - { any: giving, options: [ [ giving ], [ { sep: or }, " offering" ] ] }
+    - " a bribe to an executive officer "
+    - { opt: [ "in violation of Penal Code section 67" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - { any: gave, options: [ [ gave ], [ { sep: or }, " offered" ] ] }
+          - " a bribe to an executive officer in this state "
+          - { opt: [ "or someone acting on the officer’s behalf" ], if: someone_acting_on_officer }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant acted with the corrupt intent to unlawfully influence that officer’s official "
+          - any: act
+            options:
+              - [ act, { sep: "," } ]
+              - [ decision, { sep: "," } ]
+              - [ vote, { sep: "," } ]
+              - [ opinion, { sep: "," } ]
+              - - { sep: or }
+                - " "
+                - field: "text.description_alleged_conduct_in"
+                  hint: "insert description of alleged conduct in other proceeding"
+        end: "."
+        and: "AND"
+  - - "As used here, "
+    - { em: bribe }
+    - " means something of present or future value or advantage, or a promise to give such a thing, that is given or offered with the corrupt intent to unlawfully influence the public or official action, vote, decision, "
+    - { opt: [ or ], if: or }
+    - " opinion, "
+    - opt:
+        - "or "
+        - field: "text.description_alleged_conduct_at"
+          hint: "insert description of alleged conduct at other proceeding"
+      if: or_2
+    - " of the person to whom the bribe is given."
+  - - "A person acts with "
+    - { em: "corrupt intent" }
+    - " when he or she acts to wrongfully gain a financial or other advantage for himself, herself, or someone else."
+  - - "The official "
+    - any: act_2
+      options:
+        - [ act, { sep: "," } ]
+        - [ decision, { sep: "," } ]
+        - [ vote, { sep: "," } ]
+        - [ opinion, { sep: "," } ]
+        - [ { sep: or }, " proceeding" ]
+    - " the defendant sought to influence must have related to an existing subject that could have been brought before the public officer in his or her official capacity. It does not have to relate to a duty specifically given by statute to that officer."
+  - - "An "
+    - { em: "executive officer" }
+    - " is a government official within the executive branch who may use his or her own discretion in performing his or her job duties. "
+    - opt:
+        - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - field: "text.title_e_g_police"
+          hint: "insert title, e.g., police officer, commissioner, etc."
+        - " is an executive officer."
+      if: is_executive_officer
+  - - opt:
+        - "The executive officer does not need to have "
+        - any: accepted_bribe
+          options:
+            - [ "accepted the bribe", { sep: "," } ]
+            - [ { sep: or }, " performed the requested act", { sep: "," } ]
+            - [ { sep: or }, " deliberately failed to perform a duty" ]
+        - "."
+      if: executive_officer_does_not
+  - opt:
+      - - { em: "Offering a bribe" }
+        - " does not require specific words or behavior, as long as the language used and the circumstances clearly show an intent to bribe."
+      - - opt:
+            - "The thing offered does not need to actually be given, exist at the time it is offered, or have a specific value."
+          if: thing_offered_does_not
+    if: offering_bribe_does_not

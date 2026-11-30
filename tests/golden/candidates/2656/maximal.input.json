@@ -1,0 +1,61 @@
+{
+  "answers": {
+    "in_count": true,
+    "resisting": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "peace_officer_public_officer": "o3",
+    "in_violation_penal_code": true,
+    "a_or_an": "o2",
+    "resisted": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "a_or_an_2": "o2",
+    "person_who_is_employed": true,
+    "person_employed_by_is": true,
+    "officer_employee_is_public": true,
+    "emergency_medical_technician_is": true,
+    "a_or_an_3": "o2",
+    "duties_include": true,
+    "taking_photograph_making_audio": true,
+    "unlawfully_arresting_detaining": [
+      "o1",
+      "o2"
+    ],
+    "when_arrest_detention": [
+      "o1",
+      "o2"
+    ],
+    "peace_officer_is_not": true,
+    "people_allege_that_defendant_2": true,
+    "people_allege_that_defendant": true,
+    "if_person_intentionally_goes": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_acts_when_multiple": "example description acts when multiple",
+    "description_facts_necessary_make": "example description facts necessary make",
+    "job_duties": "example job duties",
+    "name_excluding_title": "example name excluding title",
+    "name_state_local_government": "example name state local government",
+    "title_peace_officer_public": "example title peace officer public"
+  }
+}

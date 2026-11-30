@@ -1,0 +1,74 @@
+# CALCRIM No. 2575. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2575"
+title: "Offer to Sell Destructive Device (Pen. Code, § 18730)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "3da69598d3dedd9199274eb218327d85eeebbcef82b474574eeaeb24d5aa46ad"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 18730”?"
+  - id: as_used_here_selling
+    type: boolean
+    prompt: "Include “As used here, selling means exchanging something for money, services,…”?"
+  - id: destructive_device_is
+    type: boolean
+    prompt: "Include “A destructive device is ___.”?"
+  - id: is_destructive_device
+    type: boolean
+    prompt: "Include “___ is a destructive device.”?"
+  - id: term_destructive_device_is
+    type: boolean
+    prompt: "Include “The term destructive device is defined in another instruction.”?"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Include “The defendant did not unlawfully offer to sell a destructive device i…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with offering to sell a destructive device "
+    - { opt: [ "in violation of Penal Code section 18730" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - { n: "1", text: [ "The defendant offered to sell a destructive device" ], end: ";" }
+      - n: "2"
+        text: [ "The defendant intended to sell a destructive device" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "As used here, "
+        - { em: selling }
+        - " means exchanging something for money, services, or anything of value."
+      if: as_used_here_selling
+  - - opt:
+        - "A "
+        - { em: "destructive device" }
+        - " is "
+        - field: "text.definition_from_pen_code"
+          hint: "insert definition from Pen. Code, § 16460"
+        - "."
+      if: destructive_device_is
+  - - opt:
+        - field: "text.type_destructive_device_from"
+          hint: "insert type of destructive device from Pen. Code, § 16460"
+        - " is a "
+        - { em: "destructive device" }
+        - "."
+      if: is_destructive_device
+  - - opt: [ "The term ", { em: "destructive device" }, " is defined in another instruction." ]
+      if: term_destructive_device_is
+  - { note: "Defense: Statutory Exception" }
+  - - opt:
+        - "The defendant did not unlawfully offer to sell a destructive device if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " legally authorized to do so. The People have the burden of proving beyond a reasonable doubt that the defendant was not legally authorized to offer to sell a destructive device. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_did_not_unlawfully

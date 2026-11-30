@@ -1,0 +1,41 @@
+{
+  "answers": {
+    "in_count": true,
+    "exploding": [
+      "o2"
+    ],
+    "explosive": [
+      "o1"
+    ],
+    "in_violation_penal_code": false,
+    "exploded": [
+      "o1"
+    ],
+    "explosive_is_any_substance": false,
+    "explosive_is_also_any": true,
+    "is_explosive": false,
+    "destructive_device_is": true,
+    "is_destructive_device": false,
+    "explosive_2": [
+      "o1"
+    ],
+    "term_s_explosive_destructive": false,
+    "act_causes_bodily_injury": true,
+    "there_may_be_more": false,
+    "term_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "definition_from_pen_code": "example definition from pen code",
+    "type_destructive_device_from": "example type destructive device from",
+    "type_explosive_from_health": "example type explosive from health"
+  }
+}

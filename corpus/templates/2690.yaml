@@ -1,0 +1,97 @@
+# CALCRIM No. 2690. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2690"
+title: "Disturbing the Peace: Offensive Words (Pen. Code, §§ 415(3), 415.5(a)(3))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: be81839b7fe8cffb0f52023bbf8e8d067154ee02a619a331e871943ed8aa3dac
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - id: in_public_place_in
+    type: choice
+    options:
+      - { id: o1, label: "in a public place" }
+      - { id: o2, label: "in a building or on the grounds of ___" }
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant was not (a registered student of th…”)?"
+  - id: registered_student_school
+    type: multi
+    options:
+      - { id: o1, label: "a registered student of the school" }
+      - { id: o2, label: "a person engaged in lawful employee-related activity" }
+    prompt: "Which apply? (one or more)"
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with disturbing the peace "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant used offensive words that were inherently likely to provoke an immediate violent reaction"
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant used those words, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " "
+          - choice: in_public_place_in
+            options:
+              - [ "in a public place" ]
+              - - "in a building or on the grounds of "
+                - field: "text.description_school_from_pen"
+                  hint: "insert description of school from Pen. Code, § 415.5"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on Pen. Code, § 415.5(f)."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant was not "
+          - any: registered_student_school
+            options:
+              - [ "a registered student of the school" ]
+              - [ { sep: or }, " a person engaged in lawful employee-related activity" ]
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "A person "
+    - { em: "uses offensive words inherently likely to provoke an immediate violent reaction" }
+    - " if:"
+  - elements:
+      - n: "1"
+        text:
+          - "He or she says something that is reasonably likely to provoke someone else to react violently"
+        end: ";"
+      - n: "2"
+        text:
+          - "When he or she makes that statement, there is a clear and present danger that the other person will immediately erupt into violence"
+        end: "."
+        and: "AND"
+  - - "In deciding whether the People have proved both of these factors, consider all the circumstances in which the statement was made and the person to whom the statement was addressed."
+  - - "The People do not have to prove that the defendant intended to provoke a violent response."
+  - { note: "Defense: Good Faith Belief Language Not Likely to Provoke" }
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably and actually believed that the language "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " used was not inherently likely to provoke an immediate violent reaction. The People have the burden of proving beyond a reasonable doubt that the defendant did not reasonably and actually believe this to be true. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_is_not_guilty

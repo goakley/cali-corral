@@ -1,0 +1,61 @@
+{
+  "answers": {
+    "in_count": true,
+    "requesting": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "in_violation": true,
+    "a_or_an": "o2",
+    "executive_officer_ministerial_officer": "o6",
+    "state_california_city_county": "o4",
+    "requested": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "act": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "is_executive_officer": true,
+    "executive_officer_is_government": true,
+    "ministerial_officer_is_officer": true,
+    "assembly_senate": "o3",
+    "legislative_officer_is_member": true,
+    "other": true,
+    "juror": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6",
+      "o7"
+    ],
+    "judicial_officer_includes_juror": true,
+    "people_do_not_need": true,
+    "requesting_agreeing_take_bribe": true,
+    "people_do_not_need_2": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s",
+    "name_city": "example name city",
+    "name_county": "example name county",
+    "name_other_legislative_body": "example name other legislative body",
+    "name_political_subdivision_from": "example name political subdivision from",
+    "title_e_g_police": "example title e g police"
+  }
+}

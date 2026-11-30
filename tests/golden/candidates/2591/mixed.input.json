@@ -1,0 +1,41 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "owned_possessed_had_under": "o3",
+    "felony_misdemeanor_two_offenses": "o4",
+    "element_3_alternative": "o1",
+    "element_4": false,
+    "previous_conviction_was_within": "o1",
+    "juvenile_court_finding_is": false,
+    "conviction_is_same_as": true,
+    "two_more_people_may": false,
+    "control_over_it": [
+      "o1"
+    ],
+    "person_does_not_have": false,
+    "defendant_people_have_stipulated": true,
+    "except_for_limited_purpose": false,
+    "do_not_consider_this": true,
+    "for_limited_purpose": false,
+    "you_may_consider_evidence": true,
+    "found_ammunition_took_ammunition": "o2",
+    "if_you_conclude_that": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_from_welf_inst": "example description from welf inst",
+    "misdemeanor_offense_from_pen": "example misdemeanor offense from pen",
+    "name_offense_from_other": "example name offense from other",
+    "other_permitted_purpose_e": "example other permitted purpose e",
+    "other_permitted_purpose_e_2": "example other permitted purpose e 2"
+  }
+}

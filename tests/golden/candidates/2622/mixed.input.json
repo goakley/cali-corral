@@ -1,0 +1,66 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "prevent": [
+      "o1"
+    ],
+    "prevented": [
+      "o2"
+    ],
+    "tried_prevent_discourage_prevented": "o1",
+    "attending": [
+      "o2"
+    ],
+    "he_she_someone_else": "o1",
+    "before_charge_s_was": false,
+    "complaint_indictment_information_probation": "o4",
+    "causing": [
+      "o2"
+    ],
+    "arresting": [
+      "o1"
+    ],
+    "element_1_alternative": "o4",
+    "witness": [
+      "o1"
+    ],
+    "preventing": [
+      "o2"
+    ],
+    "trying_prevent_discourage_preventing": "o1",
+    "person_acts_maliciously_when": false,
+    "person_defendant_reasonably_believed": true,
+    "peace_officer": [
+      "o2",
+      "o4"
+    ],
+    "knows_about_existence": true,
+    "declaration_under_oath": false,
+    "reported_crime_peace": true,
+    "served_with_subpoena": false,
+    "as_used_here_witness": true,
+    "person_is_victim_if": false,
+    "victim": [
+      "o1"
+    ],
+    "it_is_not_defense": false,
+    "it_is_not_defense_2": true,
+    "charge_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_description_from_element": "example appropriate description from element",
+    "name_description_person_defendant": "example name description person defendant",
+    "type_judicial_proceeding_inquiry": "example type judicial proceeding inquiry",
+    "type_official_specified_in": "example type official specified in"
+  }
+}

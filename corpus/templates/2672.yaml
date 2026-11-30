@@ -1,0 +1,231 @@
+# CALCRIM No. 2672. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2672"
+title: "Lawful Performance: Resisting Unlawful Arrest With Force"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2022, September 2022"
+  body_sha256: "7e3af2a322e420dd7d7173a7b8c45732a1e007a7a6eca0952f2356321ada6b90"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The optional phrase “[, but is not limited to,]” ends with a comma and is followed by a colon, so with the phrase the jury text reads “…not limited to,:”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF p. 1933, line 8 (“Such an injury may include[, but is not limited to,]: (loss of”)"
+    status: confirmed
+questions:
+  - id: force_likely_produce_great
+    type: choice
+    options:
+      - { id: o1, label: "force likely to produce great bodily injury" }
+      - { id: o2, label: "a deadly weapon" }
+      - { id: o3, label: "a firearm" }
+      - { id: o4, label: "a semiautomatic firearm" }
+      - { id: o5, label: "a machine gun" }
+      - { id: o6, label: "an assault weapon" }
+    prompt: "Choose one"
+  - id: battery_against_peace
+    type: multi
+    options:
+      - { id: o1, label: "battery against a peace officer" }
+      - { id: o2, label: "assault against a peace officer" }
+      - id: o3
+        label: "assault with (force likely to produce great bodily injury/a deadly weapon/a fir…"
+      - { id: o4, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: battery
+    type: multi
+    options:
+      - { id: o1, label: battery }
+      - { id: o2, label: assault }
+      - id: o3
+        label: "assault with (force likely to produce great bodily injury/a deadly weapon/a fir…"
+    prompt: "Which apply? (one or more)"
+  - id: self_defense
+    type: multi
+    options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
+    prompt: "Which apply? (one or more)"
+  - id: peace_officer_may_use
+    type: boolean
+    prompt: "Include “A peace officer may use reasonable non-deadly force to arrest or deta…”?"
+  - id: peace_officer_may_use_2
+    type: boolean
+    prompt: "Give the paragraph beginning “A peace officer may use deadly force if (he/she):”?"
+  - id: deadly_force_means_any
+    type: boolean
+    prompt: "Include “Deadly force means any use of force that creates a substantial risk o…”?"
+  - id: but_is_not_limited
+    type: boolean
+    prompt: "Include “, but is not limited to,”?"
+  - id: loss_consciousness
+    type: multi
+    options:
+      - { id: o1, label: "loss of consciousness" }
+      - { id: o2, label: concussion }
+      - { id: o3, label: "bone fracture" }
+      - id: o4
+        label: "protracted loss or impairment of function of any bodily member or organ"
+      - { id: o5, label: "a wound requiring extensive suturing" }
+      - { id: o6, label: "serious disfigurement" }
+    prompt: "Which apply? (one or more)"
+  - id: serious_bodily_injury_means
+    type: boolean
+    prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
+  - id: threat_death_serious_bodily
+    type: boolean
+    prompt: "Include “A threat of death or serious bodily injury is imminent when, based on…”?"
+  - id: peace_officer_who_makes
+    type: boolean
+    prompt: "Include “A peace officer who makes or attempts to make an arrest need not retr…”?"
+  - { id: of, type: boolean, prompt: "Include “of ___”?" }
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is not guilty of the crime of "
+    - any: battery_against_peace
+      options:
+        - [ "battery against a peace officer", { sep: "," } ]
+        - [ { sep: or }, " assault against a peace officer", { sep: "," } ]
+        - - { sep: or }
+          - " assault with "
+          - choice: force_likely_produce_great
+            options:
+              - [ "force likely to produce great bodily injury" ]
+              - [ "a deadly weapon" ]
+              - [ "a firearm" ]
+              - [ "a semiautomatic firearm" ]
+              - [ "a machine gun" ]
+              - [ "an assault weapon" ]
+          - " against a peace officer"
+          - { sep: "," }
+        - - { sep: or }
+          - " "
+          - field: "text.other_crime_charged_e"
+            hint: "insert other crime charged, e.g., resisting arrest"
+    - " if the officer was not lawfully performing "
+    - { pronoun: officer, forms: [ his, her ] }
+    - " duties because "
+    - { pronoun: officer, forms: [ he, she ] }
+    - " "
+    - { agree: officer, sg: was, pl: were }
+    - " unlawfully arresting someone."
+  - - "However, even if the arrest was unlawful, as long as the officer used only reasonable force to accomplish the arrest, the defendant may be guilty of the lesser crime of "
+    - any: battery
+      options:
+        - [ battery, { sep: "," } ]
+        - [ { sep: or }, " assault", { sep: "," } ]
+        - - { sep: or }
+          - " assault with "
+          - choice: force_likely_produce_great
+            options:
+              - [ "force likely to produce great bodily injury" ]
+              - [ "a deadly weapon" ]
+              - [ "a firearm" ]
+              - [ "a semiautomatic firearm" ]
+              - [ "a machine gun" ]
+              - [ "an assault weapon" ]
+    - "."
+  - - "On the other hand, if the officer used unreasonable or excessive force, and the defendant used only reasonable force in "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - ", then the defendant is not guilty of the lesser crime"
+    - { opt: [ s ], if: crime_plural }
+    - " of "
+    - any: battery
+      options:
+        - [ battery, { sep: "," } ]
+        - [ { sep: or }, " assault", { sep: "," } ]
+        - - { sep: or }
+          - " assault with "
+          - choice: force_likely_produce_great
+            options:
+              - [ "force likely to produce great bodily injury" ]
+              - [ "a deadly weapon" ]
+              - [ "a firearm" ]
+              - [ "a semiautomatic firearm" ]
+              - [ "a machine gun" ]
+              - [ "an assault weapon" ]
+    - "."
+  - - opt:
+        - "A peace officer may use reasonable non-deadly force to arrest or detain someone, to prevent escape, to overcome resistance, or in self-defense."
+      if: peace_officer_may_use
+  - opt:
+      - - "A peace officer may use deadly force if "
+        - { pronoun: officer, forms: [ he, she ] }
+        - ":"
+      - elements:
+          - n: "1"
+            text:
+              - "Reasonably believed, based on the totality of the circumstances, that the force was necessary to defend against an imminent threat of death or serious bodily injury to the officer or another person"
+            end: ";"
+          - n: "2"
+            text: [ "Reasonably believed, based on the totality of the circumstances, that" ]
+            end: ":"
+            and: "OR"
+      - elements:
+          - n: a
+            text: [ { field: "fleeing_felon.name", hint: "insert name of fleeing felon" }, " was fleeing" ]
+            end: ";"
+          - n: b
+            text:
+              - "The force was necessary to arrest or detain "
+              - { field: "fleeing_felon.name", hint: "insert name of fleeing felon" }
+              - " for the crime of "
+              - { field: "text.name_felony", hint: "insert name of felony" }
+            end: ";"
+          - n: c
+            text:
+              - "The commission of the crime of "
+              - { field: "text.name_felony", hint: "insert name of felony" }
+              - " created a risk of or resulted in death or serious bodily injury to another person"
+            end: ";"
+          - n: d
+            text:
+              - { field: "fleeing_felon.name", hint: "insert name of fleeing felon" }
+              - " would cause death or serious bodily injury to another person unless immediately arrested or detained"
+            end: "."
+            and: "AND"
+        style: alpha
+    if: peace_officer_may_use_2
+  - - opt:
+        - { em: "Deadly force" }
+        - " means any use of force that creates a substantial risk of causing death or serious bodily injury. Deadly force includes, but is not limited to, the discharge of a firearm."
+      if: deadly_force_means_any
+  - - opt:
+        - "A "
+        - { em: "serious bodily injury" }
+        - " means a serious impairment of physical condition. Such an injury may include"
+        - { opt: [ ", but is not limited to,", { erratum: e1 } ], if: but_is_not_limited }
+        - ": "
+        - any: loss_consciousness
+          options:
+            - [ "loss of consciousness" ]
+            - [ concussion ]
+            - [ "bone fracture" ]
+            - [ "protracted loss or impairment of function of any bodily member or organ" ]
+            - [ "a wound requiring extensive suturing" ]
+            - [ { sep: and }, " serious disfigurement" ]
+        - "."
+      if: serious_bodily_injury_means
+  - - opt:
+        - "A threat of death or serious bodily injury is "
+        - { em: imminent }
+        - " when, based on the totality of the circumstances, a reasonable officer in the same situation would believe that a person has the present ability, opportunity, and apparent intent to immediately cause death or serious bodily injury to the peace officer or to another person. An imminent harm is not merely a fear of future harm, no matter how great the fear and no matter how great the likelihood of the harm, but is one that, from appearances, must be instantly confronted and addressed."
+      if: threat_death_serious_bodily
+  - - { em: "Totality of the circumstances" }
+    - " means all facts known to the peace officer at the time, including the conduct of the defendant and "
+    - { field: "officer.name", hint: "insert name of officer" }
+    - " leading up to the use of deadly force."
+  - - opt:
+        - "A peace officer who makes or attempts to make an arrest need not retreat or stop because the person being arrested is resisting or threatening to resist. A peace officer does not lose "
+        - { pronoun: officer, forms: [ his, her ] }
+        - " right to self-defense by using objectively reasonable force to arrest or to prevent escape or to overcome resistance."
+      if: peace_officer_who_makes
+  - - "The People have the burden of proving beyond a reasonable doubt that the officer was lawfully performing "
+    - { pronoun: officer, forms: [ his, her ] }
+    - " duties. If the People have not met this burden, you must find the defendant not guilty "
+    - { opt: [ "of ", { field: "text.crimes", hint: "insert crimes" } ], if: of }
+    - "."
+people:
+  fleeing_felon: { label: "Fleeing felon", uses: [ name ] }
+  officer: { label: "Officer", uses: [ name ] }

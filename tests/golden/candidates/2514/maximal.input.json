@@ -1,0 +1,41 @@
+{
+  "answers": {
+    "as_charged_in_count": true,
+    "self_defense": [
+      "o1",
+      "o2"
+    ],
+    "he_she_someone_else": "o3",
+    "reasonably_appeared_have_been": true,
+    "himself_herself": [
+      "o1",
+      "o2"
+    ],
+    "he_she_someone_else_2": "o2",
+    "defendant_belief_that_he": true,
+    "others": true,
+    "if_you_find_that": true,
+    "if_you_find_that_2": true,
+    "someone_who_has_been": true,
+    "if_you_find_that_3": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "third_party": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_person_who_allegedly": "example name person who allegedly",
+    "name_person_who_was": "example name person who was"
+  }
+}

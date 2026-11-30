@@ -1,0 +1,217 @@
+# CALCRIM No. 2502. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2502"
+title: "Possession, etc., of Switchblade Knife (Pen. Code, § 21510)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2015"
+  body_sha256: de01600d9e2692ba45f37d42936aa5362fd6f42e41ec5e36ecdfb4ffc520da15
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: possessing_in_vehicle_carrying
+    type: choice
+    options:
+      - { id: o1, label: "possessing in a vehicle" }
+      - { id: o2, label: "carrying on (his/her) person" }
+      - { id: o3, label: selling }
+      - { id: o4, label: "offering or exposing for sale" }
+      - { id: o5, label: giving }
+      - { id: o6, label: lending }
+      - { id: o7, label: transferring }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 21510”?"
+  - id: passenger
+    type: multi
+    options: [ { id: o1, label: "passenger’s" }, { id: o2, label: "driver’s" } ]
+    prompt: "Which apply? (one or more)"
+  - id: public_place_place_open
+    type: choice
+    options: [ { id: o1, label: "public place" }, { id: o2, label: "place open to the public" } ]
+    prompt: "Choose one"
+  - id: possessed_in_passenger_driver
+    type: choice
+    options:
+      - id: o1
+        label: "possessed in the (passenger’s/[or] driver’s) area of a motor vehicle in a (publ…"
+      - { id: o2, label: "carried on (his/her) person" }
+      - { id: o3, label: sold }
+      - { id: o4, label: "offered or exposed for sale" }
+      - { id: o5, label: gave }
+      - { id: o6, label: lent }
+      - { id: o7, label: transferred }
+    prompt: "Choose one"
+  - { id: another_person, type: boolean, prompt: "Include “to another person”?" }
+  - id: element_5
+    type: boolean
+    prompt: "Include element 5 (“The defendant intended to sell it”)?"
+  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: passenger_driver
+    type: choice
+    options: [ { id: o1, label: "passenger’s" }, { id: o2, label: "[or] driver’s" } ]
+    prompt: "Choose one"
+  - id: driver
+    type: multi
+    options: [ { id: o1, label: driver }, { id: o2, label: passengers } ]
+    prompt: "Which apply? (one or more)"
+  - id: passenger_driver_area_means
+    type: boolean
+    prompt: "Include “The (passenger’s/[or] driver’s) area means that part of a motor vehic…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: possessed_in_vehicle_carried
+    type: choice
+    options:
+      - { id: o1, label: "possessed in a vehicle" }
+      - { id: o2, label: carried }
+      - { id: o3, label: sold }
+      - { id: o4, label: "offered or exposed for sale" }
+      - { id: o5, label: gave }
+      - { id: o6, label: lent }
+      - { id: o7, label: transferred }
+    prompt: "Choose one"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (possessed in a vehicle/carried/…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully "
+    - choice: possessing_in_vehicle_carrying
+      options:
+        - [ "possessing in a vehicle" ]
+        - [ "carrying on ", { pronoun: defendant, forms: [ his, her ] }, " person" ]
+        - [ selling ]
+        - [ "offering or exposing for sale" ]
+        - [ giving ]
+        - [ lending ]
+        - [ transferring ]
+    - " a switchblade knife "
+    - { opt: [ "in violation of Penal Code section 21510" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: possessed_in_passenger_driver
+            options:
+              - - "possessed in the "
+                - { any: passenger, options: [ [ "passenger’s" ], [ { sep: or }, " driver’s" ] ] }
+                - " area of a motor vehicle in a "
+                - choice: public_place_place_open
+                  options: [ [ "public place" ], [ "place open to the public" ] ]
+              - [ "carried on ", { pronoun: defendant, forms: [ his, her ] }, " person" ]
+              - [ sold ]
+              - [ "offered or exposed for sale" ]
+              - [ gave ]
+              - [ lent ]
+              - [ transferred ]
+          - " a switchblade knife "
+          - { opt: [ "to another person" ], if: another_person }
+        end: ";"
+      - { n: "2", text: [ "The blade of the knife was two or more inches long" ], end: ";" }
+      - n: "3"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - choice: possessed_in_passenger_driver
+            options:
+              - [ possessed ]
+              - [ carried ]
+              - [ sold ]
+              - [ "offered or exposed for sale" ]
+              - [ gave ]
+              - [ lent ]
+              - [ transferred ]
+          - " it "
+          - { opt: [ "to another person" ], if: another_person }
+        end: ";"
+      - n: "4"
+        text: [ "The defendant knew that it had the characteristics of a switchblade" ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 5 only if defendant is charged with offering or exposing for sale."
+        governs: [ element_5 ]
+      - n: "5"
+        text: [ "The defendant intended to sell it" ]
+        end: "."
+        and: "AND"
+        if: element_5
+  - - "A "
+    - { em: switchblade }
+    - " knife is a knife that looks like a pocketknife and has a blade that can be released automatically by a flick of a button, pressure on the handle, flip of the wrist or other mechanical device, or is released by the weight of the blade or any other mechanism. A "
+    - { em: switchblade }
+    - " includes a spring-blade knife, snap-blade knife, gravity knife, or any other similar type knife. A "
+    - { em: switchblade }
+    - " knife does not include a knife that opens with one hand utilizing thumb pressure applied solely to the blade of the knife or a thumb stud attached to the blade, if the knife has a detent or other mechanism that provides resistance that must be overcome in opening the blade or that biases the blade back toward its closed position."
+  - - opt:
+        - "The "
+        - choice: passenger_driver
+          options: [ [ { em: "passenger’s" } ], [ { opt: [ { em: or } ], if: or }, " ", { em: "driver’s" } ] ]
+        - " "
+        - { em: area }
+        - " means that part of a motor vehicle that is designed to carry the "
+        - { any: driver, options: [ [ driver ], [ { sep: and }, " passengers" ] ] }
+        - ", including the interior compartment or space within."
+      if: passenger_driver_area_means
+  - - "The People do not have to prove that the defendant used or intended to use the alleged switchblade knife as a weapon."
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant "
+        - choice: possessed_in_vehicle_carried
+          options:
+            - [ "possessed in a vehicle" ]
+            - [ carried ]
+            - [ sold ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ transferred ]
+        - " the following switchblade knives: "
+        - field: "text.description_each_knife_when"
+          hint: "insert description of each knife when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - choice: possessed_in_vehicle_carried
+          options:
+            - [ "possessed in a vehicle" ]
+            - [ carried ]
+            - [ sold ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ transferred ]
+        - " at least one of these knives which was a switchblade and you all agree on which switchblade knife "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: possessed_in_vehicle_carried
+          options:
+            - [ "possessed in a vehicle" ]
+            - [ carried ]
+            - [ sold ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ transferred ]
+        - "."
+      if: people_allege_that_defendant

@@ -1,0 +1,35 @@
+{
+  "answers": {
+    "in_count": true,
+    "explosive_dirk_dagger": "o2",
+    "in_violation_penal_code": true,
+    "was_explosive_could_readily": "o2",
+    "explosive_is_any_substance": true,
+    "explosive_is_also_any": true,
+    "is_explosive": true,
+    "dirk_dagger_is_knife": true,
+    "pocketknife_nonlocking_folding_knife_2": "o3",
+    "pocketknife_nonlocking_folding_knife": true,
+    "knife_carried_in_sheath": true,
+    "was_explosive_could_be": "o2",
+    "destination_defendant": [
+      "o1",
+      "o2"
+    ],
+    "when_deciding_whether_defendant": true,
+    "people_allege_that_defendant": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_each_weapon_when": "example description each weapon when",
+    "type_explosive_from_health": "example type explosive from health"
+  }
+}

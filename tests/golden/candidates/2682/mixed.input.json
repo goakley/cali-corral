@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "did_act_engaged": [
+      "o1",
+      "o3"
+    ],
+    "riot_would_occur": [
+      "o2"
+    ],
+    "rioted": [
+      "o1",
+      "o3"
+    ],
+    "people_do_not_have": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

@@ -1,0 +1,243 @@
+# CALCRIM No. 2641. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2641"
+title: "Perjury by False Affidavit (Pen. Code, § 118a)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "3dfd1f66556844cee9dd6e816682943defe8569700f143abb40b4fb5a55c1e2e"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 118a”?"
+  - id: swore
+    type: multi
+    options:
+      - { id: o1, label: swore }
+      - { id: o2, label: affirmed }
+      - { id: o3, label: declared }
+      - { id: o4, label: deposed }
+      - { id: o5, label: certified }
+    prompt: "Which apply? (one or more)"
+  - id: testify
+    type: multi
+    options:
+      - { id: o1, label: testify }
+      - { id: o2, label: declare }
+      - { id: o3, label: depose }
+      - { id: o4, label: certify }
+    prompt: "Which apply? (one or more)"
+  - id: tribunal
+    type: multi
+    options:
+      - { id: o1, label: tribunal }
+      - { id: o2, label: officer }
+      - { id: o3, label: person }
+    prompt: "Which apply? (one or more)"
+  - id: oath_affirmation
+    type: choice
+    options: [ { id: o1, label: oath }, { id: o2, label: affirmation } ]
+    prompt: "Choose one"
+  - id: oath_is_affirmation_any
+    type: boolean
+    prompt: "Include “An oath is an affirmation or any other method authorized by law to af…”?"
+  - id: information_is_material_if
+    type: boolean
+    prompt: "Include “Information is material if it is probable that the information would…”?"
+  - id: information_is_material_if_2
+    type: boolean
+    prompt: "Include “Information is material if ___.”?"
+  - id: however_if_you_conclude
+    type: boolean
+    prompt: "Include “However, if you conclude, based on the defendant’s own testimony, tha…”?"
+  - id: you_may_not_find
+    type: boolean
+    prompt: "Include “You may not find the defendant guilty unless all of you agree that th…”?"
+  - id: that_oath_was
+    type: multi
+    options:
+      - { id: o1, label: "that the oath was given or taken in an irregular manner" }
+      - id: o2
+        label: "that the defendant did not go before or take the oath in the presence of the of…"
+    prompt: "Which apply? (one or more)"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense (that the oath was given or taken in an irregular…”?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: that_those
+    type: choice
+    options: [ { id: o1, label: that }, { id: o2, label: those } ]
+    prompt: "Choose one"
+  - id: if_you_find_beyond
+    type: boolean
+    prompt: "Include “If you find beyond a reasonable doubt that after the defendant made t…”?"
+  - id: when_person_makes_statement
+    type: boolean
+    prompt: "Include “When a person makes a statement, without qualification, that informat…”?"
+  - id: if_defendant_attempted_correct
+    type: boolean
+    prompt: "Include “If the defendant attempted to correct the statement after it was made…”?"
+  - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with perjury by false affidavit "
+    - { opt: [ "in violation of Penal Code section 118a" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant gave an affidavit in which "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - any: swore
+            options:
+              - [ swore, { sep: "," } ]
+              - [ { sep: or }, " affirmed", { sep: "," } ]
+              - [ { sep: or }, " declared", { sep: "," } ]
+              - [ { sep: or }, " deposed", { sep: "," } ]
+              - [ { sep: or }, " certified" ]
+          - " that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " would "
+          - any: testify
+            options:
+              - [ testify, { sep: "," } ]
+              - [ { sep: or }, " declare", { sep: "," } ]
+              - [ { sep: or }, " depose", { sep: "," } ]
+              - [ { sep: or }, " certify" ]
+          - " before a competent "
+          - any: tribunal
+            options: [ [ tribunal, { sep: "," } ], [ { sep: or }, " officer", { sep: "," } ], [ { sep: or }, " person" ] ]
+          - " in connection with a case that had been or would be filed"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant signed and delivered "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " affidavit to someone else intending that it be used, circulated, or published as true"
+        end: ";"
+      - n: "3"
+        text:
+          - "In the affidavit, the defendant willfully stated that information was true even though "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew it was false"
+        end: ";"
+      - { n: "4", text: [ "The information was material" ], end: ";" }
+      - n: "5"
+        text:
+          - "The defendant knew "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " making the statement under "
+          - { choice: oath_affirmation, options: [ [ oath ], [ affirmation ] ] }
+        end: ";"
+      - n: "6"
+        text:
+          - "When the defendant made the false statement, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - any: testify
+            options:
+              - [ testify, { sep: "," } ]
+              - [ { sep: or }, " declare", { sep: "," } ]
+              - [ { sep: or }, " depose", { sep: "," } ]
+              - [ { sep: or }, " certify" ]
+          - " falsely while under "
+          - { choice: oath_affirmation, options: [ [ oath ], [ affirmation ] ] }
+        end: "."
+        and: "AND"
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."
+  - - "An "
+    - { em: affidavit }
+    - " is a written statement made under an "
+    - { choice: oath_affirmation, options: [ [ oath ], [ affirmation ] ] }
+    - " given by a person authorized to administer oaths. "
+    - opt:
+        - "An "
+        - { em: oath }
+        - " is an affirmation or any other method authorized by law to affirm the truth of a statement."
+      if: oath_is_affirmation_any
+  - - opt:
+        - "Information is "
+        - { em: material }
+        - " if it is probable that the information would influence the outcome of the proceedings, but it does not need to actually have an influence on the proceedings."
+      if: information_is_material_if
+  - - opt:
+        - "Information is "
+        - { em: material }
+        - " if "
+        - field: "text.appropriate_definition_see_bench"
+          hint: "insert appropriate definition; see Bench Notes"
+        - "."
+      if: information_is_material_if_2
+  - - "The People do not need to prove that the defendant knew that the information in "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " statement was material."
+  - - "You may not find the defendant’s statement was false based on the testimony of "
+    - { field: "witness.name", hint: "insert name of witness" }
+    - " alone. In addition to the testimony of "
+    - { field: "witness.name", hint: "insert name of witness" }
+    - ", there must be some other evidence that the defendant’s statement was false. This other evidence may be direct or indirect. "
+    - opt:
+        - "However, if you conclude, based on the defendant’s own testimony, that the allegedly false statement was in fact false, then additional evidence is not required."
+      if: however_if_you_conclude
+  - - "If the defendant actually believed that the statement was true, the defendant is not guilty of this crime even if the defendant’s belief was mistaken."
+  - - "The People allege that the defendant made the following false statement"
+    - { opt: [ s ], if: statement_plural }
+    - ": "
+    - { field: "text.alleged_statement_s", hint: "insert alleged statement[s]" }
+    - "."
+  - - opt:
+        - "You may not find the defendant guilty unless all of you agree that the People have proved that the defendant made at least one false statement and you all agree on which particular false statement the defendant made. The People do not need to prove that all the allegedly false statements were in fact false."
+      if: you_may_not_find
+  - - opt:
+        - "It is not a defense "
+        - any: that_oath_was
+          options:
+            - [ "that the oath was given or taken in an irregular manner" ]
+            - - { sep: or }
+              - " that the defendant did not go before or take the oath in the presence of the officer claiming to administer the oath"
+        - " as long as the defendant caused the officer administering the oath to certify that the oath had been taken."
+      if: it_is_not_defense
+  - - opt:
+        - "If you find beyond a reasonable doubt that after the defendant made the statement"
+        - { opt: [ s ], if: statement_plural }
+        - " in the affidavit, "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " testified under oath in another case involving the same facts, but made "
+        - { opt: [ a ], if: a }
+        - " statement"
+        - { opt: [ s ], if: statement_plural }
+        - " that "
+        - { when: [ "!statement_plural", statement_plural ], options: [ was, were ] }
+        - " different from "
+        - { choice: that_those, options: [ [ that ], [ those ] ] }
+        - " in the affidavit, you may, but are not required to, rely on that testimony to conclude that the statement"
+        - { opt: [ s ], if: statement_plural }
+        - " in the affidavit "
+        - { when: [ "!statement_plural", statement_plural ], options: [ is, are ] }
+        - " false."
+      if: if_you_find_beyond
+  - - opt:
+        - "When a person makes a statement, without qualification, that information is true, but he or she does not know whether the information is true, the making of that statement is the same as saying something that the person knows is false."
+      if: when_person_makes_statement
+  - - opt:
+        - "If the defendant attempted to correct the statement after it was made, that attempt may show that the defendant did not intend to "
+        - any: testify
+          options:
+            - [ testify, { sep: "," } ]
+            - [ { sep: or }, " declare", { sep: "," } ]
+            - [ { sep: or }, " depose", { sep: "," } ]
+            - [ { sep: or }, " certify" ]
+        - " falsely. It is up to you to decide the meaning and importance of that conduct."
+      if: if_defendant_attempted_correct
+people: { witness: { label: "Witness", uses: [ name ] } }

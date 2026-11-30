@@ -1,0 +1,139 @@
+# CALCRIM No. 2530. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2530"
+title: "Carrying Loaded Firearm (Pen. Code, § 25850(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, March 2019"
+  body_sha256: "27da6d6464034084ef6d85c5751007d0a85ba365929b2d7047207e15b80c8ee1"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: on_his_her_person
+    type: choice
+    options: [ { id: o1, label: "on (his/her) person" }, { id: o2, label: "in a vehicle" } ]
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 25850(a)”?"
+  - id: incorporated_city_in_unincorporated
+    type: choice
+    options:
+      - { id: o1, label: "an incorporated city" }
+      - id: o2
+        label: "in an unincorporated area where it was unlawful to discharge a firearm"
+    prompt: "Choose one"
+  - id: public_place_is_place
+    type: boolean
+    prompt: "Include “A public place is a place that is open and accessible to anyone who w…”?"
+  - id: firearm_also_includes_any
+    type: boolean
+    prompt: "Include “A firearm also includes any rocket, rocket-propelled projectile launc…”?"
+  - id: firearm_is_any_device
+    type: boolean
+    prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
+  - id: term_firearm_is_defined
+    type: boolean
+    prompt: "Include “The term firearm is defined in another instruction.”?"
+  - id: muzzle_loader_firearm_is
+    type: boolean
+    prompt: "Include “A muzzle-loader firearm is loaded when it is capped or primed and has…”?"
+  - id: firearm_does_not_need
+    type: boolean
+    prompt: "Include “A firearm does not need to be in working order if it was designed to…”?"
+  - id: incorporated_city_in_unincorporated_2
+    type: choice
+    options:
+      - { id: o1, label: "an incorporated city" }
+      - id: o2
+        label: "in an unincorporated area where it is unlawful to discharge a firearm"
+    prompt: "Choose one"
+  - id: is_incorporated_city_in
+    type: boolean
+    prompt: "Include “___ is (an incorporated city/in an unincorporated area where it is un…”?"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Include “The defendant did not unlawfully carry a loaded firearm if ___. The P…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully carrying a loaded firearm "
+    - choice: on_his_her_person
+      options: [ [ "on ", { pronoun: defendant, forms: [ his, her ] }, " person" ], [ "in a vehicle" ] ]
+    - " "
+    - opt: [ "in violation of Penal Code section 25850", "(", a, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant carried a loaded firearm "
+          - choice: on_his_her_person
+            options: [ [ "on ", { pronoun: defendant, forms: [ his, her ] }, " person" ], [ "in a vehicle" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " carrying a firearm"
+        end: ";"
+      - n: "3"
+        text:
+          - "At that time, the defendant was in a public place or on a public street in "
+          - choice: incorporated_city_in_unincorporated
+            options:
+              - [ "an incorporated city" ]
+              - [ "in an unincorporated area where it was unlawful to discharge a firearm" ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A "
+        - { em: "public place" }
+        - " is a place that is open and accessible to anyone who wishes to go there."
+      if: public_place_is_place
+  - - opt:
+        - "A "
+        - { em: firearm }
+        - " is any device designed to be used as a weapon, from which a projectile is expelled or discharged through a barrel by the force of any explosion or other form of combustion. "
+        - opt:
+            - "A "
+            - { em: firearm }
+            - " also includes any rocket, rocket-propelled projectile launcher, or similar device containing any explosive or incendiary material, whether or not the device is designed for emergency or distress signaling purposes."
+          if: firearm_also_includes_any
+      if: firearm_is_any_device
+  - - opt: [ "The term ", { em: firearm }, " is defined in another instruction." ]
+      if: term_firearm_is_defined
+  - - "As used here, a firearm is "
+    - { em: loaded }
+    - " if there is an unexpended cartridge or shell in the firing chamber or in either a magazine or clip attached to the firearm. An "
+    - { em: "unexpended cartridge or shell" }
+    - " consists of a case that holds a charge of powder and a bullet or shot. "
+    - opt:
+        - "A "
+        - { em: "muzzle-loader firearm is loaded" }
+        - " when it is capped or primed and has a powder charge and ball or shot in the barrel or cylinder."
+      if: muzzle_loader_firearm_is
+  - - opt:
+        - "A firearm does not need to be in working order if it was designed to shoot and appears capable of shooting."
+      if: firearm_does_not_need
+  - - opt:
+        - { field: "text.location", hint: "insert location" }
+        - " is "
+        - choice: incorporated_city_in_unincorporated_2
+          options:
+            - [ "an incorporated city" ]
+            - [ "in an unincorporated area where it is unlawful to discharge a firearm" ]
+        - "."
+      if: is_incorporated_city_in
+  - { note: "Defense: Statutory Exemption" }
+  - - opt:
+        - "The defendant did not unlawfully carry a loaded firearm if "
+        - field: "text.defense_from_pen_code"
+          hint: "insert defense from Pen Code, §§ 25900, 26000 et seq."
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant unlawfully carried a loaded firearm. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_did_not_unlawfully

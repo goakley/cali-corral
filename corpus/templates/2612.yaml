@@ -1,0 +1,214 @@
+# CALCRIM No. 2612. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2612"
+title: "Witness Receiving a Bribe (Pen. Code, § 138(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "913b069c64243940e5d5b9a69b662f494538063e52019bab56d49204d05a2d22"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 138(b)”?"
+  - id: witness_about_be_called
+    type: choice
+    options: [ { id: o1, label: "a witness" }, { id: o2, label: "about to be called as a witness" } ]
+    prompt: "Choose one"
+  - id: received
+    type: multi
+    options: [ { id: o1, label: received }, { id: o2, label: "offered to receive" } ]
+    prompt: "Which apply? (one or more)"
+  - id: trial
+    type: choice
+    options: [ { id: o1, label: trial }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+  - id: influence_his_her_testimony
+    type: choice
+    options:
+      - { id: o1, label: "influence (his/her) testimony" }
+      - { id: o2, label: "cause (him/her) not to attend the (trial/___)" }
+    prompt: "Choose one"
+  - id: person_reasonably_believed_be
+    type: boolean
+    prompt: "Include “or a person reasonably believed to be someone”?"
+  - id: peace_officer
+    type: multi
+    options:
+      - { id: o1, label: "peace officer" }
+      - { id: o2, label: prosecutor }
+      - { id: o3, label: "probation or parole officer" }
+      - { id: o4, label: "correctional officer" }
+      - { id: o5, label: "judicial officer" }
+    prompt: "Which apply? (one or more)"
+  - id: knows_about_existence
+    type: boolean
+    prompt: "Include the bullet “Who knows about the existence or nonexistence of facts relat…”?"
+  - id: declaration_under_oath
+    type: boolean
+    prompt: "Include the bullet “Whose declaration under oath has been or may be received as …”?"
+  - id: reported_crime_peace
+    type: boolean
+    prompt: "Include the bullet “Who has reported a crime to a (peace officer/ prosecutor/ pr…”?"
+  - id: served_with_subpoena
+    type: boolean
+    prompt: "Include the bullet “Who has been served with a subpoena issued under the authori…”?"
+  - id: as_used_here_witness
+    type: boolean
+    prompt: "Give the paragraph beginning “As used here, witness means someone [or a person reasonably…”?"
+  - id: if_he_she
+    type: multi
+    options:
+      - id: o1
+        label: "if he or she knows or has been told that he or she will be called as a witness"
+      - id: o2
+        label: "if he or she knows material information relating to the issues in a case that h…"
+    prompt: "Which apply? (one or more)"
+  - id: information_is_material_if
+    type: boolean
+    prompt: "Include “Information is material if it is significant or important.”?"
+  - id: person_is_about_be
+    type: boolean
+    prompt: "Include “A person is about to be called as a witness (if he or she knows or ha…”?"
+  - id: people_do_not_need
+    type: boolean
+    prompt: "Include “The People do not need to prove that the other person actually consen…”?"
+  - id: offering_receive_bribe_does
+    type: boolean
+    prompt: "Include “Offering to receive a bribe does not require specific words or behavi…”?"
+  - id: people_do_not_need_2
+    type: boolean
+    prompt: "Include “The People do not need to prove that the defendant made any effort to…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with receiving a bribe as a witness "
+    - opt: [ "in violation of Penal Code section 138", "(", b, ")" ]
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant was "
+          - choice: witness_about_be_called
+            options: [ [ "a witness" ], [ "about to be called as a witness" ] ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant "
+          - { any: received, options: [ [ received ], [ { sep: or }, " offered to receive" ] ] }
+          - " a bribe"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant "
+          - { any: received, options: [ [ received ], [ { sep: or }, " offered to receive" ] ] }
+          - " the bribe, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " represented that the bribe would unlawfully "
+          - choice: influence_his_her_testimony
+            options:
+              - [ "influence ", { pronoun: defendant, forms: [ his, her ] }, " testimony" ]
+              - - "cause "
+                - { pronoun: defendant, forms: [ him, her ] }
+                - " not to attend the "
+                - choice: trial
+                  options:
+                    - [ trial ]
+                    - - field: "text.type_other_judicial_proceeding"
+                        hint: "insert type of other judicial proceeding"
+          - ". The representation may have been express or implied"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant acted with the corrupt intent that the bribe would unlawfully "
+          - choice: influence_his_her_testimony
+            options:
+              - [ "influence ", { pronoun: defendant, forms: [ his, her ] }, " testimony" ]
+              - - "cause "
+                - { pronoun: defendant, forms: [ him, her ] }
+                - " not to attend the "
+                - choice: trial
+                  options:
+                    - [ trial ]
+                    - - field: "text.type_other_judicial_proceeding"
+                        hint: "insert type of other judicial proceeding"
+        end: "."
+        and: "AND"
+  - - "As used here, "
+    - { em: bribe }
+    - " means something of present or future value or advantage, or a promise to give such a thing, that is requested or received with corrupt intent."
+  - - "A person acts with "
+    - { em: "corrupt intent" }
+    - " when he or she acts to wrongfully gain a financial or other advantage for himself, herself, or someone else."
+  - opt:
+      - - "As used here, "
+        - { em: witness }
+        - " means someone "
+        - opt: [ "or a person reasonably believed to be someone" ]
+          if: person_reasonably_believed_be
+        - ":"
+      - elements:
+          - note: "Give the appropriate bracketed paragraph[s]."
+            governs: [ knows_about_existence, declaration_under_oath, reported_crime_peace, served_with_subpoena ]
+          - n: "•"
+            text: [ "Who knows about the existence or nonexistence of facts relating to a crime" ]
+            end: "(;/.)"
+            label: outside
+            if: knows_about_existence
+          - n: "•"
+            text: [ "Whose declaration under oath has been or may be received as evidence" ]
+            end: "(;/.)"
+            label: outside
+            if: declaration_under_oath
+            and: "[OR]"
+          - n: "•"
+            text:
+              - "Who has reported a crime to a "
+              - any: peace_officer
+                options:
+                  - [ "peace officer", { sep: "," } ]
+                  - [ { sep: or }, " prosecutor", { sep: "," } ]
+                  - [ { sep: or }, " probation or parole officer", { sep: "," } ]
+                  - [ { sep: or }, " correctional officer", { sep: "," } ]
+                  - [ { sep: or }, " judicial officer" ]
+            end: "(;/.)"
+            label: outside
+            if: reported_crime_peace
+            and: "[OR]"
+          - n: "•"
+            text:
+              - "Who has been served with a subpoena issued under the authority of any state or federal court"
+            end: "."
+            and: "OR"
+            if: served_with_subpoena
+        style: bullet
+    if: as_used_here_witness
+  - - opt:
+        - "A person is "
+        - { em: "about to be called as a witness" }
+        - " "
+        - any: if_he_she
+          options:
+            - - "if he or she knows or has been told that he or she will be called as a witness"
+              - { sep: "," }
+            - - { sep: or }
+              - " if he or she knows material information relating to the issues in a case that has been or may be filed"
+        - ". "
+        - opt: [ "Information is ", { em: material }, " if it is significant or important." ]
+          if: information_is_material_if
+      if: person_is_about_be
+  - - opt:
+        - { em: "Offering to receive a bribe" }
+        - " does not require specific words or behavior, as long as the language used and the circumstances clearly show that the person is seeking a bribe from someone else. "
+        - opt:
+            - "The People do not need to prove that the other person actually consented to give a bribe."
+          if: people_do_not_need
+      if: offering_receive_bribe_does
+  - - opt:
+        - "The People do not need to prove that the defendant made any effort to follow through on the purpose for which the bribe was sought."
+      if: people_do_not_need_2

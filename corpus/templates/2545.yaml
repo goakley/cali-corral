@@ -1,0 +1,18 @@
+# CALCRIM No. 2545. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2545"
+title: "Carrying Loaded Firearm: Not Registered Owner (Pen. Code, § 25850(c)(6))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "15bd42587f2850faf088f99200a7d72911a57513bc3292225af3fb55c57a7ae5"
+review: "machine-checked"
+questions: [ { id: under_count, type: boolean, prompt: "Include “under Count ___”?" } ]
+body:
+  - - "If you find the defendant guilty of unlawfully carrying a loaded firearm "
+    - { opt: [ "under Count ", { field: count } ], if: under_count }
+    - ", you must then decide whether the People have proved the additional allegation that the defendant was not the registered owner of the firearm."
+  - - "To prove this allegation, the People must prove that the defendant is not listed with the Department of Justice as the registered owner of the firearm."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find this allegation has not been proved."

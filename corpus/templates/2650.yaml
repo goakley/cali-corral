@@ -1,0 +1,206 @@
+# CALCRIM No. 2650. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2650"
+title: "Threatening a Public Official (Pen. Code, § 76)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2025"
+  body_sha256: "247aeee14b517f7c97b0dc85cac809a70ee2f809611d6e2bd857ffa3257272a0"
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 76”?"
+  - id: threatened_kill
+    type: multi
+    options:
+      - { id: o1, label: "threatened to kill" }
+      - { id: o2, label: "threatened to cause serious bodily harm to" }
+    prompt: "Which apply? (one or more)"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_person_specified_in"
+    prompt: "Choose one"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_person_specified_in"
+    prompt: "Choose one"
+  - id: member_immediate_family
+    type: boolean
+    prompt: "Include “or a member of the immediate family of (a/an) ___”?"
+  - id: intended_that_it_be
+    type: boolean
+    prompt: "Include “and intended that it be communicated to ___”?"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_person_specified_in"
+    prompt: "Choose one"
+  - id: a_or_an_4
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.title_person_specified_in"
+    prompt: "Choose one"
+  - id: for_safety_his_her
+    type: boolean
+    prompt: "Include “or for the safety of (his/her) immediate family”?"
+  - id: element_6
+    type: boolean
+    prompt: "Include element 6 (“The threat was directly related to the ___’s perf…”)?"
+  - id: when_person_making_threat
+    type: boolean
+    prompt: "Include “When the person making the threat is an incarcerated prisoner with a…”?"
+  - id: serious_bodily_harm_includes
+    type: boolean
+    prompt: "Include “Serious bodily harm includes serious physical injury or serious traum…”?"
+  - id: anyone_who_has_regularly
+    type: boolean
+    prompt: "Include “, or anyone who has regularly resided in the household for the past s…”?"
+  - id: immediate_family_includes_spouse
+    type: boolean
+    prompt: "Include “Immediate family includes a spouse, parent, or child[, or anyone who…”?"
+  - id: as_well_as_commissioners
+    type: boolean
+    prompt: "Include “, as well as commissioners, referees, and retired judges sitting on a…”?"
+  - id: staff_judge_includes_court
+    type: boolean
+    prompt: "Include “Staff of a judge includes court officers and employees[, as well as c…”?"
+  - id: defendant_does_not_have
+    type: boolean
+    prompt: "Include “The defendant does not have to communicate the threat directly to the…”?"
+  - id: intend_have_someone_else
+    type: boolean
+    prompt: "Include “or intend to have someone else do so”?"
+  - id: someone_who_intends_that
+    type: boolean
+    prompt: "Include “Someone who intends that a statement be understood as a threat does n…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with threatening a public official "
+    - { opt: [ "in violation of Penal Code section 76" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willingly "
+          - any: threatened_kill
+            options: [ [ "threatened to kill" ], [ { sep: or }, " threatened to cause serious bodily harm to" ] ]
+          - " "
+          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - " "
+          - field: "text.title_person_specified_in"
+            hint: "insert title of person specified in Pen. Code, § 76(a)"
+          - " "
+          - opt:
+              - "or a member of the immediate family of "
+              - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+              - " "
+              - field: "text.title_person_specified_in"
+                hint: "insert title of person specified in Pen. Code, § 76(a)"
+            if: member_immediate_family
+        end: ";"
+      - n: "2"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " statement be understood as a threat "
+          - opt:
+              - "and intended that it be communicated to "
+              - { field: "victim.name", hint: "insert name of alleged victim" }
+            if: intended_that_it_be
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew that the person "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " threatened was "
+          - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+          - " "
+          - field: "text.title_person_specified_in"
+            hint: "insert title of person specified in Pen. Code, § 76(a)"
+          - " "
+          - opt:
+              - "or a member of the immediate family of "
+              - { choice: a_or_an_4, options: [ [ a ], [ an ] ] }
+              - " "
+              - field: "text.title_person_specified_in"
+                hint: "insert title of person specified in Pen. Code, § 76(a)"
+            if: member_immediate_family
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had the apparent ability to carry out the threat"
+        end: ";"
+      - n: "5"
+        text:
+          - "The person threatened reasonably feared for "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " safety "
+          - opt:
+              - "or for the safety of "
+              - { pronoun: defendant, forms: [ his, her ] }
+              - " immediate family"
+            if: for_safety_his_her
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 6 if directed at a person specified in Pen. Code, § 76(d) or (e)."
+        governs: [ element_6 ]
+      - n: "6"
+        text:
+          - "The threat was directly related to the "
+          - field: "text.title_person_specified_in_2"
+            hint: "insert title of person specified in Pen. Code, § 76(d) or (e)"
+            possessive: "’s"
+          - " performance of "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " "
+          - { em: "job duties" }
+        end: "."
+        and: "AND"
+        if: element_6
+  - - "A threat may be oral or written and may be implied by a pattern of conduct or a combination of statements and conduct."
+  - - opt:
+        - "When the person making the threat is an incarcerated prisoner with a stated release date, the "
+        - { em: "ability to carry out the threat" }
+        - " includes the ability to do so in the future."
+      if: when_person_making_threat
+  - - opt:
+        - { em: "Serious bodily harm" }
+        - " includes serious physical injury or serious traumatic condition."
+      if: serious_bodily_harm_includes
+  - - opt:
+        - { em: "Immediate family" }
+        - " includes a spouse, parent, or child"
+        - opt: [ ", or anyone who has regularly resided in the household for the past six months" ]
+          if: anyone_who_has_regularly
+        - "."
+      if: immediate_family_includes_spouse
+  - - opt:
+        - { em: "Staff of a judge" }
+        - " includes court officers and employees"
+        - opt: [ ", as well as commissioners, referees, and retired judges sitting on assignment" ]
+          if: as_well_as_commissioners
+        - "."
+      if: staff_judge_includes_court
+  - - opt:
+        - "The defendant does not have to communicate the threat directly to the intended victim, but may do so through someone else."
+      if: defendant_does_not_have
+  - - opt:
+        - "Someone who intends that a statement be understood as a threat does not have to actually intend to carry out the threatened act "
+        - { opt: [ "or intend to have someone else do so" ], if: intend_have_someone_else }
+        - "."
+      if: someone_who_intends_that
+people: { victim: { label: "Victim", uses: [ name ] } }

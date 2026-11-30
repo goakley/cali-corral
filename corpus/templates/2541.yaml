@@ -1,0 +1,59 @@
+# CALCRIM No. 2541. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2541"
+title: "Carrying Firearm: Stolen Firearm (Pen. Code, §§ 25400(c)(2), 25850(c)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: "2d3385cd11f3aa3b3f9290561e607280907c46f8f8e73ec67fc2ded5053d5175"
+review: "machine-checked"
+questions:
+  - id: on_his_her_person
+    type: choice
+    options: [ { id: o1, label: "on (his/her) person" }, { id: o2, label: "within a vehicle" } ]
+    prompt: "Choose one"
+  - id: carrying_concealed_firearm
+    type: multi
+    options:
+      - { id: o1, label: "carrying a concealed firearm (on (his/her) person/within a vehicle)" }
+      - { id: o2, label: "causing a firearm to be carried concealed within a vehicle" }
+      - { id: o3, label: "carrying a loaded firearm" }
+    prompt: "Which apply? (one or more)"
+  - { id: under_count_s, type: boolean, prompt: "Include “under Count[s] ___”?" }
+  - id: carried
+    type: multi
+    options:
+      - { id: o1, label: carried }
+      - { id: o2, label: "caused to be carried concealed in a vehicle" }
+    prompt: "Which apply? (one or more)"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+body:
+  - - "If you find the defendant guilty of unlawfully "
+    - any: carrying_concealed_firearm
+      options:
+        - - "carrying a concealed firearm "
+          - choice: on_his_her_person
+            options: [ [ "on ", { pronoun: defendant, forms: [ his, her ] }, " person" ], [ "within a vehicle" ] ]
+          - { sep: "," }
+        - [ "causing a firearm to be carried concealed within a vehicle", { sep: "," } ]
+        - [ { sep: or }, " carrying a loaded firearm" ]
+    - " "
+    - opt: [ "under Count", { opt: [ s ], if: count_plural }, " ", { field: "text.f1" } ]
+      if: under_count_s
+    - ", you must then decide whether the People have proved the additional allegation that the firearm was stolen."
+  - [ "To prove this allegation, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The firearm the defendant "
+          - any: carried
+            options: [ [ carried ], [ { sep: or }, " caused to be carried concealed in a vehicle" ] ]
+          - " was stolen"
+        end: ";"
+      - n: "2"
+        text: [ "The defendant knew or had reasonable cause to believe the firearm was stolen" ]
+        end: "."
+        and: "AND"
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find this allegation has not been proved."

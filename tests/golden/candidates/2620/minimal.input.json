@@ -1,0 +1,56 @@
+{
+  "answers": {
+    "in_count": false,
+    "using_force": [
+      "o1"
+    ],
+    "someone_else": false,
+    "testimony": [
+      "o1"
+    ],
+    "give_false_testimony": [
+      "o1"
+    ],
+    "in_violation_penal_code": false,
+    "unlawfully": false,
+    "used_force": [
+      "o1"
+    ],
+    "used_force_2": [
+      "o1"
+    ],
+    "give_false_testimony_2": [
+      "o1"
+    ],
+    "give_false_material": [
+      "o1"
+    ],
+    "element_2_alternative": "o1",
+    "person_makes_threat_force": false,
+    "information_is_material_if": false,
+    "a_or_the": "o1",
+    "district_attorney": [
+      "o1"
+    ],
+    "district_attorney_deputy_district": false,
+    "testimony_information": "o1",
+    "gave_false_testimony": [
+      "o1"
+    ],
+    "people_do_not_need": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_description_person_allegedly": "example name description person allegedly",
+    "name_description_person_defendant": "example name description person defendant",
+    "title_peace_officer_included": "example title peace officer included"
+  }
+}

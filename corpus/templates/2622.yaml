@@ -1,0 +1,325 @@
+# CALCRIM No. 2622. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2622"
+title: "Intimidating a Witness (Pen. Code, § 136.1(a) & (b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised September 2020, March 2023, February 2025, February 2026"
+  body_sha256: "0703b9ff60d03b1b97b95651834cf436ee1bfdc9823c53f8526f223d8eadf241"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The last bullet of the witness definition prints an extra “[” before “Who has been served…” (“[OR / • [Who … court.]]”), leaving the definition's opening bracket unclosed. 2610–2612 print “• Who has been served…]]”; read the same way, with the extra bracket not shown."
+    evidence: "calcrim-2026, PDF p. 1877, line 21 (“• [Who has been served with a subpoena issued under the authority”)"
+    status: confirmed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 136.1”?"
+  - id: prevent
+    type: multi
+    options: [ { id: o1, label: prevent }, { id: o2, label: discourage } ]
+    prompt: "Which apply? (one or more)"
+  - id: prevented
+    type: multi
+    options: [ { id: o1, label: prevented }, { id: o2, label: discouraged } ]
+    prompt: "Which apply? (one or more)"
+  - id: tried_prevent_discourage_prevented
+    type: choice
+    options:
+      - { id: o1, label: "tried to (prevent/[or] discourage)" }
+      - { id: o2, label: "(prevented/[or] discouraged)" }
+    prompt: "Choose one"
+  - id: attending
+    type: multi
+    options: [ { id: o1, label: attending }, { id: o2, label: "giving testimony at" } ]
+    prompt: "Which apply? (one or more)"
+  - id: he_she_someone_else
+    type: choice
+    options: [ { id: o1, label: "he/she" }, { id: o2, label: "someone else" } ]
+    prompt: "Choose one"
+  - id: before_charge_s_was
+    type: boolean
+    prompt: "Include “Before the charge[s] (was/were) filed,”?"
+  - id: complaint_indictment_information_probation
+    type: choice
+    options:
+      - { id: o1, label: complaint }
+      - { id: o2, label: indictment }
+      - { id: o3, label: information }
+      - { id: o4, label: "probation violation" }
+      - { id: o5, label: "parole violation" }
+    prompt: "Choose one"
+  - id: causing
+    type: multi
+    options: [ { id: o1, label: causing }, { id: o2, label: seeking } ]
+    prompt: "Which apply? (one or more)"
+  - id: arresting
+    type: multi
+    options:
+      - { id: o1, label: arresting }
+      - { id: o2, label: "(causing/[or] seeking) the arrest of" }
+    prompt: "Which apply? (one or more)"
+  - id: element_1_alternative
+    type: choice
+    options:
+      - { id: o1, label: "1A—attending or giving testimony" }
+      - { id: o2, label: "1B—report of victimization" }
+      - { id: o3, label: "1C—causing prosecution" }
+      - { id: o4, label: "1D—causing arrest" }
+    prompt: "Which alternative for element 1?"
+  - id: witness
+    type: multi
+    options: [ { id: o1, label: witness }, { id: o2, label: "crime victim" } ]
+    prompt: "Which apply? (one or more)"
+  - id: preventing
+    type: multi
+    options: [ { id: o1, label: preventing }, { id: o2, label: discouraging } ]
+    prompt: "Which apply? (one or more)"
+  - id: trying_prevent_discourage_preventing
+    type: choice
+    options:
+      - { id: o1, label: "trying to (prevent/[or] discourage)" }
+      - { id: o2, label: "(preventing/[or] discouraging)" }
+    prompt: "Choose one"
+  - id: person_acts_maliciously_when
+    type: boolean
+    prompt: "Include “A person acts maliciously when he or she unlawfully intends to annoy,…”?"
+  - id: person_defendant_reasonably_believed
+    type: boolean
+    prompt: "Include “or a person the defendant reasonably believed to be someone”?"
+  - id: peace_officer
+    type: multi
+    options:
+      - { id: o1, label: "peace officer" }
+      - { id: o2, label: prosecutor }
+      - { id: o3, label: "probation or parole officer" }
+      - { id: o4, label: "correctional officer" }
+      - { id: o5, label: "judicial officer" }
+    prompt: "Which apply? (one or more)"
+  - id: knows_about_existence
+    type: boolean
+    prompt: "Include the bullet “Who knows about the existence or nonexistence of facts relat…”?"
+  - id: declaration_under_oath
+    type: boolean
+    prompt: "Include the bullet “Whose declaration under oath has been received as evidence o…”?"
+  - id: reported_crime_peace
+    type: boolean
+    prompt: "Include the bullet “Who has reported a crime to a (peace officer/ prosecutor/ pr…”?"
+  - id: served_with_subpoena
+    type: boolean
+    prompt: "Include the bullet “Who has been served with a subpoena issued under the authori…”?"
+  - id: as_used_here_witness
+    type: boolean
+    prompt: "Give the paragraph beginning “As used here, witness means someone [or a person the defend…”?"
+  - id: person_is_victim_if
+    type: boolean
+    prompt: "Include “A person is a victim if there is reason to believe that a federal or…”?"
+  - id: victim
+    type: multi
+    options: [ { id: o1, label: victim }, { id: o2, label: witness } ]
+    prompt: "Which apply? (one or more)"
+  - id: it_is_not_defense
+    type: boolean
+    prompt: "Include “It is not a defense that the defendant was not successful in preventi…”?"
+  - id: it_is_not_defense_2
+    type: boolean
+    prompt: "Include “It is not a defense that no one was actually physically injured or ot…”?"
+  - { id: charge_plural, type: boolean, prompt: "Include the “s” in “charge[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with intimidating a witness "
+    - { opt: [ "in violation of Penal Code section 136.1" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - alt: element_1_alternative
+        options:
+          - note: "Alternative 1A—attending or giving testimony"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant maliciously "
+                  - choice: tried_prevent_discourage_prevented
+                    options:
+                      - [ "tried to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
+                      - [ { any: prevented, options: [ [ prevented ], [ { sep: or }, " discouraged" ] ] } ]
+                  - " "
+                  - field: "text.name_description_person_defendant"
+                    hint: "insert name/description of person defendant allegedly sought to influence"
+                  - " from "
+                  - { any: attending, options: [ [ attending ], [ { sep: or }, " giving testimony at" ] ] }
+                  - " "
+                  - field: "text.type_judicial_proceeding_inquiry"
+                    hint: "insert type of judicial proceeding or inquiry authorized by law"
+                end: ";"
+          - note: "Alternative 1B—report of victimization"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - choice: tried_prevent_discourage_prevented
+                    options:
+                      - [ "tried to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
+                      - [ { any: prevented, options: [ [ prevented ], [ { sep: or }, " discouraged" ] ] } ]
+                  - " "
+                  - field: "text.name_description_person_defendant"
+                    hint: "insert name/description of person defendant allegedly sought to influence"
+                  - " from making a report that "
+                  - choice: he_she_someone_else
+                    options: [ [ { pronoun: defendant, forms: [ he, she ], bare: true } ], [ "someone else" ] ]
+                  - " "
+                  - { agree: defendant, sg: was, pl: were, onlyIf: "he_she_someone_else=o1" }
+                  - " a victim of a crime to "
+                  - field: "text.type_official_specified_in"
+                    hint: "insert type of official specified in Pen. Code, § 136.1(b)(1)"
+                end: ";"
+          - note: "Alternative 1C—causing prosecution"
+            elements:
+              - n: "1"
+                text:
+                  - opt:
+                      - "Before the charge"
+                      - { opt: [ s ], if: charge_plural }
+                      - " "
+                      - { when: [ "!charge_plural", charge_plural ], options: [ was, were ] }
+                      - " filed,"
+                    if: before_charge_s_was
+                  - " "
+                  - { when: [ "!before_charge_s_was", before_charge_s_was ], options: [ [ "T" ], [ t ] ] }
+                  - "he defendant "
+                  - choice: tried_prevent_discourage_prevented
+                    options:
+                      - [ "tried to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
+                      - [ { any: prevented, options: [ [ prevented ], [ { sep: or }, " discouraged" ] ] } ]
+                  - " "
+                  - field: "text.name_description_person_defendant"
+                    hint: "insert name/description of person defendant allegedly sought to influence"
+                  - " from cooperating or providing information so that a "
+                  - choice: complaint_indictment_information_probation
+                    options:
+                      - [ complaint ]
+                      - [ indictment ]
+                      - [ information ]
+                      - [ "probation violation" ]
+                      - [ "parole violation" ]
+                  - " could be sought and prosecuted, and from helping to prosecute that action"
+                end: ";"
+          - note: "Alternative 1D—causing arrest"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - choice: tried_prevent_discourage_prevented
+                    options:
+                      - [ "tried to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
+                      - [ { any: prevented, options: [ [ prevented ], [ { sep: or }, " discouraged" ] ] } ]
+                  - " "
+                  - field: "text.name_description_person_defendant"
+                    hint: "insert name/description of person defendant allegedly sought to influence"
+                  - " from "
+                  - any: arresting
+                    options:
+                      - [ arresting, { sep: "," } ]
+                      - - { sep: or }
+                        - " "
+                        - { any: causing, options: [ [ causing ], [ { sep: or }, " seeking" ] ] }
+                        - " the arrest of "
+                        - { sep: "," }
+                  - " someone in connection with a crime"
+                end: ";"
+      - n: "2"
+        text:
+          - field: "text.name_description_person_defendant"
+            hint: "insert name/description of person defendant allegedly sought to influence"
+          - " was a "
+          - { any: witness, options: [ [ witness ], [ { sep: or }, " crime victim" ] ] }
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " "
+          - choice: trying_prevent_discourage_preventing
+            options:
+              - [ "trying to ", { any: prevent, options: [ [ prevent ], [ { sep: or }, " discourage" ] ] } ]
+              - [ { any: preventing, options: [ [ preventing ], [ { sep: or }, " discouraging" ] ] } ]
+          - " "
+          - field: "text.name_description_person_defendant"
+            hint: "insert name/description of person defendant allegedly sought to influence"
+          - " from "
+          - field: "text.appropriate_description_from_element"
+            hint: "insert appropriate description from element 1"
+          - " and intended to do so"
+        end: "."
+        and: "AND"
+  - - opt:
+        - "A person acts "
+        - { em: maliciously }
+        - " when he or she unlawfully intends to annoy, harm, or injure someone else in any way, or intends to interfere in any way with the orderly administration of justice."
+      if: person_acts_maliciously_when
+  - opt:
+      - - "As used here, "
+        - { em: witness }
+        - " means someone "
+        - opt: [ "or a person the defendant reasonably believed to be someone" ]
+          if: person_defendant_reasonably_believed
+        - ":"
+      - elements:
+          - note: "Give the appropriate bracketed paragraph[s]."
+            governs: [ knows_about_existence, declaration_under_oath, reported_crime_peace, served_with_subpoena ]
+          - n: "•"
+            text: [ "Who knows about the existence or nonexistence of facts relating to a crime" ]
+            end: "(;/.)"
+            label: outside
+            if: knows_about_existence
+          - n: "•"
+            text:
+              - "Whose declaration under oath has been received as evidence or, but for the defendant’s conduct, would have been received as evidence"
+            end: "(;/.)"
+            label: outside
+            if: declaration_under_oath
+            and: "[OR]"
+          - n: "•"
+            text:
+              - "Who has reported a crime to a "
+              - any: peace_officer
+                options:
+                  - [ "peace officer", { sep: "," } ]
+                  - [ { sep: or }, " prosecutor", { sep: "," } ]
+                  - [ { sep: or }, " probation or parole officer", { sep: "," } ]
+                  - [ { sep: or }, " correctional officer", { sep: "," } ]
+                  - [ { sep: or }, " judicial officer" ]
+            end: "(;/.)"
+            label: outside
+            if: reported_crime_peace
+            and: "[OR]"
+          - n: "•"
+            text:
+              - { erratum: e1, printed: "[" }
+              - "Who has been served with a subpoena issued under the authority of any state or federal court"
+            end: "."
+            and: "OR"
+            if: served_with_subpoena
+        style: bullet
+    if: as_used_here_witness
+  - - opt:
+        - "A person is a "
+        - { em: victim }
+        - " if there is reason to believe that a federal or state crime is being or has been committed or attempted against him or her."
+      if: person_is_victim_if
+  - - opt:
+        - "It is not a defense that the defendant was not successful in preventing or discouraging the "
+        - { any: victim, options: [ [ victim ], [ { sep: or }, " witness" ] ] }
+        - "."
+      if: it_is_not_defense
+  - - opt:
+        - "It is not a defense that no one was actually physically injured or otherwise intimidated."
+      if: it_is_not_defense_2

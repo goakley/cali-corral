@@ -1,0 +1,37 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation_penal_code": false,
+    "owned_purchased_received_possessed": "o3",
+    "firearm_is_any_device": false,
+    "term_firearm_is_defined": true,
+    "firearm_does_not_need": false,
+    "two_more_people_may": true,
+    "control_over_it": [
+      "o2"
+    ],
+    "person_does_not_have": true,
+    "people_allege_that_defendant": false,
+    "abandon": [
+      "o1",
+      "o3"
+    ],
+    "if_you_conclude_that": false,
+    "found_firearm_took_firearm": "o1",
+    "element_3": false,
+    "if_you_conclude_that_2": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_each_firearm_when": "example description each firearm when",
+    "narcotic_drug_alleged": "example narcotic drug alleged"
+  }
+}

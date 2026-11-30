@@ -1,0 +1,103 @@
+# CALCRIM No. 2688. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2688"
+title: "Disturbing the Peace: Fighting or Challenging Someone to Fight (Pen. Code, §§ 415(1), 415.5(a)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: bb9461a3efe2b08b2bbc5ea8f4a0e36a2e008b1a4e8305bfd7514cb0fbcd24bd
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
+  - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
+  - id: fought
+    type: multi
+    options: [ { id: o1, label: fought }, { id: o2, label: "challenged someone else to fight" } ]
+    prompt: "Which apply? (one or more)"
+  - id: in_public_place_in
+    type: choice
+    options:
+      - { id: o1, label: "in a public place" }
+      - { id: o2, label: "in a building or on the grounds of ___" }
+    prompt: "Choose one"
+  - id: fight_occurred
+    type: multi
+    options: [ { id: o1, label: "the fight occurred" }, { id: o2, label: "the challenge was made" } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“The defendant did not act (in self-defense/[or] i…”)?"
+  - id: in_self_defense
+    type: multi
+    options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: element_3_2
+    type: boolean
+    prompt: "Include element (3/4) (“The defendant was not (a registered student at th…”)?"
+  - id: registered_student_at
+    type: multi
+    options:
+      - { id: o1, label: "a registered student at the school" }
+      - { id: o2, label: "a person engaged in lawful employee-related activity" }
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with disturbing the peace "
+    - opt:
+        - "in violation of "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant willfully "
+          - { opt: [ "and unlawfully" ], if: unlawfully }
+          - " "
+          - { any: fought, options: [ [ fought ], [ { sep: or }, " challenged someone else to fight" ] ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant and the other person were "
+          - choice: in_public_place_in
+            options:
+              - [ "in a public place" ]
+              - - "in a building or on the grounds of "
+                - field: "text.description_school_from_pen"
+                  hint: "insert description of school from Pen. Code, § 415.5"
+          - " when "
+          - any: fight_occurred
+            options: [ [ "the fight occurred" ], [ { sep: or }, " the challenge was made" ] ]
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when instructing on self-defense or defense of another."
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "The defendant did not act "
+          - any: in_self_defense
+            options: [ [ "in self-defense" ], [ { sep: or }, " in defense of someone else" ] ]
+        end: "(;/.)"
+        and: "[AND]"
+        if: element_3
+        andOutside: true
+      - note: "Give element 4 when instructing on Pen. Code, § 415.5(f)."
+        governs: [ element_3_2 ]
+      - n: "(3/4)"
+        text:
+          - "The defendant was not "
+          - any: registered_student_at
+            options:
+              - [ "a registered student at the school" ]
+              - [ { sep: or }, " a person engaged in lawful employee-related activity" ]
+        end: "."
+        and: "AND"
+        if: element_3_2
+  - - "Someone commits an act "
+    - { em: willfully }
+    - " when he or she does it willingly or on purpose."

@@ -1,0 +1,49 @@
+# CALCRIM No. 2602. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2602"
+title: "Giving or Offering a Bribe to a Ministerial Officer: Value of Thing Offered (Pen. Code, § 67.5(b))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012"
+  body_sha256: d6472c57003af0a6131efb64055475a16dc0f6a9cc0e20fb5ea3a830846e73dd
+review: "machine-checked"
+questions:
+  - id: giving
+    type: multi
+    options: [ { id: o1, label: giving }, { id: o2, label: offering } ]
+    prompt: "Which apply? (one or more)"
+  - id: ministerial_officer_government_employee
+    type: choice
+    options:
+      - { id: o1, label: "ministerial officer" }
+      - { id: o2, label: "government employee" }
+      - { id: o3, label: "government appointee" }
+    prompt: "Choose one"
+  - id: gave
+    type: multi
+    options: [ { id: o1, label: gave }, { id: o2, label: offered } ]
+    prompt: "Which apply? (one or more)"
+  - id: something_worth_more_than
+    type: choice
+    options: [ { id: o1, label: "something worth more than $950" }, { id: o2, label: "___" } ]
+    prompt: "Choose one"
+body:
+  - - "If you find the defendant guilty of "
+    - { any: giving, options: [ [ giving ], [ { sep: or }, " offering" ] ] }
+    - " a bribe to a "
+    - choice: ministerial_officer_government_employee
+      options: [ [ "ministerial officer" ], [ "government employee" ], [ "government appointee" ] ]
+    - ", you must then decide whether the People have proved the additional allegation that the defendant "
+    - { any: gave, options: [ [ gave ], [ { sep: or }, " offered" ] ] }
+    - " the "
+    - choice: ministerial_officer_government_employee
+      options: [ [ officer ], [ employee ], [ appointee ] ]
+    - " "
+    - choice: something_worth_more_than
+      options:
+        - [ "something worth more than $950" ]
+        - [ { field: "text.other_item_from_pen", hint: "insert other item from Pen. Code, § 487" } ]
+    - "."
+  - - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that this allegation has not been proved."

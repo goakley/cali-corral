@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "on_his_her_person": "o2",
+    "carrying_concealed_firearm": [
+      "o1",
+      "o2",
+      "o3"
+    ],
+    "under_count_s": true,
+    "lawful_owner": [
+      "o1",
+      "o2"
+    ],
+    "count_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "f1": "example f1"
+  }
+}

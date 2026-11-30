@@ -1,0 +1,147 @@
+# CALCRIM No. 2503. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2503"
+title: "Possession of Deadly Weapon With Intent to Assault (Pen. Code, § 17500)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised February 2012, February 2013, September 2019, September 2020, March 2022, February 2025, October 2025"
+  body_sha256: d74fde129c608df7738d154275731b14979af5d35bc20e40418ae3db2c253bd8
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 17500”?"
+  - id: that_is_inherently_deadly
+    type: boolean
+    prompt: "Include “that is inherently deadly or one”?"
+  - id: deadly_weapon_is_any
+    type: boolean
+    prompt: "Include “A deadly weapon is any object, instrument, or weapon [that is inheren…”?"
+  - id: object_is_inherently_deadly
+    type: boolean
+    prompt: "Include “An object is inherently deadly if it is deadly or dangerous in the or…”?"
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: term_deadly_weapon_is
+    type: boolean
+    prompt: "Include “The term deadly weapon is defined in another instruction to which you…”?"
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: where_person_who_possessed
+    type: boolean
+    prompt: "Include “where the person who possessed the object was going”?"
+  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: whether_object_was_changed
+    type: boolean
+    prompt: "Include “whether the object was changed from its standard form”?"
+  - id: in_deciding_whether_object
+    type: boolean
+    prompt: "Include “In deciding whether an object is a deadly weapon, consider all the su…”?"
+  - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
+  - id: by_causing_object
+    type: multi
+    options:
+      - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
+      - { id: o2, label: "by touching something held by or attached to the other person" }
+    prompt: "Which apply? (one or more)"
+  - id: touching_can_be_done
+    type: boolean
+    prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
+  - id: people_are_not_required
+    type: boolean
+    prompt: "Include “The People are not required to prove that the defendant actually touc…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant possessed the following weapons:…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with possessing a deadly weapon with intent to assault "
+    - { opt: [ "in violation of Penal Code section 17500" ], if: in_violation_penal_code }
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant possessed a deadly weapon on "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " person"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " possessed the weapon"
+        end: ";"
+      - n: "3"
+        text:
+          - "At the time the defendant possessed the weapon, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to assault someone"
+        end: "."
+        and: "AND"
+  - - "A person intends to assault someone else if he or she intends to do an act that by its nature would directly and probably result in the application of force to a person."
+  - - opt:
+        - "A "
+        - { em: "deadly weapon" }
+        - " is any object, instrument, or weapon "
+        - { opt: [ "that is inherently deadly or one" ], if: that_is_inherently_deadly }
+        - " that is used in such a way that it is capable of causing and likely to cause death or great bodily injury."
+      if: deadly_weapon_is_any
+  - - opt:
+        - "An object is "
+        - { em: "inherently deadly" }
+        - " if it is deadly or dangerous in the ordinary use for which it was designed."
+      if: object_is_inherently_deadly
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - opt:
+        - "The term "
+        - { em: "deadly weapon" }
+        - " is defined in another instruction to which you should refer."
+      if: term_deadly_weapon_is
+  - - opt:
+        - "In deciding whether an object is a deadly weapon, consider all the surrounding circumstances, including when and where the object was possessed"
+        - { opt: [ "," ], if: choice }
+        - " "
+        - { opt: [ and ], if: and }
+        - " "
+        - opt: [ "where the person who possessed the object was going" ]
+          if: where_person_who_possessed
+        - { opt: [ "," ], if: choice_2 }
+        - " "
+        - { opt: [ and ], if: and }
+        - " "
+        - opt: [ "whether the object was changed from its standard form" ]
+          if: whether_object_was_changed
+        - " and any other evidence that indicates that the object would be used for a dangerous, rather than a harmless, purpose."
+      if: in_deciding_whether_object
+  - - "The term "
+    - { em: "application of force" }
+    - " means to touch in a harmful or offensive manner. The slightest touching can be enough if it is done in a rude or angry way. Making contact with another person, including through his or her clothing, is enough. The touching does not have to cause pain or injury of any kind."
+  - - opt:
+        - "The touching can be done indirectly "
+        - any: by_causing_object
+          options:
+            - - "by causing an object "
+              - { opt: [ "or someone else" ], if: someone_else }
+              - " to touch the other person"
+            - [ { sep: or }, " by touching something held by or attached to the other person" ]
+        - "."
+      if: touching_can_be_done
+  - - opt: [ "The People are not required to prove that the defendant actually touched someone." ]
+      if: people_are_not_required
+  - - opt:
+        - "The People allege that the defendant possessed the following weapons: "
+        - field: "text.description_each_weapon_when"
+          hint: "insert description of each weapon when multiple items alleged"
+        - ". You may not find the defendant guilty unless you all agree that the People have proved that the defendant possessed at least one of these weapons and you all agree on which weapon "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " possessed."
+      if: people_allege_that_defendant

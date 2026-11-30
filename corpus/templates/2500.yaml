@@ -1,0 +1,454 @@
+# CALCRIM No. 2500. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2500"
+title: "Illegal Possession, Etc. of Weapon"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, April 2008, February 2012, February 2015, March 2017, March 2019, September 2022"
+  body_sha256: a2ae3d7af9bd02d5d85f61068d0da8fac7eba6214bc1c79ca802fad24b6332b4
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: possessing_manufacturing_causing_be
+    type: choice
+    options:
+      - { id: o1, label: possessing }
+      - { id: o2, label: manufacturing }
+      - { id: o3, label: "causing to be manufactured" }
+      - { id: o4, label: importing }
+      - { id: o5, label: "keeping for sale" }
+      - { id: o6, label: "offering or exposing for sale" }
+      - { id: o7, label: giving }
+      - { id: o8, label: lending }
+      - { id: o9, label: buying }
+      - { id: o10, label: receiving }
+    prompt: "Choose one"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.type_weapon"
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section[s] ___”?"
+  - id: possessed_manufactured_caused_be
+    type: choice
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: manufactured }
+      - { id: o3, label: "caused to be manufactured" }
+      - { id: o4, label: "imported into California" }
+      - { id: o5, label: "kept for sale" }
+      - { id: o6, label: "offered or exposed for sale" }
+      - { id: o7, label: gave }
+      - { id: o8, label: lent }
+      - { id: o9, label: bought }
+      - { id: o10, label: received }
+    prompt: "Choose one"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.type_weapon"
+    prompt: "Choose one"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.characteristics_weapon_e_g"
+    prompt: "Choose one"
+  - id: was_could_be_used
+    type: choice
+    options: [ { id: o1, label: "was (a/an) ___" }, { id: o2, label: "could be used ___" } ]
+    prompt: "Choose one"
+  - id: element_3_alternative
+    type: choice
+    options:
+      - { id: o1, label: "3A—object capable of innocent uses" }
+      - { id: o2, label: "3B—object designed solely for use as weapon" }
+    prompt: "Which alternative for element 3?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“The defendant intended to sell it”)?"
+  - id: people_do_not_have
+    type: boolean
+    prompt: "Include “The People do not have to prove that the defendant intended to use th…”?"
+  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: where_defendant_was_going
+    type: boolean
+    prompt: "Include “where the defendant was going”?"
+  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: whether_object_was_changed
+    type: boolean
+    prompt: "Include “whether the object was changed from its standard form”?"
+  - { id: choice_3, type: boolean, prompt: "Include “,”?" }
+  - id: when_deciding_whether_defendant
+    type: boolean
+    prompt: "Include “When deciding whether the defendant (possessed/manufactured/caused to…”?"
+  - id: a_or_an_4
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.type_weapon"
+    prompt: "Choose one"
+  - { id: means, type: boolean, prompt: "Include “(A/An) ___ means ___.”?" }
+  - id: displayed_visible
+    type: choice
+    options: [ { id: o1, label: displayed }, { id: o2, label: visible } ]
+    prompt: "Choose one"
+  - id: concealable
+    type: multi
+    options:
+      - { id: o1, label: concealable }
+      - { id: o2, label: "carried by the defendant on (his/her) person" }
+      - { id: o3, label: "(displayed/visible)" }
+    prompt: "Which apply? (one or more)"
+  - id: people_do_not_have_2
+    type: boolean
+    prompt: "Include “The People do not have to prove that the object was (concealable[,]/[…”?"
+  - { id: is, type: boolean, prompt: "Give the paragraph beginning “A ___ is ___.”?" }
+  - id: a_or_an_5
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.prohibited_firearm"
+    prompt: "Choose one"
+  - id: does_not_need_be
+    type: boolean
+    prompt: "Include “(A/An) ___ does not need to be in working order if it was designed to…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (possessed/manufactured/caused t…”?"
+  - id: possess_manufacture_cause_be
+    type: choice
+    options:
+      - { id: o1, label: possess }
+      - { id: o2, label: manufacture }
+      - { id: o3, label: "cause to be manufactured" }
+      - { id: o4, label: import }
+      - { id: o5, label: "keep for sale" }
+      - { id: o6, label: "offer or expose for sale" }
+      - { id: o7, label: give }
+      - { id: o8, label: lend }
+      - { id: o9, label: buy }
+      - { id: o10, label: receive }
+    prompt: "Choose one"
+  - id: a_or_an_6
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.type_weapon"
+    prompt: "Choose one"
+  - id: a_or_an_7
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    articleFor: "text.type_weapon"
+    prompt: "Choose one"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Include “The defendant did not unlawfully (possess/manufacture/cause to be man…”?"
+  - { id: section_plural, type: boolean, prompt: "Include the “s” in “section[s]”?" }
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully "
+    - choice: possessing_manufacturing_causing_be
+      options:
+        - [ possessing ]
+        - [ manufacturing ]
+        - [ "causing to be manufactured" ]
+        - [ importing ]
+        - [ "keeping for sale" ]
+        - [ "offering or exposing for sale" ]
+        - [ giving ]
+        - [ lending ]
+        - [ buying ]
+        - [ receiving ]
+    - " a weapon, specifically "
+    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - " "
+    - { field: "text.type_weapon", hint: "insert type of weapon" }
+    - " "
+    - opt:
+        - "in violation of Penal Code section"
+        - { opt: [ s ], if: section_plural }
+        - " "
+        - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: possessed_manufactured_caused_be
+            options:
+              - [ possessed ]
+              - [ manufactured ]
+              - [ "caused to be manufactured" ]
+              - [ "imported into California" ]
+              - [ "kept for sale" ]
+              - [ "offered or exposed for sale" ]
+              - [ gave ]
+              - [ lent ]
+              - [ bought ]
+              - [ received ]
+          - " "
+          - { choice: a_or_an_2, options: [ [ a ], [ an ] ] }
+          - " "
+          - { field: "text.type_weapon", hint: "insert type of weapon" }
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - choice: possessed_manufactured_caused_be
+            options:
+              - [ possessed ]
+              - [ manufactured ]
+              - [ "caused to be manufactured" ]
+              - [ imported ]
+              - [ "kept for sale" ]
+              - [ "offered or exposed for sale" ]
+              - [ gave ]
+              - [ lent ]
+              - [ bought ]
+              - [ received ]
+          - " the "
+          - { field: "text.type_weapon", hint: "insert type of weapon" }
+        end: ";"
+      - alt: element_3_alternative
+        options:
+          - note: "Alternative 3A—object capable of innocent uses"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant "
+                  - choice: possessed_manufactured_caused_be
+                    options:
+                      - [ possessed ]
+                      - [ manufactured ]
+                      - [ "caused to be manufactured" ]
+                      - [ imported ]
+                      - [ "kept for sale" ]
+                      - [ "offered or exposed for sale" ]
+                      - [ gave ]
+                      - [ lent ]
+                      - [ bought ]
+                      - [ received ]
+                  - " the object as a weapon "
+                end: "(;/.)"
+          - note: "Alternative 3B—object designed solely for use as weapon"
+            elements:
+              - n: "3"
+                text:
+                  - "The defendant knew that the object "
+                  - choice: was_could_be_used
+                    options:
+                      - - "was "
+                        - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
+                        - " "
+                        - field: "text.characteristics_weapon_e_g"
+                          hint: "insert characteristics of weapon, e.g., “unusually short shotgun, penknife containing stabbing instrument”"
+                      - - "could be used "
+                        - field: "text.description_weapon_e_g"
+                          hint: "insert description of weapon, e.g., “as a stabbing weapon,” or “for purposes of offense or defense”"
+                end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 4 only if defendant is charged with offering or exposing for sale."
+        governs: [ element_4 ]
+      - n: "4"
+        text: [ "The defendant intended to sell it" ]
+        end: "."
+        and: "AND"
+        if: element_4
+  - - opt:
+        - "The People do not have to prove that the defendant intended to use the object as a weapon."
+      if: people_do_not_have
+  - { note: "Give only if alternative 3A is given." }
+  - - opt:
+        - "When deciding whether the defendant "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ bought ]
+            - [ received ]
+        - " the object "
+        - { em: "as a weapon" }
+        - ", consider all the surrounding circumstances relating to that question, including when and where the object was "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ bought ]
+            - [ received ]
+        - { opt: [ "," ], if: choice }
+        - " "
+        - { opt: [ and ], if: and }
+        - " "
+        - { opt: [ "where the defendant was going" ], if: where_defendant_was_going }
+        - { opt: [ "," ], if: choice_2 }
+        - " "
+        - { opt: [ and ], if: and }
+        - " "
+        - opt: [ "whether the object was changed from its standard form" ]
+          if: whether_object_was_changed
+        - { opt: [ "," ], if: choice_3 }
+        - " and any other evidence that indicates whether the object would be used for a dangerous, rather than a harmless, purpose."
+      if: when_deciding_whether_defendant
+  - { note: "Give only if alternative 3B is given." }
+  - - opt:
+        - { choice: a_or_an_4, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - { field: "text.type_weapon", hint: "insert type of weapon" }
+        - " means "
+        - { field: "text.appropriate_definition", hint: "insert appropriate definition" }
+        - "."
+      if: means
+  - note: "Give only if the weapon used has specific characteristics of which the defendant must have been aware."
+    governs: [ is ]
+  - opt:
+      - - "A "
+        - field: "text.type_weapon_specified_in"
+          hint: "insert type of weapon specified in element 3B"
+        - " is "
+        - field: "text.defining_characteristics_weapon"
+          hint: "insert defining characteristics of weapon"
+        - "."
+      - - opt:
+            - "The People do not have to prove that the object was "
+            - any: concealable
+              options:
+                - [ concealable, { sep: "," } ]
+                - - { sep: or }
+                  - " carried by the defendant on "
+                  - { pronoun: defendant, forms: [ his, her ] }
+                  - " person"
+                  - { sep: "," }
+                - [ { sep: or }, " ", { choice: displayed_visible, options: [ [ displayed ], [ visible ] ] } ]
+            - "."
+          if: people_do_not_have_2
+    if: is
+  - - opt:
+        - { choice: a_or_an_5, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - { field: "text.prohibited_firearm", hint: "insert prohibited firearm" }
+        - " does not need to be in working order if it was designed to shoot and appears capable of shooting."
+      if: does_not_need_be
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ bought ]
+            - [ received ]
+        - " the following weapons: "
+        - field: "text.description_each_weapon_when"
+          hint: "insert description of each weapon when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ bought ]
+            - [ received ]
+        - " at least one of these weapons and you all agree on which weapon "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ bought ]
+            - [ received ]
+        - "."
+      if: people_allege_that_defendant
+  - { note: "Defense: Statutory Exemptions" }
+  - - opt:
+        - "The defendant did not unlawfully "
+        - choice: possess_manufacture_cause_be
+          options:
+            - [ possess ]
+            - [ manufacture ]
+            - [ "cause to be manufactured" ]
+            - [ import ]
+            - [ "keep for sale" ]
+            - [ "offer or expose for sale" ]
+            - [ give ]
+            - [ lend ]
+            - [ buy ]
+            - [ receive ]
+        - " "
+        - { choice: a_or_an_6, options: [ [ a ], [ an ] ] }
+        - " "
+        - { field: "text.type_weapon", hint: "insert type of weapon" }
+        - " if "
+        - { field: "text.exception", hint: "insert exception" }
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant unlawfully "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+            - [ bought ]
+            - [ received ]
+        - " "
+        - { choice: a_or_an_7, options: [ [ a ], [ an ] ] }
+        - " "
+        - { field: "text.type_weapon", hint: "insert type of weapon" }
+        - ". If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_did_not_unlawfully

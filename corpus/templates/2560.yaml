@@ -1,0 +1,334 @@
+# CALCRIM No. 2560. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2560"
+title: "Possession, etc., of Assault Weapon or .50 BMG Rifle (Pen. Code, §§ 30605, 30600)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, February 2012"
+  body_sha256: de9648bbfd049afde73f86d5cd4be3f5a5b04aaff4cf89b6487ac330f161ced9
+review: "machine-checked"
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: possessing_manufacturing_causing_be
+    type: choice
+    options:
+      - { id: o1, label: possessing }
+      - { id: o2, label: manufacturing }
+      - { id: o3, label: "causing to be manufactured" }
+      - { id: o4, label: distributing }
+      - { id: o5, label: transporting }
+      - { id: o6, label: importing }
+      - { id: o7, label: "keeping for sale" }
+      - { id: o8, label: "offering or exposing for sale" }
+      - { id: o9, label: giving }
+      - { id: o10, label: lending }
+    prompt: "Choose one"
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - { id: a_an, type: boolean, prompt: "Include “a/an”?" }
+  - id: assault_weapon_specifically_50
+    type: choice
+    options:
+      - { id: o1, label: "an assault weapon, specifically [a/an] ___" }
+      - { id: o2, label: "a .50 BMG rifle" }
+    prompt: "Choose one"
+  - id: in_violation_penal_code
+    type: boolean
+    prompt: "Include “in violation of Penal Code section ___”?"
+  - id: possessed_manufactured_caused_be
+    type: choice
+    options:
+      - { id: o1, label: possessed }
+      - { id: o2, label: manufactured }
+      - { id: o3, label: "caused to be manufactured" }
+      - { id: o4, label: distributed }
+      - { id: o5, label: transported }
+      - { id: o6, label: imported }
+      - { id: o7, label: "kept for sale" }
+      - { id: o8, label: "offered or exposed for sale" }
+      - { id: o9, label: gave }
+      - { id: o10, label: lent }
+    prompt: "Choose one"
+  - id: a_or_an_2
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: a_or_an_3
+    type: choice
+    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
+    articleFor: "text.type_weapon_from_pen"
+    prompt: "Choose one"
+  - id: is_assault_weapon
+    type: boolean
+    prompt: "Include “(A/An) ___ is an assault weapon.”?"
+  - id: that_is_not_assault
+    type: boolean
+    prompt: "Include “and that is not an assault weapon or a machine gun”?"
+  - id: q_50_bmg_rifle_is
+    type: boolean
+    prompt: "Give the paragraph beginning “A .50 BMG rifle is a center fire rifle that can fire a .50…”?"
+  - id: two_more_people_may
+    type: boolean
+    prompt: "Include “Two or more people may possess something at the same time.”?"
+  - id: control_over_it
+    type: multi
+    options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
+    prompt: "Which apply? (one or more)"
+  - id: person_does_not_have
+    type: boolean
+    prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
+  - id: people_allege_that_defendant
+    type: boolean
+    prompt: "Include “The People allege that the defendant (possessed/manufactured/caused t…”?"
+  - id: possess_manufacture_cause_be
+    type: choice
+    options:
+      - { id: o1, label: possess }
+      - { id: o2, label: manufacture }
+      - { id: o3, label: "cause to be manufactured" }
+      - { id: o4, label: distribute }
+      - { id: o5, label: transport }
+      - { id: o6, label: import }
+      - { id: o7, label: "keep for sale" }
+      - { id: o8, label: "offer or expose for sale" }
+      - { id: o9, label: give }
+      - { id: o10, label: lend }
+    prompt: "Choose one"
+  - id: possess_manufacture_sell
+    type: choice
+    options:
+      - { id: o1, label: possess }
+      - { id: o2, label: manufacture }
+      - { id: o3, label: sell }
+    prompt: "Choose one"
+  - id: had_registered_weapon_had
+    type: choice
+    options:
+      - { id: o1, label: "had registered the weapon" }
+      - { id: o2, label: "had a valid permit to (possess/manufacture/sell) the weapon" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: register_weapon_have_valid
+    type: choice
+    options:
+      - { id: o1, label: "register the weapon" }
+      - { id: o2, label: "have a valid permit to (possess/manufacture/sell) the weapon" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: defendant_did_not_unlawfully
+    type: boolean
+    prompt: "Include “The defendant did not unlawfully (possess/manufacture/cause to be man…”?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with unlawfully "
+    - choice: possessing_manufacturing_causing_be
+      options:
+        - [ possessing ]
+        - [ manufacturing ]
+        - [ "causing to be manufactured" ]
+        - [ distributing ]
+        - [ transporting ]
+        - [ importing ]
+        - [ "keeping for sale" ]
+        - [ "offering or exposing for sale" ]
+        - [ giving ]
+        - [ lending ]
+    - " "
+    - choice: assault_weapon_specifically_50
+      options:
+        - - "an assault weapon, specifically "
+          - { opt: [ { choice: a_or_an, options: [ [ a ], [ an ] ], bare: true } ], if: a_an }
+          - " "
+          - field: "text.type_weapon_from_pen"
+            hint: "insert type of weapon from Pen. Code, § 30510 or description from § 30515"
+        - [ "a .50 BMG rifle" ]
+    - " "
+    - opt:
+        - "in violation of Penal Code section "
+        - { field: "text.relevant_penal_code_section", hint: "insert relevant Penal Code section" }
+      if: in_violation_penal_code
+    - "."
+  - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant "
+          - choice: possessed_manufactured_caused_be
+            options:
+              - [ possessed ]
+              - [ manufactured ]
+              - [ "caused to be manufactured" ]
+              - [ distributed ]
+              - [ transported ]
+              - [ imported ]
+              - [ "kept for sale" ]
+              - [ "offered or exposed for sale" ]
+              - [ gave ]
+              - [ lent ]
+          - " "
+          - choice: assault_weapon_specifically_50
+            options:
+              - - "an assault weapon, specifically "
+                - { opt: [ { choice: a_or_an_2, options: [ [ a ], [ an ] ], bare: true } ], if: a_an }
+                - " "
+                - field: "text.type_weapon_from_pen"
+                  hint: "insert type of weapon from Pen. Code, § 30510 or description from § 30515"
+              - [ "a .50 BMG rifle" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - choice: possessed_manufactured_caused_be
+            options:
+              - [ possessed ]
+              - [ manufactured ]
+              - [ "caused to be manufactured" ]
+              - [ distributed ]
+              - [ transported ]
+              - [ imported ]
+              - [ "kept for sale" ]
+              - [ "offered or exposed for sale" ]
+              - [ gave ]
+              - [ lent ]
+          - " it"
+        end: ";"
+      - n: "3"
+        text:
+          - "The defendant knew or reasonably should have known that it had characteristics that made it "
+          - choice: assault_weapon_specifically_50
+            options: [ [ "an assault weapon" ], [ "a .50 BMG rifle" ] ]
+        end: "."
+        and: "AND"
+  - - opt:
+        - { choice: a_or_an_3, options: [ [ "A" ], [ "An" ] ] }
+        - " "
+        - field: "text.type_weapon_from_pen"
+          hint: "insert type of weapon from Pen. Code, § 30510 or description from § 30515"
+        - " is an "
+        - { em: "assault weapon" }
+        - "."
+      if: is_assault_weapon
+  - opt:
+      - - "A "
+        - { em: ".50 BMG rifle" }
+        - " is a center fire rifle that can fire a .50 BMG cartridge "
+        - { opt: [ "and that is not an assault weapon or a machine gun" ], if: that_is_not_assault }
+        - ". A "
+        - { em: ".50 BMG cartridge" }
+        - " is a cartridge that is designed and intended to be fired from a center fire rifle and that has all three of the following characteristics:"
+      - elements:
+          - n: "1"
+            text:
+              - "The overall length is 5.54 inches from the base of the cartridge to the tip of the bullet"
+            end: ";"
+          - n: "2"
+            text: [ "The bullet diameter for the cartridge is from .510 to, and including, .511 inch" ]
+            end: ";"
+          - n: "3"
+            text:
+              - "The case base diameter for the cartridge is from .800 inch to, and including, .804 inch"
+            end: "."
+            and: "AND"
+    if: q_50_bmg_rifle_is
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: two_more_people_may
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control_over_it
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through another person."
+      if: person_does_not_have
+  - - opt:
+        - "The People allege that the defendant "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ distributed ]
+            - [ transported ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+        - " the following weapons: "
+        - field: "text.description_each_weapon_when"
+          hint: "insert description of each weapon when multiple items alleged"
+        - ". You may not find the defendant guilty unless all of you agree that the People have proved that the defendant "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ distributed ]
+            - [ transported ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+        - " at least one of these weapons, and you all agree on which weapon "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: possessed_manufactured_caused_be
+          options:
+            - [ possessed ]
+            - [ manufactured ]
+            - [ "caused to be manufactured" ]
+            - [ distributed ]
+            - [ transported ]
+            - [ imported ]
+            - [ "kept for sale" ]
+            - [ "offered or exposed for sale" ]
+            - [ gave ]
+            - [ lent ]
+        - "."
+      if: people_allege_that_defendant
+  - { note: "Defense: Permit, Registration, or Exemption From Statute" }
+  - - opt:
+        - "The defendant did not unlawfully "
+        - choice: possess_manufacture_cause_be
+          options:
+            - [ possess ]
+            - [ manufacture ]
+            - [ "cause to be manufactured" ]
+            - [ distribute ]
+            - [ transport ]
+            - [ import ]
+            - [ "keep for sale" ]
+            - [ "offer or expose for sale" ]
+            - [ give ]
+            - [ lend ]
+        - " "
+        - choice: assault_weapon_specifically_50
+          options: [ [ "an assault weapon" ], [ "a .50 BMG rifle" ] ]
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - choice: had_registered_weapon_had
+          options:
+            - [ "had registered the weapon" ]
+            - - "had a valid permit to "
+              - { choice: possess_manufacture_sell, options: [ [ possess ], [ manufacture ], [ sell ] ] }
+              - " the weapon"
+            - - field: "text.exemption_from_pen_code"
+                hint: "insert exemption from Pen. Code, §§ 30625, 30630(a)–(c), 30635, 30640, 30645, 30655(a), (b), 30660(a)–(c), 30665, 30670(a), (b), 30675(a)–(c)"
+        - ". The People have the burden of proving beyond a reasonable doubt that the defendant did not "
+        - choice: register_weapon_have_valid
+          options:
+            - [ "register the weapon" ]
+            - - "have a valid permit to "
+              - { choice: possess_manufacture_sell, options: [ [ possess ], [ manufacture ], [ sell ] ] }
+              - " the weapon"
+            - - field: "text.exemption_from_pen_code"
+                hint: "insert exemption from Pen. Code, §§ 30625, 30630(a)–(c), 30635, 30640, 30645, 30655(a), (b), 30660(a)–(c), 30665, 30670(a), (b), 30675(a)–(c)"
+        - ". If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: defendant_did_not_unlawfully

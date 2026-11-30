@@ -1,0 +1,51 @@
+{
+  "answers": {
+    "in_count": false,
+    "death_serious_bodily_injury": "o1",
+    "in_violation_penal_code": false,
+    "defendant": "o1",
+    "element_7": false,
+    "in_self_defense": [
+      "o1"
+    ],
+    "willful_resistance_may_include": false,
+    "but_is_not_limited": false,
+    "loss_consciousness": [
+      "o1"
+    ],
+    "serious_bodily_injury_means": false,
+    "person_who_is_employed": false,
+    "person_employed_by_is": false,
+    "a_or_an": "o2",
+    "duties_include": false,
+    "taking_photograph_making_audio": false,
+    "unlawfully_arresting_detaining": [
+      "o1"
+    ],
+    "when_arrest_detention": [
+      "o1"
+    ],
+    "peace_officer_is_not": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_facts_necessary_make": "example description facts necessary make",
+    "job_duties": "example job duties",
+    "name_person_other_than": "example name person other than",
+    "title_peace_officer": "example title peace officer"
+  }
+}

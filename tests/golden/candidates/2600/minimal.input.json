@@ -1,0 +1,43 @@
+{
+  "answers": {
+    "in_count": false,
+    "giving": [
+      "o1"
+    ],
+    "in_violation_penal_code": false,
+    "gave": [
+      "o1"
+    ],
+    "someone_acting_on_officer": false,
+    "act": [
+      "o1"
+    ],
+    "or": false,
+    "or_2": false,
+    "act_2": [
+      "o1"
+    ],
+    "a_or_an": "o2",
+    "is_executive_officer": false,
+    "accepted_bribe": [
+      "o1"
+    ],
+    "executive_officer_does_not": false,
+    "thing_offered_does_not": false,
+    "offering_bribe_does_not": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "description_alleged_conduct_at": "example description alleged conduct at",
+    "description_alleged_conduct_in": "example description alleged conduct in",
+    "title_e_g_police": "example title e g police"
+  }
+}

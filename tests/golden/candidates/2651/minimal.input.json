@@ -1,0 +1,51 @@
+{
+  "answers": {
+    "in_count": false,
+    "prevent": [
+      "o1"
+    ],
+    "in_violation_penal_code": false,
+    "violence": [
+      "o1"
+    ],
+    "element_3": false,
+    "a_or_an": "o2",
+    "is_executive_officer": false,
+    "photographing_recording_executive_officer": false,
+    "defendant_does_not_have": false,
+    "intend_have_someone_else": false,
+    "someone_who_intends_that": false,
+    "sworn_member_authorized_by": false,
+    "a_or_an_2": "o2",
+    "duties_include": false,
+    "unlawfully_arresting_detaining": [
+      "o1"
+    ],
+    "when_arrest_detention": [
+      "o1"
+    ],
+    "peace_officer_is_not": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "officer": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_section_from_pen": "example appropriate section from pen",
+    "describe_statutory_authority": "example describe statutory authority",
+    "job_duties": "example job duties",
+    "title_e_g_peace": "example title e g peace",
+    "title_officer_specified_in": "example title officer specified in"
+  }
+}

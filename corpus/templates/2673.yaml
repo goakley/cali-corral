@@ -1,0 +1,43 @@
+# CALCRIM No. 2673. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2673"
+title: "Pat-Down Search"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: dfa04d38f210694064bbed32dec42e9c60467a24f6e26242b0b6386cc1f82183
+review: "machine-checked"
+questions:
+  - id: a_or_an
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: an } ]
+    prompt: "Choose one"
+  - id: knife
+    type: multi
+    options:
+      - { id: o1, label: knife }
+      - { id: o2, label: gun }
+      - { id: o3, label: club }
+      - { id: o4, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: if_during_search_officer
+    type: boolean
+    prompt: "Include “If, during the search, the officer finds an object that feels reasona…”?"
+body:
+  - - "An officer who has lawfully detained someone may conduct a carefully limited search of the detained person’s outer clothing, in order to discover whether that person has a weapon. The officer may conduct this limited search only if he or she reasonably believes that the detained person may be armed and dangerous."
+  - - opt:
+        - "If, during the search, the officer finds an object that feels reasonably like "
+        - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+        - " "
+        - any: knife
+          options:
+            - [ knife, { sep: "," } ]
+            - [ { sep: or }, " gun", { sep: "," } ]
+            - [ { sep: or }, " club", { sep: "," } ]
+            - - { sep: or }
+              - " "
+              - { field: "text.specific_type_weapon", hint: "insert specific type of weapon" }
+        - ", the officer may remove the object from the person’s clothing."
+      if: if_during_search_officer

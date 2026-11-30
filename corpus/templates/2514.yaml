@@ -1,0 +1,154 @@
+# CALCRIM No. 2514. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "2514"
+title: "Possession of Firearm by Person Prohibited by Statute: Self-Defense"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised December 2008, February 2012, September 2020, March 2022, October 2025"
+  body_sha256: "7a4d9429471422fa1fee0bfe86f47824713434794f5d1c5280406ab759d0a593"
+review: "machine-checked"
+questions:
+  - id: as_charged_in_count
+    type: boolean
+    prompt: "Include “, as charged in Count ___,”?"
+  - id: self_defense
+    type: multi
+    options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
+    prompt: "Which apply? (one or more)"
+  - id: he_she_someone_else
+    type: choice
+    options:
+      - { id: o1, label: "he/she" }
+      - { id: o2, label: "someone else" }
+      - { id: o3, label: "___" }
+    prompt: "Choose one"
+  - id: reasonably_appeared_have_been
+    type: boolean
+    prompt: "Include “or reasonably appeared to have been necessary”?"
+  - id: himself_herself
+    type: multi
+    options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
+    prompt: "Which apply? (one or more)"
+  - id: he_she_someone_else_2
+    type: choice
+    options: [ { id: o1, label: "he/she" }, { id: o2, label: "someone else" } ]
+    prompt: "Choose one"
+  - id: defendant_belief_that_he
+    type: boolean
+    prompt: "Include “The defendant’s belief that (he/she/someone else) was threatened may…”?"
+  - { id: others, type: boolean, prompt: "Include “or others”?" }
+  - id: if_you_find_that
+    type: boolean
+    prompt: "Include “If you find that ___ threatened or harmed the defendant [or others] i…”?"
+  - id: if_you_find_that_2
+    type: boolean
+    prompt: "Include “If you find that the defendant knew that ___ had threatened or harmed…”?"
+  - id: someone_who_has_been
+    type: boolean
+    prompt: "Include “Someone who has been threatened or harmed by a person in the past, is…”?"
+  - id: if_you_find_that_3
+    type: boolean
+    prompt: "Include “If you find that the defendant received a threat from someone else th…”?"
+body:
+  - - "The defendant is not guilty of unlawful possession of a firearm"
+    - { opt: [ ", as charged in Count ", { field: count }, "," ], if: as_charged_in_count }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " temporarily possessed the firearm in "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - ". The defendant possessed the firearm in lawful "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - " if:"
+  - elements:
+      - n: "1"
+        text:
+          - "The defendant reasonably believed that "
+          - choice: he_she_someone_else
+            options:
+              - [ { pronoun: defendant, forms: [ he, she ], bare: true } ]
+              - [ "someone else" ]
+              - [ { field: "third_party.name", hint: "insert name of third party" } ]
+          - " "
+          - { agree: defendant, sg: was, pl: were, onlyIf: "he_she_someone_else=o1" }
+          - " in imminent danger of suffering great bodily injury"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant reasonably believed that the immediate use of force was necessary to defend against that danger"
+        end: ";"
+      - n: "3"
+        text:
+          - "A firearm became available to the defendant without planning or preparation on "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " part"
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant possessed the firearm temporarily, that is, for a period no longer than was necessary "
+          - opt: [ "or reasonably appeared to have been necessary" ]
+            if: reasonably_appeared_have_been
+          - " for self-defense"
+        end: ";"
+      - n: "5"
+        text: [ "No other means of avoiding the danger of injury was available" ]
+        end: ";"
+      - n: "6"
+        text: [ "The defendant’s use of the firearm was reasonable under the circumstances" ]
+        end: "."
+        and: "AND"
+  - - "Belief in future harm is not sufficient, no matter how great or how likely the harm is believed to be. The defendant must have believed there was imminent danger of great bodily injury to "
+    - any: himself_herself
+      options:
+        - [ { pronoun: defendant, forms: [ himself, herself ], bare: true } ]
+        - [ { sep: or }, " someone else" ]
+    - ". Defendant’s belief must have been reasonable and "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " must have acted only because of that belief. The defendant is only entitled to use that amount of force that a reasonable person would believe is necessary in the same situation. If the defendant used more force than was reasonable, the defendant did not act in lawful "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - "."
+  - - "When deciding whether the defendant’s beliefs were reasonable, consider all the circumstances as they were known to and appeared to the defendant and consider what a reasonable person in a similar situation with similar knowledge would have believed. If the defendant’s beliefs were reasonable, the danger does not need to have actually existed."
+  - - { em: "Great bodily injury" }
+    - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+  - - opt:
+        - "The defendant’s belief that "
+        - choice: he_she_someone_else_2
+          options: [ [ { pronoun: defendant, forms: [ he, she ], bare: true } ], [ "someone else" ] ]
+        - " "
+        - { agree: defendant, sg: was, pl: were, onlyIf: "he_she_someone_else_2=o1" }
+        - " threatened may be reasonable even if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " relied on information that was not true. However, the defendant must actually and reasonably have believed that the information was true."
+      if: defendant_belief_that_he
+  - - opt:
+        - "If you find that "
+        - field: "text.name_person_who_allegedly"
+          hint: "insert name of person who allegedly threatened defendant"
+        - " threatened or harmed the defendant "
+        - { opt: [ "or others" ], if: others }
+        - " in the past, you may consider that information in deciding whether the defendant’s conduct and beliefs were reasonable."
+      if: if_you_find_that
+  - - opt:
+        - "If you find that the defendant knew that "
+        - field: "text.name_person_who_allegedly"
+          hint: "insert name of person who allegedly threatened defendant"
+        - " had threatened or harmed others in the past, you may consider that information in deciding whether the defendant’s conduct and beliefs were reasonable."
+      if: if_you_find_that_2
+  - - opt:
+        - "Someone who has been threatened or harmed by a person in the past, is justified in acting more quickly or taking greater self-defense measures against that person."
+      if: someone_who_has_been
+  - - opt:
+        - "If you find that the defendant received a threat from someone else that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " reasonably associated with "
+        - field: "text.name_person_who_was"
+          hint: "insert name of person who was the alleged source of the threat"
+        - ", you may consider that threat in deciding whether the defendant was justified in acting in "
+        - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+        - "."
+      if: if_you_find_that_3
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not temporarily possess the firearm in "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - ". If the People have not met this burden, you must find the defendant not guilty of this crime."
+people: { third_party: { label: "Third party", uses: [ name ] } }
