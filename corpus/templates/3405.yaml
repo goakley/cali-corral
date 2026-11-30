@@ -1,0 +1,72 @@
+# CALCRIM No. 3405. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3405"
+title: "Parental Right to Punish a Child"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "a4a7042c9a6b5d354e02203a0c95b2ac5eaf67c3781d9409ebdb26e2b893a13b"
+review: "machine-checked"
+questions:
+  - id: parent_guardian
+    type: choice
+    options: [ { id: o1, label: parent }, { id: o2, label: guardian }, { id: o3, label: "___" } ]
+    prompt: "Choose one"
+  - id: a_or_or
+    type: choice
+    options: [ { id: o1, label: a }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - { id: another, type: boolean, prompt: "Include “(a/or) another”?" }
+  - id: justifiable_physical_force_another
+    type: choice
+    options:
+      - { id: o1, label: "justifiable physical force" }
+      - { id: o2, label: "[(a/or) another] justifiable method" }
+    prompt: "Choose one"
+  - id: physical_force
+    type: multi
+    options: [ { id: o1, label: "Physical force" }, { id: o2, label: "___" } ]
+    prompt: "Which apply? (one or more)"
+  - id: physical_force_2
+    type: multi
+    options: [ { id: o1, label: "physical force" }, { id: o2, label: method } ]
+    prompt: "Which apply? (one or more)"
+  - id: force
+    type: multi
+    options: [ { id: o1, label: force }, { id: o2, label: "method of punishment" } ]
+    prompt: "Which apply? (one or more)"
+body:
+  - - "A "
+    - choice: parent_guardian
+      options:
+        - [ parent ]
+        - [ guardian ]
+        - - field: "text.title_other_person_legally"
+            hint: "insert title of other person legally permitted to discipline the child"
+    - " is not guilty of "
+    - { field: "text.crime", hint: "insert crime" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " used "
+    - choice: justifiable_physical_force_another
+      options:
+        - [ "justifiable physical force" ]
+        - - { opt: [ { choice: a_or_or, options: [ [ a ], [ or ] ] }, " another" ], if: another }
+          - " justifiable method"
+    - " to discipline a child. "
+    - any: physical_force
+      options:
+        - [ "Physical force" ]
+        - - { sep: or }
+          - " "
+          - { field: "text.other_method_punishment", hint: "insert other method of punishment" }
+    - " is justifiable if a reasonable person would find that punishment was necessary under the circumstances and that the "
+    - { any: physical_force_2, options: [ [ "physical force" ], [ { sep: or }, " method" ] ] }
+    - " used was reasonable."
+  - - "The People must prove beyond a reasonable doubt that the "
+    - { any: force, options: [ [ force ], [ { sep: or }, " method of punishment" ] ] }
+    - " used was not justifiable. If the People have not met this burden, you must find the defendant not guilty of "
+    - { field: "text.crime", hint: "insert crime" }
+    - "."

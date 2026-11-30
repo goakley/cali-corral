@@ -1,0 +1,85 @@
+# CALCRIM No. 3400. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3400"
+title: "Alibi"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "2ff329c1f0c7124d83c21ead11d85439d5e225a0e32564ca8279a922cf68d021"
+review: "machine-checked"
+questions:
+  - id: aided_abetted
+    type: multi
+    options: [ { id: o1, label: "aided and abetted" }, { id: o2, label: "conspired with" } ]
+    prompt: "Which apply? (one or more)"
+  - id: aided_abetted_2
+    type: multi
+    options: [ { id: o1, label: "aided and abetted" }, { id: o2, label: "conspired to commit" } ]
+    prompt: "Which apply? (one or more)"
+  - id: however_defendant_may_also
+    type: boolean
+    prompt: "Include “However, the defendant may also be guilty of ___ if (he/she) (aided a…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The People must prove that the defendant committed "
+    - { field: "text.crime_s_charged", hint: "insert crime[s] charged" }
+    - ". The defendant contends "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " did not commit "
+    - { when: [ "!crime_plural", crime_plural ], options: [ this, these ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - " and that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " somewhere else when the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " "
+    - { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }
+    - " committed. The People must prove that the defendant was present and committed the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " with which "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: is, pl: are }
+    - " charged. The defendant does not need to prove "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " elsewhere at the time of the crime."
+  - - "If you have a reasonable doubt about whether the defendant was present when the crime was committed, you must find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " not guilty."
+  - - opt:
+        - "However, the defendant may also be guilty of "
+        - { field: "text.crime_s_charged", hint: "insert crime[s] charged" }
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { any: aided_abetted, options: [ [ "aided and abetted" ], [ { sep: or }, " conspired with" ] ] }
+        - " someone else to commit "
+        - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - ". If you conclude that the defendant "
+        - any: aided_abetted_2
+          options: [ [ "aided and abetted" ], [ { sep: or }, " conspired to commit" ] ]
+        - " "
+        - { field: "text.crime_s_charged", hint: "insert crime[s] charged" }
+        - ", then "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: is, pl: are }
+        - " guilty even if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " not present when the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " "
+        - { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }
+        - " committed."
+      if: however_defendant_may_also

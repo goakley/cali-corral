@@ -1,0 +1,25 @@
+{
+  "answers": {
+    "disease": [
+      "o1",
+      "o3"
+    ],
+    "failed_act": false,
+    "do_not_consider_evidence": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "name_alleged_offense": "example name alleged offense",
+    "name_nontarget_offense": "example name nontarget offense",
+    "name_target_offense": "example name target offense",
+    "specific_mental_state_required": "example specific mental state required"
+  }
+}

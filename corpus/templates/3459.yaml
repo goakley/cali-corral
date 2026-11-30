@@ -1,0 +1,121 @@
+# CALCRIM No. 3459. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3459"
+title: "Commitment of Person With Developmental Disability As Dangerous to Self or Others (Welf. & Inst. Code, § 6500)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2026"
+  body_sha256: "a92d4389b67dc200fbf18344e0b9033af6ba25a9850ddea3ce4d570a27e5c317"
+review: "machine-checked"
+questions:
+  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: intellectual_disability
+    type: multi
+    options:
+      - { id: o1, label: "intellectual disability" }
+      - { id: o2, label: "cerebral palsy" }
+      - { id: o3, label: epilepsy }
+      - { id: o4, label: "[and] autism" }
+    prompt: "Which apply? (one or more)"
+  - id: developmental_disability_includes_intellectual
+    type: boolean
+    prompt: "Include “A developmental disability includes (intellectual disability/[,] cere…”?"
+  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: developmental_disability_also_includes
+    type: boolean
+    prompt: "Include “A developmental disability [also] includes disabling conditions that…”?"
+  - id: developmental_disability_does_not
+    type: boolean
+    prompt: "Include “A developmental disability does not include other disabling condition…”?"
+  - id: dangerous_self_others_includes
+    type: boolean
+    prompt: "Include “Dangerous to self or others includes a finding of incompetence to sta…”?"
+  - id: dangerous_self_others_requires
+    type: boolean
+    prompt: "Include “Dangerous to self or others requires proof of current dangerousness a…”?"
+  - id: dangerous_self_others_does
+    type: boolean
+    prompt: "Include “Dangerous to self or others does not require proof of a recent overt…”?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
+body:
+  - - "The petition alleges that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is a person with a developmental disability who is dangerous to "
+    - { pronoun: respondent, forms: [ him, her ] }
+    - " self or others."
+  - - "To prove this allegation, the People must prove beyond a reasonable doubt that at the time of the hearing:"
+  - elements:
+      - n: "1"
+        text:
+          - { field: "respondent.name", hint: "insert name of respondent" }
+          - " has a developmental disability"
+        end: ";"
+      - n: "2"
+        text:
+          - { field: "respondent.name", hint: "insert name of respondent" }
+          - " is dangerous to "
+          - { pronoun: respondent, forms: [ him, her ] }
+          - " self or others"
+        end: ";"
+      - n: "3"
+        text:
+          - { field: "respondent.name", hint: "insert name of respondent" }
+          - "’s developmental disability is a substantial factor causing "
+          - { pronoun: respondent, forms: [ him, her ] }
+          - " to have serious difficulty controlling dangerous behavior"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "developmental disability" }
+    - " is a disability that 1) originates before the person’s 18th birthday; 2) continues, or can be expected to continue, indefinitely; and 3) is a substantial impairment for the person."
+  - - opt:
+        - "A "
+        - { em: "developmental disability" }
+        - " includes "
+        - any: intellectual_disability
+          options:
+            - [ "intellectual disability" ]
+            - [ { sep: "," }, " cerebral palsy" ]
+            - [ { sep: "," }, " epilepsy" ]
+            - [ { sep: "," }, " ", { opt: [ and ], if: and }, " autism" ]
+        - "."
+      if: developmental_disability_includes_intellectual
+    - " "
+    - opt:
+        - "A developmental disability "
+        - { opt: [ also ], if: also }
+        - " includes disabling conditions that are closely related to intellectual disability or that require similar treatment for individuals with an intellectual disability."
+      if: developmental_disability_also_includes
+  - - opt:
+        - "A "
+        - { em: "developmental disability" }
+        - " does not include other disabling conditions that are solely physical in nature."
+      if: developmental_disability_does_not
+  - - opt:
+        - { em: "Dangerous to self or others" }
+        - " includes a finding of incompetence to stand trial when the person has been charged with "
+        - field: "text.felony_offense_s_listed"
+          hint: "insert felony offense(s) listed in Welf. & Inst. Code, § 6500(a)(1), including any applicable descriptive factor(s)"
+        - "."
+      if: dangerous_self_others_includes
+  - - opt:
+        - { em: "Dangerous to self or others" }
+        - " requires proof of current dangerousness and cannot be based solely on the charges filed against the person and the person’s incompetence to stand trial."
+      if: dangerous_self_others_requires
+  - - opt:
+        - { em: "Dangerous to self or others" }
+        - " does not require proof of a recent overt act while in the care and treatment of a state hospital, developmental facility, or other facility."
+      if: dangerous_self_others_does
+  - - "You will receive "
+    - { opt: [ a ], if: a }
+    - " verdict form"
+    - { opt: [ s ], if: form_plural }
+    - " on which to indicate your finding of whether the allegation that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is a person with a developmental disability who is dangerous to "
+    - { pronoun: respondent, forms: [ him, her ] }
+    - " self or others is true or not true. To find the allegation true or not true, all of you must agree. You may not find the allegation to be true unless all of you agree the People have proved it beyond a reasonable doubt."
+people: { respondent: { label: "Respondent", uses: [ name ] } }

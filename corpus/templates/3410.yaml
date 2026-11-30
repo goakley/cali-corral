@@ -1,0 +1,70 @@
+# CALCRIM No. 3410. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3410"
+title: "Statute of Limitations"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, August 2009"
+  body_sha256: "867b0a4dc6c9342641fc17e1bf6ab72a438241545c88642de123ddfeb2ceb382"
+review: "machine-checked"
+questions:
+  - id: was_were_committed_was
+    type: choice
+    options:
+      - { id: o1, label: "(was/were) committed" }
+      - { id: o2, label: "(was/were) discovered" }
+      - { id: o3, label: "should have been discovered" }
+    prompt: "Choose one"
+  - id: victim_law_enforcement_officer
+    type: choice
+    options: [ { id: o1, label: victim }, { id: o2, label: "law enforcement officer" } ]
+    prompt: "Choose one"
+  - id: person_law_enforcement_officer
+    type: choice
+    options: [ { id: o1, label: person }, { id: o2, label: "law enforcement officer" } ]
+    prompt: "Choose one"
+  - id: crime_should_have_been
+    type: boolean
+    prompt: "Include “A crime should have been discovered when the (victim/law enforcement…”?"
+  - { id: up_three_years, type: boolean, prompt: "Include “up to three years”?" }
+  - id: if_people_have_proved
+    type: boolean
+    prompt: "Include “If the People have proved that it is more likely than not that the de…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "A defendant may not be convicted of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " unless the prosecution began within "
+    - { field: "text.f2" }
+    - " years of the date the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " "
+    - choice: was_were_committed_was
+      options:
+        - [ { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }, " committed" ]
+        - [ { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }, " discovered" ]
+        - [ "should have been discovered" ]
+    - ". The present prosecution began on "
+    - { field: "text.date", hint: "insert date" }
+    - "."
+  - - opt:
+        - "A crime "
+        - { em: "should have been discovered" }
+        - " when the "
+        - choice: victim_law_enforcement_officer
+          options: [ [ victim ], [ "law enforcement officer" ] ]
+        - " was aware of facts that would have alerted a reasonably diligent "
+        - choice: person_law_enforcement_officer
+          options: [ [ person ], [ "law enforcement officer" ] ]
+        - " in the same circumstances to the fact that a crime may have been committed."
+      if: crime_should_have_been
+  - - "The People have the burden of proving by a preponderance of the evidence that prosecution of this case began within the required time. This is a different standard of proof than proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the People must prove that it is more likely than not that prosecution of this case began within the required time. If the People have not met this burden, you must find the defendant not guilty of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - "."
+  - - opt:
+        - "If the People have proved that it is more likely than not that the defendant was outside of California for some period of time, you must not include that period "
+        - { opt: [ "up to three years" ], if: up_three_years }
+        - " in determining whether the prosecution began on time."
+      if: if_people_have_proved

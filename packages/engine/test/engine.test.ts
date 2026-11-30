@@ -652,6 +652,34 @@ describe("conditions", () => {
       "1. In the crime, the defendant\n\nacted with another person;\n\nAND\n\n2. Two.",
     );
   });
+  it('computes "(;/.) [or]" as ";", "; or" before the last, "." last (3456)', () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: "Was violent", end: "(;/.) [or]", if: "a" },
+            { n: "2", text: "Made a threat", end: "(;/.) [or]", if: "b" },
+            { n: "3", text: "Caused damage", end: "(;/.) [or]", if: "c" },
+            { n: "4", text: "Did not follow the plan", end: ".", if: "d" },
+          ],
+        },
+      ],
+      [bool("a"), bool("b"), bool("c"), bool("d")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "[1. Was violent(;/.) [or]]",
+      "[2. Made a threat(;/.) [or]]",
+      "[3. Caused damage(;/.) [or]]",
+      "[4. Did not follow the plan.]",
+    ]);
+    expect(jury(t, { answers: { a: true, b: true, c: true, d: false } })).toBe(
+      "1. Was violent;\n\n2. Made a threat; or\n\n3. Caused damage.",
+    );
+    expect(jury(t, { answers: { a: false, b: true, c: false, d: true } })).toBe(
+      "1. Made a threat; or\n\n2. Did not follow the plan.",
+    );
+  });
   it('labels "(2A/1)" as 2A after an unlettered element, else by number (2623)', () => {
     const t = tpl(
       [

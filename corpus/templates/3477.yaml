@@ -1,0 +1,76 @@
+# CALCRIM No. 3477. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3477"
+title: "Presumption That Resident Was Reasonably Afraid of Death or Great Bodily Injury (Pen. Code, § 198.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2017, September 2020, October 2025"
+  body_sha256: "388812bb13c6e563c3899be4404c61782092a6ace19326a28cd168089b607125"
+review: "machine-checked"
+questions:
+  - id: member_his_her_family
+    type: boolean
+    prompt: "Include “, or to a member of (his/her) family or household,”?"
+  - id: entered
+    type: multi
+    options: [ { id: o1, label: entered }, { id: o2, label: "was entering" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: reasonably_believed, type: boolean, prompt: "Include “or reasonably believed”?" }
+  - id: great_bodily_injury_means
+    type: boolean
+    prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
+  - id: member_his_her_family_2
+    type: boolean
+    prompt: "Include “, or to a member of his or her family or household,”?"
+  - id: member_his_her_family_3
+    type: boolean
+    prompt: "Include “, or to a member of his or her family or household”?"
+body:
+  - - "The law presumes that the defendant reasonably feared imminent death or great bodily injury to "
+    - { pronoun: defendant, forms: [ himself, herself ] }
+    - opt:
+        - ", or to a member of "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " family or household,"
+      if: member_his_her_family
+    - " if:"
+  - elements:
+      - n: "1"
+        text:
+          - "An intruder unlawfully and forcibly "
+          - { any: entered, options: [ [ entered ], [ { sep: or }, " was entering" ] ] }
+          - " the defendant’s home"
+        end: ";"
+      - n: "2"
+        text:
+          - "The defendant knew "
+          - { opt: [ "or reasonably believed" ], if: reasonably_believed }
+          - " that an intruder unlawfully and forcibly "
+          - { any: entered, options: [ [ entered ], [ { sep: or }, " was entering" ] ] }
+          - " the defendant’s home"
+        end: ";"
+      - n: "3"
+        text: [ "The intruder was not a member of the defendant’s household or family" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "The defendant used force intended to or likely to cause death or great bodily injury to the intruder inside the home"
+        end: "."
+        and: "AND"
+  - - opt:
+        - { em: "Great bodily injury" }
+        - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."
+      if: great_bodily_injury_means
+  - - "The People have the burden of overcoming this presumption. This means that the People must prove that the defendant did not have a reasonable fear of imminent death or injury to "
+    - { pronoun: defendant, forms: [ himself, herself ] }
+    - opt: [ ", or to a member of his or her family or household," ]
+      if: member_his_her_family_2
+    - " when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " used force against the intruder. If the People have not met this burden, you must find the defendant reasonably feared death or injury to "
+    - { pronoun: defendant, forms: [ himself, herself ] }
+    - opt: [ ", or to a member of his or her family or household" ]
+      if: member_his_her_family_3
+    - "."

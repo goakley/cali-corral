@@ -1,0 +1,34 @@
+{
+  "answers": {
+    "parent_guardian": "o3",
+    "a_or_or": "o2",
+    "another": true,
+    "justifiable_physical_force_another": "o2",
+    "physical_force": [
+      "o1",
+      "o2"
+    ],
+    "physical_force_2": [
+      "o1",
+      "o2"
+    ],
+    "force": [
+      "o1",
+      "o2"
+    ]
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "crime": "example crime",
+    "other_method_punishment": "example other method punishment",
+    "title_other_person_legally": "example title other person legally"
+  }
+}

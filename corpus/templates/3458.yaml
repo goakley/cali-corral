@@ -1,0 +1,54 @@
+# CALCRIM No. 3458. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3458"
+title: "Extension of Commitment to Division of Juvenile Facilities (Welf. & Inst. Code, § 1800)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New December 2008"
+  body_sha256: "b26cde230084329dbfd3cad0e0a3f1fbaa2262abb8405b3609b6d69931d3cd93"
+review: "machine-checked"
+questions:
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
+body:
+  - - "The petition alleges that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is physically dangerous to the public because of a mental or physical deficiency, disorder, or abnormality that causes "
+    - { pronoun: respondent, forms: [ him, her ] }
+    - " to have serious difficulty controlling "
+    - { pronoun: respondent, forms: [ his, her ] }
+    - " dangerous behavior."
+  - [ "To prove this petition is true, the People must prove beyond a reasonable doubt that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: respondent, forms: [ "He", "She" ] }
+          - " "
+          - { agree: respondent, sg: has, pl: have }
+          - " a mental or physical deficiency, disorder, or abnormality"
+        end: ";"
+      - n: "2"
+        text:
+          - "The mental or physical deficiency, disorder, or abnormality causes "
+          - { pronoun: respondent, forms: [ him, her ] }
+          - " serious difficulty in controlling "
+          - { pronoun: respondent, forms: [ his, her ] }
+          - " dangerous behavior"
+        end: ";"
+      - n: "3"
+        text:
+          - "Because of "
+          - { pronoun: respondent, forms: [ his, her ] }
+          - " mental or physical deficiency, disorder, or abnormality, "
+          - { pronoun: respondent, forms: [ he, she ] }
+          - " would be physically dangerous to the public if released from custody"
+        end: "."
+        and: "AND"
+  - - "You will receive "
+    - { opt: [ a ], if: a }
+    - " verdict form"
+    - { opt: [ s ], if: form_plural }
+    - " on which to indicate your finding whether the petition is true or not true. To find the petition true or not true, all of you must agree. You may not find it to be true unless all of you agree the People have proved it beyond a reasonable doubt."
+people: { respondent: { label: "Respondent", uses: [ name ] } }

@@ -1,0 +1,49 @@
+# CALCRIM No. 3455. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3455"
+title: "Mental Incapacity as a Defense (Pen. Code, §§ 25, 29.8)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, August 2014"
+  body_sha256: "15511351c71ba006fd2d1c6ca6cc43494962f6faab2d9a44da3e593e8bbcbd77"
+review: "machine-checked"
+questions:
+  - id: this_is_different_burden
+    type: boolean
+    prompt: "Include “This is a different burden of proof from proof beyond a reasonable do…”?"
+body:
+  - - "You may not find the defendant guilty of "
+    - { field: "text.description_crime", hint: "insert description of crime" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " legally incapable of committing a crime because of mental incapacity."
+  - - "The defendant was legally incapable of committing a crime because of mental incapacity if at the time the crime was committed:"
+  - elements:
+      - n: "1"
+        text: [ { pronoun: defendant, forms: [ "He", "She" ] }, " had a mental disease or defect" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "Because of that disease or defect, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " incapable of knowing or understanding the nature and quality of "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act or was incapable of knowing or understanding that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act was morally or legally wrong"
+        end: "."
+        and: "AND"
+  - - "The defendant has the burden of proving this defense by a preponderance of the evidence. "
+    - opt: [ "This is a different burden of proof from proof beyond a reasonable doubt." ]
+      if: this_is_different_burden
+    - " To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " legally incapable of committing a crime because of mental incapacity."

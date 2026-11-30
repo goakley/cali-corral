@@ -1,0 +1,231 @@
+# CALCRIM No. 3414. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3414"
+title: "Coercion (Pen. Code, §§ 236.23, 236.24)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New September 2017; Revised March 2022"
+  body_sha256: "b3d2795ddbf825c21a11cf868ad5cff34df6d3076e2e051af334ff46d6c6071e"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Alternative 2B prints a stray “)” after the code-section blank (“…code section[s]>).]]”). The stray parenthesis is not shown."
+    evidence: "calcrim-2026, PDF p. 2375, line 27 (“code section[s]>).]]”)"
+    status: confirmed
+questions:
+  - id: human_trafficking_intimate_partner
+    type: choice
+    options:
+      - { id: o1, label: "human trafficking" }
+      - { id: o2, label: "intimate partner violence" }
+      - { id: o3, label: "sexual violence" }
+    prompt: "Choose one"
+  - id: commit
+    type: multi
+    options: [ { id: o1, label: commit }, { id: o2, label: maintain } ]
+    prompt: "Which apply? (one or more)"
+  - { id: felony, type: boolean, prompt: "Include “felony”?" }
+  - id: element_2_alternative
+    type: multi
+    options:
+      - id: o1
+        label: "Give Alternative 2A if the defendant claims he or she was the victim of human trafficking under Pen. Code, § 236.1(a)."
+      - id: o2
+        label: "Give Alternative 2B if the defendant claims he or she was the victim of human trafficking under Pen. Code, § 236.1(b)."
+    prompt: "Which alternative for element 2?"
+  - id: prove_that_defendant_was
+    type: boolean
+    prompt: "Give the paragraph beginning “To prove that the defendant was the victim of human traffic…”?"
+  - id: depriving_violating_person_personal
+    type: boolean
+    prompt: "Include “Depriving or violating a person’s personal liberty, as used here, inc…”?"
+  - id: forced_labor_services_as
+    type: boolean
+    prompt: "Include “Forced labor or services, as used here, means labor or services that…”?"
+  - { id: submit, type: boolean, prompt: "Include “or submit to”?" }
+  - id: duress_means_direct_implied
+    type: boolean
+    prompt: "Include “Duress means a direct or implied threat of force, violence, danger, h…”?"
+  - id: direct_implied_threat
+    type: multi
+    options:
+      - id: o1
+        label: "a direct or implied threat to destroy, conceal, remove, confiscate, or possess…"
+      - id: o2
+        label: "knowingly destroying, concealing, removing, confiscating, or possessing any act…"
+    prompt: "Which apply? (one or more)"
+  - id: duress_includes_direct_implied
+    type: boolean
+    prompt: "Include “Duress includes (a direct or implied threat to destroy, conceal, remo…”?"
+  - id: violence_means_using_physical
+    type: boolean
+    prompt: "Include “Violence means using physical force that is greater than the force re…”?"
+  - id: including_use_deadly_weapon
+    type: boolean
+    prompt: "Include “, including use of a deadly weapon”?"
+  - id: menace_means_verbal_physical
+    type: boolean
+    prompt: "Include “Menace means a verbal or physical threat of harm[, including use of a…”?"
+  - id: serious_harm_physical
+    type: multi
+    options:
+      - { id: o1, label: "serious harm to or physical restraint against someone else" }
+      - { id: o2, label: "the abuse or threatened abuse of the legal process" }
+      - { id: o3, label: "debt bondage" }
+      - id: o4
+        label: "providing or facilitating the possession of any controlled substance to impair…"
+    prompt: "Which apply? (one or more)"
+  - id: coercion_includes_any_scheme
+    type: boolean
+    prompt: "Include “Coercion includes any scheme, plan, or pattern intended to cause a pe…”?"
+  - id: used_duress
+    type: multi
+    options:
+      - { id: o1, label: "used duress" }
+      - { id: o2, label: "used coercion" }
+      - id: o3
+        label: "deprived the defendant of personal liberty or violated the defendant’s personal…"
+    prompt: "Which apply? (one or more)"
+  - id: other_person_agent_s
+    type: boolean
+    prompt: "Include “or the other person’s agent[s]”?"
+  - id: when_you_decide_whether
+    type: boolean
+    prompt: "Include “When you decide whether the other person (used duress/[or] used coerc…”?"
+  - { id: agent_plural, type: boolean, prompt: "Include the “s” in “agent[s]”?" }
+body:
+  - - "The defendant is not guilty of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted because of coercion."
+  - [ "In order to establish this defense, the defendant must prove that:" ]
+  - elements:
+      - n: "1"
+        text: [ { pronoun: defendant, forms: [ "He", "She" ] }, " acted because of coercion" ]
+        end: ";"
+      - n: "2"
+        text:
+          - "The coercion was a direct result of being a victim of "
+          - choice: human_trafficking_intimate_partner
+            options: [ [ "human trafficking" ], [ "intimate partner violence" ], [ "sexual violence" ] ]
+          - " at the time the defendant acted"
+        end: ";"
+      - n: "3"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had a reasonable fear of harm"
+        end: "."
+        and: "AND"
+      - { note: "Give for defense under Pen. Code, § 236.23." }
+  - opt:
+      - - "To prove that the defendant was the victim of human trafficking, the defendant must prove that:"
+      - elements:
+          - n: "1"
+            text:
+              - "Another person either deprived the defendant of personal liberty or violated the defendant’s personal liberty"
+            end: ";"
+          - alt: element_2_alternative
+            options:
+              - note: "Give Alternative 2A if the defendant claims he or she was the victim of human trafficking under Pen. Code, § 236.1(a)."
+                elements:
+                  - n: "2A"
+                    text:
+                      - "When the other person acted, "
+                      - { pronoun: other_person, forms: [ he, she ] }
+                      - " intended to obtain forced labor or services"
+                    end: "(./;)"
+              - note: "Give Alternative 2B if the defendant claims he or she was the victim of human trafficking under Pen. Code, § 236.1(b)."
+                elements:
+                  - n: "2B"
+                    text:
+                      - "When the other person acted, "
+                      - { pronoun: other_person, forms: [ he, she ] }
+                      - " intended to "
+                      - { any: commit, options: [ [ commit ], [ { sep: or }, " maintain" ] ] }
+                      - " a "
+                      - { opt: [ felony ], if: felony }
+                      - " violation of "
+                      - { field: "text.appropriate_code_section_s", hint: "insert appropriate code section[s]" }
+                      - { erratum: e1, printed: ")" }
+                    end: "."
+            or: "[OR]"
+            and: "[AND]"
+    if: prove_that_defendant_was
+  - - opt:
+        - { em: "Depriving or violating a person’s personal liberty" }
+        - ", as used here, includes substantial and sustained restriction of a person’s liberty accomplished through "
+        - field: "text.terms_that_apply_from"
+          hint: "insert terms that apply from statutory definition, i.e.: force, fear, fraud, deceit, coercion, violence, duress, menace, or threat of unlawful injury"
+        - " to the person under circumstances in which the person receiving or perceiving the threat reasonably believes that it is likely that the person making the threat would carry it out."
+      if: depriving_violating_person_personal
+  - - opt:
+        - { em: "Forced labor or services," }
+        - " as used here, means labor or services that are performed or provided by a person and are obtained or maintained through force, fraud, duress, or coercion, or equivalent conduct that would reasonably overbear the will of the person."
+      if: forced_labor_services_as
+  - - opt:
+        - { em: "Duress" }
+        - " means a direct or implied threat of force, violence, danger, hardship, or retribution that is enough to cause a reasonable person to do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " something that he or she would not otherwise do "
+        - { opt: [ "or submit to" ], if: submit }
+        - "."
+      if: duress_means_direct_implied
+  - - opt:
+        - { em: "Duress" }
+        - " includes "
+        - any: direct_implied_threat
+          options:
+            - - "a direct or implied threat to destroy, conceal, remove, confiscate, or possess any actual or purported passport or immigration document of the other person"
+            - - { sep: or }
+              - " knowingly destroying, concealing, removing, confiscating, or possessing any actual or purported passport or immigration document of the other person"
+        - "."
+      if: duress_includes_direct_implied
+  - - opt:
+        - { em: "Violence" }
+        - " means using physical force that is greater than the force reasonably necessary to restrain someone."
+      if: violence_means_using_physical
+  - - opt:
+        - { em: "Menace" }
+        - " means a verbal or physical threat of harm"
+        - { opt: [ ", including use of a deadly weapon" ], if: including_use_deadly_weapon }
+        - ". The threat of harm may be express or implied."
+      if: menace_means_verbal_physical
+  - - opt:
+        - { em: "Coercion" }
+        - " includes any scheme, plan, or pattern intended to cause a person to believe that failing to perform an act would result in "
+        - any: serious_harm_physical
+          options:
+            - [ "serious harm to or physical restraint against someone else" ]
+            - [ { sep: or }, " the abuse or threatened abuse of the legal process" ]
+            - [ { sep: or }, " debt bondage" ]
+            - - { sep: or }
+              - " providing or facilitating the possession of any controlled substance to impair the other person’s judgment"
+        - "."
+      if: coercion_includes_any_scheme
+  - - opt:
+        - "When you decide whether the other person "
+        - any: used_duress
+          options:
+            - [ "used ", { em: duress } ]
+            - [ { sep: or }, " used ", { em: coercion } ]
+            - - { sep: or }
+              - " "
+              - em: "deprived the defendant of personal liberty or violated the defendant’s personal liberty"
+        - ", consider all of the circumstances, including the age of the defendant, "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " relationship to the other person "
+        - opt: [ "or the other person’s agent", { opt: [ s ], if: agent_plural } ]
+          if: other_person_agent_s
+        - ", and the defendant’s handicap or disability, if any."
+      if: when_you_decide_whether
+  - - "The defendant has the burden of proving each element of this defense by a preponderance of the evidence. This is a different standard of proof than proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that each element of the defense is true. If the defendant has not met this burden, "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: has, pl: have }
+    - " not proved this defense."
+people: { other_person: { label: "Other person (alleged trafficker)" } }

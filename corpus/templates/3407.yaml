@@ -1,0 +1,26 @@
+# CALCRIM No. 3407. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3407"
+title: "Defenses: Mistake of Law"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "9fd3a0af3ee6efc98bb61eb75b3bbc540e8174784ad21fee6d0f96bb7b826ceb"
+review: "machine-checked"
+questions: [ { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" } ]
+body:
+  - - "It is not a defense to the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " that the defendant did not know "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " breaking the law or that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " believed "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " act was lawful."

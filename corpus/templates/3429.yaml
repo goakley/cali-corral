@@ -1,0 +1,23 @@
+# CALCRIM No. 3429. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3429"
+title: "Reasonable Person Standard for Physically Disabled Person"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "642b576d2a5d4e9ca2f085f6b2e65a95f708a876d91c4ebce8a5b8a8395b36eb"
+review: "machine-checked"
+questions:
+  - id: know_what_use_amount
+    type: choice
+    options: [ { id: o1, label: "know what" }, { id: o2, label: "use the amount of care that" } ]
+    prompt: "Choose one"
+body:
+  - - "A person with a physical disability is required to "
+    - choice: know_what_use_amount
+      options: [ [ "know what" ], [ "use the amount of care that" ] ]
+    - " a reasonably careful person with the same physical disability would "
+    - { choice: know_what_use_amount, options: [ [ know ], [ use ] ] }
+    - " in the same situation."

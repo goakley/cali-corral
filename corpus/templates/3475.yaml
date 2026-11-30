@@ -1,0 +1,66 @@
+# CALCRIM No. 3475. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3475"
+title: "Right to Eject Trespasser From Real Property"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008"
+  body_sha256: "ea01903efbd91f314b00b5ad7cbc599b61549861029fa04b1854326a5da3ebc2"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The first paragraph opens “a threat to (the (home/property)/[or] the (owner/[or] occupants)” but closes only the inner list (“…occupants), the (owner/lawful occupant)…”). Read as closing before the comma."
+    evidence: "calcrim-2026, PDF p. 2437, line 6 (“(owner/ [or] occupants), the (owner/lawful occupant) may use reasonable”)"
+    status: confirmed
+questions:
+  - id: owner_lawful_occupant
+    type: choice
+    options: [ { id: o1, label: owner }, { id: o2, label: "lawful occupant" } ]
+    prompt: "Choose one"
+  - id: home_property
+    type: choice
+    options: [ { id: o1, label: home }, { id: o2, label: property } ]
+    prompt: "Choose one"
+  - id: owner
+    type: multi
+    options: [ { id: o1, label: owner }, { id: o2, label: occupants } ]
+    prompt: "Which apply? (one or more)"
+  - id: home_property_2
+    type: multi
+    options:
+      - { id: o1, label: "the (home/property)" }
+      - { id: o2, label: "the (owner/[or] occupants)" }
+    prompt: "Which apply? (one or more)"
+  - id: if_trespasser_resists_owner
+    type: boolean
+    prompt: "Include “If the trespasser resists, the (owner/lawful occupant) may increase t…”?"
+body:
+  - - "The "
+    - { choice: owner_lawful_occupant, options: [ [ owner ], [ "lawful occupant" ] ] }
+    - " of a "
+    - { choice: home_property, options: [ [ home ], [ property ] ] }
+    - " may request that a trespasser leave the "
+    - { choice: home_property, options: [ [ home ], [ property ] ] }
+    - ". If the trespasser does not leave within a reasonable time and it would appear to a reasonable person that the trespasser poses a threat to "
+    - any: home_property_2
+      unclosed: e1
+      options:
+        - [ "the ", { choice: home_property, options: [ [ home ], [ property ] ] } ]
+        - [ { sep: or }, " the ", { any: owner, options: [ [ owner ], [ { sep: or }, " occupants" ] ] } ]
+    - ", the "
+    - { choice: owner_lawful_occupant, options: [ [ owner ], [ "lawful occupant" ] ] }
+    - " may use reasonable force to make the trespasser leave."
+  - - { em: "Reasonable force" }
+    - " means the amount of force that a reasonable person in the same situation would believe is necessary to make the trespasser leave."
+  - - opt:
+        - "If the trespasser resists, the "
+        - { choice: owner_lawful_occupant, options: [ [ owner ], [ "lawful occupant" ] ] }
+        - " may increase the amount of force he or she uses in proportion to the force used by the trespasser and the threat the trespasser poses to the property."
+      if: if_trespasser_resists_owner
+  - - "When deciding whether the defendant used reasonable force, consider all the circumstances as they were known to and appeared to the defendant and consider what a reasonable person in a similar situation with similar knowledge would have believed. If the defendant’s beliefs were reasonable, the danger does not need to have actually existed."
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant used more force than was reasonable. If the People have not met this burden, you must find the defendant not guilty of "
+    - { field: "text.crime", hint: "insert crime" }
+    - "."

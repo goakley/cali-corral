@@ -1,0 +1,154 @@
+# CALCRIM No. 3450. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3450"
+title: "Insanity: Determination, Effect of Verdict (Pen. Code, §§ 25, 29.8)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, October 2010, August 2014, August 2015, September 2017"
+  body_sha256: "339b1eb2916ff473336ddf44c0164d853fcbdbaa5d33f46e896321f1770021d4"
+review: "machine-checked"
+questions:
+  - id: special_rules_apply_insanity
+    type: boolean
+    prompt: "Include “Special rules apply to an insanity defense involving drugs or alcohol…”?"
+  - id: if_defendant_suffered_from
+    type: boolean
+    prompt: "Include “If the defendant suffered from a settled mental disease or defect cau…”?"
+  - id: if_you_find_defendant
+    type: boolean
+    prompt: "Include “If you find the defendant was legally insane at the time of (his/her)…”?"
+  - id: you_may_find_that
+    type: boolean
+    prompt: "Include “You may find that at times the defendant was legally sane and at othe…”?"
+  - id: if_you_conclude_that
+    type: boolean
+    prompt: "Include “If you conclude that the defendant was legally sane at the time (he/s…”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "You have found the defendant guilty of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - ". Now you must decide whether "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " legally insane when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " committed the crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - - "The defendant must prove that it is more likely than not that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " legally insane when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " committed the crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - [ "The defendant was legally insane if:" ]
+  - elements:
+      - n: "1"
+        text:
+          - "When "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " committed the crime"
+          - { opt: [ s ], if: crime_plural }
+          - ", "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had a mental disease or defect"
+        end: ";"
+      - n: "2"
+        text:
+          - "Because of that disease or defect, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " "
+          - { agree: defendant, sg: was, pl: were }
+          - " incapable of knowing or understanding the nature and quality of "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act or was incapable of knowing or understanding that "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " act was morally or legally wrong"
+        end: "."
+        and: "AND"
+  - - "Do not base a finding of not guilty by reason of insanity solely on the basis of a personality disorder, adjustment disorder, seizure disorder, or an abnormality of personality or character made apparent only by a series of criminal or antisocial acts."
+  - - opt:
+        - "Special rules apply to an insanity defense involving drugs or alcohol. Addiction to or abuse of drugs or intoxicants, by itself, does not qualify as legal insanity. This is true even if the intoxicants cause organic brain damage or a settled mental disease or defect that lasts after the immediate effects of the intoxicants have worn off. Likewise, a temporary mental condition caused by the recent use of drugs or intoxicants is not legal insanity."
+      if: special_rules_apply_insanity
+  - - opt:
+        - "If the defendant suffered from a settled mental disease or defect caused by the long-term use of drugs or intoxicants, that settled mental disease or defect combined with another mental disease or defect may qualify as legal insanity. A "
+        - { em: "settled mental disease or defect" }
+        - " is one that remains after the effect of the drugs or intoxicants has worn off."
+      if: if_defendant_suffered_from
+  - - "You may consider any evidence that the defendant had a mental disease or defect before the commission of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - ". If you are satisfied that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " had a mental disease or defect before "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " committed the crime"
+    - { opt: [ s ], if: crime_plural }
+    - ", you may conclude that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " suffered from that same condition when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " committed the crime"
+    - { opt: [ s ], if: crime_plural }
+    - ". You must still decide whether that mental disease or defect constitutes legal insanity."
+  - - opt:
+        - "If you find the defendant was legally insane at the time of "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - ", "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " will not be released from custody until a court finds "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: qualifies, pl: qualify }
+        - " for release under California law. Until that time "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " will remain in a mental hospital or outpatient treatment program, if appropriate. "
+        - { pronoun: defendant, forms: [ "He", "She" ] }
+        - " may not, generally, be kept in a mental hospital or outpatient program longer than the maximum sentence available for "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " crime"
+        - { opt: [ s ], if: crime_plural }
+        - ". If the state requests additional confinement beyond the maximum sentence, the defendant will be entitled to a new sanity trial before a new jury. Your job is only to decide whether the defendant was legally sane or insane at the time of the crime"
+        - { opt: [ s ], if: crime_plural }
+        - ". You must not speculate as to whether "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: is, pl: are }
+        - " currently sane or may be found sane in the future. You must not let any consideration about where the defendant may be confined, or for how long, affect your decision in any way."
+      if: if_you_find_defendant
+  - - opt:
+        - "You may find that at times the defendant was legally sane and at other times was legally insane. You must determine whether "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " legally insane when "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " committed the crime."
+      if: you_may_find_that
+  - - opt:
+        - "If you conclude that the defendant was legally sane at the time "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " committed the crime"
+        - { opt: [ s ], if: crime_plural }
+        - ", then it is no defense that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " committed the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " as a result of an uncontrollable or irresistible impulse."
+      if: if_you_conclude_that
+  - - "If, after considering all the evidence, all twelve of you conclude the defendant has proved that it is more likely than not that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " legally insane when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " committed the crime"
+    - { opt: [ s ], if: crime_plural }
+    - ", you must return a verdict of not guilty by reason of insanity."

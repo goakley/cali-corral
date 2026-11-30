@@ -1,0 +1,35 @@
+{
+  "answers": {
+    "and": false,
+    "intellectual_disability": [
+      "o1"
+    ],
+    "developmental_disability_includes_intellectual": false,
+    "also": false,
+    "developmental_disability_also_includes": false,
+    "developmental_disability_does_not": false,
+    "dangerous_self_others_includes": false,
+    "dangerous_self_others_requires": false,
+    "dangerous_self_others_does": false,
+    "a": false,
+    "form_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "respondent": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "felony_offense_s_listed": "example felony offense s listed"
+  }
+}

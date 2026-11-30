@@ -28,7 +28,9 @@ export function textProblems(text: string): string[] {
   if (/\s[,;:)]|\s\.(?!\d)/.test(text)) p.push("space before punctuation");
   if (/\p{L}[.,]\d/u.test(text)) p.push("missing space before a number");
   if (/\*/.test(text)) p.push("leftover emphasis markup");
-  if ((text.match(/\(/g) ?? []).length !== (text.match(/\)/g) ?? []).length)
+  // Items numbered "1) … 2) …" inside a sentence (3459) are printed text.
+  const parens = text.replace(/(?<=^|\s)\d\)(?=\s)/g, "");
+  if ((parens.match(/\(/g) ?? []).length !== (parens.match(/\)/g) ?? []).length)
     p.push("unbalanced parentheses");
   return p;
 }

@@ -363,7 +363,8 @@ export interface Element extends Unbalanced {
   n: string;
   text: Inline[] | string;
   /**
-   * End punctuation as printed: ";", ".", "(;/.)", ":" or "" (none).
+   * End punctuation as printed: ";", ".", "(;/.)", ":" or "" (none); "(;/.) [or]"
+   * (3456) is ";" before another element, "; or" before the last, "." last.
    * Jury mode computes the actual punctuation; tests check it is one the
    * printed form allows.
    */

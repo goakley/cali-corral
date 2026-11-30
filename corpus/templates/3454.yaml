@@ -1,0 +1,188 @@
+# CALCRIM No. 3454. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3454"
+title: "Initial Commitment as Sexually Violent Predator (Welf. & Inst. Code, §§ 6600, 6600.1)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2006, June 2007, August 2009, April 2011, February 2012, March 2019"
+  body_sha256: "af2ad51769eda914912e7198b47f72555cf8a51b5b74cd8875adef8ff9773c7c"
+review: "machine-checked"
+questions:
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“It is necessary to keep (him/her) in custody in a…”)?"
+  - id: is_are
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: are } ]
+    prompt: "Choose one"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: s, type: boolean, prompt: "Include “s”?" }
+  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - id: is_are_also_sexually
+    type: boolean
+    prompt: "Include “___ (is/are) also [a] sexually violent offense[s] when the offense[s]…”?"
+  - { id: current, type: boolean, prompt: "Include “or current”?" }
+  - id: prior_current_conviction_for
+    type: boolean
+    prompt: "Include “A prior [or current] conviction for one of the offenses I have just d…”?"
+  - id: conviction_for_offense_that
+    type: boolean
+    prompt: "Include “A conviction for an offense that I have just described to you that re…”?"
+  - id: prior_conviction_in_another
+    type: boolean
+    prompt: "Include “A prior conviction in another jurisdiction for an offense that includ…”?"
+  - id: conviction_for_offense_under
+    type: boolean
+    prompt: "Include “A conviction for an offense under a previous statute that includes al…”?"
+  - id: prior_conviction_for_one
+    type: boolean
+    prompt: "Include “A prior conviction for one of the offenses that I have just described…”?"
+  - id: prior_finding_not_guilty
+    type: boolean
+    prompt: "Include “A prior finding of not guilty by reason of insanity for one of the of…”?"
+  - id: conviction_resulting_in_finding
+    type: boolean
+    prompt: "Include “A conviction resulting in a finding that the respondent was a mentall…”?"
+  - id: prior_conviction_for_one_2
+    type: boolean
+    prompt: "Include “A prior conviction for one of the offenses that I have just described…”?"
+  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
+  - { id: conviction_plural, type: boolean, prompt: "Include the “s” in “conviction[s]”?" }
+body:
+  - - "The petition alleges that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is a sexually violent predator."
+  - [ "To prove this allegation, the People must prove beyond a reasonable doubt that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: respondent, forms: [ "He", "She" ] }
+          - " "
+          - { agree: respondent, sg: has, pl: have }
+          - " been convicted of committing a sexually violent offense"
+        end: ";"
+      - n: "2"
+        text:
+          - { pronoun: respondent, forms: [ "He", "She" ] }
+          - " "
+          - { agree: respondent, sg: has, pl: have }
+          - " a diagnosed mental disorder"
+        end: ";"
+      - n: "3"
+        text:
+          - "As a result of that diagnosed mental disorder, "
+          - { pronoun: respondent, forms: [ he, she ] }
+          - " "
+          - { agree: respondent, sg: is, pl: are }
+          - " a danger to the health and safety of others because it is likely that "
+          - { pronoun: respondent, forms: [ he, she ] }
+          - " will engage in sexually violent predatory criminal behavior"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 4 when evidence has been introduced at trial on the issue of amenability to voluntary treatment in the community."
+        governs: [ element_4 ]
+      - n: "4"
+        text:
+          - "It is necessary to keep "
+          - { pronoun: respondent, forms: [ him, her ] }
+          - " in custody in a secure facility to ensure the health and safety of others"
+        end: "."
+        and: "AND"
+        if: element_4
+  - - "The term "
+    - { em: "diagnosed mental disorder" }
+    - " includes conditions either existing at birth or acquired after birth that affect a person’s ability to control emotions and behavior and predispose that person to commit criminal sexual acts to an extent that makes him or her a menace to the health and safety of others."
+  - - "A person is "
+    - { em: "likely to engage in sexually violent predatory criminal behavior" }
+    - " if there is a substantial danger, that is, a serious and well-founded risk that the person will engage in such conduct if released into the community."
+  - - "The likelihood that the person will engage in such conduct does not have to be greater than 50 percent."
+  - - "Sexually violent criminal behavior is "
+    - { em: predatory }
+    - " if it is directed toward a stranger, a person of casual acquaintance with whom no substantial relationship exists, or a person with whom a relationship has been established or promoted for the primary purpose of victimization."
+  - - field: "text.name_s_crime_s"
+      hint: "Insert name[s] of crime[s] enumerated in Welf. & Inst. Code, § 6600(b)"
+    - " "
+    - { choice: is_are, options: [ [ is ], [ are ] ] }
+    - " "
+    - { opt: [ a ], if: a }
+    - " "
+    - { em: "sexually violent offense" }
+    - { opt: [ { em: s } ], if: s }
+    - " when committed by force, violence, duress, menace, or fear of immediate and unlawful bodily injury to the victim or another person or threatening to retaliate in the future against the victim or any other person."
+  - - opt:
+        - field: "text.name_s_crime_s"
+          hint: "Insert name[s] of crime[s] enumerated in Welf. & Inst. Code, § 6600(b)"
+        - " "
+        - { choice: is_are, options: [ [ is ], [ are ] ] }
+        - " also "
+        - { opt: [ a ], if: a_2 }
+        - " "
+        - { em: "sexually violent offense" }
+        - { opt: [ { em: s } ], if: s }
+        - " when the offense"
+        - { opt: [ s ], if: offense_plural }
+        - " "
+        - { when: [ "!offense_plural", offense_plural ], options: [ is, are ] }
+        - " committed on a child under 14 years old."
+      if: is_are_also_sexually
+  - - "As used here, a "
+    - { em: conviction }
+    - " for committing a sexually violent offense is one of the following:"
+  - { note: "Give the appropriate bracketed description[s] below." }
+  - { note: "A. Conviction With Fixed Sentence" }
+  - - opt:
+        - "A prior "
+        - { opt: [ "or current" ], if: current }
+        - " conviction for one of the offenses I have just described to you that resulted in a prison sentence for a fixed period of time."
+      if: prior_current_conviction_for
+  - { note: "B. Conviction With Indeterminate Sentence" }
+  - - opt:
+        - "A conviction for an offense that I have just described to you that resulted in an indeterminate sentence."
+      if: conviction_for_offense_that
+  - { note: "C. Conviction in Another Jurisdiction" }
+  - - opt:
+        - "A prior conviction in another jurisdiction for an offense that includes all of the same elements of one of the offenses that I have just described to you."
+      if: prior_conviction_in_another
+  - { note: "D. Conviction Under Previous Statute" }
+  - - opt:
+        - "A conviction for an offense under a previous statute that includes all of the elements of one of the offenses that I have just described to you."
+      if: conviction_for_offense_under
+  - { note: "E. Conviction With Probation" }
+  - - opt:
+        - "A prior conviction for one of the offenses that I have just described to you for which the respondent received probation."
+      if: prior_conviction_for_one
+  - { note: "F. Acquittal Based on Insanity Defense" }
+  - - opt:
+        - "A prior finding of not guilty by reason of insanity for one of the offenses that I have just described to you."
+      if: prior_finding_not_guilty
+  - { note: "G. Conviction as Mentally Disordered Sex Offender" }
+  - - opt:
+        - "A conviction resulting in a finding that the respondent was a mentally disordered sex offender."
+      if: conviction_resulting_in_finding
+  - note: "H. Conviction Resulting in Commitment to Department of Youth Authority Pursuant to Welfare and Institutions Code section 1731.5"
+  - - opt:
+        - "A prior conviction for one of the offenses that I have just described to you for which the respondent was committed to the Department of Youth Authority pursuant to Welfare and Institutions Code section 1731.5."
+      if: prior_conviction_for_one_2
+  - - "You may not conclude that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is a sexually violent predator based solely on "
+    - { pronoun: respondent, forms: [ his, her ] }
+    - " alleged prior conviction"
+    - { opt: [ s ], if: conviction_plural }
+    - " without additional evidence that "
+    - { pronoun: respondent, forms: [ he, she ] }
+    - " currently "
+    - { agree: respondent, sg: has, pl: have }
+    - " such a diagnosed mental disorder."
+  - - "In order to prove that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is a danger to the health and safety of others, the People do not need to prove a recent overt act committed while "
+    - { pronoun: respondent, forms: [ he, she ] }
+    - " "
+    - { agree: respondent, sg: was, pl: were }
+    - " in custody. A "
+    - { em: "recent overt act" }
+    - " is a criminal act that shows a likelihood that the actor may engage in sexually violent predatory criminal behavior."
+people: { respondent: { label: "Respondent", uses: [ name ] } }

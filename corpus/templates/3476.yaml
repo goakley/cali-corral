@@ -1,0 +1,47 @@
+# CALCRIM No. 3476. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3476"
+title: "Right to Defend Real or Personal Property"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008"
+  body_sha256: "8013b182d78af00cc4fde89fb6a56d0dc5c2de6507a9d1250a5ffcb83fcfc0dc"
+review: "machine-checked"
+questions:
+  - { id: possessor, type: boolean, prompt: "Include “or possessor”?" }
+  - id: real
+    type: multi
+    options: [ { id: o1, label: real }, { id: o2, label: personal } ]
+    prompt: "Which apply? (one or more)"
+  - id: family_member_guest_master
+    type: choice
+    options:
+      - { id: o1, label: "family member" }
+      - { id: o2, label: guest }
+      - { id: o3, label: master }
+      - { id: o4, label: servant }
+      - { id: o5, label: ward }
+    prompt: "Choose one"
+  - id: person_may_also_use
+    type: boolean
+    prompt: "Include “A person may also use reasonable force to protect the property of a (…”?"
+body:
+  - - "The owner "
+    - { opt: [ "or possessor" ], if: possessor }
+    - " of "
+    - { any: real, options: [ [ real ], [ { sep: or }, " personal" ] ] }
+    - " property may use reasonable force to protect that property from imminent harm. "
+    - opt:
+        - "A person may also use reasonable force to protect the property of a "
+        - choice: family_member_guest_master
+          options: [ [ "family member" ], [ guest ], [ master ], [ servant ], [ ward ] ]
+        - " from immediate harm."
+      if: person_may_also_use
+  - - { em: "Reasonable force" }
+    - " means the amount of force that a reasonable person in the same situation would believe is necessary to protect the property from imminent harm."
+  - - "When deciding whether the defendant used reasonable force, consider all the circumstances as they were known to and appeared to the defendant and consider what a reasonable person in a similar situation with similar knowledge would have believed. If the defendant’s beliefs were reasonable, the danger does not need to have actually existed."
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant used more force than was reasonable to protect property from imminent harm. If the People have not met this burden, you must find the defendant not guilty of "
+    - { field: "text.crime", hint: "insert crime" }
+    - "."

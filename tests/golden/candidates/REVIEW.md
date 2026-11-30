@@ -736,6 +736,43 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [3251](review/3200.md) | Enhancement, Sentencing Factor, or Specific Factual Issue: Template—Bifurcated Trial | machine-checked |
 | [3260](review/3200.md) | Duty of Jury: Verdict Form for Enhancement, Sentencing Factor, or Prior Conviction | machine-checked |
 | [3261](review/3200.md) | While Committing a Felony: Defined—Escape Rule | machine-checked |
+| [3400](review/3400.md) | Alibi | machine-checked |
+| [3402](review/3400.md) | Duress or Threats | machine-checked |
+| [3403](review/3400.md) | Necessity | machine-checked |
+| [3404](review/3400.md) | Accident (Pen. Code, § 195) | machine-checked |
+| [3405](review/3400.md) | Parental Right to Punish a Child | machine-checked |
+| [3406](review/3400.md) | Mistake of Fact | machine-checked |
+| [3407](review/3400.md) | Defenses: Mistake of Law | machine-checked |
+| [3408](review/3400.md) | Entrapment | machine-checked |
+| [3409](review/3400.md) | When Conduct of Officer May Not Be Attributed to Defendant | machine-checked |
+| [3410](review/3400.md) | Statute of Limitations | machine-checked |
+| [3411](review/3400.md) | Mistake of Law As a Defense | machine-checked |
+| [3412](review/3400.md) | Compassionate Use (Health & Saf. Code, § 11362.5) | machine-checked |
+| [3413](review/3400.md) | Collective or Cooperative Cultivation Defense (Health & Saf. Code, § 11362.775) | machine-checked |
+| [3414](review/3400.md) | Coercion (Pen. Code, §§ 236.23, 236.24) | machine-checked |
+| [3415](review/3400.md) | Lawful Use Defense (Health & Saf. Code, § 11362.1) | machine-checked |
+| [3425](review/3400.md) | Unconsciousness | machine-checked |
+| [3426](review/3400.md) | Voluntary Intoxication (Pen. Code, § 29.4) | machine-checked |
+| [3427](review/3400.md) | Involuntary Intoxication | machine-checked |
+| [3428](review/3400.md) | Mental Impairment: Defense to Required Mental State (Pen. Code, § 28) | machine-checked |
+| [3429](review/3400.md) | Reasonable Person Standard for Physically Disabled Person | machine-checked |
+| [3450](review/3400.md) | Insanity: Determination, Effect of Verdict (Pen. Code, §§ 25, 29.8) | machine-checked |
+| [3451](review/3400.md) | Present Mental Competence of Defendant | machine-checked |
+| [3452](review/3400.md) | Determining Restoration to Sanity (Pen. Code, § 1026.2) | machine-checked |
+| [3453](review/3400.md) | Extension of Commitment (Pen. Code, § 1026.5(b)(1)) | machine-checked |
+| [3454](review/3400.md) | Initial Commitment as Sexually Violent Predator (Welf. & Inst. Code, §§ 6600, 6600.1) | machine-checked |
+| [3454A](review/3400.md) | Hearing to Determine Current Status Under Sexually Violent Predator Act (Welf. & Inst. Code, § 6605) | machine-checked |
+| [3455](review/3400.md) | Mental Incapacity as a Defense (Pen. Code, §§ 25, 29.8) | machine-checked |
+| [3456](review/3400.md) | Initial Commitment of Offender With A Mental Health Disorder as Condition of Parole (Pen. Code, § 2970) | machine-checked |
+| [3457](review/3400.md) | Extension of Commitment as Offender With A Mental Health Disorder (Pen. Code, § 2970) | machine-checked |
+| [3458](review/3400.md) | Extension of Commitment to Division of Juvenile Facilities (Welf. & Inst. Code, § 1800) | machine-checked |
+| [3459](review/3400.md) | Commitment of Person With Developmental Disability As Dangerous to Self or Others (Welf. & Inst. Code, § 6500) | machine-checked |
 | [3470](review/3400.md) | Right to Self-Defense or Defense of Another (Non-Homicide) | approved |
+| [3471](review/3400.md) | Right to Self-Defense: Mutual Combat or Initial Aggressor | machine-checked |
+| [3472](review/3400.md) | Right to Self-Defense: May Not Be Contrived | machine-checked |
+| [3474](review/3400.md) | Danger No Longer Exists or Attacker Disabled | machine-checked |
+| [3475](review/3400.md) | Right to Eject Trespasser From Real Property | machine-checked |
+| [3476](review/3400.md) | Right to Defend Real or Personal Property | machine-checked |
+| [3477](review/3400.md) | Presumption That Resident Was Reasonably Afraid of Death or Great Bodily Injury (Pen. Code, § 198.5) | machine-checked |
 | [3517](review/3500.md) | Deliberations and Completion of Verdict Forms: For Use When Lesser Included Offenses and Greater Crimes Are Not Separately Charged and the Jury Receives Guilty and Not Guilty Verdict Forms for Greater and Lesser Offenses (Non-Homicide) | machine-checked |
 | [3550](review/3500.md) | Pre-Deliberation Instructions | machine-checked |

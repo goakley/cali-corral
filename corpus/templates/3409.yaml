@@ -1,0 +1,33 @@
+# CALCRIM No. 3409. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3409"
+title: "When Conduct of Officer May Not Be Attributed to Defendant"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "66aa6264661e7987729e4975a9d14929afad0ed1e7e8ab7294b5db9283b3420f"
+review: "machine-checked"
+questions:
+  - { id: his_her_agent, type: boolean, prompt: "Include “or (his/her) agent”?" }
+  - { id: agent, type: boolean, prompt: "Include “or agent”?" }
+  - id: as_used_in_this
+    type: boolean
+    prompt: "Include “As used in this instruction, an agent is a person who does something…”?"
+body:
+  - - "If, while acting for a law enforcement purpose, an officer "
+    - { opt: [ "or ", { pronoun: officer, forms: [ his, her ] }, " agent" ], if: his_her_agent }
+    - " pretends to be an accomplice of a defendant, then no act done by the officer "
+    - { opt: [ "or agent" ], if: agent }
+    - " may be attributed to the defendant or held against the defendant, unless the defendant, using "
+    - { pronoun: defendant, forms: [ his, her ] }
+    - " independent will, directed the officer "
+    - { opt: [ "or agent" ], if: agent }
+    - " to do the act."
+  - - opt:
+        - "As used in this instruction, an "
+        - { em: agent }
+        - " is a person who does something at the request, suggestion, or direction of an officer. It is not necessary that the agent know the officer’s true identity, or that the agent realize that he or she is acting as an agent."
+      if: as_used_in_this
+people: { officer: { label: "Officer" } }

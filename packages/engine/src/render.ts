@@ -430,7 +430,13 @@ function renderElements(
   // A continuing list picks up the numbering, and counts the items before it.
   let n = continues ? (ctx.lastNumber[key] ?? 0) : 0;
   const before = continues ? 1 : 0;
-  const push = (e: Element, number: number, last: boolean, label?: string): void => {
+  const push = (
+    e: Element,
+    number: number,
+    last: boolean,
+    label?: string,
+    penult = false,
+  ): void => {
     noteUnbalanced(e, ctx);
     // A lead-in finished by alternative paragraphs (3218: "1. In the
     // commission of the crime, the defendant" / "[sold … property for value;]"
@@ -471,7 +477,16 @@ function renderElements(
           ...inlines(c.options[idx]!.text, ctx, { question: c.alt }, undefined),
         );
     }
-    const end = plain ? e.end : computeEnd(e.end, last);
+    // "(;/.) [or]" (3456, 3457): ";" before another, "; or" before the last.
+    const end = plain
+      ? e.end
+      : e.end === "(;/.) [or]"
+        ? last
+          ? "."
+          : penult
+            ? "; or"
+            : ";"
+        : computeEnd(e.end, last);
     if (end) runs.push({ text: end });
     const b: RenderedBlock = { kind: "element", depth, number, runs };
     const l =
@@ -515,7 +530,8 @@ function renderElements(
       const plainBefore = positions
         .slice(0, idx)
         .some((q) => q.kind === "element" && !/^\(\d+[A-Z]\/\d+\)$/.test(q.e.n));
-      push(p.e, ++n, last, pick && plainBefore ? pick[1] : undefined);
+      const penult = idx === positions.length - 2 && !resumed && !more;
+      push(p.e, ++n, last, pick && plainBefore ? pick[1] : undefined, penult);
       return;
     }
     const g = p.g;

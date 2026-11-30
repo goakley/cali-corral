@@ -1,0 +1,85 @@
+# CALCRIM No. 3453. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3453"
+title: "Extension of Commitment (Pen. Code, § 1026.5(b)(1))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, December 2008, August 2015"
+  body_sha256: "cb7d723da6e2ccef5e80bfca79af8184649a267dd826e6a4cadea263745f7feb"
+review: "machine-checked"
+questions:
+  - id: control_mental_condition_through
+    type: boolean
+    prompt: "Give the paragraph beginning “Control of a mental condition through medication is a defen…”?"
+body:
+  - - { field: "respondent.name", hint: "insert name of respondent" }
+    - " has been committed to a mental health facility. You must decide whether "
+    - { pronoun: respondent, forms: [ he, she ] }
+    - " currently "
+    - { agree: respondent, sg: poses, pl: pose }
+    - " a substantial danger of physical harm to others as a result of a mental disease, defect, or disorder. That is the only purpose of this proceeding. You are not being asked to decide "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - "’s mental condition at any other time or whether "
+    - { pronoun: respondent, forms: [ he, she ] }
+    - " "
+    - { agree: respondent, sg: is, pl: are }
+    - " guilty of any crime."
+  - - "To prove that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " currently poses a substantial danger of physical harm to others as a result of a mental disease, defect, or disorder, the People must prove beyond a reasonable doubt that:"
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: respondent, forms: [ "He", "She" ] }
+          - " "
+          - { agree: respondent, sg: suffers, pl: suffer }
+          - " from a mental disease, defect, or disorder"
+        end: ";"
+      - n: "2"
+        text:
+          - "As a result of "
+          - { pronoun: respondent, forms: [ his, her ] }
+          - " mental disease, defect, or disorder, "
+          - { pronoun: respondent, forms: [ he, she ] }
+          - " now"
+        end: ":"
+        and: "AND"
+  - elements:
+      - { n: a, text: [ "Poses a substantial danger of physical harm to others" ], end: ";" }
+      - n: b
+        text:
+          - "Has serious difficulty in controlling "
+          - { pronoun: respondent, forms: [ his, her ] }
+          - " dangerous behavior"
+        end: "."
+        and: "AND"
+    style: alpha
+  - opt:
+      - - "Control of a mental condition through medication is a defense to a petition to extend commitment. To establish this defense, "
+        - { field: "respondent.name", hint: "insert name of respondent" }
+        - " must prove by a preponderance of the evidence that:"
+      - elements:
+          - n: "1"
+            text:
+              - { pronoun: respondent, forms: [ "He", "She" ] }
+              - " no longer poses a substantial danger of physical harm to others because "
+              - { pronoun: respondent, forms: [ he, she ] }
+              - " "
+              - { agree: respondent, sg: is, pl: are }
+              - " now taking medicine that controls "
+              - { pronoun: respondent, forms: [ his, her ] }
+              - " mental condition"
+            end: ";"
+          - n: "2"
+            text:
+              - { pronoun: respondent, forms: [ "He", "She" ] }
+              - " will continue to take that medicine in an unsupervised environment"
+            end: "."
+            and: "AND"
+      - - "Proof by "
+        - { em: "a preponderance of the evidence" }
+        - " is a different burden of proof from proof beyond a reasonable doubt. A fact is proved by a preponderance of the evidence if you conclude that it is more likely than not that the fact is true."
+    if: control_mental_condition_through
+people: { respondent: { label: "Respondent", uses: [ name ] } }

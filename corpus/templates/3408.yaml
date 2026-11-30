@@ -1,0 +1,51 @@
+# CALCRIM No. 3408. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3408"
+title: "Entrapment"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008"
+  body_sha256: "a48c0aec68b08c2b92d018cd07ff22844514788cd446fc043c70c3103a5b2d80"
+review: "machine-checked"
+questions:
+  - { id: his_her_agent, type: boolean, prompt: "Include “or (his/her) agent”?" }
+  - id: as_used_here_agent
+    type: boolean
+    prompt: "Include “As used here, an agent is a person who does something at the request,…”?"
+body:
+  - - "Entrapment is a defense. The defendant has the burden of proving this defense by a preponderance of the evidence. This is a different standard from proof beyond a reasonable doubt. To meet this burden, the defendant must prove that it is more likely than not that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " entrapped."
+  - - "A person is entrapped if a law enforcement officer "
+    - { opt: [ "or ", { pronoun: officer, forms: [ his, her ] }, " agent" ], if: his_her_agent }
+    - " engaged in conduct that would cause a normally law-abiding person to commit the crime."
+  - - "Some examples of entrapment might include conduct like badgering, persuasion by flattery or coaxing, repeated and insistent requests, or an appeal to friendship or sympathy."
+  - - "Another example of entrapment would be conduct that would make commission of the crime unusually attractive to a normally law-abiding person. Such conduct might include a guarantee that the act is not illegal or that the offense would go undetected, an offer of extraordinary benefit, or other similar conduct."
+  - - "If an officer "
+    - { opt: [ "or ", { pronoun: officer, forms: [ his, her ] }, " agent" ], if: his_her_agent }
+    - " simply gave the defendant an opportunity to commit the crime or merely tried to gain the defendant’s confidence through reasonable and restrained steps, that conduct is not entrapment."
+  - - "In evaluating this defense, you should focus primarily on the conduct of the officer. However, in deciding whether the officer’s conduct was likely to cause a normally law-abiding person to commit this crime, also consider other relevant circumstances, including events that happened before the crime, the defendant’s responses to the officer’s urging, the seriousness of the crime, and how difficult it would have been for law enforcement officers to discover that the crime had been committed."
+  - - "When deciding whether the defendant was entrapped, consider what a normally law-abiding person would have done in this situation. Do not consider the defendant’s particular intentions or character, or whether the defendant had a predisposition to commit the crime."
+  - - opt:
+        - "As used here, an "
+        - { em: agent }
+        - " is a person who does something at the request, suggestion, or direction of an officer. It is not necessary that the agent know the officer’s true identity, or that the agent realize that he or she is actually acting as an agent."
+      if: as_used_here_agent
+  - - "If the defendant has proved that it is more likely than not that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - field: "text.charged_crime_e_g"
+      hint: "insert charged crime, e.g., committed embezzlement"
+    - " because "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " entrapped, you must find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " not guilty of"
+  - [ { field: "text.charged_crime", hint: "insert charged crime" }, "." ]
+people: { officer: { label: "Officer" } }

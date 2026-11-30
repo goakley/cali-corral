@@ -1,0 +1,182 @@
+# CALCRIM No. 3415. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3415"
+title: "Lawful Use Defense (Health & Saf. Code, § 11362.1)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New September 2018"
+  body_sha256: "7bfcf1393e13a52d485ccdba39dd352e777e1395a80a1ed712b69e1eb10008fd"
+review: "machine-checked"
+questions:
+  - id: possess
+    type: multi
+    options:
+      - { id: o1, label: "Possess" }
+      - { id: o2, label: process }
+      - { id: o3, label: transport }
+      - { id: o4, label: purchase }
+      - { id: o5, label: obtain }
+      - { id: o6, label: "give away to persons 21 years of age or older" }
+    prompt: "Which apply? (one or more)"
+  - id: that_is_not_in
+    type: boolean
+    prompt: "Include “that is not in the form of concentrated cannabis.”?"
+  - id: possess_process_transport_purchase
+    type: boolean
+    prompt: "Include “(Possess[,]/[or] process[,]/[or] transport[,]/[or] purchase[,]/[or] o…”?"
+  - id: possess_process_transport_purchase_2
+    type: boolean
+    prompt: "Include “(Possess[,]/[or] process[,]/[or] transport[,]/[or] purchase[,]/[or] o…”?"
+  - id: possess_2
+    type: multi
+    options:
+      - { id: o1, label: "Possess" }
+      - { id: o2, label: plant }
+      - { id: o3, label: cultivate }
+      - { id: o4, label: harvest }
+      - { id: o5, label: dry }
+      - { id: o6, label: process }
+    prompt: "Which apply? (one or more)"
+  - id: possess_plant_cultivate_harvest
+    type: boolean
+    prompt: "Include “(Possess[,]/[or] plant[,]/[or] cultivate[,]/[or] harvest[,]/[or] dry[…”?"
+  - id: smoke_ingest_cannabis_cannabis
+    type: boolean
+    prompt: "Include “Smoke or ingest cannabis or cannabis products.”?"
+  - id: possess_3
+    type: multi
+    options:
+      - { id: o1, label: "Possess" }
+      - { id: o2, label: transport }
+      - { id: o3, label: purchase }
+      - { id: o4, label: obtain }
+      - { id: o5, label: use }
+      - { id: o6, label: manufacture }
+      - id: o7
+        label: "give away to persons 21 years of age or older without receiving compensation"
+    prompt: "Which apply? (one or more)"
+  - id: possess_transport_purchase_obtain
+    type: boolean
+    prompt: "Include “(Possess[,]/[or] transport[,]/[or] purchase[,]/[or] obtain[,]/[or] us…”?"
+  - id: possess_4
+    type: multi
+    options:
+      - { id: o1, label: possess }
+      - { id: o2, label: transport }
+      - { id: o3, label: purchase }
+      - { id: o4, label: obtain }
+      - { id: o5, label: "give away" }
+      - { id: o6, label: plant }
+      - { id: o7, label: cultivate }
+      - { id: o8, label: harvest }
+      - { id: o9, label: dry }
+      - { id: o10, label: process }
+    prompt: "Which apply? (one or more)"
+  - id: cannabis
+    type: multi
+    options:
+      - { id: o1, label: cannabis }
+      - { id: o2, label: "concentrated cannabis" }
+      - { id: o3, label: "cannabis products." }
+    prompt: "Which apply? (one or more)"
+  - id: it_also_includes_every
+    type: boolean
+    prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
+  - id: cannabis_means_all_part
+    type: boolean
+    prompt: "Include “Cannabis means all or part of the Cannabis sativa L. plant, whether g…”?"
+  - id: cannabis_does_not_include
+    type: boolean
+    prompt: "Include “Cannabis does not include industrial hemp. Industrial hemp means a fi…”?"
+  - id: under_law_person_becomes
+    type: boolean
+    prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
+body:
+  - [ "It is lawful for a person 21 years of age or older to do any of the following:" ]
+  - - opt:
+        - any: possess
+          options:
+            - [ "Possess", { sep: "," } ]
+            - [ { sep: or }, " process", { sep: "," } ]
+            - [ { sep: or }, " transport", { sep: "," } ]
+            - [ { sep: or }, " purchase", { sep: "," } ]
+            - [ { sep: or }, " obtain", { sep: "," } ]
+            - [ { sep: or }, " give away to persons 21 years of age or older" ]
+        - ", without receiving compensation, no more than 28.5 grams of cannabis "
+        - { opt: [ "that is not in the form of concentrated cannabis." ], if: that_is_not_in }
+      if: possess_process_transport_purchase
+  - - opt:
+        - any: possess
+          options:
+            - [ "Possess", { sep: "," } ]
+            - [ { sep: or }, " process", { sep: "," } ]
+            - [ { sep: or }, " transport", { sep: "," } ]
+            - [ { sep: or }, " purchase", { sep: "," } ]
+            - [ { sep: or }, " obtain", { sep: "," } ]
+            - [ { sep: or }, " give away to persons 21 years of age or older" ]
+        - " without receiving compensation, no more than eight grams of cannabis in the form of concentrated cannabis, including concentrated cannabis contained in cannabis products."
+      if: possess_process_transport_purchase_2
+  - - opt:
+        - any: possess_2
+          options:
+            - [ "Possess", { sep: "," } ]
+            - [ { sep: or }, " plant", { sep: "," } ]
+            - [ { sep: or }, " cultivate", { sep: "," } ]
+            - [ { sep: or }, " harvest", { sep: "," } ]
+            - [ { sep: or }, " dry", { sep: "," } ]
+            - [ { sep: or }, " process" ]
+        - " no more than six living cannabis plants and possess the cannabis produced by those plants."
+      if: possess_plant_cultivate_harvest
+  - - opt: [ "Smoke or ingest cannabis or cannabis products." ]
+      if: smoke_ingest_cannabis_cannabis
+  - - opt:
+        - any: possess_3
+          options:
+            - [ "Possess", { sep: "," } ]
+            - [ { sep: or }, " transport", { sep: "," } ]
+            - [ { sep: or }, " purchase", { sep: "," } ]
+            - [ { sep: or }, " obtain", { sep: "," } ]
+            - [ { sep: or }, " use", { sep: "," } ]
+            - [ { sep: or }, " manufacture", { sep: "," } ]
+            - - { sep: or }
+              - " give away to persons 21 years of age or older without receiving compensation"
+        - " cannabis accessories."
+      if: possess_transport_purchase_obtain
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not lawfully "
+    - any: possess_4
+      options:
+        - [ possess, { sep: "," } ]
+        - [ { sep: or }, " transport", { sep: "," } ]
+        - [ { sep: or }, " purchase", { sep: "," } ]
+        - [ { sep: or }, " obtain", { sep: "," } ]
+        - [ { sep: or }, " give away", { sep: "," } ]
+        - [ { sep: or }, " plant", { sep: "," } ]
+        - [ { sep: or }, " cultivate", { sep: "," } ]
+        - [ { sep: or }, " harvest", { sep: "," } ]
+        - [ { sep: or }, " dry", { sep: "," } ]
+        - [ { sep: or }, " process" ]
+    - " "
+    - any: cannabis
+      options:
+        - [ cannabis, { sep: "," } ]
+        - [ { sep: or }, " concentrated cannabis", { sep: "," } ]
+        - [ { sep: or }, " cannabis products." ]
+    - " If the People have not met this burden, you must find the defendant not guilty of this crime."
+  - - opt:
+        - { em: "Cannabis" }
+        - " means all or part of the "
+        - { em: "Cannabis sativa L." }
+        - " plant, whether growing or not, including the seeds and resin extracted from any part of the plant. "
+        - opt:
+            - "It also includes every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds, or resin."
+          if: it_also_includes_every
+      if: cannabis_means_all_part
+  - note: "If applicable, give the definition of industrial hemp: Health & Saf. Code, § 11018.5"
+  - - opt:
+        - "Cannabis does not include industrial hemp. Industrial hemp means a fiber or oilseed crop, or both, that only contain types of the plant Cannabis sativa L. with no more than three-tenths of 1 percent tetrahydrocannabinol from the dried flowering tops, whether growing or not. It may include the seeds of the plant; the resin extracted from any part of the plant; and every compound, manufacture, salt, derivative, mixture, or preparation of the plant, its seeds or resin produced from the seeds."
+      if: cannabis_does_not_include
+  - - opt:
+        - "Under the law, a person becomes one year older as soon as the first minute of his or her birthday has begun."
+      if: under_law_person_becomes

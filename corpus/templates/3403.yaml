@@ -1,0 +1,54 @@
+# CALCRIM No. 3403. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3403"
+title: "Necessity"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, September 2018"
+  body_sha256: "33939b0992d41e6f8a7914a04f0fd698f314e129f4b54716678dfa8901c0bcf6"
+review: "machine-checked"
+questions:
+  - id: himself_herself
+    type: multi
+    options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
+    prompt: "Which apply? (one or more)"
+body:
+  - - "The defendant is not guilty of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted because of legal necessity."
+  - [ "In order to establish this defense, the defendant must prove that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: defendant, forms: [ "He", "She" ] }
+          - " acted in an emergency to prevent a significant bodily harm or evil to "
+          - any: himself_herself
+            options:
+              - [ { pronoun: defendant, forms: [ himself, herself ], bare: true } ]
+              - [ { sep: or }, " someone else" ]
+        end: ";"
+      - n: "2"
+        text: [ { pronoun: defendant, forms: [ "He", "She" ] }, " had no adequate legal alternative" ]
+        end: ";"
+      - n: "3"
+        text: [ "The defendant’s acts did not create a greater danger than the one avoided" ]
+        end: ";"
+      - n: "4"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " actually believed that the act was necessary to prevent the threatened harm or evil"
+        end: ";"
+      - n: "5"
+        text:
+          - "A reasonable person would also have believed that the act was necessary under the circumstances"
+        end: ";"
+      - n: "6"
+        text: [ "The defendant did not substantially contribute to the emergency" ]
+        end: "."
+        and: "AND"
+  - - "The defendant has the burden of proving this defense by a preponderance of the evidence. This is a different standard of proof than proof beyond a reasonable doubt. To meet the burden of proof by a preponderance of the evidence, the defendant must prove that it is more likely than not that each of the six listed items is true."

@@ -1,0 +1,73 @@
+# CALCRIM No. 3451. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3451"
+title: "Present Mental Competence of Defendant"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2021"
+  body_sha256: "92887b6d698d19c99c1102b7dd935476b24d5d8c69384f50600bd6186b32dee6"
+review: "machine-checked"
+questions:
+  - id: defendant_people
+    type: choice
+    options: [ { id: o1, label: "the defendant" }, { id: o2, label: "the People" } ]
+    prompt: "Choose one"
+  - id: defendant_people_must_prove
+    type: choice
+    options:
+      - { id: o1, label: "(the defendant/the People) must prove" }
+      - { id: o2, label: "it must be proved" }
+    prompt: "Choose one"
+  - id: mental_disorder_developmental_disability
+    type: choice
+    options: [ { id: o1, label: "mental disorder" }, { id: o2, label: "developmental disability" } ]
+    prompt: "Choose one"
+  - id: developmental_disability_is_disability
+    type: boolean
+    prompt: "Include “A developmental disability is a disability that begins before a perso…”?"
+body:
+  - - "You must decide whether the defendant is mentally competent to stand trial. That is the only purpose of this proceeding. Do not consider whether the defendant is guilty or not guilty of any crime or whether "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " sane or insane at the time that any alleged crime was committed."
+  - - "The defendant is mentally competent to stand trial if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " can do all of the following:"
+  - elements:
+      - n: "1"
+        text:
+          - "Understand the nature and purpose of the criminal proceedings against "
+          - { pronoun: defendant, forms: [ him, her ] }
+        end: ";"
+      - n: "2"
+        text:
+          - "Assist, in a rational manner, "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " attorney in presenting "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " defense"
+        end: ";"
+      - n: "3"
+        text:
+          - "Understand "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " own status and condition in the criminal proceedings"
+        end: "."
+        and: "AND"
+  - - "The law presumes that a defendant is mentally competent. In order to overcome this presumption, "
+    - choice: defendant_people_must_prove
+      options:
+        - [ { choice: defendant_people, options: [ [ "the defendant" ], [ "the People" ] ] }, " must prove" ]
+        - [ "it must be proved" ]
+    - " that it is more likely than not that the defendant is now mentally incompetent because of a "
+    - choice: mental_disorder_developmental_disability
+      options: [ [ "mental disorder" ], [ "developmental disability" ] ]
+    - "."
+  - - opt:
+        - "A "
+        - { em: "developmental disability" }
+        - " is a disability that begins before a person is 18 years old and continues, or is expected to continue, for an indefinite period of time. It must be a substantial handicap and does not include other handicapping conditions that are solely physical in nature. Examples of developmental disabilities include intellectual disability, cerebral palsy, epilepsy, autism, and conditions closely related to intellectual disability or requiring treatment similar to that required for intellectually disabled individuals."
+      if: developmental_disability_is_disability

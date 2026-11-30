@@ -1,0 +1,38 @@
+{
+  "answers": {
+    "personality_adjustment_disorder": [
+      "o1",
+      "o3"
+    ],
+    "it_does_not_include": false,
+    "on": true,
+    "element_1": false,
+    "element_2": true,
+    "element_3": false,
+    "element_4": true,
+    "severe_mental_disorder_cannot": false,
+    "person_has_voluntarily_followed": true,
+    "substantial_danger_physical_harm": false,
+    "a": true,
+    "form_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "respondent": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "date_hearing_if_desired": "example date hearing if desired",
+    "specify_applicable_offense_s": "example specify applicable offense s"
+  }
+}

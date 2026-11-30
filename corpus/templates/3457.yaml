@@ -1,0 +1,161 @@
+# CALCRIM No. 3457. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3457"
+title: "Extension of Commitment as Offender With A Mental Health Disorder (Pen. Code, § 2970)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New December 2008; Revised September 2017, September 2020, September 2022"
+  body_sha256: "58e18b0b3b1fa97b998e239410e6154953638587e76c0804364777c04c42f2d4"
+review: "machine-checked"
+questions:
+  - id: at_time_his_her
+    type: boolean
+    prompt: "Include “at the time of (his/her) hearing before the Board of Parole Hearings”?"
+  - id: has_had
+    type: choice
+    options: [ { id: o1, label: has }, { id: o2, label: had } ]
+    prompt: "Choose one"
+  - id: is_was
+    type: choice
+    options: [ { id: o1, label: is }, { id: o2, label: was } ]
+    prompt: "Choose one"
+  - id: cannot_could_not
+    type: choice
+    options: [ { id: o1, label: cannot }, { id: o2, label: "could not" } ]
+    prompt: "Choose one"
+  - id: presently_represents_represented
+    type: choice
+    options: [ { id: o1, label: "presently represents" }, { id: o2, label: represented } ]
+    prompt: "Choose one"
+  - id: personality_adjustment_disorder
+    type: multi
+    options:
+      - { id: o1, label: "a personality or adjustment disorder" }
+      - { id: o2, label: epilepsy }
+      - { id: o3, label: "mental retardation or other developmental disabilities" }
+      - { id: o4, label: "addiction to or abuse of intoxicating substances" }
+    prompt: "Which apply? (one or more)"
+  - id: it_does_not_include
+    type: boolean
+    prompt: "Include “It does not include (a personality or adjustment disorder[,]/[or] epi…”?"
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Was physically violent except in self-defense(;/.…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“Made a serious threat of substantial physical har…”)?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“Intentionally caused property damage(;/.) [or]”)?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“Did not voluntarily follow the treatment plan”)?"
+  - id: severe_mental_disorder_cannot
+    type: boolean
+    prompt: "Give the paragraph beginning “A severe mental disorder cannot be kept in remission withou…”?"
+  - id: person_has_voluntarily_followed
+    type: boolean
+    prompt: "Include “A person has voluntarily followed the treatment plan if he or she has…”?"
+  - id: substantial_danger_physical_harm
+    type: boolean
+    prompt: "Include “A substantial danger of physical harm does not require proof of a rec…”?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
+body:
+  - - "The petition alleges that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is an offender with a mental health disorder."
+  - - "To prove this allegation, the People must prove beyond a reasonable doubt that "
+    - opt:
+        - "at the time of "
+        - { pronoun: respondent, forms: [ his, her ] }
+        - " hearing before the Board of Parole Hearings"
+      if: at_time_his_her
+    - ":"
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: respondent, forms: [ "He", "She" ] }
+          - " "
+          - { choice: has_had, options: [ [ { agree: respondent, sg: has, pl: have } ], [ had ] ] }
+          - " a severe mental disorder"
+        end: ";"
+      - n: "2"
+        text:
+          - "The severe mental disorder "
+          - { choice: is_was, options: [ [ is ], [ was ] ] }
+          - " not in remission or "
+          - { choice: cannot_could_not, options: [ [ cannot ], [ "could not" ] ] }
+          - " be kept in remission without continued treatment"
+        end: ";"
+      - n: "3"
+        text:
+          - "Because of "
+          - { pronoun: respondent, forms: [ his, her ] }
+          - " severe mental disorder, "
+          - { pronoun: respondent, forms: [ he, she ] }
+          - " "
+          - choice: presently_represents_represented
+            options: [ [ "presently ", { agree: respondent, sg: represents, pl: represent } ], [ represented ] ]
+          - " a substantial danger of physical harm to others"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "severe mental disorder" }
+    - " is an illness or disease or condition that substantially impairs the person’s thought, perception of reality, emotional process, or judgment; or that grossly impairs his or her behavior; or that demonstrates evidence of an acute brain syndrome for which prompt remission, in the absence of treatment, is unlikely. "
+    - opt:
+        - "It does not include "
+        - any: personality_adjustment_disorder
+          options:
+            - [ "a personality or adjustment disorder", { sep: "," } ]
+            - [ { sep: or }, " epilepsy", { sep: "," } ]
+            - [ { sep: or }, " mental retardation or other developmental disabilities", { sep: "," } ]
+            - [ { sep: or }, " addiction to or abuse of intoxicating substances" ]
+        - "."
+      if: it_does_not_include
+  - - { em: "Remission" }
+    - " means that the external signs and symptoms of the severe mental disorder are controlled by either psychotropic medication or psychosocial support."
+  - opt:
+      - - "A severe mental disorder cannot be "
+        - { em: "kept in remission without treatment" }
+        - " if, during the period of the year prior to "
+        - { field: "text.date_trial_commenced", hint: "insert the date the trial commenced" }
+        - " , the person:"
+      - { note: "Give one or more alternatives, as applicable." }
+      - elements:
+          - n: "1"
+            text: [ "Was physically violent except in self-defense" ]
+            end: "(;/.) [or]"
+            if: element_1
+          - n: "2"
+            text:
+              - "Made a serious threat of substantial physical harm upon the person of another so as to cause the target of the threat to reasonably fear for his or her safety or the safety of his or her immediate family"
+            end: "(;/.) [or]"
+            if: element_2
+          - n: "3"
+            text: [ "Intentionally caused property damage" ]
+            end: "(;/.) [or]"
+            if: element_3
+          - n: "4"
+            text: [ "Did not voluntarily follow the treatment plan" ]
+            end: "."
+            if: element_4
+    if: severe_mental_disorder_cannot
+  - - opt:
+        - "A person has voluntarily followed the treatment plan if he or she has acted as a reasonable person would in following the treatment plan."
+      if: person_has_voluntarily_followed
+  - - opt:
+        - "A "
+        - { em: "substantial danger of physical harm" }
+        - " does not require proof of a recent overt act."
+      if: substantial_danger_physical_harm
+  - - "You will receive "
+    - { opt: [ a ], if: a }
+    - " verdict form"
+    - { opt: [ s ], if: form_plural }
+    - " on which to indicate your finding of whether the allegation that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is an offender with a mental health disorder is true or not true. To find the allegation true or not true, all of you must agree. You may not find it to be true unless all of you agree the People have proved it beyond a reasonable doubt."
+people: { respondent: { label: "Respondent", uses: [ name ] } }

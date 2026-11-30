@@ -1,0 +1,46 @@
+# CALCRIM No. 3426. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3426"
+title: "Voluntary Intoxication (Pen. Code, § 29.4)"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised August 2012, August 2013, February 2015, March 2019, September 2024,* October 2026*"
+  body_sha256: "d38a57f6cd84826e89e0736213a0fa989c0414f1df3ee654a27eb4cd26e89ec3"
+review: "machine-checked"
+questions:
+  - { id: failed_do_act, type: boolean, prompt: "Include “or failed to do an act”?" }
+  - { id: failed_act, type: boolean, prompt: "Include “or failed to act”?" }
+  - id: voluntary_intoxication_is_not
+    type: boolean
+    prompt: "Include “Voluntary intoxication is not a defense to ___.”?"
+body:
+  - - "You may consider evidence, if any, of the defendant’s voluntary intoxication only in a limited way. You may consider that evidence only in deciding whether the defendant acted "
+    - { opt: [ "or failed to do an act" ], if: failed_do_act }
+    - " with "
+    - field: "text.specific_mental_state_required"
+      hint: "insert specific mental state required, e.g., “the intent to permanently deprive the owner of his or her property” or “knowledge that . . .” or “the intent to do the act required”"
+    - "."
+  - - "A person is "
+    - { em: "voluntarily intoxicated" }
+    - " if he or she becomes intoxicated by willingly using any intoxicating drug, drink, or other substance knowing that it could produce an intoxicating effect, or willingly assuming the risk of that effect."
+  - - "In connection with the charge of "
+    - field: "text.first_charged_offense_requiring"
+      hint: "insert first charged offense requiring specific intent or mental state"
+    - ", the People have the burden of proving beyond a reasonable doubt that the defendant acted "
+    - { opt: [ "or failed to act" ], if: failed_act }
+    - " with "
+    - field: "text.specific_mental_state_required_2"
+      hint: "insert specific mental state required, e.g., “the intent to permanently deprive the owner of his or her property” or “knowledge that . . .”"
+    - ". If the People have not met this burden, you must find the defendant not guilty of "
+    - field: "text.first_charged_offense_requiring_2"
+      hint: "insert first charged offense requiring specific mental state"
+    - "."
+  - { note: "Repeat this paragraph for each offense requiring a specific mental state." }
+  - - "You may not consider evidence of voluntary intoxication for any other purpose. "
+    - opt:
+        - "Voluntary intoxication is not a defense to "
+        - { field: "text.general_intent_offense_s", hint: "insert general intent offense[s]" }
+        - "."
+      if: voluntary_intoxication_is_not

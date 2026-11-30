@@ -1,0 +1,59 @@
+# CALCRIM No. 3425. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3425"
+title: "Unconsciousness"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, August 2013, September 2024*"
+  body_sha256: "d542368229cf40069b4ebb2669a725cd18e50c85bc092c0474324cae06c8a3c3"
+review: "machine-checked"
+questions:
+  - id: someone_may_be_unconscious
+    type: boolean
+    prompt: "Include “Someone may be unconscious even though able to move.”?"
+  - id: blackout
+    type: multi
+    options:
+      - { id: o1, label: "a blackout" }
+      - { id: o2, label: "an epileptic seizure" }
+      - { id: o3, label: "involuntary intoxication" }
+      - { id: o4, label: "___" }
+    prompt: "Which apply? (one or more)"
+  - id: defense_unconsciousness_may_not
+    type: boolean
+    prompt: "Include “The defense of unconsciousness may not be based on voluntary intoxica…”?"
+body:
+  - - "The defendant is not guilty of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted while unconscious. Someone is unconscious when he or she is not conscious of his or her actions. "
+    - opt: [ "Someone may be unconscious even though able to move." ]
+      if: someone_may_be_unconscious
+  - - "Unconsciousness may be caused by "
+    - any: blackout
+      options:
+        - [ "a blackout", { sep: "," } ]
+        - [ { sep: or }, " an epileptic seizure", { sep: "," } ]
+        - [ { sep: or }, " involuntary intoxication", { sep: "," } ]
+        - [ { sep: or }, " ", { field: "text.similar_condition", hint: "insert a similar condition" } ]
+    - "."
+  - - opt: [ "The defense of unconsciousness may not be based on voluntary intoxication." ]
+      if: defense_unconsciousness_may_not
+  - - "The People must prove beyond a reasonable doubt that the defendant was conscious when "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted. If there is proof beyond a reasonable doubt that the defendant acted as if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " were conscious, you should conclude that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " conscious, unless based on all the evidence, you have a reasonable doubt that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { agree: defendant, sg: was, pl: were }
+    - " conscious, in which case you must find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " not guilty."

@@ -1,0 +1,109 @@
+# CALCRIM No. 3454A. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3454A"
+title: "Hearing to Determine Current Status Under Sexually Violent Predator Act (Welf. & Inst. Code, § 6605)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New April 2011; Revised February 2012"
+  body_sha256: "5fc50caea58d9a4c03b046a8f976150fb319a57f2e0434453897bc2ef32fa495"
+review: "machine-checked"
+questions:
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“It is necessary to keep (him/her) in (custody in…”)?"
+  - id: custody_in_secure
+    type: multi
+    options:
+      - { id: o1, label: "custody in a secure facility" }
+      - { id: o2, label: "a state-operated conditional release program" }
+    prompt: "Which apply? (one or more)"
+  - id: you_may_consider_evidence
+    type: boolean
+    prompt: "Include “You may consider evidence that ___ failed to participate in or comple…”?"
+  - id: you_may_not_conclude
+    type: boolean
+    prompt: "Include “You may not conclude that ___ is currently a sexually violent predato…”?"
+  - { id: conviction_plural, type: boolean, prompt: "Include the “s” in “conviction[s]”?" }
+body:
+  - - "The People allege that "
+    - { field: "petitioner.name", hint: "insert name of petitioner" }
+    - " currently is a sexually violent predator."
+  - [ "To prove this allegation, the People must prove beyond a reasonable doubt that:" ]
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: petitioner, forms: [ "He", "She" ] }
+          - " "
+          - { agree: petitioner, sg: has, pl: have }
+          - " a diagnosed mental disorder"
+        end: ";"
+      - n: "2"
+        text:
+          - "As a result of that diagnosed mental disorder, "
+          - { pronoun: petitioner, forms: [ he, she ] }
+          - " "
+          - { agree: petitioner, sg: is, pl: are }
+          - " a danger to the health and safety of others because it is likely that "
+          - { pronoun: petitioner, forms: [ he, she ] }
+          - " will engage in sexually violent predatory criminal behavior"
+        end: "(;/.)"
+        and: "[AND]"
+      - note: "Give element 3 when evidence has been introduced at trial on the issue of amenability to voluntary treatment in the community"
+        governs: [ element_3 ]
+      - n: "3"
+        text:
+          - "It is necessary to keep "
+          - { pronoun: petitioner, forms: [ him, her ] }
+          - " in "
+          - any: custody_in_secure
+            options:
+              - [ "custody in a secure facility" ]
+              - [ { sep: or }, " a state-operated conditional release program" ]
+          - " to ensure the health and safety of others"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "The term "
+    - { em: "diagnosed mental disorder" }
+    - " includes conditions either existing at birth or acquired after birth that affect a person’s ability to control emotions and behavior and predispose that person to commit criminal sexual acts to an extent that makes him or her a menace to the health and safety of others."
+  - - "A person is "
+    - { em: "likely to engage in sexually violent predatory criminal behavior" }
+    - " if there is a substantial danger, that is, a serious and well-founded risk that the person will engage in such conduct if released in the community."
+  - - "The likelihood that the person will engage in such conduct does not have to be greater than 50 percent."
+  - - "Sexually violent criminal behavior is "
+    - { em: predatory }
+    - " if it is directed toward a stranger, a person of casual acquaintance with whom no substantial relationship exists, or a person with whom a relationship has been established or promoted for the primary purpose of victimization."
+  - note: "Give the following paragraph if evidence of the petitioner’s failure to participate in or complete treatment is offered as proof that petitioner’s condition has not changed"
+  - - opt:
+        - "You may consider evidence that "
+        - { field: "petitioner.name", hint: "insert name of petitioner" }
+        - " failed to participate in or complete the State Department of Mental Health Sex Offender Commitment Program as an indication that "
+        - { pronoun: petitioner, forms: [ his, her ] }
+        - " condition as a sexually violent predator has not changed. The meaning and importance of that evidence is for you to decide."
+      if: you_may_consider_evidence
+  - note: "Give the following paragraph if the jury has been told about the petitioner’s underlying conviction"
+  - - opt:
+        - "You may not conclude that "
+        - { field: "petitioner.name", hint: "insert name of petitioner" }
+        - " is currently a sexually violent predator based solely on "
+        - { pronoun: petitioner, forms: [ his, her ] }
+        - " prior conviction"
+        - { opt: [ s ], if: conviction_plural }
+        - " without additional evidence that "
+        - { pronoun: petitioner, forms: [ he, she ] }
+        - " currently "
+        - { agree: petitioner, sg: has, pl: have }
+        - " such a diagnosed mental disorder."
+      if: you_may_not_conclude
+  - - "In order to prove that "
+    - { field: "petitioner.name", hint: "insert name of petitioner" }
+    - " is a danger to the health and safety of others, the People do not need to prove a recent overt act committed while "
+    - { pronoun: petitioner, forms: [ he, she ] }
+    - " "
+    - { agree: petitioner, sg: was, pl: were }
+    - " in custody. A "
+    - { em: "recent overt act" }
+    - " is a criminal act that shows a likelihood that the actor may engage in sexually violent predatory criminal behavior."
+people: { petitioner: { label: "Petitioner", uses: [ name ] } }

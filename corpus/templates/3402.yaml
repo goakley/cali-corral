@@ -1,0 +1,57 @@
+# CALCRIM No. 3402. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3402"
+title: "Duress or Threats"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised June 2007, April 2008"
+  body_sha256: "f617d8215937f6281121605e09682e4d7a8f3013f6df0350f743279f10c23626"
+review: "machine-checked"
+questions:
+  - id: his_her
+    type: multi
+    options: [ { id: o1, label: "his/her" }, { id: o2, label: "someone else’s" } ]
+    prompt: "Which apply? (one or more)"
+  - id: people_must_prove_beyond
+    type: boolean
+    prompt: "Include “The People must prove beyond a reasonable doubt that the defendant di…”?"
+  - id: this_defense_does_not
+    type: boolean
+    prompt: "Include “This defense does not apply to the crime of ___.”?"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+body:
+  - - "The defendant is not guilty of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " acted under duress. The defendant acted under duress if, because of threat or menace, "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " believed that "
+    - any: his_her
+      options:
+        - [ { pronoun: defendant, forms: [ his, her ], bare: true } ]
+        - [ { sep: or }, " someone else’s" ]
+    - " life would be in immediate danger if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " refused a demand or request to commit the crime"
+    - { opt: [ s ], if: crime_plural }
+    - ". The demand or request may have been express or implied."
+  - - "The defendant’s belief that "
+    - any: his_her
+      options:
+        - [ { pronoun: defendant, forms: [ his, her ], bare: true } ]
+        - [ { sep: or }, " someone else’s" ]
+    - " life was in immediate danger must have been reasonable. When deciding whether the defendant’s belief was reasonable, consider all the circumstances as they were known to and appeared to the defendant and consider what a reasonable person in the same position as the defendant would have believed."
+  - - "A threat of future harm is not sufficient; the danger to life must have been immediate."
+  - - opt:
+        - "The People must prove beyond a reasonable doubt that the defendant did not act under duress. If the People have not met this burden, you must find the defendant not guilty of "
+        - { field: "text.crime_s", hint: "insert crime[s]" }
+        - "."
+      if: people_must_prove_beyond
+  - - opt:
+        - "This defense does not apply to the crime of "
+        - { field: "text.charge_s_murder_see", hint: "insert charge[s] of murder; see Bench Notes" }
+        - "."
+      if: this_defense_does_not

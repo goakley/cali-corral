@@ -1,0 +1,37 @@
+# CALCRIM No. 3412. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3412"
+title: "Compassionate Use (Health & Saf. Code, § 11362.5)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2015; Revised September 2018, March 2019"
+  body_sha256: "fdd79667b64ce4538df8030c7c52cd657b13458262b2bcaed04b8482c557f7c3"
+review: "machine-checked"
+questions:
+  - id: for_personal_medical
+    type: multi
+    options:
+      - { id: o1, label: "for personal medical purposes" }
+      - { id: o2, label: "as the primary caregiver of a patient with a medical need" }
+    prompt: "Which apply? (one or more)"
+  - { id: approved, type: boolean, prompt: "Include “or approved”?" }
+  - id: primary_caregiver_is_someone
+    type: boolean
+    prompt: "Include “A primary caregiver is someone who has consistently assumed responsib…”?"
+body:
+  - - "Possession or cultivation of cannabis is lawful if authorized by the Compassionate Use Act. The Compassionate Use Act allows a person to possess or cultivate cannabis "
+    - any: for_personal_medical
+      options:
+        - [ "for personal medical purposes" ]
+        - [ { sep: or }, " as the primary caregiver of a patient with a medical need" ]
+    - " when a physician has recommended "
+    - { opt: [ "or approved" ], if: approved }
+    - " such use. The amount of cannabis possessed or cultivated must be reasonably related to the patient’s current medical needs."
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant was not authorized to possess or cultivate cannabis for medical purposes. If the People have not met this burden, you must find the defendant not guilty of this crime."
+  - - opt:
+        - "A "
+        - { em: "primary caregiver" }
+        - " is someone who has consistently assumed responsibility for the housing, health, or safety of a patient who may legally possess or cultivate cannabis."
+      if: primary_caregiver_is_someone

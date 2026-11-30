@@ -1,0 +1,49 @@
+# CALCRIM No. 3428. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3428"
+title: "Mental Impairment: Defense to Required Mental State (Pen. Code, § 28)"
+source:
+  file: "calcrim-2026-supplement"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised March 2017, October 2026"
+  body_sha256: "3bdd46ea61afa2125448643effc83b830cc0aed428098b38a09ca705b28d1135"
+review: "machine-checked"
+questions:
+  - id: disease
+    type: multi
+    options:
+      - { id: o1, label: disease }
+      - { id: o2, label: defect }
+      - { id: o3, label: disorder }
+    prompt: "Which apply? (one or more)"
+  - { id: failed_act, type: boolean, prompt: "Include “or failed to act”?" }
+  - id: do_not_consider_evidence
+    type: boolean
+    prompt: "Include “Do not consider evidence of mental (disease[,]/[or] defect[,]/[or] di…”?"
+body:
+  - - "You have heard evidence that the defendant may have suffered from a mental "
+    - any: disease
+      options: [ [ disease, { sep: "," } ], [ { sep: or }, " defect", { sep: "," } ], [ { sep: or }, " disorder" ] ]
+    - ". You may consider this evidence only for the limited purpose of deciding whether, at the time of the charged crime, the defendant acted "
+    - { opt: [ "or failed to act" ], if: failed_act }
+    - " with the mental state required for that crime."
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant acted "
+    - { opt: [ "or failed to act" ], if: failed_act }
+    - " with the required mental state, specifically: "
+    - field: "text.specific_mental_state_required"
+      hint: "insert specific mental state required, e.g., “malice aforethought,” “the intent to permanently deprive the owner of his or her property,” or “knowledge that . . .”"
+    - ". If the People have not met this burden, you must find the defendant not guilty of "
+    - { field: "text.name_alleged_offense", hint: "insert name of alleged offense" }
+    - "."
+  - { note: "Repeat this paragraph for each offense requiring a specific mental state." }
+  - - opt:
+        - "Do not consider evidence of mental "
+        - any: disease
+          options: [ [ disease, { sep: "," } ], [ { sep: or }, " defect", { sep: "," } ], [ { sep: or }, " disorder" ] ]
+        - " when deciding if "
+        - { field: "text.name_nontarget_offense", hint: "insert name of nontarget offense" }
+        - " was a natural and probable consequence of "
+        - { field: "text.name_target_offense", hint: "insert name of target offense" }
+        - "."
+      if: do_not_consider_evidence

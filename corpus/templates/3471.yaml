@@ -1,0 +1,86 @@
+# CALCRIM No. 3471. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3471"
+title: "Right to Self-Defense: Mutual Combat or Initial Aggressor"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, December 2008, April 2011, February 2013"
+  body_sha256: "fa4f3dfd43535bcd8dbf72e96f9b1fe70e34b6dde9972a926fd5adf8e188d0ca"
+review: "machine-checked"
+questions:
+  - { id: who, type: boolean, prompt: "Include “or who”?" }
+  - id: engages_in_mutual_combat
+    type: choice
+    options:
+      - { id: o1, label: "engages in mutual combat" }
+      - { id: o2, label: "[or who] starts a fight" }
+    prompt: "Choose one"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“(He/She) gave (his/her) opponent a chance to stop…”)?"
+  - id: or_or
+    type: choice
+    options: [ { id: o1, label: "," }, { id: o2, label: or } ]
+    prompt: "Choose one"
+  - id: give_opponent_chance_stop
+    type: boolean
+    prompt: "Include “, or give the opponent a chance to stop fighting”?"
+  - id: however_if_defendant_used
+    type: boolean
+    prompt: "Include “However, if the defendant used only non-deadly force, and the opponen…”?"
+  - id: fight_is_mutual_combat
+    type: boolean
+    prompt: "Include “A fight is mutual combat when it began or continued by mutual consent…”?"
+body:
+  - - "A person who "
+    - choice: engages_in_mutual_combat
+      options: [ [ "engages in mutual combat" ], [ { opt: [ "or who" ], if: who }, " starts a fight" ] ]
+    - " has a right to self-defense only if:"
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: defendant, forms: [ "He", "She" ] }
+          - " actually and in good faith tried to stop fighting"
+        end: ";"
+      - n: "2"
+        text:
+          - { pronoun: defendant, forms: [ "He", "She" ] }
+          - " indicated, by word or by conduct, to "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " opponent, in a way that a reasonable person would understand, that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " wanted to stop fighting and that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had stopped fighting"
+        end: "(;/.)"
+        and: "[AND]"
+      - { note: "Give element 3 in cases of mutual combat.", governs: [ element_3 ] }
+      - n: "3"
+        text:
+          - { pronoun: defendant, forms: [ "He", "She" ] }
+          - " gave "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " opponent a chance to stop fighting"
+        end: "."
+        and: "AND"
+        if: element_3
+  - - "If the defendant meets these requirements, "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " then had a right to self-defense if the opponent continued to fight."
+  - - opt:
+        - "However, if the defendant used only non-deadly force, and the opponent responded with such sudden and deadly force that the defendant could not withdraw from the fight, then the defendant had the right to defend "
+        - { pronoun: defendant, forms: [ himself, herself ] }
+        - " with deadly force and was not required to try to stop fighting"
+        - { choice: or_or, options: [ [ "," ], [ or ] ] }
+        - " communicate the desire to stop to the opponent"
+        - opt: [ ", or give the opponent a chance to stop fighting" ]
+          if: give_opponent_chance_stop
+        - "."
+      if: however_if_defendant_used
+  - - opt:
+        - "A fight is "
+        - { em: "mutual combat" }
+        - " when it began or continued by mutual consent or agreement. That agreement may be expressly stated or implied and must occur before the claim to self-defense arose."
+      if: fight_is_mutual_combat

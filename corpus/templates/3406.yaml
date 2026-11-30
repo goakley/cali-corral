@@ -1,0 +1,58 @@
+# CALCRIM No. 3406. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3406"
+title: "Mistake of Fact"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, December 2008, August 2014, September 2018, September 2022, February 2025, February 2026"
+  body_sha256: "dc51961181d3400895b607b693f1345e1d8e55809c29867194a568a602d11372"
+review: "machine-checked"
+questions:
+  - { id: reasonably, type: boolean, prompt: "Include “reasonably”?" }
+  - { id: reasonably_2, type: boolean, prompt: "Include “reasonably and”?" }
+  - id: if_you_find_that
+    type: boolean
+    prompt: "Include “and if you find that belief was reasonable”?"
+  - id: that_crime_those_crimes
+    type: choice
+    options: [ { id: o1, label: "that crime" }, { id: o2, label: "those crimes" } ]
+    prompt: "Choose one"
+body:
+  - - "The defendant is not guilty of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " did not have the intent or mental state required to commit the crime because "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { opt: [ reasonably ], if: reasonably }
+    - " did not know a fact or "
+    - { opt: [ "reasonably and" ], if: reasonably_2 }
+    - " mistakenly believed a fact."
+  - - "If the defendant’s conduct would have been lawful under the facts as "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " "
+    - { opt: [ reasonably ], if: reasonably }
+    - " believed them to be, "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " did not commit "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - "."
+  - - "If you find that the defendant actually believed that "
+    - { field: "text.alleged_mistaken_facts", hint: "insert alleged mistaken facts" }
+    - " "
+    - { opt: [ "and if you find that belief was reasonable" ], if: if_you_find_that }
+    - ", "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " did not have the intent or mental state required for "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - "."
+  - - "If you have a reasonable doubt about whether the defendant had the intent or mental state required for "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - ", you must find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " not guilty of "
+    - { choice: that_crime_those_crimes, options: [ [ "that crime" ], [ "those crimes" ] ] }
+    - "."

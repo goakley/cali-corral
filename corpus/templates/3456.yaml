@@ -1,0 +1,158 @@
+# CALCRIM No. 3456. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3456"
+title: "Initial Commitment of Offender With A Mental Health Disorder as Condition of Parole (Pen. Code, § 2970)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New December 2008; Revised August 2014, September 2017, September 2020, September 2022"
+  body_sha256: "a2b4f0a997375c9f5c3eb9359bba42b9c120ffa0b857854e191e7d3409e2ddcd"
+review: "machine-checked"
+questions:
+  - id: personality_adjustment_disorder
+    type: multi
+    options:
+      - { id: o1, label: "a personality or adjustment disorder" }
+      - { id: o2, label: epilepsy }
+      - { id: o3, label: "mental retardation or other developmental disabilities" }
+      - { id: o4, label: "addiction to or abuse of intoxicating substances" }
+    prompt: "Which apply? (one or more)"
+  - id: it_does_not_include
+    type: boolean
+    prompt: "Include “It does not include (a personality or adjustment disorder[,]/[or] epi…”?"
+  - { id: on, type: boolean, prompt: "Include “on ___”?" }
+  - id: element_1
+    type: boolean
+    prompt: "Include element 1 (“Was physically violent except in self-defense(;/.…”)?"
+  - id: element_2
+    type: boolean
+    prompt: "Include element 2 (“Made a serious threat of substantial physical har…”)?"
+  - id: element_3
+    type: boolean
+    prompt: "Include element 3 (“Intentionally caused property damage(;/.) [or]”)?"
+  - id: element_4
+    type: boolean
+    prompt: "Include element 4 (“Did not voluntarily follow the treatment plan”)?"
+  - id: severe_mental_disorder_cannot
+    type: boolean
+    prompt: "Give the paragraph beginning “A severe mental disorder cannot be kept in remission withou…”?"
+  - id: person_has_voluntarily_followed
+    type: boolean
+    prompt: "Include “A person has voluntarily followed the treatment plan if he or she has…”?"
+  - id: substantial_danger_physical_harm
+    type: boolean
+    prompt: "Include “A substantial danger of physical harm does not require proof of a rec…”?"
+  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
+body:
+  - - "The petition alleges that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is an offender with a mental health disorder."
+  - - "To prove this allegation, the People must prove beyond a reasonable doubt that at the time of "
+    - { pronoun: respondent, forms: [ his, her ] }
+    - " hearing before the Board of Parole Hearings:"
+  - elements:
+      - n: "1"
+        text:
+          - { pronoun: respondent, forms: [ "He", "She" ] }
+          - " "
+          - { agree: respondent, sg: was, pl: were }
+          - " convicted of "
+          - field: "text.specify_applicable_offense_s"
+            hint: "specify applicable offense(s) from Penal Code section 2962, subdivision (e)(2)"
+          - " and received a prison sentence for a fixed period of time"
+        end: ";"
+      - n: "2"
+        text: [ { pronoun: respondent, forms: [ "He", "She" ] }, " had a severe mental disorder" ]
+        end: ";"
+      - n: "3"
+        text:
+          - "The severe mental disorder was one of the causes of the crime for which "
+          - { pronoun: respondent, forms: [ he, she ] }
+          - " "
+          - { agree: respondent, sg: was, pl: were }
+          - " sentenced to prison or was an aggravating factor in the commission of the crime"
+        end: ";"
+      - n: "4"
+        text:
+          - { pronoun: respondent, forms: [ "He", "She" ] }
+          - " "
+          - { agree: respondent, sg: was, pl: were }
+          - " treated for the severe mental disorder in a state or federal prison, a county jail, or a state hospital for 90 days or more within the year before "
+          - { pronoun: respondent, forms: [ his, her ] }
+          - " parole release date"
+        end: ";"
+      - n: "5"
+        text:
+          - "The severe mental disorder either was not in remission, or could not be kept in remission without treatment"
+        end: ";"
+      - n: "6"
+        text:
+          - "Because of "
+          - { pronoun: respondent, forms: [ his, her ] }
+          - " severe mental disorder, "
+          - { pronoun: respondent, forms: [ he, she ] }
+          - " represented a substantial danger of physical harm to others"
+        end: "."
+        and: "AND"
+  - - "A "
+    - { em: "severe mental disorder" }
+    - " is an illness or disease or condition that substantially impairs the person’s thought, perception of reality, emotional process, or judgment; or that grossly impairs his or her behavior; or that demonstrates evidence of an acute brain syndrome for which prompt remission, in the absence of treatment, is unlikely. "
+    - opt:
+        - "It does not include "
+        - any: personality_adjustment_disorder
+          options:
+            - [ "a personality or adjustment disorder", { sep: "," } ]
+            - [ { sep: or }, " epilepsy", { sep: "," } ]
+            - [ { sep: or }, " mental retardation or other developmental disabilities", { sep: "," } ]
+            - [ { sep: or }, " addiction to or abuse of intoxicating substances" ]
+        - "."
+      if: it_does_not_include
+  - - { em: "Remission" }
+    - " means that the external signs and symptoms of the severe mental disorder are controlled by either psychotropic medication or psychosocial support."
+  - opt:
+      - - "A severe mental disorder cannot be "
+        - { em: "kept in remission without treatment" }
+        - " if during the year before the Board of Parole hearing, "
+        - opt:
+            - "on "
+            - { field: "text.date_hearing_if_desired", hint: "insert date of hearing, if desired" }
+          if: on
+        - ", the person:"
+      - { note: "Give one or more alternatives, as applicable" }
+      - elements:
+          - n: "1"
+            text: [ "Was physically violent except in self-defense" ]
+            end: "(;/.) [or]"
+            if: element_1
+          - n: "2"
+            text:
+              - "Made a serious threat of substantial physical harm upon the person of another so as to cause the target of the threat to reasonably fear for his or her safety or the safety of his or her immediate family"
+            end: "(;/.) [or]"
+            if: element_2
+          - n: "3"
+            text: [ "Intentionally caused property damage" ]
+            end: "(;/.) [or]"
+            if: element_3
+          - n: "4"
+            text: [ "Did not voluntarily follow the treatment plan" ]
+            end: "."
+            if: element_4
+    if: severe_mental_disorder_cannot
+  - - opt:
+        - "A person has voluntarily followed the treatment plan if he or she has acted as a reasonable person would in following the treatment plan."
+      if: person_has_voluntarily_followed
+  - - opt:
+        - "A "
+        - { em: "substantial danger of physical harm" }
+        - " does not require proof of a recent overt act."
+      if: substantial_danger_physical_harm
+  - - "You will receive "
+    - { opt: [ a ], if: a }
+    - " verdict form"
+    - { opt: [ s ], if: form_plural }
+    - " on which to indicate your finding of whether the allegation that "
+    - { field: "respondent.name", hint: "insert name of respondent" }
+    - " is an offender with a mental health disorder is true or not true. To find the allegation true or not true, all of you must agree. You may not find it to be true unless all of you agree the People have proved it beyond a reasonable doubt."
+people: { respondent: { label: "Respondent", uses: [ name ] } }

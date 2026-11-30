@@ -1,0 +1,27 @@
+{
+  "answers": {
+    "failed_act": true,
+    "defendant_is_not_guilty": true,
+    "criminal_ordinary": "o2",
+    "criminal_ordinary_negligence_is": true,
+    "criminal_negligence_involves_more": true,
+    "does_something_that": [
+      "o1",
+      "o2"
+    ],
+    "ordinary_negligence_is_failure": true,
+    "defendant_is_not_guilty_2": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "crime_s": "example crime s"
+  }
+}

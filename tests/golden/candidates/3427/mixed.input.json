@@ -1,0 +1,25 @@
+{
+  "answers": {
+    "intent": [
+      "o1"
+    ],
+    "or": false,
+    "or_2": true,
+    "or_3": false,
+    "force": [
+      "o1",
+      "o3"
+    ],
+    "without_any_fault_on": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {}
+}

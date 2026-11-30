@@ -1,0 +1,77 @@
+# CALCRIM No. 3411. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3411"
+title: "Mistake of Law As a Defense"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New August 2013; Revised October 2021, February 2026"
+  body_sha256: "ab9d679bf6f96f362a1657029a6d4a7dea5efd6ad2b28cb4299f99ac2c0bce38"
+review: "machine-checked"
+questions:
+  - id: i_have_already_explained
+    type: boolean
+    prompt: "Include “I have already explained that it is not a defense to the crime[s] of…”?"
+  - id: intent
+    type: multi
+    options: [ { id: o1, label: intent }, { id: o2, label: "mental state" } ]
+    prompt: "Which apply? (one or more)"
+  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+  - { id: require_plural, type: boolean, prompt: "Include the “s” in “require[s]”?" }
+body:
+  - - opt:
+        - "I have already explained that it is not a defense to the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - { field: "text.crime_s", hint: "insert crime[s]" }
+        - " that the defendant did not know "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " breaking the law or that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " believed "
+        - { pronoun: defendant, forms: [ his, her ] }
+        - " act was lawful. But when you consider the crime"
+        - { opt: [ s ], if: crime_plural }
+        - " of "
+        - { field: "text.crime_s", hint: "insert crime[s]" }
+        - ", a different rule applies."
+      if: i_have_already_explained
+  - - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " require"
+    - { opt: [ s ], if: require_plural }
+    - " that a defendant act with a specific "
+    - { any: intent, options: [ [ intent ], [ { sep: "and/or" }, " mental state" ] ] }
+    - ". The act and the "
+    - { any: intent, options: [ [ intent ], [ { sep: "and/or" }, " mental state" ] ] }
+    - " required are explained in the instruction for "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."
+  - - "The defendant is not guilty of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - " if "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " made an honest or good faith mistake about the law, if that mistake shows that "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " did not have the "
+    - { any: intent, options: [ [ intent ], [ { sep: "and/or" }, " mental state" ] ] }
+    - " required for the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " of "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - "."
+  - - "If you have a reasonable doubt about whether the defendant had the "
+    - { any: intent, options: [ [ intent ], [ { sep: "and/or" }, " mental state" ] ] }
+    - " required for "
+    - { field: "text.crime_s", hint: "insert crime[s]" }
+    - ", you must find "
+    - { pronoun: defendant, forms: [ him, her ] }
+    - " not guilty of "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - "."

@@ -1,0 +1,104 @@
+# CALCRIM No. 3404. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3404"
+title: "Accident (Pen. Code, § 195)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised April 2008, August 2012, September 2017, March 2022"
+  body_sha256: "0b84c948fe6bc534e447a69a890c75d4e50b9186e83d4b6f3fa80b8348866981"
+review: "machine-checked"
+questions:
+  - { id: failed_act, type: boolean, prompt: "Include “or failed to act”?" }
+  - id: defendant_is_not_guilty
+    type: boolean
+    prompt: "Include “The defendant is not guilty of ___ if (he/she) acted [or failed to ac…”?"
+  - id: criminal_ordinary
+    type: choice
+    options: [ { id: o1, label: criminal }, { id: o2, label: ordinary } ]
+    prompt: "Choose one"
+  - id: criminal_ordinary_negligence_is
+    type: boolean
+    prompt: "Include “(Criminal/Ordinary) negligence is defined in another instruction.”?"
+  - id: criminal_negligence_involves_more
+    type: boolean
+    prompt: "Give the paragraph beginning “Criminal negligence involves more than ordinary carelessnes…”?"
+  - id: does_something_that
+    type: multi
+    options:
+      - id: o1
+        label: "does something that a reasonably careful person would not do in the same situat…"
+      - id: o2
+        label: "fails to do something that a reasonably careful person would do in the same sit…"
+    prompt: "Which apply? (one or more)"
+  - id: ordinary_negligence_is_failure
+    type: boolean
+    prompt: "Include “Ordinary negligence is the failure to use reasonable care to prevent…”?"
+  - id: defendant_is_not_guilty_2
+    type: boolean
+    prompt: "Give the paragraph beginning “The defendant is not guilty of ___ if (he/she) acted [or fa…”?"
+body:
+  - { note: "Give this paragraph when instructing on general or specific intent crimes" }
+  - - opt:
+        - "The defendant is not guilty of "
+        - { field: "text.crime_s", hint: "insert crime[s]" }
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " acted "
+        - { opt: [ "or failed to act" ], if: failed_act }
+        - " without the intent required for that crime, but acted instead accidentally. You may not find the defendant guilty of "
+        - { field: "text.crime_s", hint: "insert crime[s]" }
+        - " unless you are convinced beyond a reasonable doubt that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " acted with the required intent."
+      if: defendant_is_not_guilty
+  - note: "Give this paragraph when instructing on criminal or ordinary negligence crimes"
+    governs: [ defendant_is_not_guilty_2 ]
+  - opt:
+      - - "The defendant is not guilty of "
+        - { field: "text.crime_s", hint: "insert crime[s]" }
+        - " if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " acted "
+        - { opt: [ "or failed to act" ], if: failed_act }
+        - " accidentally without "
+        - { choice: criminal_ordinary, options: [ [ criminal ], [ ordinary ] ] }
+        - " negligence. You may not find the defendant guilty of "
+        - { field: "text.crime_s", hint: "insert crime[s]" }
+        - " unless you are convinced beyond a reasonable doubt that "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " acted with "
+        - { choice: criminal_ordinary, options: [ [ criminal ], [ ordinary ] ] }
+        - " negligence."
+      - - opt:
+            - { choice: criminal_ordinary, options: [ [ { em: "Criminal" } ], [ { em: "Ordinary" } ] ] }
+            - " "
+            - { em: negligence }
+            - " is defined in another instruction."
+          if: criminal_ordinary_negligence_is
+      - opt:
+          - - { em: "Criminal negligence" }
+            - " involves more than ordinary carelessness, inattention, or mistake in judgment. A person acts with criminal negligence when:"
+          - elements:
+              - n: "1"
+                text:
+                  - "He or she acts in a reckless way that creates a high risk of death or great bodily injury"
+                end: ";"
+              - n: "2"
+                text: [ "A reasonable person would have known that acting in that way would create such a risk" ]
+                end: "."
+                and: "AND"
+          - - "In other words, a person acts with criminal negligence when the way he or she acts is so different from the way an ordinarily careful person would act in the same situation that his or her act amounts to disregard for human life or indifference to the consequences of that act."
+        if: criminal_negligence_involves_more
+      - - opt:
+            - { em: "Ordinary negligence" }
+            - " is the failure to use reasonable care to prevent reasonably foreseeable harm to oneself or someone else. A person is negligent if he or she "
+            - any: does_something_that
+              options:
+                - [ "does something that a reasonably careful person would not do in the same situation" ]
+                - - { sep: or }
+                  - " fails to do something that a reasonably careful person would do in the same situation"
+            - "."
+          if: ordinary_negligence_is_failure
+    if: defendant_is_not_guilty_2

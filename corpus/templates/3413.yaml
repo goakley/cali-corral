@@ -1,0 +1,85 @@
+# CALCRIM No. 3413. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3413"
+title: "Collective or Cooperative Cultivation Defense (Health & Saf. Code, § 11362.775)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2015; Revised August 2015, September 2018, March 2019"
+  body_sha256: "548db76a7b0afee7aa6f0396dfef8f7ff722404df0fb965a11eb65b9a6849bd2"
+review: "machine-checked"
+questions:
+  - id: planting
+    type: multi
+    options:
+      - { id: o1, label: "Planting" }
+      - { id: o2, label: cultivating }
+      - { id: o3, label: harvesting }
+      - { id: o4, label: drying }
+      - { id: o5, label: processing }
+    prompt: "Which apply? (one or more)"
+  - id: their_designated_primary_caregivers
+    type: boolean
+    prompt: "Include “and their designated primary caregivers”?"
+  - id: primary_caregiver_is_someone
+    type: boolean
+    prompt: "Include “A primary caregiver is someone who has consistently assumed responsib…”?"
+  - id: plant
+    type: multi
+    options:
+      - { id: o1, label: plant }
+      - { id: o2, label: cultivate }
+      - { id: o3, label: harvest }
+      - { id: o4, label: dry }
+      - { id: o5, label: process }
+    prompt: "Which apply? (one or more)"
+body:
+  - - any: planting
+      options:
+        - [ "Planting", { sep: "," }, " ", { sep: or } ]
+        - [ cultivating, { sep: "," }, " ", { sep: or } ]
+        - [ harvesting, { sep: "," }, " ", { sep: or } ]
+        - [ drying, { sep: "," }, " ", { sep: or } ]
+        - [ processing ]
+    - " cannabis is lawful if authorized by the Medical Marijuana Program Act. The Medical Marijuana Program Act allows qualified patients "
+    - opt: [ "and their designated primary caregivers" ]
+      if: their_designated_primary_caregivers
+    - " to associate within the State of California to collectively or cooperatively cultivate cannabis for medical purposes, for the benefit of its members, but not for profit."
+  - - "In deciding whether a collective meets these legal requirements, consider the following factors:"
+  - elements:
+      - { n: "1", text: [ "The size of the collective’s membership" ], end: ";" }
+      - { n: "2", text: [ "The volume of purchases from the collective" ], end: ";" }
+      - n: "3"
+        text: [ "The level of members’ participation in the operation and governance of the collective" ]
+        end: ";"
+      - n: "4"
+        text: [ "Whether the collective was formally established as a nonprofit organization" ]
+        end: ";"
+      - { n: "5", text: [ "Presence or absence of financial records" ], end: ";" }
+      - { n: "6", text: [ "Accountability of the collective to its members" ], end: ";" }
+      - { n: "7", text: [ "Evidence of profit or loss" ], end: "." }
+  - [ "There is no limit on the number of persons who may be members of a collective." ]
+  - - "Every member of the collective does not need to actively participate in the cultivation process. It is enough if a member provides financial support by purchasing cannabis from the collective."
+  - - "A "
+    - { em: "qualified patient" }
+    - " is someone for whom a physician has previously recommended or approved the use of cannabis for medical purposes."
+  - - { em: "Collectively" }
+    - " means involving united action or cooperative effort of all members of a group."
+  - - { em: "Cooperatively" }
+    - " means working together or using joint effort toward a common end."
+  - [ { em: "Cultivate" }, " means to foster the growth of a plant." ]
+  - - opt:
+        - "A "
+        - { em: "primary caregiver" }
+        - " is someone who has consistently assumed responsibility for the housing, health, or safety of a patient who may legally possess or cultivate cannabis."
+      if: primary_caregiver_is_someone
+  - - "The People have the burden of proving beyond a reasonable doubt that the defendant was not authorized to "
+    - any: plant
+      options:
+        - [ plant, { sep: "," }, " ", { sep: or } ]
+        - [ cultivate, { sep: "," }, " ", { sep: or } ]
+        - [ harvest, { sep: "," }, " ", { sep: or } ]
+        - [ dry, { sep: "," }, " ", { sep: or } ]
+        - [ process ]
+    - " cannabis for medical purposes. If the People have not met this burden, you must find the defendant not guilty of this crime."

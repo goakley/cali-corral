@@ -1,0 +1,35 @@
+# CALCRIM No. 3474. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3474"
+title: "Danger No Longer Exists or Attacker Disabled"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006"
+  body_sha256: "65e24c5fb55d875232001397fea2043d954ad9b45f725038b37f62b17b13e7a9"
+review: "machine-checked"
+questions:
+  - id: self_defense
+    type: multi
+    options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
+    prompt: "Which apply? (one or more)"
+  - id: withdraws
+    type: multi
+    options:
+      - { id: o1, label: withdraws }
+      - { id: o2, label: "no longer appears capable of inflicting any injury" }
+    prompt: "Which apply? (one or more)"
+  - id: when_attacker_withdraws_no
+    type: boolean
+    prompt: "Include “When the attacker (withdraws/[or] no longer appears capable of inflic…”?"
+body:
+  - - "The right to use force in "
+    - { any: self_defense, options: [ [ "self-defense" ], [ { sep: or }, " defense of another" ] ] }
+    - " continues only as long as the danger exists or reasonably appears to exist. "
+    - opt:
+        - "When the attacker "
+        - any: withdraws
+          options: [ [ withdraws ], [ { sep: or }, " no longer appears capable of inflicting any injury" ] ]
+        - ", then the right to use force ends."
+      if: when_attacker_withdraws_no

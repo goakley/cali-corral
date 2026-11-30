@@ -1,0 +1,56 @@
+{
+  "answers": {
+    "human_trafficking_intimate_partner": "o1",
+    "commit": [
+      "o2"
+    ],
+    "felony": true,
+    "element_2_alternative": [
+      "o2"
+    ],
+    "prove_that_defendant_was": true,
+    "depriving_violating_person_personal": false,
+    "forced_labor_services_as": true,
+    "submit": false,
+    "duress_means_direct_implied": true,
+    "direct_implied_threat": [
+      "o2"
+    ],
+    "duress_includes_direct_implied": true,
+    "violence_means_using_physical": false,
+    "including_use_deadly_weapon": true,
+    "menace_means_verbal_physical": false,
+    "serious_harm_physical": [
+      "o1",
+      "o3"
+    ],
+    "coercion_includes_any_scheme": false,
+    "used_duress": [
+      "o1",
+      "o3"
+    ],
+    "other_person_agent_s": false,
+    "when_you_decide_whether": true,
+    "agent_plural": false
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "other_person": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "appropriate_code_section_s": "example appropriate code section s",
+    "crime_s": "example crime s",
+    "terms_that_apply_from": "example terms that apply from"
+  }
+}

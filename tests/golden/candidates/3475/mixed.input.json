@@ -1,0 +1,25 @@
+{
+  "answers": {
+    "owner_lawful_occupant": "o1",
+    "home_property": "o2",
+    "owner": [
+      "o1"
+    ],
+    "home_property_2": [
+      "o2"
+    ],
+    "if_trespasser_resists_owner": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "crime": "example crime"
+  }
+}
