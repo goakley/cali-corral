@@ -17,7 +17,7 @@ errata:
     status: confirmed
   - id: e2
     kind: punctuation
-    note: "The comma closing “[, or that person’s relative or family member,]” is printed for the optional “[or to expose or connect …]” that follows it. When that phrase is left out, the comma meets the element's “;” (“…family member,;”). Reproduced as printed; rule 10 covers only a following comma (see QUESTIONS.md Q7)."
+    note: "The comma closing “[, or that person’s relative or family member,]” is printed for the optional “[or to expose or connect …]” that follows it. When that phrase is left out, the comma meets the element's “;” (“…family member,;”). Reproduced as printed: rule 10 never drops a comma before “;” or “.” (owner, 2026-11-30, Q7). Shown only when the phrase is left out."
     evidence: "calcrim-2026, PDF p. 1289, line 16 (“person[, or that person’s relative or family member,] [or to”)"
     status: confirmed
 questions:
@@ -210,13 +210,14 @@ body:
               - n: "1"
                 text:
                   - "The defendant threatened to expose a secret about another person"
-                  - opt: [ ", or that person’s relative or family member,", { erratum: e2 } ]
+                  - opt:
+                      - ", or that person’s relative or family member,"
+                      - { erratum: e2, if: "!expose_connect_him_her" }
                     if: that_person_relative_family
                   - " "
                   - opt:
                       - "or to expose or connect "
-                      - choice: him_her_any_them
-                        options: [ [ him ], [ her ], [ "any of them" ] ]
+                      - { choice: him_her_any_them, options: [ [ him ], [ her ], [ "any of them" ] ] }
                       - " with a "
                       - any: disgrace
                         options: [ [ disgrace, { sep: "," } ], [ { sep: or }, " crime", { sep: "," } ], [ { sep: or }, " deformity" ] ]

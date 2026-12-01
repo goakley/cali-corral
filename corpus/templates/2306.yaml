@@ -12,7 +12,7 @@ review: "machine-checked"
 errata:
   - id: e1
     kind: punctuation
-    note: "A comma is printed before the optional “[in violation of Health and Safety Code section[s] …]”, so without that phrase the sentence ends “…crimes,.”. Reproduced as printed; rule 10 covers only a following comma (see QUESTIONS.md Q7)."
+    note: "A comma is printed before the optional “[in violation of Health and Safety Code section[s] …]”, so without that phrase the sentence ends “…crimes,.”. Reproduced as printed: rule 10 never drops a comma before “;” or “.” (owner, 2026-11-30, Q7). Shown only when the phrase is left out."
     evidence: "calcrim-2026, PDF p. 1607, line 8 (“…of the Penal Code>, [in violation of Health and”)"
     status: confirmed
 questions:
@@ -52,12 +52,13 @@ body:
     - field: "text.description_alleged_target_crime"
       hint: "insert description of alleged target crime or crimes from sections 243.4, 261, 286, 287, or 289 of the Penal Code"
     - ", "
-    - { erratum: e1 }
+    - { erratum: e1, if: "!in_violation_health_safety" }
     - opt:
         - "in violation of Health and Safety Code section"
         - { opt: [ s ], if: section_plural }
         - " "
-        - { any: health_safety_code_section, options: [ [ "11350.5", { sep: "," } ], [ { sep: "and/or" }, " 11377.5" ] ] }
+        - any: health_safety_code_section
+          options: [ [ "11350.5", { sep: "," } ], [ { sep: "and/or" }, " 11377.5" ] ]
       if: in_violation_health_safety
     - "."
   - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
