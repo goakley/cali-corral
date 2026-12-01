@@ -17,9 +17,10 @@ errata:
     status: confirmed
   - id: e2
     kind: structure
-    note: "The reliance defense's bracket closes after its element 3 (“…age and identity.]”), and the burden paragraph that ends the instruction prints a second “]” that closes nothing (“…not guilty of this crime.]”). The stray bracket is not shown, so the burden paragraph is always given. In 2963 and 2964 the defense's bracket runs through this paragraph instead, which suggests it belongs with the defense."
-    evidence: "calcrim-2026, PDF p. 2117, line 8 (“person under 21> age and identity.]”) and line 21 (“of this crime.]”)"
-    status: proposed
+    note: "The reliance defense opens one bracket (“[The defendant did not unlawfully…”) but two close it: after element 3 (“…age and identity.]”) and after the burden paragraph (“…not guilty of this crime.]”). The defense's bracket closes after the burden paragraph: the definitions and the burden paragraph are part of the defense; the “]” after element 3 is the stray one (attorney and owner review, 2026-11-30). Not shown in jury text."
+    evidence: "calcrim-2026, PDF p. 2116, line 32 (“[The defendant did not unlawfully”); p. 2117, line 8 (“person under 21> age and identity.]”) and line 21 (“of this crime.]”)"
+    status: confirmed
+    audience: internal
   - id: e3
     kind: punctuation
     note: "The reliance defense prints the comma inside the last option, “(sold[,]/[or] furnished[,]/[or] given away,)]”, where the charge and element 1 print it after the parenthesis (“given away),]”). The jury text has the comma only after “given away”. Reproduced as printed."
@@ -227,24 +228,24 @@ body:
                 if: his_her_employee_agent
               - " actually relied on the document as evidence of "
               - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
-              - " age and identity"
-            end: "."
+              - " age and identity."
+              - { erratum: e2, printed: "]" }
+            end: ""
             and: "AND"
+      - - "As used here, a "
+        - { em: "government-issued document" }
+        - " is a document "
+        - opt:
+            - "including a driver’s license or an identification card issued to a person in the armed forces"
+          if: including_driver_license_identification
+        - " that has been, or appears to have been, issued by a government agency and contains the person’s name, date of birth, description, and picture. The government-issued document does not have to be genuine."
+      - - opt:
+            - "An "
+            - { em: agent }
+            - " is a person who is authorized to act for the defendant in dealings with other people."
+          if: agent_is_person_who
+      - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not actually rely on a government-issued document, or what appeared to be a government-issued document, as evidence of "
+        - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
+        - " age and identity. If the People have not met this burden, you must find the defendant not guilty of this crime."
     if: defendant_did_not_unlawfully
-  - - "As used here, a "
-    - { em: "government-issued document" }
-    - " is a document "
-    - opt:
-        - "including a driver’s license or an identification card issued to a person in the armed forces"
-      if: including_driver_license_identification
-    - " that has been, or appears to have been, issued by a government agency and contains the person’s name, date of birth, description, and picture. The government-issued document does not have to be genuine."
-  - - opt:
-        - "An "
-        - { em: agent }
-        - " is a person who is authorized to act for the defendant in dealings with other people."
-      if: agent_is_person_who
-  - - "The People have the burden of proving beyond a reasonable doubt that the defendant did not actually rely on a government-issued document, or what appeared to be a government-issued document, as evidence of "
-    - { field: "person_under_21.name", hint: "insert name of person under 21", possessive: "’s" }
-    - " age and identity. If the People have not met this burden, you must find the defendant not guilty of this crime."
-    - { erratum: e2, printed: "]" }
 people: { person_under_21: { label: "Person under 21", uses: [ name ] } }
