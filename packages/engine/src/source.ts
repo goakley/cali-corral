@@ -47,7 +47,7 @@ export function renderInlineSource(n: InlineNode): string {
   if ("sep" in n) return `[${n.sep}]`;
   if ("pronoun" in n) return n.bare ? n.forms.join("/") : `(${n.forms.join("/")})`;
   if ("agree" in n) return n.alt ? `(${n.sg}/${n.pl})` : n.sg;
-  if ("note" in n) return `<${n.note}>`;
+  if ("note" in n) return `<${n.note}>${n.after ?? ""}`;
   if ("erratum" in n) return n.printed ?? "";
   const never: never = n;
   throw new Error(`unknown inline node ${JSON.stringify(never)}`);
@@ -136,6 +136,7 @@ function altParagraphs(b: AltParagraphsBlock, label?: string): string[] {
 }
 
 function elementLines(e: Element): string[] {
+  if (e.andUnclosed && e.and !== undefined) e = { ...e, and: e.and.replace(/\]$/, "") };
   if (e.paras && toInlines(e.text).some((x) => x !== "")) {
     const lead = `${e.n}. ${inlines(e.text)}${e.end}`;
     const lines = [lead, ...altParagraphs(e.paras)];

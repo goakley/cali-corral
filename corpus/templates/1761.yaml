@@ -14,7 +14,7 @@ errata:
     kind: structure
     note: "In the sentence about property sold, exchanged or returned within two years, the list prints its commas as separate alternatives (“(shoplifting/[,]/[or] theft/[,]/[or] burglary)”). Read as “(shoplifting[,]/[or] theft[,]/[or] burglary)”, as elsewhere in this instruction; the extra slashes are not shown."
     evidence: "calcrim-2026, PDF p. 1244, line 27 (“or] returned) for value any property obtained through (shoplifting/[,]/[”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code

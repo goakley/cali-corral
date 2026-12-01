@@ -12,9 +12,10 @@ review: "machine-checked"
 errata:
   - id: e1
     kind: structure
-    note: "The list of threatened harms (“immediate harm [or an unlawful touching]/[or] great bodily injury/[or] trespass on land/[or] trespass against goods]”) has no opening parenthesis and ends with “]”, which closes nothing. Treated as a list of alternatives; the stray “]” is not shown."
+    note: "The list of threatened harms ends “…/[or] trespass against goods]”: the “]” has no opening bracket. Read as “[[or] trespass against goods]”, the last option being optional (attorney review 2026-11-30); the stray “]” is not shown."
     evidence: "calcrim-2026, PDF p. 733, line 8 (“against goods], you may consider that evidence in deciding whether”)"
-    status: proposed
+    status: confirmed
+    audience: internal
 questions:
   - id: threat_paragraph
     type: boolean

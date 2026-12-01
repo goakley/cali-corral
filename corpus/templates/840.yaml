@@ -17,7 +17,7 @@ errata:
     kind: punctuation
     note: "Element 2 is printed with “.” although the optional element 3 can follow it. Rule 3 uses “;” when element 3 is given."
     evidence: "calcrim-2026, PDF p. 636, line 17 (“condition.”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: the_or_a
@@ -120,7 +120,7 @@ body:
       - n: "2"
         text:
           - "The injury inflicted by the defendant resulted in a traumatic condition"
-          - { erratum: e1 }
+          - { erratum: e1, position: "not-last" }
         end: "."
         and: "[AND]"
       - note: "Give element 3 when instructing on self-defense or defense of another."

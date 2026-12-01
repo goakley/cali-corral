@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, August 2009, October 2010, February 2013"
-  body_sha256: a8bf5e9efeefd3a54969bd99e8a91326874deed9b27287d985261a3dfef89e8f
+  body_sha256: "a8bf5e9efeefd3a54969bd99e8a91326874deed9b27287d985261a3dfef89e8f"
 review: "machine-checked"
 errata:
   - id: e1
     kind: punctuation
     note: "Each alternative for element 1 is printed with “;” although element 1 can end the list (when the optional elements 2 and 2/3 are not given). Rule 3 ends the last element with “.”."
     evidence: "calcrim-2026, PDF p. 624, line 8 (“mental suffering on a child;]”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -66,28 +66,28 @@ body:
               - n: "1"
                 text:
                   - "The defendant willfully inflicted unjustifiable physical pain or mental suffering on a child"
-                  - { erratum: e1 }
+                  - { erratum: e1, position: last }
                 end: ";"
           - note: "Alternative 1B—caused or permitted to suffer pain"
             elements:
               - n: "1"
                 text:
                   - "The defendant willfully caused or permitted a child to suffer unjustifiable physical pain or mental suffering"
-                  - { erratum: e1 }
+                  - { erratum: e1, position: last }
                 end: ";"
           - note: "Alternative 1C—while having custody, caused or permitted to suffer injury"
             elements:
               - n: "1"
                 text:
                   - "The defendant, while having care or custody of a child, willfully caused or permitted the child’s person or health to be injured"
-                  - { erratum: e1 }
+                  - { erratum: e1, position: last }
                 end: ";"
           - note: "Alternative 1D—while having custody, caused or permitted to be placed in danger"
             elements:
               - n: "1"
                 text:
                   - "The defendant, while having care or custody of a child, willfully caused or permitted the child to be placed in a situation where the child’s person or health was endangered"
-                  - { erratum: e1 }
+                  - { erratum: e1, position: last }
                 end: ";"
       - { note: "Give element 2 when giving alternative 1B, 1C, or 1D.", governs: [ element_2 ] }
       - n: "2"

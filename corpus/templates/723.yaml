@@ -7,14 +7,15 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: cfb741b47ad70c748b3fb54aa1519795ab4c4319190f00cfd07abcb840f25e0c
+  body_sha256: "cfb741b47ad70c748b3fb54aa1519795ab4c4319190f00cfd07abcb840f25e0c"
 review: "machine-checked"
 errata:
   - id: e1
     kind: structure
     note: "The parenthesis around the list of facilities (“(county jail/prison/…/______ <insert …>”) never closes; treated as closing after the blank."
     evidence: "calcrim-2026, PDF p. 527, line 25 (“[Lawful custody includes (confinement/placement) in (county jail/prison/”)"
-    status: proposed
+    status: confirmed
+    audience: internal
 questions:
   - id: prevent_arrest
     type: multi

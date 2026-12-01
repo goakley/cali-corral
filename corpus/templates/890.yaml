@@ -14,7 +14,7 @@ errata:
     kind: punctuation
     note: "Element 5 is printed with “;” although it ends the list when the optional element 6 is not given. Rule 3 ends the last element with “.”."
     evidence: "calcrim-2026, PDF p. 691, line 21 (“<insert crime specified in Pen. Code, §220(a)>;”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: while_committing_first_degree
@@ -101,7 +101,7 @@ body:
           - " intended to commit "
           - field: "text.crime_specified_in_pen"
             hint: "insert crime specified in Pen. Code, § 220(a)"
-          - { erratum: e1 }
+          - { erratum: e1, position: last }
         end: ";"
         and: "[AND]"
       - n: "6"

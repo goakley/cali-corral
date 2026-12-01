@@ -263,6 +263,7 @@ export function semanticIssues(t: Template): ValidationIssue[] {
     }
     if ("erratum" in n) {
       checkErratum(n.erratum, path, n.printed !== undefined);
+      if (n.if !== undefined) checkCondition(n.if, `${path}/if`);
       return;
     }
   }
@@ -299,6 +300,11 @@ export function semanticIssues(t: Template): ValidationIssue[] {
             if (it.andOutside && (it.if === undefined || it.and === undefined))
               add(ep, "andOutside needs an optional element with a conjunction");
             if (it.strayOpen) checkErratum(it.strayOpen, `${ep}/strayOpen`, true);
+            if (it.andUnclosed) {
+              checkErratum(it.andUnclosed, `${ep}/andUnclosed`, true);
+              if (!it.and?.startsWith("[") || !it.and.endsWith("]"))
+                add(ep, "andUnclosed needs a bracketed conjunction");
+            }
             if (it.strayClose) checkErratum(it.strayClose, `${ep}/strayClose`, true);
             if (it.strayClose && it.label !== "with-and")
               add(ep, "strayClose applies only to a number printed with the conjunction");

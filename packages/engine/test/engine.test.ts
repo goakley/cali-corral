@@ -1056,6 +1056,141 @@ describe("errata", () => {
     expect(render(t, { answers: {}, people: {} }).errata).toEqual(["e1"]);
   });
 
+  it("shows a list-end erratum only when the flaw reaches the jury text (840, 890)", () => {
+    const punct = (id: string): NonNullable<Template["errata"]>[number] => ({
+      id,
+      kind: "punctuation",
+      note: "n",
+      status: "confirmed",
+    });
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: ["One", { erratum: "e1", position: "last" }], end: ";" },
+            { n: "2", text: ["Two", { erratum: "e2", position: "not-last" }], end: "." },
+            { n: "3", text: "Three", end: ".", if: "c", and: "[AND]" },
+          ],
+        },
+      ],
+      [bool("c")],
+    );
+    t.errata = [punct("e1"), punct("e2")];
+    expect(validateTemplate(t)).toEqual([]);
+    // Element 3 given: element 2's printed "." is followed by another element.
+    let r = render(t, { answers: { c: true }, people: {} });
+    expect(r.errata).toEqual(["e2"]);
+    expect(r.blocks.map((b) => b.errata)).toEqual([undefined, ["e2"], undefined, undefined]);
+    // Element 3 left out: element 2 ends the list, so its "." is right.
+    r = render(t, { answers: { c: false }, people: {} });
+    expect(r.errata).toEqual([]);
+  });
+
+  it("applies the position to alternative paragraphs and group alternatives (1500, 2997)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            {
+              alt: "g",
+              options: [
+                {
+                  elements: [
+                    { n: "1A", text: ["A", { erratum: "e1", position: "last" }], end: ";" },
+                  ],
+                },
+                { elements: [{ n: "1B", text: "B", end: "(;/.)" }] },
+              ],
+              or: "[OR]",
+            },
+          ],
+        },
+      ],
+      [multiQ("g", "a", "b")],
+    );
+    t.errata = [{ id: "e1", kind: "punctuation", note: "n", status: "confirmed" }];
+    expect(validateTemplate(t)).toEqual([]);
+    expect(render(t, { answers: { g: ["a"] }, people: {} }).errata).toEqual(["e1"]);
+    expect(render(t, { answers: { g: ["a", "b"] }, people: {} }).errata).toEqual([]);
+  });
+
+  it("shows a conditional erratum only when its condition holds (640)", () => {
+    const t = tpl(
+      [
+        [
+          "not guilty of first degree murder",
+          ", ",
+          { erratum: "e1", if: "!more" },
+          { opt: "and of second degree murder", if: "more" },
+          ".",
+        ],
+      ],
+      [bool("more")],
+    );
+    t.errata = [{ id: "e1", kind: "punctuation", note: "n", status: "confirmed" }];
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "not guilty of first degree murder, [and of second degree murder].",
+    ]);
+    const omitted = render(t, { answers: { more: false }, people: {} });
+    expect(toPlainText(omitted)).toBe("Not guilty of first degree murder,.");
+    expect(omitted.errata).toEqual(["e1"]);
+    expect(render(t, { answers: { more: true }, people: {} }).errata).toEqual([]);
+  });
+
+  it("never shows an internal erratum (markup misprints that clear in jury text)", () => {
+    const t = tpl(
+      [["The defendant ", { opt: "willfully", if: "w", unclosed: "e1" }, " acted."]],
+      [bool("w")],
+    );
+    t.errata = [{ ...structure("e1"), audience: "internal" }];
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["The defendant [willfully acted."]);
+    const r = render(t, { answers: { w: true }, people: {} }, "annotated");
+    expect(r.errata).toEqual([]);
+    expect(r.blocks.every((b) => b.errata === undefined)).toBe(true);
+  });
+
+  it("prints a conjunction whose bracket never closes (1144: “[AND” / “6. …”)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "5", text: "Five", end: ";" },
+            { n: "6", text: "Six", end: "(;/.)", and: "[AND]", andUnclosed: "e1" },
+            { n: "7", text: "Seven", end: ".", and: "AND", if: "s" },
+          ],
+        },
+      ],
+      [bool("s")],
+    );
+    t.errata = [structure("e1")];
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["5. Five;", "[AND", "6. Six(;/.)", "[AND", "7. Seven.]"]);
+    expect(jury(t, { answers: { s: false } })).toBe("1. Five;\n\nAND\n\n2. Six.");
+    expect(jury(t, { answers: { s: true } })).toBe("1. Five;\n\n2. Six;\n\nAND\n\n3. Seven.");
+    t.body = [{ elements: [{ n: "1", text: "One", end: ".", and: "AND", andUnclosed: "e1" }] }];
+    expect(validateTemplate(t).map((i) => i.message)).toContain(
+      "andUnclosed needs a bracketed conjunction",
+    );
+  });
+
+  it("prints punctuation that goes with a drafter note in source mode only (1500)", () => {
+    const t = tpl([
+      [
+        "Convicted on ",
+        { field: "text.date", hint: "insert date" },
+        ". ",
+        { note: "Repeat for each conviction", after: "." },
+      ],
+    ]);
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "Convicted on ______ <insert date>. <Repeat for each conviction>.",
+    ]);
+    expect(jury(t, { text: { date: "May 1" } })).toBe("Convicted on May 1.");
+  });
+
   it("rejects unknown, unanchored, duplicate and mis-kinded errata", () => {
     const t = tpl(
       [

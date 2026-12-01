@@ -245,7 +245,7 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - Unbracketed alternatives of one element printed back to back ("5A. …;" / "5B. …;", chosen by the note before them, 2302 and seven others) form a `bare` pick-one group. Where the note allows both ("give both 1A and 1B … Otherwise, give either", 2917), the group is pick-one-or-more with no `or`: alternatives given together keep their letters with nothing printed between them. A label such as "(4/5)A" or "(4/5/6)" (2300) or a blank "[______. …]" (2352, 2364, 2370, "sequentially number them") is computed like any number. In a bare group an element may print its number outside its bracket (`label: outside`, "5A. […]", 2432).
 - An optional block with `joined: true` opens mid-paragraph: its first paragraph continues the line before it, in source and in jury text (2330: "…substance. [Thus, the defendant is guilty … that:").
 - `strayClose: <erratum>` on a `with-and` element prints "2. ][text]" for "2.] [text]" (2441).
-- Alternative paragraphs may print their end after the bracket (`endOutside`, "[…](; [or]/.)") with the conjunction built into the end: "(; [or]/.)" gives ";" before another chosen paragraph, "; or" before the last and "." on the last; "(; or/.)" gives "; or" before another (2572, 2578). 2952 prints the end in square brackets, "[; or/.]", read as "(; or/.)" (erratum). "(./;)" may also be printed after the bracket (2840: "[The defendant acted with the intent to … in this case](./;)" / "[OR]" / "[…]"). Such a block may have no conjunction line (`or` omitted) and, with `keepCase`, start lowercase when it finishes the sentence before it (2572: "2. … (he/she) was" / "on a public street or highway; or" …).
+- Alternative paragraphs may print their end after the bracket (`endOutside`, "[…](; [or]/.)") with the conjunction built into the end: "(; [or]/.)" gives ";" before another chosen paragraph, "; or" before the last and "." on the last; "(; or/.)" gives "; or" before another (2572, 2578). 2952 prints the end in square brackets, "[; or/.]", read as "(; or/.)" (a normal printed form, not a misprint; attorney review 2026-11-30). "(./;)" may also be printed after the bracket (2840: "[The defendant acted with the intent to … in this case](./;)" / "[OR]" / "[…]"). Such a block may have no conjunction line (`or` omitted) and, with `keepCase`, start lowercase when it finishes the sentence before it (2572: "2. … (he/she) was" / "on a public street or highway; or" …).
 - A label printed "(2A/1)" (2623) reads "2A" when an unlettered element comes before it, and otherwise takes the computed number. A bracket may span elements with a conjunction line between them (2624: "[3. …;" / "AND" / "4. ….]").
 - The built-in flag `@repeat` is always false in v1; it guards "<Repeat for each …>" placeholder lines (1850, 1851).
 
@@ -258,6 +258,7 @@ errata:
     note: "CALCRIM prints no space before “created” … Reproduced as printed."
     evidence: "calcrim-2026 p. 1925"
     status: confirmed      # proposed (by tooling) | confirmed (maintainer checked the PDF)
+    audience: internal     # optional: a markup misprint that never reaches jury text; never shown to users
 related:
   - { id: "2670", kind: reference, reason: "…" }
   - { id: "2241", kind: definition, terms: [driver, driving] }
@@ -268,6 +269,13 @@ Errata record suspected misprints and **never change jury text** (spec, Template
 - An `{erratum: id}` inline node marks the spot. A rendered block lists the errata anchored in it, and `RenderResult.errata` lists those that apply to the output, plus every `title` erratum.
 - Unbalanced official markup uses `unclosed: id` / `unopened: id` on an `opt` or `choice`/`any` node, an optional block, an optional element, or a group alternative. Source mode leaves out that bracket or parenthesis, so the round trip still matches, while jury mode uses the well-formed tree. A stray closer with no partner is `{erratum: id, printed: "]"}`. Both forms need a `structure` erratum.
 - Validation: ids are unique and resolve; every non-title erratum is anchored at least once; a title erratum is never anchored.
+
+**Show an erratum only when the flaw reaches the user's document** (attorney review, 2026-11-30):
+- `audience: internal` marks a misprint in markup that never reaches jury text: a stray or missing bracket or parenthesis, a misprinted hint, extra slashes in a list (723, 830, 917, 1144, 1243, 1244, 1301, 1700 e1). It stays in the template for the round trip and for maintainers; `RenderResult.errata` and block `errata` never list it. Errata confirmed before this review keep showing (owner, 2026-11-30: better to over-display than under-display).
+- `position: last` / `position: not-last` on an `{erratum}` node inside an element or alternative paragraph shows it only when that element ends its list, or only when another follows. A list-end punctuation misprint matters only in one of the two: 840's element 2 printed “.” is wrong only when element 3 follows (`not-last`); 890's element 5 printed “;” and 948's “(;/)” are wrong only when last (`last`). In a group, "last" is the final element of the last selected alternative (2997: 3A without 3B).
+- `if: <condition>` on an `{erratum}` node shows it only when the condition holds (640: `if: "!i_can_accept_verdict"`, the comma printed outside the brackets gives “murder,.” only when the clause is left out).
+- `andUnclosed: <erratum>` on an element: its conjunction's bracket never closes. Source prints "[AND" (1144: "[AND" / "6. …" read as "[AND]" / "6. …", element 6 required).
+- A drafter note's `after` holds punctuation printed right after it that goes with it, source only (1500: "<insert date of conviction>. <Repeat for each prior conviction alleged>.").
 
 Links: `definition` needs `terms`, `lesser_included` needs `bench_note` (the verbatim Bench Notes entry), and a link can't point to its own instruction. A link without a kind is a plain reference.
 

@@ -168,12 +168,27 @@ export interface AgreeNode {
 export interface ErratumNode {
   erratum: string;
   printed?: string;
+  /**
+   * Show the erratum only when the flaw reaches the jury text (attorney
+   * review, 2026-11-30): "last" when the element or alternative paragraph it
+   * sits in ends its list, "not-last" when another follows it. Applies inside
+   * elements and alternative paragraphs only.
+   */
+  position?: "last" | "not-last";
+  /** Show the erratum only when this condition holds (640: the optional clause is left out). */
+  if?: Condition;
 }
 
 /** A drafter note inside a paragraph. Source: `<text>`. Never rendered to the jury. */
 export interface NoteNode {
   note: string;
   governs?: string[];
+  /**
+   * Punctuation printed right after the note that belongs to it and goes
+   * with it (1500: "<Repeat for each prior conviction alleged>."). Source
+   * only.
+   */
+  after?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -217,7 +232,7 @@ export interface AltParagraph {
    * Printed end: "(;/.)", "(./;)", ".", ";", "" or, with the conjunction built in,
    * "(; [or]/.)" (";" before another, "; or" before the last, "." last) and
    * "(; or/.)" ("; or" before another, "." last); 2952 prints it in square
-   * brackets, "[; or/.]", read the same way.
+   * brackets, "[; or/.]", read the same way (a printed form, not a misprint).
    */
   end: string;
   /** The end is printed after the bracket: "[…](; [or]/.)" (2572, 2578). */
@@ -382,6 +397,12 @@ export interface Element extends Unbalanced {
    */
   andOutside?: true;
   /**
+   * Erratum id: the conjunction's bracket never closes ("[AND" / "6. …"
+   * read as "[AND]" / "6. …", 1144). Source prints the conjunction without
+   * its "]".
+   */
+  andUnclosed?: string;
+  /**
    * How the printed number relates to the brackets (default: inside the
    * element's brackets, "[4. …]"):
    * - "outside": before them, "1. [That goes beyond …;]" (optional element)
@@ -509,6 +530,12 @@ export interface Erratum {
   evidence?: string;
   /** proposed: flagged by tooling; confirmed: a maintainer checked the PDF. */
   status: "proposed" | "confirmed";
+  /**
+   * "internal": a misprint in markup that never reaches jury text (a stray or
+   * missing bracket, a misprinted hint). Kept for the round trip and for
+   * maintainers; never shown to users (attorney review, 2026-11-30).
+   */
+  audience?: "internal";
 }
 
 export interface TemplateSource {
@@ -569,6 +596,8 @@ export interface Origin {
   person?: string;
   /** Erratum anchored here (internal marker; collected into `errata`). */
   erratum?: string;
+  /** The anchored erratum's list-position condition (internal marker). */
+  erratumWhen?: "last" | "not-last";
   /** Optional text was left out here (internal marker; never output). */
   gap?: true;
 }

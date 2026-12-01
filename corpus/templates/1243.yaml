@@ -14,7 +14,8 @@ errata:
     kind: structure
     note: "Element 2B prints a stray “)” after the code-section blank (“…<insert appropriate code section[s]>).”), with no opening parenthesis. Not shown in jury text."
     evidence: "calcrim-2026, PDF p. 1084, line 18 (“section[s]>).]”)"
-    status: proposed
+    status: confirmed
+    audience: internal
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code

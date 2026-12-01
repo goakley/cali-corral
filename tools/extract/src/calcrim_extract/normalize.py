@@ -56,6 +56,9 @@ def unexpected_chars(text: str) -> set[str]:
     return {c for c in text if c not in _ALLOWED and c not in (EM_ON, EM_OFF)}
 
 
+SUFFIX_LINE = re.compile(r"\[(?:d|s|es|ed)\](?=[\s,.;:)\]]|$)")
+
+
 def join_lines(lines: list[str], hyphen_words: set[str] | None = None) -> str:
     """Join the visual lines of one paragraph.
 
@@ -63,6 +66,11 @@ def join_lines(lines: list[str], hyphen_words: set[str] | None = None) -> str:
     - a line ending in ``-`` joins with no space, keeping the hyphen, unless
       the de-hyphenated word is known (``hyphen_words``) to be a word that the
       corpus never hyphenates, in which case the hyphen is dropped;
+    - a line that starts with a bracketed word ending (``[d]``, ``[s]``,
+      ``[es]``, ``[ed]``) right after a letter joins with no space: the
+      ending belongs to the word the previous line ended with (2840's
+      "not file" / "[d] [a] tax return", read as "file[d]", attorney review
+      2026-11-30);
     - otherwise lines join with a single space.
     """
     out = ""
@@ -84,6 +92,8 @@ def join_lines(lines: list[str], hyphen_words: set[str] | None = None) -> str:
                 if joined in hyphen_words:
                     out = out[: m.end(1)] + out[m.end(1) + 1 :] + line
                     continue
+            out += line
+        elif re.search(r"[A-Za-z]$", plain_end) and SUFFIX_LINE.match(line):
             out += line
         else:
             out += " " + line

@@ -42,6 +42,15 @@ def test_join_lines_rules():
     assert join_lines(["a—", "b"]) == "a—b"
 
 
+def test_join_lines_word_ending_on_next_line():
+    # 2840: "(may have/did) not file" / "[d] [a] tax return[s]" is "file[d]".
+    assert join_lines(["did) not file", "[d] [a] tax return[s]"]) == "did) not file[d] [a] tax return[s]"
+    assert join_lines(["expert", "[s] and"]) == "expert[s] and"
+    # An article on the next line is a separate word.
+    assert join_lines(["not file", "[a] tax return"]) == "not file [a] tax return"
+    assert join_lines(["filed", "[d]"]) == "filed[d]"
+
+
 def test_join_lines_soft_hyphen_dictionary():
     assert join_lines(["Institu-", "tion"], {"institution"}) == "Institution"
     assert join_lines(["self-", "defense"], {"institution"}) == "self-defense"

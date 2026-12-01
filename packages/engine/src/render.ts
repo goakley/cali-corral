@@ -94,9 +94,19 @@ export function render(t: Template, input: RenderInput, mode: Mode = "jury"): Re
   const blocks = out
     .map((b) => finishBlock(b, mode))
     .filter((b) => b.kind === "conj" || hasVisibleText(b));
+  // Internal errata (markup misprints that never reach jury text) are never shown.
+  const internal = new Set(
+    (t.errata ?? []).filter((e) => e.audience === "internal").map((e) => e.id),
+  );
+  for (const b of blocks) {
+    if (!b.errata) continue;
+    const shown = b.errata.filter((id) => !internal.has(id));
+    if (shown.length) b.errata = shown;
+    else delete b.errata;
+  }
   const seen = new Set([...ctx.structural, ...blocks.flatMap((b) => b.errata ?? [])]);
   const errata = (t.errata ?? [])
-    .filter((e) => e.kind === "title" || seen.has(e.id))
+    .filter((e) => !internal.has(e.id) && (e.kind === "title" || seen.has(e.id)))
     .map((e) => e.id);
   return {
     id: t.id,
@@ -265,6 +275,14 @@ function finishBlock(b: RenderedBlock, mode: Mode): RenderedBlock {
 }
 
 /** Record an included node whose official markup is unbalanced. */
+/** Drop erratum anchors whose list-position condition doesn't hold. */
+function byPosition(runs: Run[], last: boolean): Run[] {
+  return runs.filter((r) => {
+    const w = r.origin?.erratumWhen;
+    return w === undefined || (w === "last") === last;
+  });
+}
+
 function noteUnbalanced(u: { unclosed?: string; unopened?: string }, ctx: Ctx): void {
   if (u.unclosed) ctx.structural.add(u.unclosed);
   if (u.unopened) ctx.structural.add(u.unopened);
@@ -438,11 +456,12 @@ function renderElements(
     penult = false,
   ): void => {
     noteUnbalanced(e, ctx);
+    if (e.andUnclosed) ctx.structural.add(e.andUnclosed);
     // A lead-in finished by alternative paragraphs (3218: "1. In the
     // commission of the crime, the defendant" / "[sold … property for value;]"
     // [OR] "[acted together with another person …;]").
     if (e.paras && toInlines(e.text).some((x) => x !== "")) {
-      const lead = inlines(e.text, ctx, undefined, undefined);
+      const lead = byPosition(inlines(e.text, ctx, undefined, undefined), false);
       if (e.end) lead.push({ text: e.end });
       const blk: RenderedBlock = { kind: "element", depth, number, runs: lead };
       if (label !== undefined) blk.label = label;
@@ -460,7 +479,7 @@ function renderElements(
       );
       return;
     }
-    const runs = inlines(e.text, ctx, undefined, undefined);
+    const runs = byPosition(inlines(e.text, ctx, undefined, undefined), last);
     if (e.continuation) {
       const c = e.continuation;
       ctx.consulted.add(c.alt);
@@ -647,8 +666,8 @@ function altParagraphRuns(
     const depth = first?.depth ?? 0;
     if (k > 0 && b.or !== undefined)
       out.push({ kind: "conj", depth, runs: [{ text: unbracket(b.or) }] });
-    const runs = inlines(o.text, ctx, { question: b.alts }, undefined);
     const final = k === sel.length - 1;
+    const runs = byPosition(inlines(o.text, ctx, { question: b.alts }, undefined), last && final);
     // Ends with the conjunction built in (2572, 2578).
     const end =
       o.end === "(; [or]/.)"
@@ -737,7 +756,12 @@ function node(
     return [textRun(plural ? n.pl : n.sg, { person: n.agree })];
   }
   if ("note" in n) return [];
-  if ("erratum" in n) return [{ text: "", origin: { erratum: n.erratum } }];
+  if ("erratum" in n) {
+    if (n.if !== undefined && !cond(n.if, ctx)) return [];
+    const o: Origin = { erratum: n.erratum };
+    if (n.position) o.erratumWhen = n.position;
+    return [{ text: "", origin: o }];
+  }
   const never: never = n;
   throw new Error(`unknown inline node ${JSON.stringify(never)}`);
 }

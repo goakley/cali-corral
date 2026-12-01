@@ -919,6 +919,7 @@ function rewriteRefs(bs: Block[], map: (q: string) => string): void {
     for (const x of xs) {
       if (typeof x === "string") continue;
       if ("opt" in x) x.if = cond(x.if);
+      if ("erratum" in x && x.if !== undefined) x.if = cond(x.if);
       if ("choice" in x && x.choice !== undefined) x.choice = map(x.choice);
       if ("link" in x && x.link) x.link.q = map(x.link.q);
       if ("any" in x) x.any = map(x.any);
@@ -963,6 +964,7 @@ function collectRefs(bs: Block[]): Set<string> {
     for (const x of xs) {
       if (typeof x === "string") continue;
       if ("opt" in x) cond(x.if);
+      if ("erratum" in x && x.if !== undefined) cond(x.if);
       if ("choice" in x && x.choice !== undefined) out.add(x.choice);
       if ("link" in x && x.link) out.add(x.link.q);
       if ("any" in x) out.add(x.any);

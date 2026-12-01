@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2025"
-  body_sha256: c05a694f04234a603678286395b2d0179eccd878a9807c045c749bea8c058325
+  body_sha256: "c05a694f04234a603678286395b2d0179eccd878a9807c045c749bea8c058325"
 review: "machine-checked"
 errata:
   - id: e1
     kind: punctuation
     note: "Element 5 is printed with “.” although the optional element 6 can follow it. Rule 3 uses “;” when element 6 is given."
     evidence: "calcrim-2026, PDF p. 717, line 18 (“property.”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: school_park
@@ -112,7 +112,7 @@ body:
           - " on "
           - { choice: school_park, options: [ [ school ], [ park ] ] }
           - " property"
-          - { erratum: e1 }
+          - { erratum: e1, position: "not-last" }
         end: "."
         and: "[AND]"
       - note: "Give element 6 when instructing on self-defense or defense of another."

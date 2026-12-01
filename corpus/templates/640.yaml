@@ -11,10 +11,10 @@ source:
 review: "machine-checked"
 errata:
   - id: e1
-    kind: structure
-    note: "The comma before “[and I can accept a verdict … second degree murder]” is printed outside the brackets, so leaving that clause out would leave “murder,.”. Treated as part of the optional clause."
+    kind: punctuation
+    note: "The comma before “[and I can accept a verdict … second degree murder]” is printed outside the brackets, so when that clause is left out the sentence ends “murder,.”. Reproduced as printed; shown only when the clause is left out."
     evidence: "calcrim-2026, PDF p. 473, line 18 (“found the defendant not guilty of first degree murder, [and I can accept”)"
-    status: proposed
+    status: confirmed
 questions:
   - id: for_each_count_charging
     type: boolean
@@ -133,15 +133,14 @@ body:
     - field: "text.second_degree_murder_if"
       hint: "insert second degree murder or, if the jury is not instructed on second degree murder as a lesser included offense, each form of manslaughter, voluntary and/or involuntary, on which the jury is instructed"
     - " only if all of you have found the defendant not guilty of first degree murder"
+    - ", "
+    - { erratum: e1, if: "!i_can_accept_verdict" }
     - opt:
-        - ", "
-        - { erratum: e1, printed: "[" }
         - "and I can accept a verdict of guilty or not guilty of "
         - choice: voluntary_involuntary_voluntary_involuntary
           options: [ [ voluntary ], [ involuntary ], [ "voluntary or involuntary" ] ]
         - " manslaughter only if all of you have found the defendant not guilty of both first and second degree murder"
       if: i_can_accept_verdict
-      unopened: e1
     - "."
   - - { opt: [ "As with all of the charges in this case," ], if: as_with_all_charges }
     - " "

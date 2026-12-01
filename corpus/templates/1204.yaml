@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2013, August 2013"
-  body_sha256: fbf5e0b9148968a7a7cac581a9191debec8850a480294ab879d60d510b33cde6
+  body_sha256: "fbf5e0b9148968a7a7cac581a9191debec8850a480294ab879d60d510b33cde6"
 review: "machine-checked"
 errata:
   - id: e1
     kind: punctuation
     note: "Element 6 ends with “(;/)”, offering “;” or nothing, where “(;/.)” was probably meant. Reproduced as printed: when element 6 ends the list it has no closing period."
     evidence: "calcrim-2026, PDF p. 1063, line 17 (“6. The other person did not consent to the movement(;/)”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -87,7 +87,7 @@ body:
         end: ";"
       - { n: "5", text: [ "The person moved was not one of the carjackers" ], end: ";" }
       - n: "6"
-        text: [ "The other person did not consent to the movement", { erratum: e1 } ]
+        text: [ "The other person did not consent to the movement", { erratum: e1, position: last } ]
         end: "(;/)"
         and: "[AND]"
       - note: "Give element 7 when instructing on reasonable belief in consent."

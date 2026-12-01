@@ -19,7 +19,7 @@ errata:
     kind: punctuation
     note: "Element 3A ends with “;” though it can end the list (when 3B and element 4 are not given); 3B ends “(;/.)”. Reproduced as printed: when 3A ends the list it ends with “;”."
     evidence: "calcrim-2026, PDF p. 2163, lines 24–26 (“[3A. When the defendant did so, (he/she) intended to (promote/ [or]” … “activity;]”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -182,7 +182,7 @@ body:
                       - [ { sep: or }, " carry on" ]
                       - [ { sep: or }, " facilitate" ]
                   - " criminal activity"
-                  - { erratum: e2 }
+                  - { erratum: e2, position: last }
                 end: ";"
           - elements:
               - n: "3B"

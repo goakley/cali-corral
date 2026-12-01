@@ -7,19 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2015, April 2020, March 2024, February 2025"
-  body_sha256: fb954a0e6a2e21e4c5bd0cbe16ac9c81c53593d0288fa8b6d979b313c87dca07
+  body_sha256: "fb954a0e6a2e21e4c5bd0cbe16ac9c81c53593d0288fa8b6d979b313c87dca07"
 review: "machine-checked"
 errata:
-  - id: e1
-    kind: punctuation
-    note: "Paragraph 3A prints a period both before and after the drafter note (“…<insert date of conviction>. <Repeat for each prior conviction alleged>.”), so the jury text has two marks there (“.;” or “..”). Reproduced as printed."
-    evidence: "calcrim-2026, PDF p. 1163, line 20 (“date of conviction>. <Repeat for each prior conviction alleged>.]”)"
-    status: proposed
   - id: e2
     kind: punctuation
     note: "Paragraph 3B is printed with “.” although another alternative (3C) can follow it with [OR]. Rule 3 uses “;” when another alternative follows."
     evidence: "calcrim-2026, PDF p. 1163, line 25 (“dwellings[, including the cost of fire suppression].]”)"
-    status: proposed
+    status: confirmed
 questions:
   - id: as_charged_in_count
     type: boolean
@@ -100,9 +95,8 @@ body:
                   - "The defendant was convicted of arson on "
                   - { field: "text.date_conviction", hint: "insert date of conviction" }
                   - ". "
-                  - { note: "Repeat for each prior conviction alleged" }
-                  - { erratum: e1 }
-                end: "."
+                  - { note: "Repeat for each prior conviction alleged", after: "." }
+                end: ""
           - note: "Alternative 3B—loss exceeding $10.1 million"
             elements:
               - n: "3B"
@@ -110,7 +104,7 @@ body:
                   - "The fire caused property damage and other losses exceeding $10.1 million not including damage to, or destruction of, inhabited dwellings"
                   - opt: [ ", including the cost of fire suppression" ]
                     if: including_cost_fire_suppression
-                  - { erratum: e2 }
+                  - { erratum: e2, position: "not-last" }
                 end: "."
           - note: "Alternative 3C—destroyed five or more inhabited structures"
             elements:

@@ -14,7 +14,7 @@ errata:
     kind: punctuation
     note: "Element 4 ends with “(;/)”, offering “;” or nothing, where “(;/.)” was probably meant. Reproduced as printed: when element 4 ends the list it has no closing period."
     evidence: "calcrim-2026, PDF p. 762, line 26 (“name> was performing (his/her) duties](;/)”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: a_or_an
@@ -203,7 +203,7 @@ body:
               - { pronoun: defendant, forms: [ his, her ] }
               - " duties"
             if: that_was_performing_his
-          - { erratum: e1 }
+          - { erratum: e1, position: last }
         end: "(;/)"
         and: "[AND]"
       - note: "Give element 5 when the defendant is charged with felony battery based on injury."

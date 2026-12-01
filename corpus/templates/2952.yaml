@@ -9,12 +9,6 @@ source:
   revision_line: "New January 2006"
   body_sha256: "154a84318cbb50f09ed8a1ea3350ea0b40ac38b7872aab34b7856b892b5dcb9e"
 review: "machine-checked"
-errata:
-  - id: e1
-    kind: punctuation
-    note: "Alternatives A and B print their end in square brackets, “[; or/.]”, where CALCRIM elsewhere uses parentheses, “(; or/.)”. Read as “(; or/.)”: “; or” before another chosen alternative, “.” on the last."
-    evidence: "calcrim-2026, PDF p. 2109, lines 8 and 12 (“dog][; or/.]”, “injuries][; or/.]”)"
-    status: proposed
 people: { person_attacked: { label: "Person(s) allegedly attacked", uses: [ name ] } }
 questions:
   - id: owning
@@ -97,7 +91,6 @@ body:
           - " "
           - { agree: person_attacked, sg: was, pl: were, alt: true }
           - " bitten by the dog"
-          - { erratum: e1 }
         end: "[; or/.]"
         endOutside: true
       - note: "Alternative B—provocation"

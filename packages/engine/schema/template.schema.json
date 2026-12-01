@@ -119,6 +119,9 @@
           },
           "status": {
             "enum": ["proposed", "confirmed"]
+          },
+          "audience": {
+            "enum": ["internal"]
           }
         }
       }
@@ -413,6 +416,10 @@
               "items": {
                 "$ref": "#/$defs/id"
               }
+            },
+            "after": {
+              "type": "string",
+              "pattern": "^[.;,]+$"
             }
           }
         },
@@ -427,6 +434,12 @@
             "printed": {
               "type": "string",
               "pattern": "^[\\[\\]()/]+$"
+            },
+            "position": {
+              "enum": ["last", "not-last"]
+            },
+            "if": {
+              "$ref": "#/$defs/condition"
             }
           }
         }
@@ -654,6 +667,9 @@
           "enum": ["outside", "bracketed", "with-and"]
         },
         "strayOpen": {
+          "$ref": "#/$defs/id"
+        },
+        "andUnclosed": {
           "$ref": "#/$defs/id"
         },
         "strayClose": {

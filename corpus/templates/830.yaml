@@ -13,9 +13,10 @@ people: { elder_dependent_adult: { label: "Elder or dependent adult", uses: [ na
 errata:
   - id: e1
     kind: structure
-    note: "The bracket around the definition of dependent adult (“[A dependent adult is someone who…”) never closes; treated as closing at the end of that paragraph."
+    note: "The bracket around the definition of dependent adult (“[A dependent adult is someone who…”) never closes; it closes at the end of that paragraph (attorney review 2026-11-30)."
     evidence: "calcrim-2026-supplement, PDF p. 32, line 19 (“[A dependent adult is someone who is between 18 and 64 years old and”)"
-    status: proposed
+    status: confirmed
+    audience: internal
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: elder_dependent_adult

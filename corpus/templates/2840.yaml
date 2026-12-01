@@ -7,14 +7,8 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2008, February 2026"
-  body_sha256: "45bce60e6184280c58f0cbb2681922f577aaf8670f5ab9536b1a10296506592e"
+  body_sha256: "e489f4e27521f35becca6a7ea522cc5084c5666607ffaed4ed0de5211f298492"
 review: "machine-checked"
-errata:
-  - id: e1
-    kind: spacing
-    note: "The first sentence reads “(may have/did) not file [d]”: “file” ends one line and “[d]” begins the next, so the suffix is set apart as a word and the jury text reads “not file d”. Probably meant “file[d]” (“may have not filed”). Reproduced as printed."
-    evidence: "calcrim-2026, PDF p. 2061, lines 4–5 (“…(may have/did) not file” / “[d] [a] tax return[s]…”)"
-    status: proposed
 questions:
   - id: may_have_did
     type: choice
@@ -49,9 +43,8 @@ questions:
 body:
   - - "The People presented evidence that the defendant "
     - { choice: may_have_did, options: [ [ "may have" ], [ did ] ] }
-    - " not file "
+    - " not file"
     - { opt: [ d ], if: d }
-    - { erratum: e1 }
     - " "
     - { opt: [ a ], if: a }
     - " tax return"

@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New August 2006"
-  body_sha256: a77b4c0aebc9bc6651e2484ff2e98a7e2881afd1e53531a79d5b4a90681acaf9
+  body_sha256: "a77b4c0aebc9bc6651e2484ff2e98a7e2881afd1e53531a79d5b4a90681acaf9"
 review: "machine-checked"
 errata:
   - id: e1
     kind: punctuation
     note: "Element 3 is printed with “.” although the optional element 4 can follow it. Rule 3 uses “;” when element 4 is given."
     evidence: "calcrim-2026, PDF p. 1114, line 14 (“property].”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -59,7 +59,7 @@ body:
           - opt:
               - "or with reckless disregard of the risk of terrorizing the owner or occupant of the property"
             if: with_reckless_disregard_risk
-          - { erratum: e1 }
+          - { erratum: e1, position: "not-last" }
         end: "."
         and: "[AND]"
       - note: "Include the fourth element in Penal Code section 11411(b) prosecutions."

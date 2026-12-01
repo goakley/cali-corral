@@ -7,14 +7,15 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2010, March 2017, September 2024,* October 2025"
-  body_sha256: ce64d5f46bb4e49202f5e2bfddcf4eea0db82c6f751eafa9f0f183ac87eb1135
+  body_sha256: "ce64d5f46bb4e49202f5e2bfddcf4eea0db82c6f751eafa9f0f183ac87eb1135"
 review: "machine-checked"
 errata:
   - id: e1
     kind: structure
     note: "The court-order alternatives close their parenthesis before the blank (“(temporary restraining order/injunction/<describe other court order>) ______) prohibiting”), leaving a second “)”. Treated as one list whose last option is the blank; the early “)” is not shown. “a/an” is printed without parentheses and is treated as a choice."
     evidence: "calcrim-2026, PDF p. 1106, line 17 (“restraining order/injunction/<describe other court order>) )”)"
-    status: proposed
+    status: confirmed
+    audience: internal
 questions:
   - id: order_article
     type: choice

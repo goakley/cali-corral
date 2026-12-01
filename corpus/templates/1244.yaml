@@ -7,14 +7,15 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New February 2014; Revised March 2019, October 2021, March 2024, October 2025"
-  body_sha256: e27417c7b2569cc947a9031be27a140df82eefc5aa1ede7dd5b41f3907b7e9da
+  body_sha256: "e27417c7b2569cc947a9031be27a140df82eefc5aa1ede7dd5b41f3907b7e9da"
 review: "machine-checked"
 errata:
   - id: e1
     kind: structure
-    note: "Element 1 ends the phrase “[or] attempted to (cause/[or] induce/[or] persuade)” with a “]” that has no opening bracket. Treated as an optional phrase whose opening bracket is missing."
+    note: "Element 1 ends “[or] attempted to (cause/[or] induce/[or] persuade)]” with a “]” that has no opening bracket. Read as “[[or] attempted to …]”, an optional phrase (attorney review 2026-11-30)."
     evidence: "calcrim-2026, PDF p. 1087, line 9 (“1. The defendant (caused/ [or] induced/ [or] persuaded) [or]”)"
-    status: proposed
+    status: confirmed
+    audience: internal
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: and_or_or
