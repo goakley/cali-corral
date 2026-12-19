@@ -183,6 +183,12 @@ export interface PronounNode {
    * acted willfully if (he/she) …"). Until it is answered, `pronoun` is used.
    */
   follows?: { q: string; roles: string[] };
+  /**
+   * Plural whenever this condition holds, whatever the person's pronouns:
+   * "The perpetrator[s] … if: (He/She/They) (has/have) …" (3261), where the
+   * pronoun and verb follow the "[s]" switch. Otherwise as usual.
+   */
+  pluralIf?: Condition;
 }
 
 /**
@@ -201,6 +207,12 @@ export interface AgreeNode {
    * (the verb agrees with the nearer subject).
    */
   onlyIf?: Condition;
+  /**
+   * Plural whenever this condition holds, whatever the person's pronouns:
+   * "The perpetrator[s] … if: (He/She/They) (has/have) …" (3261), where the
+   * pronoun and verb follow the "[s]" switch. Otherwise as usual.
+   */
+  pluralIf?: Condition;
 }
 
 /**
@@ -583,9 +595,10 @@ export interface QuestionBase {
   /**
    * Suggested from how many copies of repeatable content there are: `then`
    * when `when` holds, else `else` (2125: "(the/each) alleged conviction",
-   * "each" when priors>1). `when` may test only count and multi questions
-   * (2980: "[either]" when both intents are picked), and nothing is suggested
-   * until they are answered (QUESTIONS Q12).
+   * "each" when priors>1). `when` may test any questions (2980: "[either]"
+   * when both intents are picked; 333: "expert[s]" from "(A witness/
+   * Witnesses)"), and nothing is suggested until they are answered
+   * (QUESTIONS Q12).
    */
   suggest?: { when: Condition; then: boolean | string; else: boolean | string };
 }

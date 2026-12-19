@@ -55,7 +55,10 @@ export function suggestAnswers(t: Template, input: RenderInput): Record<string, 
     if (q.suggest !== undefined) {
       const s = q.suggest;
       const answered = (a: Answer | undefined): boolean =>
-        typeof a === "number" || typeof a === "boolean" || (Array.isArray(a) && a.length > 0);
+        typeof a === "number" ||
+        typeof a === "boolean" ||
+        typeof a === "string" ||
+        (Array.isArray(a) && a.length > 0);
       if (conditionRefs(s.when).every((r) => answered(input.answers[r.q])))
         out[q.id] = evalCondition(s.when, { answers: input.answers, flags: {} }) ? s.then : s.else;
       continue;

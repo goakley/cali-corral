@@ -148,7 +148,7 @@ export function expandRepeats(t: Template, answers: Record<string, Answer>): Exp
 /** Keys whose string value names a question. */
 const QUESTION_KEYS = new Set(["choice", "any", "punct", "alts", "alt"]);
 /** Keys whose value is a condition (or, for `when`, possibly a list of them). */
-const CONDITION_KEYS = new Set(["if", "when", "onlyIf"]);
+const CONDITION_KEYS = new Set(["if", "when", "onlyIf", "pluralIf"]);
 
 /** A deep copy of one printed copy with its per-copy questions and fields renamed. */
 export function renameCopy<T>(node: T, k: number, each: Map<string, string>): T {

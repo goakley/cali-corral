@@ -9,6 +9,13 @@ source:
   revision_line: "New January 2006; Revised August 2012, February 2016, October 2021, March 2023"
   body_sha256: "8a8523fc1907c61c8b28f57a33884b71cbc22c544c2f63934f690110b679aeb5"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "Element 3's two bracketed lists print their leading words inside the first alternative (“[or to the special circumstance/ [or] to evidence in aggravation]”, “[or proves the existence of a special circumstance/ [or] evidence in aggravation]”). Read as shared by both alternatives: “or (to the special circumstance/[or] to evidence in aggravation)” and “or proves the existence of (a special circumstance/[or] evidence in aggravation)”, so either alternative can be given alone."
+    evidence: "calcrim-2026, printed p. 109, element 3"
+    status: confirmed
+    audience: internal
 questions:
   - id: statement
     type: multi
@@ -61,7 +68,7 @@ questions:
   - id: special_circumstance
     type: multi
     options:
-      - { id: o1, label: "or to the special circumstance" }
+      - { id: o1, label: "to the special circumstance" }
       - { id: o2, label: "to evidence in aggravation" }
     prompt: "Element 3: “[s][or to the special circumstance/[or] to evidence in aggravation][or proves the existence of…”: which? (one or more)"
   - id: special_circumstance_evidence_in
@@ -70,7 +77,7 @@ questions:
   - id: proves_existence_special
     type: multi
     options:
-      - { id: o1, label: "or proves the existence of a special circumstance" }
+      - { id: o1, label: "a special circumstance" }
       - { id: o2, label: "evidence in aggravation" }
     prompt: "Element 3: “…the special circumstance/[or] to evidence in aggravation][or proves the existence of a special circumstance/[or] evidence in aggravation]”: which? (one or more)"
   - id: proves_existence_special_circumstance
@@ -186,16 +193,17 @@ body:
           - { opt: [ s ], if: crime_plural }
           - " "
           - opt:
+              - "or "
               - any: special_circumstance
-                options: [ [ "or to the special circumstance" ], [ { sep: or }, " to evidence in aggravation" ] ]
+                options: [ [ "to the special circumstance" ], [ { sep: or }, " to evidence in aggravation" ] ]
                 bare: true
             if: special_circumstance_evidence_in
           - ". The supporting evidence is not sufficient if it merely shows that the charged crime was committed "
           - opt:
+              - "or proves the existence of "
+              - { erratum: e1 }
               - any: proves_existence_special
-                options:
-                  - [ "or proves the existence of a special circumstance" ]
-                  - [ { sep: or }, " evidence in aggravation" ]
+                options: [ [ "a special circumstance" ], [ { sep: or }, " evidence in aggravation" ] ]
                 bare: true
             if: proves_existence_special_circumstance
         end: "."

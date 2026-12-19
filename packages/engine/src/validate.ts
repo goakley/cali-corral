@@ -88,12 +88,8 @@ export function semanticIssues(t: Template): ValidationIssue[] {
         );
       try {
         for (const r of conditionRefs(q.suggest.when))
-          if (
-            !["count", "multi", "boolean"].includes(
-              (t.questions ?? []).find((x) => x.id === r.q)?.type ?? "",
-            )
-          )
-            add(p, `a suggestion follows only count, multi and boolean questions, not "${r.q}"`);
+          if ((t.questions ?? []).find((x) => x.id === r.q) === undefined)
+            add(p, `a suggestion follows unknown question "${r.q}"`);
           else if (r.q === q.id) add(p, "a suggestion can't follow its own question");
       } catch (e) {
         add(p, e instanceof ConditionError ? e.message : String(e));
@@ -389,12 +385,14 @@ export function semanticIssues(t: Template): ValidationIssue[] {
           add(`${path}/follows`, "follows needs one role per option");
         n.follows.roles.forEach((r) => checkRole(r, `${path}/follows`));
       }
+      if (n.pluralIf !== undefined) checkCondition(n.pluralIf, `${path}/pluralIf`);
       if (theyForm(n.forms) === undefined)
         add(path, `can't derive a they-form for (${n.forms.join("/")})`);
       return;
     }
     if ("agree" in n) {
       if (n.onlyIf !== undefined) checkCondition(n.onlyIf, `${path}/onlyIf`);
+      if (n.pluralIf !== undefined) checkCondition(n.pluralIf, `${path}/pluralIf`);
       return checkRole(n.agree, path);
     }
     if ("note" in n) {

@@ -12,17 +12,6 @@ review: "machine-checked"
 questions:
   - { id: attempting_commit, type: boolean, prompt: "Include “or attempting to commit”?" }
   - { id: attempted_robbery, type: boolean, prompt: "Include “or attempted robbery”?" }
-  - id: and
-    type: boolean
-    prompt: "Include the bracketed “and” in “…(has/have) successfully escaped from the scene[,] [and] (is/are) no longer being…”? (also used in 1 other place)"
-  - id: is_are
-    type: choice
-    options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "“(He/She/They) (is/are) not or (is/are) no longer being chased(;…”: which?"
-  - id: and_2
-    type: multi
-    options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "“…(has/have) unchallenged possession of the property(; [and]/.)]”: which? (one or more)"
   - id: he_she_they_has
     type: boolean
     prompt: "Include “(He/She/They) (has/have) unchallenged possession of the property(; [a…”?"
@@ -33,9 +22,6 @@ questions:
     type: boolean
     prompt: "Give the paragraph beginning “The crime of robbery [or attempted robbery] continues until…”?"
   - { id: attempted_burglary, type: boolean, prompt: "Include “or attempted burglary”?" }
-  - id: choice
-    type: boolean
-    prompt: "Include the bracketed “,” in “…(has/have) successfully escaped from the scene[,] [and] (is/are) no longer…”?"
   - id: has_have_unchallenged_possession
     type: boolean
     prompt: "Include “, and (has/have) unchallenged possession of the property”?"
@@ -43,9 +29,6 @@ questions:
     type: boolean
     prompt: "Include “The crime of burglary [or attempted burglary] continues until the per…”?"
   - { id: attempted, type: boolean, prompt: "Include “or attempted ___”?" }
-  - id: choice_2
-    type: boolean
-    prompt: "Include the bracketed “,” in “…(has/have) successfully escaped from the scene[,] [and] (is/are) no longer…”?"
   - id: is_are_no_longer
     type: boolean
     prompt: "Include “, and (is/are) no longer in continuous physical control of the person…”?"
@@ -92,32 +75,38 @@ body:
         - { em: y }
         - " if:"
       - bullet:
-          - { pronoun: perpetrator, forms: [ "He", "She", "They" ] }
+          - { pronoun: perpetrator, forms: [ "He", "She", "They" ], pluralIf: perpetrator_plural }
           - " "
-          - { agree: perpetrator, sg: has, pl: have, alt: true }
+          - { agree: perpetrator, sg: has, pl: have, alt: true, pluralIf: perpetrator_plural }
           - " successfully escaped from the scene; "
-          - { opt: [ and ], if: and }
+          - { opt: [ and ], if: "!he_she_they_has & !he_she_they_is" }
       - bullet:
-          - { pronoun: perpetrator, forms: [ "He", "She", "They" ] }
+          - { pronoun: perpetrator, forms: [ "He", "She", "They" ], pluralIf: perpetrator_plural }
           - " "
-          - { agree: perpetrator, sg: is, pl: are, alt: true }
+          - { agree: perpetrator, sg: is, pl: are, alt: true, pluralIf: perpetrator_plural }
           - " not or "
-          - { choice: is_are, options: [ [ is ], [ are ] ] }
+          - { agree: perpetrator, sg: is, pl: are, alt: true, pluralIf: perpetrator_plural }
           - " no longer being chased"
-          - { any: and_2, options: [ [ "; ", { sep: and } ], [ "." ] ] }
+          - when: [ "he_she_they_has | he_she_they_is", "!he_she_they_has & !he_she_they_is" ]
+            options:
+              - - "; "
+                - opt: [ and ]
+                  if: "(he_she_they_has & !he_she_they_is) | (!he_she_they_has & he_she_they_is)"
+              - [ "." ]
       - bullet:
           - opt:
-              - { pronoun: perpetrator, forms: [ "He", "She", "They" ] }
+              - { pronoun: perpetrator, forms: [ "He", "She", "They" ], pluralIf: perpetrator_plural }
               - " "
-              - { agree: perpetrator, sg: has, pl: have, alt: true }
+              - { agree: perpetrator, sg: has, pl: have, alt: true, pluralIf: perpetrator_plural }
               - " unchallenged possession of the property"
-              - { any: and_2, options: [ [ "; ", { sep: and } ], [ "." ] ] }
+              - when: [ he_she_they_is, "!he_she_they_is" ]
+                options: [ [ "; ", { opt: [ and ], if: he_she_they_is } ], [ "." ] ]
             if: he_she_they_has
       - bullet:
           - opt:
-              - { pronoun: perpetrator, forms: [ "He", "She", "They" ] }
+              - { pronoun: perpetrator, forms: [ "He", "She", "They" ], pluralIf: perpetrator_plural }
               - " "
-              - { agree: perpetrator, sg: is, pl: are, alt: true }
+              - { agree: perpetrator, sg: is, pl: are, alt: true, pluralIf: perpetrator_plural }
               - " no longer in continuous physical control of the person who is the target of the robbery."
             if: he_she_they_is
     if: crime_robbery_attempted_robbery
@@ -134,13 +123,13 @@ body:
         - " "
         - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
         - " reached a place of temporary safety if "
-        - { pronoun: perpetrator, forms: [ he, she, they ] }
+        - { pronoun: perpetrator, forms: [ he, she, they ], pluralIf: perpetrator_plural }
         - " "
-        - { agree: perpetrator, sg: has, pl: have, alt: true }
+        - { agree: perpetrator, sg: has, pl: have, alt: true, pluralIf: perpetrator_plural }
         - " successfully escaped from the scene"
-        - { opt: [ "," ], if: choice }
+        - { opt: [ "," ], if: has_have_unchallenged_possession }
         - " "
-        - { opt: [ and ], if: and }
+        - { opt: [ and ], if: "!has_have_unchallenged_possession" }
         - " "
         - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
         - " no longer being chased"
@@ -169,13 +158,13 @@ body:
         - " "
         - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
         - " reached a place of temporary safety if "
-        - { pronoun: perpetrator, forms: [ he, she, they ] }
+        - { pronoun: perpetrator, forms: [ he, she, they ], pluralIf: perpetrator_plural }
         - " "
-        - { agree: perpetrator, sg: has, pl: have, alt: true }
+        - { agree: perpetrator, sg: has, pl: have, alt: true, pluralIf: perpetrator_plural }
         - " successfully escaped from the scene"
-        - { opt: [ "," ], if: choice_2 }
+        - { opt: [ "," ], if: is_are_no_longer }
         - " "
-        - { opt: [ and ], if: and }
+        - { opt: [ and ], if: "!is_are_no_longer" }
         - " "
         - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
         - " no longer being chased"
@@ -199,9 +188,9 @@ body:
         - " "
         - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
         - " reached a place of temporary safety if "
-        - { pronoun: perpetrator, forms: [ he, she, they ] }
+        - { pronoun: perpetrator, forms: [ he, she, they ], pluralIf: perpetrator_plural }
         - " "
-        - { agree: perpetrator, sg: has, pl: have, alt: true }
+        - { agree: perpetrator, sg: has, pl: have, alt: true, pluralIf: perpetrator_plural }
         - " successfully escaped from the scene, "
         - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
         - " no longer being chased, and "
@@ -224,9 +213,9 @@ body:
         - " "
         - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ has, have ] }
         - " reached a place of temporary safety if "
-        - { pronoun: perpetrator, forms: [ he, she, they ] }
+        - { pronoun: perpetrator, forms: [ he, she, they ], pluralIf: perpetrator_plural }
         - " "
-        - { agree: perpetrator, sg: has, pl: have, alt: true }
+        - { agree: perpetrator, sg: has, pl: have, alt: true, pluralIf: perpetrator_plural }
         - " successfully escaped from the scene and "
         - { when: [ "!perpetrator_plural", perpetrator_plural ], options: [ is, are ] }
         - " no longer being chased."

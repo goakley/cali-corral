@@ -68,7 +68,10 @@ questions:
   - id: unborn_child_is_considered
     type: boolean
     prompt: "Include “An unborn child is considered a minor for whom a parent must provide…”?"
-  - { id: minor_plural, type: boolean, prompt: "Include the “s” in “minor[s]”?" }
+  - id: minor_plural
+    type: boolean
+    prompt: "Include the “s” in “minor[s]”?"
+    suggest: { when: "was_were=o2", then: true, else: false }
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

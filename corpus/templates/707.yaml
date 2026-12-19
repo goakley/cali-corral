@@ -20,7 +20,7 @@ questions:
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "“…on the question of whether the special circumstance[s] (was/were) proved, you must decide…”: which? (also used in 3 other places)"
+    prompt: "“______ <insert name[s] of witness[es]> (was/were) …” (three places): “was” for one witness, “were” for several?"
   - id: an
     type: boolean
     prompt: "Include the bracketed “an” in “…proved, you must decide whether (he/she/they) (was/were) [an] accomplice[s]. A person is…”?"
@@ -53,10 +53,6 @@ questions:
     type: boolean
     prompt: "Include the bracketed “an” in “…that ______ <insert name[s] of witness[es]> (was/were) [an] accomplice[s], then you may…”?"
     suggest: { when: accomplice_plural, then: false, else: true }
-  - id: is_are
-    type: choice
-    options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "“…circumstance[s] requiring proof of additional crime> (is/are) true based on (his/her/their)…”: which?"
   - id: statement_s_2
     type: multi
     options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
@@ -82,7 +78,10 @@ questions:
     type: boolean
     prompt: "Include the “s” in “circumstance[s]”?"
   - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
-  - { id: accomplice_plural, type: boolean, prompt: "Include the “s” in “accomplice[s]”?" }
+  - id: accomplice_plural
+    type: boolean
+    prompt: "Include the “s” in “accomplice[s]”?"
+    suggest: { when: "was_were=o2", then: true, else: false }
   - { id: commit_plural, type: boolean, prompt: "Include the “s” in “commit[s]”?" }
 body:
   - - "In order to prove the special circumstance"
@@ -107,11 +106,11 @@ body:
     - " on the question of whether the special circumstance"
     - { opt: [ s ], if: circumstance_plural }
     - " "
-    - { choice: was_were, options: [ [ was ], [ were ] ] }
+    - { when: [ "!circumstance_plural", circumstance_plural ], options: [ was, were ] }
     - " proved, you must decide whether "
-    - { pronoun: witness, forms: [ he, she, they ] }
+    - { pronoun: witness, forms: [ he, she, they ], pluralIf: "was_were=o2" }
     - " "
-    - { agree: witness, sg: was, pl: were, alt: true }
+    - { agree: witness, sg: was, pl: were, alt: true, pluralIf: "was_were=o2" }
     - " "
     - { opt: [ an ], if: an }
     - " accomplice"
@@ -182,9 +181,9 @@ body:
     - field: "text.special_circumstance_s_requiring"
       hint: "insert special circumstance[s] requiring proof of additional crime"
     - " "
-    - { choice: is_are, options: [ [ is ], [ are ] ] }
+    - { when: [ "!circumstance_plural", circumstance_plural ], options: [ is, are ] }
     - " true based on "
-    - { pronoun: witness, forms: [ his, her, their ] }
+    - { pronoun: witness, forms: [ his, her, their ], pluralIf: "was_were=o2" }
     - " "
     - any: statement_s
       options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
@@ -250,7 +249,7 @@ body:
     - " accomplice"
     - { opt: [ s ], if: accomplice_plural }
     - ", you should evaluate "
-    - { pronoun: witness, forms: [ his, her, their ] }
+    - { pronoun: witness, forms: [ his, her, their ], pluralIf: "was_were=o2" }
     - " "
     - any: statement_s
       options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]

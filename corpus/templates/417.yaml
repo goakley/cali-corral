@@ -39,6 +39,7 @@ questions:
   - id: consequence_plural
     type: boolean
     prompt: "Include the “s” in “consequence[s]”?"
+    suggest: { when: "was_were=o2", then: true, else: false }
 body:
   - - "A member of a conspiracy is criminally responsible for the crimes that he or she conspires to commit, no matter which member of the conspiracy commits the crime."
   - - "A member of a conspiracy is also criminally responsible for any act of any member of the conspiracy if that act is done to further the conspiracy and that act is a natural and probable consequence of the common plan or design of the conspiracy. This rule applies even if the act was not intended as part of the original plan. "

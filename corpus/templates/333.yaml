@@ -15,10 +15,6 @@ questions:
     type: choice
     options: [ { id: o1, label: "A witness" }, { id: o2, label: "Witnesses" } ]
     prompt: "“(A witness/Witnesses)[, who (was/were) not…”: which?"
-  - id: was_were
-    type: choice
-    options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "“(A witness/Witnesses)[, who (was/were) not testifying as [an]…”: which?"
   - id: an
     type: boolean
     prompt: "Include the bracketed “an” in “(A witness/Witnesses)[, who (was/were) not testifying as [an] expert[s],](his/her/their)[s]…”?"
@@ -26,13 +22,19 @@ questions:
   - id: who_was_were_not
     type: boolean
     prompt: "Include “, who (was/were) not testifying as [an] expert[s],”?"
-  - { id: expert_plural, type: boolean, prompt: "Include the “s” in “expert[s]”?" }
-  - { id: opinion_plural, type: boolean, prompt: "Include the “s” in “opinion[s]”?" }
+  - id: expert_plural
+    type: boolean
+    prompt: "Include the “s” in “expert[s]” (for “Witnesses”)?"
+    suggest: { when: "witness_witnesses=o2", then: true, else: false }
+  - id: opinion_plural
+    type: boolean
+    prompt: "Include the “s” in “opinion[s]” (more than one opinion)?"
+    suggest: { when: "witness_witnesses=o2", then: true, else: false }
 body:
   - - { choice: witness_witnesses, options: [ [ "A witness" ], [ "Witnesses" ] ] }
     - opt:
         - ", who "
-        - { choice: was_were, options: [ [ was ], [ were ] ] }
+        - { when: [ "witness_witnesses=o1", "witness_witnesses=o2" ], options: [ was, were ] }
         - " not testifying as "
         - { opt: [ an ], if: an }
         - " expert"
@@ -40,7 +42,7 @@ body:
         - ","
       if: who_was_were_not
     - " gave "
-    - { pronoun: witness, forms: [ his, her, their ] }
+    - { pronoun: witness, forms: [ his, her, their ], pluralIf: "witness_witnesses=o2" }
     - " opinion"
     - { opt: [ s ], if: opinion_plural }
     - " during the trial. You may but are not required to accept "

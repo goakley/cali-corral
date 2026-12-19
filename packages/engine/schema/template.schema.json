@@ -481,6 +481,10 @@
                   }
                 }
               }
+            },
+            "pluralIf": {
+              "$ref": "#/$defs/condition",
+              "description": "Plural whenever this condition holds, whatever the person's pronouns (3261)."
             }
           }
         },
@@ -503,6 +507,10 @@
             },
             "onlyIf": {
               "$ref": "#/$defs/condition"
+            },
+            "pluralIf": {
+              "$ref": "#/$defs/condition",
+              "description": "Plural whenever this condition holds, whatever the person's pronouns (3261)."
             }
           }
         },

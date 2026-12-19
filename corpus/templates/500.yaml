@@ -42,7 +42,10 @@ questions:
   - id: i_will_also_instruct
     type: boolean
     prompt: "Include “I will [also] instruct you on the different types of (murder/[and] ma…”?"
-  - { id: type_plural, type: boolean, prompt: "Include the “s” in “type[s]”?" }
+  - id: type_plural
+    type: boolean
+    prompt: "Include the “s” in “type[s]”?"
+    suggest: { when: "is_are=o2", then: true, else: false }
 body:
   - - "Homicide is the killing of one human being by another. "
     - any: murder

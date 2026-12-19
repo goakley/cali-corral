@@ -2276,3 +2276,40 @@ describe("repeatable content (ADR 0008)", () => {
     ).toContainEqual(expect.stringContaining(`"each" must name a count question`));
   });
 });
+
+describe("pronouns and verbs made plural by a switch (3261)", () => {
+  const t = tpl(
+    [
+      [
+        "The perpetrator",
+        { opt: ["s"], if: "pl" },
+        " left if ",
+        { pronoun: "perp", forms: ["he", "she", "they"], pluralIf: "pl" },
+        " ",
+        { agree: "perp", sg: "has", pl: "have", alt: true, pluralIf: "pl" },
+        " escaped.",
+      ],
+    ],
+    [{ id: "pl", type: "boolean" }],
+    { perp: { label: "Perpetrator" } },
+  );
+  const people = { perp: { pronouns: "she" as const } };
+
+  it("validates", () => {
+    expect(validateTemplate(t)).toEqual([]);
+  });
+
+  it("uses they/have when the switch is on, whatever the person's pronouns", () => {
+    expect(toPlainText(render(t, { answers: { pl: true }, people }))).toBe(
+      "The perpetrators left if they have escaped.",
+    );
+    expect(toPlainText(render(t, { answers: { pl: false }, people }))).toBe(
+      "The perpetrator left if she has escaped.",
+    );
+  });
+
+  it("needs no pronouns for the person when plural", () => {
+    const r = render(t, { answers: { pl: true }, people: {} });
+    expect(r.missingFields).toEqual([]);
+  });
+});

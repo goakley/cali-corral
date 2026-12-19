@@ -37,10 +37,6 @@ questions:
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
-  - id: was_were
-    type: choice
-    options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "“…decide whether the crime[s] charged in Count[s] ______ (was/were) committed on the grounds of,…”: which?"
   - id: elementary
     type: multi
     options:
@@ -158,7 +154,7 @@ body:
         - " "
         - { field: "text.f3" }
         - " "
-        - { choice: was_were, options: [ [ was ], [ were ] ] }
+        - { when: [ "!crime_plural", crime_plural ], options: [ was, were ] }
         - " committed on the grounds of, or within 1,000 feet of a public or private "
         - any: elementary
           options:

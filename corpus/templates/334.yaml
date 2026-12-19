@@ -83,7 +83,10 @@ questions:
     type: boolean
     prompt: "Include “The evidence needed to support the (statement/[or] testimony) of one…”?"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
-  - { id: accomplice_plural, type: boolean, prompt: "Include the “s” in “accomplice[s]”?" }
+  - id: accomplice_plural
+    type: boolean
+    prompt: "Include the “s” in “accomplice[s]”?"
+    suggest: { when: "was_were=o2", then: true, else: false }
 body:
   - - "Before you may consider the "
     - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }

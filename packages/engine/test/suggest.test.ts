@@ -121,15 +121,11 @@ describe("suggestions from the number of copies (Q12)", () => {
     expect(suggestAnswers(t, input({}))).toEqual({});
   });
 
-  it("follows only count, multi and boolean questions, with answers the question allows", () => {
+  it("follows only known questions, with answers the question allows", () => {
     const msgs = (qs: unknown[]): string[] => validateTemplate(base(qs)).map((i) => i.message);
     expect(
-      msgs([
-        priors,
-        each,
-        { ...separately, suggest: { when: "each=each", then: true, else: false } },
-      ]),
-    ).toContainEqual(`a suggestion follows only count, multi and boolean questions, not "each"`);
+      msgs([priors, each, { ...separately, suggest: { when: "nosuch", then: true, else: false } }]),
+    ).toContainEqual(`a suggestion follows unknown question "nosuch"`);
     expect(
       msgs([
         priors,

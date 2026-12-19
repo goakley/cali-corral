@@ -21,7 +21,7 @@ questions:
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Element 2: “______ <insert name[s] of coconspirator[s]> (was/were) [a] member[s] of and…”: which?"
+    prompt: "Element 2: “______ <insert name[s] of coconspirator[s]> (was/were) [a] member[s] of and…”: “was” for one coconspirator, “were” for several?"
   - id: a
     type: boolean
     prompt: "Include the bracketed “a” in Element 2: “______ <insert name[s] of coconspirator[s]> (was/were) [a] member[s] of and…”?"
@@ -33,7 +33,10 @@ questions:
     type: boolean
     prompt: "Include “You may not consider statements made after the goal of the conspiracy…”?"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
-  - { id: member_plural, type: boolean, prompt: "Include the “s” in “member[s]”?" }
+  - id: member_plural
+    type: boolean
+    prompt: "Element 2: include the “s” in “member[s]” (several coconspirators)?"
+    suggest: { when: "was_were=o2", then: true, else: false }
 body:
   - - "In deciding whether the People have proved that "
     - choice: defendant_s_defendant_s
@@ -66,7 +69,7 @@ body:
           - " member"
           - { opt: [ s ], if: member_plural }
           - " of and participating in the conspiracy when "
-          - { pronoun: coconspirator, forms: [ he, she, they ] }
+          - { pronoun: coconspirator, forms: [ he, she, they ], pluralIf: "was_were=o2" }
           - " made the statement"
         end: ";"
       - n: "3"

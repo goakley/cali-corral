@@ -769,9 +769,13 @@ function node(
       if (i >= 0) role = n.follows.roles[i] ?? role;
       else ctx.unanswered.add(q);
     }
+    if (n.pluralIf !== undefined && cond(n.pluralIf, ctx))
+      return [textRun(pronounText(n.forms, "they") ?? n.forms.join("/"), { person: role })];
     return pronoun(role, n.forms, ctx, n.bare === true);
   }
   if ("agree" in n) {
+    if (n.pluralIf !== undefined && cond(n.pluralIf, ctx))
+      return [textRun(n.pl, { person: n.agree })];
     const p = person(n.agree, ctx)?.pronouns;
     if (p === undefined) {
       ctx.missing.add(`${n.agree}.pronouns`);

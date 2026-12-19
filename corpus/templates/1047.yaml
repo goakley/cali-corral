@@ -73,7 +73,10 @@ questions:
   - id: defendant_is_not_guilty
     type: boolean
     prompt: "Include “The defendant is not guilty of this crime if (he/she) actually and re…”?"
-  - { id: substance_plural, type: boolean, prompt: "Include the “s” in “substance[s]”?" }
+  - id: substance_plural
+    type: boolean
+    prompt: "Include the “s” in “substance[s]”?"
+    suggest: { when: "is_are=o2", then: true, else: false }
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }
