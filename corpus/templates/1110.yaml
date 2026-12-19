@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2011, February 2013, August 2014"
   body_sha256: "46d426c61f8cb229fa99a660cb149780c33f6bdab6e56c15567247cb29d94b7b"
 review: "machine-checked"
+people: { child: { label: "The child" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -51,7 +52,7 @@ body:
               - n: "1B"
                 text:
                   - "The defendant willfully caused a child to touch "
-                  - { pronoun: defendant, forms: [ his, her ] }
+                  - { pronoun: child, forms: [ his, her ] }
                   - " own body, the defendant’s body, or the body of someone else, either on the bare skin or through the clothing"
                 end: ";"
         or: "[OR]"

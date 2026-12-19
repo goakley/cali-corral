@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2015"
-  body_sha256: fc64c984c5fc76537b10b60f4abc0fd8be76b4f92af5b46b0010359283c7d055
+  body_sha256: "fc64c984c5fc76537b10b60f4abc0fd8be76b4f92af5b46b0010359283c7d055"
 review: "machine-checked"
+people: { victim: { label: "The person robbed" } }
 questions:
   - id: dwelling_vessel_floating_home
     type: choice
@@ -59,7 +60,7 @@ body:
       if: robbery_was_committed_while
   - - opt:
         - "The robbery was committed while the person robbed was performing "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: victim, forms: [ his, her ] }
         - " duties as the driver of or was a passenger on "
         - { choice: a_or_an, options: [ [ a ], [ an ] ] }
         - " "

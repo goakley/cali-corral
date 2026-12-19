@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2017, February 2025"
-  body_sha256: f5bdf3f7fc1b7b5b2d02390d760b268bf9d08ffda100686da68da6076626c321
+  body_sha256: "f5bdf3f7fc1b7b5b2d02390d760b268bf9d08ffda100686da68da6076626c321"
 review: "machine-checked"
+people: { victim: { label: "The person assaulted" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -94,11 +95,11 @@ body:
           - " knew, or reasonably should have known, that the person assaulted was a school employee "
           - opt:
               - "and that "
-              - { pronoun: defendant, forms: [ he, she ] }
+              - { pronoun: victim, forms: [ he, she ] }
               - " "
-              - { agree: defendant, sg: was, pl: were }
+              - { agree: victim, sg: was, pl: were }
               - " performing "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: victim, forms: [ his, her ] }
               - " duties as a school employee"
             if: that_he_she_was
         end: ";"
@@ -107,14 +108,14 @@ body:
           - any: when_defendant_acted
             options:
               - - "When the defendant acted, the person assaulted was performing "
-                - { pronoun: defendant, forms: [ his, her ] }
+                - { pronoun: victim, forms: [ his, her ] }
                 - " duties"
                 - { sep: "," }
               - - { sep: or }
                 - " "
                 - { choice: the_or_the, options: [ [ "The" ], [ the ] ] }
                 - " defendant acted in retaliation for something the school employee had done in the course of "
-                - { pronoun: defendant, forms: [ his, her ] }
+                - { pronoun: victim, forms: [ his, her ] }
                 - " duties"
         end: "(;/.)"
         and: "[AND]"

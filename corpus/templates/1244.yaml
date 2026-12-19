@@ -9,6 +9,7 @@ source:
   revision_line: "New February 2014; Revised March 2019, October 2021, March 2024, October 2025"
   body_sha256: "e27417c7b2569cc947a9031be27a140df82eefc5aa1ede7dd5b41f3907b7e9da"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 errata:
   - id: e1
     kind: structure
@@ -124,7 +125,7 @@ body:
     - any: caused
       options: [ [ caused ], [ { sep: or }, " induced" ], [ { sep: or }, " persuaded" ] ]
     - " the other person to engage in a commercial sex act, consider all of the circumstances, including the age of the other person, "
-    - { pronoun: defendant, forms: [ his, her ] }
+    - { pronoun: other_person, forms: [ his, her ] }
     - " relationship to the defendant "
     - opt: [ "or defendant’s agent", { opt: [ s ], if: agent_plural } ]
       if: defendant_agent_s

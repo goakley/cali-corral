@@ -78,14 +78,11 @@ questions:
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
-  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+    prompt: "Join “motor vehicle[s]” and “motor vehicle part[s]” with “and” or “or”?"
   - id: motor_vehicle_s_motor
-    type: choice
-    options:
-      - { id: o1, label: "motor vehicle[s]" }
-      - { id: o2, label: "[(and/or)] motor vehicle part[s]" }
-    prompt: "Choose one"
+    type: multi
+    options: [ { id: o1, label: "motor vehicle[s]" }, { id: o2, label: "motor vehicle part[s]" } ]
+    prompt: "The vehicle identification numbers were on the following (one or more)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant (altered[,]/[or] counterfeited[,…”?"
@@ -201,10 +198,10 @@ body:
         - " the vehicle identification number"
         - { opt: [ s ], if: number_plural }
         - " on the following "
-        - choice: motor_vehicle_s_motor
+        - any: motor_vehicle_s_motor
           options:
             - [ "motor vehicle", { opt: [ s ], if: vehicle_plural } ]
-            - - { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }
+            - - { sep: "(and/or)", punct: and_or_or }
               - " motor vehicle part"
               - { opt: [ s ], if: part_plural }
         - ": "

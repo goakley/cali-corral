@@ -14,17 +14,13 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 550(a)”?"
-  - { id: or, type: boolean, prompt: "Include “or”?" }
-  - { id: aided_abetted, type: boolean, prompt: "Include “aided and abetted”?" }
-  - { id: or_2, type: boolean, prompt: "Include “or”?" }
-  - { id: solicited, type: boolean, prompt: "Include “solicited”?" }
-  - { id: or_3, type: boolean, prompt: "Include “or”?" }
+  - id: aided_abetted
+    type: boolean
+    prompt: "“committed the following crime[s] [or aided and abetted …]”: include “or aided and abetted”?"
+  - { id: solicited, type: boolean, prompt: "Include “or solicited”?" }
   - id: conspired_with_someone_else
     type: boolean
     prompt: "Include “conspired with someone else”?"
-  - id: aided_abetted_solicited_conspired
-    type: boolean
-    prompt: "Include “[or] [aided and abetted] [or] [solicited] [or] [conspired with someon…”?"
   - id: presented
     type: multi
     options: [ { id: o1, label: presented }, { id: o2, label: "caused to be presented" } ]
@@ -124,20 +120,20 @@ body:
     - { opt: [ s ], if: crime_plural }
     - " "
     - opt:
-        - { opt: [ or ], if: or }
+        - { opt: [ or ], if: aided_abetted }
         - " "
         - { opt: [ "aided and abetted" ], if: aided_abetted }
         - " "
-        - { opt: [ or ], if: or_2 }
+        - { opt: [ or ], if: solicited }
         - " "
         - { opt: [ solicited ], if: solicited }
         - " "
-        - { opt: [ or ], if: or_3 }
+        - { opt: [ or ], if: conspired_with_someone_else }
         - " "
         - { opt: [ "conspired with someone else" ], if: conspired_with_someone_else }
         - " to commit "
         - { when: [ "!crime_plural", crime_plural ], options: [ it, them ] }
-      if: aided_abetted_solicited_conspired
+      if: "aided_abetted | solicited | conspired_with_someone_else"
     - ":"
   - elements:
       - alt: element_1_alternative

@@ -9,16 +9,25 @@ source:
   revision_line: "New January 2006; Revised February 2012, August 2015, April 2020, September 2023, October 2025"
   body_sha256: "a0884eb8ef25dc881b1da753f3ddbbef9d7e1486647b0e4dd65cf90b78cbc88f"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: spacing
+    note: "CALCRIM prints no space between the item blank and “may” (“…§ 487(b)(1)(B)>may be established…”), so the jury text reads “<item>may be established”. Reproduced as printed."
+    evidence: "calcrim-2026, printed p. 1177, “The value of ___ <insert relevant item enumerated in Pen. Code, § 487(b)(1)(B)>may be established”"
+    status: confirmed
 questions:
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
-  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+    prompt: "Petty/grand theft: join “property” and “services” with “and” or “or”?"
   - id: property_services
+    type: multi
+    options: [ { id: o1, label: property }, { id: o2, label: services } ]
+    prompt: "Petty/grand theft: what was stolen? (one or more)"
+  - id: value_of_property_services
     type: choice
-    options: [ { id: o1, label: property }, { id: o2, label: "[(and/or)] services" } ]
-    prompt: "Choose one"
+    options: [ { id: o1, label: property }, { id: o2, label: services } ]
+    prompt: "“The value of (property/services) is the fair …”: which?"
   - id: defendant_committed_petty_theft
     type: boolean
     prompt: "Include “The defendant committed petty theft if (he/she) stole (property/[(and…”?"
@@ -101,18 +110,14 @@ body:
         - "The defendant committed petty theft if "
         - { pronoun: defendant, forms: [ he, she ] }
         - " stole "
-        - choice: property_services
-          options:
-            - [ property ]
-            - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " services" ]
+        - any: property_services
+          options: [ [ property ], [ { sep: "(and/or)", punct: and_or_or }, " services" ] ]
         - " worth $950 or less."
       if: defendant_committed_petty_theft
   - - opt:
         - "The defendant committed grand theft if the value of the "
-        - choice: property_services
-          options:
-            - [ property ]
-            - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " services" ]
+        - any: property_services
+          options: [ [ property ], [ { sep: "(and/or)", punct: and_or_or }, " services" ] ]
         - " is more than $950."
       if: defendant_committed_grand_theft
   - - opt:
@@ -167,11 +172,12 @@ body:
         - "The value of "
         - field: "text.relevant_item_enumerated_in"
           hint: "insert relevant item enumerated in Pen. Code, § 487(b)(1)(B)"
+        - { erratum: e1 }
         - "may be established by evidence proving that on the day of the theft, the same items of the same variety and weight as those stolen had a wholesale value of more than $950."
       if: value_may_be_established
   - - opt:
         - "The value of "
-        - { choice: property_services, options: [ [ property ], [ services ] ] }
+        - { choice: value_of_property_services, options: [ [ property ], [ services ] ] }
         - " is the fair "
         - choice: market_value_property_market
           options: [ [ "market value of the property" ], [ "market wage for the services performed" ] ]

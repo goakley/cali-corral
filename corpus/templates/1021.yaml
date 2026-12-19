@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised February 2015, September 2022"
   body_sha256: "88811db4b0a3af2398a2db8b913700d836a3a74daad6ed3cd67c84ce399b852c"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -32,9 +33,9 @@ body:
       - n: "2"
         text:
           - "The other person submitted to the oral copulation because "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " believed the defendant was someone "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " knew, other than the defendant"
         end: ";"
       - n: "3"
@@ -46,7 +47,7 @@ body:
           - " "
           - { agree: defendant, sg: was, pl: were }
           - " someone "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " knew, while intending to hide "
           - { pronoun: defendant, forms: [ his, her ] }
           - " own identity"

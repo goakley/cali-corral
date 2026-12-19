@@ -9,6 +9,9 @@ source:
   revision_line: "New January 2006; Revised March 2019"
   body_sha256: "0c201fbe894e72e3c3ef7820e9e6fc5327dfd7d1fcd63fd8b6a65cb10010a146"
 review: "machine-checked"
+people:
+  witness: { label: "The witness(es)", uses: [ name ] }
+  child: { label: "The child accomplice" }
 questions:
   - id: statement_s
     type: multi
@@ -85,21 +88,21 @@ body:
     - any: statement_s
       options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
     - " of "
-    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - { field: "witness.name", hint: "insert name[s] of witness[es]" }
     - " on this issue."
   - - "Before you may consider the "
     - any: statement_s
       options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
     - " of "
-    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - { field: "witness.name", hint: "insert name[s] of witness[es]" }
     - " on the question of whether the special circumstance"
     - { opt: [ s ], if: circumstance_plural }
     - " "
     - { choice: was_were, options: [ [ was ], [ were ] ] }
     - " proved, you must decide whether "
-    - { pronoun: defendant, forms: [ he, she, they ] }
+    - { pronoun: witness, forms: [ he, she, they ] }
     - " "
-    - { agree: defendant, sg: was, pl: were, alt: true }
+    - { agree: witness, sg: was, pl: were, alt: true }
     - " "
     - { opt: [ an ], if: an }
     - " accomplice"
@@ -122,7 +125,7 @@ body:
         end: "."
         and: "AND"
   - - "The burden is on the defendant to prove that it is more likely than not that "
-    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - { field: "witness.name", hint: "insert name[s] of witness[es]" }
     - " "
     - { choice: was_were, options: [ [ was ], [ were ] ] }
     - " subject to prosecution for the identical offense."
@@ -143,7 +146,7 @@ body:
       if: person_may_be_accomplice
   - opt:
       - - "You may not conclude that a child under 14 years old was an accomplice unless you also decide that when the child acted, "
-        - { pronoun: defendant, forms: [ he, she ] }
+        - { pronoun: child, forms: [ he, she ] }
         - " understood:"
       - elements:
           - { n: "1", text: [ "The nature and effect of the criminal conduct" ], end: ";" }
@@ -151,13 +154,13 @@ body:
           - n: "3"
             text:
               - "That "
-              - { pronoun: defendant, forms: [ he, she ] }
+              - { pronoun: child, forms: [ he, she ] }
               - " could be punished for participating in the conduct"
             end: "."
             and: "AND"
     if: you_may_not_conclude
   - - "If you find that "
-    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - { field: "witness.name", hint: "insert name[s] of witness[es]" }
     - " "
     - { choice: was_were, options: [ [ was ], [ were ] ] }
     - " "
@@ -172,7 +175,7 @@ body:
     - " "
     - { choice: is_are, options: [ [ is ], [ are ] ] }
     - " true based on "
-    - { pronoun: defendant, forms: [ his, her, their ] }
+    - { pronoun: witness, forms: [ his, her, their ] }
     - " "
     - any: statement_s
       options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]
@@ -230,7 +233,7 @@ body:
     - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }
     - " the weight you think it deserves after examining it with care and caution and in light of all the other evidence."
   - - "If you decide that "
-    - { field: "text.name_s_witness_es", hint: "insert name[s] of witness[es]" }
+    - { field: "witness.name", hint: "insert name[s] of witness[es]" }
     - " "
     - { choice: was_were, options: [ [ was ], [ were ] ] }
     - " not "
@@ -238,7 +241,7 @@ body:
     - " accomplice"
     - { opt: [ s ], if: accomplice_plural }
     - ", you should evaluate "
-    - { pronoun: defendant, forms: [ his, her, their ] }
+    - { pronoun: witness, forms: [ his, her, their ] }
     - " "
     - any: statement_s
       options: [ [ statement, { opt: [ s ], if: statement_plural } ], [ { sep: or }, " testimony" ] ]

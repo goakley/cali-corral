@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2008, April 2011, February 2025"
   body_sha256: "46f749ccc1f60c6ac2f880ca4790c7ea628ed0a108885e8b4645cdb5e6858983"
 review: "machine-checked"
+people: { officer: { label: "Officer", uses: [ agency ] } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: firefighter_peace_officer
@@ -130,7 +131,7 @@ body:
       - n: "5"
         text:
           - "When the defendant acted, the person assaulted was lawfully performing "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: officer, forms: [ his, her ] }
           - " duties as a "
           - choice: firefighter_peace_officer_2
             options:
@@ -153,7 +154,7 @@ body:
           - " "
           - choice: who_was_performing_his
             options:
-              - [ "who was performing ", { pronoun: defendant, forms: [ his, her ] }, " duties" ]
+              - [ "who was performing ", { pronoun: officer, forms: [ his, her ] }, " duties" ]
               - [ "providing emergency medical care" ]
         end: "(;/.)"
         and: "[AND]"
@@ -236,4 +237,3 @@ body:
             - [ "federal fire protection or firefighting agency" ]
         - ", whether or not he or she is paid for his or her services."
       if: firefighter_includes_anyone_who
-people: { officer: { label: "Officer", uses: [ agency ] } }

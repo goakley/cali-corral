@@ -29,15 +29,14 @@ questions:
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
+    prompt: "Prior conviction: join the two offenses with “and” or “or”?"
     each: priors
-  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?", each: priors }
   - id: felony_arson_felony_unlawfully
-    type: choice
+    type: multi
     options:
       - { id: o1, label: "felony arson" }
-      - { id: o2, label: "[(and/or)] felony unlawfully causing a fire" }
-    prompt: "Choose one"
+      - { id: o2, label: "felony unlawfully causing a fire" }
+    prompt: "Prior conviction: the defendant was convicted of (one or more)"
     each: priors
   - id: defendant_was_convicted_felony
     type: boolean
@@ -168,11 +167,10 @@ body:
       - bullet:
           - opt:
               - "The defendant was convicted of "
-              - choice: felony_arson_felony_unlawfully
+              - any: felony_arson_felony_unlawfully
                 options:
                   - [ "felony arson" ]
-                  - - { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }
-                    - " felony unlawfully causing a fire"
+                  - [ { sep: "(and/or)", punct: and_or_or }, " felony unlawfully causing a fire" ]
               - " on "
               - { field: "text.date_conviction", hint: "insert date of conviction" }
               - "."

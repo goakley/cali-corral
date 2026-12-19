@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised February 2016, September 2017, September 2024"
   body_sha256: "45c9d4399ed3aeb6c6254a30273b36250f377a4e4d81bd8edc0880751ebdf7ab"
 review: "machine-checked"
+people: { complaining_witness: { label: "Complaining witness", uses: [ name ] } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -92,9 +93,8 @@ body:
         - " actually and reasonably believed that the other person consented to the touching "
         - opt:
             - "and actually and reasonably believed that "
-            - { pronoun: defendant, forms: [ he, she ] }
+            - { pronoun: complaining_witness, forms: [ he, she ] }
             - " consented throughout the act of touching"
           if: actually_reasonably_believed_that
         - ". The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe that the other person consented. If the People have not met this burden, you must find the defendant not guilty."
       if: defendant_is_not_guilty
-people: { complaining_witness: { label: "Complaining witness", uses: [ name ] } }

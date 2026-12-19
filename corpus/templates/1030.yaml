@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, February 2012, October 2021, March 2022, February 2026"
-  body_sha256: f1c139d5c2f8a3a8f25e7ebc1d1586df44b82a2a7148969be0ee98b146203bf0
+  body_sha256: "f1c139d5c2f8a3a8f25e7ebc1d1586df44b82a2a7148969be0ee98b146203bf0"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -139,7 +140,7 @@ body:
         - " something that he or she would not otherwise do "
         - { opt: [ "or submit to" ], if: submit }
         - ". When deciding whether the act was accomplished by duress, consider all the circumstances, including the age of the other person and "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: other_person, forms: [ his, her ] }
         - " relationship to the defendant."
       if: duress_means_direct_implied
   - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]

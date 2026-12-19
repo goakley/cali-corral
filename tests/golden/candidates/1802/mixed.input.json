@@ -1,9 +1,10 @@
 {
   "answers": {
     "and_or_or": "o1",
-    "and_or": false,
-    "property_services": "o1",
-    "theft_plural": false
+    "property_services": [
+      "o2"
+    ],
+    "theft_plural": true
   },
   "people": {
     "defendant": {

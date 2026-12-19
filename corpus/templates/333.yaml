@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006"
   body_sha256: "0b57aa84f4790fb79d84c3bbf3ac11803861209517833d176079ce8be3b45e1a"
 review: "machine-checked"
+people: { witness: { label: "The lay witness" } }
 questions:
   - id: witness_witnesses
     type: choice
@@ -36,7 +37,7 @@ body:
         - ","
       if: who_was_were_not
     - " gave "
-    - { pronoun: defendant, forms: [ his, her, their ] }
+    - { pronoun: witness, forms: [ his, her, their ] }
     - " opinion"
     - { opt: [ s ], if: opinion_plural }
     - " during the trial. You may but are not required to accept "

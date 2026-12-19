@@ -35,11 +35,14 @@ export function suggestAnswers(t: Template, input: RenderInput): Record<string, 
       if (a !== undefined) out[q.id] = Array.isArray(a) ? [...a] : a;
       continue;
     }
-    // Wording that follows from the number of copies (Q12): only once the
-    // count is answered.
+    // Wording that follows from the number of copies (Q12) or from which
+    // items of a list were picked (2980's "[either]"): only once every
+    // question it tests is answered.
     if (q.suggest !== undefined) {
       const s = q.suggest;
-      if (conditionRefs(s.when).every((r) => typeof input.answers[r.q] === "number"))
+      const answered = (a: Answer | undefined): boolean =>
+        typeof a === "number" || (Array.isArray(a) && a.length > 0);
+      if (conditionRefs(s.when).every((r) => answered(input.answers[r.q])))
         out[q.id] = evalCondition(s.when, { answers: input.answers, flags: {} }) ? s.then : s.else;
       continue;
     }

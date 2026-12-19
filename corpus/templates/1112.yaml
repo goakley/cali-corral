@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2012, August 2014"
-  body_sha256: c3c93ac27cd4b2660ddc9998674787d61f68c896a52c424b83c2441279b14eff
+  body_sha256: "c3c93ac27cd4b2660ddc9998674787d61f68c896a52c424b83c2441279b14eff"
 review: "machine-checked"
+people: { child: { label: "The child" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -58,7 +59,7 @@ body:
               - n: "1B"
                 text:
                   - "The defendant willfully caused a child to touch "
-                  - { pronoun: defendant, forms: [ his, her ] }
+                  - { pronoun: child, forms: [ his, her ] }
                   - " own body, the defendant’s body, or the body of someone else, either on the bare skin or through the clothing"
                 end: ";"
         or: "[OR]"

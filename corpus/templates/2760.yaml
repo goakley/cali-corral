@@ -49,11 +49,10 @@ questions:
       - { id: o4, label: "industrial farm" }
       - { id: o5, label: "industrial road camp" }
     prompt: "Choose one"
-  - { id: other, type: boolean, prompt: "Include “or other”?" }
   - id: county_road_other_county
-    type: choice
-    options: [ { id: o1, label: "a county road" }, { id: o2, label: "[or other] county work" } ]
-    prompt: "Choose one"
+    type: multi
+    options: [ { id: o1, label: "a county road" }, { id: o2, label: "(other) county work" } ]
+    prompt: "Element 2: the defendant was working on (one or more)"
   - id: officer
     type: multi
     options: [ { id: o1, label: "an officer" }, { id: o2, label: "a person" } ]
@@ -164,8 +163,8 @@ body:
               - n: "2"
                 text:
                   - "The defendant was working on "
-                  - choice: county_road_other_county
-                    options: [ [ "a county road" ], [ { opt: [ "or other" ], if: other }, " county work" ] ]
+                  - any: county_road_other_county
+                    options: [ [ "a county road" ], [ { sep: "or other" }, " county work" ] ]
                   - " as an inmate"
                 end: ";"
           - note: "Alternative 2C—lawful custody"

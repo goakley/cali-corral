@@ -121,7 +121,7 @@ describe("suggestions from the number of copies (Q12)", () => {
     expect(suggestAnswers(t, input({}))).toEqual({});
   });
 
-  it("follows only count questions, with answers the question allows", () => {
+  it("follows only count and multi questions, with answers the question allows", () => {
     const msgs = (qs: unknown[]): string[] => validateTemplate(base(qs)).map((i) => i.message);
     expect(
       msgs([
@@ -129,7 +129,7 @@ describe("suggestions from the number of copies (Q12)", () => {
         { ...each, suggest: { when: "separately", then: "each", else: "the" } },
         separately,
       ]),
-    ).toContainEqual(`a suggestion follows only count questions, not "separately"`);
+    ).toContainEqual(`a suggestion follows only count and multi questions, not "separately"`);
     expect(
       msgs([
         priors,
@@ -144,5 +144,46 @@ describe("suggestions from the number of copies (Q12)", () => {
         { ...separately, suggest: { when: "priors>1", then: "yes", else: false } },
       ]),
     ).toContainEqual(`"then" and "else" must be true or false`);
+  });
+
+  it("follows a multi question once it is answered (2980's [either])", () => {
+    const intents = {
+      id: "intents",
+      type: "multi",
+      options: [
+        { id: "general", label: "general criminal intent" },
+        { id: "negligence", label: "criminal negligence" },
+      ],
+    };
+    const either = {
+      id: "either",
+      type: "boolean",
+      suggest: { when: "intents~general & intents~negligence", then: true, else: false },
+    };
+    const tm = {
+      schema: 1,
+      id: "999",
+      title: "Test",
+      source: { file: "x", release: "x", revision_line: "x", body_sha256: "0".repeat(64) },
+      review: "machine-checked",
+      questions: [intents, either],
+      body: [
+        [
+          "Act with ",
+          { opt: ["either "], if: "either" },
+          {
+            any: "intents",
+            options: [["general criminal intent"], [{ sep: "or" }, " criminal negligence"]],
+          },
+          ".",
+        ],
+      ],
+    } as unknown as Template;
+    expect(validateTemplate(tm)).toEqual([]);
+    const s = (answers: Record<string, string[]>) => suggestAnswers(tm, { answers, people: {} });
+    expect(s({})).toEqual({});
+    expect(s({ intents: [] })).toEqual({});
+    expect(s({ intents: ["negligence"] })).toEqual({ either: false });
+    expect(s({ intents: ["general", "negligence"] })).toEqual({ either: true });
   });
 });

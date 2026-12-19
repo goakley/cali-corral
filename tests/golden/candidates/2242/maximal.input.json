@@ -52,8 +52,10 @@
     ],
     "for_purpose_sale_transfer": true,
     "and_or_or": "o2",
-    "and_or": true,
-    "motor_vehicle_s_motor": "o2",
+    "motor_vehicle_s_motor": [
+      "o1",
+      "o2"
+    ],
     "people_allege_that_defendant": true,
     "number_plural": true,
     "act_plural": true,

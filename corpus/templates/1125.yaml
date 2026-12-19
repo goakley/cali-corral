@@ -9,6 +9,7 @@ source:
   revision_line: "New August 2009; Revised April 2010, February 2013, August 2016, March 2017, October 2026*"
   body_sha256: "22568f3c836aace869d0d594ea4d8e813b718b5c5a7d1d11b70cc8b93f747a1c"
 review: "machine-checked"
+people: { minor: { label: "The minor" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: while_having_prior_conviction
@@ -79,7 +80,7 @@ body:
                 - " genitals or pubic or rectal area"
               - - { sep: or }
                 - " have the minor expose "
-                - { pronoun: defendant, forms: [ his, her ] }
+                - { pronoun: minor, forms: [ his, her ] }
                 - " genitals or pubic or rectal area"
               - [ { sep: or }, " engage in lewd or lascivious behavior" ]
         end: "."

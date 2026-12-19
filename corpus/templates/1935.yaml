@@ -28,14 +28,13 @@ questions:
     type: multi
     options: [ { id: o1, label: "false" }, { id: o2, label: altered } ]
     prompt: "Which apply? (one or more)"
-  - { id: other, type: boolean, prompt: "Include “or other”?" }
   - id: check
     type: multi
     options:
       - { id: o1, label: check }
       - { id: o2, label: bill }
       - { id: o3, label: note }
-      - { id: o4, label: "[or other] legal writing for the payment of money or property" }
+      - { id: o4, label: "other legal writing for the payment of money or property" }
     prompt: "Which apply? (one or more)"
   - id: in_violation_penal_code
     type: boolean
@@ -149,7 +148,7 @@ body:
         - [ check, { sep: "," } ]
         - [ { sep: or }, " bill", { sep: "," } ]
         - [ { sep: or }, " note", { sep: "," } ]
-        - [ { opt: [ "or other" ], if: other }, " legal writing for the payment of money or property" ]
+        - [ { sep: "or other" }, " legal writing for the payment of money or property" ]
     - " "
     - { opt: [ "in violation of Penal Code section 476" ], if: in_violation_penal_code }
     - "."
@@ -175,7 +174,7 @@ body:
               - [ check, { sep: "," } ]
               - [ { sep: or }, " bill", { sep: "," } ]
               - [ { sep: or }, " note", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " legal writing for the payment of money or property" ]
+              - [ { sep: "or other" }, " legal writing for the payment of money or property" ]
         end: ";"
       - n: "2"
         text:

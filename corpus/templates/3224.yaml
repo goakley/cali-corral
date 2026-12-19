@@ -111,7 +111,6 @@ questions:
   - id: constitutes_use_great_violence
     type: boolean
     prompt: "Include “constitutes the (use of great violence[,]/[or ]infliction of great bo…”?"
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - id: show_high_degree_cruelty
     type: boolean
     prompt: "Include “show a high degree of cruelty, viciousness, or callousness”?"
@@ -295,7 +294,7 @@ body:
             - [ { sep: "or " }, "threat to inflict great bodily harm" ]
       if: constitutes_use_great_violence
     - " "
-    - { opt: [ or ], if: or }
+    - { opt: [ or ], if: "constitutes_use_great_violence & show_high_degree_cruelty" }
     - " "
     - opt: [ "show a high degree of cruelty, viciousness, or callousness" ]
       if: show_high_degree_cruelty

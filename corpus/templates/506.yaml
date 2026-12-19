@@ -28,7 +28,6 @@ questions:
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Choose one"
   - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - id: riotously
     type: multi
     options: [ { id: o1, label: "[or] riotously" }, { id: o2, label: tumultuously } ]
@@ -100,9 +99,7 @@ body:
                 - " violently"
                 - opt:
                     - any: riotously
-                      options:
-                        - [ { sep: "," }, " ", { opt: [ or ], if: or }, " riotously", { sep: "," } ]
-                        - [ { sep: or }, " tumultuously" ]
+                      options: [ [ { sep: "," }, " ", { sep: or }, " riotously", { sep: "," } ], [ { sep: or }, " tumultuously" ] ]
                       bare: true
                   if: riotously_tumultuously
                 - " tried to enter that home intending to commit an act of violence against someone inside"

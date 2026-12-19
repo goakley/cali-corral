@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, October 2021, March 2022, February 2026"
-  body_sha256: d9b1abd7f0b982ede96529fd4217b5012823a869d2852dc52d66af86a54a5fcf
+  body_sha256: "d9b1abd7f0b982ede96529fd4217b5012823a869d2852dc52d66af86a54a5fcf"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -133,7 +134,7 @@ body:
         - " something that he or she would not otherwise do "
         - { opt: [ "or submit to" ], if: submit }
         - ". When deciding whether the act was accomplished by duress, consider all the circumstances, including the age of the other person and "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: other_person, forms: [ his, her ] }
         - " relationship to the defendant."
       if: duress_means_direct_implied
   - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]
@@ -148,11 +149,11 @@ body:
         - " if the other person is actually and reasonably afraid "
         - opt:
             - "or "
-            - { pronoun: defendant, forms: [ he, she ] }
+            - { pronoun: other_person, forms: [ he, she ] }
             - " "
-            - { agree: defendant, sg: is, pl: are }
+            - { agree: other_person, sg: is, pl: are }
             - " actually but unreasonably afraid and the defendant knows of "
-            - { pronoun: defendant, forms: [ his, her ] }
+            - { pronoun: other_person, forms: [ his, her ] }
             - " fear and takes advantage of it"
           if: he_she_is_actually
         - "."

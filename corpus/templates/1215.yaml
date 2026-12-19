@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised October 2010, April 2020, October 2021, March 2022, October 2025*"
   body_sha256: "08e38d4de9f6a793dfa4f7d3f435e1518e9005370bd8b69b2b43a653a3b8086d"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -99,7 +100,7 @@ body:
   - { note: "Defense: Consent Given", governs: [ defendant_is_not_guilty_2 ] }
   - opt:
       - - "The defendant is not guilty of kidnapping if the other person consented to go with the defendant. The other person consented if "
-        - { pronoun: defendant, forms: [ he, she ] }
+        - { pronoun: other_person, forms: [ he, she ] }
         - " "
         - "("
         - "1"

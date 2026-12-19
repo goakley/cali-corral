@@ -64,6 +64,23 @@ def test_lowercase_line_after_page_break_continues_despite_dedent():
     assert len(paras) == 1
 
 
+def test_lowercase_line_after_short_mid_phrase_line_continues_across_page():
+    # 540B: "[You may not find … unless all of" / (page 285) "you agree that …".
+    lines = [line(1, 600, "x" * 40 + " all of", x1=330), line(2, 64, "you agree that the defendant")]
+    paras = paragraphs(lines, {1: 60.0, 2: 60.0})
+    assert len(paras) == 1
+
+
+def test_lettered_item_after_page_break_still_starts_a_paragraph():
+    lines = [
+        line(1, 580, "x" * 60, x1=430),
+        line(1, 600, "OR", x1=80),
+        line(2, 64, "b. aiding and abetting"),
+    ]
+    paras = paragraphs(lines, {1: 60.0, 2: 60.0})
+    assert paras[-1].lines == ["b. aiding and abetting"]
+
+
 def test_dedented_lowercase_line_after_punctuation_starts_a_paragraph():
     lines = [line(1, 600, "x" * 59 + ",", x0=106, x1=445), line(2, 64, "then you must find", x0=60)]
     paras = paragraphs(lines, {1: 60.0, 2: 60.0})

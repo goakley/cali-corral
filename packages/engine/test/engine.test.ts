@@ -1880,7 +1880,102 @@ describe("per-gap separators and connectors inside an option's bracket (1142)", 
       [multiQ("k", "a", "b"), choiceQ("g", "comma", "semi")],
     );
     expect(validateTemplate(bad).map((i) => i.message)).toContain(
-      'only a "(,/;)" connector picks its separator',
+      'only a "(,/;)" or "(and/or)" connector picks its separator',
+    );
+  });
+});
+
+describe("a chosen conjunction: [(and/or)] connectors (1551)", () => {
+  const t = tpl(
+    [
+      [
+        "Convicted of ",
+        {
+          any: "k",
+          options: [["arson"], [{ sep: "(and/or)", punct: "ao" }, " causing a fire"]],
+        },
+        ".",
+      ],
+    ],
+    [multiQ("k", "a", "b"), choiceQ("ao", "and", "or")],
+  );
+
+  it("validates and round-trips the printed connector", () => {
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["Convicted of (arson/[(and/or)] causing a fire)."]);
+  });
+
+  it("joins the items with the chosen word, and asks only when both are given", () => {
+    const r = (answers: Record<string, string | string[]>) => render(t, { answers, people: {} });
+    expect(toPlainText(r({ k: ["a", "b"], ao: "or" }))).toBe(
+      "Convicted of arson or causing a fire.",
+    );
+    expect(toPlainText(r({ k: ["a", "b"], ao: "and" }))).toBe(
+      "Convicted of arson and causing a fire.",
+    );
+    expect(toPlainText(r({ k: ["b"] }))).toBe("Convicted of causing a fire.");
+    expect(r({ k: ["b"] }).unanswered).toEqual([]);
+    expect(r({ k: ["a", "b"] }).unanswered).toEqual(["ao"]);
+  });
+
+  it("needs a choice question with options “and” and “or”", () => {
+    const bad = tpl(t.body, [multiQ("k", "a", "b"), choiceQ("ao", "comma", "semi")]);
+    expect(validateTemplate(bad).map((i) => i.message)).toContain(
+      '"ao" must be a choice question with options "and" and "or"',
+    );
+  });
+});
+
+describe("a pronoun that follows a chosen person (601)", () => {
+  const t = tpl(
+    [
+      [
+        { choice: "who", options: [["The defendant"], [{ field: "principal.name" }]] },
+        " acted if ",
+        {
+          pronoun: "defendant",
+          forms: ["he", "she"],
+          follows: { q: "who", roles: ["defendant", "principal"] },
+        },
+        " intended to.",
+      ],
+    ],
+    [choiceQ("who", "d", "p")],
+    { principal: { label: "Principal", uses: ["name"] } },
+  );
+  const people = {
+    defendant: { pronouns: "he" as const },
+    principal: { name: "Pat Example", pronouns: "she" as const },
+  };
+
+  it("validates", () => {
+    expect(validateTemplate(t)).toEqual([]);
+  });
+
+  it("uses the pronoun of whoever was chosen", () => {
+    expect(toPlainText(render(t, { answers: { who: "d" }, people }))).toBe(
+      "The defendant acted if he intended to.",
+    );
+    expect(toPlainText(render(t, { answers: { who: "p" }, people }))).toBe(
+      "Pat Example acted if she intended to.",
+    );
+  });
+
+  it("names a role for every option", () => {
+    const bad = tpl(
+      [
+        [
+          {
+            pronoun: "defendant",
+            forms: ["he", "she"],
+            follows: { q: "who", roles: ["defendant", "defendant", "defendant"] },
+          },
+        ],
+      ],
+      [choiceQ("who", "d", "p")],
+    );
+    expect(validateTemplate(bad).map((i) => i.message)).toContain(
+      "follows needs one role per option",
     );
   });
 });

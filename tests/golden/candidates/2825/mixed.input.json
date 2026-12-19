@@ -11,23 +11,23 @@
     "false": [
       "o2"
     ],
-    "other": true,
     "tax_return": [
-      "o2",
-      "o4"
+      "o1",
+      "o3"
     ],
-    "in_violation_revenue_taxation": true,
+    "in_violation_revenue_taxation": false,
     "aided_in": [
-      "o2",
-      "o4"
+      "o1",
+      "o3",
+      "o5"
     ],
-    "personal_income_corporation": "o1",
-    "element_3": false,
-    "although_people_must_prove": true,
+    "personal_income_corporation": "o2",
+    "element_3": true,
+    "although_people_must_prove": false,
     "prepare": [
-      "o2"
+      "o1"
     ],
-    "defendant_does_not_need": true
+    "defendant_does_not_need": false
   },
   "people": {
     "defendant": {

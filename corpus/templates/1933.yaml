@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New March 2021"
-  body_sha256: e2cada8df3e4342dd239c8b06eb2be38a9640b6c1018a1f2dd3d4f5d314f17fa
+  body_sha256: "e2cada8df3e4342dd239c8b06eb2be38a9640b6c1018a1f2dd3d4f5d314f17fa"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -15,7 +15,6 @@ questions:
     type: boolean
     prompt: "Include “in violation of Penal Code section 480”?"
   - { id: made, type: boolean, prompt: "Include “made”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - { id: possessed, type: boolean, prompt: "Include “possessed”?" }
   - id: a_or_an
     type: choice
@@ -78,7 +77,7 @@ body:
           - "The defendant "
           - { opt: [ made ], if: made }
           - " "
-          - { opt: [ or ], if: or }
+          - { opt: [ or ], if: "made & possessed" }
           - " "
           - { opt: [ possessed ], if: possessed }
           - " "

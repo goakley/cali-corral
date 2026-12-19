@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised February 2013, February 2014, March 2022, February 2026"
   body_sha256: "151fa6ac7890acd04109262e5d0d72689af0651dfe844c04a8e1bd08b1a68908"
 review: "machine-checked"
+people: { victim: { label: "Victim", uses: [ name ] } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -124,43 +125,43 @@ body:
       if: consent_person_must_know
   - opt:
       - - "A person who initially consents to an act of intercourse may change "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: victim, forms: [ his, her ] }
         - " mind during the act. If "
-        - { pronoun: defendant, forms: [ he, she ] }
+        - { pronoun: victim, forms: [ he, she ] }
         - " "
-        - { agree: defendant, sg: does, pl: do }
+        - { agree: victim, sg: does, pl: do }
         - " so, under the law, the act of intercourse is then committed without "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: victim, forms: [ his, her ] }
         - " consent if:"
       - elements:
           - n: "1"
             text:
-              - { pronoun: defendant, forms: [ "He", "She" ] }
+              - { pronoun: victim, forms: [ "He", "She" ] }
               - " communicated through words or acts to the defendant that "
-              - { pronoun: defendant, forms: [ he, she ] }
+              - { pronoun: victim, forms: [ he, she ] }
               - " no longer consented to the act of intercourse"
             end: ";"
           - n: "2"
             text:
               - "A reasonable person would have understood that "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: victim, forms: [ his, her ] }
               - " words or acts expressed "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: victim, forms: [ his, her ] }
               - " lack of consent"
             end: ";"
           - n: "3"
             text:
               - "The defendant forcibly continued the act of intercourse despite "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: victim, forms: [ his, her ] }
               - " objection"
             end: "."
             and: "AND"
     if: person_who_initially_consents
   - - opt:
         - "It is not required that "
-        - { pronoun: defendant, forms: [ he, she ] }
+        - { pronoun: victim, forms: [ he, she ] }
         - " physically resist or fight back in order to communicate "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: victim, forms: [ his, her ] }
         - " lack of consent."
       if: it_is_not_required
   - - opt:
@@ -185,7 +186,7 @@ body:
         - " means a direct or implied threat of force, violence, danger, or retribution that would cause a reasonable person to do "
         - { opt: [ "or submit to" ], if: submit }
         - " something that "
-        - { pronoun: defendant, forms: [ he, she ] }
+        - { pronoun: victim, forms: [ he, she ] }
         - " would not do "
         - { opt: [ "or submit to" ], if: submit }
         - " otherwise. When deciding whether the act was accomplished by duress, consider all the circumstances, including the other person’s age and relationship to the defendant."
@@ -213,9 +214,8 @@ body:
         - "The defendant is not guilty of rape if he actually and reasonably believed that the other person consented to the intercourse "
         - opt:
             - "and actually and reasonably believed that "
-            - { pronoun: defendant, forms: [ he, she ] }
+            - { pronoun: victim, forms: [ he, she ] }
             - " consented throughout the act of intercourse"
           if: actually_reasonably_believed_that
         - ". The People have the burden of proving beyond a reasonable doubt that the defendant did not actually and reasonably believe that the other person consented. If the People have not met this burden, you must find the defendant not guilty."
       if: defendant_is_not_guilty
-people: { victim: { label: "Victim", uses: [ name ] } }

@@ -25,13 +25,12 @@ questions:
     type: multi
     options: [ { id: o1, label: "false" }, { id: o2, label: inaccurate } ]
     prompt: "Which apply? (one or more)"
-  - { id: other, type: boolean, prompt: "Include “or other”?" }
   - id: tax_return
     type: multi
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
-      - { id: o3, label: "[or other] document" }
+      - { id: o3, label: "other document" }
     prompt: "Which apply? (one or more)"
   - id: in_violation_revenue_taxation
     type: boolean
@@ -48,7 +47,7 @@ questions:
     options:
       - { id: o1, label: return }
       - { id: o2, label: statement }
-      - { id: o3, label: "[or other] document" }
+      - { id: o3, label: "other document" }
     prompt: "Which apply? (one or more)"
   - id: a_or_an_2
     type: choice
@@ -96,7 +95,7 @@ body:
       options:
         - [ "tax return", { sep: "," } ]
         - [ { sep: or }, " statement", { sep: "," } ]
-        - [ { opt: [ "or other" ], if: other }, " document" ]
+        - [ { sep: "or other" }, " document" ]
     - " provided to the Franchise Tax Board "
     - opt: [ "in violation of Revenue and Taxation Code section 19705", "(", a, ")", "(", "1", ")" ]
       if: in_violation_revenue_taxation
@@ -110,7 +109,7 @@ body:
             options:
               - [ "tax return", { sep: "," } ]
               - [ { sep: or }, " statement", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " document" ]
+              - [ { sep: "or other" }, " document" ]
           - " provided to the Franchise Tax Board"
         end: ";"
       - n: "2"
@@ -120,7 +119,7 @@ body:
             options:
               - [ "tax return", { sep: "," } ]
               - [ { sep: or }, " statement", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " document" ]
+              - [ { sep: "or other" }, " document" ]
           - " "
           - { any: contained, options: [ [ contained ], [ { sep: or }, " was verified by" ] ] }
           - " a written declaration that it was made under penalty of perjury"
@@ -132,7 +131,7 @@ body:
             options:
               - [ "tax return", { sep: "," } ]
               - [ { sep: or }, " statement", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " document" ]
+              - [ { sep: "or other" }, " document" ]
           - " contained a material statement that was "
           - { any: "false", options: [ [ "false" ], [ { sep: or }, " inaccurate" ] ] }
         end: ";"
@@ -143,7 +142,7 @@ body:
             options:
               - [ "tax return", { sep: "," } ]
               - [ { sep: or }, " statement", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " document" ]
+              - [ { sep: "or other" }, " document" ]
           - ", "
           - { pronoun: defendant, forms: [ he, she ] }
           - " did not believe that the document was true and correct about every material matter"
@@ -171,7 +170,7 @@ body:
           options:
             - [ return, { sep: "," } ]
             - [ { sep: or }, " statement", { sep: "," } ]
-            - [ { opt: [ "or other" ], if: other }, " document" ]
+            - [ { sep: "or other" }, " document" ]
         - " filed with the Franchise Tax Board, you may but are not required to conclude that the defendant was the person who actually signed the document. "
         - opt:
             - "A document can be filed using "

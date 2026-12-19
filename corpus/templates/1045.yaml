@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised August 2016, April 2020, October 2021, March 2022, February 2026"
   body_sha256: "9bd2df45568eea511e9d714589fdd22c70ef4dc0ad868f9df59e8ec230d35ac6"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -201,7 +202,7 @@ body:
         - " something that he or she would not otherwise do "
         - { opt: [ "or submit to" ], if: submit }
         - ". When deciding whether the act was accomplished by duress, consider all the circumstances, including the age of the other person and "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: other_person, forms: [ his, her ] }
         - " relationship to the defendant."
       if: duress_means_direct_implied
   - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]
@@ -216,11 +217,11 @@ body:
         - " if the other person is actually and reasonably afraid "
         - opt:
             - "or "
-            - { pronoun: defendant, forms: [ he, she ] }
+            - { pronoun: other_person, forms: [ he, she ] }
             - " "
-            - { agree: defendant, sg: is, pl: are }
+            - { agree: other_person, sg: is, pl: are }
             - " actually but unreasonably afraid and the defendant knows of "
-            - { pronoun: defendant, forms: [ his, her ] }
+            - { pronoun: other_person, forms: [ his, her ] }
             - " fear and takes advantage of it"
           if: he_she_is_actually
         - "."

@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, June 2007, October 2010, August 2014, August 2015"
-  body_sha256: e4f6076177ec8892fc88863af9693940989b1bdba07ec78bfc7ff347e18a7546
+  body_sha256: "e4f6076177ec8892fc88863af9693940989b1bdba07ec78bfc7ff347e18a7546"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -47,7 +47,6 @@ questions:
     type: boolean
     prompt: "Include “Two or more people can possess the property at the same time.”?"
   - { id: control_over_it, type: boolean, prompt: "Include “control over it”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - { id: right_control_it, type: boolean, prompt: "Include “the right to control it”?" }
   - id: person_does_not_have
     type: boolean
@@ -135,7 +134,7 @@ body:
         - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
         - { opt: [ "control over it" ], if: control_over_it }
         - " "
-        - { opt: [ or ], if: or }
+        - { opt: [ or ], if: "control_over_it & right_control_it" }
         - " "
         - { opt: [ "the right to control it" ], if: right_control_it }
         - ", either personally or through another person."

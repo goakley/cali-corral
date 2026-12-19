@@ -10,16 +10,21 @@
     "member_plural": true
   },
   "people": {
-    "defendant": {
+    "coconspirator": {
       "name": "Avery Example",
       "title": "police officer",
       "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
       "pronouns": "they"
     }
   },
   "count": "1",
   "text": {
-    "name_s_coconspirator_s": "example name s coconspirator s",
     "name_s_defendant_s": "example name s defendant s",
     "name_s_defendant_s_2": "example name s defendant s 2"
   }

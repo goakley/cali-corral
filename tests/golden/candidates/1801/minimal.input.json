@@ -1,8 +1,10 @@
 {
   "answers": {
     "and_or_or": "o1",
-    "and_or": false,
-    "property_services": "o1",
+    "property_services": [
+      "o1"
+    ],
+    "value_of_property_services": "o1",
     "defendant_committed_petty_theft": false,
     "defendant_committed_grand_theft": false,
     "property": [

@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2012, February 2013, September 2019, September 2020, March 2022, February 2025, October 2025"
-  body_sha256: d74fde129c608df7738d154275731b14979af5d35bc20e40418ae3db2c253bd8
+  body_sha256: "d74fde129c608df7738d154275731b14979af5d35bc20e40418ae3db2c253bd8"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -29,12 +29,9 @@ questions:
   - id: term_deadly_weapon_is
     type: boolean
     prompt: "Include “The term deadly weapon is defined in another instruction to which you…”?"
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: and, type: boolean, prompt: "Include “and”?" }
   - id: where_person_who_possessed
     type: boolean
     prompt: "Include “where the person who possessed the object was going”?"
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
   - id: whether_object_was_changed
     type: boolean
     prompt: "Include “whether the object was changed from its standard form”?"
@@ -108,15 +105,15 @@ body:
       if: term_deadly_weapon_is
   - - opt:
         - "In deciding whether an object is a deadly weapon, consider all the surrounding circumstances, including when and where the object was possessed"
-        - { opt: [ "," ], if: choice }
+        - { opt: [ "," ], if: "where_person_who_possessed & whether_object_was_changed" }
         - " "
-        - { opt: [ and ], if: and }
+        - { opt: [ and ], if: "where_person_who_possessed & !whether_object_was_changed" }
         - " "
         - opt: [ "where the person who possessed the object was going" ]
           if: where_person_who_possessed
-        - { opt: [ "," ], if: choice_2 }
+        - { opt: [ "," ], if: "where_person_who_possessed & whether_object_was_changed" }
         - " "
-        - { opt: [ and ], if: and }
+        - { opt: [ and ], if: whether_object_was_changed }
         - " "
         - opt: [ "whether the object was changed from its standard form" ]
           if: whether_object_was_changed

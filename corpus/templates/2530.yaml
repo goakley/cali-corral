@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised February 2012, March 2019"
   body_sha256: "27da6d6464034084ef6d85c5751007d0a85ba365929b2d7047207e15b80c8ee1"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "Element 3 prints “in” both before the choice and inside its second option (“street in (an incorporated city/in an unincorporated area …)”), so the second option gives “street in in an unincorporated area”. Reproduced as printed."
+    evidence: "calcrim-2026, printed p. 1646, element 3 (“street in (an incorporated city/in an unincorporated area where it”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: on_his_her_person
@@ -88,7 +94,8 @@ body:
           - choice: incorporated_city_in_unincorporated
             options:
               - [ "an incorporated city" ]
-              - [ "in an unincorporated area where it was unlawful to discharge a firearm" ]
+              - - "in an unincorporated area where it was unlawful to discharge a firearm"
+                - { erratum: e1 }
         end: "."
         and: "AND"
   - - opt:

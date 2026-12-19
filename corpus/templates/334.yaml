@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised June 2007, April 2010, April 2011, February 2016, March 2019, April 2020, September 2023"
   body_sha256: "3598b8e487394ca742c731b0b2b13c0f7c83d7735f618166bbd128d94d394f81"
 review: "machine-checked"
+people: { child: { label: "The child accomplice" } }
 errata:
   - id: e1
     kind: structure
@@ -152,7 +153,7 @@ body:
       if: person_may_be_accomplice
   - opt:
       - - "You may not conclude that a child under 14 years old was an accomplice unless you also decide that when the child acted, "
-        - { pronoun: defendant, forms: [ he, she ] }
+        - { pronoun: child, forms: [ he, she ] }
         - " understood:"
       - elements:
           - { n: "1", text: [ "The nature and effect of the criminal conduct" ], end: ";" }
@@ -160,7 +161,7 @@ body:
           - n: "3"
             text:
               - "That "
-              - { pronoun: defendant, forms: [ he, she ] }
+              - { pronoun: child, forms: [ he, she ] }
               - " could be punished for participating in the conduct"
             end: "."
             and: "AND"

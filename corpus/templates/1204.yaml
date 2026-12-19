@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised February 2013, August 2013"
   body_sha256: "fbf5e0b9148968a7a7cac581a9191debec8850a480294ab879d60d510b33cde6"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 errata:
   - id: e1
     kind: punctuation
@@ -117,7 +118,7 @@ body:
   - { note: "Defense: Consent Given" }
   - - opt:
         - "The defendant is not guilty of kidnapping if the other person consented to go with the defendant. The other person consented if "
-        - { pronoun: defendant, forms: [ he, she ] }
+        - { pronoun: other_person, forms: [ he, she ] }
         - " "
         - "("
         - "1"

@@ -7,12 +7,18 @@
     "and_or_or#1": "o2",
     "and_or_or#2": "o2",
     "and_or_or#3": "o2",
-    "and_or#1": true,
-    "and_or#2": true,
-    "and_or#3": true,
-    "felony_arson_felony_unlawfully#1": "o2",
-    "felony_arson_felony_unlawfully#2": "o2",
-    "felony_arson_felony_unlawfully#3": "o2",
+    "felony_arson_felony_unlawfully#1": [
+      "o1",
+      "o2"
+    ],
+    "felony_arson_felony_unlawfully#2": [
+      "o1",
+      "o2"
+    ],
+    "felony_arson_felony_unlawfully#3": [
+      "o1",
+      "o2"
+    ],
     "defendant_was_convicted_felony": true,
     "a_or_an": "o2",
     "firefighter": [

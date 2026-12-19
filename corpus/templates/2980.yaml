@@ -26,11 +26,12 @@ questions:
   - id: committed_act
     type: multi
     options: [ { id: o1, label: "committed an act" }, { id: o2, label: "failed to perform a duty" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element A1: the defendant (one or more)"
   - id: doing_so
     type: multi
     options: [ { id: o1, label: "doing so" }, { id: o2, label: "failing to do so" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element A2: “In (doing so/[or] failing to do so)”, matching element A1 (one or more)"
+    suggestFrom: committed_act
   - { id: choice, type: boolean, prompt: "Include “,”?" }
   - id: causing
     type: multi
@@ -74,14 +75,21 @@ questions:
   - id: defendant_by_act_failure
     type: boolean
     prompt: "Give Alternative B (induced minor to come or remain under jurisdiction of juvenile court or not to follow court order)?"
-  - { id: either, type: boolean, prompt: "Include “either”?" }
+  - id: either
+    type: boolean
+    prompt: "Include “either” (when both intents are given)?"
+    suggest:
+      when: "general_criminal_intent~o1 & general_criminal_intent~o2"
+      then: true
+      else: false
   - id: general_criminal_intent
     type: multi
     options: [ { id: o1, label: "general criminal intent" }, { id: o2, label: "criminal negligence" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“must act with [either] (general criminal intent/[or] criminal negligence)”: which? (one or more)"
   - id: fail_do_required_act
     type: boolean
-    prompt: "Include “or fail to do the required act”?"
+    prompt: "Include “or fail to do the required act” (when element A1 is a failure to perform a duty)?"
+    suggest: { when: "committed_act~o2", then: true, else: false }
   - id: in_order_act_with
     type: boolean
     prompt: "Include “In order to act with general criminal intent, a person must not only…”?"
@@ -118,7 +126,10 @@ questions:
   - id: element_1_4
     type: boolean
     prompt: "Include element (1/2/3) (“The inability of his or her parent [or guardian]…”)?"
-  - { id: guardian_2, type: boolean, prompt: "Include “or guardian’s”?" }
+  - id: guardian_2
+    type: boolean
+    prompt: "Include “or guardian’s” (as with “or guardian”)?"
+    suggestFrom: guardian
   - id: mental_illness
     type: multi
     options:

@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2010, March 2017, September 2024,* October 2025"
   body_sha256: "ce64d5f46bb4e49202f5e2bfddcf4eea0db82c6f751eafa9f0f183ac87eb1135"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 errata:
   - id: e1
     kind: structure
@@ -99,11 +100,11 @@ body:
       - n: "2"
         text:
           - "The defendant made a credible threat with the intent to place the other person in reasonable fear for "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: other_person, forms: [ his, her ] }
           - " safety "
           - opt:
               - "or for the safety of "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: other_person, forms: [ his, her ] }
               - " immediate family"
             if: for_safety_his_her
         end: "."

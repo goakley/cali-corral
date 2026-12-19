@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2010, August 2013, February 2015, September 2019, April 2020, September 2020, September 2023, February 2025,* February 2026*"
-  body_sha256: "a95561678b41ca5c8478ea8d93b074a9ae467b85bf91d43a4c92ebeac53def1c"
+  body_sha256: "5ad71667d17177e3669ca60a7446147e037e05e8b0d3ab1e8f75eaab8fc61fa2"
 review: "machine-checked"
 errata:
   - id: e1
@@ -387,10 +387,9 @@ body:
   - - opt:
         - "It is not required that the defendant be present when the act causing the death occurs."
       if: it_is_not_required_3
-  - opt:
-      - [ "You may not find the defendant guilty of felony murder unless all of" ]
-      - - "you agree that the defendant or a perpetrator caused the death of another. You do not all need to agree, however, whether the defendant or a perpetrator caused that death."
-    if: you_may_not_find
+  - - opt:
+        - "You may not find the defendant guilty of felony murder unless all of you agree that the defendant or a perpetrator caused the death of another. You do not all need to agree, however, whether the defendant or a perpetrator caused that death."
+      if: you_may_not_find
   - note: "The following instructions can be given when reckless indifference and major participant under Pen. Code, § 189(e)(3) applies."
   - - opt:
         - "A person "

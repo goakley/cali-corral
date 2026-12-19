@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2020"
   body_sha256: "2ace3563a33e10849b1b9e1ff847a6d5c9a8e1d271da1157f8b4f9eba2cc33e1"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -83,7 +84,7 @@ body:
           - choice: mental_disorder_developmental_physical
             options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
           - " that prevented "
-          - { pronoun: defendant, forms: [ him, her ] }
+          - { pronoun: other_person, forms: [ him, her ] }
           - " from legally consenting"
         end: ";"
       - n: "4"
@@ -92,7 +93,7 @@ body:
           - choice: mental_disorder_developmental_physical
             options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
           - " that prevented "
-          - { pronoun: defendant, forms: [ him, her ] }
+          - { pronoun: other_person, forms: [ him, her ] }
           - " from legally consenting"
         end: "."
         and: "AND"

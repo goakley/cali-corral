@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2025"
-  body_sha256: bc061d686ee5fe026b64a564a87b1b4b4e552e09101c7cc0adeaedb63e7a02f4
+  body_sha256: "bc061d686ee5fe026b64a564a87b1b4b4e552e09101c7cc0adeaedb63e7a02f4"
 review: "machine-checked"
+people: { victim: { label: "The school employee", uses: [ name ] } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -60,14 +61,14 @@ body:
   - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
   - elements:
       - n: "1"
-        text: [ { field: "text.name", hint: "Insert name" }, " was a school employee" ]
+        text: [ { field: "victim.name", hint: "Insert name" }, " was a school employee" ]
         end: ";"
       - n: "2"
         text:
           - "The defendant willfully "
           - { opt: [ "and unlawfully" ], if: unlawfully }
           - " touched "
-          - { field: "text.name", hint: "insert name" }
+          - { field: "victim.name", hint: "insert name" }
           - " in a harmful or offensive manner"
         end: ";"
       - alt: element_3_alternative
@@ -77,9 +78,9 @@ body:
               - n: "3"
                 text:
                   - "When the defendant acted, "
-                  - { field: "text.name", hint: "insert name" }
+                  - { field: "victim.name", hint: "insert name" }
                   - " was performing "
-                  - { pronoun: defendant, forms: [ his, her ] }
+                  - { pronoun: victim, forms: [ his, her ] }
                   - " duties as a school employee"
                 end: ";"
           - note: "Alternative 3B—retaliation"
@@ -91,11 +92,11 @@ body:
                   - " "
                   - { agree: defendant, sg: was, pl: were }
                   - " retaliating against "
-                  - { field: "text.name", hint: "insert name" }
+                  - { field: "victim.name", hint: "insert name" }
                   - " because of something "
-                  - { field: "text.name", hint: "insert name" }
+                  - { field: "victim.name", hint: "insert name" }
                   - " had done while performing "
-                  - { pronoun: defendant, forms: [ his, her ] }
+                  - { pronoun: victim, forms: [ his, her ] }
                   - " duties as a school employee"
                 end: ";"
       - n: "4"
@@ -103,7 +104,7 @@ body:
           - "When the defendant acted, "
           - { pronoun: defendant, forms: [ he, she ] }
           - " knew, or reasonably should have known, that "
-          - { field: "text.name", hint: "insert name" }
+          - { field: "victim.name", hint: "insert name" }
           - " was a school employee"
         end: "(;/.)"
         and: "[AND]"
@@ -111,7 +112,7 @@ body:
         governs: [ element_5 ]
       - n: "5"
         text:
-          - { field: "text.name", hint: "insert name" }
+          - { field: "victim.name", hint: "insert name" }
           - " suffered injury as a result of the force used"
         end: "(;/.)"
         and: "[AND]"

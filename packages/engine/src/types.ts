@@ -157,6 +157,9 @@ export interface SepNode {
   /**
    * For a "(,/;)" connector: the choice question (options "," and ";") that
    * picks this gap's separator, asked per gap rather than once per list (1142).
+   * For a "(and/or)" connector: the choice question (options "and" and "or")
+   * that picks the list's conjunction (1551: "(felony arson/ [(and/or)] felony
+   * unlawfully causing a fire)").
    */
   punct?: string;
 }
@@ -174,6 +177,12 @@ export interface PronounNode {
    * alternative such as `(he/she/[or] someone else)`.
    */
   bare?: true;
+  /**
+   * The pronoun refers to whichever person a choice question picked: role
+   * `roles[i]` for the question's option i (601: "(The defendant/<principal>)
+   * acted willfully if (he/she) …"). Until it is answered, `pronoun` is used.
+   */
+  follows?: { q: string; roles: string[] };
 }
 
 /**
@@ -574,8 +583,9 @@ export interface QuestionBase {
   /**
    * Suggested from how many copies of repeatable content there are: `then`
    * when `when` holds, else `else` (2125: "(the/each) alleged conviction",
-   * "each" when priors>1). `when` may test only count questions, and nothing
-   * is suggested until they are answered (QUESTIONS Q12).
+   * "each" when priors>1). `when` may test only count and multi questions
+   * (2980: "[either]" when both intents are picked), and nothing is suggested
+   * until they are answered (QUESTIONS Q12).
    */
   suggest?: { when: Condition; then: boolean | string; else: boolean | string };
 }

@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised February 2015, April 2020, September 2022"
   body_sha256: "872cfc02f62e336778689fce0cc9f51f86128d8ae3cb6d21482742375d185a08"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -87,12 +88,12 @@ body:
       - n: "4"
         text:
           - "The other person submitted to the act because "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " believed the person "
           - choice: committing_act_causing_act
             options: [ [ "committing the act" ], [ "causing the act to be committed" ] ]
           - " was someone "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " knew, other than the defendant"
         end: ";"
       - n: "5"
@@ -104,7 +105,7 @@ body:
           - " "
           - { agree: defendant, sg: was, pl: were }
           - " someone "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " knew, while intending to hide "
           - { pronoun: defendant, forms: [ his, her ] }
           - " own identity"

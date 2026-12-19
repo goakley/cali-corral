@@ -192,7 +192,7 @@ Unanswered questions make atoms false and are reported as unanswered.
 | `{choice: q, options: […]}` | `(a/b/c)`; `bare: true` → `a/b` | option matching the answer (by position) |
 | `{when: [c1, c2…], options: […]}` | `(a/b)`; one option only with `when`, `([or] threat of unlawful injury to)` (3184) | first option whose condition holds; none → nothing |
 | `{any: q, options: […]}` | `(a/[or] b)`; `slashMissing: {before, erratum}` leaves out a printed `/` (1808's `exchange[,] [or] return`) | selected options with series punctuation (§5.4); `optional: true` → nothing selected renders nothing (3184) |
-| `{sep: "or"}` (inside `any`) | `[or]`; `printed: "or"` when it shares its option's bracket, `[or any other article, …]` (1142) | placed by the series rule; `{sep: "(,/;)", punct: q}` takes this gap's separator from choice question `q`, whenever another item follows (1142, attorney 2026-12-01) |
+| `{sep: "or"}` (inside `any`) | `[or]`; `printed: "or"` when it shares its option's bracket, `[or any other article, …]` (1142) | placed by the series rule; `{sep: "(,/;)", punct: q}` takes this gap's separator from choice question `q`, whenever another item follows (1142, attorney 2026-12-01); `{sep: "(and/or)", punct: q}` (printed `[(and/or)]`) takes the list's conjunction from choice question `q` (options "and", "or"), asked only when two or more items are chosen (1551, 1801); `{sep: "or other"}` is `[or other]`, the list's last connector, which drops with the items before it ("tax return, statement, or other document" / "document", 2811) |
 | `{pronoun: role, forms: [he, she(, they)]}` | `(he/she)`; `bare` → `he/she` | the person's pronoun (§5.3) |
 | `{agree: role, sg, pl, alt?, onlyIf?}` | `sg`, or `(sg/pl)` with `alt` | `pl` when the person uses they/them (and `onlyIf` holds) |
 | `{note: "…", governs?: [q]}` | `<…>` | nothing |
@@ -304,7 +304,7 @@ body:
 - **Copies.** Jury copy k uses printed copy k; later copies reuse the last printed copy. In an element list, a later copy takes the next number and, if it has no conjunction, the repeat's `and`. A printed copy's bracket is `if: "@copy"` (always true).
 - **Per-copy answers.** Questions marked `each: <count>` and every `text.<id>` field inside the copies are answered per copy, stored as `<id>#<k>` in `answers` and `text` (`date_conviction#2`). People, pronouns and `count` stay shared. Annotated origins carry the `#k` key.
 - **Rendering.** `expandRepeats(template, answers)` replaces each repeat with its copies, renaming per-copy questions and fields, before rendering; the renderer never sees a `repeat` node.
-- **Suggestions from the count.** A boolean or choice question may carry `suggest: { when: "priors>1", then: …, else: … }`. `when` may test only count questions; nothing is suggested until they are answered. `suggestAnswers` returns it for the user to confirm (QUESTIONS Q12).
+- **Suggestions from the count.** A boolean or choice question may carry `suggest: { when: "priors>1", then: …, else: … }`. `when` may test only count and multi questions (2980: "[either]" is suggested when both intents are picked); nothing is suggested until they are answered (a multi counts as answered once something is picked). `suggestAnswers` returns it for the user to confirm (QUESTIONS Q12).
 - **Validation.** Per-copy questions and fields are used only inside their repeat; `@copy` only inside a repeat; repeats don't nest; a count question governs one repeat; `each` names a count question.
 
 ## 5. Rendering engine
@@ -330,7 +330,7 @@ Answers are `boolean` (boolean questions), an option id (choice) or an array of 
 
 ### 5.3 Pronoun binding and agreement
 
-A pronoun node renders the bound person's pronoun: `he` → first form, `she` → second, `they` → a printed third form if present (`(he/she/they)`), else derived: he/she → they, him/her → them, his/her → their, his/hers → theirs, himself/herself → themselves (capitalization preserved). Validation rejects pronoun nodes whose they-form can't be derived. Verbs that must change for they/them are annotated with `agree` nodes (`(he/she) was` → `they were`); `onlyIf` handles "(he/she/[or] someone else) was", which stays singular when another subject is selected. A property check flags "they is/was/has/does".
+A pronoun node renders the bound person's pronoun: `he` → first form, `she` → second, `they` → a printed third form if present (`(he/she/they)`), else derived: he/she → they, him/her → them, his/her → their, his/hers → theirs, himself/herself → themselves (capitalization preserved). Validation rejects pronoun nodes whose they-form can't be derived. Verbs that must change for they/them are annotated with `agree` nodes (`(he/she) was` → `they were`); `onlyIf` handles "(he/she/[or] someone else) was", which stays singular when another subject is selected. A property check flags "they is/was/has/does". A pronoun that refers to whichever person a choice picked carries `follows: {q, roles}`: role `roles[i]` for option i (601: "(The defendant/<principal>) acted willfully if (he/she) …"); until `q` is answered it uses its own `pronoun`.
 
 ### 5.4 Element lists, separators and "AND"
 

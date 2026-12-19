@@ -31,10 +31,16 @@
     "accomplice_plural": false
   },
   "people": {
-    "defendant": {
+    "child": {
       "name": "Avery Example",
       "title": "police officer",
       "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    },
+    "defendant": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
       "pronouns": "he"
     }
   },

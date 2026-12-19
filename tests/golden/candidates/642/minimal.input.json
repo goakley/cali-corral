@@ -5,10 +5,11 @@
     "voluntary_manslaughter": false,
     "involuntary_manslaughter": false,
     "and_or_or": "o1",
-    "and_or": false,
+    "manslaughter_charges": [
+      "o1"
+    ],
     "voluntary_manslaughter_involuntary_manslaughter": "o1",
     "voluntary": false,
-    "or": false,
     "involuntary": false,
     "as_with_all_charges": false,
     "return_unused_verdict_form": false,

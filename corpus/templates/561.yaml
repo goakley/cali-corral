@@ -9,6 +9,11 @@ source:
   revision_line: "New January 2006; Revised August 2014, September 2019, February 2026"
   body_sha256: "5aae5e1f5c113cfcd9b5f5c8f7e082a57c03c46d9461d06e2edbbeac04f0923d"
 review: "machine-checked"
+people:
+  third_party: { label: "Third party", uses: [ name ] }
+  decedent: { label: "Decedent", uses: [ name ] }
+  deceased_accomplice: { label: "Deceased accomplice", uses: [ name ] }
+  provocateur: { label: "The alleged provocateur(s)", uses: [ name ] }
 questions:
   - id: goes_beyond_necessary
     type: boolean
@@ -74,7 +79,7 @@ body:
       - n: "1"
         text:
           - "The defendant was an accomplice of "
-          - field: "text.name_s_description_s"
+          - field: "provocateur.name"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
           - " in "
           - { any: committing, options: [ [ committing ], [ { sep: or }, " attempting to commit" ] ] }
@@ -88,7 +93,7 @@ body:
           - " "
           - { field: "text.underlying_crime", hint: "insert underlying crime" }
           - ", "
-          - field: "text.name_s_description_s"
+          - field: "provocateur.name"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
           - " intentionally did a provocative act"
         end: ";"
@@ -99,7 +104,7 @@ body:
       - n: "4"
         text:
           - "In response to "
-          - field: "text.name_s_description_s"
+          - field: "provocateur.name"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
             possessive: "’s"
           - " provocative act, "
@@ -111,7 +116,7 @@ body:
         text:
           - { field: "decedent.name", hint: "insert name of decedent", possessive: "’s" }
           - " death was the natural and probable consequence of "
-          - field: "text.name_s_description_s"
+          - field: "provocateur.name"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
             possessive: "’s"
           - " provocative act"
@@ -127,7 +132,7 @@ body:
           - { field: "text.underlying_crime", hint: "insert underlying crime" }
         end: ";"
       - n: "2"
-        label: with-and
+        label: "with-and"
         and: "AND"
         text:
           - "Whose natural and probable consequences are dangerous to human life, because there is a high probability that the act will provoke a deadly response"
@@ -138,10 +143,10 @@ body:
   - - "The defendant is an "
     - { em: accomplice }
     - " of "
-    - field: "text.name_s_description_s"
+    - field: "provocateur.name"
       hint: "insert name[s] or description[s] of alleged provocateur[s]"
     - " if the defendant is subject to prosecution for the identical offense that you conclude "
-    - field: "text.name_s_description_s"
+    - field: "provocateur.name"
       hint: "insert name[s] or description[s] of alleged provocateur[s]"
     - " "
     - { any: committed, options: [ [ committed ], [ { sep: or }, " attempted to commit" ] ] }
@@ -155,7 +160,7 @@ body:
         text:
           - { pronoun: defendant, forms: [ "He", "She" ] }
           - " knew of "
-          - field: "text.name_s_description_s"
+          - field: "provocateur.name"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
             possessive: "’s"
           - " criminal purpose to commit "
@@ -183,7 +188,7 @@ body:
     - " death was the "
     - { em: "natural and probable consequence" }
     - " of "
-    - field: "text.name_s_description_s"
+    - field: "provocateur.name"
       hint: "insert name[s] or description[s] of alleged provocateur[s]"
       possessive: "’s"
     - " provocative act, the People must prove that:"
@@ -191,16 +196,16 @@ body:
       - n: "1"
         text:
           - "A reasonable person in "
-          - field: "text.name_s_description_s"
+          - field: "provocateur.name"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
             possessive: "’s"
           - " position would have foreseen that there was a high probability that "
-          - { pronoun: defendant, forms: [ his, her, their ] }
+          - { pronoun: provocateur, forms: [ his, her, their ] }
           - " act could begin a chain of events resulting in someone’s death"
         end: ";"
       - n: "2"
         text:
-          - field: "text.name_s_description_s"
+          - field: "provocateur.name"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
             possessive: "’s"
           - " act was a direct and substantial factor in causing "
@@ -213,7 +218,7 @@ body:
             hint: "insert name or description of decedent"
             possessive: "’s"
           - " death would not have happened if "
-          - field: "text.name_s_description_s"
+          - field: "provocateur.name"
             hint: "insert name[s] or description[s] of alleged provocateur[s]"
           - " had not committed the provocative act"
         end: "."
@@ -229,14 +234,14 @@ body:
       - elements:
           - n: "1"
             text:
-              - field: "text.name_s_description_s"
+              - field: "provocateur.name"
                 hint: "insert name[s] or description[s] of alleged provocateur[s]"
               - " committed at least one provocative act"
             end: ";"
           - n: "2"
             text:
               - "At least one of the provocative acts committed by "
-              - field: "text.name_s_description_s"
+              - field: "provocateur.name"
                 hint: "insert name[s] or description[s] of alleged provocateur[s]"
               - " was a direct and substantial factor that caused the killing"
             end: "."
@@ -276,13 +281,13 @@ body:
           - n: "1"
             text:
               - "As a result of "
-              - field: "text.name_s_description_s"
+              - field: "provocateur.name"
                 hint: "insert name[s] or description[s] of alleged provocateur[s]"
                 possessive: "’s"
               - " provocative act, "
               - { field: "decedent.name", hint: "insert name of decedent" }
               - " was killed while "
-              - field: "text.name_s_description_s"
+              - field: "provocateur.name"
                 hint: "insert name[s] or description[s] of alleged provocateur[s]"
               - " "
               - { choice: was_were, options: [ [ was ], [ were ] ] }
@@ -291,17 +296,17 @@ body:
             end: ";"
           - n: "2"
             text:
-              - field: "text.name_s_description_s"
+              - field: "provocateur.name"
                 hint: "insert name[s] or description[s] of alleged provocateur[s]"
               - " specifically intended to commit "
               - { field: "text.pen_code_189_felony", hint: "insert Pen. Code, § 189 felony" }
               - " when "
-              - { pronoun: defendant, forms: [ he, she, they ] }
+              - { pronoun: provocateur, forms: [ he, she, they ] }
               - " did the provocative act"
             end: "."
             and: "AND"
       - - "In deciding whether "
-        - field: "text.name_s_description_s"
+        - field: "provocateur.name"
           hint: "insert name[s] or description[s] of alleged provocateur[s]"
         - " intended to commit "
         - { field: "text.pen_code_189_felony", hint: "insert Pen. Code, § 189 felony" }
@@ -315,7 +320,3 @@ body:
   - - opt:
         - "If you decide that the defendant committed murder, that crime is murder in the second degree."
       if: if_you_decide_that_3
-people:
-  third_party: { label: "Third party", uses: [ name ] }
-  decedent: { label: "Decedent", uses: [ name ] }
-  deceased_accomplice: { label: "Deceased accomplice", uses: [ name ] }

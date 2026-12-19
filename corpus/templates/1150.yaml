@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2011, October 2026*"
   body_sha256: "197393d47ea5276f18f8bf1470b12919ffde6a245e927a81bc17f7af2d4af964"
 review: "machine-checked"
+people: { minor: { label: "The minor", uses: [ name ] } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -63,7 +64,7 @@ body:
       - n: "1"
         text:
           - "The defendant knew that "
-          - { field: "text.name", hint: "insert name" }
+          - { field: "minor.name", hint: "insert name" }
           - " was a prostitute"
         end: ";"
       - alt: element_2_alternative
@@ -75,7 +76,7 @@ body:
                   - "The "
                   - { choice: money_proceeds, options: [ [ money ], [ proceeds ] ] }
                   - " that "
-                  - { field: "text.name", hint: "insert name" }
+                  - { field: "minor.name", hint: "insert name" }
                   - " earned as a prostitute supported defendant, in whole or in part"
                 end: "(;/.)"
           - note: "Alternative 2B—money loaned by house manager supported defendant"
@@ -86,7 +87,7 @@ body:
                   - choice: loaned_advanced_charged_against
                     options: [ [ "loaned to" ], [ "advanced to" ], [ "charged against" ] ]
                   - " "
-                  - { field: "text.name", hint: "insert name" }
+                  - { field: "minor.name", hint: "insert name" }
                   - " by a person who "
                   - choice: kept_managed_was_prostitute
                     options: [ [ kept ], [ managed ], [ "was a prostitute at" ] ]
@@ -97,7 +98,7 @@ body:
               - n: "2"
                 text:
                   - "The defendant asked for payment or received payment for soliciting prostitution customers for "
-                  - { field: "text.name", hint: "insert name" }
+                  - { field: "minor.name", hint: "insert name" }
                   - " "
                 end: "(;/.)"
         and: "[AND]"
@@ -105,12 +106,12 @@ body:
         governs: [ element_3 ]
       - n: "3"
         text:
-          - { field: "text.name", hint: "insert name" }
+          - { field: "minor.name", hint: "insert name" }
           - " was a minor "
           - choice: over_age_16_years
             options: [ [ "over the age of 16 years" ], [ "under the age of 16 years" ] ]
           - " when "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: minor, forms: [ he, she ] }
           - " engaged in the prostitution"
         end: "."
         and: "AND"

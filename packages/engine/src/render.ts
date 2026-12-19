@@ -757,7 +757,20 @@ function node(
     return choice(n, ctx, origin, sep);
   }
   if ("sep" in n) return sepNode(n.sep, sep);
-  if ("pronoun" in n) return pronoun(n.pronoun, n.forms, ctx, n.bare === true);
+  if ("pronoun" in n) {
+    let role = n.pronoun;
+    if (n.follows !== undefined) {
+      // 601: the pronoun refers to whichever person was picked.
+      const q = n.follows.q;
+      ctx.consulted.add(q);
+      const qd = ctx.questions.get(q);
+      const a = ctx.input.answers[q];
+      const i = qd?.type === "choice" ? qd.options.findIndex((o) => o.id === a) : -1;
+      if (i >= 0) role = n.follows.roles[i] ?? role;
+      else ctx.unanswered.add(q);
+    }
+    return pronoun(role, n.forms, ctx, n.bare === true);
+  }
   if ("agree" in n) {
     const p = person(n.agree, ctx)?.pronouns;
     if (p === undefined) {
@@ -921,16 +934,19 @@ function anyNode(n: AnyNode, ctx: Ctx): Run[] {
   const perGap = n.options.some((o) => sepNodesOf(o).some((x) => x.punct !== undefined));
   const hasComma = chosen !== undefined || perGap || allSeps.some((x) => COMMA_SEP.test(x));
   const comma = chosen ?? (allSeps.find((x) => COMMA_SEP.test(x)) ?? ",").trim();
-  const seriesWord = allSeps.find((x) => !COMMA_SEP.test(x) && x !== "(,/;)");
+  const isWord = (x: SepNode): boolean => !COMMA_SEP.test(x.sep) && x.sep !== "(,/;)";
+  const allWords = n.options.flatMap(sepNodesOf).filter(isWord);
   const runs: Run[] = [];
   selected.forEach((i, rank) => {
     const opt = n.options[i]!;
-    const word = sepsOf(opt).find((x) => !COMMA_SEP.test(x) && x !== "(,/;)") ?? seriesWord;
+    // Looked up only where printed, so an "(and/or)" question is asked only
+    // when two or more items are chosen.
+    const word = sepNodesOf(opt).find(isWord) ?? allWords[0];
     const count = selected.length;
     if (rank > 0) {
       runs.push(textRun(" ", origin));
       if (word !== undefined && (!hasComma || rank === count - 1))
-        runs.push(textRun(word.trim() + " ", origin));
+        runs.push(textRun(wordOf(word, ctx).trim() + " ", origin));
     }
     runs.push(...inlines(opt, ctx, origin, { rank, count, hasCommaSeps: hasComma }));
     // A gap with its own "(,/;)" question takes its separator whenever
@@ -940,6 +956,23 @@ function anyNode(n: AnyNode, ctx: Ctx): Run[] {
     else if (hasComma && count >= 3 && rank < count - 1) runs.push(textRun(comma, origin));
   });
   return runs;
+}
+
+/**
+ * A word connector's text: a "(and/or)" connector with a question takes the
+ * conjunction chosen there, and is printed as in the source until answered.
+ */
+function wordOf(s: SepNode, ctx: Ctx): string {
+  if (s.sep !== "(and/or)" || s.punct === undefined) return s.sep;
+  ctx.consulted.add(s.punct);
+  const pq = ctx.questions.get(s.punct);
+  const pa = ctx.input.answers[s.punct];
+  const o = pq?.type === "choice" ? pq.options.find((x) => x.id === pa) : undefined;
+  if (o === undefined) {
+    ctx.unanswered.add(s.punct);
+    return s.sep;
+  }
+  return o.label;
 }
 
 /** Connector nodes render nothing themselves; `anyNode` places the series punctuation. */

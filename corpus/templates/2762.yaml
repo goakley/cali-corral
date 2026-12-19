@@ -26,7 +26,6 @@ questions:
     type: choice
     options: [ { id: o1, label: magistrate }, { id: o2, label: judge } ]
     prompt: "Choose one"
-  - { id: other, type: boolean, prompt: "Include “or other”?" }
   - id: police_agency_peace_officer
     type: choice
     options: [ { id: o1, label: "police agency" }, { id: o2, label: "peace officer" } ]
@@ -36,7 +35,7 @@ questions:
     options:
       - { id: o1, label: sheriff }
       - { id: o2, label: marshal }
-      - { id: o3, label: "[or other] (police agency/peace officer)" }
+      - { id: o3, label: "other (police agency/peace officer)" }
     prompt: "Which apply? (one or more)"
   - id: element_1_alternative
     type: choice
@@ -51,7 +50,7 @@ questions:
     options:
       - { id: o1, label: sheriff }
       - { id: o2, label: marshal }
-      - { id: o3, label: "[or other] (police agency/peace officer)" }
+      - { id: o3, label: "other (police agency/peace officer)" }
     prompt: "Which apply? (one or more)"
   - id: sworn_member_authorized_by
     type: boolean
@@ -83,7 +82,7 @@ body:
                     options:
                       - [ sheriff, { sep: "," } ]
                       - [ { sep: or }, " marshal", { sep: "," } ]
-                      - - { opt: [ "or other" ], if: other }
+                      - - { sep: "or other" }
                         - " "
                         - { choice: police_agency_peace_officer, options: [ [ "police agency" ], [ "peace officer" ] ] }
                 end: ";"
@@ -104,7 +103,7 @@ body:
             options:
               - [ sheriff, { sep: "," } ]
               - [ marshal, { sep: "," } ]
-              - - { opt: [ "or other" ], if: other }
+              - - { sep: "or other" }
                 - " "
                 - { choice: police_agency_peace_officer, options: [ [ "police agency" ], [ "peace officer" ] ] }
         end: "."

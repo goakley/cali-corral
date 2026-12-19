@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised February 2015, March 2021"
   body_sha256: "8f0fc73d6a5e58b58f1a91602c2da52c1b954a22fa83a14c1b188c898a8a39d0"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "“any” is printed both before the list and at the start of every item after the first (“means any (book, … material[;]/ [or] any picture, …)”), so when the first item is not chosen the text reads “means any any picture …”. Reproduced as printed."
+    evidence: "calcrim-2026, printed p. 888, definition of “material” (“means any (book, magazine, … [or] any picture, drawing, …”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: exhibiting
@@ -116,7 +122,8 @@ body:
     - { opt: [ "in violation of Penal Code section 288.2" ], if: in_violation_penal_code }
     - "."
   - [ "To prove that the defendant is guilty of this crime, the People must prove that:" ]
-  - { note: "Give alternative paragraph 1A for violations of Penal Code section 288.2(a)(1)", governs: [ element_1_paragraph ] }
+  - note: "Give alternative paragraph 1A for violations of Penal Code section 288.2(a)(1)"
+    governs: [ element_1_paragraph ]
   - elements:
       - n: "1"
         text:
@@ -211,6 +218,7 @@ body:
           - " any recording, transcription, or mechanical, chemical, or electrical reproduction"
           - { sep: ";" }
         - [ { sep: or }, " any other articles, equipment, machines, or materials" ]
+    - { erratum: e1, if: "!book_magazine_newspaper~o1" }
     - ". "
     - opt:
         - { em: "Material" }

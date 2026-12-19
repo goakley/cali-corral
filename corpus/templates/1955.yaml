@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: bbeae31a056dafb444cb768161adb18a3e160d0826bec3a49654d8e120e1fca3
+  body_sha256: "bbeae31a056dafb444cb768161adb18a3e160d0826bec3a49654d8e120e1fca3"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -25,7 +25,6 @@ questions:
     options: [ { id: o1, label: "someone else’s name" }, { id: o2, label: "a false name" } ]
     prompt: "Which apply? (one or more)"
   - { id: access_card_2, type: boolean, prompt: "Include “an access card”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - id: sales_slip
     type: multi
     options:
@@ -119,7 +118,7 @@ body:
           - " on "
           - { opt: [ "an access card" ], if: access_card_2 }
           - " "
-          - { opt: [ or ], if: or }
+          - { opt: [ or ], if: "access_card_2 & sales_slip_sales_draft" }
           - " "
           - opt:
               - "a "

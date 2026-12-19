@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2011, February 2025"
   body_sha256: "03f889ed5dea3f7eb13bb7a71578b6f23fcf91ffe597572ee6a3781b1bfcf835"
 review: "machine-checked"
+people: { victim: { label: "The person assaulted" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -85,7 +86,7 @@ body:
       - n: "5"
         text:
           - "When the defendant acted, the person assaulted was lawfully performing "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: victim, forms: [ his, her ] }
           - " duties as a custodial officer"
         end: ";"
       - n: "6"
@@ -93,11 +94,11 @@ body:
           - "When the defendant acted, "
           - { pronoun: defendant, forms: [ he, she ] }
           - " knew, or reasonably should have known, both that the person assaulted was a custodial officer and that "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: victim, forms: [ he, she ] }
           - " "
-          - { agree: defendant, sg: was, pl: were }
+          - { agree: victim, sg: was, pl: were }
           - " performing "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: victim, forms: [ his, her ] }
           - " duties as a custodial officer"
         end: "(;/.)"
         and: "[AND]"

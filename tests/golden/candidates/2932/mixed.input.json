@@ -2,16 +2,15 @@
   "answers": {
     "in_count": true,
     "in_violation_penal_code": false,
-    "other": true,
     "dwelling_house": [
-      "o2"
-    ],
-    "owner": [
       "o1",
       "o3"
     ],
-    "element_3": false,
-    "agent_is_person_who": true
+    "owner": [
+      "o2"
+    ],
+    "element_3": true,
+    "agent_is_person_who": false
   },
   "people": {
     "defendant": {

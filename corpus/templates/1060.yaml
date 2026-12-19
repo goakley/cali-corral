@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised February 2013, September 2017, March 2022, September 2022"
   body_sha256: "01d6e44a25dbf6a77ede083d5a63b25d58c73a4e17d4a2e66421bfd08c3bfae0"
 review: "machine-checked"
+people: { other_person: { label: "The dependent person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - { id: by_force_fear, type: boolean, prompt: "Include “by force or fear”?" }
@@ -144,7 +145,7 @@ body:
         - " something that he or she would not do "
         - { opt: [ "or submit to" ], if: submit }
         - " otherwise. When deciding whether the act was accomplished by duress, consider all the circumstances, including the age of the dependent person and "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: other_person, forms: [ his, her ] }
         - " relationship to the defendant."
       if: duress_is_direct_implied
   - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]
@@ -159,11 +160,11 @@ body:
         - " if the dependent person is actually and reasonably afraid "
         - opt:
             - "or "
-            - { pronoun: defendant, forms: [ he, she ] }
+            - { pronoun: other_person, forms: [ he, she ] }
             - " "
-            - { agree: defendant, sg: is, pl: are }
+            - { agree: other_person, sg: is, pl: are }
             - " actually but unreasonably afraid and the defendant knows of "
-            - { pronoun: defendant, forms: [ his, her ] }
+            - { pronoun: other_person, forms: [ his, her ] }
             - " fear and takes advantage of it"
           if: he_she_is_actually
         - "."

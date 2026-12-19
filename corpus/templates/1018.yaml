@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2015"
-  body_sha256: ca9ac1bd9480cb371e25aa2b62d1f5d476c848d85591aa2547fb71f5efdb1e58
+  body_sha256: "ca9ac1bd9480cb371e25aa2b62d1f5d476c848d85591aa2547fb71f5efdb1e58"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -39,17 +40,17 @@ body:
       - n: "2"
         text:
           - "The other person was unable to resist because "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " "
-          - { agree: defendant, sg: was, pl: were }
+          - { agree: other_person, sg: was, pl: were }
           - " unconscious of the nature of the act"
         end: ";"
       - n: "3"
         text:
           - "The defendant knew that the other person was unable to resist because "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " "
-          - { agree: defendant, sg: was, pl: were }
+          - { agree: other_person, sg: was, pl: were }
           - " unconscious of the nature of the act"
         end: "."
         and: "AND"

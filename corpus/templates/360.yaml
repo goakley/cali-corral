@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2018"
-  body_sha256: d5de09814ac302a3b1b1c0ec448f97ed75c5e26e9021bf4a265e3c8295996665
+  body_sha256: "d5de09814ac302a3b1b1c0ec448f97ed75c5e26e9021bf4a265e3c8295996665"
 review: "machine-checked"
+people: { expert: { label: "The expert witness", uses: [ name ] } }
 questions:
   - { id: a, type: boolean, prompt: "Include “a”?" }
   - id: i_am_referring_only
@@ -16,17 +17,17 @@ questions:
     prompt: "Include “I am referring only to the statement[s] ___.”?"
   - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
 body:
-  - - { field: "text.name", hint: "Insert name" }
+  - - { field: "expert.name", hint: "Insert name" }
     - " testified that in reaching "
-    - { pronoun: defendant, forms: [ his, her ] }
+    - { pronoun: expert, forms: [ his, her ] }
     - " conclusions as an expert witness, "
-    - { pronoun: defendant, forms: [ he, she ] }
+    - { pronoun: expert, forms: [ he, she ] }
     - " considered "
     - { opt: [ a ], if: a }
     - " statement"
     - { opt: [ s ], if: statement_plural }
     - " made by "
-    - { field: "text.name", hint: "insert name" }
+    - { field: "text.declarant_name", hint: "insert name" }
     - ". "
     - opt:
         - "I am referring only to the statement"

@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2013, February 2015"
-  body_sha256: c7d1974e3a1c636956238ed04e53e750772c7b6ffa9cb8f4bb5e2db23daac2f6
+  body_sha256: "c7d1974e3a1c636956238ed04e53e750772c7b6ffa9cb8f4bb5e2db23daac2f6"
 review: "machine-checked"
 questions:
   - { id: under_count, type: boolean, prompt: "Include “under Count ___”?" }
@@ -26,36 +26,46 @@ body:
   - - choice: defendant
       options:
         - [ "The defendant" ]
-        - - field: "text.name_description_principal_if"
+        - - field: "principal.name"
             hint: "insert name or description of principal if not defendant"
     - " acted "
     - { em: willfully }
     - " if "
-    - { pronoun: defendant, forms: [ he, she ] }
+    - pronoun: defendant
+      forms: [ he, she ]
+      follows: { q: defendant, roles: [ defendant, principal ] }
     - " intended to kill when "
-    - { pronoun: defendant, forms: [ he, she ] }
+    - pronoun: defendant
+      forms: [ he, she ]
+      follows: { q: defendant, roles: [ defendant, principal ] }
     - " acted. "
     - choice: defendant
       options:
         - [ "The defendant" ]
-        - - field: "text.name_description_principal_if"
+        - - field: "principal.name"
             hint: "insert name or description of principal if not defendant"
     - " "
     - { em: deliberated }
     - " if "
-    - { pronoun: defendant, forms: [ he, she ] }
+    - pronoun: defendant
+      forms: [ he, she ]
+      follows: { q: defendant, roles: [ defendant, principal ] }
     - " carefully weighed the considerations for and against "
-    - { pronoun: defendant, forms: [ his, her ] }
+    - pronoun: defendant
+      forms: [ his, her ]
+      follows: { q: defendant, roles: [ defendant, principal ] }
     - " choice and, knowing the consequences, decided to kill. "
     - choice: defendant
       options:
         - [ "The defendant" ]
-        - - field: "text.name_description_principal_if"
+        - - field: "principal.name"
             hint: "insert name or description of principal if not defendant"
     - " acted with "
     - { em: premeditation }
     - " if "
-    - { pronoun: defendant, forms: [ he, she ] }
+    - pronoun: defendant
+      forms: [ he, she ]
+      follows: { q: defendant, roles: [ defendant, principal ] }
     - " decided to kill before completing the act"
     - { opt: [ s ], if: act_plural }
     - " of attempted murder."

@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006"
   body_sha256: "1c49ed4ecdcbb551e2b65c92da3ee77f329722b929b48e77171c30e3334643b0"
 review: "machine-checked"
+people: { victim: { label: "The person(s) allegedly attacked", uses: [ name ] } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: owning
@@ -85,21 +86,21 @@ body:
             options:
               - [ "bit someone on two separate occasions" ]
               - - "caused substantial physical injury to "
-                - { field: "text.name_s_person_s", hint: "insert name[s] of person[s] allegedly attacked" }
+                - { field: "victim.name", hint: "insert name[s] of person[s] allegedly attacked" }
         end: "(;/.)"
         and: "[AND]"
       - note: "Give element 5 unless alleged victim not capable of taking precautions; see Bench Notes."
         governs: [ element_5 ]
       - n: "5"
         text:
-          - { field: "text.name_s_person_s", hint: "insert name[s] of person[s] allegedly attacked" }
+          - { field: "victim.name", hint: "insert name[s] of person[s] allegedly attacked" }
           - " took all the precautions that a reasonable person would have taken in the same situation"
         end: "."
         and: "AND"
         if: element_5
   - - opt:
         - "If the People have proved that "
-        - { field: "text.name_s_person_s", hint: "insert name[s] of person[s] allegedly attacked" }
+        - { field: "victim.name", hint: "insert name[s] of person[s] allegedly attacked" }
         - " "
         - { choice: was_were, options: [ [ was ], [ were ] ] }
         - " "
@@ -110,7 +111,7 @@ body:
               - " incapable of taking reasonable precautions because "
               - { field: "text.reason_for_incapacity", hint: "insert reason for incapacity" }
         - ", then the People do not need to prove item 5 and you do not have to find that "
-        - { pronoun: defendant, forms: [ he, she, they ] }
+        - { pronoun: victim, forms: [ he, she, they ] }
         - " took all the precautions that a reasonable person would have taken in the same situation."
       if: if_people_have_proved
   - - "Using "

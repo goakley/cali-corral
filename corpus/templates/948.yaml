@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised February 2025"
   body_sha256: "9d6bf8c1ced6762f07367ec89f14f370d42d4340eb50d270dd1614bad679c3b1"
 review: "machine-checked"
+people: { victim: { label: "The victim", uses: [ name ] } }
 errata:
   - id: e1
     kind: punctuation
@@ -138,7 +139,7 @@ body:
   - elements:
       - n: "1"
         text:
-          - { field: "text.name", hint: "Insert name" }
+          - { field: "victim.name", hint: "Insert name" }
           - " was "
           - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
           - " "
@@ -155,7 +156,7 @@ body:
           - "The defendant willfully "
           - { opt: [ "and unlawfully" ], if: unlawfully }
           - " touched "
-          - { field: "text.name", hint: "insert name" }
+          - { field: "victim.name", hint: "insert name" }
           - " in a harmful or offensive manner"
         end: ";"
       - note: "Give element 3 when alleged victim is an operator, driver, station agent, or ticket agent."
@@ -163,9 +164,9 @@ body:
       - n: "3"
         text:
           - "When the defendant acted, "
-          - { field: "text.name", hint: "insert name" }
+          - { field: "victim.name", hint: "insert name" }
           - " was performing "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: victim, forms: [ his, her ] }
           - " duties as "
           - { choice: a_or_an_5, options: [ [ a ], [ an ] ] }
           - " "
@@ -184,7 +185,7 @@ body:
           - "When the defendant acted, "
           - { pronoun: defendant, forms: [ he, she ] }
           - " knew, or reasonably should have known, that "
-          - { field: "text.name", hint: "insert name" }
+          - { field: "victim.name", hint: "insert name" }
           - " was "
           - { choice: a_or_an_7, options: [ [ a ], [ an ] ] }
           - " "
@@ -198,9 +199,9 @@ body:
           - " "
           - opt:
               - "and that "
-              - { field: "text.name", hint: "insert name" }
+              - { field: "victim.name", hint: "insert name" }
               - " was performing "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: victim, forms: [ his, her ] }
               - " duties"
             if: that_was_performing_his
           - { erratum: e1, position: last }
@@ -210,7 +211,7 @@ body:
         governs: [ element_5 ]
       - n: "5"
         text:
-          - { field: "text.name", hint: "insert name" }
+          - { field: "victim.name", hint: "insert name" }
           - " suffered an injury as a result of the force used"
         end: "(;/.)"
         and: "[AND]"

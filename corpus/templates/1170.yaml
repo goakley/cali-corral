@@ -7,8 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, April 2010, October 2010, February 2013, February 2014, August 2014, August 2015, February 2026"
-  body_sha256: ee5b7c97df009ce29b8f77160cb132c8c5d9a6ea18cc6629b6e0930502657d0a
+  body_sha256: "ee5b7c97df009ce29b8f77160cb132c8c5d9a6ea18cc6629b6e0930502657d0a"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "Element 4's choice prints “the” both before it and inside its third option (“with the (police chief of that city/sheriff of that county/the police chief of that campus …)”), so choosing the campus option gives “with the the police chief of that campus”. Reproduced as printed."
+    evidence: "calcrim-2026, printed p. 944, element 4 (both alternatives: “the (police chief of that city/ … /the police chief of that campus”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -105,7 +111,7 @@ body:
                     options:
                       - [ "police chief of that city" ]
                       - [ "sheriff of that county" ]
-                      - [ "the police chief of that campus or its facilities" ]
+                      - [ "the police chief of that campus or its facilities", { erratum: e1 } ]
                   - " within five working days of "
                   - any: coming_into
                     options:
@@ -128,7 +134,7 @@ body:
                     options:
                       - [ "police chief of that city" ]
                       - [ "sheriff of that county" ]
-                      - [ "the police chief of that campus" ]
+                      - [ "the police chief of that campus", { erratum: e1 } ]
                   - " within five working days of "
                   - { pronoun: defendant, forms: [ his, her ] }
                   - " birthday"

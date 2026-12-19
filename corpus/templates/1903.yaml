@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: fb704601b68b81b3bd2c23721036aeb1a41abda0a77babdf4356a3e4037f1e80
+  body_sha256: "fb704601b68b81b3bd2c23721036aeb1a41abda0a77babdf4356a3e4037f1e80"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -33,7 +33,6 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Choose one"
-  - { id: other, type: boolean, prompt: "Include “or other”?" }
   - id: will
     type: multi
     options:
@@ -42,7 +41,7 @@ questions:
       - { id: o3, label: conveyance }
       - { id: o4, label: "court judgment" }
       - { id: o5, label: "officer’s return to a court’s process" }
-      - { id: o6, label: "[or other] legal writing that the law accepts as evidence" }
+      - { id: o6, label: "other legal writing that the law accepts as evidence" }
     prompt: "Which apply? (one or more)"
   - id: altered_2
     type: multi
@@ -114,7 +113,7 @@ body:
               - [ conveyance, { sep: "," } ]
               - [ { sep: or }, " court judgment", { sep: "," } ]
               - [ { sep: or }, " officer’s return to a court’s process" ]
-              - [ { opt: [ "or other" ], if: other }, " legal writing that the law accepts as evidence" ]
+              - [ { sep: "or other" }, " legal writing that the law accepts as evidence" ]
         end: ";"
       - n: "3"
         text:

@@ -216,9 +216,18 @@ def paragraphs(lines: list[Line], margins: dict[int, float]) -> list[Paragraph]:
                 # line that ends mid-phrase continues it (640: "…not guilty of
                 # first" / "degree murder and…"). After punctuation, a dedent
                 # still starts a paragraph (2842: "…for 2024," / "then you must").
-                mid_phrase = ln.text[:1].islower() and prev.text[-1:].isalnum()
+                mid_phrase = (
+                    ln.text[:1].islower()
+                    and prev.text[-1:].isalnum()
+                    and not re.match(r"^[a-z]\.\s", ln.text)
+                )
                 if rel_new < rel_prev - 5 and not mid_phrase:
                     new = True
+                # A sentence never ends mid-phrase at a page break, even when
+                # the previous line was short (540B: "…felony murder unless
+                # all of" / "you agree that…").
+                if mid_phrase:
+                    new = False
                 if not new and re.match(r"^(\d+\.|<|\[)", ln.text) and re.search(r"[.;:\]>)]$", prev.text):
                     new = True
         # A note ("<…>") never ends mid-way: while one is open, the next

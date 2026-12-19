@@ -7,19 +7,16 @@
     "object_is_inherently_deadly": true,
     "great_bodily_injury_means": false,
     "term_deadly_weapon_is": true,
-    "choice": false,
-    "and": true,
     "where_person_who_possessed": false,
-    "choice_2": true,
-    "whether_object_was_changed": false,
-    "in_deciding_whether_object": true,
-    "someone_else": false,
+    "whether_object_was_changed": true,
+    "in_deciding_whether_object": false,
+    "someone_else": true,
     "by_causing_object": [
-      "o1"
+      "o2"
     ],
-    "touching_can_be_done": false,
-    "people_are_not_required": true,
-    "people_allege_that_defendant": false
+    "touching_can_be_done": true,
+    "people_are_not_required": false,
+    "people_allege_that_defendant": true
   },
   "people": {
     "defendant": {

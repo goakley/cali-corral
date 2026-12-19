@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: dc46f69d427bc0706e06bf92d4712959d2441c6887a6b2621e68b151886f5f09
+  body_sha256: "dc46f69d427bc0706e06bf92d4712959d2441c6887a6b2621e68b151886f5f09"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -51,7 +52,7 @@ body:
           - choice: mental_disorder_developmental_physical
             options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
           - " that prevented "
-          - { pronoun: defendant, forms: [ him, her ] }
+          - { pronoun: other_person, forms: [ him, her ] }
           - " from legally consenting"
         end: ";"
       - n: "3"
@@ -60,7 +61,7 @@ body:
           - choice: mental_disorder_developmental_physical
             options: [ [ "mental disorder" ], [ "developmental or physical disability" ] ]
           - " that prevented "
-          - { pronoun: defendant, forms: [ him, her ] }
+          - { pronoun: other_person, forms: [ him, her ] }
           - " from legally consenting"
         end: ";"
       - n: "4"

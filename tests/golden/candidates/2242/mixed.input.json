@@ -37,13 +37,14 @@
     ],
     "for_purpose_sale_transfer": false,
     "and_or_or": "o1",
-    "and_or": false,
-    "motor_vehicle_s_motor": "o1",
-    "people_allege_that_defendant": false,
-    "number_plural": true,
-    "act_plural": false,
-    "vehicle_plural": true,
-    "part_plural": false
+    "motor_vehicle_s_motor": [
+      "o2"
+    ],
+    "people_allege_that_defendant": true,
+    "number_plural": false,
+    "act_plural": true,
+    "vehicle_plural": false,
+    "part_plural": true
   },
   "people": {
     "defendant": {

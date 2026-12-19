@@ -26,16 +26,20 @@ questions:
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
-  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+    prompt: "Join the manslaughter charges with “and” or “or”?"
+  - id: manslaughter_charges
+    type: multi
+    options:
+      - { id: o1, label: "voluntary manslaughter" }
+      - { id: o2, label: "involuntary manslaughter" }
+    prompt: "“… before considering the (voluntary manslaughter/[(and/or)] involuntary manslaughter) charge[s]”: which? (one or more)"
   - id: voluntary_manslaughter_involuntary_manslaughter
     type: choice
     options:
       - { id: o1, label: "voluntary manslaughter" }
-      - { id: o2, label: "[(and/or)] involuntary manslaughter" }
-    prompt: "Choose one"
+      - { id: o2, label: "involuntary manslaughter" }
+    prompt: "Paragraphs 3–5 (one form of manslaughter): which form?"
   - { id: voluntary, type: boolean, prompt: "Include “voluntary”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - { id: involuntary, type: boolean, prompt: "Include “involuntary”?" }
   - id: as_with_all_charges
     type: boolean
@@ -60,10 +64,14 @@ body:
     - "ou "
     - { choice: have_been_will_be, options: [ [ "have been" ], [ "will be" ] ] }
     - " given verdict forms for guilty and not guilty of second degree murder "
-    - when: [ "voluntary_manslaughter & involuntary_manslaughter", "voluntary_manslaughter | involuntary_manslaughter" ]
+    - when:
+        - "voluntary_manslaughter & involuntary_manslaughter"
+        - "voluntary_manslaughter | involuntary_manslaughter"
       options: [ [ ", " ], [ and ] ]
     - " "
-    - opt: [ "voluntary manslaughter ", { when: [ "!voluntary_manslaughter", involuntary_manslaughter ], options: [ [ ", " ], [ and ] ] } ]
+    - opt:
+        - "voluntary manslaughter "
+        - { when: [ "!voluntary_manslaughter", involuntary_manslaughter ], options: [ [ ", " ], [ and ] ] }
       if: voluntary_manslaughter
     - " "
     - { opt: [ "involuntary manslaughter" ], if: involuntary_manslaughter }
@@ -71,17 +79,16 @@ body:
   - - "It is up to you to decide the order in which you consider these different kinds of homicide and the relevant evidence. For example, you do not have to reach a verdict on the murder charge"
     - { opt: [ s ], if: charge_plural }
     - " before considering the "
-    - choice: voluntary_manslaughter_involuntary_manslaughter
+    - any: manslaughter_charges
       options:
         - [ "voluntary manslaughter" ]
-        - - { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }
-          - " involuntary manslaughter"
+        - [ { sep: "(and/or)", punct: and_or_or }, " involuntary manslaughter" ]
     - " charge"
     - { opt: [ s ], if: charge_plural }
     - ". However, I can accept a verdict of guilty or not guilty of "
     - { opt: [ voluntary ], if: voluntary }
     - " "
-    - { opt: [ or ], if: or }
+    - { opt: [ or ], if: "voluntary & involuntary" }
     - " "
     - { opt: [ involuntary ], if: involuntary }
     - " manslaughter only if all of you have found the defendant not guilty of second degree murder."

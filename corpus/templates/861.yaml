@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2009, April 2011, February 2012, February 2025"
-  body_sha256: c0fbbfb4803628064b83bcb6b5c4feaf1dc359c3509e75d4c2e415e92d07318a
+  body_sha256: "c0fbbfb4803628064b83bcb6b5c4feaf1dc359c3509e75d4c2e415e92d07318a"
 review: "machine-checked"
+people: { officer: { label: "Officer", uses: [ agency ] } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: stun_gun
@@ -130,7 +131,7 @@ body:
       - n: "5"
         text:
           - "When the defendant acted, the person assaulted was lawfully performing "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: officer, forms: [ his, her ] }
           - " duties as a "
           - { choice: firefighter_peace_officer, options: [ [ firefighter ], [ "peace officer" ] ] }
         end: ";"
@@ -141,7 +142,7 @@ body:
           - " knew, or reasonably should have known, that the person assaulted was a "
           - { choice: firefighter_peace_officer, options: [ [ firefighter ], [ "peace officer" ] ] }
           - " who was performing "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: officer, forms: [ his, her ] }
           - " duties"
         end: "(;/.)"
         and: "[AND]"
@@ -245,4 +246,3 @@ body:
             - [ "federal fire protection or firefighting agency" ]
         - ", whether or not he or she is paid for his or her services."
       if: firefighter_includes_anyone_who
-people: { officer: { label: "Officer", uses: [ agency ] } }

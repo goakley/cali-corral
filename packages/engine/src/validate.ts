@@ -84,8 +84,10 @@ export function semanticIssues(t: Template): ValidationIssue[] {
         );
       try {
         for (const r of conditionRefs(q.suggest.when))
-          if ((t.questions ?? []).find((x) => x.id === r.q)?.type !== "count")
-            add(p, `a suggestion follows only count questions, not "${r.q}"`);
+          if (
+            !["count", "multi"].includes((t.questions ?? []).find((x) => x.id === r.q)?.type ?? "")
+          )
+            add(p, `a suggestion follows only count and multi questions, not "${r.q}"`);
       } catch (e) {
         add(p, e instanceof ConditionError ? e.message : String(e));
       }
@@ -353,8 +355,15 @@ export function semanticIssues(t: Template): ValidationIssue[] {
       if (n.punct !== undefined) {
         used.add(n.punct);
         const pq = questions.get(n.punct);
-        if (n.sep !== "(,/;)") add(`${path}/punct`, `only a "(,/;)" connector picks its separator`);
-        if (pq?.type !== "choice" || pq.options.length !== 2)
+        if (n.sep === "(and/or)") {
+          if (pq?.type !== "choice" || pq.options.map((o) => o.label).join() !== "and,or")
+            add(
+              `${path}/punct`,
+              `"${n.punct}" must be a choice question with options "and" and "or"`,
+            );
+        } else if (n.sep !== "(,/;)")
+          add(`${path}/punct`, `only a "(,/;)" or "(and/or)" connector picks its separator`);
+        else if (pq?.type !== "choice" || pq.options.length !== 2)
           add(
             `${path}/punct`,
             `"${n.punct}" must be a choice question with options for "," and ";"`,
@@ -364,6 +373,15 @@ export function semanticIssues(t: Template): ValidationIssue[] {
     }
     if ("pronoun" in n) {
       checkRole(n.pronoun, path);
+      if (n.follows !== undefined) {
+        used.add(n.follows.q);
+        const fq = questions.get(n.follows.q);
+        if (fq?.type !== "choice")
+          add(`${path}/follows`, `"${n.follows.q}" must be a choice question`);
+        else if (fq.options.length !== n.follows.roles.length)
+          add(`${path}/follows`, "follows needs one role per option");
+        n.follows.roles.forEach((r) => checkRole(r, `${path}/follows`));
+      }
       if (theyForm(n.forms) === undefined)
         add(path, `can't derive a they-form for (${n.forms.join("/")})`);
       return;

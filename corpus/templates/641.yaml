@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2008, August 2009, September 2024"
-  body_sha256: eb8f87c2618363e6e57ad5b4fde6982607529c8085df6b77cea4f73c3ee454c8
+  body_sha256: "eb8f87c2618363e6e57ad5b4fde6982607529c8085df6b77cea4f73c3ee454c8"
 review: "machine-checked"
 questions:
   - id: murder_manslaughter
@@ -40,13 +40,12 @@ questions:
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
-  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+    prompt: "Join the charges with “and” or “or”?"
   - id: second_degree_murder
     type: multi
     options:
       - { id: o1, label: "second degree murder" }
-      - { id: o2, label: "[(and/or)] voluntary" }
+      - { id: o2, label: voluntary }
       - { id: o3, label: involuntary }
     prompt: "Which apply? (one or more)"
   - { id: all, type: boolean, prompt: "Include “all of”?" }
@@ -106,7 +105,7 @@ body:
     - any: second_degree_murder
       options:
         - [ "second degree murder", { sep: "," } ]
-        - [ { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }, " voluntary" ]
+        - [ { sep: "(and/or)", punct: and_or_or }, " voluntary" ]
         - [ involuntary ]
     - " manslaughter charge"
     - { opt: [ s ], if: charge_plural }

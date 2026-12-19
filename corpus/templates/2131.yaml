@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised August 2009, March 2017, September 2022"
   body_sha256: "bc4cebdea7b33e8d709eb00ae35e0222d6afaad5db5f36eea61c3d9d9b150984"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: wording
+    note: "Element 3 prints “to” both before the list and inside its second option (“refused to (submit to a test/ [or] to complete the test)”), so with only the second option the text reads “refused to to complete the test”. Reproduced as printed."
+    evidence: "calcrim-2026, printed p. 1398, element 3 (“3. The defendant willfully refused to (submit to a test/ [or] to complete the test)”)"
+    status: confirmed
 questions:
   - { id: lesser_offense, type: boolean, prompt: "Include “the lesser offense of”?" }
   - id: causing_injury_while
@@ -34,7 +40,7 @@ questions:
   - id: or_or
     type: choice
     options: [ { id: o1, label: "," }, { id: o2, label: or } ]
-    prompt: "Choose one"
+    prompt: "“may choose a blood(,/ or) breath[, or urine] test”: a comma (with urine) or “or” (without)?"
   - { id: urine, type: boolean, prompt: "Include “, or urine”?" }
   - { id: urine_2, type: boolean, prompt: "Include “or urine”?" }
   - id: if_he_she_completes
@@ -120,6 +126,7 @@ body:
           - "The defendant willfully refused to "
           - any: submit_test
             options: [ [ "submit to a test" ], [ { sep: or }, " to complete the test" ] ]
+          - { erratum: e1, if: "submit_test~o2 & !submit_test~o1" }
         end: ";"
       - n: "4"
         text:
@@ -136,7 +143,7 @@ body:
         text:
           - { pronoun: defendant, forms: [ "He", "She" ] }
           - " may choose a blood"
-          - { choice: or_or, options: [ [ "," ], [ or ] ] }
+          - { choice: or_or, options: [ [ "," ], [ " or" ] ] }
           - " breath"
           - { opt: [ ", or urine" ], if: urine }
           - " test; "

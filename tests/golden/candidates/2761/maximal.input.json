@@ -15,8 +15,10 @@
     "arrested_booked_for_charged": "o2",
     "a_or_an": "o2",
     "county_jail_city_jail": "o5",
-    "other": true,
-    "county_road_other_county": "o2",
+    "county_road_other_county": [
+      "o1",
+      "o2"
+    ],
     "officer": [
       "o1",
       "o2"

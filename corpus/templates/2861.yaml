@@ -16,13 +16,12 @@ errata:
     evidence: "calcrim-2026, PDF p. 2079, line 22 (“[(2B). When the defendant chose not to file a tax return based on”)"
     status: confirmed
 questions:
-  - { id: other, type: boolean, prompt: "Include “or other”?" }
   - id: tax_return
     type: multi
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
-      - { id: o3, label: "[or other] document[s] filed with the Franchise Tax Board" }
+      - { id: o3, label: "other document[s] filed with the Franchise Tax Board" }
     prompt: "Which apply? (one or more)"
   - id: in_preparing_his
     type: multi
@@ -47,7 +46,7 @@ questions:
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
-      - { id: o3, label: "[or other] document" }
+      - { id: o3, label: "other document" }
     prompt: "Which apply? (one or more)"
   - id: element_2_alternative
     type: choice
@@ -76,7 +75,7 @@ body:
             options:
               - [ "tax return", { sep: "," } ]
               - [ { sep: or }, " statement", { sep: "," } ]
-              - - { opt: [ "or other" ], if: other }
+              - - { sep: "or other" }
                 - " document"
                 - { opt: [ s ], if: document_plural }
                 - " filed with the Franchise Tax Board"
@@ -117,7 +116,7 @@ body:
                     options:
                       - [ "tax return", { sep: "," } ]
                       - [ { sep: or }, " statement", { sep: "," } ]
-                      - [ { opt: [ "or other" ], if: other }, " document" ]
+                      - [ { sep: "or other" }, " document" ]
                   - " to the Franchise Tax Board, "
                   - { pronoun: defendant, forms: [ he, she ] }
                   - " knew or had reason to believe that the information contained in the document was incorrect or false"

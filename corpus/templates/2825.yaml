@@ -34,14 +34,13 @@ questions:
     type: multi
     options: [ { id: o1, label: "false" }, { id: o2, label: fraudulent } ]
     prompt: "Which apply? (one or more)"
-  - { id: other, type: boolean, prompt: "Include “or other”?" }
   - id: tax_return
     type: multi
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: affidavit }
       - { id: o3, label: claim }
-      - { id: o4, label: "[or other] document" }
+      - { id: o4, label: "other document" }
     prompt: "Which apply? (one or more)"
   - id: in_violation_revenue_taxation
     type: boolean
@@ -93,7 +92,7 @@ body:
         - [ "tax return", { sep: "," } ]
         - [ { sep: or }, " affidavit", { sep: "," } ]
         - [ { sep: or }, " claim", { sep: "," } ]
-        - [ { opt: [ "or other" ], if: other }, " document" ]
+        - [ { sep: "or other" }, " document" ]
     - " "
     - opt: [ "in violation of Revenue and Taxation Code section 19705", "(", a, ")", "(", "2", ")" ]
       if: in_violation_revenue_taxation
@@ -118,7 +117,7 @@ body:
               - [ "tax return", { sep: "," } ]
               - [ { sep: or }, " affidavit", { sep: "," } ]
               - [ { sep: or }, " claim", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " document" ]
+              - [ { sep: "or other" }, " document" ]
           - { erratum: e1 }
           - " required under the "
           - { choice: personal_income_corporation, options: [ [ "personal income" ], [ corporation ] ] }
@@ -132,7 +131,7 @@ body:
               - [ "tax return", { sep: "," } ]
               - [ { sep: or }, " affidavit", { sep: "," } ]
               - [ { sep: or }, " claim", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " document" ]
+              - [ { sep: "or other" }, " document" ]
           - " contained a material statement that was "
           - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
         end: ";"
@@ -145,7 +144,7 @@ body:
               - [ "tax return", { sep: "," } ]
               - [ { sep: or }, " affidavit", { sep: "," } ]
               - [ { sep: or }, " claim", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " document" ]
+              - [ { sep: "or other" }, " document" ]
           - " contained a "
           - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
           - " statement"
@@ -172,7 +171,7 @@ body:
         - [ "tax return", { sep: "," } ]
         - [ { sep: or }, " affidavit", { sep: "," } ]
         - [ { sep: or }, " claim", { sep: "," } ]
-        - [ { opt: [ "or other" ], if: other }, " document" ]
+        - [ { sep: "or other" }, " document" ]
     - " contained a "
     - { any: "false", options: [ [ "false" ], [ { sep: or }, " fraudulent" ] ] }
     - " statement."
@@ -188,7 +187,7 @@ body:
         - [ "tax return", { sep: "," } ]
         - [ { sep: or }, " affidavit", { sep: "," } ]
         - [ { sep: or }, " claim", { sep: "," } ]
-        - [ { opt: [ "or other" ], if: other }, " document" ]
+        - [ { sep: "or other" }, " document" ]
     - " if, before or during the "
     - { any: preparation, options: [ [ preparation ], [ { sep: or }, " presentation" ] ] }
     - " of the document, he or she does something that encourages another person to "

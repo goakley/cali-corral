@@ -14,9 +14,9 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 452”?"
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: or
+    type: boolean
+    prompt: "Element 1: include “or” before “burned” (“set fire to [or] burned”; without it the element reads “set fire to burned”)?"
   - { id: caused_burning, type: boolean, prompt: "Include “or caused the burning of”?" }
   - id: structure_forest_land_property
     type: choice
@@ -63,11 +63,11 @@ body:
       - n: "1"
         text:
           - "The defendant set fire to"
-          - { opt: [ "," ], if: choice }
+          - { opt: [ "," ], if: caused_burning }
           - " "
           - { opt: [ or ], if: or }
           - " burned"
-          - { opt: [ "," ], if: choice_2 }
+          - { opt: [ "," ], if: caused_burning }
           - " "
           - { opt: [ "or caused the burning of" ], if: caused_burning }
           - " "

@@ -3,24 +3,22 @@
     "in_count": true,
     "in_violation_penal_code": false,
     "made": true,
-    "or": false,
-    "possessed": true,
-    "a_or_an": "o2",
+    "possessed": false,
+    "a_or_an": "o1",
     "die": [
-      "o1",
-      "o3",
-      "o5",
-      "o7"
+      "o2",
+      "o4",
+      "o6"
     ],
-    "element_2": false,
-    "bars_bullion_lumps_pieces": "o4",
-    "coin_gold_dust_gold": "o2",
-    "two_more_people_may": true,
+    "element_2": true,
+    "bars_bullion_lumps_pieces": "o3",
+    "coin_gold_dust_gold": "o1",
+    "two_more_people_may": false,
     "control_over_it": [
-      "o2"
+      "o1"
     ],
-    "person_does_not_have": true,
-    "people_allege_that_defendant": false
+    "person_does_not_have": false,
+    "people_allege_that_defendant": true
   },
   "people": {
     "defendant": {

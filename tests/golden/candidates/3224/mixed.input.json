@@ -40,15 +40,14 @@
       "o2"
     ],
     "constitutes_use_great_violence": true,
-    "or": false,
-    "show_high_degree_cruelty": true,
-    "you_must_decide_whether": false,
-    "crime_plural": true,
-    "count_plural": false,
-    "allegation_plural": true,
-    "threat_plural": false,
-    "act_plural": true,
-    "victim_plural": false
+    "show_high_degree_cruelty": false,
+    "you_must_decide_whether": true,
+    "crime_plural": false,
+    "count_plural": true,
+    "allegation_plural": false,
+    "threat_plural": true,
+    "act_plural": false,
+    "victim_plural": true
   },
   "people": {
     "defendant": {

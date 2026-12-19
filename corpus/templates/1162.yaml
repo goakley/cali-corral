@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised August 2006, December 2008, September 2017, March 2019"
   body_sha256: "0030536431b859c3b453b587663524dc5de091c3102e8535f8a02485dae3c644"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -59,7 +60,7 @@ body:
           - " that another person engage in the touching of "
           - any: his_her_own
             options:
-              - [ { pronoun: defendant, forms: [ his, her ] }, " own" ]
+              - [ { pronoun: other_person, forms: [ his, her ] }, " own" ]
               - [ { sep: or }, " another person’s" ]
           - " "
           - any: genitals

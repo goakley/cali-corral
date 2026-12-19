@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2020"
   body_sha256: "0d4d1c3678a864211b82e640cfb022230cd52f9097eec1e311f224205e1c4607"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -84,17 +85,17 @@ body:
       - n: "3"
         text:
           - "The other person was unable to resist because "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " "
-          - { agree: defendant, sg: was, pl: were }
+          - { agree: other_person, sg: was, pl: were }
           - " unconscious of the nature of the act"
         end: ";"
       - n: "4"
         text:
           - "The defendant knew that the other person was unable to resist because "
-          - { pronoun: defendant, forms: [ he, she ] }
+          - { pronoun: other_person, forms: [ he, she ] }
           - " "
-          - { agree: defendant, sg: was, pl: were }
+          - { agree: other_person, sg: was, pl: were }
           - " unconscious of the nature of the act"
         end: "."
         and: "AND"

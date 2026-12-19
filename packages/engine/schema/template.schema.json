@@ -463,6 +463,24 @@
             },
             "bare": {
               "const": true
+            },
+            "follows": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["q", "roles"],
+              "description": "The pronoun refers to whichever person a choice question picked: role roles[i] for option i (601).",
+              "properties": {
+                "q": {
+                  "$ref": "#/$defs/id"
+                },
+                "roles": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
             }
           }
         },

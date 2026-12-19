@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2016, March 2023"
-  body_sha256: e857c406c4a3f56daca4226eb6f69657ef5c1808e8db9db9d9ace7d5a1ed5ca4
+  body_sha256: "e857c406c4a3f56daca4226eb6f69657ef5c1808e8db9db9d9ace7d5a1ed5ca4"
 review: "machine-checked"
+people: { coconspirator: { label: "The coconspirator(s)", uses: [ name ] } }
 questions:
   - id: defendant_s_defendant_s
     type: choice
@@ -43,7 +44,7 @@ body:
     - " the crime"
     - { opt: [ s ], if: crime_plural }
     - " charged, you may not consider any statement made out of court by "
-    - { field: "text.name_s_coconspirator_s", hint: "insert name[s] of coconspirator[s]" }
+    - { field: "coconspirator.name", hint: "insert name[s] of coconspirator[s]" }
     - " unless the People have proved by a preponderance of the evidence that:"
   - elements:
       - n: "1"
@@ -52,7 +53,7 @@ body:
         end: ";"
       - n: "2"
         text:
-          - { field: "text.name_s_coconspirator_s", hint: "insert name[s] of coconspirator[s]" }
+          - { field: "coconspirator.name", hint: "insert name[s] of coconspirator[s]" }
           - " "
           - { choice: was_were, options: [ [ was ], [ were ] ] }
           - " "
@@ -60,12 +61,12 @@ body:
           - " member"
           - { opt: [ s ], if: member_plural }
           - " of and participating in the conspiracy when "
-          - { pronoun: defendant, forms: [ he, she, they ] }
+          - { pronoun: coconspirator, forms: [ he, she, they ] }
           - " made the statement"
         end: ";"
       - n: "3"
         text:
-          - { field: "text.name_s_coconspirator_s", hint: "insert name[s] of coconspirator[s]" }
+          - { field: "coconspirator.name", hint: "insert name[s] of coconspirator[s]" }
           - " made the statement in order to further the goal of the conspiracy"
         end: ";"
       - n: "4"

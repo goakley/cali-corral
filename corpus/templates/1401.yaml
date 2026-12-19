@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026-supplement"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, June 2007, April 2008, December 2008, August 2012, February 2013, August 2013, February 2014, February 2016, March 2022, March 2023, September 2024, October 2026*"
-  body_sha256: a04951b556ba2186e7153bfcc45a2871a13518dd4819eac3211943c70e2e3d72
+  body_sha256: "a04951b556ba2186e7153bfcc45a2871a13518dd4819eac3211943c70e2e3d72"
 review: "machine-checked"
 questions:
   - { id: choice, type: boolean, prompt: "Include “,”?" }
@@ -81,7 +81,6 @@ questions:
       - { id: o5, label: "conviction of" }
       - { id: o6, label: "(Having/having) a juvenile petition sustained for commission of" }
     prompt: "Which apply? (one or more)"
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - id: one_more_following_crimes
     type: boolean
     prompt: "Include “one or more of the following crimes”?"
@@ -244,7 +243,7 @@ body:
             options:
               - [ "any combination of two or more of the following crimes" ]
               - - { sep: "," }
-                - { opt: [ or ], if: or }
+                - { sep: or }
                 - " two or more occurrences of "
                 - { opt: [ "one or more of the following crimes" ], if: one_more_following_crimes }
                 - ":"

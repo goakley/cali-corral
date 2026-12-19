@@ -24,7 +24,6 @@ questions:
     prompt: "Choose one"
   - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
   - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - { id: actual, type: boolean, prompt: "Include “actual”?" }
   - id: taking
     type: multi
@@ -37,7 +36,6 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Choose one"
-  - { id: or_2, type: boolean, prompt: "Include “or”?" }
   - id: people_have_alleged_that
     type: boolean
     prompt: "Include “The People have alleged that the crime[s] [in Count[s] ___] involved…”?"
@@ -104,7 +102,7 @@ body:
         - " "
         - { opt: [ attempted ], if: attempted }
         - " "
-        - { opt: [ or ], if: or }
+        - { opt: [ or ], if: "attempted & actual" }
         - " "
         - { opt: [ actual ], if: actual }
         - " "
@@ -123,7 +121,7 @@ body:
         - " "
         - { opt: [ attempted ], if: attempted }
         - " "
-        - { opt: [ or ], if: or_2 }
+        - { opt: [ or ], if: "attempted & actual" }
         - " "
         - { opt: [ actual ], if: actual }
         - " "

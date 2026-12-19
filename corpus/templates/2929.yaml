@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006"
   body_sha256: "0ed1b90a2fd085b64608e04ae8fa783aad547706a77be9144631e4724d7ce478"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -76,11 +77,11 @@ body:
       - n: "2"
         text:
           - "The defendant made the threat with the intent to place the other person in reasonable fear for "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: other_person, forms: [ his, her ] }
           - " safety "
           - opt:
               - "or for the safety of "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: other_person, forms: [ his, her ] }
               - " immediate family"
             if: for_safety_his_her
         end: ";"

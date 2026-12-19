@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2024*"
-  body_sha256: b63572c2e25a055f7600fd24200b3f1568e497b7c4e5884bbe33fa1e026a6bec
+  body_sha256: "b63572c2e25a055f7600fd24200b3f1568e497b7c4e5884bbe33fa1e026a6bec"
 review: "machine-checked"
+people: { child: { label: "The child" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -73,7 +74,7 @@ body:
               - [ { sep: or }, " withheld", { sep: "," } ]
               - [ { sep: or }, " concealed" ]
           - " a child from "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: child, forms: [ his, her ] }
           - " lawful custodian"
         end: ";"
       - { n: "2", text: [ "The child was under the age of 18" ], end: ";" }

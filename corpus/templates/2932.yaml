@@ -14,13 +14,12 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 602.5”?"
-  - { id: other, type: boolean, prompt: "Include “or other”?" }
   - id: dwelling_house
     type: multi
     options:
       - { id: o1, label: "dwelling house" }
       - { id: o2, label: apartment }
-      - { id: o3, label: "[or other] residential place" }
+      - { id: o3, label: "other residential place" }
     prompt: "Which apply? (one or more)"
   - id: owner
     type: multi
@@ -50,7 +49,7 @@ body:
             options:
               - [ "dwelling house", { sep: "," } ]
               - [ { sep: or }, " apartment", { sep: "," } ]
-              - [ { opt: [ "or other" ], if: other }, " residential place" ]
+              - [ { sep: "or other" }, " residential place" ]
           - " belonging to someone else"
         end: ";"
       - n: "2"

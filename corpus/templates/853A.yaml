@@ -7,8 +7,15 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2008, February 2014, March 2017, February 2026"
-  body_sha256: bbcf286ebc59e229b72cd798cd5d3c83c03fda275546d3704042edd8884d6281
+  body_sha256: "bbcf286ebc59e229b72cd798cd5d3c83c03fda275546d3704042edd8884d6281"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The definition of abuse prints “(physical abuse[,] [or] sexual abuse[,]/[or] neglect[,]/ …)”, with no “/” before “[or] sexual abuse”. Read as separate options, like the rest of the list, so either can be chosen alone. Proposed reading; not yet reviewed by the attorney."
+    evidence: "calcrim-2026, printed p. 580, line 9 (“means (physical abuse[,] [or] sexual”)"
+    status: confirmed
+    audience: internal
 questions:
   - { id: may_have, type: boolean, prompt: "Include “may have”?" }
   - id: elder_dependent_person
@@ -16,13 +23,12 @@ questions:
     options: [ { id: o1, label: "an elder" }, { id: o2, label: "a dependent person" } ]
     prompt: "Choose one"
   - { id: specifically, type: boolean, prompt: "Include “, specifically: ___.”?" }
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - { id: other, type: boolean, prompt: "Include “other”?" }
   - id: physical_abuse_sexual
     type: multi
     options:
-      - { id: o1, label: "physical abuse[,] [or] sexual abuse" }
+      - { id: o1, label: "physical abuse" }
+      - { id: sexual_abuse, label: "sexual abuse" }
       - { id: o2, label: neglect }
       - { id: o3, label: "financial abuse" }
       - { id: o4, label: abandonment }
@@ -32,7 +38,7 @@ questions:
         label: "the act by a care custodian of not providing goods or services that are necessa…"
       - id: o8
         label: "[other] treatment that results in physical harm or pain or mental suffering"
-    prompt: "Which apply? (one or more)"
+    prompt: "“Abuse of (an elder/a dependent person) means”: which? (one or more)"
   - id: elder_is_person_residing
     type: boolean
     prompt: "Include “An elder is a person residing in California who is age 65 or older.”?"
@@ -72,13 +78,10 @@ body:
       options: [ [ { em: "an elder" } ], [ { em: "a dependent person" } ] ]
     - " means "
     - any: physical_abuse_sexual
+      slashMissing: { before: 1, erratum: e1 }
       options:
-        - - "physical abuse"
-          - { opt: [ "," ], if: choice }
-          - " "
-          - { opt: [ or ], if: or }
-          - " sexual abuse"
-          - { sep: "," }
+        - [ "physical abuse", { sep: "," } ]
+        - [ " ", { sep: or }, " sexual abuse", { sep: "," } ]
         - [ { sep: or }, " neglect", { sep: "," } ]
         - [ { sep: or }, " financial abuse", { sep: "," } ]
         - [ { sep: or }, " abandonment", { sep: "," } ]

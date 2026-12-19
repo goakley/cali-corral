@@ -18,23 +18,22 @@
       "o4",
       "o6"
     ],
-    "or": true,
-    "one_more_following_crimes": false,
+    "one_more_following_crimes": true,
     "any_combination_two": [
-      "o1"
+      "o2"
     ],
-    "defendant": false,
-    "decide_whether_member_gang": true,
-    "if_you_find_defendant": false,
-    "you_may_not_consider": true,
-    "you_may_not_find": false,
-    "any": true,
-    "if_all_these_requirements": false,
-    "if_you_conclude_that": true,
-    "person_who_aids_abets": false,
-    "count_plural": true,
-    "crime_plural": false,
-    "offense_plural": true
+    "defendant": true,
+    "decide_whether_member_gang": false,
+    "if_you_find_defendant": true,
+    "you_may_not_consider": false,
+    "you_may_not_find": true,
+    "any": false,
+    "if_all_these_requirements": true,
+    "if_you_conclude_that": false,
+    "person_who_aids_abets": true,
+    "count_plural": false,
+    "crime_plural": true,
+    "offense_plural": false
   },
   "people": {
     "defendant": {

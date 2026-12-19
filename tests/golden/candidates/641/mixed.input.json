@@ -12,23 +12,23 @@
     "guilty_involuntary_manslaughter": false,
     "choice_4": true,
     "and_or_or": "o2",
-    "and_or": true,
     "second_degree_murder": [
-      "o2"
+      "o1",
+      "o3"
     ],
-    "all": true,
-    "as_with_all_charges": false,
-    "per_count": true,
-    "return_unused_verdict_forms": false,
-    "for_that_count": true,
-    "element_3": false,
-    "on_that_count": true,
-    "element_5": false,
-    "element_5_2": true,
-    "voluntary_involuntary": "o2",
-    "element_3_2": true,
-    "charge_plural": false,
-    "crime_plural": true
+    "all": false,
+    "as_with_all_charges": true,
+    "per_count": false,
+    "return_unused_verdict_forms": true,
+    "for_that_count": false,
+    "element_3": true,
+    "on_that_count": false,
+    "element_5": true,
+    "element_5_2": false,
+    "voluntary_involuntary": "o1",
+    "element_3_2": false,
+    "charge_plural": true,
+    "crime_plural": false
   },
   "people": {
     "defendant": {

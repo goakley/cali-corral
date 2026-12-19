@@ -28,8 +28,6 @@ questions:
       - { id: o2, label: transferred }
       - { id: o3, label: conveyed }
     prompt: "Which apply? (one or more)"
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - { id: else, type: boolean, prompt: "Include “else”?" }
   - id: money
     type: multi
@@ -70,9 +68,9 @@ body:
         - [ { sep: or }, " goods", { sep: "," } ]
         - - { sep: or }
           - " services"
-          - { opt: [ "," ], if: choice }
+          - { sep: "," }
           - " "
-          - { opt: [ or ], if: or }
+          - { sep: or }
           - " something "
           - { opt: [ else ], if: else }
           - " of value"

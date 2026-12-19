@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised August 2009, October 2010, April 2011, August 2013, August 2014, March 2017, September 2018, March 2022, February 2025, October 2026*"
   body_sha256: "7047de522e0ed121e91fa867e5cbc8aeaf47132a08189b37ba91e321298bd6a6"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -93,7 +94,7 @@ body:
       - n: "3"
         text:
           - "The property was taken from the other person or "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: other_person, forms: [ his, her ] }
           - " immediate presence"
         end: ";"
       - { n: "4", text: [ "The property was taken against that person’s will" ], end: ";" }

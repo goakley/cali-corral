@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2011, August 2014, August 2016"
   body_sha256: "11de8574d3293b18a8a57e66663fa36e054f53b579499d5739d088e6bb86daa0"
 review: "machine-checked"
+people: { child: { label: "The child" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -67,7 +68,7 @@ body:
               - n: "1B"
                 text:
                   - "The defendant willfully caused a child to touch "
-                  - { pronoun: defendant, forms: [ his, her ] }
+                  - { pronoun: child, forms: [ his, her ] }
                   - " own body, the defendant’s body, or the body of someone else, either on the bare skin or through the clothing"
                 end: ";"
         or: "[OR]"
@@ -101,7 +102,7 @@ body:
         - " something that he or she would not otherwise do "
         - { opt: [ "or submit to" ], if: submit }
         - ". When deciding whether the act was accomplished by duress, consider all the circumstances, including the age of the child and "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: child, forms: [ his, her ] }
         - " relationship to the defendant."
       if: duress_means_use_direct
   - - opt: [ { em: "Retribution" }, " is a form of payback or revenge." ]
@@ -116,11 +117,11 @@ body:
         - " if the child is actually and reasonably afraid "
         - opt:
             - "or "
-            - { pronoun: defendant, forms: [ he, she ] }
+            - { pronoun: child, forms: [ he, she ] }
             - " "
-            - { agree: defendant, sg: is, pl: are }
+            - { agree: child, sg: is, pl: are }
             - " actually but unreasonably afraid and the defendant knows of "
-            - { pronoun: defendant, forms: [ his, her ] }
+            - { pronoun: child, forms: [ his, her ] }
             - " fear and takes advantage of it"
           if: he_she_is_actually
         - "."

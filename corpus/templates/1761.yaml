@@ -43,7 +43,6 @@ questions:
     type: boolean
     prompt: "Include “Two or more people can possess an item at the same time.”?"
   - { id: control_over_it, type: boolean, prompt: "Include “control over it”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - { id: right_control_it, type: boolean, prompt: "Include “the right to control it”?" }
   - id: person_does_not_have
     type: boolean
@@ -143,7 +142,7 @@ body:
         - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
         - { opt: [ "control over it" ], if: control_over_it }
         - " "
-        - { opt: [ or ], if: or }
+        - { opt: [ or ], if: "control_over_it & right_control_it" }
         - " "
         - { opt: [ "the right to control it" ], if: right_control_it }
         - ", either personally or through another person."

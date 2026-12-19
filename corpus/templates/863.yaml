@@ -7,8 +7,9 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2013, September 2019, September 2020, March 2022, February 2025, October 2025"
-  body_sha256: a9504427ae9b44cdec9e339878633c34a34dbae72da76edef5caedf40849234b
+  body_sha256: "a9504427ae9b44cdec9e339878633c34a34dbae72da76edef5caedf40849234b"
 review: "machine-checked"
+people: { victim: { label: "The person assaulted" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: force_likely_produce_great
@@ -193,7 +194,7 @@ body:
               - n: "5"
                 text:
                   - "When the defendant acted, the person assaulted was performing "
-                  - { pronoun: defendant, forms: [ his, her ] }
+                  - { pronoun: victim, forms: [ his, her ] }
                   - " duties as "
                   - { choice: a_or_an_3, options: [ [ a ], [ an ] ] }
                   - " "
@@ -235,11 +236,11 @@ body:
           - " "
           - opt:
               - "and that "
-              - { pronoun: defendant, forms: [ he, she ] }
+              - { pronoun: victim, forms: [ he, she ] }
               - " "
-              - { agree: defendant, sg: was, pl: were }
+              - { agree: victim, sg: was, pl: were }
               - " performing "
-              - { pronoun: defendant, forms: [ his, her ] }
+              - { pronoun: victim, forms: [ his, her ] }
               - " duties"
             if: that_he_she_was
         end: "(;/.)"
