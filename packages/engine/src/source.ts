@@ -37,14 +37,16 @@ export function renderInlineSource(n: InlineNode): string {
   if ("field" in n) {
     if (n.noBlank) return `<${n.hint ?? ""}>`;
     const blank = BLANK + (n.possessive ?? "");
+    if (n.printedHint !== undefined) return blank + n.printedHint;
     return n.hint !== undefined ? `${blank} <${n.hint}>` : blank;
   }
   if ("opt" in n) return wrap("[", inlines(n.opt), "]", n);
   if ("options" in n) {
-    const alts = n.options.map(inlines).join("/");
+    const miss = "any" in n ? n.slashMissing?.before : undefined;
+    const alts = n.options.map((o, i) => (i > 0 && i !== miss ? "/" : "") + inlines(o)).join("");
     return "bare" in n && n.bare ? alts : wrap("(", alts, ")", n);
   }
-  if ("sep" in n) return `[${n.sep}]`;
+  if ("sep" in n) return n.printed ?? `[${n.sep}]`;
   if ("pronoun" in n) return n.bare ? n.forms.join("/") : `(${n.forms.join("/")})`;
   if ("agree" in n) return n.alt ? `(${n.sg}/${n.pl})` : n.sg;
   if ("note" in n) return `<${n.note}>${n.after ?? ""}`;
@@ -84,7 +86,7 @@ function block(b: Block): string[] {
   if (typeof b === "string" || Array.isArray(b)) return [inlines(b)];
   if ("p" in b) return [inlines(b.p)];
   if ("bullet" in b) return [`• ${inlines(b.bullet)}`];
-  if ("note" in b) return [`<${b.note}>`];
+  if ("note" in b) return [b.printed ?? `<${b.note}>`];
   if ("opt" in b) return bracket(blocks(b.opt), b);
   if ("elements" in b) return b.elements.flatMap(elementItem);
   if ("alts" in b) return altParagraphs(b);
@@ -101,7 +103,7 @@ function bracket(paras: string[], u: Unbalanced = {}): string[] {
 }
 
 function elementItem(it: ElementItem): string[] {
-  if (isNoteItem(it)) return [`<${it.note}>`];
+  if (isNoteItem(it)) return [it.printed ?? `<${it.note}>`];
   if (isElement(it)) return element(it);
   if (isGroup(it)) {
     const lines = it.options.flatMap((o, i) => [

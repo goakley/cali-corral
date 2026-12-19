@@ -1,0 +1,56 @@
+{
+  "answers": {
+    "crime_plural": true,
+    "count_plural": false,
+    "for_each_crime": true,
+    "force_means": [
+      "fear",
+      "coercion",
+      "duress"
+    ],
+    "on_word": true,
+    "threat": false,
+    "against_whom": [
+      "other_person"
+    ],
+    "duress_means": false,
+    "submit": true,
+    "duress_includes": false,
+    "passport_threat": [
+      "threat"
+    ],
+    "menace_means": false,
+    "deadly_weapon": true,
+    "coercion_includes": false,
+    "coercion_result": [
+      "harm",
+      "debt"
+    ],
+    "serious_harm": false,
+    "commercial_sex": true,
+    "circumstances": false,
+    "duress_coercion": [
+      "duress"
+    ],
+    "defendant_agent": false,
+    "agent_plural": true
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    },
+    "other_person": {
+      "name": "Jordan Sample",
+      "title": "deputy sheriff",
+      "agency": "the Sample County Sheriff’s Office",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "counts_charging_236_1_c": "example counts charging 236 1 c"
+  }
+}

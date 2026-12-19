@@ -1,0 +1,80 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation": false,
+    "alternative": "c",
+    "place_a": [
+      "online"
+    ],
+    "acts_a": [
+      "sell",
+      "return"
+    ],
+    "acts_b": [
+      "purchase"
+    ],
+    "place_b": [
+      "premises"
+    ],
+    "principal_c": [
+      "group"
+    ],
+    "place_c": [
+      "premises"
+    ],
+    "others_plural_c": false,
+    "agent_definition": true,
+    "acts_d": [
+      "coordinated",
+      "supervised",
+      "managed"
+    ],
+    "colon_d": true,
+    "target_d": [
+      "second"
+    ],
+    "article_d": true,
+    "place_d": [
+      "online"
+    ],
+    "possessive_d": "one",
+    "marketplaces_d": false,
+    "acts_d_intent": [
+      "sell",
+      "return"
+    ],
+    "others_plural": false,
+    "prior_acts": true,
+    "related_offense": false,
+    "related_plural": true,
+    "artifice_paragraph": false,
+    "also_artifice": true,
+    "artifice_1": [
+      "instrument",
+      "device"
+    ],
+    "artifice_other_1": true,
+    "artifice_2": [
+      "instrument",
+      "device"
+    ],
+    "artifice_other_2": true,
+    "resale_paragraph": false,
+    "also_resale": true,
+    "sentencing": false,
+    "reciprocal": "one"
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "she"
+    }
+  },
+  "count": "1",
+  "text": {
+    "aggregated_counts": "example aggregated counts",
+    "theft_statute": "example theft statute"
+  }
+}

@@ -1,0 +1,203 @@
+# CALCRIM No. 3184. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "3184"
+title: "Sex Offenses: Sentencing Factors—Using Force or Fear to Cause Minor to Engage in Commercial Sex Act (Pen. Code, § 236.1(c)(2))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2014"
+  body_sha256: "195746862b7cbf5c46eca16224d1b8b836cc07d7d0e174174a65be54e7e0d9a8"
+review: "machine-checked"
+people: { other_person: { label: "The other person (the minor)" } }
+errata:
+  - id: e1
+    kind: structure
+    note: "The first paragraph prints “…/[or] menace) [on]) ([or] threat of unlawful injury to) (the other person/…)”: the “)” after “[on]” has no opening parenthesis. Read as the attorney confirmed (encoding review, 2026-12-01): force through menace (one or more), optionally followed by “on”, then optionally “or threat of unlawful injury to”, which Pen. Code, § 236.1(c)(2) lists alongside them; the stray “)” is not shown."
+    evidence: "calcrim-2026, PDF p. 2273, line 9 (“[or] coercion[,]/ [or] violence[,]/ [or] duress[,]/ [or] menace) [on]) ([or]”)"
+    status: confirmed
+    audience: internal
+  - id: e2
+    kind: wording
+    note: "With “on” and “to someone else” both chosen, and no “threat of unlawful injury to” between them, the sentence reads “used … on … to someone else”, as printed. The “to” fits “threat of unlawful injury to … or to someone else” (Pen. Code, § 236.1(c)(2): “to the victim or to another person”). Consider leaving out the optional “on” or rewording when proposing the instruction."
+    evidence: "calcrim-2026, PDF p. 2273, lines 9–10"
+    status: confirmed
+  - id: e3
+    kind: structure
+    note: "The paragraph “[Duress means … would not otherwise do [or submit to].” has no closing bracket. Read as closing at the end of its own paragraph (attorney, encoding review 2026-12-01), as CALCRIM Nos. 1243 and 3414 print the same paragraph (“… [or submit to].]”)."
+    evidence: "calcrim-2026, PDF p. 2273, lines 11–14"
+    status: confirmed
+    audience: internal
+  - id: e4
+    kind: wording
+    note: "CALCRIM prints “physical restraint again someone else”; probably “against”, as the identical paragraph in CALCRIM Nos. 1243 and 3414 reads."
+    evidence: "calcrim-2026, PDF p. 2273, line 24 (“harm to or physical restraint again someone else/ [or] the abuse or”)"
+    status: confirmed
+  - id: e5
+    kind: wording
+    note: "With “threat of unlawful injury to” and only “to someone else” chosen, the sentence reads “threat of unlawful injury to to someone else”, as printed: the “to” is printed both at the end of the threat phrase and at the start of “[or] to someone else”. Consider rewording when proposing the instruction."
+    evidence: "calcrim-2026, PDF p. 2273, line 10 (“threat of unlawful injury to) (the other person/ [or] to someone else).”)"
+    status: proposed
+questions:
+  - id: crime_plural
+    type: boolean
+    prompt: "Include the “s” in “crime[s]” (and use “those”)?"
+  - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
+  - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
+  - id: force_means
+    type: multi
+    prompt: "What did the defendant use? (none, one or more; at least one of these or the threat of unlawful injury)"
+    options:
+      - { id: force, label: force }
+      - { id: fear, label: fear }
+      - { id: deceit, label: deceit }
+      - { id: coercion, label: coercion }
+      - { id: violence, label: violence }
+      - { id: duress, label: duress }
+      - { id: menace, label: menace }
+  - { id: on_word, type: boolean, prompt: "Include “on” after the means used?" }
+  - { id: threat, type: boolean, prompt: "Include “threat of unlawful injury to”?" }
+  - id: against_whom
+    type: multi
+    prompt: "Against whom? (one or more)"
+    options:
+      - { id: other_person, label: "the other person" }
+      - { id: someone_else, label: "to someone else" }
+  - id: duress_means
+    type: boolean
+    prompt: "Give the paragraph defining “duress” (“Duress means …”)?"
+  - id: submit
+    type: boolean
+    prompt: "Include “or submit to” (twice) in the duress definition?"
+  - id: duress_includes
+    type: boolean
+    prompt: "Give the paragraph “Duress includes …”?"
+  - id: passport_threat
+    type: multi
+    prompt: "Duress includes: (one or more)"
+    options:
+      - id: threat
+        label: "a direct or implied threat to destroy, conceal, remove, confiscate, or possess any … passport or immigration document"
+      - id: act
+        label: "knowingly destroying, concealing, removing, confiscating, or possessing any … passport or immigration document"
+  - { id: menace_means, type: boolean, prompt: "Give the paragraph defining “menace”?" }
+  - id: deadly_weapon
+    type: boolean
+    prompt: "Include “, including use of a deadly weapon”?"
+  - id: coercion_includes
+    type: boolean
+    prompt: "Give the paragraph defining “coercion”?"
+  - id: coercion_result
+    type: multi
+    prompt: "Coercion: failing to perform an act would result in (one or more)"
+    options:
+      - { id: harm, label: "serious harm to or physical restraint again[st] someone else" }
+      - { id: legal, label: "the abuse or threatened abuse of the legal process" }
+      - { id: debt, label: "debt bondage" }
+      - id: drugs
+        label: "providing or facilitating the possession of any controlled substance …"
+  - id: serious_harm
+    type: boolean
+    prompt: "Give the paragraph defining “serious harm”?"
+  - { id: commercial_sex, type: boolean, prompt: "Include “, or commercial sex acts”?" }
+  - id: circumstances
+    type: boolean
+    prompt: "Give the paragraph “When you decide whether the defendant acted with (duress/coercion) …”?"
+  - id: duress_coercion
+    type: multi
+    prompt: "Acted with: (one or more)"
+    options: [ { id: duress, label: duress }, { id: coercion, label: coercion } ]
+  - { id: defendant_agent, type: boolean, prompt: "Include “or defendant’s agent[s]”?" }
+  - { id: agent_plural, type: boolean, prompt: "Include the “s” in “agent[s]”?" }
+body:
+  - - "If you find the defendant guilty of the crime"
+    - { opt: [ s ], if: crime_plural }
+    - " charged in Count"
+    - { opt: [ s ], if: count_plural }
+    - " "
+    - field: "text.counts_charging_236_1_c"
+      hint: "insert count[s] charging violation[s] of Penal Code section 236.1(c)"
+    - " you must then decide whether"
+    - { opt: [ ", for each crime," ], if: for_each_crime }
+    - " the People have proved the additional allegation that when the defendant committed "
+    - { when: [ "!crime_plural", crime_plural ], options: [ that, those ] }
+    - " crime"
+    - { opt: [ s ], if: crime_plural }
+    - ", "
+    - { pronoun: defendant, forms: [ he, she ] }
+    - " used "
+    - any: force_means
+      optional: true
+      options:
+        - [ force, { sep: "," } ]
+        - [ { sep: or }, " fear", { sep: "," } ]
+        - [ { sep: or }, " deceit", { sep: "," } ]
+        - [ { sep: or }, " coercion", { sep: "," } ]
+        - [ { sep: or }, " violence", { sep: "," } ]
+        - [ { sep: or }, " duress", { sep: "," } ]
+        - [ { sep: or }, " menace" ]
+    - " "
+    - { opt: [ on ], if: "force_means>0 & on_word" }
+    - { erratum: e1, printed: ")" }
+    - " "
+    - when: [ threat ]
+      options: [ [ { opt: [ or ], if: "force_means>0" }, " threat of unlawful injury to" ] ]
+    - " "
+    - { any: against_whom, options: [ [ "the other person" ], [ { sep: or }, " to someone else" ] ] }
+    - { erratum: e2, if: "force_means>0 & on_word & !threat & against_whom~someone_else" }
+    - { erratum: e5, if: "threat & against_whom~someone_else & !against_whom~other_person" }
+    - "."
+  - - opt:
+        - { em: "Duress" }
+        - " means a direct or implied threat of force, violence, danger, hardship, or retribution that is enough to cause a reasonable person to do "
+        - { opt: [ "or submit to" ], if: submit }
+        - " something that he or she would not otherwise do "
+        - { opt: [ "or submit to" ], if: submit }
+        - "."
+      if: duress_means
+      unclosed: e3
+  - - opt:
+        - { em: "Duress" }
+        - " includes "
+        - any: passport_threat
+          options:
+            - - "a direct or implied threat to destroy, conceal, remove, confiscate, or possess any actual or purported passport or immigration document of the other person"
+            - - { sep: or }
+              - " knowingly destroying, concealing, removing, confiscating, or possessing any actual or purported passport or immigration document of the other person"
+        - "."
+      if: duress_includes
+  - - opt:
+        - { em: "Menace" }
+        - " means a verbal or physical threat of harm"
+        - { opt: [ ", including use of a deadly weapon" ], if: deadly_weapon }
+        - ". The threat of harm may be express or implied."
+      if: menace_means
+  - - opt:
+        - { em: "Coercion" }
+        - " includes any scheme, plan, or pattern intended to cause a person to believe that failing to perform an act would result in "
+        - any: coercion_result
+          options:
+            - [ "serious harm to or physical restraint again", { erratum: e4 }, " someone else" ]
+            - [ { sep: or }, " the abuse or threatened abuse of the legal process" ]
+            - [ { sep: or }, " debt bondage" ]
+            - - { sep: or }
+              - " providing or facilitating the possession of any controlled substance to impair the other person’s judgment"
+        - "."
+      if: coercion_includes
+  - - opt:
+        - { em: "Serious harm" }
+        - " includes any harm, either physical or nonphysical, including psychological, financial, or reputational harm, that is sufficiently serious, under all the circumstances, to force a reasonable person of the same background and in the same circumstances to perform or to continue performing labor, services"
+        - { opt: [ ", or commercial sex acts" ], if: commercial_sex }
+        - " in order to avoid that harm."
+      if: serious_harm
+  - - opt:
+        - "When you decide whether the defendant acted with "
+        - any: duress_coercion
+          options: [ [ { em: duress } ], [ { sep: or }, " ", { em: coercion } ] ]
+        - ", consider all of the circumstances, including the age of the other person, "
+        - { pronoun: other_person, forms: [ his, her ] }
+        - " relationship to the defendant "
+        - { opt: [ "or defendant’s agent", { opt: [ s ], if: agent_plural } ], if: defendant_agent }
+        - ", and the other person’s handicap or disability, if any."
+      if: circumstances
+  - "The People have the burden of proving each allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."

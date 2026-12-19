@@ -1,0 +1,101 @@
+{
+  "answers": {
+    "in_count": true,
+    "in_violation": true,
+    "alternative": "d",
+    "place_a": [
+      "premises",
+      "online"
+    ],
+    "acts_a": [
+      "sell",
+      "exchange",
+      "return"
+    ],
+    "acts_b": [
+      "receive",
+      "purchase",
+      "possess"
+    ],
+    "place_b": [
+      "premises",
+      "online"
+    ],
+    "principal_c": [
+      "individual",
+      "group"
+    ],
+    "place_c": [
+      "premises",
+      "online"
+    ],
+    "others_plural_c": true,
+    "agent_definition": true,
+    "acts_d": [
+      "recruited",
+      "coordinated",
+      "organized",
+      "supervised",
+      "directed",
+      "managed",
+      "financed"
+    ],
+    "colon_d": true,
+    "target_d": [
+      "first",
+      "second",
+      "statute"
+    ],
+    "article_d": true,
+    "place_d": [
+      "premises",
+      "online"
+    ],
+    "possessive_d": "many",
+    "marketplaces_d": true,
+    "acts_d_intent": [
+      "sell",
+      "exchange",
+      "return"
+    ],
+    "others_plural": true,
+    "prior_acts": true,
+    "related_offense": true,
+    "related_plural": true,
+    "artifice_paragraph": true,
+    "also_artifice": true,
+    "artifice_1": [
+      "artifice",
+      "instrument",
+      "container",
+      "device",
+      "article"
+    ],
+    "artifice_other_1": true,
+    "artifice_2": [
+      "artifice",
+      "instrument",
+      "container",
+      "device",
+      "article"
+    ],
+    "artifice_other_2": true,
+    "resale_paragraph": true,
+    "also_resale": true,
+    "sentencing": true,
+    "reciprocal": "each"
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "they"
+    }
+  },
+  "count": "1",
+  "text": {
+    "aggregated_counts": "example aggregated counts",
+    "theft_statute": "example theft statute"
+  }
+}

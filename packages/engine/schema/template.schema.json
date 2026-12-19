@@ -159,6 +159,10 @@
           "type": "string",
           "description": "For an (a/an) choice: the field whose value follows the article, used to suggest an answer."
         },
+        "suggestFrom": {
+          "$ref": "#/$defs/id",
+          "description": "Another question with the same options whose answer is suggested for this one (1808's repeated list)."
+        },
         "options": {
           "type": "array",
           "minItems": 2,
@@ -242,6 +246,10 @@
             },
             "possessive": {
               "enum": ["’s", "'s", "’"]
+            },
+            "printedHint": {
+              "type": "string",
+              "minLength": 1
             }
           }
         },
@@ -280,7 +288,7 @@
             },
             "options": {
               "type": "array",
-              "minItems": 2,
+              "minItems": 1,
               "items": {
                 "$ref": "#/$defs/content"
               }
@@ -344,6 +352,23 @@
             "bare": {
               "const": true
             },
+            "optional": {
+              "const": true
+            },
+            "slashMissing": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["before", "erratum"],
+              "properties": {
+                "before": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "erratum": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            },
             "punct": {
               "$ref": "#/$defs/id"
             }
@@ -357,6 +382,13 @@
             "sep": {
               "type": "string",
               "minLength": 1
+            },
+            "printed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "punct": {
+              "$ref": "#/$defs/id"
             }
           }
         },
@@ -458,6 +490,10 @@
           "items": {
             "$ref": "#/$defs/id"
           }
+        },
+        "printed": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },

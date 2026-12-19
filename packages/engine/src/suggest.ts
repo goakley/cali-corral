@@ -28,6 +28,12 @@ function fieldValue(path: string, input: RenderInput): string | undefined {
 export function suggestAnswers(t: Template, input: RenderInput): Record<string, Answer> {
   const out: Record<string, Answer> = {};
   for (const q of t.questions ?? []) {
+    // A repeated list: suggest the earlier answer (1808).
+    if (q.suggestFrom !== undefined) {
+      const a = input.answers[q.suggestFrom];
+      if (a !== undefined) out[q.id] = Array.isArray(a) ? [...a] : a;
+      continue;
+    }
     if (q.type !== "choice" || q.articleFor === undefined) continue;
     const v = fieldValue(q.articleFor, input);
     if (!v) continue;

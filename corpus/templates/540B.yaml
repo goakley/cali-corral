@@ -30,20 +30,22 @@ questions:
     type: multi
     prompt: "Which theories of liability for element 5? (each one given takes the next number: 5, then 6, then 7)"
     options:
-      - { id: intent_to_kill, label: "Pen. Code, § 189(e)(2): intent to kill and aiding the murder" }
-      - { id: major_participant, label: "Pen. Code, § 189(e)(3): major participant with reckless indifference" }
+      - id: intent_to_kill
+        label: "Pen. Code, § 189(e)(2): intent to kill and aiding the murder"
+      - id: major_participant
+        label: "Pen. Code, § 189(e)(3): major participant with reckless indifference"
       - { id: peace_officer, label: "Pen. Code, § 189(f): victim was a peace officer" }
   - id: assisted_how
     type: multi
     prompt: "How did the defendant assist the perpetrator? (one or more)"
     options:
       - { id: aided, label: "aided and abetted" }
-      - { id: counseled, label: "counseled" }
-      - { id: commanded, label: "commanded" }
-      - { id: induced, label: "induced" }
-      - { id: solicited, label: "solicited" }
-      - { id: requested, label: "requested" }
-      - { id: assisted, label: "assisted" }
+      - { id: counseled, label: counseled }
+      - { id: commanded, label: commanded }
+      - { id: induced, label: induced }
+      - { id: solicited, label: solicited }
+      - { id: requested, label: requested }
+      - { id: assisted, label: assisted }
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: defendant_is_charged_in
     type: boolean
@@ -290,13 +292,18 @@ body:
                 end: "(./;)"
           - elements:
               - n: "(5A/6A)"
-                text: [ "The defendant was a major participant in the", { erratum: e3 }, { field: "text.felony_felonies_from_pen", hint: "insert felony or felonies from Pen. Code, § 189" } ]
+                text:
+                  - "The defendant was a major participant in the"
+                  - { erratum: e3 }
+                  - field: "text.felony_felonies_from_pen"
+                    hint: "insert felony or felonies from Pen. Code, § 189"
                 end: ";"
               - n: "(5B/6B)"
                 and: "AND"
                 text:
                   - "When the defendant participated in the "
-                  - { field: "text.felony_felonies_from_pen", hint: "insert felony or felonies from Pen. Code, § 189" }
+                  - field: "text.felony_felonies_from_pen"
+                    hint: "insert felony or felonies from Pen. Code, § 189"
                   - ", "
                   - { pronoun: defendant, forms: [ he, she ] }
                   - " acted with reckless indifference to human life"
@@ -360,9 +367,9 @@ body:
         - " the "
         - { choice: felony_felonies, options: [ [ felony ], [ felonies ] ] }
         - " of "
-        - { field: "text.f8" }
-        - " "
-        - { em: "insert felony or felonies from Pen. Code, § 189" }
+        - field: "text.felony_felonies_from_pen"
+          hint: "insert felony or felonies from Pen. Code, § 189"
+          printedHint: " *insert felony or felonies from Pen. Code, § 189*"
         - " before or at the time of the death."
       if: defendant_must_have_intended
   - - opt:

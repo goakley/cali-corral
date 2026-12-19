@@ -51,6 +51,13 @@ export interface FieldNode {
    * "______’s <insert name of decedent>". Jury text: the value + this.
    */
   possessive?: string;
+  /**
+   * The hint as the official text prints it without angle brackets, verbatim
+   * and including what separates it from the blank (1808: ", *list counts
+   * charged under* (*a*)(*1*), …"; 540B: " *insert felony …*"). Source: the
+   * blank, then this. Never jury text; `hint` is the plain label.
+   */
+  printedHint?: string;
 }
 
 /**
@@ -85,6 +92,10 @@ export interface OptNode extends Unbalanced {
 export interface ChoiceNode extends Unbalanced {
   choice?: string;
   when?: Condition[];
+  /**
+   * At least two, except a group printed in parentheses with one alternative,
+   * "([or] threat of unlawful injury to)" (3184): that one takes `when`.
+   */
   options: (Inline[] | string)[];
   /**
    * Printed without parentheses: `a/b`. Used inside brackets for an optional
@@ -111,6 +122,18 @@ export interface AnyNode extends Unbalanced {
   /** Printed without parentheses, inside brackets: `[a/[or] b]`. */
   bare?: true;
   /**
+   * The user may select none, and then nothing is rendered: 3184's force list
+   * when only the threat of unlawful injury that follows it is used.
+   */
+  optional?: true;
+  /**
+   * The official text prints no "/" before option `before` (0-based), and
+   * `erratum` (kind "structure") records it: 1808's "(sell[,]/[or]
+   * exchange[,] [or] return)", read as three options. Source joins those two
+   * options with nothing; the option's own text carries the printed space.
+   */
+  slashMissing?: { before: number; erratum: string };
+  /**
    * For series connectors printed "[(,/;)]": the choice question (options ","
    * and ";") that picks the separator (1353).
    */
@@ -124,6 +147,17 @@ export interface AnyNode extends Unbalanced {
  */
 export interface SepNode {
   sep: string;
+  /**
+   * Source text when the connector isn't printed in brackets of its own:
+   * "or" for "[or any other article, equipment, or machine]" (1142), where it
+   * shares its option's bracket.
+   */
+  printed?: string;
+  /**
+   * For a "(,/;)" connector: the choice question (options "," and ";") that
+   * picks this gap's separator, asked per gap rather than once per list (1142).
+   */
+  punct?: string;
 }
 
 /**
@@ -262,6 +296,12 @@ export interface BulletBlock {
 export interface NoteBlock {
   note: string;
   governs?: string[];
+  /**
+   * The note as printed when it isn't in angle brackets, verbatim (1808's
+   * italic alternative headings: "*Alternative A—acted in concert to steal
+   * merchandise*"). Source prints this instead of `<note>`.
+   */
+  printed?: string;
 }
 
 /** Optional content spanning whole paragraphs. Source: `[` … `]` around them. */
@@ -474,6 +514,12 @@ export interface QuestionBase {
   prompt?: string;
   /** Ids of notes (or verbatim note text) shown next to the question. */
   help?: string;
+  /**
+   * A question of the same type with the same option ids whose answer is
+   * suggested for this one, for the user to confirm or change (1808 repeats
+   * a list the attorney wants asked separately).
+   */
+  suggestFrom?: string;
 }
 
 export interface BooleanQuestion extends QuestionBase {

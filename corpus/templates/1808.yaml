@@ -1,0 +1,423 @@
+# CALCRIM No. 1808. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1808"
+title: "Organized Retail Theft (Pen. Code, § 490.4)"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New February 2026"
+  body_sha256: "85427a6838ad3ba781ca5c9823653cb22836b308f5a4588f7d88b8fda4628948"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The first “In deciding” paragraph ends “to commit theft [or any related offense[s].]”, one closing bracket short. Read as “[or any related offense[s]].”: the phrase is optional, the period always prints, and the paragraph is optional (attorney, encoding review 2026-12-01)."
+    evidence: "calcrim-2026, PDF p. 1274, line 14 (“with [an]other person[s] to commit theft [or any related offense[s].]”)"
+    status: confirmed
+    audience: internal
+  - id: e2
+    kind: wording
+    note: "Alternative D, element 2 prints its first two versions word for word the same (“steal merchandise from [(a/an)] ((merchant’s/merchants’) premises/[or] online marketplace[s]) with the intent to (sell[,]/[or] exchange[,] [or] return) the merchandise for value”). Pen. Code, § 490.4(a)(4) covers recruiting another to commit an act in paragraph (1) or (2), so the second version probably should have described paragraph (2): receiving, purchasing, or possessing merchandise knowing or believing it to have been stolen (§ 490.4(a)(2)). It is printed here as published."
+    evidence: "calcrim-2026, PDF p. 1274, lines 2–8"
+    status: confirmed
+  - id: e3
+    kind: structure
+    note: "Alternative D, element 2 prints “(sell[,]/[or] exchange[,] [or] return)”, with no “/” before “[or] return”. Read as three options, as alternative A prints them (“(sell[,]/[or] exchange[,]/[or] return)”) (attorney, encoding review 2026-12-01)."
+    evidence: "calcrim-2026, PDF p. 1274, lines 4 and 8"
+    status: confirmed
+    audience: internal
+  - id: e4
+    kind: punctuation
+    note: "The list “(artifice/[,] instrument/[,] container/[,] device/[,] [or other] article)” prints each optional comma after the slash rather than before it, and its repetition two lines later has no “[,]” before “[or other] article”. Read as one pick-one-or-more list with commas between the items and “or” before the last (attorney, encoding review 2026-12-01)."
+    evidence: "calcrim-2026, PDF p. 1274, lines 17–18 and 20"
+    status: confirmed
+    audience: internal
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 490.4”?"
+  - id: alternative
+    type: choice
+    prompt: "Which alternative?"
+    options:
+      - { id: a, label: "A—acted in concert to steal merchandise" }
+      - { id: b, label: "B—acted in concert to receive, purchase, or possess" }
+      - { id: c, label: "C—acted as agent to steal" }
+      - { id: d, label: "D—recruited, coordinated, organized, etc." }
+  - id: place_a
+    type: multi
+    prompt: "A: steal merchandise from (one or more)"
+    options:
+      - { id: premises, label: "a merchant’s premises" }
+      - { id: online, label: "an online marketplace" }
+  - id: acts_a
+    type: multi
+    prompt: "A: intended to … the merchandise for value (one or more)"
+    options:
+      - { id: sell, label: sell }
+      - { id: exchange, label: exchange }
+      - { id: return, label: return }
+  - id: acts_b
+    type: multi
+    prompt: "B: acted together with two or more persons to … merchandise (one or more)"
+    options:
+      - { id: receive, label: receive }
+      - { id: purchase, label: purchase }
+      - { id: possess, label: possess }
+  - id: place_b
+    type: multi
+    prompt: "B: merchandise from (one or more)"
+    options:
+      - { id: premises, label: "a merchant’s premises" }
+      - { id: online, label: "an online marketplace" }
+  - id: principal_c
+    type: multi
+    prompt: "C: acted as an agent of (one or more)"
+    options:
+      - { id: individual, label: "another individual" }
+      - { id: group, label: "a group of individuals" }
+  - id: place_c
+    type: multi
+    prompt: "C: steal merchandise from one or more (one or more)"
+    options:
+      - { id: premises, label: "merchant’s premises" }
+      - { id: online, label: "online marketplaces" }
+  - id: others_plural_c
+    type: boolean
+    prompt: "C: representing others (plural) rather than another?"
+  - id: agent_definition
+    type: boolean
+    prompt: "Define “agent” (“An agent is a person who represents someone else …”)?"
+    help: "Optional, given only with alternative C."
+  - id: acts_d
+    type: multi
+    prompt: "D: the defendant … another person (one or more)"
+    options:
+      - { id: recruited, label: recruited }
+      - { id: coordinated, label: coordinated }
+      - { id: organized, label: organized }
+      - { id: supervised, label: supervised }
+      - { id: directed, label: directed }
+      - { id: managed, label: managed }
+      - { id: financed, label: financed }
+  - id: colon_d
+    type: boolean
+    prompt: "D: end “intended that the other person” with a colon?"
+  - id: target_d
+    type: multi
+    prompt: "D: intended that the other person … (one or more)"
+    options:
+      - { id: first, label: "steal merchandise … (first printed version)" }
+      - id: second
+        label: "steal merchandise … (second printed version, identical; see erratum)"
+      - id: statute
+        label: "[insert description of applicable statute defining theft of merchandise]"
+  - id: article_d
+    type: boolean
+    prompt: "D: include “a”/“an” before the premises or marketplace (“from [(a/an)] …”)?"
+  - id: place_d
+    type: multi
+    prompt: "D: steal merchandise from (one or more)"
+    options:
+      - { id: premises, label: "merchant’s/merchants’ premises" }
+      - { id: online, label: "online marketplace[s]" }
+  - id: possessive_d
+    type: choice
+    prompt: "D: merchant’s or merchants’?"
+    options: [ { id: one, label: "merchant’s" }, { id: many, label: "merchants’" } ]
+  - { id: marketplaces_d, type: boolean, prompt: "D: online marketplaces (plural)?" }
+  - id: acts_d_intent
+    type: multi
+    prompt: "D: with the intent to … the merchandise for value (one or more)"
+    options:
+      - { id: sell, label: sell }
+      - { id: exchange, label: exchange }
+      - { id: return, label: return }
+  - id: others_plural
+    type: boolean
+    prompt: "“In deciding” paragraphs: other persons (plural) rather than another person?"
+  - id: prior_acts
+    type: boolean
+    prompt: "Give the paragraph on previously acting with others to commit theft?"
+  - { id: related_offense, type: boolean, prompt: "Include “or any related offense[s]”?" }
+  - { id: related_plural, type: boolean, prompt: "Related offenses (plural)?" }
+  - id: artifice_paragraph
+    type: boolean
+    prompt: "Give the paragraph on using or possessing an artifice, instrument, container, device, or other article?"
+  - id: also_artifice
+    type: boolean
+    prompt: "Include “also” (“you may [also] consider”) in the artifice paragraph?"
+  - id: artifice_1
+    type: multi
+    prompt: "Used or possessed … (one or more)"
+    options:
+      - { id: artifice, label: artifice }
+      - { id: instrument, label: instrument }
+      - { id: container, label: container }
+      - { id: device, label: device }
+      - { id: article, label: "[or other] article" }
+  - id: artifice_other_1
+    type: boolean
+    prompt: "Include “or other” before “article” (first list)?"
+  - id: artifice_2
+    type: multi
+    prompt: "And the use of the … was part of an organized plan (one or more)"
+    suggestFrom: artifice_1
+    options:
+      - { id: artifice, label: artifice }
+      - { id: instrument, label: instrument }
+      - { id: container, label: container }
+      - { id: device, label: device }
+      - { id: article, label: "[or other] article" }
+  - id: artifice_other_2
+    type: boolean
+    prompt: "Include “or other” before “article” (second list)?"
+    suggestFrom: artifice_other_1
+  - id: resale_paragraph
+    type: boolean
+    prompt: "Give the paragraph on property of a type or quantity not normally purchased for personal use?"
+  - id: also_resale
+    type: boolean
+    prompt: "Include “also” (“you may [also] consider”) in the resale paragraph?"
+  - id: sentencing
+    type: boolean
+    prompt: "Give the sentencing factor (aggregated value of two or more violations within 12 months)?"
+  - id: reciprocal
+    type: choice
+    prompt: "Within a 12-month period of …"
+    options: [ { id: one, label: "one another" }, { id: each, label: "each other" } ]
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with organized retail theft "
+    - { opt: [ "in violation of Penal Code section 490.4" ], if: in_violation }
+    - "."
+  - "To prove that the defendant is guilty of this crime, the People must prove that:"
+  - note: "Alternative A—acted in concert to steal merchandise"
+    printed: "*Alternative A—acted in concert to steal merchandise*"
+    governs: [ alternative ]
+  - opt:
+      - elements:
+          - n: "1"
+            text:
+              - "The defendant acted together with one or more persons to steal merchandise from "
+              - any: place_a
+                options: [ [ "a merchant’s premises" ], [ { sep: or }, " an online marketplace" ] ]
+            end: ";"
+          - n: "2"
+            and: "AND"
+            text:
+              - "When the defendant acted, "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " intended to "
+              - any: acts_a
+                options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ { sep: or }, " return" ] ]
+              - " the merchandise for value"
+            end: "."
+    if: "alternative=a"
+  - note: "Alternative B—acted in concert to receive, purchase, or possess"
+    printed: "*Alternative B—acted in concert to receive, purchase, or possess*"
+  - opt:
+      - elements:
+          - n: "1"
+            text:
+              - "The defendant acted together with two or more persons to "
+              - any: acts_b
+                options: [ [ receive, { sep: "," } ], [ purchase, { sep: "," } ], [ { sep: or }, " possess" ] ]
+              - " merchandise from "
+              - any: place_b
+                options: [ [ "a merchant’s premises" ], [ { sep: or }, " an online marketplace" ] ]
+            end: ";"
+          - n: "2"
+            and: "AND"
+            text:
+              - "When the defendant acted, "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " knew or believed the merchandise was stolen"
+            end: "."
+    if: "alternative=b"
+  - note: "Alternative C—acted as agent to steal"
+    printed: "*Alternative C—acted as agent to steal*"
+  - opt:
+      - elements:
+          - n: "1"
+            text:
+              - "The defendant acted as an agent of "
+              - any: principal_c
+                options: [ [ "another individual" ], [ { sep: or }, " a group of individuals" ] ]
+              - " to steal merchandise from one or more "
+              - any: place_c
+                options: [ [ "merchant’s premises" ], [ { sep: or }, " online marketplaces" ] ]
+            end: ";"
+          - n: "2"
+            and: "AND"
+            text:
+              - "When the defendant acted as an agent, the defendant knew that "
+              - { pronoun: defendant, forms: [ he, she ] }
+              - " "
+              - { agree: defendant, sg: was, pl: were }
+              - " representing "
+              - { opt: [ an ], if: "!others_plural_c" }
+              - other
+              - { opt: [ s ], if: others_plural_c }
+              - " as part of an organized plan to commit theft"
+            end: "."
+    if: "alternative=c"
+  - - opt:
+        - "An "
+        - { em: agent }
+        - " is a person who represents someone else in dealing with other people."
+      if: "alternative=c & agent_definition"
+  - note: "Alternative D—recruited, coordinated, organized, etc."
+    printed: "*Alternative D—recruited, coordinated, organized, etc.*"
+  - opt:
+      - elements:
+          - n: "1"
+            text:
+              - "The defendant "
+              - any: acts_d
+                options:
+                  - [ recruited, { sep: "," } ]
+                  - [ { sep: or }, " coordinated", { sep: "," } ]
+                  - [ { sep: or }, " organized", { sep: "," } ]
+                  - [ { sep: or }, " supervised", { sep: "," } ]
+                  - [ { sep: or }, " directed", { sep: "," } ]
+                  - [ { sep: or }, " managed", { sep: "," } ]
+                  - [ { sep: or }, " financed" ]
+              - " another person"
+            end: ";"
+          - n: "2"
+            and: "AND"
+            text:
+              - "When the defendant acted, the defendant intended that the other person"
+              - { opt: [ ":" ], if: colon_d }
+            end: ""
+            paras:
+              alts: target_d
+              keepCase: true
+              or: "[OR]"
+              options:
+                - text:
+                    - "steal merchandise from "
+                    - opt: [ { when: [ "place_d~premises", "!place_d~premises" ], options: [ a, an ] } ]
+                      if: article_d
+                    - " "
+                    - any: place_d
+                      options:
+                        - [ { choice: possessive_d, options: [ "merchant’s", "merchants’" ] }, " premises" ]
+                        - [ { sep: or }, " online marketplace", { opt: [ s ], if: marketplaces_d } ]
+                    - " with the intent to "
+                    - any: acts_d_intent
+                      slashMissing: { before: 2, erratum: e3 }
+                      options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ " ", { sep: or }, " return" ] ]
+                    - " the merchandise for value"
+                  end: "(;/.)"
+                - text:
+                    - { erratum: e2 }
+                    - "steal merchandise from "
+                    - opt: [ { when: [ "place_d~premises", "!place_d~premises" ], options: [ a, an ] } ]
+                      if: article_d
+                    - " "
+                    - any: place_d
+                      options:
+                        - [ { choice: possessive_d, options: [ "merchant’s", "merchants’" ] }, " premises" ]
+                        - [ { sep: or }, " online marketplace", { opt: [ s ], if: marketplaces_d } ]
+                    - " with the intent to "
+                    - any: acts_d_intent
+                      slashMissing: { before: 2, erratum: e3 }
+                      options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ " ", { sep: or }, " return" ] ]
+                    - " the merchandise for value"
+                  end: "(;/.)"
+                - text:
+                    - field: "text.theft_statute"
+                      hint: "insert description of applicable statute defining theft of merchandise"
+                      printedHint: " *insert description of applicable statute defining theft of merchandise*"
+                  end: "."
+    if: "alternative=d"
+  - - opt:
+        - "In deciding whether the defendant acted with "
+        - { opt: [ an ], if: "!others_plural" }
+        - "other person"
+        - { opt: [ s ], if: others_plural }
+        - " to commit theft, you may consider whether the defendant previously acted with "
+        - { opt: [ an ], if: "!others_plural" }
+        - "other person"
+        - { opt: [ s ], if: others_plural }
+        - " to commit theft "
+        - opt: [ "or any related offense", { opt: [ s ], if: related_plural } ]
+          if: related_offense
+          unclosed: e1
+        - "."
+      if: prior_acts
+  - - opt:
+        - "In deciding whether the defendant acted with "
+        - { opt: [ an ], if: "!others_plural" }
+        - "other person"
+        - { opt: [ s ], if: others_plural }
+        - " to commit theft, you may "
+        - { opt: [ also ], if: also_artifice }
+        - " consider whether the defendant used or possessed "
+        - when:
+            - "!(artifice_1~artifice | artifice_1~instrument | !artifice_1~container & !artifice_1~device)"
+            - "artifice_1~artifice | artifice_1~instrument | !artifice_1~container & !artifice_1~device"
+          options: [ a, an ]
+        - " "
+        - { erratum: e4 }
+        - any: artifice_1
+          options:
+            - [ artifice ]
+            - [ { sep: "," }, " instrument" ]
+            - [ { sep: "," }, " container" ]
+            - [ { sep: "," }, " device" ]
+            - - { sep: "," }
+              - " "
+              - { opt: [ { sep: or, printed: or }, " other" ], if: artifice_other_1 }
+              - " article"
+        - " capable of helping to remove merchandise from a retail establishment without paying the purchase price and the use of the "
+        - any: artifice_2
+          options:
+            - [ artifice ]
+            - [ { sep: "," }, " instrument" ]
+            - [ { sep: "," }, " container" ]
+            - [ { sep: "," }, " device" ]
+            - [ { opt: [ { sep: or, printed: or }, " other" ], if: artifice_other_2 }, " article" ]
+        - " was part of an organized plan to commit theft."
+      if: artifice_paragraph
+  - - opt:
+        - "In deciding whether the defendant acted with "
+        - { opt: [ an ], if: "!others_plural" }
+        - "other person"
+        - { opt: [ s ], if: others_plural }
+        - " to commit theft, you may "
+        - { opt: [ also ], if: also_resale }
+        - " consider whether the property involved in the offense was a type or quantity that would not normally be purchased for personal use or consumption and that the property is intended for resale."
+      if: resale_paragraph
+  - note: "Sentencing factor: aggregated value of two or more separate violations of (a)(1), (a)(2), or (a)(3) within a 12-month period."
+    printed: "*Sentencing factor: aggregated value of two or more separate violations of* (*a*)(*1*), (*a*)(*2*)*, or* (*a*)(*3*) *within a 12-month period.*"
+    governs: [ sentencing ]
+  - opt:
+      - - "If you find the defendant guilty of organized retail theft in Counts "
+        - field: "text.aggregated_counts"
+          hint: "list counts charged under (a)(1), (a)(2), and (a)(3)"
+          printedHint: ", *list counts charged under* (*a*)(*1*), (*a*)(*2*)*, and* (*a*)(*3*)"
+        - ", you must then decide whether the People have proved the additional allegation that the combined value of the stolen merchandise was more than $950. To prove this allegation, the People must prove that:"
+      - elements:
+          - n: "1"
+            text: "The defendant committed organized retail theft on two or more separate occasions"
+            end: ";"
+          - n: "2"
+            text:
+              - "Those separate occasions all occurred within a 12-month period of "
+              - { choice: reciprocal, options: [ one, each ] }
+              - " "
+              - { opt: [ an ], if: "reciprocal=one" }
+              - other
+            end: ";"
+          - n: "3"
+            and: "AND"
+            text: "The combined value of the merchandise stolen was more than $950"
+            end: "."
+      - "The People have the burden of proving this allegation beyond a reasonable doubt. If the People have not met this burden, you must find that the allegation has not been proved."
+    if: sentencing

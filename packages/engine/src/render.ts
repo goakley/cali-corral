@@ -28,6 +28,7 @@ import type {
   Rendered,
   RenderedBlock,
   Run,
+  SepNode,
   Template,
 } from "./types.ts";
 import { isElement, isGroup, toInlines } from "./walk.ts";
@@ -834,8 +835,31 @@ function choice(
 
 const COMMA_SEP = /^\s*[,;]\s*$/;
 
+/**
+ * An option's connectors: its own, and those inside its bracketed text (1142's
+ * "[or any other article, …]" prints its "or" inside the option's bracket).
+ */
+function sepNodesOf(o: Inline[] | string): SepNode[] {
+  return toInlines(o).flatMap((x) =>
+    typeof x !== "object" ? [] : "sep" in x ? [x] : "opt" in x ? sepNodesOf(x.opt) : [],
+  );
+}
+
 function sepsOf(o: Inline[] | string): string[] {
-  return toInlines(o).flatMap((x) => (typeof x === "object" && "sep" in x ? [x.sep] : []));
+  return sepNodesOf(o).map((x) => x.sep);
+}
+
+/** The separator a "(,/;)" connector's own choice question picks, if it has one. */
+function gapPunct(o: Inline[] | string, ctx: Ctx): string | undefined {
+  const s = sepNodesOf(o).find((x) => x.sep === "(,/;)" && x.punct !== undefined);
+  if (s?.punct === undefined) return undefined;
+  ctx.consulted.add(s.punct);
+  const pa = ctx.input.answers[s.punct];
+  const pq = ctx.questions.get(s.punct);
+  const pi =
+    pq?.type === "choice" && typeof pa === "string" ? pq.options.findIndex((o) => o.id === pa) : -1;
+  if (pi < 0) ctx.unanswered.add(s.punct);
+  return pi === 1 ? ";" : ",";
 }
 
 /**
@@ -855,9 +879,11 @@ function sepsOf(o: Inline[] | string): string[] {
 function anyNode(n: AnyNode, ctx: Ctx): Run[] {
   const q = n.any;
   ctx.consulted.add(q);
+  if (n.slashMissing) ctx.structural.add(n.slashMissing.erratum);
   const origin: Origin = { question: q };
   const qd = ctx.questions.get(q);
   const ans = ctx.input.answers[q];
+  if (n.optional && qd?.type === "multi" && Array.isArray(ans) && ans.length === 0) return [];
   if (!qd || qd.type !== "multi" || !Array.isArray(ans) || ans.length === 0) {
     ctx.unanswered.add(q);
     return [textRun(renderInlineSource(n), origin)];
@@ -879,7 +905,9 @@ function anyNode(n: AnyNode, ctx: Ctx): Run[] {
     if (pi < 0) ctx.unanswered.add(n.punct);
     chosen = pi === 1 ? ";" : ",";
   }
-  const hasComma = chosen !== undefined || allSeps.some((x) => COMMA_SEP.test(x));
+  // "(,/;)" connectors that each name their own question: chosen per gap (1142).
+  const perGap = n.options.some((o) => sepNodesOf(o).some((x) => x.punct !== undefined));
+  const hasComma = chosen !== undefined || perGap || allSeps.some((x) => COMMA_SEP.test(x));
   const comma = chosen ?? (allSeps.find((x) => COMMA_SEP.test(x)) ?? ",").trim();
   const seriesWord = allSeps.find((x) => !COMMA_SEP.test(x) && x !== "(,/;)");
   const runs: Run[] = [];
@@ -893,7 +921,11 @@ function anyNode(n: AnyNode, ctx: Ctx): Run[] {
         runs.push(textRun(word.trim() + " ", origin));
     }
     runs.push(...inlines(opt, ctx, origin, { rank, count, hasCommaSeps: hasComma }));
-    if (hasComma && count >= 3 && rank < count - 1) runs.push(textRun(comma, origin));
+    // A gap with its own "(,/;)" question takes its separator whenever
+    // another item follows, even with two items ("a book; or a statue", 1142).
+    const gap = perGap && rank < count - 1 ? gapPunct(opt, ctx) : undefined;
+    if (gap !== undefined) runs.push(textRun(gap, origin));
+    else if (hasComma && count >= 3 && rank < count - 1) runs.push(textRun(comma, origin));
   });
   return runs;
 }

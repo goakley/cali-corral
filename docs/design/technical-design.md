@@ -160,6 +160,8 @@ The maintainer helper `pnpm --filter @cali-corral/engine stamp <n>` fills `body_
   options: [{ id: self, label: "self-defense" }, { id: other, label: "defense of someone else" }]
 ```
 
+A question may name `suggestFrom: <question>`, a question of the same type and options whose answer is suggested for it (1808 asks its repeated artifice list twice, at the attorney's request; the UI pre-fills the second from the first for the user to confirm).
+
 Question ids are the stable contract with saved case files (§11). Every question must be used; every reference must resolve. Whether a question is *relevant* is computed, not declared: a question is relevant when rendering consults it under the current answers (`render(...).relevant`), so dependent questions appear and disappear automatically.
 
 ### 4.3 Conditions
@@ -184,12 +186,12 @@ Unanswered questions make atoms false and are reported as unanswered.
 | --- | --- | --- |
 | `"text"` | literal | literal |
 | `{em: …}` | `*…*` | emphasized run |
-| `{field: officer.name, hint: "…"}` | `______ <hint>` (or `______`; `noBlank` → `<hint>`) | the value; missing → `______` and reported |
+| `{field: officer.name, hint: "…"}` | `______ <hint>` (or `______`; `noBlank` → `<hint>`; `printedHint` → `______` + the hint as printed without angle brackets, e.g. `, *list counts …*` in 1808) | the value; missing → `______` and reported |
 | `{opt: …, if: cond}` | `[…]` | content if `cond` |
 | `{choice: q, options: […]}` | `(a/b/c)`; `bare: true` → `a/b` | option matching the answer (by position) |
-| `{when: [c1, c2…], options: […]}` | `(a/b)` | first option whose condition holds; none → nothing |
-| `{any: q, options: […]}` | `(a/[or] b)` | selected options with series punctuation (§5.4) |
-| `{sep: "or"}` (inside `any`) | `[or]` | placed by the series rule |
+| `{when: [c1, c2…], options: […]}` | `(a/b)`; one option only with `when`, `([or] threat of unlawful injury to)` (3184) | first option whose condition holds; none → nothing |
+| `{any: q, options: […]}` | `(a/[or] b)`; `slashMissing: {before, erratum}` leaves out a printed `/` (1808's `exchange[,] [or] return`) | selected options with series punctuation (§5.4); `optional: true` → nothing selected renders nothing (3184) |
+| `{sep: "or"}` (inside `any`) | `[or]`; `printed: "or"` when it shares its option's bracket, `[or any other article, …]` (1142) | placed by the series rule; `{sep: "(,/;)", punct: q}` takes this gap's separator from choice question `q`, whenever another item follows (1142, attorney 2026-12-01) |
 | `{pronoun: role, forms: [he, she(, they)]}` | `(he/she)`; `bare` → `he/she` | the person's pronoun (§5.3) |
 | `{agree: role, sg, pl, alt?, onlyIf?}` | `sg`, or `(sg/pl)` with `alt` | `pl` when the person uses they/them (and `onlyIf` holds) |
 | `{note: "…", governs?: [q]}` | `<…>` | nothing |
@@ -203,7 +205,7 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 | --- | --- | --- |
 | `"text"` / `[inline…]` / `{p: …}` | one paragraph | |
 | `{bullet: …}` | `• …` | dropped in jury mode when its content is empty (official bullets sit outside the brackets) |
-| `{note: "…", governs?: […]}` | `<…>` paragraph | shown beside the governed questions |
+| `{note: "…", governs?: […], printed?}` | `<…>` paragraph; `printed` → that text verbatim (1808's italic alternative headings, `*Alternative A—…*`) | shown beside the governed questions |
 | `{opt: [blocks], if}` | `[` before the first paragraph, `]` after the last | brackets spanning paragraphs |
 | `{elements: [...], conj?, style?, plain?}` | numbered paragraphs | §4.6 |
 

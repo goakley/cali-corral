@@ -56,6 +56,17 @@ export function semanticIssues(t: Template): ValidationIssue[] {
         add(`/questions/${i}`, `articleFor "${q.articleFor}" is not a field path`);
       }
     }
+    if (q.suggestFrom !== undefined) {
+      const from = (t.questions ?? []).find((x) => x.id === q.suggestFrom);
+      if (!from) add(`/questions/${i}`, `suggestFrom names unknown question "${q.suggestFrom}"`);
+      else if (
+        from.type !== q.type ||
+        (from.type !== "boolean" &&
+          q.type !== "boolean" &&
+          from.options.map((o) => o.id).join() !== q.options.map((o) => o.id).join())
+      )
+        add(`/questions/${i}`, `suggestFrom needs a question of the same type and options`);
+    }
     if (q.type !== "boolean") {
       const ids = new Set<string>();
       for (const o of q.options) {
@@ -174,6 +185,11 @@ export function semanticIssues(t: Template): ValidationIssue[] {
     }
     if ("any" in n) {
       checkUnbalanced(n, path);
+      if (n.slashMissing) {
+        checkErratum(n.slashMissing.erratum, `${path}/slashMissing/erratum`, true);
+        if (n.slashMissing.before >= n.options.length)
+          add(`${path}/slashMissing`, "slashMissing.before must name a later option");
+      }
       if (n.punct !== undefined) {
         used.add(n.punct);
         const pq = questions.get(n.punct);
@@ -198,6 +214,10 @@ export function semanticIssues(t: Template): ValidationIssue[] {
     }
     if ("options" in n) {
       checkUnbalanced(n, path);
+      if (n.options.length < 2 && n.when === undefined)
+        add(path, "a one-alternative group must say when it is given (`when`)");
+      if (n.options.length < 2 && n.bare)
+        add(path, "a one-alternative group is printed in parentheses");
       if (n.link !== undefined) {
         used.add(n.link.q);
         const lq = questions.get(n.link.q);
@@ -244,6 +264,16 @@ export function semanticIssues(t: Template): ValidationIssue[] {
     }
     if ("sep" in n) {
       if (!inAny) add(path, `[${n.sep}] connector must be inside an "any" node`);
+      if (n.punct !== undefined) {
+        used.add(n.punct);
+        const pq = questions.get(n.punct);
+        if (n.sep !== "(,/;)") add(`${path}/punct`, `only a "(,/;)" connector picks its separator`);
+        if (pq?.type !== "choice" || pq.options.length !== 2)
+          add(
+            `${path}/punct`,
+            `"${n.punct}" must be a choice question with options for "," and ";"`,
+          );
+      }
       return;
     }
     if ("pronoun" in n) {

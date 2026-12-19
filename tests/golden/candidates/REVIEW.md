@@ -312,6 +312,7 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [1128](review/1100.md) | Engaging in Oral Copulation or Sexual Penetration With Child 10 Years of Age or Younger (Pen. Code, § 288.7(b)) | machine-checked |
 | [1140](review/1100.md) | Distributing, Sending, or Exhibiting Harmful Material (Pen. Code, § 288.2(a)(1) & (2)) | machine-checked |
 | [1141](review/1100.md) | Distributing Obscene Matter Showing Sexual Conduct by a Minor (Pen. Code, §§ 311.1(a), 311.2(b)) | machine-checked |
+| [1142](review/1100.md) | Distributing or Intending to Distribute Obscene Matter (Pen. Code, § 311.2(a)) | machine-checked |
 | [1143](review/1100.md) | Obscene Live Conduct (Pen. Code, § 311.6) | machine-checked |
 | [1144](review/1100.md) | Using a Minor to Perform Prohibited Acts (Pen. Code, § 311.4(b), (c)) | machine-checked |
 | [1145](review/1100.md) | Possession of Matter Depicting Minor Engaged in Sexual Conduct (Pen. Code, § 311.11(a)) | machine-checked |
@@ -399,6 +400,7 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [1805](review/1800.md) | Theft by Trick (Pen. Code, § 484) | machine-checked |
 | [1806](review/1800.md) | Theft by Embezzlement (Pen. Code, §§ 484, 503) | machine-checked |
 | [1807](review/1800.md) | Theft From Elder or Dependent Adult (Pen. Code, § 368(d), (e)) | machine-checked |
+| [1808](review/1800.md) | Organized Retail Theft (Pen. Code, § 490.4) | machine-checked |
 | [1810](review/1800.md) | Diversion of Construction Funds (Pen. Code, § 484b) | machine-checked |
 | [1820](review/1800.md) | Felony Unlawful Taking or Driving of Vehicle (Veh. Code, § 10851(a), (b)) | machine-checked |
 | [1821](review/1800.md) | Tampering With a Vehicle (Veh. Code, § 10852) | machine-checked |
@@ -709,6 +711,7 @@ Candidates are grouped by series under `review/`. Status: **approved** (all case
 | [3181](review/3100.md) | Sex Offenses: Sentencing Factors—Multiple Victims (Pen. Code, § 667.61(e)(4)) | machine-checked |
 | [3182](review/3100.md) | Sex Offenses: Sentencing Factors—Tying or Binding (Pen. Code, § 667.61(e)(5)) | machine-checked |
 | [3183](review/3100.md) | Sex Offenses: Sentencing Factors—Administered Controlled Substance (Pen. Code, § 667.61(e)(6)) | machine-checked |
+| [3184](review/3100.md) | Sex Offenses: Sentencing Factors—Using Force or Fear to Cause Minor to Engage in Commercial Sex Act (Pen. Code, § 236.1(c)(2)) | machine-checked |
 | [3185](review/3100.md) | Sex Offenses: Sentencing Factors—Using Force or Fear Against Minor Under 14 Years/14 Years or Older (Pen. Code, §§ 264.1(b), 286(c)(2)(B) & (C), 286(d)(2) & (3), 287(c)(2)(B) & (C), 287(d)(2) & (3), 289(a)(1)(B) & (C)) | machine-checked |
 | [3200](review/3200.md) | Controlled Substance: Quantity (Pen. Code, §§ 1203.07(a)(1), (2) & (4); Health & Saf. Code, §§ 11352.5, 11370.4) | machine-checked |
 | [3201](review/3200.md) | Controlled Substance: Quantity—Manufacture of Controlled Substance (Health & Saf. Code, § 11379.8) | machine-checked |

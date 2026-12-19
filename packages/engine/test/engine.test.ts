@@ -1806,3 +1806,149 @@ describe("note-only alternatives", () => {
     );
   });
 });
+
+describe("per-gap separators and connectors inside an option's bracket (1142)", () => {
+  const t = tpl(
+    [
+      [
+        {
+          any: "kinds",
+          options: [
+            [
+              { opt: ["a book"], if: "kinds~a" },
+              { sep: "(,/;)", punct: "gap1" },
+            ],
+            [
+              { sep: "or" },
+              " ",
+              { opt: ["a statue"], if: "kinds~b" },
+              { sep: "(,/;)", punct: "gap2" },
+            ],
+            [{ opt: [{ sep: "or", printed: "or" }, " any other article"], if: "kinds~c" }],
+          ],
+        },
+        ".",
+      ],
+    ],
+    [
+      multiQ("kinds", "a", "b", "c"),
+      choiceQ("gap1", "comma", "semi"),
+      choiceQ("gap2", "comma", "semi"),
+    ],
+  );
+
+  it("validates and prints the connector inside the bracket in source mode", () => {
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "([a book][(,/;)]/[or] [a statue][(,/;)]/[or any other article]).",
+    ]);
+  });
+
+  it("picks each gap's separator from its own question", () => {
+    expect(jury(t, { answers: { kinds: ["a", "b", "c"], gap1: "semi", gap2: "comma" } })).toBe(
+      "A book; a statue, or any other article.",
+    );
+    expect(jury(t, { answers: { kinds: ["a", "b", "c"], gap1: "comma", gap2: "semi" } })).toBe(
+      "A book, a statue; or any other article.",
+    );
+  });
+
+  it("uses a gap's separator with two items too, and asks only gaps in use", () => {
+    expect(jury(t, { answers: { kinds: ["a", "c"], gap1: "semi" } })).toBe(
+      "A book; or any other article.",
+    );
+    const r = render(t, { answers: { kinds: ["b", "c"] }, people: {} });
+    expect(r.unanswered).toEqual(["gap2"]);
+    const one = render(t, { answers: { kinds: ["c"] }, people: {} });
+    expect(toPlainText(one)).toBe("Any other article.");
+    expect(one.unanswered).toEqual([]);
+  });
+
+  it("rejects a per-gap question on a connector other than (,/;)", () => {
+    const bad = tpl(
+      [
+        [
+          {
+            any: "k",
+            options: [
+              ["a", { sep: ",", punct: "g" }],
+              [{ sep: "or" }, " b"],
+            ],
+          },
+        ],
+      ],
+      [multiQ("k", "a", "b"), choiceQ("g", "comma", "semi")],
+    );
+    expect(validateTemplate(bad).map((i) => i.message)).toContain(
+      'only a "(,/;)" connector picks its separator',
+    );
+  });
+});
+
+describe("notes and hints printed without angle brackets (1808)", () => {
+  it("prints an italic heading verbatim in source mode and never in jury text", () => {
+    const t = tpl([
+      { note: "Alternative A—stole", printed: "*Alternative A—stole*" },
+      "The defendant stole.",
+    ]);
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["*Alternative A—stole*", "The defendant stole."]);
+    expect(jury(t, {})).toBe("The defendant stole.");
+  });
+
+  it("prints a blank's italic hint after it in source mode only", () => {
+    const t = tpl([
+      [
+        "In Counts ",
+        { field: "text.counts", hint: "list counts", printedHint: ", *list counts*" },
+        ", you must decide.",
+      ],
+    ]);
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["In Counts ______, *list counts*, you must decide."]);
+    expect(jury(t, { text: { counts: "2 and 3" } })).toBe("In Counts 2 and 3, you must decide.");
+  });
+});
+
+describe("a list printed without one of its slashes (1808)", () => {
+  const t = tpl(
+    [
+      [
+        "To ",
+        {
+          any: "acts",
+          slashMissing: { before: 2, erratum: "e1" },
+          options: [
+            ["sell", { sep: "," }],
+            [{ sep: "or" }, " exchange", { sep: "," }],
+            [" ", { sep: "or" }, " return"],
+          ],
+        },
+        " it.",
+      ],
+    ],
+    [multiQ("acts", "sell", "exchange", "return")],
+  );
+  t.errata = [
+    { id: "e1", kind: "structure", note: "n", status: "confirmed", audience: "internal" },
+  ];
+
+  it("prints the list as published and reads it as three options", () => {
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["To (sell[,]/[or] exchange[,] [or] return) it."]);
+    expect(jury(t, { answers: { acts: ["sell", "return"] } })).toBe("To sell or return it.");
+    expect(jury(t, { answers: { acts: ["sell", "exchange", "return"] } })).toBe(
+      "To sell, exchange, or return it.",
+    );
+  });
+
+  it("needs a structure erratum", () => {
+    const bad = structuredClone(t);
+    bad.errata = [{ id: "e1", kind: "punctuation", note: "n", status: "confirmed" }];
+    expect(
+      validateTemplate(bad)
+        .map((i) => i.message)
+        .join(),
+    ).toContain('kind must be "structure"');
+  });
+});

@@ -1,0 +1,469 @@
+# CALCRIM No. 1142. Instruction text: Judicial Council of California, freely
+# reproducible under Cal. Rules of Court, rule 2.1050(c). Template structure: CC0.
+schema: 1
+id: "1142"
+title: "Distributing or Intending to Distribute Obscene Matter (Pen. Code, § 311.2(a))"
+source:
+  file: "calcrim-2026"
+  release: "2026-10"
+  revision_line: "New January 2006; Revised October 2025"
+  body_sha256: "e0085107ec5ac797ba976bdf9c04ffb71813fc1201cffa65cf55a376c870df08"
+review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The definition of matter prints “[[a] ((book[,]/ … /[or] [other] printed or written material][(,/;)]”: two opening parentheses before “book” and no closing one after “material”. Read as one list, “[a] (book[,]/[or] magazine[,]/[or] newspaper[,]/[or] [other] printed or written material)”, the first of five kinds of matter (attorney, encoding review 2026-12-01; CALCRIM No. 1140 prints the same kinds as one list); the extra “(” is not shown."
+    evidence: "calcrim-2026, PDF p. 977, lines 7–8"
+    status: confirmed
+    audience: internal
+  - id: e2
+    kind: structure
+    note: "“[a (recording[,]/[or] transcription[,]/[or] mechanical, chemical, or electrical reproduction][(,/;)]” has no closing parenthesis before the “]”. Read as closing there, after “reproduction” (attorney, encoding review 2026-12-01)."
+    evidence: "calcrim-2026, PDF p. 977, lines 11–12"
+    status: confirmed
+    audience: internal
+  - id: e3
+    kind: wording
+    note: "The article “a” before the pictorial list is printed outside brackets, so with only “[other] pictorial representation” chosen the text reads “a other pictorial representation”, as printed. Consider choosing another item first or rewording when proposing the instruction."
+    evidence: "calcrim-2026, PDF p. 977, lines 8–10 (“[a picture[,]/ … / [or] [other] pictorial representation]”)"
+    status: proposed
+questions:
+  - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
+  - id: in_violation
+    type: boolean
+    prompt: "Include “in violation of Penal Code section 311.2(a)”?"
+  - id: element_1
+    type: choice
+    prompt: "Element 1: which alternative?"
+    options:
+      - { id: a, label: "1A—sent or brought" }
+      - { id: b, label: "1B—possessed" }
+      - { id: c, label: "1C—offered to distribute" }
+      - { id: d, label: "1D—distributed" }
+  - id: sent_brought
+    type: multi
+    prompt: "1A: the defendant knowingly … (one or more)"
+    options: [ { id: sent, label: sent }, { id: brought, label: brought } ]
+  - id: caused_to_be
+    type: boolean
+    prompt: "1A: include “or knowingly caused obscene matter to be (sent/brought) into California”?"
+  - id: caused_sent_brought
+    type: multi
+    prompt: "1A: caused obscene matter to be … (one or more)"
+    options: [ { id: sent, label: sent }, { id: brought, label: brought } ]
+  - id: possessed
+    type: multi
+    prompt: "1B: the defendant knowingly … (one or more)"
+    options:
+      - { id: possessed, label: possessed }
+      - { id: prepared, label: prepared }
+      - { id: published, label: published }
+      - { id: produced, label: produced }
+      - { id: printed, label: printed }
+  - id: distributed_showed
+    type: multi
+    prompt: "1D: the defendant … (one or more)"
+    options: [ { id: distributed, label: distributed }, { id: showed, label: showed } ]
+  - id: element_3
+    type: boolean
+    prompt: "Give element 3 (intent to distribute)?"
+    help: "Give element 3 when instructing with alternative 1A, 1B, or 1C; see Bench Notes."
+  - id: intended_to
+    type: choice
+    prompt: "Element 3: the defendant intended to …"
+    options:
+      - { id: sell_distribute, label: "sell or distribute" }
+      - { id: distribute_show, label: "distribute or show" }
+      - { id: distribute, label: distribute }
+  - { id: meets_s, type: boolean, prompt: "Include the “s” in “meet[s]”?" }
+  - id: as_used_here
+    type: boolean
+    prompt: "Begin the definition of matter with “As used here,”?"
+  - id: matter_kinds
+    type: multi
+    prompt: "Matter means: (one or more kinds)"
+    options:
+      - id: printed
+        label: "[a] (book/magazine/newspaper/[other] printed or written material)"
+      - id: pictorial
+        label: "a (picture/drawing/photograph/motion picture/[other] pictorial representation)"
+      - { id: statue, label: "a statue or other figure" }
+      - id: recording
+        label: "a (recording/transcription/mechanical, chemical, or electrical reproduction)"
+      - { id: other, label: "any other article, equipment, or machine" }
+  - id: printed_article
+    type: boolean
+    prompt: "Include “a” before the printed material?"
+  - id: printed_items
+    type: multi
+    prompt: "Printed or written: (one or more)"
+    options:
+      - { id: book, label: book }
+      - { id: magazine, label: magazine }
+      - { id: newspaper, label: newspaper }
+      - { id: printed, label: "[other] printed or written material" }
+  - id: printed_other
+    type: boolean
+    prompt: "Include “other” before “printed or written material”?"
+  - id: sep_printed
+    type: choice
+    prompt: "Separator after the printed material (when another kind follows)"
+    options: [ { id: comma, label: "," }, { id: semicolon, label: ";" } ]
+  - id: pictorial_items
+    type: multi
+    prompt: "Pictorial: (one or more)"
+    options:
+      - { id: picture, label: picture }
+      - { id: drawing, label: drawing }
+      - { id: photograph, label: photograph }
+      - { id: motion_picture, label: "motion picture" }
+      - { id: pictorial, label: "[other] pictorial representation" }
+  - id: pictorial_other
+    type: boolean
+    prompt: "Include “other” before “pictorial representation”?"
+  - id: sep_pictorial
+    type: choice
+    prompt: "Separator after the pictorial matter (when another kind follows)"
+    options: [ { id: comma, label: "," }, { id: semicolon, label: ";" } ]
+  - id: sep_statue
+    type: choice
+    prompt: "Separator after “a statue or other figure” (when another kind follows)"
+    options: [ { id: comma, label: "," }, { id: semicolon, label: ";" } ]
+  - id: recording_items
+    type: multi
+    prompt: "Recording: (one or more)"
+    options:
+      - { id: recording, label: recording }
+      - { id: transcription, label: transcription }
+      - { id: reproduction, label: "mechanical, chemical, or electrical reproduction" }
+  - id: sep_recording
+    type: choice
+    prompt: "Separator after the recording (when another kind follows)"
+    options: [ { id: comma, label: "," }, { id: semicolon, label: ";" } ]
+  - id: telephone
+    type: boolean
+    prompt: "Include “Matter also means live or recorded telephone messages …”?"
+  - id: local_standards
+    type: boolean
+    prompt: "Give the paragraph on local community standards?"
+  - id: nudity
+    type: boolean
+    prompt: "Give the paragraph “The depiction of nudity, by itself, …”?"
+  - id: sexual_activity
+    type: boolean
+    prompt: "Give the paragraph “The depiction of sexual activity, by itself, …”?"
+  - id: not_obscene_if
+    type: boolean
+    prompt: "Give the paragraph “Matter is not considered obscene under the law if …”?"
+  - id: not_obscene_reason
+    type: multi
+    prompt: "Not obscene if: (one or more)"
+    options:
+      - { id: emancipated, label: "all persons under 18 depicted are legally emancipated" }
+      - { id: spouses, label: "it only shows lawful conduct between spouses" }
+  - { id: to_distribute, type: boolean, prompt: "Define “to distribute”?" }
+  - id: person_entity
+    type: boolean
+    prompt: "Give the paragraph “A person accused of committing this crime can be …”?"
+  - id: commercial_exploitation
+    type: boolean
+    prompt: "Give the paragraph on commercial exploitation?"
+  - id: circumstances
+    type: multi
+    prompt: "Circumstances of its … (one or more)"
+    options:
+      - { id: production, label: production }
+      - { id: presentation, label: presentation }
+      - { id: sale, label: sale }
+      - { id: dissemination, label: dissemination }
+      - { id: distribution, label: distribution }
+      - { id: publicity, label: publicity }
+  - id: under_16
+    type: boolean
+    prompt: "Give the paragraph on knowing the matter showed persons under 16?"
+  - id: under_16_also
+    type: boolean
+    prompt: "Include “also” (“you may [also] consider”)?"
+  - id: openly_shown
+    type: boolean
+    prompt: "Give the paragraph on similar matter openly shown in the statewide community?"
+  - id: deviant_group
+    type: boolean
+    prompt: "Give the paragraph on a clearly defined deviant sexual group?"
+  - id: joint_possession
+    type: boolean
+    prompt: "Give “Two or more people may possess something at the same time.”?"
+  - id: constructive_possession
+    type: boolean
+    prompt: "Give the paragraph “A person does not have to actually hold or touch something to possess it …”?"
+  - id: control
+    type: multi
+    prompt: "The person has … (one or more)"
+    options:
+      - { id: control, label: "control over it" }
+      - { id: right, label: "the right to control it" }
+  - id: through_whom
+    type: choice
+    prompt: "Either personally or through …"
+    options: [ { id: one, label: "another person" }, { id: many, label: "other people" } ]
+  - id: personal_use
+    type: boolean
+    prompt: "Give the paragraph on possession for personal use?"
+  - id: scientific_defense
+    type: boolean
+    prompt: "Give the defense of legitimate scientific or educational purpose?"
+  - id: law_enforcement_defense
+    type: boolean
+    prompt: "Give the law enforcement agent defense?"
+  - id: or_agent
+    type: boolean
+    prompt: "Include “or agent” (“a member [or agent] of a law enforcement …”)?"
+  - id: agent_definition
+    type: boolean
+    prompt: "Define “agent” of a law enforcement or prosecuting agency?"
+body:
+  - - "The defendant is charged "
+    - { opt: [ "in Count ", { field: count } ], if: in_count }
+    - " with distributing obscene matter "
+    - { opt: [ "in violation of Penal Code section 311.2(a)" ], if: in_violation }
+    - "."
+  - "To prove that the defendant is guilty of this crime, the People must prove that:"
+  - elements:
+      - alt: element_1
+        options:
+          - note: "Alternative 1A—sent or brought"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant knowingly "
+                  - { any: sent_brought, options: [ [ sent ], [ { sep: or }, " brought" ] ] }
+                  - " obscene matter into California "
+                  - opt:
+                      - "or knowingly caused obscene matter to be "
+                      - { any: caused_sent_brought, options: [ [ sent ], [ { sep: or }, " brought" ] ] }
+                      - " into California"
+                    if: caused_to_be
+                end: ";"
+          - note: "Alternative 1B—possessed"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant knowingly "
+                  - any: possessed
+                    options:
+                      - [ possessed, { sep: "," } ]
+                      - [ { sep: or }, " prepared", { sep: "," } ]
+                      - [ { sep: or }, " published", { sep: "," } ]
+                      - [ { sep: or }, " produced", { sep: "," } ]
+                      - [ { sep: or }, " printed" ]
+                  - " obscene matter in California"
+                end: ";"
+          - note: "Alternative 1C—offered to distribute"
+            elements:
+              - n: "1"
+                text: "The defendant offered to distribute obscene matter to someone else"
+                end: ";"
+          - note: "Alternative 1D—distributed"
+            elements:
+              - n: "1"
+                text:
+                  - "The defendant "
+                  - { any: distributed_showed, options: [ [ distributed ], [ { sep: or }, " showed" ] ] }
+                  - " obscene matter to someone else"
+                end: ";"
+      - n: "2"
+        and: "[AND]"
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " knew the character of the matter"
+        end: "(;/.)"
+      - note: "Give element 3 when instructing with alternative 1A, 1B, or 1C; see Bench Notes."
+        governs: [ element_3 ]
+      - n: "3"
+        and: "AND"
+        if: element_3
+        text:
+          - "When the defendant acted, "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " intended to "
+          - choice: intended_to
+            link: { q: element_1, map: [ a, b, c ] }
+            options: [ [ "sell or distribute" ], [ "distribute or show" ], [ distribute ] ]
+          - " the matter to someone else"
+        end: "."
+  - - "You must decide whether the matter at issue in this case meet"
+    - { opt: [ s ], if: meets_s }
+    - " the definition of obscene matter. Matter, when considered as a whole, is "
+    - { em: obscene }
+    - " if:"
+  - elements:
+      - n: "1"
+        text: "It shows or describes sexual conduct in an obviously offensive way"
+        end: ";"
+      - n: "2"
+        text: "A reasonable person would conclude that it lacks serious literary, artistic, political, or scientific value"
+        end: ";"
+      - n: "3"
+        and: "AND"
+        text: "An average adult person applying contemporary statewide standards would conclude that it appeals to a prurient interest"
+        end: "."
+  - - "A "
+    - { em: "prurient interest" }
+    - " is a shameful or morbid interest in nudity, sex, or excretion."
+  - - { opt: [ "As used here, " ], if: as_used_here }
+    - { when: [ "!as_used_here", as_used_here ], options: [ [ { em: "M" } ], [ { em: m } ] ] }
+    - { em: atter }
+    - " means "
+    - any: matter_kinds
+      options:
+        - - opt:
+              - { opt: [ a ], if: printed_article }
+              - " "
+              - { erratum: e1, printed: "(" }
+              - any: printed_items
+                unclosed: e1
+                options:
+                  - [ book, { sep: "," } ]
+                  - [ { sep: or }, " magazine", { sep: "," } ]
+                  - [ { sep: or }, " newspaper", { sep: "," } ]
+                  - [ { sep: or }, " ", { opt: [ other ], if: printed_other }, " printed or written material" ]
+            if: "matter_kinds~printed"
+          - { sep: "(,/;)", punct: sep_printed }
+        - - { sep: or }
+          - " "
+          - opt:
+              - "a "
+              - any: pictorial_items
+                bare: true
+                options:
+                  - [ picture, { sep: "," } ]
+                  - [ { sep: or }, " drawing", { sep: "," } ]
+                  - [ { sep: or }, " photograph", { sep: "," } ]
+                  - [ { sep: or }, " motion picture", { sep: "," } ]
+                  - [ { sep: or }, " ", { opt: [ other ], if: pictorial_other }, " pictorial representation" ]
+              - erratum: e3
+                if: "pictorial_other & pictorial_items~pictorial & !pictorial_items~picture & !pictorial_items~drawing & !pictorial_items~photograph & !pictorial_items~motion_picture"
+            if: "matter_kinds~pictorial"
+          - { sep: "(,/;)", punct: sep_pictorial }
+        - - { sep: or }
+          - " "
+          - { opt: [ "a statue or other figure" ], if: "matter_kinds~statue" }
+          - { sep: "(,/;)", punct: sep_statue }
+        - - { sep: or }
+          - " "
+          - opt:
+              - "a "
+              - any: recording_items
+                unclosed: e2
+                options:
+                  - [ recording, { sep: "," } ]
+                  - [ { sep: or }, " transcription", { sep: "," } ]
+                  - [ { sep: or }, " mechanical, chemical, or electrical reproduction" ]
+            if: "matter_kinds~recording"
+          - { sep: "(,/;)", punct: sep_recording }
+        - - opt: [ { sep: or, printed: or }, " any other article, equipment, or machine" ]
+            if: "matter_kinds~other"
+    - ". "
+    - opt:
+        - { em: "Matter" }
+        - " also means live or recorded telephone messages transmitted, disseminated, or distributed as part of a commercial transaction."
+      if: telephone
+  - - { em: "Applying contemporary statewide standards" }
+    - " means using present-day standards and determining the effect of the matter on all those whom it is likely to reach within the state, in other words, its impact on the average adult person in the statewide community. The "
+    - { em: "average adult person" }
+    - " is a hypothetical person who represents the entire community, including both men and women, religious and nonreligious people, and adults of varying ages, educational and economic levels, races, ethnicities, and points of view. The term "
+    - { em: "contemporary statewide standards" }
+    - " means what is acceptable to the statewide community as a whole, not what some person or persons may believe the community should accept. The test you must apply is not what you find offensive based on your own personal, social, or moral views. Instead, you must make an objective determination of what would offend the statewide community as a whole."
+  - - opt:
+        - "You may consider evidence of local community standards in deciding what the contemporary statewide standards are. However, you may not use the standards of a specific local community, by themselves, to establish the contemporary statewide standards."
+      if: local_standards
+  - "The matter is not obscene unless a reasonable person would conclude that, taken as a whole, it lacks serious literary, artistic, political, or scientific value. When deciding whether the matter is obscene, do not weigh its value against its prurient appeal."
+  - - opt:
+        - "The depiction of nudity, by itself, does not make matter obscene. In order for matter containing nudity to be obscene, it must depict sexual activity and must meet the requirements for obscenity listed above."
+      if: nudity
+  - - opt:
+        - "The depiction of sexual activity, by itself, does not make matter obscene. In order for matter depicting sexual activity to be obscene, it must meet the requirements for obscenity listed above."
+      if: sexual_activity
+  - - opt:
+        - "Matter is not considered obscene under the law if "
+        - any: not_obscene_reason
+          options:
+            - [ "all persons under the age of 18 years depicted in the matter are legally emancipated" ]
+            - [ { sep: or }, " it only shows lawful conduct between spouses" ]
+        - "."
+      if: not_obscene_if
+  - "The People must prove that the defendant knew the character of the matter but do not need to prove that the defendant knew whether the matter met the definition of obscene."
+  - - opt:
+        - { em: "To distribute" }
+        - " means to transfer possession, whether or not the transfer is made for money or anything else of value."
+      if: to_distribute
+  - - opt:
+        - "A "
+        - { em: person }
+        - " accused of committing this crime can be an individual, partnership, firm, association, corporation, limited liability company, or other legal entity."
+      if: person_entity
+  - - opt:
+        - "In deciding the matter’s character and whether it lacks serious literary, artistic, political, or scientific value, consider whether the circumstances of its "
+        - any: circumstances
+          options:
+            - [ production, { sep: "," } ]
+            - [ { sep: or }, " presentation", { sep: "," } ]
+            - [ { sep: or }, " sale", { sep: "," } ]
+            - [ { sep: or }, " dissemination", { sep: "," } ]
+            - [ { sep: or }, " distribution", { sep: "," } ]
+            - [ { sep: or }, " publicity" ]
+        - " indicate that the matter was being commercially exploited because of its prurient appeal. You must decide the weight, if any, to give this evidence."
+      if: commercial_exploitation
+  - - opt:
+        - "In deciding whether the matter lacks serious literary, artistic, political, or scientific value, you may "
+        - { opt: [ also ], if: under_16_also }
+        - " consider whether the defendant knew that the matter showed persons under 16 years old engaging in sexual conduct. You must decide the weight, if any, to give this evidence."
+      if: under_16
+  - - opt:
+        - "In deciding whether, according to contemporary statewide standards, the matter appeals to a prurient interest, you may consider whether similar matter is openly shown in the statewide community. You must decide the weight, if any, to give this evidence."
+      if: openly_shown
+  - - opt:
+        - "If it appears from the character of the matter or the circumstances of its distribution or showing that it is designed for a clearly defined deviant sexual group, the appeal of the matter must be judged based on its intended audience."
+      if: deviant_group
+  - - opt: [ "Two or more people may possess something at the same time." ]
+      if: joint_possession
+  - - opt:
+        - "A person does not have to actually hold or touch something to possess it. It is enough if the person has "
+        - any: control
+          options: [ [ "control over it" ], [ { sep: or }, " the right to control it" ] ]
+        - ", either personally or through "
+        - { choice: through_whom, options: [ [ "another person" ], [ "other people" ] ] }
+        - "."
+      if: constructive_possession
+  - - opt:
+        - "A person who possesses obscene matter for his or her own personal use is not guilty of this crime."
+      if: personal_use
+  - note: "Defense: Legitimate Scientific or Educational Purpose"
+    governs: [ scientific_defense ]
+  - - opt:
+        - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " engaging in legitimate medical, scientific, or educational activities. The People have the burden of proving beyond a reasonable doubt that the defendant was not acting for a legitimate medical, scientific, or educational purpose. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      if: scientific_defense
+  - { note: "Defense: Law Enforcement Agent", governs: [ law_enforcement_defense ] }
+  - opt:
+      - - "The defendant is not guilty of this crime if "
+        - { pronoun: defendant, forms: [ he, she ] }
+        - " "
+        - { agree: defendant, sg: was, pl: were }
+        - " a member "
+        - { opt: [ "or agent" ], if: or_agent }
+        - " of a law enforcement or prosecuting agency and "
+        - { agree: defendant, sg: was, pl: were }
+        - " involved in the investigation or prosecution of crimes. The People have the burden of proving beyond a reasonable doubt that the defendant was not acting as a member "
+        - { opt: [ "or agent" ], if: or_agent }
+        - " of a law enforcement or prosecuting agency. If the People have not met this burden, you must find the defendant not guilty of this crime."
+      - - opt:
+            - "A person is an "
+            - { em: agent }
+            - " of a law enforcement or prosecuting agency if he or she does something at the request, suggestion, or direction of a law enforcement or prosecuting agency."
+          if: agent_definition
+    if: law_enforcement_defense

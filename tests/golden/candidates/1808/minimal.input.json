@@ -1,0 +1,74 @@
+{
+  "answers": {
+    "in_count": false,
+    "in_violation": false,
+    "alternative": "a",
+    "place_a": [
+      "premises"
+    ],
+    "acts_a": [
+      "sell"
+    ],
+    "acts_b": [
+      "receive"
+    ],
+    "place_b": [
+      "premises"
+    ],
+    "principal_c": [
+      "individual"
+    ],
+    "place_c": [
+      "premises"
+    ],
+    "others_plural_c": false,
+    "agent_definition": false,
+    "acts_d": [
+      "recruited"
+    ],
+    "colon_d": false,
+    "target_d": [
+      "first"
+    ],
+    "article_d": false,
+    "place_d": [
+      "premises"
+    ],
+    "possessive_d": "one",
+    "marketplaces_d": false,
+    "acts_d_intent": [
+      "sell"
+    ],
+    "others_plural": false,
+    "prior_acts": false,
+    "related_offense": false,
+    "related_plural": false,
+    "artifice_paragraph": false,
+    "also_artifice": false,
+    "artifice_1": [
+      "artifice"
+    ],
+    "artifice_other_1": false,
+    "artifice_2": [
+      "artifice"
+    ],
+    "artifice_other_2": false,
+    "resale_paragraph": false,
+    "also_resale": false,
+    "sentencing": false,
+    "reciprocal": "one"
+  },
+  "people": {
+    "defendant": {
+      "name": "Avery Example",
+      "title": "police officer",
+      "agency": "the Exampleville Police Department",
+      "pronouns": "he"
+    }
+  },
+  "count": "1",
+  "text": {
+    "aggregated_counts": "example aggregated counts",
+    "theft_statute": "example theft statute"
+  }
+}
