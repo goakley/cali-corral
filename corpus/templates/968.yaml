@@ -24,7 +24,7 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - id: passenger_vehicle_motorcycle_motor
     type: choice
     options:
@@ -36,7 +36,7 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes a (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….]”: which?"
   - id: motor_vehicle_includes_passenger
     type: boolean
     prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
@@ -46,7 +46,7 @@ questions:
   - id: firearm
     type: choice
     options: [ { id: o1, label: firearm }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“[The term[s] (*firearm*/______ <insert other term>) (is/are) defined in another…”: which?"
   - id: term_s_firearm_is
     type: boolean
     prompt: "Include “The term[s] (firearm/___) (is/are) defined in another instruction to…”?"

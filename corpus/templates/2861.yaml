@@ -22,32 +22,33 @@ questions:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
       - { id: o3, label: "other document[s] filed with the Franchise Tax Board" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“(him/her)(in preparing (his/her) (tax return[,]/[or] statement[,]/[or other] document[s] filed with the Franchise Tax…/[or] failing to file a tax…”: which? (one or more)"
   - id: in_preparing_his
     type: multi
     options:
       - id: o1
         label: "in preparing (his/her) (tax return[,]/[or] statement[,]/[or other] document[s]…"
       - { id: o2, label: "failing to file a tax return" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…intentionally violate a legal duty known to (him/her) if, (in preparing (his/her) (tax return[,]/[or] statement[,]/[or other] document[s]…, (he/she) relied in good…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…relied on>, who represented (himself/herself) to be (a/an) (accountant/attorney/______…”: which?"
+    articleFor: accountant_attorney
   - id: accountant_attorney
     type: choice
     options:
       - { id: o1, label: accountant }
       - { id: o2, label: attorney }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…relied on>, who represented (himself/herself) to be (a/an) (accountant/attorney/______ <insert other professional>) qualified to provide such…”: which?"
   - id: tax_return_2
     type: multi
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
       - { id: o3, label: "other document" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2A: “When the defendant submitted the (tax return[,]/[or] statement[,]/[or other] document) to the Franchise Tax Board,…”: which? (one or more)"
   - id: element_2_alternative
     type: choice
     options:

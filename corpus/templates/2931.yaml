@@ -17,18 +17,18 @@ questions:
   - id: land
     type: multi
     options: [ { id: o1, label: land }, { id: o2, label: "a building" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully entered (land/[or] a building) belonging to someone else…”: which? (one or more)"
   - id: owner
     type: multi
     options:
       - { id: o1, label: owner }
       - { id: o2, label: "owner’s agent" }
       - { id: o3, label: "person in lawful possession of the property" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…belonging to someone else without the consent of the (owner[,]/[or] owner’s agent[,]/[or] person in lawful possession of the property)”: which? (one or more) (also used in 1 other place)"
   - id: land_2
     type: multi
     options: [ { id: o1, label: land }, { id: o2, label: building } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “After the defendant entered, (he/she) occupied the (land/[or] building) without the consent of the…”: which? (one or more) (also used in 1 other place)"
   - id: agent_is_person_who
     type: boolean
     prompt: "Include “An agent is a person who is authorized to act for someone else in dea…”?"

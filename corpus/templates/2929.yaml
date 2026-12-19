@@ -39,7 +39,7 @@ questions:
         label: "protracted loss or impairment of function of any bodily member or organ"
       - { id: o5, label: "a wound requiring extensive suturing" }
       - { id: o6, label: "serious disfigurement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Such an injury may include[, but is not limited to]: (loss of consciousness/concussion/bone fracture/protracted loss or impairment of….”: which? (one or more)"
   - id: real_property_next_residence_2
     type: boolean
     prompt: "Include “or the real property next to the residence”?"
@@ -48,11 +48,11 @@ questions:
     options:
       - { id: o1, label: "residence [or the real property next to the residence]" }
       - { id: o2, label: workplace }
-    prompt: "Choose one"
+    prompt: "“…the defendant unlawfully entered the threatened person’s (residence [or the real property next to the residence]/workplace), please refer to the…”: which?"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on unlawful entry.”: which?"
   - id: who_regularly_lived_there
     type: boolean
     prompt: "Include “or who regularly lived there within the six months before the alleged…”?"

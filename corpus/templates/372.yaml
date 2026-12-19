@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2022"
-  body_sha256: fa0437fdbee1c7806991feb326d0f695a692d720b69695742335f3ee7c92105e
+  body_sha256: "fa0437fdbee1c7806991feb326d0f695a692d720b69695742335f3ee7c92105e"
 review: "machine-checked"
 questions:
   - { id: tried_flee, type: boolean, prompt: "Include “or tried to flee”?" }
@@ -16,7 +16,7 @@ questions:
     options:
       - { id: o1, label: "immediately after the crime was committed" }
       - { id: o2, label: "after (he/she) was accused of committing the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“If the defendant fled [or tried to flee] (immediately after the crime was committed/[or] after (he/she) was accused of…, that conduct may show that…”: which? (one or more)"
 body:
   - - "If the defendant fled "
     - { opt: [ "or tried to flee" ], if: tried_flee }

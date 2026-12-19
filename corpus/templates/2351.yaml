@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised December 2008, February 2015, September 2018"
-  body_sha256: bfc41cc8111f30df1d65d04f3ce3dd8e7a7bbe3889cb30e4deb41a2ff550a174
+  body_sha256: "bfc41cc8111f30df1d65d04f3ce3dd8e7a7bbe3889cb30e4deb41a2ff550a174"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -18,7 +18,7 @@ questions:
       - { id: o2, label: furnish }
       - { id: o3, label: administer }
       - { id: o4, label: import }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with offering to (sell[,]/[or] furnish[,]/[or] administer[,]/[or] import) cannabis, a controlled…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11360”?"
@@ -29,7 +29,7 @@ questions:
       - { id: o2, label: furnish }
       - { id: o3, label: administer }
       - { id: o4, label: "import into California" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant offered to (sell[,]/[or] furnish[,]/[or] administer[,]/[or] import into California) cannabis, a controlled…”: which? (one or more)"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"

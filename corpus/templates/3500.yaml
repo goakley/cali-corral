@@ -18,7 +18,9 @@ questions:
     type: boolean
     prompt: "Include “, and the court has also instructed you on the lesser crime[s] of ___”?"
   - { id: lesser_crime_s, type: boolean, prompt: "Include “and the lesser crime[s]”?" }
-  - { id: of, type: boolean, prompt: "Include “of ___”?" }
+  - id: of
+    type: boolean
+    prompt: "Include the bracketed “of ______ <insert description of…” in “…lesser crime[s]]. You must not find the defendant guilty [of ______ <insert description of charged and lesser crimes requiring unanimity>] unless you all agree that…”?"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
 body:
   - - "The defendant is charged with "

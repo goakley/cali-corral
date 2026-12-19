@@ -14,21 +14,21 @@ questions:
   - id: forging
     type: multi
     options: [ { id: o1, label: forging }, { id: o2, label: counterfeiting } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (forging/[or] counterfeiting) a (government/public/corporat…”: which? (one or more)"
   - id: government_public_corporate
     type: choice
     options:
       - { id: o1, label: government }
       - { id: o2, label: public }
       - { id: o3, label: corporate }
-    prompt: "Choose one"
+    prompt: "“…[in Count ______] with (forging/[or] counterfeiting) a (government/public/corporate) seal [or (falsely…”: which?"
   - id: falsely_making
     type: multi
     options:
       - { id: o1, label: "falsely making" }
       - { id: o2, label: forging }
       - { id: o3, label: counterfeiting }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…counterfeiting)(government/public/corporate)[or (falsely making[,]/[or] forging[,]/[or] counterfeiting) an impression representing a…”: which? (one or more)"
   - id: falsely_making_forging_counterfeiting
     type: boolean
     prompt: "Include “or (falsely making[,]/[or] forging[,]/[or] counterfeiting) an impress…”?"
@@ -38,14 +38,14 @@ questions:
   - id: forged
     type: multi
     options: [ { id: o1, label: forged }, { id: o2, label: counterfeited } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (forged/[or] counterfeited) a seal [or (falsely…”: which? (one or more)"
   - id: falsely_made
     type: multi
     options:
       - { id: o1, label: "falsely made" }
       - { id: o2, label: forged }
       - { id: o3, label: counterfeited }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “(forged/[or] counterfeited)[or (falsely made[,]/[or] forged[,]/[or] counterfeited) an impression representing a…”: which? (one or more)"
   - id: falsely_made_forged_counterfeited
     type: boolean
     prompt: "Include “or (falsely made[,]/[or] forged[,]/[or] counterfeited) an impression…”?"
@@ -58,8 +58,10 @@ questions:
       - { id: o4, label: "a corporation" }
       - id: o5
         label: "a public seal legally authorized or recognized by any state, government, or cou…"
-    prompt: "Which apply? (one or more)"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+    prompt: "Element 1: “…counterfeited) an impression representing a seal] of (this state[,] /[or] a legally authorized public officer[,] /[or] a court of…”: which? (one or more)"
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -67,7 +69,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -76,7 +78,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -89,7 +91,7 @@ questions:
       - { id: o1, label: forged }
       - { id: o2, label: counterfeited }
       - { id: o3, label: "falsely made" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (forged[,]/[or] counterfeited[,]/[or] falsely made) the following items: ______…”: which? (one or more) (also used in 2 other places)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant (forged[,]/[or] counterfeited[,]…”?"

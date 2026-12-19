@@ -20,21 +20,23 @@ questions:
   - id: tax_estimated_tax
     type: choice
     options: [ { id: o1, label: tax }, { id: o2, label: "estimated tax" } ]
-    prompt: "Choose one"
+    prompt: "“…Count ______] with intentionally failing to pay a required (tax/estimated tax) to the Franchise Tax Board…”: which? (also used in 2 other places)"
   - id: in_violation_revenue_taxation
     type: boolean
     prompt: "Include “in violation of Revenue and Taxation Code section 19701(c)”?"
-  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+  - id: additional
+    type: boolean
+    prompt: "Include the bracketed “additional” in “…have to prove the exact amount of (unreported income/[or] [additional] tax owed). The People must…”? (also used in 1 other place)"
   - id: unreported_income
     type: multi
     options: [ { id: o1, label: "unreported income" }, { id: o2, label: "[additional] tax owed" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove the exact amount of (unreported income/[or] [additional] tax owed). The People must prove…”: which? (one or more)"
   - id: failed_report_substantial
     type: multi
     options:
       - { id: o1, label: "failed to report a substantial amount of income" }
       - { id: o2, label: "owed a substantial amount in [additional] taxes" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…must prove beyond a reasonable doubt that the defendant (failed to report a substantial amount of income/[or] owed a substantial amount in….]”: which? (one or more)"
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove the exact amount of (unreported incom…”?"

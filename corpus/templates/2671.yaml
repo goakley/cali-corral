@@ -17,7 +17,7 @@ questions:
       - { id: o2, label: "overcoming a person’s resistance" }
       - { id: o3, label: "preventing a person from escaping" }
       - { id: o4, label: "defending him- or herself from a person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…officer uses unreasonable or excessive force while (restraining a person/[or] overcoming a person’s resistance/[or] preventing a person…, that person may lawfully…”: which? (one or more)"
 body:
   - - "The People have the burden of proving beyond a reasonable doubt that "
     - { field: "officer.name", hint: "insert name, excluding title" }
@@ -48,5 +48,4 @@ body:
     - "2"
     - ")"
     - " uses no more force than a reasonable person in the same situation would believe is necessary for his or her protection."
-people:
-  officer: { label: "Custodial officer", uses: [ name ] }
+people: { officer: { label: "Custodial officer", uses: [ name ] } }

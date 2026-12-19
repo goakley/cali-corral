@@ -16,14 +16,15 @@ questions:
   - id: defendant
     type: choice
     options: [ { id: o1, label: "The defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “(The defendant/______ <insert name or description of principal if not defendant>) shot a firearm from a motor…”: which? (also used in 1 other place)"
   - id: firearm_is_any_device
     type: boolean
     prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes (a/an) (passenger vehicle/motorcycle…”: which?"
+    articleFor: passenger_vehicle_motorcycle_motor
   - id: passenger_vehicle_motorcycle_motor
     type: choice
     options:
@@ -35,18 +36,18 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes (a/an) (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….]”: which?"
   - id: motor_vehicle_includes_passenger
     type: boolean
     prompt: "Include “A motor vehicle includes (a/an) (passenger vehicle/motorcycle/motor s…”?"
   - id: firearm
     type: multi
     options: [ { id: o1, label: firearm }, { id: o2, label: "motor vehicle" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The terms (*firearm*/[and] *motor vehicle*) (is/are) defined elsewhere…”: which? (one or more)"
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
+    prompt: "“[The terms (*firearm*/[and] *motor vehicle*) (is/are) defined elsewhere in another…”: which?"
   - id: terms_firearm_motor_vehicle
     type: boolean
     prompt: "Include “The terms (firearm/[and] motor vehicle) (is/are) defined elsewhere in…”?"

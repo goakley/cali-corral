@@ -14,7 +14,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.description_service_provider_e"
-    prompt: "Choose one"
+    prompt: "“…<insert name or number of juror> has been assisted by (a/an) ______ <insert description…”: which?"
   - id: two_will_be_present
     type: boolean
     prompt: "Include “Two ___ will be present during deliberations and will take turns in a…”?"

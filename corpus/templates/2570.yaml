@@ -29,7 +29,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

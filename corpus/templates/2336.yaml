@@ -7,11 +7,13 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007"
-  body_sha256: a0f8def9fe89a2d7f68371c891768fa9edfeccdc4eeada3a855fc43dbd16ce9a
+  body_sha256: "a0f8def9fe89a2d7f68371c891768fa9edfeccdc4eeada3a855fc43dbd16ce9a"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert analog from Health &…” in “…with the intent to manufacture phencyclidine (PCP) [or ______ <insert analog from Health & Saf. Code, § 11054(d)(22) or § 11055(e)(3)>] [in violation of Health and…”? (also used in 1 other place)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11383(a)”?"
@@ -21,14 +23,14 @@ questions:
       - { id: o1, label: "piperidine and cyclohexanone" }
       - { id: o2, label: "pyrrolidine and cyclohexanone" }
       - { id: o3, label: "morpholine and cyclohexanone" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant possessed both (piperidine and cyclohexanone/pyrrolidine and cyclohexanone/morpholine and cyclohexanone) at the same time, either as…”: which?"
   - id: two_more_people_may
     type: boolean
     prompt: "Include “Two or more people may possess something at the same time.”?"
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

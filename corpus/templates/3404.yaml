@@ -17,7 +17,7 @@ questions:
   - id: criminal_ordinary
     type: choice
     options: [ { id: o1, label: criminal }, { id: o2, label: ordinary } ]
-    prompt: "Choose one"
+    prompt: "“[(*Criminal*/*Ordinary*) *negligence* is defined in…”: which?"
   - id: criminal_ordinary_negligence_is
     type: boolean
     prompt: "Include “(Criminal/Ordinary) negligence is defined in another instruction.”?"
@@ -31,7 +31,7 @@ questions:
         label: "does something that a reasonably careful person would not do in the same situat…"
       - id: o2
         label: "fails to do something that a reasonably careful person would do in the same sit…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…or someone else. A person is negligent if he or she (does something that a reasonably careful person would not do in the same….]”: which? (one or more)"
   - id: ordinary_negligence_is_failure
     type: boolean
     prompt: "Include “Ordinary negligence is the failure to use reasonable care to prevent…”?"

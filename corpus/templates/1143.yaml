@@ -19,7 +19,7 @@ questions:
       - { id: o3, label: producing }
       - { id: o4, label: sponsoring }
       - { id: o5, label: "presenting or showing" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (engaging or participating in[,]/[or] managing[,]/[or] producing[,]/[or]… obscene live conduct [in…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 311.6”?"
@@ -31,7 +31,7 @@ questions:
       - { id: o3, label: produced }
       - { id: o4, label: sponsored }
       - { id: o5, label: "presented or showed" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (engaged or participated in[,]/[or] managed[,]/[or] produced[,]/[or]… obscene live conduct”: which? (one or more)"
   - id: segment_public
     type: boolean
     prompt: "Include “, or a segment of the public,”?"
@@ -41,7 +41,7 @@ questions:
       - { id: o1, label: "a public place" }
       - id: o2
         label: "a place open to the public[, or a segment of the public,] or to public view"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…occurred in front of an audience of at least one person in (a public place/[or] a place open to the public[, or a segment of the public,] or to…”: which? (one or more)"
   - id: dancing
     type: multi
     options:
@@ -51,7 +51,7 @@ questions:
       - { id: o4, label: pantomiming }
       - { id: o5, label: singing }
       - { id: o6, label: speaking }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Live conduct*[, including but not limited to (dancing[,]/[or] acting[,]/[or] simulating[,]/[or] pantomiming[,]/[or]…]”: which? (one or more)"
   - id: including_but_not_limited
     type: boolean
     prompt: "Include “, including but not limited to (dancing[,]/[or] acting[,]/[or] simula…”?"
@@ -74,11 +74,13 @@ questions:
       - { id: o2, label: presentation }
       - { id: o3, label: advertising }
       - { id: o4, label: showing }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…value, consider whether the circumstances of its (production[,]/[or] presentation[,]/[or] advertising[,]/[or] showing) indicate that the conduct…”: which? (one or more)"
   - id: in_deciding_conduct_character
     type: boolean
     prompt: "Include “In deciding the conduct’s character and whether it lacks serious lite…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…artistic, political, or scientific value, you may [also] consider whether the…”?"
   - id: in_deciding_whether_conduct
     type: boolean
     prompt: "Include “In deciding whether the conduct lacks serious literary, artistic, pol…”?"

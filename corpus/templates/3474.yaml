@@ -13,13 +13,13 @@ questions:
   - id: self_defense
     type: multi
     options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The right to use force in (self-defense/[or] defense of another) continues only as long as…”: which? (one or more)"
   - id: withdraws
     type: multi
     options:
       - { id: o1, label: withdraws }
       - { id: o2, label: "no longer appears capable of inflicting any injury" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“(self-defense/[or] defense of another)[When the attacker (withdraws/[or] no longer appears capable of inflicting any injury), then the right to use force…”: which? (one or more)"
   - id: when_attacker_withdraws_no
     type: boolean
     prompt: "Include “When the attacker (withdraws/[or] no longer appears capable of inflic…”?"

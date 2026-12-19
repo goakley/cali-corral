@@ -21,8 +21,10 @@ questions:
     options:
       - { id: o1, label: "pay money to the winner" }
       - { id: o2, label: "give the winner something of value" }
-    prompt: "Which apply? (one or more)"
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+    prompt: "“…that if an uncertain future event happens, the loser will (pay money to the winner/[or] give the winner something of value). [A bet includes a wager…”: which? (one or more)"
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert description of event…” in “…including but not limited to any kind of sporting contest [or ______ <insert description of event from Pen. Code, § 337a>].][It is not necessary that…”?"
   - id: bet_includes_wager_made
     type: boolean
     prompt: "Include “A bet includes a wager made on the outcome of any actual or purported…”?"

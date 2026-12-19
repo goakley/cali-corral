@@ -13,7 +13,7 @@ questions:
   - id: intent
     type: multi
     options: [ { id: o1, label: intent }, { id: o2, label: "mental state" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…in deciding whether the defendant had the required (intent/[or] mental state) when (he/she) acted.”: which? (one or more)"
   - id: force
     type: multi
     options:
@@ -21,7 +21,7 @@ questions:
       - { id: o2, label: "[or] duress" }
       - { id: o3, label: "[or] fraud" }
       - { id: o4, label: "[or] trickery" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…substance, or if his or her intoxication is caused by the (force/[,] [or] duress/[,] [or] fraud/[,] [or] trickery) of someone else, for…”: which? (one or more)"
   - id: without_any_fault_on
     type: boolean
     prompt: "Include “, without any fault on the part of the intoxicated person”?"

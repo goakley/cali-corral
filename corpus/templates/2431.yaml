@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: e4b8427302b4a9b4ee3a18d3138fce66e132355edc0e172a69c458c735aae7b1
+  body_sha256: "e4b8427302b4a9b4ee3a18d3138fce66e132355edc0e172a69c458c735aae7b1"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,19 +17,22 @@ questions:
   - id: cash
     type: multi
     options: [ { id: o1, label: cash }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "“…of a controlled substances expert on the source of the (cash/[or] ______ <insert type[s] of negotiable instrument[s]>)(;/.)]”: which? (one or more)"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 2: “…______ <insert name[s] of controlled substance[s]>, [a] controlled substance[s]”?"
+    suggest: { when: substance_plural, then: false, else: true }
   - id: or
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“[Whether the defendant had paid employment(;/.)]”: which?"
   - id: whether_defendant_had_paid
     type: boolean
     prompt: "Include “Whether the defendant had paid employment(;/.)”?"
   - id: or_2
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…______ <insert type[s] of negotiable instrument[s]>)(;/.)]”: which?"
   - id: opinion_controlled_substances_expert
     type: boolean
     prompt: "Include “The opinion of a controlled substances expert on the source of the (c…”?"
@@ -45,7 +48,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

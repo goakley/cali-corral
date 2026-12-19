@@ -10,7 +10,9 @@ source:
   body_sha256: "1e096377618af56dd7a6de3a37f37851ae7c580b54841eb99108dc46ac0c7ce7"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…defendant guilty of the crime[s] charged in Count[s] ______[,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -23,7 +25,7 @@ questions:
       - { id: o1, label: taken }
       - { id: o2, label: damaged }
       - { id: o3, label: destroyed }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the lesser crimes[s] of ______ <insert lesser offense[s]>][(taken[,]/[or] damaged[,]/[or] destroyed)]______ <insert amount…”: which? (one or more)"
   - id: taken_damaged_destroyed
     type: boolean
     prompt: "Include “(taken[,]/[or] damaged[,]/[or] destroyed)”?"
@@ -36,15 +38,17 @@ questions:
   - id: took
     type: multi
     options: [ { id: o1, label: took }, { id: o2, label: damaged }, { id: o3, label: destroyed } ]
-    prompt: "Which apply? (one or more)"
-  - { id: total, type: boolean, prompt: "Include “total”?" }
+    prompt: "Element 1: “…[or attempted commission] of the crime, the defendant (took[,]/[or] damaged[,]/[or] destroyed) property”: which? (one or more) (also used in 1 other place)"
+  - id: total
+    type: boolean
+    prompt: "Include the bracketed “total” in Element 2: “The [total] loss caused by the…”?"
   - id: taking
     type: multi
     options:
       - { id: o1, label: taking }
       - { id: o2, label: damaging }
       - { id: o3, label: destroying }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The [total] loss caused by the defendant’s (taking[,]/[or] damaging[,]/[or] destroying) the property was greater…”: which? (one or more)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Give the paragraph beginning “If you find the defendant guilty of more than one crime, yo…”?"
@@ -56,7 +60,7 @@ questions:
     options:
       - { id: o1, label: "The property value and" }
       - { id: o2, label: "or loss amount was greater than $ ___." }
-    prompt: "Choose one"
+    prompt: "“[The property value and/or loss amount was greater than $ ______ <insert amount alleged>.]”: which?"
   - id: property_value_loss_amount
     type: boolean
     prompt: "Include “The property value and/or loss amount was greater than $ ___.”?"
@@ -69,7 +73,7 @@ questions:
         label: "or loss amount in Count[s] ___ to determine whether the total value and"
       - id: o3
         label: "or loss amount was more than $___ if the People prove that the crimes arose fro…"
-    prompt: "Choose one"
+    prompt: "“[If you find the defendant guilty of more than one felony violation of receiving…]”: which?"
   - id: if_you_find_defendant_2
     type: boolean
     prompt: "Include “If you find the defendant guilty of more than one felony violation of…”?"

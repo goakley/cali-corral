@@ -26,7 +26,7 @@ questions:
   - id: obtaining
     type: multi
     options: [ { id: o1, label: obtaining }, { id: o2, label: "attempting to obtain" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“An *unlawful purpose* includes unlawfully (obtaining/[or] attempting to obtain) (credit[,]/[or]…”: which? (one or more)"
   - id: credit
     type: multi
     options:
@@ -36,7 +36,7 @@ questions:
       - { id: o4, label: "real property" }
       - { id: o5, label: "medical information" }
       - { id: o6, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…includes unlawfully (obtaining/[or] attempting to obtain) (credit[,]/[or] goods[,]/[or] services[,]/[or] real property[,]/[or] medical… without the consent of the…”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, February 2012"
-  body_sha256: de9648bbfd049afde73f86d5cd4be3f5a5b04aaff4cf89b6487ac330f161ced9
+  body_sha256: "de9648bbfd049afde73f86d5cd4be3f5a5b04aaff4cf89b6487ac330f161ced9"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -24,18 +24,20 @@ questions:
       - { id: o8, label: "offering or exposing for sale" }
       - { id: o9, label: giving }
       - { id: o10, label: lending }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with unlawfully (possessing/manufacturing/causing to be manufactured/distributing/transporting/import… (an assault weapon,…”: which?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
-  - { id: a_an, type: boolean, prompt: "Include “a/an”?" }
+    prompt: "“…for sale/giving/lending)(an assault weapon, specifically [a/an] ______ <insert type of…”: which?"
+  - id: a_an
+    type: boolean
+    prompt: "Include the bracketed “a/an” in “…for sale/giving/lending)(an assault weapon, specifically [a/an] ______ <insert type of…”? (also used in 1 other place)"
   - id: assault_weapon_specifically_50
     type: choice
     options:
       - { id: o1, label: "an assault weapon, specifically [a/an] ___" }
       - { id: o2, label: "a .50 BMG rifle" }
-    prompt: "Choose one"
+    prompt: "“…for sale/offer or expose for sale/give/lend) (an assault weapon/a .50 BMG rifle) if (he/she) (had registered…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section ___”?"
@@ -52,16 +54,16 @@ questions:
       - { id: o8, label: "offered or exposed for sale" }
       - { id: o9, label: gave }
       - { id: o10, label: lent }
-    prompt: "Choose one"
+    prompt: "“[The People allege that the defendant (possessed/manufactured/caused to be manufactured/distributed/transported/imported/ke… the following weapons:…”: which? (also used in 2 other places)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…for sale/gave/lent)(an assault weapon, specifically [a/an] ______ <insert type of…”: which?"
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.type_weapon_from_pen"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert type of…”: which?"
   - id: is_assault_weapon
     type: boolean
     prompt: "Include “(A/An) ___ is an assault weapon.”?"
@@ -77,7 +79,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -97,28 +99,28 @@ questions:
       - { id: o8, label: "offer or expose for sale" }
       - { id: o9, label: give }
       - { id: o10, label: lend }
-    prompt: "Choose one"
+    prompt: "“[The defendant did not unlawfully (possess/manufacture/cause to be manufactured/distribute/transport/import/keep for… (an assault weapon/a .50 BMG…”: which?"
   - id: possess_manufacture_sell
     type: choice
     options:
       - { id: o1, label: possess }
       - { id: o2, label: manufacture }
       - { id: o3, label: sell }
-    prompt: "Choose one"
+    prompt: "“…(he/she) (had registered the weapon/had a valid permit to (possess/manufacture/sell) the weapon/______ <insert…”: which? (also used in 1 other place)"
   - id: had_registered_weapon_had
     type: choice
     options:
       - { id: o1, label: "had registered the weapon" }
       - { id: o2, label: "had a valid permit to (possess/manufacture/sell) the weapon" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…(an assault weapon/a .50 BMG rifle) if (he/she) (had registered the weapon/had a valid permit to (possess/manufacture/sell) the…. The People have the burden…”: which?"
   - id: register_weapon_have_valid
     type: choice
     options:
       - { id: o1, label: "register the weapon" }
       - { id: o2, label: "have a valid permit to (possess/manufacture/sell) the weapon" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…beyond a reasonable doubt that the defendant did not (register the weapon/have a valid permit to (possess/manufacture/sell) the…. If the People have not met…”: which?"
   - id: defendant_did_not_unlawfully
     type: boolean
     prompt: "Include “The defendant did not unlawfully (possess/manufacture/cause to be man…”?"

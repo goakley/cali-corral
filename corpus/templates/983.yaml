@@ -7,18 +7,20 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised October 2010, February 2012, February 2013, September 2019, September 2020, March 2022, October 2025"
-  body_sha256: bbb36a956140c25220aad2abe71fd84693445b76d70c59561a576f0db556107a
+  body_sha256: "bbb36a956140c25220aad2abe71fd84693445b76d70c59561a576f0db556107a"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: firearm_deadly_weapon
     type: choice
     options: [ { id: o1, label: firearm }, { id: o2, label: "deadly weapon" } ]
-    prompt: "Choose one"
+    prompt: "“…defendant is charged [in Count ______] with brandishing a (firearm/deadly weapon) [in violation of Penal Code…”: which? (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 417(a)”?"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 2: “The defendant [unlawfully] used the (firearm/deadly…”?"
   - id: element_2_alternative
     type: choice
     options:
@@ -31,7 +33,7 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - id: firearm_is_any_device
     type: boolean
     prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
@@ -56,7 +58,7 @@ questions:
       - { id: o1, label: firearm }
       - { id: o2, label: "deadly weapon" }
       - { id: o3, label: "great bodily injury" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*firearm*[,]/*deadly weapon*[,]/[and] *great bodily injury*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_firearm_deadly
     type: boolean
     prompt: "Include “The term[s] (firearm[,]/deadly weapon[,]/[and] great bodily injury) (…”?"

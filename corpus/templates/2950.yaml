@@ -14,14 +14,14 @@ questions:
   - id: injury_death
     type: choice
     options: [ { id: o1, label: injury }, { id: o2, label: death } ]
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with causing (injury/death) by failing to maintain…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 399”?"
   - id: owned
     type: multi
     options: [ { id: o1, label: owned }, { id: o2, label: "had custody or control of" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (owned/[or] had custody or control of) a dangerous animal”: which? (one or more)"
   - id: element_3_alternative
     type: choice
     options:
@@ -31,13 +31,13 @@ questions:
   - id: killed_caused_serious_bodily
     type: choice
     options: [ { id: o1, label: killed }, { id: o2, label: "caused serious bodily injury to" } ]
-    prompt: "Choose one"
+    prompt: "Element 4: “The animal (killed/caused serious bodily injury to) ______ <insert name of…”: which?"
   - id: allowed_it_run_free
     type: choice
     options:
       - { id: o1, label: "allowed it to run free" }
       - { id: o2, label: "failed to use ordinary care in keeping it" }
-    prompt: "Choose one"
+    prompt: "Element 4: “…name of person allegedly attacked> while the defendant (allowed it to run free/failed to use ordinary care in keeping it)”: which?"
   - id: element_5
     type: boolean
     prompt: "Include element 5 (“___ took all the precautions that a reasonable pe…”)?"
@@ -46,7 +46,7 @@ questions:
     options:
       - { id: o1, label: "under the age of five years" }
       - { id: o2, label: "incapable of taking reasonable precautions because ___" }
-    prompt: "Choose one"
+    prompt: "“…that ______ <insert name of person allegedly attacked> was (under the age of five years/incapable of taking reasonable precautions because…, then the People do not need…”: which?"
   - id: if_people_have_proved
     type: boolean
     prompt: "Include “If the People have proved that ___ was (under the age of five years/i…”?"
@@ -60,7 +60,7 @@ questions:
         label: "does something that a reasonably careful person would not do in the same situat…"
       - id: o2
         label: "fails to do something that a reasonably careful person would do in the same sit…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…else. A person fails to use ordinary care if he or she (does something that a reasonably careful person would not do in the same….]”: which? (one or more)"
   - id: using_ordinary_care_means
     type: boolean
     prompt: "Include “Using ordinary care means using reasonable care to prevent reasonably…”?"
@@ -75,7 +75,7 @@ questions:
         label: "protracted loss or impairment of function of any bodily member or organ"
       - { id: o5, label: "a wound requiring extensive suturing" }
       - { id: o6, label: "serious disfigurement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Such an injury may include[, but is not limited to]: (loss of consciousness/concussion/bone fracture/protracted loss or impairment of….]”: which? (one or more)"
   - id: serious_bodily_injury_means
     type: boolean
     prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"

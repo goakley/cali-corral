@@ -16,7 +16,7 @@ questions:
   - id: have_been_will_be
     type: choice
     options: [ { id: o1, label: "have been" }, { id: o2, label: "will be" } ]
-    prompt: "Choose one"
+    prompt: "“[For each count charging second degree murder,] (Y/y)ou (have been/will be) given verdict forms for…”: which?"
   - id: voluntary_manslaughter
     type: boolean
     prompt: "Include “voluntary manslaughter (, /and)”?"
@@ -39,8 +39,12 @@ questions:
       - { id: o1, label: "voluntary manslaughter" }
       - { id: o2, label: "involuntary manslaughter" }
     prompt: "Paragraphs 3–5 (one form of manslaughter): which form?"
-  - { id: voluntary, type: boolean, prompt: "Include “voluntary”?" }
-  - { id: involuntary, type: boolean, prompt: "Include “involuntary”?" }
+  - id: voluntary
+    type: boolean
+    prompt: "Include the bracketed “voluntary” in “…However, I can accept a verdict of guilty or not guilty of [voluntary] [or] [involuntary]…”?"
+  - id: involuntary
+    type: boolean
+    prompt: "Include the bracketed “involuntary” in “…a verdict of guilty or not guilty of [voluntary] [or] [involuntary] manslaughter only if all of…”?"
   - id: as_with_all_charges
     type: boolean
     prompt: "Include “As with all of the charges in this case,”?"

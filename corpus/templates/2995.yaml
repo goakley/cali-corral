@@ -28,7 +28,7 @@ questions:
       - { id: o2, label: "pool selling" }
       - { id: o3, label: "recording [or registering] bets" }
       - { id: o4, label: "receiving, holding, or forwarding bets" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant allowed the place to be used for (bookmaking[,]/[or] pool selling[,]/[or] recording [or registering] bets[,]/[or]…”: which? (one or more)"
   - id: room
     type: multi
     options:
@@ -43,7 +43,7 @@ questions:
       - { id: o9, label: vessel }
       - { id: o10, label: vehicle }
       - { id: o11, label: enclosure }
-    prompt: "Which apply? (one or more)"
+    prompt: "“As used here, a *place* means the whole or part of any (room[,]/[or] building[,]/[or] stand[,]/[or] shed[,]/[or] tenement[,]/[or]… of any kind.”: which? (one or more)"
   - id: bookmaking_includes_taking_bets
     type: boolean
     prompt: "Include “Bookmaking includes the taking of bets, either orally or recorded in…”?"
@@ -58,7 +58,7 @@ questions:
     options:
       - { id: o1, label: "pay money to the winner" }
       - { id: o2, label: "give the winner something of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…that if an uncertain future event happens, the loser will (pay money to the winner/[or] give the winner something of value). [A bet includes a wager…”: which? (one or more)"
   - { id: or, type: boolean, prompt: "Include “or ___” (other event)?" }
   - id: bet_includes_wager_made
     type: boolean

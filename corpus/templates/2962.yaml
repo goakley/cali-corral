@@ -28,21 +28,23 @@ errata:
     status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in “The defendant is charged [in Count ______] with [unlawfully] (selling[,]/[or]…”? (also used in 1 other place)"
   - id: selling
     type: multi
     options:
       - { id: o1, label: selling }
       - { id: o2, label: furnishing }
       - { id: o3, label: "giving away" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant is charged [in Count ______] with [unlawfully] (selling[,]/[or] furnishing[,]/[or] giving away)[, or causing to be…”: which? (one or more)"
   - id: sold
     type: multi
     options:
       - { id: o1, label: sold }
       - { id: o2, label: furnished }
       - { id: o3, label: "given away" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…furnishing[,]/[or] giving away)[, or causing to be (sold[,]/[or] furnished[,]/[or] given away),][in violation of Business…”: which? (one or more) (also used in 1 other place)"
   - id: causing_be_sold_furnished
     type: boolean
     prompt: "Include “, or causing to be (sold[,]/[or] furnished[,]/[or] given away),”?"
@@ -55,7 +57,7 @@ questions:
       - { id: o1, label: sold }
       - { id: o2, label: furnished }
       - { id: o3, label: "gave away" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant [unlawfully] (sold[,]/[or] furnished[,]/[or] gave away)[, or caused to be…”: which? (one or more)"
   - id: caused_be_sold_furnished
     type: boolean
     prompt: "Include “, or caused to be (sold[,]/[or] furnished[,]/[or] given away),”?"
@@ -71,21 +73,21 @@ questions:
   - id: sell
     type: multi
     options: [ { id: o1, label: sell }, { id: o2, label: furnish }, { id: o3, label: "give away" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant did not unlawfully (sell[,]/[or] furnish[,]/[or] give away)[, or cause to be…”: which? (one or more)"
   - id: sold_3
     type: multi
     options:
       - { id: o1, label: sold }
       - { id: o2, label: furnished }
       - { id: o3, label: "given away," }
-    prompt: "Which apply? (one or more)"
+    prompt: "“(sell[,]/[or] furnish[,]/[or] give away)[, or cause to be (sold[,]/[or] furnished[,]/[or] given away,)]”: which? (one or more)"
   - id: cause_be_sold_furnished
     type: boolean
     prompt: "Include “, or cause to be (sold[,]/[or] furnished[,]/[or] given away,)”?"
   - id: employee
     type: multi
     options: [ { id: o1, label: employee }, { id: o2, label: agent } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “[or (his/her) (employee/[or] agent)]______’s <insert name of…”: which? (one or more) (also used in 2 other places)"
   - id: his_her_employee_agent
     type: boolean
     prompt: "Include “or (his/her) (employee/[or] agent)”?"

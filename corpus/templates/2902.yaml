@@ -28,7 +28,7 @@ questions:
       - { id: o6, label: obstructing }
       - { id: o7, label: severing }
       - { id: o8, label: "making an unauthorized connection to" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (taking down[,]/[or] removing [,]/[or] damaging[,]/[or] disconnecting/[or]… a (telegraph/telephone/cable…”: which? (one or more)"
   - id: telegraph_telephone_cable_television
     type: choice
     options:
@@ -36,7 +36,7 @@ questions:
       - { id: o2, label: telephone }
       - { id: o3, label: "cable television" }
       - { id: o4, label: electrical }
-    prompt: "Choose one"
+    prompt: "“…an unauthorized connection to) a (telegraph/telephone/cable television/electrical) line [in violation of Penal…”: which? (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 591”?"
@@ -49,8 +49,10 @@ questions:
       - { id: o4, label: obstructed }
       - { id: o5, label: disconnected }
       - { id: o6, label: cut }
-    prompt: "Which apply? (one or more)"
-  - { id: part, type: boolean, prompt: "Include “part of”?" }
+    prompt: "Element 1: “The defendant unlawfully (took down[,]/[or] removed[,]/[or] damaged[,]/[or] obstructed/[or] disconnected/[or] cut) [part of] a (telegraph/teleph…”: which? (one or more)"
+  - id: part
+    type: boolean
+    prompt: "Include the bracketed “part of” in Element 1: “…damaged[,]/[or] obstructed/[or] disconnected/[or] cut) [part of] a (telegraph/telephone/cable…”? (also used in 1 other place)"
   - id: mechanical_equipment_connected_line
     type: boolean
     prompt: "Include “or mechanical equipment connected to the line”?"

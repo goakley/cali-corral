@@ -14,15 +14,17 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“This [phase of the] trial is to determine (the/each) defendant’s penalty. The law…”: which? (also used in 1 other place)"
   - id: you_must_disregard_all
     type: boolean
     prompt: "Include “You must disregard all of the instructions I gave you earlier. I will…”?"
   - id: will_may
     type: choice
     options: [ { id: o1, label: will }, { id: o2, label: may } ]
-    prompt: "Choose one"
-  - { id: before, type: boolean, prompt: "Include “before”?" }
+    prompt: "“…and exhibits. After the People’s case, the defense (will/may) also present evidence.”: which?"
+  - id: before
+    type: boolean
+    prompt: "Include the bracketed “before” in “After you have heard all the evidence and [before] the attorneys have given…”?"
   - id: first_step_in_this
     type: boolean
     prompt: "Give the paragraph beginning “The first step in this process is the opening statements.”?"

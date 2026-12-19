@@ -17,22 +17,24 @@ questions:
       - { id: o2, label: manslaughter }
       - { id: o3, label: "attempted murder" }
       - { id: o4, label: "attempted voluntary manslaughter" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is not guilty of (murder/[or] manslaughter/attempted murder/[or] attempted voluntary manslaughter) if (he/she) (killed/attempted…”: which? (one or more)"
   - id: killed_attempted_kill
     type: choice
     options: [ { id: o1, label: killed }, { id: o2, label: "attempted to kill" } ]
-    prompt: "Choose one"
+    prompt: "“…murder/[or] attempted voluntary manslaughter) if (he/she) (killed/attempted to kill) someone while (acting as a…”: which?"
   - id: acting_as_peace_officer
     type: choice
     options:
       - { id: o1, label: "acting as a peace officer" }
       - { id: o2, label: "obeying a peace officer’s command for aid and assistance" }
-    prompt: "Choose one"
+    prompt: "“…if (he/she) (killed/attempted to kill) someone while (acting as a peace officer/obeying a peace officer’s command for aid and assistance). (A/An) [attempted] killing…”: which? (also used in 1 other place)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
-    prompt: "Choose one"
-  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
+    prompt: "“…a peace officer’s command for aid and assistance). (A/An) [attempted] killing is…”: which?"
+  - id: attempted
+    type: boolean
+    prompt: "Include the bracketed “attempted” in “…a peace officer’s command for aid and assistance). (A/An) [attempted] killing is justified, and…”? (also used in 3 other places)"
   - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
   - id: loss_consciousness
     type: multi
@@ -44,7 +46,7 @@ questions:
         label: "protracted loss or impairment of function of any bodily member or organ"
       - { id: o5, label: "a wound requiring extensive suturing" }
       - { id: o6, label: "serious disfigurement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Such an injury may include[, but is not limited to]: (loss of consciousness/concussion/bone fracture/protracted loss or impairment of….]”: which? (one or more)"
   - id: serious_bodily_injury_means
     type: boolean
     prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
@@ -69,7 +71,7 @@ questions:
   - id: murder_2
     type: multi
     options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…you must find the defendant not guilty of [attempted] (murder/[or] manslaughter).”: which? (one or more)"
 body:
   - - "The defendant is not guilty of "
     - any: murder

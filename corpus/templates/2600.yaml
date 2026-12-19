@@ -7,21 +7,27 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised September 2024"
-  body_sha256: ef819a1034373628ef5b26f0c063137896995ad956c35a6977058d072d89bbeb
+  body_sha256: "ef819a1034373628ef5b26f0c063137896995ad956c35a6977058d072d89bbeb"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The definition of bribe prints a comma after “opinion” outside the optional phrase (“decision, [or] opinion, [or ______ <insert …>] of the person”), so without that phrase the text reads “or opinion, of the person to whom the bribe is given”. Reproduced as printed."
+    evidence: "calcrim-2026, printed p. 1729, definition of bribe (“action, vote, decision, [or] opinion, [or ______ <insert description of alleged conduct at other proceeding>] of the person”)"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: giving
     type: multi
     options: [ { id: o1, label: giving }, { id: o2, label: offering } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (giving/[or] offering) a bribe to an executive…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 67”?"
   - id: gave
     type: multi
     options: [ { id: o1, label: gave }, { id: o2, label: offered } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (gave/[or] offered) a bribe to an executive…”: which? (one or more)"
   - id: someone_acting_on_officer
     type: boolean
     prompt: "Include “or someone acting on the officer’s behalf”?"
@@ -33,9 +39,10 @@ questions:
       - { id: o3, label: vote }
       - { id: o4, label: opinion }
       - { id: o5, label: "___" }
-    prompt: "Which apply? (one or more)"
-  - { id: or, type: boolean, prompt: "Include “or”?" }
-  - { id: or_2, type: boolean, prompt: "Include “or ___”?" }
+    prompt: "Element 2: “…intent to unlawfully influence that officer’s official (act[,]/decision[,]/vote[,]/opinion[,]/[or] ______ <insert description of alleged…”: which? (one or more)"
+  - id: or_2
+    type: boolean
+    prompt: "Definition of bribe: add “or ___” (other conduct at another proceeding) after “action, vote, decision, opinion”?"
   - id: act_2
     type: multi
     options:
@@ -44,12 +51,12 @@ questions:
       - { id: o3, label: vote }
       - { id: o4, label: opinion }
       - { id: o5, label: proceeding }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The official (act[,]/decision[,]/vote[,]/opinion[,]/[or] proceeding) the defendant sought to…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.title_e_g_police"
-    prompt: "Choose one"
+    prompt: "“*executive officer*[(A/An) ______ <insert title, e.g.,…”: which?"
   - id: is_executive_officer
     type: boolean
     prompt: "Include “(A/An) ___ is an executive officer.”?"
@@ -59,7 +66,7 @@ questions:
       - { id: o1, label: "accepted the bribe" }
       - { id: o2, label: "performed the requested act" }
       - { id: o3, label: "deliberately failed to perform a duty" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The executive officer does not need to have (accepted the bribe[,]/[or] performed the requested act[,]/[or] deliberately failed….]”: which? (one or more)"
   - id: executive_officer_does_not
     type: boolean
     prompt: "Include “The executive officer does not need to have (accepted the bribe[,]/[o…”?"
@@ -104,13 +111,14 @@ body:
   - - "As used here, "
     - { em: bribe }
     - " means something of present or future value or advantage, or a promise to give such a thing, that is given or offered with the corrupt intent to unlawfully influence the public or official action, vote, decision, "
-    - { opt: [ or ], if: or }
+    - { opt: [ or ], if: "!or_2" }
     - " opinion, "
     - opt:
         - "or "
         - field: "text.description_alleged_conduct_at"
           hint: "insert description of alleged conduct at other proceeding"
       if: or_2
+    - { erratum: e1, if: "!or_2" }
     - " of the person to whom the bribe is given."
   - - "A person acts with "
     - { em: "corrupt intent" }

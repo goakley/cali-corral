@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: removing }
       - { id: o2, label: depositing }
       - { id: o3, label: concealing }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (removing[,]/[or] depositing[,]/[or] concealing) property with intent to…”: which? (one or more)"
   - id: in_violation_revenue_taxation
     type: boolean
     prompt: "Include “in violation of Revenue and Taxation Code section 19705(a)(4)”?"
@@ -27,22 +27,22 @@ questions:
       - { id: o1, label: removed }
       - { id: o2, label: deposited }
       - { id: o3, label: concealed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (removed[,]/[or] deposited[,]/[or] concealed) (property[,]/[or]…”: which? (one or more)"
   - id: property
     type: multi
     options:
       - { id: o1, label: property }
       - { id: o2, label: goods }
       - { id: o3, label: commodities }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (removed[,]/[or] deposited[,]/[or] concealed) (property[,]/[or] goods[,]/[or] commodities)”: which? (one or more)"
   - id: imposed_on
     type: multi
     options: [ { id: o1, label: "imposed on" }, { id: o2, label: "legally authorized for" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “A tax was (imposed on/[or] legally authorized for) the (goods/[or] commodities)”: which? (one or more)"
   - id: goods
     type: multi
     options: [ { id: o1, label: goods }, { id: o2, label: commodities } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “A tax was (imposed on/[or] legally authorized for) the (goods/[or] commodities)”: which? (one or more)"
   - id: element_2_alternative
     type: choice
     options:
@@ -52,12 +52,14 @@ questions:
   - id: evade
     type: multi
     options: [ { id: o1, label: evade }, { id: o2, label: defeat } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “When the defendant acted, (he/she) intended to unlawfully (evade/[or] defeat) the (assessment/[or]…”: which? (one or more)"
   - id: assessment
     type: multi
     options: [ { id: o1, label: assessment }, { id: o2, label: collection } ]
-    prompt: "Which apply? (one or more)"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "Element 3: “…(he/she) intended to unlawfully (evade/[or] defeat) the (assessment/[or] collection) of [a] (tax[,]/additions to…”: which? (one or more)"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 3: “…(evade/[or] defeat) the (assessment/[or] collection) of [a] (tax[,]/additions to a…”?"
   - id: tax
     type: multi
     options:
@@ -65,7 +67,7 @@ questions:
       - { id: o2, label: "additions to a tax" }
       - { id: o3, label: penalty }
       - { id: o4, label: interest }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…defeat) the (assessment/[or] collection) of [a] (tax[,]/additions to a tax[,]/penalty[,]/[or] interest) imposed under the tax laws”: which? (one or more)"
   - id: levy_property_means_seize
     type: boolean
     prompt: "Give the paragraph beginning “To levy property means to seize, attach, or garnish the pro…”?"

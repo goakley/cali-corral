@@ -23,26 +23,27 @@ questions:
   - id: drove_vehicle_operated_vessel
     type: choice
     options: [ { id: o1, label: "drove a vehicle" }, { id: o2, label: "operated a vessel" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (drove a vehicle/operated a vessel)”: which?"
   - id: driving_that_vehicle_operating
     type: choice
     options: [ { id: o1, label: "driving that vehicle" }, { id: o2, label: "operating that vessel" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “While (driving that vehicle/operating that vessel), the defendant committed…”: which?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…vehicle/operating that vessel), the defendant committed (a/an) (misdemeanor[,]/[or]…”: which?"
+    articleFor: misdemeanor
   - id: misdemeanor
     type: multi
     options:
       - { id: o1, label: misdemeanor }
       - { id: o2, label: infraction }
       - { id: o3, label: "otherwise lawful act that might cause death" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…proved that the defendant committed at least one alleged (misdemeanor[,]/[or] infraction[,]/[or] otherwise lawful act that might cause death) and you all agree on which…”: which? (one or more) (also used in 1 other place)"
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
+    prompt: "“Participating in a sideshow; (and/or)”: which? (also used in 1 other place)"
   - id: gross_negligence_may_include
     type: boolean
     prompt: "Give the paragraph beginning “Gross negligence may include, based on the totality of the…”?"
@@ -67,11 +68,13 @@ questions:
   - id: misdemeanor_s
     type: multi
     options: [ { id: o1, label: "misdemeanor[s]" }, { id: o2, label: "infraction[s]" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…People allege that the defendant committed the following (misdemeanor[s]/[and] infraction[s]): ______ <insert…”: which? (one or more)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Give the paragraph beginning “The People allege that the defendant committed the followin…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “[The People [also] allege that the defendant…”?"
   - id: people_also_allege_that
     type: boolean
     prompt: "Include “The People [also] allege that the defendant committed the following o…”?"

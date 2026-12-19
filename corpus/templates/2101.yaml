@@ -19,16 +19,18 @@ questions:
     options:
       - { id: o1, label: "committed an illegal act" }
       - { id: o2, label: "neglected to perform a legal duty" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…was driving with that blood alcohol level, (he/she) also (committed an illegal act/[or] neglected to perform a legal duty)”: which? (one or more)"
   - id: illegal_act
     type: multi
     options: [ { id: o1, label: "illegal act" }, { id: o2, label: "failure to perform a legal duty" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “The defendant’s (illegal act/[or] failure to perform a legal duty) caused bodily injury to…”: which? (one or more)"
   - id: blood_breath
     type: choice
     options: [ { id: o1, label: blood }, { id: o2, label: breath } ]
-    prompt: "Choose one"
-  - { id: alleged, type: boolean, prompt: "Include “alleged”?" }
+    prompt: "“…beyond a reasonable doubt that a sample of the defendant’s (blood/breath) was taken within three hours…”: which?"
+  - id: alleged
+    type: boolean
+    prompt: "Include the bracketed “alleged” in “…was taken within three hours of the defendant’s [alleged] driving and that a chemical…”?"
   - id: if_people_have_proved
     type: boolean
     prompt: "Include “If the People have proved beyond a reasonable doubt that a sample of…”?"
@@ -38,38 +40,42 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Give the paragraph beginning “The People allege that the defendant committed the followin…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “[The People [also] allege that the defendant…”?"
   - id: duty_duties
     type: choice
     options: [ { id: o1, label: duty }, { id: o2, label: duties } ]
-    prompt: "Choose one"
+    prompt: "“…that the defendant failed to perform the following legal (duty/duties) while driving the vehicle:…”: which?"
   - id: duty_exercise_ordinary_care
     type: choice
     options:
       - id: o1
         label: "the duty to exercise ordinary care at all times and to maintain proper control…"
       - { id: o2, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…following legal (duty/duties) while driving the vehicle: (the duty to exercise ordinary care at all times and to maintain proper control of….]”: which?"
   - id: people_also_allege_that
     type: boolean
     prompt: "Include “The People [also] allege that the defendant failed to perform the fol…”?"
-  - { id: at_least, type: boolean, prompt: "Include “at least”?" }
+  - id: at_least
+    type: boolean
+    prompt: "Include the bracketed “at least” in “(committed [at least] one illegal act/[or] failed…”? (also used in 1 other place)"
   - id: committed_at_least
     type: multi
     options:
       - { id: o1, label: "committed [at least] one illegal act" }
       - { id: o2, label: "failed to perform [at least] one duty" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…you agree that the People have proved that the defendant (committed [at least] one illegal act/[or] failed to perform [at least] one duty).”: which? (one or more)"
   - id: act_defendant_committed
     type: multi
     options:
       - { id: o1, label: "act the defendant committed" }
       - { id: o2, label: "duty the defendant failed to perform" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[You must all agree on which (act the defendant committed/[or] duty the defendant failed to perform).]”: which? (one or more) (also used in 1 other place)"
   - id: you_must_all_agree
     type: boolean
     prompt: "Include “You must all agree on which (act the defendant committed/[or] duty th…”?"
@@ -86,7 +92,7 @@ questions:
         label: "does something that a reasonably careful person would not do in the same situat…"
       - id: o2
         label: "fails to do something that a reasonably careful person would do in the same sit…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…A person fails to exercise ordinary care if he or she (does something that a reasonably careful person would not do in the same….]”: which? (one or more)"
   - id: using_ordinary_care_means
     type: boolean
     prompt: "Include “Using ordinary care means using reasonable care to prevent reasonably…”?"

@@ -18,7 +18,7 @@ questions:
       - { id: o2, label: "money order" }
       - { id: o3, label: "traveler’s check" }
       - { id: o4, label: "warrant or county order" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The (check[,]/[or] money order[,]/[or] traveler’s check[,]/[or] warrant or county order) may be real or false.]”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 475(c)”?"
@@ -28,8 +28,10 @@ questions:
       - { id: o1, label: pass }
       - { id: o2, label: use }
       - { id: o3, label: "aid the passage or use of" }
-    prompt: "Which apply? (one or more)"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+    prompt: "Element 2: “…the defendant possessed the document, (he/she) intended to (pass[,]/[or] use[,]/[or] aid the passage or use of) the document in order to…”: which? (one or more)"
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -37,7 +39,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -46,14 +48,14 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
   - id: passes
     type: multi
     options: [ { id: o1, label: passes }, { id: o2, label: uses } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“A person (*passes*/[or] *uses*) a document if he or she…”: which? (one or more)"
   - id: it_is_not_necessary
     type: boolean
     prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
@@ -69,7 +71,7 @@ questions:
       - { id: o1, label: check }
       - { id: o2, label: "money order" }
       - { id: o3, label: "traveler’s check" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[If you find the defendant guilty of possessing a completed (check[,]/[or] money order[,]/[or] traveler’s check) with intent to defraud, you…”: which? (one or more) (also used in 2 other places)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of possessing a completed (check[,]/…”?"

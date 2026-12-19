@@ -7,33 +7,38 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: be2178cc9eecd9318b7f24845d3cba2a0410f430974a460d0f99f12cb055604c
+  body_sha256: "be2178cc9eecd9318b7f24845d3cba2a0410f430974a460d0f99f12cb055604c"
 review: "machine-checked"
 questions:
   - id: manslaughter_manslaughter
     type: choice
     options: [ { id: o1, label: "Manslaughter" }, { id: o2, label: manslaughter } ]
-    prompt: "Choose one"
+    prompt: "“(Murder/[and] (Manslaughter/manslaughter))(is/are)[a][s](murder/[and]…”: which?"
   - id: murder
     type: multi
     options: [ { id: o1, label: "Murder" }, { id: o2, label: "(Manslaughter/manslaughter)" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“Homicide is the killing of one human being by another. (Murder/[and] (Manslaughter/manslaughter)) (is/are) [a] type[s] of…”: which? (one or more)"
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "“…by another. (Murder/[and] (Manslaughter/manslaughter)) (is/are) [a] type[s] of homicide. The…”: which?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…(Murder/[and] (Manslaughter/manslaughter)) (is/are) [a] type[s] of homicide. The…”?"
+    suggest: { when: type_plural, then: false, else: true }
   - id: murder_2
     type: multi
     options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…will [also] instruct you on the different types of (murder/[and] manslaughter).]”: which? (one or more)"
   - id: manslaughter_is_lesser_offense
     type: boolean
     prompt: "Include “Manslaughter is a lesser offense to murder.”?"
   - id: homicide_can_be_lawful
     type: boolean
     prompt: "Include “A homicide can be lawful or unlawful. If a person kills with a legall…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…permissible excuse or justification for homicide.][I will [also] instruct you on the…”?"
   - id: i_will_also_instruct
     type: boolean
     prompt: "Include “I will [also] instruct you on the different types of (murder/[and] ma…”?"

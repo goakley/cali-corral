@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, June 2007, February 2015, February 2016, March 2018, September 2020, September 2022, October 2025, February 2026"
-  body_sha256: d3c977d53759a67a66301a21a027107eef29fd64919abced9a0056dca3edf3d4
+  body_sha256: "d3c977d53759a67a66301a21a027107eef29fd64919abced9a0056dca3edf3d4"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -20,7 +20,7 @@ questions:
       - { id: o1, label: orally }
       - { id: o2, label: "in writing" }
       - { id: o3, label: "by electronic communication device" }
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant made the threat (orally/in writing/by electronic communication device)”: which?"
   - id: intended_that_it_be
     type: boolean
     prompt: "Include “and intended that it be communicated to ___”?"
@@ -56,11 +56,11 @@ questions:
       - id: o3
         label: "[state administrative law] judge [of a federally recognized Indian tribe]"
       - { id: o4, label: "court commissioner" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…bodily injury of a person whom the defendant knew was a (state constitutional officer[,]/member of the legislature[,]/[state administrative….”: which? (one or more)"
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: "The" }, { id: o2, label: "A" } ]
-    prompt: "Choose one"
+    prompt: "“…a position established by the California constitution. (The/A) ______ <insert description,…”: which?"
   - id: state_constitutional_officer_is
     type: boolean
     prompt: "Include “A state constitutional officer is an elected or appointed official wh…”?"

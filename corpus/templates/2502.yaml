@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2015"
-  body_sha256: de01600d9e2692ba45f37d42936aa5362fd6f42e41ec5e36ecdfb4ffc520da15
+  body_sha256: "de01600d9e2692ba45f37d42936aa5362fd6f42e41ec5e36ecdfb4ffc520da15"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -21,18 +21,18 @@ questions:
       - { id: o5, label: giving }
       - { id: o6, label: lending }
       - { id: o7, label: transferring }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with unlawfully (possessing in a vehicle/carrying on (his/her) person/selling/offering or exposing… a switchblade knife [in…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 21510”?"
   - id: passenger
     type: multi
     options: [ { id: o1, label: "passenger’s" }, { id: o2, label: "driver’s" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “(possessed in the (passenger’s/[or] driver’s) area of a motor vehicle in a…”: which? (one or more)"
   - id: public_place_place_open
     type: choice
     options: [ { id: o1, label: "public place" }, { id: o2, label: "place open to the public" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…(passenger’s/[or] driver’s) area of a motor vehicle in a (public place/place open to the public)/carried on (his/her)…”: which?"
   - id: possessed_in_passenger_driver
     type: choice
     options:
@@ -44,20 +44,22 @@ questions:
       - { id: o5, label: gave }
       - { id: o6, label: lent }
       - { id: o7, label: transferred }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (possessed in the (passenger’s/[or] driver’s) area of a motor vehicle in a (public… a switchblade knife [to…”: which? (also used in 1 other place)"
   - { id: another_person, type: boolean, prompt: "Include “to another person”?" }
   - id: element_5
     type: boolean
     prompt: "Include element 5 (“The defendant intended to sell it”)?"
-  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “*or*” in “[The (*passenger’s*/[*or*] *driver’s*) *area* means…”?"
   - id: passenger_driver
     type: choice
     options: [ { id: o1, label: "passenger’s" }, { id: o2, label: "[or] driver’s" } ]
-    prompt: "Choose one"
+    prompt: "“[The (*passenger’s*/[*or*] *driver’s*) *area* means that part of a…”: which?"
   - id: driver
     type: multi
     options: [ { id: o1, label: driver }, { id: o2, label: passengers } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…that part of a motor vehicle that is designed to carry the (driver/[and] passengers), including the interior…”: which? (one or more)"
   - id: passenger_driver_area_means
     type: boolean
     prompt: "Include “The (passenger’s/[or] driver’s) area means that part of a motor vehic…”?"
@@ -67,7 +69,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -81,7 +83,7 @@ questions:
       - { id: o5, label: gave }
       - { id: o6, label: lent }
       - { id: o7, label: transferred }
-    prompt: "Choose one"
+    prompt: "“[The People allege that the defendant (possessed in a vehicle/carried/sold/offered or exposed for sale/gave/lent/transferred) the following switchblade…”: which? (also used in 2 other places)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant (possessed in a vehicle/carried/…”?"

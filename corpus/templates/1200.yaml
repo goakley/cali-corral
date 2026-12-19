@@ -22,7 +22,7 @@ questions:
       - { id: o3, label: enticed }
       - { id: o4, label: decoyed }
       - { id: o5, label: "seduced by false promises or misrepresentations" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (persuaded/hired/enticed/decoyed/[or] seduced by false promises or misrepresentations) a child younger than 14…”: which? (one or more)"
   - id: physical_psychological
     type: boolean
     prompt: "Include “physical or psychological”?"

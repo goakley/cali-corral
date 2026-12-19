@@ -14,7 +14,7 @@ questions:
   - id: escape
     type: multi
     options: [ { id: o1, label: escape }, { id: o2, label: "attempting to escape" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (escape/[or] attempting to escape) [in violation of Penal Code…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 4532”?"
@@ -24,22 +24,23 @@ questions:
       - { id: o1, label: "arrested and booked for" }
       - { id: o2, label: "charged with" }
       - { id: o3, label: "convicted of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “((arrested and booked for[,]/[or] charged with[,]/[or] convicted of) a (misdemeanor/felony)/commit…”: which? (one or more)"
   - id: misdemeanor_felony
     type: choice
     options: [ { id: o1, label: misdemeanor }, { id: o2, label: felony } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…booked for[,]/[or] charged with[,]/[or] convicted of) a (misdemeanor/felony)/committed by order of the…”: which? (also used in 2 other places)"
   - id: arrested_booked_for_charged
     type: choice
     options:
       - id: o1
         label: "(arrested and booked for[,]/[or] charged with[,]/[or] convicted of) a (misdemea…"
       - { id: o2, label: "committed by order of the juvenile court to an adult facility" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was a prisoner who had been ((arrested and booked for[,]/[or] charged with[,]/[or] convicted of) a…”: which?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant was confined in (a/an) (county jail/city…”: which?"
+    articleFor: county_jail_city_jail
   - id: county_jail_city_jail
     type: choice
     options:
@@ -48,7 +49,7 @@ questions:
       - { id: o3, label: prison }
       - { id: o4, label: "industrial farm" }
       - { id: o5, label: "industrial road camp" }
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant was confined in (a/an) (county jail/city jail/prison/industrial farm/industrial road camp)”: which? (also used in 2 other places)"
   - id: county_road_other_county
     type: multi
     options: [ { id: o1, label: "a county road" }, { id: o2, label: "(other) county work" } ]
@@ -56,15 +57,17 @@ questions:
   - id: officer
     type: multi
     options: [ { id: o1, label: "an officer" }, { id: o2, label: "a person" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A prisoner is in the *lawful custody* of (an officer/[or] a person) if the (officer/[or]…”: which? (one or more)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant was confined in (a/an) (county jail/city…”: which?"
+    articleFor: county_jail_city_jail
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant was confined in (a/an) (county jail/city…”: which?"
+    articleFor: county_jail_city_jail
   - id: element_2_alternative
     type: choice
     options:
@@ -79,7 +82,7 @@ questions:
   - id: escaped
     type: multi
     options: [ { id: o1, label: escaped }, { id: o2, label: "attempted to escape" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant (escaped/[or] attempted to escape) from the (jail/prison/farm/ca…”: which? (one or more) (also used in 6 other places)"
   - id: jail_prison_farm_camp
     type: choice
     options:
@@ -87,15 +90,15 @@ questions:
       - { id: o2, label: prison }
       - { id: o3, label: farm }
       - { id: o4, label: camp }
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant (escaped/[or] attempted to escape) from the (jail/prison/farm/camp)”: which? (also used in 2 other places)"
   - id: officer_2
     type: multi
     options: [ { id: o1, label: officer }, { id: o2, label: "person in charge of (him/her)" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…(escaped/[or] attempted to escape) from the custody of the (officer/[or] person in charge of (him/her)) while engaged in work at, or…”: which? (one or more)"
   - id: officer_3
     type: multi
     options: [ { id: o1, label: officer }, { id: o2, label: person } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the *lawful custody* of (an officer/[or] a person) if the (officer/[or] person), acting under legal…”: which? (one or more)"
   - id: element_3_alternative
     type: choice
     options:

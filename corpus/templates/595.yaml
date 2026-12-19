@@ -7,13 +7,13 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: df6d1858b0be7ec02a1f423e4d5604bd49e10abd3c764fda24ed13db28c2ad6d
+  body_sha256: "df6d1858b0be7ec02a1f423e4d5604bd49e10abd3c764fda24ed13db28c2ad6d"
 review: "machine-checked"
 questions:
   - id: q_65_55
     type: choice
     options: [ { id: o1, label: "65" }, { id: o2, label: "55" }, { id: o3, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant drove faster than (65/55/______ <insert other posted speed limit>) mph”: which?"
   - id: term_highway_describes_any
     type: boolean
     prompt: "Include “The term highway describes any area publicly maintained and open to t…”?"
@@ -26,14 +26,14 @@ questions:
       - id: o1
         label: "faster than a reasonable person would have driven considering the weather, visi…"
       - { id: o2, label: "at a speed that endangered the safety of other people or property" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant drove (faster than a reasonable person would have driven considering the weather,…”: which? (one or more)"
   - id: prove_that_defendant_committed_2
     type: boolean
     prompt: "Give the paragraph beginning “To prove that the defendant committed a violation of the ba…”?"
   - id: q_15_25
     type: choice
     options: [ { id: o1, label: "15" }, { id: o2, label: "25" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant drove faster than (15/25) mph”: which?"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The defendant’s rate of speed was faster than a r…”)?"

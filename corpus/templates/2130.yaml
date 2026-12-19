@@ -7,10 +7,12 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2009, March 2017, February 2025*"
-  body_sha256: c26203e696153b365fee6ac79e7c82d548125cb305246c5ffcf61fa0b3c1b437
+  body_sha256: "c26203e696153b365fee6ac79e7c82d548125cb305246c5ffcf61fa0b3c1b437"
 review: "machine-checked"
 questions:
-  - { id: lawfully, type: boolean, prompt: "Include “lawfully”?" }
+  - id: lawfully
+    type: boolean
+    prompt: "Include the bracketed “lawfully” in “The law requires that any driver who has been [lawfully] arrested submit to a…”?"
   - id: if_defendant_refused_submit
     type: boolean
     prompt: "Include “If the defendant refused to submit to such a test after a peace offic…”?"
@@ -19,7 +21,7 @@ questions:
     options:
       - { id: o1, label: "submit to a chemical test" }
       - { id: o2, label: "complete a chemical test" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant’s silence in response to an officer’s request to (submit to a chemical test/[or] complete a chemical test) may be a refusal. If you…”: which? (one or more)"
   - id: defendant_silence_in_response
     type: boolean
     prompt: "Include “A defendant’s silence in response to an officer’s request to (submit…”?"

@@ -23,7 +23,7 @@ questions:
   - id: convicted_found_have_committed
     type: choice
     options: [ { id: o1, label: "convicted of" }, { id: o2, label: "found to have committed" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was previously (convicted of/found to have committed) ______ <specify the offense…”: which?"
   - id: in_california_in_unincorporated
     type: choice
     options:
@@ -31,7 +31,7 @@ questions:
       - id: o2
         label: "in an unincorporated area or a city with no police department in ___ County, Ca…"
       - { id: o3, label: "on the campus or in the facilities of ___ in California" }
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant resided (in ______ <insert name of city>, California/in an unincorporated area or a city…”: which?"
   - { id: living_at, type: boolean, prompt: "Include “living at ___”?" }
   - id: police_chief_that_city
     type: choice
@@ -39,13 +39,13 @@ questions:
       - { id: o1, label: "police chief of that city" }
       - { id: o2, label: "sheriff of that county" }
       - { id: o3, label: "the police chief of that campus or its facilities" }
-    prompt: "Choose one"
+    prompt: "Element 4: “…willfully failed to register as a sex offender with the (police chief of that city/sheriff of that county/the police chief of that campus or… within five working days of…”: which? (also used in 2 other places)"
   - id: coming_into
     type: multi
     options:
       - { id: o1, label: "coming into" }
       - { id: o2, label: "changing (his/her) residence within" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “…that campus or its facilities) within five working days of (coming into/[or] changing (his/her) residence within) that (city/county/campus)”: which? (one or more)"
   - id: element_4_alternative
     type: choice
     options: [ { id: o1, label: "4A—change of residence" }, { id: o2, label: "4B—birthday" } ]

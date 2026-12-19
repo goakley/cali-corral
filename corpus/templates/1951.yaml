@@ -14,21 +14,21 @@ questions:
   - id: acquiring
     type: multi
     options: [ { id: o1, label: acquiring }, { id: o2, label: retaining } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with unlawfully (acquiring/[or] retaining) an access card [in violation…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 484e(c)”?"
   - id: acquired
     type: multi
     options: [ { id: o1, label: acquired }, { id: o2, label: retained } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (acquired/[or] retained) the following access cards:…”: which? (one or more) (also used in 2 other places)"
   - id: using_it
     type: multi
     options:
       - { id: o1, label: "using it" }
       - id: o2
         label: "selling or transferring it to someone other than the cardholder or issuer"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…retained) the access card, (he/she) intended to defraud by (using it[,]/[or] selling or transferring it to someone other than the cardholder or…”: which? (one or more)"
   - id: money
     type: multi
     options:
@@ -36,7 +36,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "anything of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…can be used, alone or with another access card, to obtain (money[,]/[or] goods[,]/[or] services[,]/[or] anything of value), or that can be used to…”: which? (one or more)"
   - id: other_than_transfer_originated
     type: boolean
     prompt: "Include “, other than a transfer originated solely by a paper document”?"
@@ -44,21 +44,25 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.description_e_g_atm"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert description,…”: which?"
   - id: is_access_card
     type: boolean
     prompt: "Include “(A/An) ___ is an access card.”?"
   - id: who_has_agreed_with
     type: boolean
     prompt: "Include “or who has agreed with a card issuer to pay debts arising from the is…”?"
-  - { id: person, type: boolean, prompt: "Include “or person”?" }
+  - id: person
+    type: boolean
+    prompt: "Include the bracketed “or person” in “A *card issuer* is a company [or person] [or the agent of a company…”?"
   - id: agent_company_person
     type: boolean
     prompt: "Include “or the agent of a company or person”?"
   - id: selling_means_exchanging_something
     type: boolean
     prompt: "Include “Selling means exchanging something for money, services, or anything o…”?"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money_2
     type: multi
     options:
@@ -66,7 +70,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -75,7 +79,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"

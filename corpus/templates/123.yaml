@@ -13,11 +13,11 @@ questions:
   - id: john_jane
     type: choice
     options: [ { id: o1, label: "John" }, { id: o2, label: "Jane" } ]
-    prompt: "Choose one"
+    prompt: "“((John/Jane) Doe/______ <insert other…”: which?"
   - id: john_jane_doe
     type: choice
     options: [ { id: o1, label: "(John/Jane) Doe" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“In this case, a person is called ((John/Jane) Doe/______ <insert other name used>). This name is used only to…”: which?"
   - id: fact_that_person_is
     type: boolean
     prompt: "Include “The fact that the person is identified in this way is not evidence. D…”?"

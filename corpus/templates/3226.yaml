@@ -27,7 +27,7 @@ questions:
   - id: suffered
     type: multi
     options: [ { id: o1, label: suffered }, { id: o2, label: "was threatened with suffering" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “______ <insert name of victim> (suffered/[or ]was threatened with suffering) a loss, injury, or harm as…”: which? (one or more)"
   - id: you_may_not_find
     type: boolean
     prompt: "Include “You may not find vulnerability based solely on ___, which is an eleme…”?"

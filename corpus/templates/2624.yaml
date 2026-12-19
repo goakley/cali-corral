@@ -14,68 +14,72 @@ questions:
   - id: using_force
     type: multi
     options: [ { id: o1, label: "using force" }, { id: o2, label: "threatening to use force" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (using force/[or] threatening to use force) against a witness [in…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 140(a)”?"
   - id: assistance
     type: multi
     options: [ { id: o1, label: assistance }, { id: o2, label: information } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…name/description of person allegedly targeted> gave (assistance/[or] information) to a (law enforcement…”: which? (one or more) (also used in 1 other place)"
   - id: law_enforcement_officer_public
     type: choice
     options: [ { id: o1, label: "law enforcement officer" }, { id: o2, label: "public prosecutor" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…targeted> gave (assistance/[or] information) to a (law enforcement officer/public prosecutor) in a (criminal case/juvenile…”: which?"
   - id: criminal_case_juvenile_court
     type: choice
     options: [ { id: o1, label: "criminal case" }, { id: o2, label: "juvenile court case" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…to a (law enforcement officer/public prosecutor) in a (criminal case/juvenile court case)”: which?"
   - id: used_force
     type: multi
     options:
       - { id: o1, label: "used force" }
       - { id: o2, label: "threatened to use force or violence against ___" }
       - { id: o3, label: "threatened to take, damage, or destroy the property of ___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant willfully (used force/[or] threatened to use force or violence against ______ <insert… because (he/she) had given…”: which? (one or more)"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant consciously disregarded a substanti…”)?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 3: “…risk that (his/her) conduct would be understood as [a] threat[s]”?"
+    suggest: { when: threat_plural, then: false, else: true }
   - id: force_violence_taking_damage
     type: choice
     options:
       - { id: o1, label: "force or violence" }
       - { id: o2, label: "taking, damage or destruction of property" }
-    prompt: "Choose one"
+    prompt: "Element 4: “…serious expression of intent to commit an act of unlawful (force or violence/taking, damage or destruction of property)”: which?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“[An officer or employee of (a/an) (local police department[,]/[…”: which?"
+    articleFor: local_police_department
   - id: local_police_department
     type: multi
     options:
       - { id: o1, label: "local police department" }
       - { id: o2, label: "sheriff’s office" }
       - { id: o3, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[An officer or employee of (a/an) (local police department[,]/[or] sheriff’s office[,]/[or] ______ <insert title of… is a *law enforcement…”: which? (one or more)"
   - id: officer_employee_local_police
     type: boolean
     prompt: "Include “An officer or employee of (a/an) (local police department[,]/[or] she…”?"
   - id: a_or_an_or
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an }, { id: o3, label: the } ]
-    prompt: "Choose one"
+    prompt: "“[A lawyer employed by (a/an/the) (district attorney’s…”: which?"
   - id: prosecutor_attorney
     type: choice
     options: [ { id: o1, label: "prosecutor’s" }, { id: o2, label: "attorney’s" } ]
-    prompt: "Choose one"
+    prompt: "“…office[,]/[or] Attorney General’s office[,]/[or] city (prosecutor’s/attorney’s) office) to prosecute cases…”: which?"
   - id: district_attorney_office
     type: multi
     options:
       - { id: o1, label: "district attorney’s office" }
       - { id: o2, label: "Attorney General’s office" }
       - { id: o3, label: "city (prosecutor’s/attorney’s) office" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A lawyer employed by (a/an/the) (district attorney’s office[,]/[or] Attorney General’s office[,]/[or] city… to prosecute cases is a…”: which? (one or more)"
   - id: lawyer_employed_by_district
     type: boolean
     prompt: "Include “A lawyer employed by (a/an/the) (district attorney’s office[,]/[or] A…”?"
@@ -195,5 +199,4 @@ body:
         - { agree: targeted_person, sg: was, pl: were }
         - " aware of the threat."
       if: people_do_not_need
-people:
-  targeted_person: { label: "Person allegedly targeted", uses: [ name ] }
+people: { targeted_person: { label: "Person allegedly targeted", uses: [ name ] } }

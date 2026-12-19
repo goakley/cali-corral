@@ -27,15 +27,17 @@ questions:
   - id: any
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: any } ]
-    prompt: "Choose one"
+    prompt: "“[For (the/any) count in which a greater and…”: which?"
   - id: for_any_count_in_2
     type: boolean
     prompt: "Include “For (the/any) count in which a greater and lesser crime is charged,”?"
   - id: each_2
     type: choice
     options: [ { id: o1, label: each }, { id: o2, label: the } ]
-    prompt: "Choose one"
-  - { id: each, type: boolean, prompt: "Include “each/the”?" }
+    prompt: "“…in which a greater and lesser crime is charged,](Y/y)[each/the]”: which?"
+  - id: each
+    type: boolean
+    prompt: "Include the bracketed “each/the” in “…will receive verdict forms of guilty and not guilty for [each/the] greater crime and lesser…”?"
   - { id: corresponding, type: boolean, prompt: "Include “corresponding”?" }
   - { id: for_those_charges, type: boolean, prompt: "Include “for those charges”?" }
   - id: for_any_count_in

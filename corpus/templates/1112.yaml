@@ -24,7 +24,7 @@ questions:
   - id: q_14_15
     type: choice
     options: [ { id: o1, label: "14" }, { id: o2, label: "15" } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “The child was (14/15) years old at the time of the…”: which?"
   - id: actually_arousing_appealing_gratifying
     type: boolean
     prompt: "Include “Actually arousing, appealing to, or gratifying the lust, passions, or…”?"

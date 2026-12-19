@@ -14,7 +14,7 @@ questions:
   - id: another_other
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
-    prompt: "Choose one"
+    prompt: "“…allegation that the defendant was previously convicted of (another/other) crime[s]. It has already…”: which?"
     suggest: { when: "priors>1", then: o2, else: o1 }
   - id: for_which_judgment_was
     type: boolean
@@ -33,7 +33,7 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…separately.] The People have the burden of proving (the/each) alleged conviction beyond a…”: which?"
     suggest: { when: "priors>1", then: o2, else: o1 }
   - id: for_any_alleged_conviction
     type: boolean

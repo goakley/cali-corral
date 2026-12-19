@@ -25,27 +25,27 @@ questions:
     options:
       - { id: o1, label: "threatened to unlawfully injure" }
       - { id: o2, label: "used force against" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (threatened to unlawfully injure/[or] used force against) (another person or someone…”: which? (one or more)"
   - id: another_person_someone
     type: multi
     options:
       - { id: o1, label: "another person or someone else" }
       - { id: o2, label: "the property of another person or someone else" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…(threatened to unlawfully injure/[or] used force against) (another person or someone else/[or] the property of another person or someone else)”: which? (one or more)"
   - id: that_person_relative_family
     type: boolean
     prompt: "Include “, or that person’s relative or family member,”?"
   - id: him_her_any_them
     type: choice
     options: [ { id: o1, label: him }, { id: o2, label: her }, { id: o3, label: "any of them" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…relative or family member,][or to expose or connect (him/her/any of them) with a (disgrace[,]/[or]…”: which?"
   - id: disgrace
     type: multi
     options:
       - { id: o1, label: disgrace }
       - { id: o2, label: crime }
       - { id: o3, label: deformity }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…to expose or connect (him/her/any of them) with a (disgrace[,]/[or] crime[,]/[or] deformity)]”: which? (one or more)"
   - id: expose_connect_him_her
     type: boolean
     prompt: "Include “or to expose or connect (him/her/any of them) with a (disgrace[,]/[or…”?"
@@ -59,19 +59,20 @@ questions:
   - id: making_threat
     type: multi
     options: [ { id: o1, label: "making the threat" }, { id: o2, label: "using force" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When (making the threat/[or] using force), the defendant intended to…”: which? (one or more)"
   - id: fear
     type: multi
     options: [ { id: o1, label: fear }, { id: o2, label: force } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…using force), the defendant intended to use that (fear/[or] force) to obtain the other person’s…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…force) to obtain the other person’s signature on (a/an) (document/check/______…”: which?"
+    articleFor: document_check
   - id: document_check
     type: choice
     options: [ { id: o1, label: document }, { id: o2, label: check }, { id: o3, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…force) to obtain the other person’s signature on (a/an) (document/check/______ <specify other paper or instrument>) that, if voluntarily signed,…”: which? (also used in 2 other places)"
   - id: debt_demand_charge_right
     type: choice
     options:
@@ -79,11 +80,11 @@ questions:
       - { id: o2, label: demand }
       - { id: o3, label: charge }
       - { id: o4, label: "right of legal action" }
-    prompt: "Choose one"
+    prompt: "Element 2: “…if voluntarily signed, would transfer property or create a (debt/demand/charge/right of legal action)”: which?"
   - id: threat
     type: multi
     options: [ { id: o1, label: threat }, { id: o2, label: "use of force" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “As a result of the (threat/[or] use of force), the other person signed the…”: which? (one or more)"
   - id: threatening_do_something_that
     type: boolean
     prompt: "Include “Threatening to do something that a person has a legal right to do is…”?"
@@ -93,7 +94,8 @@ questions:
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…interest so greatly that he or she would be likely to sign (a/an) (document/check/______…”: which?"
+    articleFor: document_check
   - id: secret_is_fact_that
     type: boolean
     prompt: "Give the paragraph beginning “A secret is a fact that:”?"

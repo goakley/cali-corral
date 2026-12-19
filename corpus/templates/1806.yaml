@@ -14,8 +14,10 @@ questions:
   - id: grand_petty_2
     type: choice
     options: [ { id: o1, label: grand }, { id: o2, label: petty } ]
-    prompt: "Choose one"
-  - { id: grand_petty, type: boolean, prompt: "Include “grand/petty”?" }
+    prompt: "“[in Count ______][grand/petty][in violation of Penal Code…”: which?"
+  - id: grand_petty
+    type: boolean
+    prompt: "Include the bracketed “grand/petty” in “The defendant is charged [in Count ______] with [grand/petty] theft by embezzlement [in…”?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 503”?"
@@ -24,11 +26,11 @@ questions:
   - id: converted_used
     type: choice
     options: [ { id: o1, label: converted }, { id: o2, label: used } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant fraudulently (converted/used) that property for (his/her)…”: which? (also used in 1 other place)"
   - id: it_its_use
     type: choice
     options: [ { id: o1, label: it }, { id: o2, label: "its use" } ]
-    prompt: "Choose one"
+    prompt: "Element 4: “…the property, (he/she) intended to deprive the owner of (it/its use)”: which?"
   - id: good_faith_belief_in
     type: boolean
     prompt: "Include “A good faith belief in acting with authorization to use the property…”?"
@@ -119,5 +121,4 @@ body:
       if: agent_is_someone_whom
   - - opt: [ "For petty theft, the property taken can be of any value, no matter how slight." ]
       if: for_petty_theft_property
-people:
-  owner: { label: "Owner (or owner’s agent)" }
+people: { owner: { label: "Owner (or owner’s agent)" } }

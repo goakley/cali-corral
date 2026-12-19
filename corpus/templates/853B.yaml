@@ -13,20 +13,20 @@ questions:
   - id: elders
     type: multi
     options: [ { id: o1, label: elders }, { id: o2, label: "dependent persons" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the defendant was disposed or inclined to commit abuse of (elders/[or] dependent persons), and based on that decision,…”: which? (one or more)"
   - { id: did_commit, type: boolean, prompt: "Include “and did commit”?" }
   - id: elder
     type: multi
     options: [ { id: o1, label: elder }, { id: o2, label: "dependent person" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant was likely to commit [and did commit] the other (elder/[or] dependent person) abuse offense[s] charged in…”: which? (one or more)"
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…is guilty of another crime. The People must still prove (the/each) (charge/[and] allegation)…”: which?"
   - id: charge
     type: multi
     options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of another crime. The People must still prove (the/each) (charge/[and] allegation) beyond a reasonable doubt.”: which? (one or more)"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
   - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
   - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }

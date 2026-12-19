@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New August 2015; Revised October 2025*"
-  body_sha256: ec2d55e4c4f8aa07c11e85956a83aeb64d51c96a21eb90fde95ea186dbdda20c
+  body_sha256: "ec2d55e4c4f8aa07c11e85956a83aeb64d51c96a21eb90fde95ea186dbdda20c"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…theft, please refer to the separate instructions that I (will give/have given) you on that crime.”: which?"
   - id: some_object_under_his
     type: boolean
     prompt: "Include “or some object under his or her control”?"

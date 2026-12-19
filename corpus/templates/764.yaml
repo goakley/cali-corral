@@ -13,19 +13,21 @@ questions:
   - id: defendant
     type: choice
     options: [ { id: o1, label: "the defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
-  - { id: each, type: boolean, prompt: "Include “each of”?" }
+    prompt: "“The People allege as an aggravating circumstance that (the defendant/______ <insert name of defendant>) committed ______ <insert…”: which? (also used in 3 other places)"
+  - id: each
+    type: boolean
+    prompt: "Include the bracketed “each of” in “…defendant/______ <insert name of defendant>) committed [each of] the alleged crime[s].…”?"
   - id: consider_each_alleged_crimes
     type: boolean
     prompt: "Include “Consider each of the alleged crimes separately.”?"
   - id: the_or_an
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…defendant/______ <insert name of defendant>) committed (the/an) alleged crime, you must…”: which? (also used in 1 other place)"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those)…”: which?"
   - id: decide_whether_defendant_committed
     type: boolean
     prompt: "Include “To decide whether the defendant committed ___, please refer to the se…”?"

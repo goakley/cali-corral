@@ -14,7 +14,9 @@ questions:
   - id: is_penal_institution
     type: boolean
     prompt: "Include “___ is a penal institution.”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “[A *penal institution* includes [a] (city jail/county jail/state…”?"
   - id: city_jail_county_jail
     type: choice
     options:
@@ -25,7 +27,7 @@ questions:
         label: "any facility, camp, hospital, or institution operated to confine, treat, employ…"
       - { id: o5, label: "federal prison" }
       - { id: o6, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *penal institution* includes [a] (city jail/county jail/state prison/any facility, camp, hospital, or institution….]”: which?"
   - id: penal_institution_includes_city
     type: boolean
     prompt: "Include “A penal institution includes [a] (city jail/county jail/state prison/…”?"

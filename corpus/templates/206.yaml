@@ -13,7 +13,7 @@ questions:
   - id: do_does
     type: choice
     options: [ { id: o1, label: do }, { id: o2, label: does } ]
-    prompt: "Choose one"
+    prompt: "“…defendant[s] ______ <insert names[s] of defendant[s]> (do/does) not need to be decided.”: which?"
   - { id: charge_plural, type: boolean, prompt: "Include the “s” in “charge[s]”?" }
   - { id: need_plural, type: boolean, prompt: "Include the “s” in “need[s]”?" }
 body:

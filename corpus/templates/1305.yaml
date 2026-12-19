@@ -19,7 +19,7 @@ questions:
     options:
       - { id: o1, label: "exercising his or her religion" }
       - { id: o2, label: "engaging in a religious service" }
-    prompt: "Choose one"
+    prompt: "Element 1: “…caused or attempted to cause a person to refrain from (exercising his or her religion/engaging in a religious service) by threatening to inflict an…”: which?"
   - id: element_4_alternative
     type: choice
     options: [ { id: o1, label: "A—Exercising religion" }, { id: o2, label: "B—Religious service" } ]

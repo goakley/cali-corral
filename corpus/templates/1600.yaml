@@ -21,14 +21,14 @@ questions:
       - { id: o1, label: take }
       - { id: o2, label: retain }
       - { id: o3, label: "resist an attempt to regain" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 5: “The defendant used force or fear to (take/[or] retain/[or] resist an attempt to regain) the property or to prevent…”: which? (one or more)"
   - id: deprive_owner_property
     type: multi
     options:
       - { id: o1, label: "to deprive the owner of the property permanently" }
       - id: o2
         label: "to remove the property from the owner’s possession for so extended a period of…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 6: “When the defendant used force or fear, (he/she) intended (to deprive the owner of the property permanently/[or] to remove the property from…”: which? (one or more)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of robbery, it is robbery of the sec…”?"
@@ -44,18 +44,18 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
   - id: store
     type: multi
     options: [ { id: o1, label: store }, { id: o2, label: business } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“A (store/[or] business) (employee/______ <insert…”: which? (one or more) (also used in 1 other place)"
   - id: employee
     type: choice
     options: [ { id: o1, label: employee }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“A (store/[or] business) (employee/______ <insert description>)”: which?"
   - id: store_business_employee
     type: boolean
     prompt: "Give the paragraph beginning “A (store/[or] business) (employee/___)”?"
@@ -66,7 +66,7 @@ questions:
       - { id: o2, label: "injury to the person’s family or property" }
       - id: o3
         label: "immediate injury to someone else present during the incident or to that person’…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[*Fear*, as used here, means fear of (injury to the person himself or herself[,]/[or] injury to the person’s family or….]”: which? (one or more)"
   - id: fear_as_used_here
     type: boolean
     prompt: "Include “Fear, as used here, means fear of (injury to the person himself or he…”?"

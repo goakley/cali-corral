@@ -14,21 +14,21 @@ questions:
   - id: death_serious_bodily_injury
     type: choice
     options: [ { id: o1, label: "the death of" }, { id: o2, label: "serious bodily injury to" } ]
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with causing (the death of/serious bodily injury to) a peace officer performing…”: which? (also used in 5 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 148.10”?"
   - id: defendant
     type: choice
     options: [ { id: o1, label: "the defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 5: “The detention and arrest of (the defendant/______ <insert name of person other than defendant who was arrested>) were lawful and there was…”: which?"
   - id: element_7
     type: boolean
     prompt: "Include element 7 (“The defendant did not act (in self-defense/[or] i…”)?"
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 7: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - id: willful_resistance_may_include
     type: boolean
     prompt: "Include “Willful resistance may include fleeing from the officer.”?"
@@ -43,7 +43,7 @@ questions:
         label: "protracted loss or impairment of function of any bodily member or organ"
       - { id: o5, label: "a wound requiring extensive suturing" }
       - { id: o6, label: "serious disfigurement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Such an injury may include[, but is not limited to]: (loss of consciousness/concussion/bone fracture/protracted loss or impairment of….]”: which? (one or more)"
   - id: serious_bodily_injury_means
     type: boolean
     prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
@@ -57,7 +57,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_peace_officer"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"
@@ -69,13 +69,13 @@ questions:
     options:
       - { id: o1, label: "unlawfully arresting or detaining someone" }
       - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not lawfully performing his or her duties if he or she is (unlawfully arresting or detaining someone/[or] using unreasonable or excessive…. Instruction 2670 explains…”: which? (one or more)"
   - id: when_arrest_detention
     type: multi
     options:
       - { id: o1, label: "when an arrest or detention is unlawful" }
       - { id: o2, label: "when force is unreasonable or excessive" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force in his or her duties). Instruction 2670 explains (when an arrest or detention is unlawful/[and] when force is unreasonable or excessive).]”: which? (one or more)"
   - id: peace_officer_is_not
     type: boolean
     prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"

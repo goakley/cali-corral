@@ -22,7 +22,7 @@ questions:
   - id: hide_evidence
     type: multi
     options: [ { id: o1, label: "hide evidence" }, { id: o2, label: "discourage a witness" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…from testifying[,]/[or] authorized another person to (hide evidence/[or] discourage a witness)), you may consider that…”: which? (one or more)"
   - id: tried_hide_evidence
     type: multi
     options:
@@ -30,7 +30,7 @@ questions:
       - { id: o2, label: "discouraged someone from testifying" }
       - id: o3
         label: "authorized another person to (hide evidence/[or] discourage a witness)"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[If you conclude that a defendant (tried to hide evidence[,]/discouraged someone from testifying[,]/[or] authorized…, you may consider that…”: which? (one or more)"
   - id: if_you_conclude_that
     type: boolean
     prompt: "Include “If you conclude that a defendant (tried to hide evidence[,]/discourag…”?"

@@ -14,7 +14,7 @@ questions:
   - id: explode
     type: multi
     options: [ { id: o1, label: explode }, { id: o2, label: ignite } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…exploding/[or] igniting/[or] attempting to (explode/[or] ignite))(an explosive/[or] a…”: which? (one or more) (also used in 4 other places)"
   - id: possessing
     type: multi
     options:
@@ -22,17 +22,17 @@ questions:
       - { id: o2, label: exploding }
       - { id: o3, label: igniting }
       - { id: o4, label: "attempting to (explode/[or] ignite)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (possessing/[or] exploding/[or] igniting/[or] attempting to (explode/[or] ignite)) (an explosive/[or] a…”: which? (one or more)"
   - id: explosive
     type: multi
     options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…igniting/[or] attempting to (explode/[or] ignite)) (an explosive/[or] a destructive device) with intent (to injure,…”: which? (one or more) (also used in 1 other place)"
   - id: injure_intimidate_terrify
     type: multi
     options:
       - { id: o1, label: "to injure, intimidate, or terrify another person" }
       - { id: o2, label: "to wrongfully damage or destroy someone else’s property" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…(an explosive/[or] a destructive device) with intent (to injure, intimidate, or terrify another person/[or] to wrongfully damage or… [in violation of Penal Code…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 18740”?"
@@ -43,7 +43,7 @@ questions:
       - { id: o2, label: exploded }
       - { id: o3, label: ignited }
       - { id: o4, label: "attempted to (explode/[or] ignite)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (possessed/[or] exploded/[or] ignited/[or] attempted to (explode/[or] ignite)) the following (explosive[s]/[…”: which? (one or more) (also used in 2 other places)"
   - id: explosive_is_any_substance
     type: boolean
     prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
@@ -60,7 +60,7 @@ questions:
   - id: explosive_2
     type: multi
     options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*explosive*/[and] *destructive device*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_explosive_destructive
     type: boolean
     prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
@@ -70,14 +70,14 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
   - id: explosive_s
     type: multi
     options: [ { id: o1, label: "explosive[s]" }, { id: o2, label: "destructive device[s]" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…attempted to (explode/[or] ignite)) the following (explosive[s]/[or] destructive device[s]): ______ <insert description…”: which? (one or more)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant (possessed/[or] exploded/[or] ig…”?"

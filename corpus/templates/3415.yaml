@@ -19,7 +19,7 @@ questions:
       - { id: o4, label: purchase }
       - { id: o5, label: obtain }
       - { id: o6, label: "give away to persons 21 years of age or older" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(Possess[,]/[or] process[,]/[or] transport[,]/[or] purchase[,]/[or] obtain[,]/[or]…, without receiving…”: which? (one or more) (also used in 1 other place)"
   - id: that_is_not_in
     type: boolean
     prompt: "Include “that is not in the form of concentrated cannabis.”?"
@@ -38,7 +38,7 @@ questions:
       - { id: o4, label: harvest }
       - { id: o5, label: dry }
       - { id: o6, label: process }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(Possess[,]/[or] plant[,]/[or] cultivate[,]/[or] harvest[,]/[or] dry[,]/[or] process) no more than six living…”: which? (one or more)"
   - id: possess_plant_cultivate_harvest
     type: boolean
     prompt: "Include “(Possess[,]/[or] plant[,]/[or] cultivate[,]/[or] harvest[,]/[or] dry[…”?"
@@ -56,7 +56,7 @@ questions:
       - { id: o6, label: manufacture }
       - id: o7
         label: "give away to persons 21 years of age or older without receiving compensation"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(Possess[,]/[or] transport[,]/[or] purchase[,]/[or] obtain[,]/[or] use[,]/[or]… cannabis accessories.]”: which? (one or more)"
   - id: possess_transport_purchase_obtain
     type: boolean
     prompt: "Include “(Possess[,]/[or] transport[,]/[or] purchase[,]/[or] obtain[,]/[or] us…”?"
@@ -73,14 +73,14 @@ questions:
       - { id: o8, label: harvest }
       - { id: o9, label: dry }
       - { id: o10, label: process }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a reasonable doubt that the defendant did not lawfully (possess[,]/[or] transport[,]/[or] purchase[,]/[or] obtain[,]/[or] give away[,]/[or]… (cannabis[,]/[or]…”: which? (one or more)"
   - id: cannabis
     type: multi
     options:
       - { id: o1, label: cannabis }
       - { id: o2, label: "concentrated cannabis" }
       - { id: o3, label: "cannabis products." }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…cultivate[,]/[or] harvest[,]/[or] dry[,]/[or] process) (cannabis[,]/[or] concentrated cannabis[,]/[or] cannabis products.) If the People have not met…”: which? (one or more)"
   - id: it_also_includes_every
     type: boolean
     prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"

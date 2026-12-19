@@ -21,14 +21,16 @@ questions:
     options:
       - { id: o1, label: "caused ___ to touch (his/her) own intimate part" }
       - { id: o2, label: "caused ___ to touch the intimate part of defendant [or someone else]" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…name of complaining witness> was restrained, the defendant (caused ______ <insert name of complaining witness> to touch (his/her) own intimate…”: which? (one or more)"
   - id: element_2_alternative
     type: choice
     options:
       - { id: o1, label: "2A—defendant touched" }
       - { id: o2, label: "2B—caused complaining witness to touch" }
     prompt: "Which alternative for element 2?"
-  - { id: or, type: boolean, prompt: "Include “or ___’s”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______’s <insert name or description…” in Element 2: “…witness> bare skin must have touched the defendant’s [or ______’s <insert name or description of third person>] intimate part either…”?"
   - id: person_does_not_unlawfully
     type: boolean
     prompt: "Include “A person does not unlawfully restrain someone if he or she only uses…”?"
@@ -41,7 +43,7 @@ questions:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
       - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “He or she intended to, and did in fact, (aid, facilitate, promote, encourage, or instigate the commission of the crime/[or]…”: which? (one or more)"
   - id: person_is_accomplice_if
     type: boolean
     prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"

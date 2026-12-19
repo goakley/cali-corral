@@ -31,11 +31,13 @@ questions:
   - id: defendant_is_charged_in
     type: boolean
     prompt: "Include “The defendant is charged [in Count ___] with ___.”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…with ______ <insert underlying crime>.] The defendant is [also] charged [in Count ______]…”?"
   - id: committing
     type: multi
     options: [ { id: o1, label: committing }, { id: o2, label: "attempting to commit" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “In (committing/[or] attempting to commit) ______ <insert underlying…”: which? (one or more)"
   - id: people_alleged_that_defendant
     type: boolean
     prompt: "Include “The People alleged that the defendant committed the following provoca…”?"
@@ -48,28 +50,30 @@ questions:
   - id: two
     type: choice
     options: [ { id: o1, label: two }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
-  - { id: and, type: boolean, prompt: "Include “and”?" }
+    prompt: "“…has been prosecuted for first degree murder under (two/______ <insert number>) theories: (1) ______ <insert…”: which?"
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “…deliberate, and premeditated (murder/attempted murder)”> [and] (2) ______ <insert second…”?"
   - { id: choice, type: boolean, prompt: "Include “___””?" }
   - id: both_all
     type: choice
     options: [ { id: o1, label: both }, { id: o2, label: "all ___." } ]
-    prompt: "Choose one"
+    prompt: "“…has different requirements, and I will instruct you on (both/all ______ <insert number>.)”: which?"
   - id: defendant_has_been_prosecuted
     type: boolean
     prompt: "Give the paragraph beginning “The defendant has been prosecuted for first degree murder u…”?"
   - id: murder_attempted_murder
     type: choice
     options: [ { id: o1, label: murder }, { id: o2, label: "attempted murder" } ]
-    prompt: "Choose one"
+    prompt: "“…People have proved that (his/her) provocative act was a (murder/attempted murder) committed willfully,…”: which? (also used in 1 other place)"
   - id: caused_was_were_intended
     type: choice
     options: [ { id: o1, label: caused }, { id: o2, label: "(was/were) intended to cause" } ]
-    prompt: "Choose one"
+    prompt: "“…to kill before committing the provocative act[s] that (caused/(was/were) intended to cause) death.”: which?"
   - id: killing_attempted_killing
     type: choice
     options: [ { id: o1, label: killing }, { id: o2, label: "attempted killing" } ]
-    prompt: "Choose one"
+    prompt: "“…whether to kill does not alone determine whether the (killing/attempted killing) is deliberate and…”: which?"
   - id: defendant_is_guilty_first
     type: boolean
     prompt: "Give the paragraph beginning “The defendant is guilty of first degree murder if the Peopl…”?"

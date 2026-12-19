@@ -14,7 +14,7 @@ questions:
   - id: great_bodily_harm
     type: multi
     options: [ { id: o1, label: "great bodily harm" }, { id: o2, label: death } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…[in Count ______] with child abuse likely to produce (great bodily harm/[or] death) [in violation of Penal Code…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 273a(a)”?"
@@ -32,25 +32,27 @@ questions:
       - { id: o1, label: suffer }
       - { id: o2, label: "be injured" }
       - { id: o3, label: "be endangered" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…on the child/[or] caused or permitted the child to (suffer/[or] be injured/[or] be endangered))(great bodily harm/[or]…”: which? (one or more) (also used in 1 other place)"
   - id: inflicted_pain_suffering
     type: multi
     options:
       - { id: o1, label: "inflicted pain or suffering on the child" }
       - id: o2
         label: "caused or permitted the child to (suffer/[or] be injured/[or] be endangered)"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (inflicted pain or suffering on the child/[or] caused or permitted the child to… under circumstances or…”: which? (one or more)"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant was criminally negligent when (he/s…”)?"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The defendant did not act while reasonably discip…”)?"
-  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “*or*” in “*likely to produce*(*great bodily harm*/[*or*] *death*)(great bodily…”?"
   - id: great_bodily_harm_death
     type: choice
     options: [ { id: o1, label: "great bodily harm" }, { id: o2, label: "[or] death" } ]
-    prompt: "Choose one"
+    prompt: "“The phrase *likely to produce* (*great bodily harm*/[*or*] *death*) means the probability of…”: which?"
   - id: under_law_person_becomes
     type: boolean
     prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"

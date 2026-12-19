@@ -31,7 +31,7 @@ questions:
       - { id: o1, label: dated }
       - { id: o2, label: "were married" }
       - { id: o3, label: "had been married" }
-    prompt: "Choose one"
+    prompt: "“[Evidence that the defendant and the person (dated/were married/had been married) is not enough by itself to…”: which?"
   - id: evidence_that_defendant_person
     type: boolean
     prompt: "Include “Evidence that the defendant and the person (dated/were married/had be…”?"
@@ -41,7 +41,7 @@ questions:
       - { id: o1, label: requested }
       - { id: o2, label: suggested }
       - { id: o3, label: communicated }
-    prompt: "Choose one"
+    prompt: "“[Evidence that the person (requested/suggested/communicated) that the defendant use a…”: which?"
   - id: evidence_that_person_requested
     type: boolean
     prompt: "Include “Evidence that the person (requested/suggested/communicated) that the…”?"

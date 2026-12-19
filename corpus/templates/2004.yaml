@@ -19,7 +19,7 @@ questions:
       - { id: o3, label: hiding }
       - { id: o4, label: abandoning }
       - { id: o5, label: "disposing of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (injuring[,]/[or] destroying[,]/[or] hiding[,]/[or] abandoning[,]/[or] disposing of) insured property with intent…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 548(a)”?"
@@ -31,19 +31,21 @@ questions:
       - { id: o3, label: hid }
       - { id: o4, label: abandoned }
       - { id: o5, label: "disposed of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (injured[,]/[or] destroyed[,]/[or] hid[,]/[or] abandoned[,]/[or] disposed of) property that was insured…”: which? (one or more)"
   - id: theft
     type: multi
     options:
       - { id: o1, label: theft }
       - { id: o2, label: embezzlement }
       - { id: o3, label: "any casualty other than fire" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…of) property that was insured against loss or damage from (theft[,]/[or] embezzlement[,]/[or] any casualty other than fire)”: which? (one or more)"
   - id: defraud
     type: multi
     options: [ { id: o1, label: defraud }, { id: o2, label: prejudice } ]
-    prompt: "Which apply? (one or more)"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+    prompt: "Element 2: “When the defendant did that act, (he/she) intended to (defraud/[or] prejudice) the insurer”: which? (one or more)"
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -51,7 +53,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -60,7 +62,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"

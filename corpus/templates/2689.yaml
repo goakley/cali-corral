@@ -23,7 +23,7 @@ questions:
     options:
       - { id: o1, label: "a registered student of the school" }
       - { id: o2, label: "a person engaged in lawful employee-related activity" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element (2/3): “The defendant was not (a registered student of the school/[or] a person engaged in lawful employee-related…”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

@@ -10,7 +10,9 @@ source:
   body_sha256: "d09d5c079fb85cbf98007953d12e6558b86bb8ae728e66c791e2b28e5ec6efa7"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged [in Count[s] ______[,]] [or of attempting to commit…”?"
   - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___[,]”?" }
   - id: attempting_commit_that_those
     type: boolean
@@ -23,7 +25,7 @@ questions:
     options:
       - { id: o1, label: convictions }
       - { id: o2, label: "sustained juvenile delinquency petitions" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…allegation that ______ <insert name of defendant>’s prior (convictions/[or] sustained juvenile delinquency petitions) are numerous or of…”: which? (one or more) (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
@@ -35,7 +37,7 @@ questions:
     options:
       - { id: o1, label: "criminal convictions" }
       - { id: o2, label: "sustained juvenile delinquency petitions" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant has numerous prior (criminal convictions/[or] sustained juvenile delinquency petitions)”: which? (one or more) (also used in 4 other places)"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
   - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
 body:

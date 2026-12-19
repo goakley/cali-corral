@@ -4,7 +4,7 @@
  */
 
 import { conditionRefs, evalCondition } from "./condition.ts";
-import type { Answer, RenderInput, Template } from "./types.ts";
+import type { Answer, Question, RenderInput, Template } from "./types.ts";
 
 // Words starting with a vowel letter that take "a", and consonant letters that take "an".
 const A_EXCEPTIONS = /^(uni|use|usu|uti|eu|one|once|ubiq|u\b)/i;
@@ -25,6 +25,20 @@ function fieldValue(path: string, input: RenderInput): string | undefined {
   return input.people[role]?.[prop];
 }
 
+/**
+ * The words a choice or multi question puts after an article: the chosen
+ * option's label (a multi's first chosen, in printed order). Nothing when
+ * the label doesn't start with a plain word ("[or] …", "(his/her) …",
+ * "___"), so no guess is made.
+ */
+function chosenWords(q: Question, input: RenderInput): string | undefined {
+  if (q.type !== "choice" && q.type !== "multi") return undefined;
+  const a = input.answers[q.id];
+  const picked = Array.isArray(a) ? a : [a];
+  const o = q.options.find((x) => picked.includes(x.id));
+  return o !== undefined && /^[A-Za-z]/.test(o.label) ? o.label : undefined;
+}
+
 /** Suggested answers for questions that can be inferred from case data. */
 export function suggestAnswers(t: Template, input: RenderInput): Record<string, Answer> {
   const out: Record<string, Answer> = {};
@@ -41,13 +55,14 @@ export function suggestAnswers(t: Template, input: RenderInput): Record<string, 
     if (q.suggest !== undefined) {
       const s = q.suggest;
       const answered = (a: Answer | undefined): boolean =>
-        typeof a === "number" || (Array.isArray(a) && a.length > 0);
+        typeof a === "number" || typeof a === "boolean" || (Array.isArray(a) && a.length > 0);
       if (conditionRefs(s.when).every((r) => answered(input.answers[r.q])))
         out[q.id] = evalCondition(s.when, { answers: input.answers, flags: {} }) ? s.then : s.else;
       continue;
     }
     if (q.type !== "choice" || q.articleFor === undefined) continue;
-    const v = fieldValue(q.articleFor, input);
+    const from = (t.questions ?? []).find((x) => x.id === q.articleFor);
+    const v = from !== undefined ? chosenWords(from, input) : fieldValue(q.articleFor, input);
     if (!v) continue;
     const want = article(v);
     const opt = q.options.find((o) => o.label.toLowerCase() === want);

@@ -22,22 +22,24 @@ questions:
   - id: defendant_is_charged_in
     type: boolean
     prompt: "Include “The defendant is charged [in Count ___] with ___.”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…with ______ <insert underlying crime>.] The defendant is [also] charged [in Count ______]…”?"
   - id: committing
     type: multi
     options: [ { id: o1, label: committing }, { id: o2, label: "attempting to commit" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…name[s] or description[s] of alleged provocateur[s]> in (committing/[or] attempting to commit) ______ <insert underlying…”: which? (one or more) (also used in 1 other place)"
   - id: committed
     type: multi
     options: [ { id: o1, label: committed }, { id: o2, label: "attempted to commit" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…name[s] or description[s] of alleged provocateur[s]> (committed/[or] attempted to commit). The defendant is subject to…”: which? (one or more) (also used in 1 other place)"
   - id: aid_facilitate_promote
     type: multi
     options:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of ___"
       - { id: o2, label: "participate in a criminal conspiracy to commit ___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant intended to, and did in fact, (aid, facilitate, promote, encourage, or instigate the commission of ______ <insert…”: which? (one or more)"
   - { id: will_be_committed, type: boolean, prompt: "Include “will be committed or”?" }
   - id: accomplice_does_not_need
     type: boolean
@@ -54,7 +56,7 @@ questions:
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…name[s] or description[s] of alleged provocateur[s]> (was/were) committing ______ <insert…”: which?"
   - id: if_you_decide_that_2
     type: boolean
     prompt: "Give the paragraph beginning “If you decide that the defendant is guilty of murder, you m…”?"

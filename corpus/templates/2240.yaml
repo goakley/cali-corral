@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised December 2008"
-  body_sha256: f0a64a6247b6c57b744f417a14267a6db263db70012a2b6579db1dbc082cf502
+  body_sha256: "f0a64a6247b6c57b744f417a14267a6db263db70012a2b6579db1dbc082cf502"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -19,7 +19,7 @@ questions:
     options:
       - { id: o1, label: "in court" }
       - { id: o2, label: "before a person authorized to receive a deposit of bail" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “(signed a written promise to appear (in court/[or] before a person authorized to receive a deposit of bail)/[or] received a lawfully…”: which? (one or more) (also used in 1 other place)"
   - id: signed_written_promise
     type: multi
     options:
@@ -27,7 +27,7 @@ questions:
         label: "signed a written promise to appear (in court/[or] before a person authorized to…"
       - id: o2
         label: "received a lawfully granted continuance of (his/her) promise to appear"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “In connection with that citation, the defendant (signed a written promise to appear (in court/[or] before a person authorized to…”: which? (one or more)"
   - id: it_does_not_matter
     type: boolean
     prompt: "Include “It does not matter whether the defendant was found guilty of the viol…”?"

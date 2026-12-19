@@ -7,11 +7,15 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2009, April 2010, September 2019"
-  body_sha256: b226f168f8927faac1a78d8aa2a826316bdccbfde55fd3dc2a84469a31bce62d
+  body_sha256: "b226f168f8927faac1a78d8aa2a826316bdccbfde55fd3dc2a84469a31bce62d"
 review: "machine-checked"
 questions:
-  - { id: the, type: boolean, prompt: "Include “the”?" }
-  - { id: choice, type: boolean, prompt: "Include “___”?" }
+  - id: the
+    type: boolean
+    prompt: "Include the bracketed “the” in “If [the] defendant [______ <insert…”?"
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “______ <insert name of defendant when…” in “If [the] defendant [______ <insert name of defendant when multiple defendants on trial>] made a false or misleading…”?"
   - id: you_may_not_consider
     type: boolean
     prompt: "Include “You may not consider the statement in deciding any other defendant’s…”?"

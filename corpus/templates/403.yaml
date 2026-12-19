@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, April 2010, February 2015, September 2019, September 2023"
-  body_sha256: aa0b349aabf2397ba3299e56f3b4150d85f49a49776adb80d92dd8741409df06
+  body_sha256: "aa0b349aabf2397ba3299e56f3b4150d85f49a49776adb80d92dd8741409df06"
 review: "machine-checked"
 questions:
   - id: before_you_may_decide
@@ -19,7 +19,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - id: people_are_alleging_that
     type: boolean
     prompt: "Give the paragraph beginning “The People are alleging that the defendant originally inten…”?"

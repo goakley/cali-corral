@@ -20,7 +20,7 @@ questions:
     options:
       - { id: o1, label: "mental disorder" }
       - { id: o2, label: "developmental or physical disability" }
-    prompt: "Choose one"
+    prompt: "Element 2: “The other person had a (mental disorder/developmental or physical disability) that prevented (him/her)…”: which? (also used in 1 other place)"
   - id: ejaculation_is_not_required
     type: boolean
     prompt: "Include “Ejaculation is not required.”?"

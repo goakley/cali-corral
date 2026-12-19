@@ -10,7 +10,9 @@ source:
   body_sha256: "a64b7d716bfb623ebb5c6b983fa2d5781e379d902638757e530d53ed513b83aa"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"

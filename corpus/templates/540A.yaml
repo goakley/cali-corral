@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2010, August 2013, September 2019, March 2023, February 2026*"
-  body_sha256: e1f68e332d710153a814f4ea720a4a47a93a989abf2117f1799390c42735d4c0
+  body_sha256: "e1f68e332d710153a814f4ea720a4a47a93a989abf2117f1799390c42735d4c0"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -16,18 +16,18 @@ questions:
   - id: an_or_the
     type: choice
     options: [ { id: o1, label: an }, { id: o2, label: the } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…from Pen. Code, § 189>, the defendant personally committed (an/the) act[s] that directly caused…”: which?"
   - id: who_was_actual_killer
     type: boolean
     prompt: "Include “who was the actual killer”?"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…§ 189>, please refer to the separate instructions that I (will give/have given) you on (that/those)…”: which?"
   - id: felony_felonies
     type: choice
     options: [ { id: o1, label: felony }, { id: o2, label: felonies } ]
-    prompt: "Choose one"
+    prompt: "“[The defendant must have intended to commit the (felony/felonies) of ______ <insert felony or…”: which? (also used in 2 other places)"
   - id: defendant_must_have_intended
     type: boolean
     prompt: "Include “The defendant must have intended to commit the (felony/felonies) of _…”?"
@@ -40,7 +40,7 @@ questions:
   - id: victim_intended_victim
     type: choice
     options: [ { id: o1, label: victim }, { id: o2, label: "intended victim" } ]
-    prompt: "Choose one"
+    prompt: "“[It is not required that the person killed be the (victim/intended victim) of the (felony/felonies).]”: which?"
   - id: it_is_not_required_2
     type: boolean
     prompt: "Include “It is not required that the person killed be the (victim/intended vic…”?"

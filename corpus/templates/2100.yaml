@@ -14,15 +14,17 @@ questions:
   - id: driving_vehicle_operating_vessel
     type: choice
     options: [ { id: o1, label: "driving a vehicle" }, { id: o2, label: "operating a vessel" } ]
-    prompt: "Choose one"
-  - { id: combined, type: boolean, prompt: "Include “combined”?" }
+    prompt: "“…care at all times and to maintain proper control of the (vehicle/vessel)/______ <insert other duty or…”: which?"
+  - id: combined
+    type: boolean
+    prompt: "Include the bracketed “combined” in “…while (driving a vehicle/operating a vessel) under the [combined] influence of (an alcoholic…”? (also used in 1 other place)"
   - id: alcoholic_beverage
     type: multi
     options:
       - { id: o1, label: "an alcoholic beverage" }
       - { id: o2, label: "a drug" }
       - { id: o3, label: "an alcoholic beverage and a drug" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a vessel) under the [combined] influence of (an alcoholic beverage/[or] a drug/[or] an alcoholic beverage and a drug) [in violation of Vehicle…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_vehicle_code
     type: boolean
     prompt: "Include “in violation of Vehicle Code section 23153(a)/(f)/(g)”?"
@@ -36,32 +38,34 @@ questions:
   - id: drove_vehicle_operated_vessel
     type: choice
     options: [ { id: o1, label: "drove a vehicle" }, { id: o2, label: "operated a vessel" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (drove a vehicle/operated a vessel)”: which? (also used in 1 other place)"
   - id: committed_illegal_act
     type: multi
     options:
       - { id: o1, label: "committed an illegal act" }
       - { id: o2, label: "neglected to perform a legal duty" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…a vessel) under the influence, the defendant also (committed an illegal act/[or] neglected to perform a legal duty)”: which? (one or more)"
   - id: illegal_act
     type: multi
     options: [ { id: o1, label: "illegal act" }, { id: o2, label: "failure to perform a legal duty" } ]
-    prompt: "Which apply? (one or more)"
-  - { id: consuming, type: boolean, prompt: "Include “or consuming”?" }
+    prompt: "Element 4: “The defendant’s (illegal act/[or] failure to perform a legal duty) caused bodily injury to…”: which? (one or more)"
+  - id: consuming
+    type: boolean
+    prompt: "Include the bracketed “or consuming” in “*under the influence*(drinking [or consuming] an alcoholic beverage/[and/or…”?"
   - id: drinking_consuming_alcoholic
     type: multi
     options:
       - { id: o1, label: "drinking [or consuming] an alcoholic beverage" }
       - { id: o2, label: "taking a drug" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“A person is *under the influence* if, as a result of (drinking [or consuming] an alcoholic beverage/[and/or] taking a drug), his or her mental or…”: which? (one or more)"
   - id: drive_vehicle_operate_vessel
     type: choice
     options: [ { id: o1, label: "drive a vehicle" }, { id: o2, label: "operate a vessel" } ]
-    prompt: "Choose one"
+    prompt: "“…that it would appreciably impair his or her ability to (drive a vehicle/operate a vessel) as an ordinarily cautious…”: which? (also used in 2 other places)"
   - id: alcoholic_beverage_2
     type: multi
     options: [ { id: o1, label: "an alcoholic beverage" }, { id: o2, label: "a drug" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…whether the person is or is not under the influence of (an alcoholic beverage/[or] a drug) [or under the combined…”: which? (one or more)"
   - id: under_combined_influence_alcoholic
     type: boolean
     prompt: "Include “or under the combined influence of an alcoholic beverage and a drug”?"
@@ -83,42 +87,46 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Give the paragraph beginning “The People allege that the defendant committed the followin…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “[The People [also] allege that the defendant…”?"
   - id: duty_duties
     type: choice
     options: [ { id: o1, label: duty }, { id: o2, label: duties } ]
-    prompt: "Choose one"
+    prompt: "“…that the defendant failed to perform the following legal (duty/duties) while (driving the…”: which?"
   - id: driving_vehicle_operating_vessel_2
     type: choice
     options: [ { id: o1, label: "driving the vehicle" }, { id: o2, label: "operating the vessel" } ]
-    prompt: "Choose one"
+    prompt: "“…failed to perform the following legal (duty/duties) while (driving the vehicle/operating the vessel): (the duty to exercise…”: which?"
   - id: duty_exercise_ordinary_care
     type: choice
     options:
       - id: o1
         label: "the duty to exercise ordinary care at all times and to maintain proper control…"
       - { id: o2, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…while (driving the vehicle/operating the vessel): (the duty to exercise ordinary care at all times and to maintain proper control of….]”: which?"
   - id: people_also_allege_that
     type: boolean
     prompt: "Include “The People [also] allege that the defendant failed to perform the fol…”?"
-  - { id: at_least, type: boolean, prompt: "Include “at least”?" }
+  - id: at_least
+    type: boolean
+    prompt: "Include the bracketed “at least” in “(committed [at least] one illegal act/[or] failed…”? (also used in 1 other place)"
   - id: committed_at_least
     type: multi
     options:
       - { id: o1, label: "committed [at least] one illegal act" }
       - { id: o2, label: "failed to perform [at least] one duty" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…you agree that the People have proved that the defendant (committed [at least] one illegal act/[or] failed to perform [at least] one duty).”: which? (one or more)"
   - id: act_defendant_committed
     type: multi
     options:
       - { id: o1, label: "act the defendant committed" }
       - { id: o2, label: "duty the defendant failed to perform" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[You must all agree on which (act the defendant committed/[or] duty the defendant failed to perform).]”: which? (one or more) (also used in 1 other place)"
   - id: you_must_all_agree
     type: boolean
     prompt: "Include “You must all agree on which (act the defendant committed/[or] duty th…”?"
@@ -135,7 +143,7 @@ questions:
         label: "does something that a reasonably careful person would not do in the same situat…"
       - id: o2
         label: "fails to do something that a reasonably careful person would do in the same sit…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…A person fails to exercise ordinary care if he or she (does something that a reasonably careful person would not do in the same….]”: which? (one or more)"
   - id: using_ordinary_care_means
     type: boolean
     prompt: "Include “Using ordinary care means using reasonable care to prevent reasonably…”?"
@@ -151,7 +159,7 @@ questions:
   - id: alcoholic_beverage_3
     type: multi
     options: [ { id: o1, label: "an alcoholic beverage" }, { id: o2, label: "a drug" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[If the defendant was under the influence of (an alcoholic beverage/[and/or] a drug), then it is not a defense…”: which? (one or more)"
   - id: if_defendant_was_under
     type: boolean
     prompt: "Include “If the defendant was under the influence of (an alcoholic beverage/[a…”?"

@@ -9,7 +9,10 @@ source:
   revision_line: "New January 2006"
   body_sha256: "1d4316cc95a67a94a11d86a099abd98e661df78622bc4bcb30dec52a5c6d2241"
 review: "machine-checked"
-questions: [ { id: allegedly, type: boolean, prompt: "Include “allegedly”?" } ]
+questions:
+  - id: allegedly
+    type: boolean
+    prompt: "Include the bracketed “allegedly” in “…(his/her) opinion of the value of the property (he/she) [allegedly] owned. In considering the…”?"
 body:
   - - "A witness gave "
     - { pronoun: witness, forms: [ his, her ] }
@@ -20,5 +23,4 @@ body:
     - " owned. In considering the opinion, you may but are not required to accept it as true or correct. Consider the reasons the witness gave for any opinion, the facts or information on which "
     - { pronoun: witness, forms: [ he, she ] }
     - " relied in forming that opinion, and whether the information on which the witness relied was true and accurate. You may disregard all or any part of an opinion that you find unbelievable or unreasonable. You may give the opinion whatever weight, if any, you believe it deserves."
-people:
-  witness: { label: "Witness who gave the opinion of value" }
+people: { witness: { label: "Witness who gave the opinion of value" } }

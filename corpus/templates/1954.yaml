@@ -7,21 +7,21 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: c2af347cfe6c2f4ce88594dcf1aeacebafa2268cf5ae68f0755b8bdb6388d929
+  body_sha256: "c2af347cfe6c2f4ce88594dcf1aeacebafa2268cf5ae68f0755b8bdb6388d929"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: using
     type: multi
     options: [ { id: o1, label: using }, { id: o2, label: "attempting to use" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (using/[or] attempting to use) a counterfeit access card…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 484f(a)”?"
   - id: used
     type: multi
     options: [ { id: o1, label: used }, { id: o2, label: "attempted to use" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (used/[or] attempted to use) the following counterfeit…”: which? (one or more) (also used in 2 other places)"
   - id: money
     type: multi
     options:
@@ -29,7 +29,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "anything of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…can be used, alone or with another access card, to obtain (money[,]/[or] goods[,]/[or] services[,]/[or] anything of value), or that can be used to…”: which? (one or more)"
   - id: other_than_transfer_originated
     type: boolean
     prompt: "Include “, other than a transfer originated solely by a paper document”?"
@@ -37,11 +37,13 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.description_e_g_atm"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert description,…”: which?"
   - id: is_access_card
     type: boolean
     prompt: "Include “(A/An) ___ is an access card.”?"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money_2
     type: multi
     options:
@@ -49,7 +51,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_unincorporated
     type: choice
     options:
@@ -58,7 +60,7 @@ questions:
       - { id: o3, label: "an unincorporated business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/an unincorporated business/an association/the….]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -68,7 +70,7 @@ questions:
   - id: uses
     type: multi
     options: [ { id: o1, label: uses }, { id: o2, label: "attempts to use" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“A person (*uses*/[or] *attempts to use*) a counterfeit access card if…”: which? (one or more)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant (used/[or] attempted to use) the…”?"

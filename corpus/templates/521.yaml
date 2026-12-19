@@ -7,19 +7,23 @@ source:
   file: "calcrim-2026-supplement"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, June 2007, April 2010, October 2010, February 2012, February 2013, February 2015, August 2015, September 2017, September 2022, September 2023, October 2026*"
-  body_sha256: dea7525ad00e1fd5ace980da05c58d739d84641204281d945d521bcaf31987fb
+  body_sha256: "dea7525ad00e1fd5ace980da05c58d739d84641204281d945d521bcaf31987fb"
 review: "machine-checked"
 questions:
   - id: two
     type: choice
     options: [ { id: o1, label: two }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
-  - { id: and, type: boolean, prompt: "Include “and”?" }
-  - { id: choice, type: boolean, prompt: "Include “___”?" }
+    prompt: "“…has been prosecuted for first degree murder under (two/______ <insert number>) theories: (1) ______ <insert…”: which?"
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “…“the murder was willful, deliberate, and premeditated”> [and] (2) ______ <insert second…”? (also used in 1 other place)"
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “______ <insert additional theories>” in “…e.g., “the murder was committed by lying in wait”> [and] [______ <insert additional theories>].”?"
   - id: both_all
     type: choice
     options: [ { id: o1, label: both }, { id: o2, label: "all ___" } ]
-    prompt: "Choose one"
+    prompt: "“…has different requirements, and I will instruct you on (both/all ______ <insert number>).”: which?"
   - id: each_theory_first_degree
     type: boolean
     prompt: "Give the paragraph beginning “Each theory of first degree murder has different requiremen…”?"
@@ -56,7 +60,9 @@ questions:
   - id: explosive_is_any_substance
     type: boolean
     prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “[An *explosive* is [also] any substance whose main…”?"
   - id: explosive_is_also_any
     type: boolean
     prompt: "Include “An explosive is [also] any substance whose main purpose is to be comb…”?"
@@ -85,7 +91,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“A *motor vehicle* includes (a/an) (passenger vehicle/motorcycle…”: which?"
+    articleFor: passenger_vehicle_motorcycle_motor
   - id: passenger_vehicle_motorcycle_motor
     type: choice
     options:
@@ -97,7 +104,7 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“A *motor vehicle* includes (a/an) (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….”: which?"
   - id: defendant_is_guilty_first_7
     type: boolean
     prompt: "Give the paragraph beginning “The defendant is guilty of first degree murder if the Peopl…”?"

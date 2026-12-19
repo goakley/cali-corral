@@ -13,18 +13,20 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…the other defendant[s], then you must return a verdict for (the/each) defendant on whose sentence…”: which?"
   - id: both_all
     type: choice
     options: [ { id: o1, label: both }, { id: o2, label: all } ]
-    prompt: "Choose one"
+    prompt: "“[during (both/all) phases of the trial][except…”: which?"
   - id: during_both_all_phases
     type: boolean
     prompt: "Include “during (both/all) phases of the trial”?"
   - id: except_for_items_evidence
     type: boolean
     prompt: "Include “except for the items of evidence I specifically instructed you not to…”?"
-  - { id: more, type: boolean, prompt: "Include “or more”?" }
+  - id: more
+    type: boolean
+    prompt: "Include the bracketed “or more” in “…defendant. If you cannot agree on the sentence[s] for one [or more] defendant[s] but you do…”?"
   - id: you_must_separately_consider
     type: boolean
     prompt: "Include “You must separately consider which sentence to impose on each defenda…”?"

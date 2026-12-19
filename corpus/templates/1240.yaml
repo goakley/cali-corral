@@ -21,7 +21,7 @@ questions:
       - { id: o1, label: restrained }
       - { id: o2, label: confined }
       - { id: o3, label: detained }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…confined[,]/[or] detained)[or caused that person to be (restrained[,]/[or] confined[,]/[or] detained)](violence[,]/[or]…”: which? (one or more)"
   - id: caused_that_person_be
     type: boolean
     prompt: "Include “or caused that person to be (restrained[,]/[or] confined[,]/[or] deta…”?"
@@ -32,7 +32,7 @@ questions:
       - { id: o2, label: menace }
       - { id: o3, label: fraud }
       - { id: o4, label: deceit }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…to be (restrained[,]/[or] confined[,]/[or] detained)] by (violence[,]/[or] menace/[or] fraud[,]/[or] deceit)”: which? (one or more)"
   - id: including_use_deadly_weapon
     type: boolean
     prompt: "Include “, including use of a deadly weapon”?"

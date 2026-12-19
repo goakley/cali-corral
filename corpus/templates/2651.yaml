@@ -14,14 +14,14 @@ questions:
   - id: prevent
     type: multi
     options: [ { id: o1, label: prevent }, { id: o2, label: deter } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with trying to (prevent/[or] deter) an executive officer from…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 69”?"
   - id: violence
     type: multi
     options: [ { id: o1, label: violence }, { id: o2, label: "a threat of violence" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully and unlawfully used (violence/[or] a threat of violence) to try to (prevent/[or]…”: which? (one or more)"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“A reasonable person in a similar situation with s…”)?"
@@ -29,7 +29,7 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.title_e_g_peace"
-    prompt: "Choose one"
+    prompt: "“*executive officer*[(A/An) ______ <insert title, e.g.,…”: which?"
   - id: is_executive_officer
     type: boolean
     prompt: "Include “(A/An) ___ is an executive officer.”?"
@@ -52,7 +52,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_officer_specified_in"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"
@@ -61,13 +61,13 @@ questions:
     options:
       - { id: o1, label: "unlawfully arresting or detaining someone" }
       - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not lawfully performing his or her duties if he or she is (unlawfully arresting or detaining someone/[or] using unreasonable or excessive…. Instruction 2670 explains…”: which? (one or more)"
   - id: when_arrest_detention
     type: multi
     options:
       - { id: o1, label: "when an arrest or detention is unlawful" }
       - { id: o2, label: "when force is unreasonable or excessive" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force in his or her duties). Instruction 2670 explains (when an arrest or detention is unlawful/[and] when force is unreasonable or excessive).]”: which? (one or more)"
   - id: peace_officer_is_not
     type: boolean
     prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"

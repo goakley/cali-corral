@@ -25,11 +25,11 @@ questions:
     options:
       - { id: o1, label: "cruel or inhuman physical punishment" }
       - { id: o2, label: "an injury" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully inflicted (cruel or inhuman physical punishment/[and/or] an injury) on a child”: which? (one or more)"
   - id: punishment
     type: multi
     options: [ { id: o1, label: punishment }, { id: o2, label: injury } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The (punishment/[and/or] injury) inflicted by the defendant…”: which? (one or more) (also used in 4 other places)"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“When the defendant acted, (he/she) was not reason…”)?"

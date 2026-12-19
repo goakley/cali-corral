@@ -20,7 +20,7 @@ questions:
   - id: blank
     type: multi
     options: [ { id: o1, label: blank }, { id: o2, label: unfinished } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant is charged [in Count ______] with possessing a (blank/[or] unfinished) (check[,]/[or] note[,]/[or]…”: which? (one or more) (also used in 1 other place)"
   - id: check
     type: multi
     options:
@@ -29,12 +29,14 @@ questions:
       - { id: o3, label: "money order" }
       - { id: o4, label: "traveler’s check" }
       - { id: o5, label: "bank bill" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The (check[,]/[or] note[,]/[or] money order[,]/[or] traveler’s check[,]/[or] bank bill) may be real or fictitious.]”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 475(b)”?"
   - { id: aid_completion, type: boolean, prompt: "Include “or aid the completion of”?" }
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -42,7 +44,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -51,7 +53,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"

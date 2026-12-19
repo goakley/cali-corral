@@ -12,18 +12,22 @@ review: "machine-checked"
 errata:
   - id: e1
     kind: structure
-    note: "The definition of abuse prints “(physical abuse[,] [or] sexual abuse[,]/[or] neglect[,]/ …)”, with no “/” before “[or] sexual abuse”. Read as separate options, like the rest of the list, so either can be chosen alone. Proposed reading; not yet reviewed by the attorney."
+    note: "The definition of abuse prints “(physical abuse[,] [or] sexual abuse[,]/[or] neglect[,]/ …)”, with no “/” before “[or] sexual abuse”. Read as separate options, like the rest of the list, so either can be chosen alone (attorney, 2026-12-19)."
     evidence: "calcrim-2026, printed p. 580, line 9 (“means (physical abuse[,] [or] sexual”)"
     status: confirmed
     audience: internal
 questions:
-  - { id: may_have, type: boolean, prompt: "Include “may have”?" }
+  - id: may_have
+    type: boolean
+    prompt: "Include the bracketed “may have” in “The People presented evidence that the defendant [may have] committed abuse of (an…”?"
   - id: elder_dependent_person
     type: choice
     options: [ { id: o1, label: "an elder" }, { id: o2, label: "a dependent person" } ]
-    prompt: "Choose one"
+    prompt: "“…evidence that the defendant [may have] committed abuse of (an elder/a dependent person) that was not charged in this…”: which? (also used in 5 other places)"
   - { id: specifically, type: boolean, prompt: "Include “, specifically: ___.”?" }
-  - { id: other, type: boolean, prompt: "Include “other”?" }
+  - id: other
+    type: boolean
+    prompt: "Include the bracketed “other” in “…to avoid physical harm or mental suffering[,]/[or] [other] treatment that results in…”?"
   - id: physical_abuse_sexual
     type: multi
     options:
@@ -49,11 +53,11 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…of elder or dependent person>. The People must still prove (the/each) (charge/[and] allegation)…”: which?"
   - id: charge
     type: multi
     options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…dependent person>. The People must still prove (the/each) (charge/[and] allegation) beyond a reasonable doubt.”: which? (one or more)"
   - id: except_for_limited_purpose
     type: boolean
     prompt: "Include “except for the limited purpose of ___”?"

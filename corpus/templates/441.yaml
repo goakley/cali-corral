@@ -14,7 +14,9 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 653f”?"
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert other synonyms for…” in Element 1: “The defendant requested [or ______ <insert other synonyms for solicit as appropriate>] another person to commit [or…”?"
   - id: join_in_commission
     type: boolean
     prompt: "Include “or join in the commission of”?"
@@ -24,7 +26,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…offense>, please refer to the separate instructions that I (will give/have given) you on that crime.”: which?"
   - id: crime_solicitation_must_be
     type: boolean
     prompt: "Include “The crime of solicitation must be proved by the testimony of at least…”?"

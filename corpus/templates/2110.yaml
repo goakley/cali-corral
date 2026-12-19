@@ -11,14 +11,16 @@ source:
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: combined, type: boolean, prompt: "Include “combined”?" }
+  - id: combined
+    type: boolean
+    prompt: "Include the bracketed “combined” in “…is charged [in Count ______] with driving under the [combined] influence of (an alcoholic…”? (also used in 1 other place)"
   - id: alcoholic_beverage
     type: multi
     options:
       - { id: o1, label: "an alcoholic beverage" }
       - { id: o2, label: "a drug" }
       - { id: o3, label: "an alcoholic beverage and a drug" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…______] with driving under the [combined] influence of (an alcoholic beverage/[or] a drug/[or] an alcoholic beverage and a drug) [in violation of Vehicle…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_vehicle_code
     type: boolean
     prompt: "Include “in violation of Vehicle Code section 23152(a)/(f)/(g)”?"
@@ -29,17 +31,19 @@ questions:
       - { id: f, label: "(f)—drug" }
       - { id: g, label: "(g)—combined alcoholic beverage and drug" }
     prompt: "Which subdivision of Vehicle Code section 23152?"
-  - { id: consuming, type: boolean, prompt: "Include “or consuming”?" }
+  - id: consuming
+    type: boolean
+    prompt: "Include the bracketed “or consuming” in “*under the influence*(drinking [or consuming] an alcoholic beverage/[and/or…”?"
   - id: drinking_consuming_alcoholic
     type: multi
     options:
       - { id: o1, label: "drinking [or consuming] an alcoholic beverage" }
       - { id: o2, label: "taking a drug" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“A person is *under the influence* if, as a result of (drinking [or consuming] an alcoholic beverage/[and/or] taking a drug), his or her mental or…”: which? (one or more)"
   - id: alcoholic_beverage_2
     type: multi
     options: [ { id: o1, label: "an alcoholic beverage" }, { id: o2, label: "a drug" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…whether the person is or is not under the influence of (an alcoholic beverage/[or] a drug) [or under the combined…”: which? (one or more)"
   - id: under_combined_influence_alcoholic
     type: boolean
     prompt: "Include “or under the combined influence of an alcoholic beverage and a drug”?"
@@ -64,7 +68,7 @@ questions:
   - id: alcoholic_beverage_3
     type: multi
     options: [ { id: o1, label: "an alcoholic beverage" }, { id: o2, label: "a drug" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[If the defendant was under the influence of (an alcoholic beverage/[and/or] a drug), then it is not a defense…”: which? (one or more)"
   - id: if_defendant_was_under
     type: boolean
     prompt: "Include “If the defendant was under the influence of (an alcoholic beverage/[a…”?"

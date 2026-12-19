@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, April 2008, February 2012, February 2015, March 2017, March 2019, September 2022"
-  body_sha256: a2ae3d7af9bd02d5d85f61068d0da8fac7eba6214bc1c79ca802fad24b6332b4
+  body_sha256: "a2ae3d7af9bd02d5d85f61068d0da8fac7eba6214bc1c79ca802fad24b6332b4"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -24,12 +24,12 @@ questions:
       - { id: o8, label: lending }
       - { id: o9, label: buying }
       - { id: o10, label: receiving }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with unlawfully (possessing/manufacturing/causing to be manufactured/importing/keeping for… a weapon, specifically…”: which?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.type_weapon"
-    prompt: "Choose one"
+    prompt: "“…ale/giving/lending/buying/receiving) a weapon, specifically (a/an) ______ <insert type of…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section[s] ___”?"
@@ -46,21 +46,21 @@ questions:
       - { id: o8, label: lent }
       - { id: o9, label: bought }
       - { id: o10, label: received }
-    prompt: "Choose one"
+    prompt: "“[When deciding whether the defendant (possessed/manufactured/caused to be manufactured/imported/kept for sale/offered or… the object *as a weapon*,…”: which? (also used in 5 other places)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.type_weapon"
-    prompt: "Choose one"
+    prompt: "Element 1: “…or exposed for sale/gave/lent/bought/received) (a/an) ______ <insert type of…”: which?"
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.characteristics_weapon_e_g"
-    prompt: "Choose one"
+    prompt: "Element 3: “(was (a/an) ______ <insert characteristic…”: which?"
   - id: was_could_be_used
     type: choice
     options: [ { id: o1, label: "was (a/an) ___" }, { id: o2, label: "could be used ___" } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant knew that the object (was (a/an) ______ <insert characteristics of weapon, e.g., “unusually short…”: which?"
   - id: element_3_alternative
     type: choice
     options:
@@ -73,16 +73,24 @@ questions:
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove that the defendant intended to use th…”?"
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…sale/offered or exposed for sale/gave/lent/bought/received)[,] [and] [where the defendant…”?"
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “…or exposed for sale/gave/lent/bought/received)[,] [and] [where the defendant was…”? (also used in 1 other place)"
   - id: where_defendant_was_going
     type: boolean
     prompt: "Include “where the defendant was going”?"
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: choice_2
+    type: boolean
+    prompt: "Include the bracketed “,” in “…[and] [where the defendant was going][,] [and] [whether the object…”?"
   - id: whether_object_was_changed
     type: boolean
     prompt: "Include “whether the object was changed from its standard form”?"
-  - { id: choice_3, type: boolean, prompt: "Include “,”?" }
+  - id: choice_3
+    type: boolean
+    prompt: "Include the bracketed “,” in “…[whether the object was changed from its standard form][,] and any other evidence that…”?"
   - id: when_deciding_whether_defendant
     type: boolean
     prompt: "Include “When deciding whether the defendant (possessed/manufactured/caused to…”?"
@@ -90,19 +98,19 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.type_weapon"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert type of…”: which?"
   - { id: means, type: boolean, prompt: "Include “(A/An) ___ means ___.”?" }
   - id: displayed_visible
     type: choice
     options: [ { id: o1, label: displayed }, { id: o2, label: visible } ]
-    prompt: "Choose one"
+    prompt: "“…carried by the defendant on (his/her) person[,]/[or] (displayed/visible)).]”: which?"
   - id: concealable
     type: multi
     options:
       - { id: o1, label: concealable }
       - { id: o2, label: "carried by the defendant on (his/her) person" }
       - { id: o3, label: "(displayed/visible)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove that the object was (concealable[,]/[or] carried by the defendant on (his/her) person[,]/[or]….]”: which? (one or more)"
   - id: people_do_not_have_2
     type: boolean
     prompt: "Include “The People do not have to prove that the object was (concealable[,]/[…”?"
@@ -111,7 +119,7 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.prohibited_firearm"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert prohibited…”: which?"
   - id: does_not_need_be
     type: boolean
     prompt: "Include “(A/An) ___ does not need to be in working order if it was designed to…”?"
@@ -121,7 +129,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -141,17 +149,17 @@ questions:
       - { id: o8, label: lend }
       - { id: o9, label: buy }
       - { id: o10, label: receive }
-    prompt: "Choose one"
+    prompt: "“[The defendant did not unlawfully (possess/manufacture/cause to be manufactured/import/keep for sale/offer or expose… (a/an) ______ <insert type…”: which?"
   - id: a_or_an_6
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.type_weapon"
-    prompt: "Choose one"
+    prompt: "“…for sale/offer or expose for sale/give/lend/buy/receive) (a/an) ______ <insert type of…”: which?"
   - id: a_or_an_7
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.type_weapon"
-    prompt: "Choose one"
+    prompt: "“…or exposed for sale/gave/lent/bought/received) (a/an) ______ <insert type of…”: which?"
   - id: defendant_did_not_unlawfully
     type: boolean
     prompt: "Include “The defendant did not unlawfully (possess/manufacture/cause to be man…”?"

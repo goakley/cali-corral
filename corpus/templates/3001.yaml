@@ -17,15 +17,15 @@ questions:
   - id: charged_with_convicted
     type: choice
     options: [ { id: o1, label: "charged with" }, { id: o2, label: "convicted of" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was (charged with/convicted of) the commission of a felony…”: which?"
   - id: this_case_case_number
     type: choice
     options: [ { id: o1, label: "this case" }, { id: o2, label: "case number ___" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…(charged with/convicted of) the commission of a felony in (this case/case number ______)”: which?"
   - id: this_that
     type: choice
     options: [ { id: o1, label: this }, { id: o2, label: that } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant was released from custody on bail in (this/that) case”: which? (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant willfully failed to appear within 14 days o…”?"

@@ -19,7 +19,7 @@ questions:
     options:
       - { id: o1, label: "on a highway" }
       - { id: o2, label: "in an off-street parking facility" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant drove a vehicle (on a highway/in an off-street parking facility)”: which?"
   - id: if_you_conclude_that
     type: boolean
     prompt: "Include “If you conclude that the defendant drove faster than the legal speed…”?"
@@ -32,7 +32,7 @@ questions:
   - id: vehicle
     type: multi
     options: [ { id: o1, label: vehicle }, { id: o2, label: highway } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*vehicle*/[and] *highway*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_vehicle_highway
     type: boolean
     prompt: "Include “The term[s] (vehicle/[and] highway) (is/are) defined in another instr…”?"

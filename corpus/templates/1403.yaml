@@ -16,11 +16,11 @@ questions:
       - { id: o1, label: "crime[s]" }
       - { id: o2, label: "enhancement[s]" }
       - { id: o3, label: "special circumstance allegations" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…and knowledge that are required to prove the gang-related (crime[s]/[and] enhancement[s]/[and] special circumstance allegations) charged”: which? (one or more)"
   - id: himself_herself
     type: multi
     options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant actually believed in the need to defend (himself/herself/[or] someone else) and acted under fear of…”: which? (one or more) (also used in 1 other place)"
   - id: defendant_acted_with
     type: multi
     options:
@@ -31,7 +31,7 @@ questions:
         label: "The defendant actually believed in the need to defend (himself/herself/[or] som…"
       - { id: o4, label: "The defendant acted in the heat of passion" }
       - { id: o5, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Which purposes may the evidence be considered for? (one or more)"
   - id: you_may_also_consider
     type: boolean
     prompt: "Include “You may also consider this evidence when you evaluate the credibility…”?"

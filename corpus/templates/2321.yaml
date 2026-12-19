@@ -7,42 +7,49 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised October 2010"
-  body_sha256: ee1d5d0e397ac3983cc3428b207563d17df13e98f0834313c7eee3d50bcc6907
+  body_sha256: "ee1d5d0e397ac3983cc3428b207563d17df13e98f0834313c7eee3d50bcc6907"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: obtaining_possessing
     type: choice
     options: [ { id: o1, label: obtaining }, { id: o2, label: possessing } ]
-    prompt: "Choose one"
-  - { id: obtained, type: boolean, prompt: "Include “obtained”?" }
+    prompt: "“The defendant is charged [in Count ______] with (obtaining/possessing) a narcotic drug [obtained]…”: which?"
+  - id: obtained
+    type: boolean
+    prompt: "Include the bracketed “obtained” in “…Count ______] with (obtaining/possessing) a narcotic drug [obtained] with (a/an) (forged[,]/fictit…”?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…(obtaining/possessing) a narcotic drug [obtained] with (a/an) (forged[,]/fictitious[,]/[or]…”: which?"
+    articleFor: forged
   - id: forged
     type: multi
     options:
       - { id: o1, label: forged }
       - { id: o2, label: fictitious }
       - { id: o3, label: altered }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a narcotic drug [obtained] with (a/an) (forged[,]/fictitious[,]/[or] altered) prescription [in violation…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11368”?"
   - id: obtained_possessed
     type: choice
     options: [ { id: o1, label: obtained }, { id: o2, label: possessed } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (obtained/possessed) a narcotic drug”: which?"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 5: “The narcotic drug was obtained by using (a/an) (forged[,]/fictitious[,]/[or]…”: which?"
+    articleFor: forged
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+    prompt: "Element 6: “The defendant knew that the narcotic was obtained using (a/an) (forged[,]/fictitious[,]/[or]…”: which?"
+    articleFor: forged
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…to be used by someone as a narcotic drug. Useless traces [or debris] are not usable amounts. On…”?"
   - id: people_do_not_need
     type: boolean
     prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
@@ -52,7 +59,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

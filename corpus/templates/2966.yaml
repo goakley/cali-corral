@@ -14,7 +14,7 @@ questions:
   - id: alcohol
     type: multi
     options: [ { id: o1, label: alcohol }, { id: o2, label: "a drug" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…[in Count ______] with being under the influence of (alcohol/[and/or] a drug) in public [in violation of…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 647(f)”?"
@@ -25,7 +25,7 @@ questions:
       - { id: o2, label: "a drug" }
       - { id: o3, label: "a controlled substance" }
       - { id: o4, label: toluene }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant was willfully under the influence of (alcohol[,]/[and/or] a drug[,]/[and/or] a controlled substance[,]/[and/or] toluene)”: which? (one or more)"
   - { id: safety_others, type: boolean, prompt: "Include “or the safety of others”?" }
   - id: element_3_alternative
     type: choice

@@ -17,35 +17,35 @@ questions:
       - { id: o1, label: giving }
       - { id: o2, label: offering }
       - { id: o3, label: promising }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (giving[,]/[or] offering[,]/[or] promising) a bribe to a witness not to…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 138(a)”?"
   - id: gave
     type: multi
     options: [ { id: o1, label: gave }, { id: o2, label: offered }, { id: o3, label: promised } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (gave[,]/[or] offered[,]/[or] promised) a bribe to (a witness/[or] a…”: which? (one or more)"
   - id: witness
     type: multi
     options:
       - { id: o1, label: "a witness" }
       - { id: o2, label: "a person about to be called as a witness" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…(gave[,]/[or] offered[,]/[or] promised) a bribe to (a witness/[or] a person about to be called as a witness) [or to someone else acting…”: which? (one or more)"
   - id: witness_2
     type: multi
     options: [ { id: o1, label: "witness’s" }, { id: o2, label: "person’s" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…be called as a witness)[or to someone else acting on the (witness’s/[or] person’s) behalf]”: which? (one or more)"
   - id: someone_else_acting_on
     type: boolean
     prompt: "Include “or to someone else acting on the (witness’s/[or] person’s) behalf”?"
   - id: witness_3
     type: multi
     options: [ { id: o1, label: witness }, { id: o2, label: person } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…intent that the bribe would unlawfully persuade the (witness/[or] person) not to attend (a trial/[or]…”: which? (one or more)"
   - id: trial
     type: multi
     options: [ { id: o1, label: "a trial" }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…show an intent to ensure that the witness will not attend (a trial/[or] ______ <insert type of other judicial proceeding>). [The thing offered does not…”: which? (one or more)"
   - id: person_defendant_reasonably_believed
     type: boolean
     prompt: "Include “or a person the defendant reasonably believed to be someone”?"
@@ -57,7 +57,7 @@ questions:
       - { id: o3, label: "probation or parole officer" }
       - { id: o4, label: "correctional officer" }
       - { id: o5, label: "judicial officer" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element •: “Who has reported a crime to a (peace officer[,]/[or] prosecutor[,]/[or] probation or parole officer[,]/[or]…”: which? (one or more)"
   - id: knows_about_existence
     type: boolean
     prompt: "Include the bullet “Who knows about the existence or nonexistence of facts relat…”?"
@@ -80,7 +80,7 @@ questions:
         label: "if he or she knows or has been told that he or she will be called as a witness"
       - id: o2
         label: "if he or she knows material information relating to the issues in a case that h…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A person is *about to be called as a witness* (if he or she knows or has been told that he or she will be called as a…. [Information is *material*…”: which? (one or more)"
   - id: information_is_material_if
     type: boolean
     prompt: "Include “Information is material if it is significant or important.”?"
@@ -90,18 +90,18 @@ questions:
   - id: witness_4
     type: multi
     options: [ { id: o1, label: witness }, { id: o2, label: "person giving information" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The (witness/[or] person giving information) does not need to (have…”: which? (one or more)"
   - id: trial_2
     type: multi
     options: [ { id: o1, label: "the trial" }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…been influenced by the bribe[,]/[or] have failed to attend (the trial[,]/[or] ______ <insert type of other judicial proceeding>)).]”: which? (one or more)"
   - id: have_accepted_bribe
     type: multi
     options:
       - { id: o1, label: "have accepted the bribe" }
       - { id: o2, label: "have been influenced by the bribe" }
       - { id: o3, label: "have failed to attend (the trial[,]/[or] ___)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…(witness/[or] person giving information) does not need to (have accepted the bribe[,]/have been influenced by the bribe[,]/[or] have failed to….]”: which? (one or more)"
   - id: witness_person_giving_information
     type: boolean
     prompt: "Include “The (witness/[or] person giving information) does not need to (have a…”?"
@@ -178,7 +178,11 @@ body:
         - ":"
       - elements:
           - note: "Give the appropriate bracketed paragraph[s]."
-            governs: [ knows_about_existence, declaration_under_oath, reported_crime_peace, served_with_subpoena ]
+            governs:
+              - knows_about_existence
+              - declaration_under_oath
+              - reported_crime_peace
+              - served_with_subpoena
           - n: "•"
             text: [ "Who knows about the existence or nonexistence of facts relating to a crime" ]
             end: "(;/.)"

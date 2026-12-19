@@ -13,7 +13,7 @@ questions:
   - id: himself_herself
     type: multi
     options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…emergency to prevent a significant bodily harm or evil to (himself/herself/[or] someone else)”: which? (one or more)"
 body:
   - - "The defendant is not guilty of "
     - { field: "text.crime_s", hint: "insert crime[s]" }

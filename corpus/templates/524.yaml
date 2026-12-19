@@ -19,7 +19,7 @@ questions:
   - id: deadly_dangerous_weapon
     type: multi
     options: [ { id: o1, label: "deadly or dangerous weapon" }, { id: o2, label: firearm } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…bodily injury on the peace officer/[or] personally used a (deadly or dangerous weapon/[or] firearm) in the commission of the…”: which? (one or more)"
   - id: intended_kill_peace
     type: multi
     options:
@@ -27,7 +27,7 @@ questions:
       - { id: o2, label: "intended to inflict great bodily injury on the peace officer" }
       - id: o3
         label: "personally used a (deadly or dangerous weapon/[or] firearm) in the commission o…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant (intended to kill the peace officer/[or] intended to inflict great bodily injury on…”: which? (one or more)"
   - id: great_bodily_injury_means
     type: boolean
     prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
@@ -46,7 +46,7 @@ questions:
   - id: deadly_weapon
     type: multi
     options: [ { id: o1, label: "deadly weapon" }, { id: o2, label: firearm } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“Someone *personally uses* a (deadly weapon/[or] firearm) if he or she intentionally…”: which? (one or more)"
   - id: someone_personally_uses_deadly
     type: boolean
     prompt: "Give the paragraph beginning “Someone personally uses a (deadly weapon/[or] firearm) if h…”?"
@@ -63,7 +63,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_peace_officer"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"
@@ -72,13 +72,13 @@ questions:
     options:
       - { id: o1, label: "unlawfully arresting or detaining someone" }
       - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not lawfully performing his or her duties if he or she is (unlawfully arresting or detaining someone/[or] using unreasonable or excessive…. Instruction 2670 explains…”: which? (one or more)"
   - id: when_arrest_detention
     type: multi
     options:
       - { id: o1, label: "when an arrest or detention is unlawful" }
       - { id: o2, label: "when force is unreasonable or excessive" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force in his or her duties). Instruction 2670 explains (when an arrest or detention is unlawful/[and] when force is unreasonable or excessive).]”: which? (one or more)"
   - id: peace_officer_is_not
     type: boolean
     prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"

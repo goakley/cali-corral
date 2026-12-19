@@ -10,7 +10,9 @@ source:
   body_sha256: "42187ea6ab64fc8848ac7e6774e51a0169b2b22c0182108426e284ab8ed763a2"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…defendant guilty of the crime[s] charged in Count[s] ______[,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -24,14 +26,14 @@ questions:
       - { id: o3, label: duress }
       - { id: o4, label: menace }
       - { id: o5, label: "fear of immediate and unlawful bodily injury [to another person]" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(force[,]/[or] violence[,]/[or] duress[,]/[or] menace[,]/[or] fear of immediate and… on]”: which? (one or more)"
   - id: force_violence_duress_menace
     type: boolean
     prompt: "Include “(force[,]/[or] violence[,]/[or] duress[,]/[or] menace[,]/[or] fear of…”?"
   - id: force_2
     type: multi
     options: [ { id: o1, label: force }, { id: o2, label: violence } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(force/[or] violence) and against the will of]”: which? (one or more)"
   - id: force_violence_against_will
     type: boolean
     prompt: "Include “(force/[or] violence) and against the will of”?"
@@ -40,7 +42,7 @@ questions:
     options:
       - { id: o1, label: force }
       - { id: o2, label: "fear of immediate and unlawful bodily injury [to another person]" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(force/[or] fear of immediate and unlawful bodily injury [to another person]) on]”: which? (one or more)"
   - id: force_fear_immediate_unlawful
     type: boolean
     prompt: "Include “(force/[or] fear of immediate and unlawful bodily injury [to another…”?"
@@ -49,7 +51,7 @@ questions:
     options:
       - { id: o1, label: "under the age of 14 years" }
       - { id: o2, label: "14 years of age or older" }
-    prompt: "Choose one"
+    prompt: "“a minor who was (under the age of 14 years/14 years of age or older).”: which?"
   - id: minor_is_person_under
     type: boolean
     prompt: "Include “A minor is a person under the age of 18.”?"

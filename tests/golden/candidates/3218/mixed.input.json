@@ -17,25 +17,23 @@
     "sold_exchanged_returned_2": [
       "o1"
     ],
-    "or": false,
-    "who_attempted_sell_exchange": true,
+    "who_attempted_sell_exchange": false,
     "sold_exchanged_returned": [
-      "o2"
+      "o1"
     ],
     "an_2": true,
-    "attempted": false,
+    "attempted": true,
     "sale": [
-      "o1",
-      "o3"
+      "o2"
     ],
-    "an_3": false,
-    "combined": true,
-    "in_deciding_value_property": false,
-    "when_computing_property_value": true,
-    "crime_plural": false,
-    "count_plural": true,
-    "crimes_plural": false,
-    "act_plural": true
+    "an_3": true,
+    "combined": false,
+    "in_deciding_value_property": true,
+    "when_computing_property_value": false,
+    "crime_plural": true,
+    "count_plural": false,
+    "crimes_plural": true,
+    "act_plural": false
   },
   "people": {
     "defendant": {

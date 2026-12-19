@@ -25,7 +25,7 @@ questions:
     options:
       - { id: o1, label: "the additional allegation that" }
       - { id: o2, label: "one or more of the following additional allegations" }
-    prompt: "Choose one"
+    prompt: "“…whether[, for each crime of arson,] the People have proved (the additional allegation that/one or more of the following additional allegations):”: which?"
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
@@ -44,14 +44,15 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
-    prompt: "Choose one"
+    prompt: "“[(A/An) (firefighter[,]/peace…”: which?"
+    articleFor: firefighter
   - id: firefighter
     type: multi
     options:
       - { id: o1, label: firefighter }
       - { id: o2, label: "peace officer" }
       - { id: o3, label: "emergency worker" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(A/An) (firefighter[,]/peace officer[,]/[or] emergency worker) suffered great bodily injury…”: which? (one or more)"
   - id: firefighter_peace_officer_emergency
     type: boolean
     prompt: "Include “(A/An) (firefighter[,]/peace officer[,]/[or] emergency worker) suffer…”?"
@@ -67,7 +68,7 @@ questions:
       - { id: o1, label: "caused great bodily injury" }
       - { id: o2, label: "caused an inhabited structure or inhabited property to burn" }
       - { id: o3, label: "burned a structure or forest land" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The arson (caused great bodily injury[,]/[or] caused an inhabited structure or inhabited…, and was caused by use of a…”: which? (one or more)"
   - id: arson_caused_great_bodily
     type: boolean
     prompt: "Include “The arson (caused great bodily injury[,]/[or] caused an inhabited str…”?"
@@ -85,7 +86,7 @@ questions:
     options:
       - { id: o1, label: "fire department" }
       - { id: o2, label: "fire protection or firefighting agency" }
-    prompt: "Choose one"
+    prompt: "“…officer, employee, or member of a (governmentally operated (fire department/fire protection or firefighting agency) in this state/federal fire…”: which?"
   - id: governmentally_operated_fire_department
     type: choice
     options:
@@ -93,7 +94,7 @@ questions:
         label: "governmentally operated (fire department/fire protection or firefighting agency…"
       - { id: o2, label: "federal fire department" }
       - { id: o3, label: "federal fire protection or firefighting agency" }
-    prompt: "Choose one"
+    prompt: "“…anyone who is an officer, employee, or member of a (governmentally operated (fire department/fire protection or firefighting agency) in…, whether or not he or she is…”: which?"
   - id: firefighter_includes_anyone_who
     type: boolean
     prompt: "Include “A firefighter includes anyone who is an officer, employee, or member…”?"
@@ -106,7 +107,7 @@ questions:
   - id: structure
     type: multi
     options: [ { id: o1, label: structure }, { id: o2, label: property } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A (structure/[or] property) is *inhabited* if someone…”: which? (one or more) (also used in 2 other places)"
   - id: structure_property_is_inhabited
     type: boolean
     prompt: "Include “A (structure/[or] property) is inhabited if someone lives there and e…”?"
@@ -124,20 +125,22 @@ questions:
     options:
       - { id: o1, label: "great bodily injury to more than one person" }
       - { id: o2, label: "more than one structure to burn" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“In order to prove that the defendant *caused* (great bodily injury to more than one person/[or] more than one structure to burn), the People must prove that:”: which? (one or more)"
   - id: great_bodily_injury_2
     type: multi
     options:
       - { id: o1, label: "great bodily injury to more than one person" }
       - { id: o2, label: "the burning of more than one structure" }
-    prompt: "Which apply? (one or more)"
-  - { id: or_the, type: boolean, prompt: "Include “or the”?" }
+    prompt: "Element 1: “…arson could begin a chain of events likely to result in (great bodily injury to more than one person/[or] the burning of more than one structure)”: which? (one or more) (also used in 1 other place)"
+  - id: or_the
+    type: boolean
+    prompt: "Include the bracketed “or the” in Element 3: “(great bodily injury to more than one person/[or the] burning of more than one…”?"
   - id: great_bodily_injury_more
     type: choice
     options:
       - { id: o1, label: "great bodily injury to more than one person" }
       - { id: o2, label: "[or the] burning of more than one structure" }
-    prompt: "Choose one"
+    prompt: "Element 3: “The (great bodily injury to more than one person/[or the] burning of more than one structure) would not have happened if…”: which?"
   - id: in_order_prove_that
     type: boolean
     prompt: "Give the paragraph beginning “In order to prove that the defendant caused (great bodily i…”?"
@@ -147,7 +150,7 @@ questions:
   - id: this_each
     type: choice
     options: [ { id: o1, label: this }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“The People have the burden of proving (this/each) allegation beyond a…”: which?"
   - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
 body:
   - - "If you find the defendant guilty of arson "

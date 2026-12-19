@@ -10,7 +10,9 @@ source:
   body_sha256: "df5d97b71e8af0784b9c355a752eae897c5e2e85f3fc5ba59087176d6b0ccf92"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -28,7 +30,7 @@ questions:
       - { id: o5, label: "developmentally disabled" }
       - { id: o6, label: paraplegic }
       - { id: o7, label: quadriplegic }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant committed that crime against a person who was (65 years of age or older/under the age of 14 years/blind/deaf/developmentally…. [You must decide whether…”: which? (one or more) (also used in 2 other places)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"

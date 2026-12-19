@@ -15,33 +15,33 @@ questions:
   - id: owning
     type: multi
     options: [ { id: o1, label: owning }, { id: o2, label: controlling } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…[in Count ______] with failing to use ordinary care in (owning/[or] controlling) an attack dog [in violation…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 399.5”?"
   - id: owned
     type: multi
     options: [ { id: o1, label: owned }, { id: o2, label: "had custody or control of" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (owned/[or] had custody or control of) a dog trained to fight,…”: which? (one or more)"
   - id: bit_someone_on_two
     type: choice
     options:
       - { id: o1, label: "bit someone on two separate occasions" }
       - { id: o2, label: "caused substantial physical injury to ___" }
-    prompt: "Choose one"
+    prompt: "Element 4: “…of the defendant’s failure to use ordinary care, the dog (bit someone on two separate occasions/caused substantial physical injury to ______…”: which?"
   - id: element_5
     type: boolean
     prompt: "Include element 5 (“___ took all the precautions that a reasonable pe…”)?"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
+    prompt: "“…______ <insert name[s] of person[s] allegedly attacked> (was/were) (under the age of five…”: which?"
   - id: under_age_five
     type: multi
     options:
       - { id: o1, label: "under the age of five years" }
       - { id: o2, label: "incapable of taking reasonable precautions because ___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…name[s] of person[s] allegedly attacked> (was/were) (under the age of five years/[or] incapable of taking reasonable precautions because…, then the People do not need…”: which? (one or more)"
   - id: if_people_have_proved
     type: boolean
     prompt: "Include “If the People have proved that ___ (was/were) (under the age of five…”?"
@@ -52,7 +52,7 @@ questions:
         label: "does something that a reasonably careful person would not do in the same situat…"
       - id: o2
         label: "fails to do something that a reasonably careful person would do in the same sit…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…else. A person fails to use ordinary care if he or she (does something that a reasonably careful person would not do in the same….”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

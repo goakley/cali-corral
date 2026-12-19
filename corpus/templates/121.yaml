@@ -7,17 +7,17 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2014, August 2016"
-  body_sha256: c4bed0fe6a69b0ddae02e7f4d4c93d68df5fd43f53d2e7a6c7adafc61c2c298e
+  body_sha256: "c4bed0fe6a69b0ddae02e7f4d4c93d68df5fd43f53d2e7a6c7adafc61c2c298e"
 review: "machine-checked"
 questions:
   - id: clerk_bailiff
     type: choice
     options: [ { id: o1, label: clerk }, { id: o2, label: bailiff } ]
-    prompt: "Choose one"
+    prompt: "“…me know immediately by writing a note and giving it to the (clerk/bailiff).”: which? (also used in 1 other place)"
   - id: may_are_about
     type: choice
     options: [ { id: o1, label: may }, { id: o2, label: "are about to" } ]
-    prompt: "Choose one"
+    prompt: "“You (may/are about to) hear a recording [that is…”: which?"
   - { id: that_is_partially, type: boolean, prompt: "Include “that is partially”?" }
   - id: if_recording_is_partially
     type: boolean

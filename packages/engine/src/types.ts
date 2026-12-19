@@ -606,8 +606,10 @@ export interface ChoiceQuestion extends QuestionBase {
   type: "choice";
   options: QuestionOption[];
   /**
-   * For an `(a/an)` choice: the field whose value follows the article. The
-   * engine suggests "a" or "an" from it; the user can override.
+   * For an `(a/an)` choice: the field whose value follows the article, or
+   * the choice or multi question whose chosen words follow it (863: "(a/an)
+   * (passenger/operator/…)"). The engine suggests "a" or "an" from it; the
+   * user can override.
    */
   articleFor?: string;
 }

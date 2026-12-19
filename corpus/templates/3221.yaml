@@ -10,7 +10,9 @@ source:
   body_sha256: "e0809755bbb45a0b1b39384f27a93ef7ed0c36ea464e2cfe0b7055a76886f13e"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -22,7 +24,7 @@ questions:
     options:
       - { id: o1, label: "involved the taking of" }
       - { id: o2, label: "resulted in the loss by another person or entity of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…engaged in a pattern of related felony conduct that (involved the taking of/[or] resulted in the loss by another person or entity of) more than $______ <insert…”: which? (one or more) (also used in 1 other place)"
   - id: fraud_is_material_element
     type: boolean
     prompt: "Include “Fraud is a material element of ___.”?"

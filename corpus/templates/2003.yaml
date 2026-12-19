@@ -13,7 +13,7 @@ questions:
   - id: claim_s_involved
     type: multi
     options: [ { id: o1, label: "claim[s] involved" }, { id: o2, label: "amount at issue" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…whether the People have proved that the total value of the (claim[s] involved/[or] amount at issue) was more than $950 [within a…”: which? (one or more)"
   - id: within_period_12_consecutive
     type: boolean
     prompt: "Include “within a period of 12 consecutive months”?"

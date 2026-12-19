@@ -26,11 +26,13 @@ questions:
     type: boolean
     prompt: "Include “or the lesser crime[s] of ___”?"
   - { id: lesser_crime_s_2, type: boolean, prompt: "Include “or the lesser crime[s]”?" }
-  - { id: on, type: boolean, prompt: "Include “on”?" }
+  - id: on
+    type: boolean
+    prompt: "Include the bracketed “on” in “…committed the charged offense [or the lesser crime[s]] [on] ______ <insert date or other…”?"
   - id: on_another_day
     type: multi
     options: [ { id: o1, label: "on another day" }, { id: o2, label: "in another manner" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…<insert name of offense> [or the lesser crime[s]] (on another day/[or] in another manner) is not sufficient for you to…”: which? (one or more)"
   - id: evidence_that_defendant_may
     type: boolean
     prompt: "Include “Evidence that the defendant may have committed [or the lesser crime[s…”?"

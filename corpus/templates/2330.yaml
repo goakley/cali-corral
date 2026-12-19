@@ -21,11 +21,11 @@ questions:
       - { id: o5, label: deriving }
       - { id: o6, label: processing }
       - { id: o7, label: preparing }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (manufacturing/compounding/converting/producing/deriving/processing/preparing) ______ <insert concentrated…”: which?"
   - id: q_11379_6_11362_3
     type: choice
     options: [ { id: o1, label: "11379.6" }, { id: o2, label: "11362.3" } ]
-    prompt: "Choose one"
+    prompt: "“…or 11058>[in violation of Health and Safety Code section (11379.6/11362.3)]”: which?"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section (11379.6/11362.3)”?"
@@ -39,7 +39,7 @@ questions:
       - { id: o5, label: derived }
       - { id: o6, label: processed }
       - { id: o7, label: prepared }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (manufactured/compounded/converted/produced/derived/processed/prepared) a controlled substance,…”: which?"
   - id: chemical_extraction_independent_chemical
     type: boolean
     prompt: "Include “The chemical extraction or independent chemical synthesis may be done…”?"

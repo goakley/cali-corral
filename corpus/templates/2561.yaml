@@ -23,11 +23,11 @@ questions:
       - { id: o8, label: "offering or exposing for sale" }
       - { id: o9, label: giving }
       - { id: o10, label: lending }
-    prompt: "Choose one"
+    prompt: "“If you find the defendant guilty of both (possessing/manufacturing/causing to be manufactured/distributing/transporting/import… (an assault weapon/a .50 BMG…”: which?"
   - id: assault_weapon_50_bmg
     type: choice
     options: [ { id: o1, label: "an assault weapon" }, { id: o2, label: "a .50 BMG rifle" } ]
-    prompt: "Choose one"
+    prompt: "“…for sale/offering or exposing for sale/giving/lending) (an assault weapon/a .50 BMG rifle) under Count ______ and the…”: which? (also used in 1 other place)"
   - id: possessed_manufactured_caused_be
     type: choice
     options:
@@ -41,7 +41,7 @@ questions:
       - { id: o8, label: "offered or exposed for sale" }
       - { id: o9, label: gave }
       - { id: o10, label: lent }
-    prompt: "Choose one"
+    prompt: "“…this allegation, the People must prove that the defendant (possessed/manufactured/caused to be manufactured/distributed/transported/imported/ke… (an assault weapon/a .50 BMG…”: which?"
 body:
   - - "If you find the defendant guilty of both "
     - choice: possessing_manufacturing_causing_be

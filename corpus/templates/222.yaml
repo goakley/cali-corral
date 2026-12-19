@@ -16,13 +16,13 @@ questions:
   - id: reporter_has_made_record
     type: choice
     options: [ { id: o1, label: "reporter has made a record of" }, { id: o2, label: "has recorded" } ]
-    prompt: "Choose one"
+    prompt: "“The court (reporter has made a record of/has recorded) everything that was said…”: which?"
   - id: court_reporter_record_be
     type: choice
     options:
       - { id: o1, label: "court reporter’s record be read to" }
       - { id: o2, label: "court’s recording be played for" }
-    prompt: "Choose one"
+    prompt: "“…If you decide that it is necessary, you may ask that the (court reporter’s record be read to/court’s recording be played for) you. You must accept the…”: which? (also used in 1 other place)"
 body:
   - - "“Evidence” is the sworn testimony of witnesses, the exhibits admitted into evidence, and anything else I told you to consider as evidence."
   - - "Nothing that the attorneys say is evidence. In their opening statements and closing arguments, the attorneys discuss the case, but their remarks are not evidence. Their questions are not evidence. Only the witnesses’ answers are evidence. The attorneys’ questions are significant only if they helped you to understand the witnesses’ answers. Do not assume that something is true just because one of the attorneys asked a question that suggested it was true."

@@ -17,16 +17,18 @@ questions:
   - id: conversation_communication
     type: choice
     options: [ { id: o1, label: conversation }, { id: o2, label: communication } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant intentionally listened to or recorded a (conversation/communication)”: which? (also used in 7 other places)"
   - id: an_or_a
     type: choice
     options: [ { id: o1, label: an }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…recorded the (conversation/communication), (he/she) used (an/a) (electronic amplifying/record…”: which?"
   - id: electronic_amplifying_recording
     type: choice
     options: [ { id: o1, label: "electronic amplifying" }, { id: o2, label: recording } ]
-    prompt: "Choose one"
-  - { id: other, type: boolean, prompt: "Include “other”?" }
+    prompt: "Element 2: “…the (conversation/communication), (he/she) used (an/a) (electronic amplifying/recording) device”: which?"
+  - id: other
+    type: boolean
+    prompt: "Include the bracketed “other” in Element 4: “At least one of the [other] individuals who were party…”?"
   - id: element_6
     type: boolean
     prompt: "Include element 6 (“The defendant was not an officer, agent, or emplo…”)?"

@@ -14,19 +14,21 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
-  - { id: a_an, type: boolean, prompt: "Include “a/an”?" }
+    prompt: "“[in Count ______][a/an]______ <insert type[s] of…”: which?"
+  - id: a_an
+    type: boolean
+    prompt: "Include the bracketed “a/an” in “The defendant is charged [in Count ______] with forgery of [a/an] ______ <insert type[s] of…”?"
   - id: attempted
     type: multi
     options: [ { id: o1, label: attempted }, { id: o2, label: offered } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“(passed[,]/used[,]/[or] (attempted/[or] offered) to use)”: which? (one or more)"
   - id: passed
     type: multi
     options:
       - { id: o1, label: passed }
       - { id: o2, label: used }
       - { id: o3, label: "(attempted/[or] offered) to use" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant forged the document; and (2) that the defendant (passed[,]/used[,]/[or] (attempted/[or] offered) to use) the forged document.”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

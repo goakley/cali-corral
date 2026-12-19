@@ -45,7 +45,7 @@ questions:
         label: "knew that (he/she) was not following the law on receiving, safekeeping, transfe…"
       - id: o2
         label: "was criminally negligent in failing to know the legal requirements for or restr…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “When the defendant did so, (he/she) (knew that (he/she) was not following the law on receiving, safekeeping,…”: which? (one or more)"
   - id: criminal_negligence_involves_more
     type: boolean
     prompt: "Include “Criminal negligence involves more than ordinary carelessness, inatten…”?"

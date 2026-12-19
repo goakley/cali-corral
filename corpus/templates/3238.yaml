@@ -10,7 +10,9 @@ source:
   body_sha256: "ca86adb37438a8225fb9b46f874b6f0c5be6827e6d8abb5fdd2f9e431d7a4ca4"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged [in Count[s] ______[,]] [or of attempting to commit…”?"
   - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___[,]”?" }
   - id: attempting_commit_that_those
     type: boolean
@@ -25,14 +27,16 @@ questions:
       - { id: o2, label: "mandatory supervision" }
       - { id: o3, label: "postrelease community supervision" }
       - { id: o4, label: parole }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…______ <insert name of defendant>’s prior performance on (probation[,]/[or] mandatory supervision[,]/[or] postrelease community… was unsatisfactory.]”: which? (one or more) (also used in 4 other places)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
   - id: people_have_alleged_that
     type: boolean
     prompt: "Include “The People have alleged that ___’s prior performance on (probation[,]…”?"
-  - { id: specific, type: boolean, prompt: "Include “a specific”?" }
+  - id: specific
+    type: boolean
+    prompt: "Include the bracketed “a specific” in “…have proved that the defendant’s prior performance on [a specific] (probation[,]/[or] mandatory…”?"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
   - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
   - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }

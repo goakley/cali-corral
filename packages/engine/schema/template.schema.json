@@ -157,7 +157,7 @@
         },
         "articleFor": {
           "type": "string",
-          "description": "For an (a/an) choice: the field whose value follows the article, used to suggest an answer."
+          "description": "For an (a/an) choice: the field, or choice/multi question, whose words follow the article, used to suggest an answer."
         },
         "suggestFrom": {
           "$ref": "#/$defs/id",

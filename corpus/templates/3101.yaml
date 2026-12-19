@@ -14,7 +14,7 @@ questions:
   - id: another_other
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
-    prompt: "Choose one"
+    prompt: "“…alleged that the defendant was previously convicted of (another/other) crime[s]. It has already…”: which?"
     suggest: { when: "priors>1", then: o2, else: o1 }
   - id: for_which_judgment_was
     type: boolean
@@ -26,7 +26,7 @@ questions:
   - id: any
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: any } ]
-    prompt: "Choose one"
+    prompt: "“You may not return a finding that (the/any) alleged conviction has or…”: which?"
     suggest: { when: "priors>1", then: o2, else: o1 }
   - id: crime_plural
     type: boolean

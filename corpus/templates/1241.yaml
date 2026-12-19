@@ -20,7 +20,7 @@ questions:
       - { id: o1, label: restrained }
       - { id: o2, label: confined }
       - { id: o3, label: detained }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (restrained[,]/[or] confined[,]/[or] detained) another person by force or…”: which? (one or more) (also used in 1 other place)"
   - id: physical_psychological
     type: boolean
     prompt: "Include “physical or psychological”?"

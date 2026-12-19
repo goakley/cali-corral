@@ -14,21 +14,21 @@ questions:
   - id: "false"
     type: multi
     options: [ { id: o1, label: "false" }, { id: o2, label: forged } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[in Count ______](offering a (false/[or] forged) document for (filing[,]/[or]…”: which? (one or more) (also used in 4 other places)"
   - id: filing
     type: multi
     options:
       - { id: o1, label: filing }
       - { id: o2, label: recording }
       - { id: o3, label: registration }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Count ______](offering a (false/[or] forged) document for (filing[,]/[or] recording[,]/[or] registration)/having a (false/[or] forged)…”: which? (one or more) (also used in 1 other place)"
   - id: filed
     type: multi
     options:
       - { id: o1, label: filed }
       - { id: o2, label: recorded }
       - { id: o3, label: registered }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…registration)/having a (false/[or] forged) document (filed[,]/[or] recorded[,]/[or] registered))[in violation of Penal Code…”: which? (one or more) (also used in 2 other places)"
   - id: offering_false_forged_document
     type: choice
     options:
@@ -36,7 +36,7 @@ questions:
         label: "offering a (false/[or] forged) document for (filing[,]/[or] recording[,]/[or] r…"
       - id: o2
         label: "having a (false/[or] forged) document (filed[,]/[or] recorded[,]/[or] registere…"
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (offering a (false/[or] forged) document for (filing[,]/[or] recording[,]/[or]… [in violation of Penal Code…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 115”?"

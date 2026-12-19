@@ -14,7 +14,7 @@ questions:
   - id: hiring_employing_using
     type: choice
     options: [ { id: o1, label: hiring }, { id: o2, label: employing }, { id: o3, label: using } ]
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (hiring/employing/using) someone under 18 years of…”: which?"
   - id: transport_carry_sell_give
     type: choice
     options:
@@ -24,14 +24,14 @@ questions:
       - { id: o4, label: "give away" }
       - { id: o5, label: "prepare for sale" }
       - { id: o6, label: peddle }
-    prompt: "Choose one"
+    prompt: "“…(hiring/employing/using) someone under 18 years of age to (transport/carry/sell/give away/prepare for sale/peddle) cannabis, a controlled…”: which? (also used in 1 other place)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11361(a)”?"
   - id: hired_employed_used
     type: choice
     options: [ { id: o1, label: hired }, { id: o2, label: employed }, { id: o3, label: used } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (hired/employed/used) ______ <insert name of…”: which? (also used in 1 other place)"
   - id: selling_for_purpose_this
     type: boolean
     prompt: "Include “Selling for the purpose of this instruction means exchanging the cann…”?"
@@ -56,7 +56,7 @@ questions:
       - { id: o4, label: "given away" }
       - { id: o5, label: "prepared for sale" }
       - { id: o6, label: peddled }
-    prompt: "Choose one"
+    prompt: "“…knew which specific controlled substance was to be (transported/carried/sold/given away/prepared for sale/peddled), only that (he/she) was…”: which?"
   - id: people_do_not_need
     type: boolean
     prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"

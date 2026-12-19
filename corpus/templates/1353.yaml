@@ -13,7 +13,7 @@ questions:
   - id: mental
     type: multi
     options: [ { id: o1, label: mental }, { id: o2, label: physical } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The term *disability* includes a (mental/[or] physical) disability.”: which? (one or more)"
   - id: mental_retardation
     type: multi
     options:
@@ -21,7 +21,7 @@ questions:
       - { id: o2, label: "organic brain syndrome" }
       - { id: o3, label: "emotional or mental illness" }
       - { id: o4, label: "specific learning disabilities" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…major life activity. The term *mental disability* includes (mental retardation[,]/[and] organic brain syndrome[,]/[and] emotional or mental….]”: which? (one or more)"
   - id: person_has_mental_disability
     type: boolean
     prompt: "Include “A person has a mental disability if he or she has a mental or psychol…”?"
@@ -31,14 +31,14 @@ questions:
       - { id: o1, label: disease }
       - { id: o2, label: disorder }
       - { id: o3, label: condition }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*physical disability*(a physiological (disease[,]/[or] disorder[,]/[or] condition)[;]/[or] a cosmetic…”: which? (one or more) (also used in 3 other places)"
   - id: physiological_disease_disorder
     type: multi
     options:
       - { id: o1, label: "a physiological (disease[,]/[or] disorder[,]/[or] condition)" }
       - { id: o2, label: "a cosmetic disfigurement" }
       - { id: o3, label: "an anatomical loss" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“A person has a *physical disability* if he or she has (a physiological (disease[,]/[or] disorder[,]/[or] condition)[;]/[or] a cosmetic… that:”: which? (one or more)"
   - id: neurological
     type: multi
     options:
@@ -54,7 +54,7 @@ questions:
       - { id: o10, label: "hemic and lymphatic" }
       - { id: o11, label: skin }
       - { id: o12, label: endocrine }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “Affects one or more of the following body systems: (neurological[(,/;)]/immunological[(,/;)]/musculoskeletal[(,/;)]/sensory, primarily…”: which? (one or more)"
   - id: series_separator
     type: choice
     options: [ { id: o1, label: "," }, { id: o2, label: ";" } ]
@@ -73,7 +73,7 @@ questions:
     options:
       - { id: o1, label: "mental or psychological condition" }
       - { id: o2, label: "health impairment" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A person has a *disability* if he or she has a (mental or psychological condition/[or] health impairment) that requires special…”: which? (one or more)"
   - id: person_has_disability_if
     type: boolean
     prompt: "Include “A person has a disability if he or she has a (mental or psychological…”?"
@@ -89,7 +89,7 @@ questions:
       - { id: o4, label: pyromania }
       - id: o5
         label: "psychoactive substance—use disorders resulting from the current unlawful use of…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[*Disability* does not include (sexual behavior disorders[,]/[or] compulsive gambling[,]/[or] kleptomania[,]/[or]….]”: which? (one or more)"
   - id: disability_does_not_include
     type: boolean
     prompt: "Include “Disability does not include (sexual behavior disorders[,]/[or] compul…”?"

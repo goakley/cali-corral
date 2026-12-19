@@ -14,7 +14,7 @@ questions:
   - id: sexual_intercourse
     type: multi
     options: [ { id: o1, label: "sexual intercourse" }, { id: o2, label: sodomy } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with engaging in (sexual intercourse/[or] sodomy) with a child 10 years of age…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 288.7(a)”?"

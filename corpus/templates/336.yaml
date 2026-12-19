@@ -13,15 +13,16 @@ questions:
   - id: statement
     type: multi
     options: [ { id: o1, label: statement }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…witness[,]/[or] accomplice[,]/[or] coconspirator,)] whose (statement/[or] testimony) is based on [a] statement[s]…”: which? (one or more) (also used in 8 other places)"
   - id: statement_2
     type: multi
     options: [ { id: o1, label: "a statement" }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…with caution and close scrutiny. In evaluating such (a statement/[or] testimony), you should consider the…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“[An *in-custody informant* is someone [, other than (a/an) (codefendant[,]/[or]…”: which?"
+    articleFor: codefendant
   - id: codefendant
     type: multi
     options:
@@ -29,15 +30,18 @@ questions:
       - { id: o2, label: "percipient witness" }
       - { id: o3, label: accomplice }
       - { id: o4, label: "coconspirator," }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[An *in-custody informant* is someone [, other than (a/an) (codefendant[,]/[or] percipient witness[,]/[or] accomplice[,]/[or] coconspirator,)] whose (statement/[or]…”: which? (one or more)"
   - id: other_than_codefendant_percipient
     type: boolean
     prompt: "Include “, other than (a/an) (codefendant[,]/[or] percipient witness[,]/[or] a…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…whose (statement/[or] testimony) is based on [a] statement[s] the defendant…”?"
+    suggest: { when: statement_plural, then: false, else: true }
   - id: declarant
     type: multi
     options: [ { id: o1, label: declarant }, { id: o2, label: witness } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…within a correctional institution. If you decide that a (declarant/[or] witness) was not an in-custody…”: which? (one or more) (also used in 1 other place)"
   - id: in_custody_informant_is
     type: boolean
     prompt: "Include “An in-custody informant is someone [, other than (a/an) (codefendant[…”?"
@@ -50,7 +54,7 @@ questions:
       - { id: o1, label: "Nor may you find a special circumstance true" }
       - id: o2
         label: "use evidence in aggravation based on the (statement/[or] testimony) of that in-…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…<insert charged crime[s]>(statement/[or] testimony)[Nor may you find a special circumstance true/[or] use evidence in aggravation based…]”: which? (one or more)"
   - id: nor_may_you_find
     type: boolean
     prompt: "Include “Nor may you find a special circumstance true/[or] use evidence in agg…”?"
@@ -59,7 +63,7 @@ questions:
     options:
       - { id: o1, label: "or to the special circumstance" }
       - { id: o2, label: "to evidence in aggravation" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “[s][or to the special circumstance/[or] to evidence in aggravation][or proves the existence of…”: which? (one or more)"
   - id: special_circumstance_evidence_in
     type: boolean
     prompt: "Include “or to the special circumstance/[or] to evidence in aggravation”?"
@@ -68,7 +72,7 @@ questions:
     options:
       - { id: o1, label: "or proves the existence of a special circumstance" }
       - { id: o2, label: "evidence in aggravation" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…the special circumstance/[or] to evidence in aggravation][or proves the existence of a special circumstance/[or] evidence in aggravation]”: which? (one or more)"
   - id: proves_existence_special_circumstance
     type: boolean
     prompt: "Include “or proves the existence of a special circumstance/[or] evidence in ag…”?"
@@ -78,13 +82,13 @@ questions:
       - { id: o1, label: guilt }
       - { id: o2, label: "a special circumstance" }
       - { id: o3, label: "evidence in aggravation" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…informant is offered for any purpose other than proving (guilt/[or] a special circumstance/evidence in aggravation).”: which? (one or more)"
   - id: mentioned_by_accomplice
     type: multi
     options:
       - { id: o1, label: "mentioned by the accomplice in the statement" }
       - { id: o2, label: "about which the witness testified" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…charged crime, and it does not need to support every fact (mentioned by the accomplice in the statement/[or] about which the witness testified). On the other hand, it is…”: which? (one or more)"
   - id: supporting_evidence_however_may
     type: boolean
     prompt: "Include “Supporting evidence, however, may be slight. It does not need to be e…”?"

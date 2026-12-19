@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised September 2020, October 2021, October 2025"
-  body_sha256: d0dbfce41ee2a4df6eff5f10ebc9cb98eadb12d263c695cf739644f8446b43ee
+  body_sha256: "d0dbfce41ee2a4df6eff5f10ebc9cb98eadb12d263c695cf739644f8446b43ee"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -18,7 +18,7 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.description_person_owing_duty"
-    prompt: "Choose one"
+    prompt: "“(A/An) ______ <insert description…”: which?"
   - id: help_care_for_rescue
     type: choice
     options:
@@ -28,7 +28,7 @@ questions:
       - { id: o4, label: warn }
       - { id: o5, label: "maintain the property of" }
       - { id: o6, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…description of person owing duty> has a legal duty to (help/care for/rescue/warn/maintain the property of/______ <insert other required… ______ <insert description…”: which?"
   - id: great_bodily_injury_means
     type: boolean
     prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"

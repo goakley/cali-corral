@@ -18,12 +18,12 @@ questions:
       - { id: o1, label: "protective order" }
       - { id: o2, label: "stay-away court order" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "Element 2: “The court order was a (protective order/stay-away court order/______ <insert description of other type of… [issued under ______ <insert…”: which?"
   - { id: issued_under, type: boolean, prompt: "Include “issued under ___”?" }
   - id: willfully_intentionally
     type: choice
     options: [ { id: o1, label: willfully }, { id: o2, label: intentionally } ]
-    prompt: "Choose one"
+    prompt: "Element 5: “The defendant (willfully/intentionally) violated the court order”: which?"
   - id: people_must_prove_that
     type: boolean
     prompt: "Include “The People must prove that the defendant knew of the court order and…”?"

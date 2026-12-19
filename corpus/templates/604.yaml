@@ -13,14 +13,14 @@ questions:
   - id: self_defense
     type: multi
     options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to kill a person because (he/she) acted in imperfect (self-defense/[or] defense of another).”: which? (one or more) (also used in 4 other places)"
   - id: he_she
     type: multi
     options:
       - { id: o1, label: "he/she" }
       - { id: o2, label: "someone else" }
       - { id: o3, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant believed that (he/she/[or] someone else/______ <insert name of third party>) was in imminent danger of…”: which? (one or more)"
   - id: imperfect_self_defense_does
     type: boolean
     prompt: "Include “Imperfect self-defense does not apply when the defendant, through (hi…”?"
@@ -30,8 +30,10 @@ questions:
   - id: himself_herself
     type: multi
     options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
-    prompt: "Which apply? (one or more)"
-  - { id: others, type: boolean, prompt: "Include “or others”?" }
+    prompt: "“…was imminent danger of death or great bodily injury to (himself/herself/[or] someone else).”: which? (one or more)"
+  - id: others
+    type: boolean
+    prompt: "Include the bracketed “or others” in “…of alleged victim> threatened or harmed the defendant [or others] in the past, you may…”?"
   - id: if_you_find_that
     type: boolean
     prompt: "Include “If you find that ___ threatened or harmed the defendant [or others] i…”?"

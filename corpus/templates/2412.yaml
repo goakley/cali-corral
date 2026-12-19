@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: cb7918bf66d6d620e0f6cb566bd444e5d7d7085f62ddfa051a8f7eac38f9d89d
+  body_sha256: "cb7918bf66d6d620e0f6cb566bd444e5d7d7085f62ddfa051a8f7eac38f9d89d"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: needle
     type: multi
     options: [ { id: o1, label: needle }, { id: o2, label: syringe } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…[in Count ______] with fraudulently obtaining a hypodermic (needle/[or] syringe) [in violation of Business…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_business_professions
     type: boolean
     prompt: "Include “in violation of Business and Professions Code section 4326(a)”?"
@@ -24,7 +24,7 @@ questions:
       - { id: o1, label: "used fraud" }
       - { id: o2, label: "used a forged or fictitious name" }
       - { id: o3, label: "violated the law by ___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “To do so, the defendant (used fraud[,]/[or] used a forged or fictitious name[,]/[or] violated the law by…”: which? (one or more)"
   - id: person_uses_fraud_when
     type: boolean
     prompt: "Include “A person uses fraud when he or she makes a false statement, misrepres…”?"

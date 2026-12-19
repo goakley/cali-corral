@@ -21,7 +21,7 @@ questions:
       - { id: o5, label: derive }
       - { id: o6, label: process }
       - { id: o7, label: prepare }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with offering to (manufacture/compound/convert/produce/derive/process/prepare) ______ <insert controlled…”: which? (also used in 2 other places)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11379.6”?"

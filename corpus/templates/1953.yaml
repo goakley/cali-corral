@@ -18,7 +18,7 @@ questions:
       - { id: o2, label: making }
       - { id: o3, label: altering }
       - { id: o4, label: embossing }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (designing[,]/[or] making[,]/[or] altering[,]/[or] embossing) a counterfeit access card…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 484f(a)”?"
@@ -29,7 +29,7 @@ questions:
       - { id: o2, label: made }
       - { id: o3, label: altered }
       - { id: o4, label: embossed }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (designed[,]/[or] made[,]/[or] altered[,]/[or] embossed) the following counterfeit…”: which? (one or more) (also used in 2 other places)"
   - id: money
     type: multi
     options:
@@ -37,7 +37,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "anything of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…can be used, alone or with another access card, to obtain (money[,]/[or] goods[,]/[or] services[,]/[or] anything of value), or that can be used to…”: which? (one or more)"
   - id: other_than_transfer_originated
     type: boolean
     prompt: "Include “, other than a transfer originated solely by a paper document”?"
@@ -45,11 +45,13 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.description_e_g_atm"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert description,…”: which?"
   - id: is_access_card
     type: boolean
     prompt: "Include “(A/An) ___ is an access card.”?"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money_2
     type: multi
     options:
@@ -57,7 +59,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -66,7 +68,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"

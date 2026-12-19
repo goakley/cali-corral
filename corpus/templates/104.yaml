@@ -11,11 +11,13 @@ source:
 review: "machine-checked"
 questions:
   - { id: during_jury_view, type: boolean, prompt: "Include “or during a jury view”?" }
-  - { id: reporter, type: boolean, prompt: "Include “reporter”?" }
+  - id: reporter
+    type: boolean
+    prompt: "Include the bracketed “reporter” in “The court [reporter] has made a (record/recording)…”?"
   - id: record_recording
     type: choice
     options: [ { id: o1, label: record }, { id: o2, label: recording } ]
-    prompt: "Choose one"
+    prompt: "“The court [reporter] has made a (record/recording) of everything that was said…”: which? (also used in 2 other places)"
 body:
   - - "You must decide what the facts are in this case. You must use only the evidence that is presented in the courtroom "
     - { opt: [ "or during a jury view" ], if: during_jury_view }

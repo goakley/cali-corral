@@ -23,12 +23,13 @@ questions:
       - { id: o1, label: requesting }
       - { id: o2, label: taking }
       - { id: o3, label: "agreeing to take" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (requesting[,]/taking[,]/[or] agreeing to take) a bribe [in violation of…”: which? (one or more)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was (a/an) (executive officer/ministeria…”: which?"
+    articleFor: executive_officer_ministerial_officer
   - id: executive_officer_ministerial_officer
     type: choice
     options:
@@ -38,7 +39,7 @@ questions:
       - { id: o4, label: appointee }
       - { id: o5, label: "legislative officer" }
       - { id: o6, label: "judicial officer" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was (a/an) (executive officer/ministerial officer/employee/appointee/legislative… of the (State of…”: which?"
   - id: state_california_city_county
     type: choice
     options:
@@ -46,14 +47,14 @@ questions:
       - { id: o2, label: "City of ___" }
       - { id: o3, label: "County of ___" }
       - { id: o4, label: "___" }
-    prompt: "Choose one"
+    prompt: "Element 1: “…officer/judicial officer) of the (State of California/City of ______ <insert name of city>/County of ______ <insert…”: which?"
   - id: requested
     type: multi
     options:
       - { id: o1, label: requested }
       - { id: o2, label: took }
       - { id: o3, label: "agreed to take" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (requested[,]/took[,]/[or] agreed to take) a bribe”: which? (one or more) (also used in 1 other place)"
   - id: act
     type: multi
     options:
@@ -61,7 +62,7 @@ questions:
       - { id: o2, label: decision }
       - { id: o3, label: vote }
       - { id: o4, label: opinion }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…the bribe would unlawfully influence (his/her) official (act[,]/decision[,]/vote[,]/[or] opinion). The representation may have…”: which? (one or more)"
   - id: is_executive_officer
     type: boolean
     prompt: "Include “A ___ is an executive officer.”?"
@@ -74,11 +75,13 @@ questions:
   - id: assembly_senate
     type: choice
     options: [ { id: o1, label: "Assembly" }, { id: o2, label: "Senate" }, { id: o3, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“[A *legislative officer* is a member of the (Assembly/Senate/______ <insert name of other legislative body specified in Penal… of this state.]”: which?"
   - id: legislative_officer_is_member
     type: boolean
     prompt: "Include “A legislative officer is a member of the (Assembly/Senate/___) of thi…”?"
-  - { id: other, type: boolean, prompt: "Include “other”?" }
+  - id: other
+    type: boolean
+    prompt: "Include the bracketed “other” in “…commissioner[,]/[or] arbitrator [,]/[or] umpire[,]/[or] [other] person authorized by law to…”?"
   - id: juror
     type: multi
     options:
@@ -90,7 +93,7 @@ questions:
       - { id: o6, label: umpire }
       - id: o7
         label: "[other] person authorized by law to hear or determine any question or controver…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A *judicial officer* includes a (juror[,]/[or] judge [,]/[or] referee[,]/[or] commissioner[,]/[or] arbitrator….]”: which? (one or more)"
   - id: judicial_officer_includes_juror
     type: boolean
     prompt: "Include “A judicial officer includes a (juror[,]/[or] judge [,]/[or] referee[,…”?"

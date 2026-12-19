@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2011, September 2020, October 2025"
-  body_sha256: ee4179203915240bb46077275d9630f4bdbc40711cef6b902cbfdfff169b63cf
+  body_sha256: "ee4179203915240bb46077275d9630f4bdbc40711cef6b902cbfdfff169b63cf"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,15 +17,17 @@ questions:
   - id: crime
     type: multi
     options: [ { id: o1, label: "a crime" }, { id: o2, label: "a lawful act in an unlawful manner" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant committed (a crime/[or] a lawful act in an unlawful manner)”: which? (one or more)"
   - id: crime_2
     type: multi
     options: [ { id: o1, label: crime }, { id: o2, label: act } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant committed the (crime/[or] act) with criminal negligence”: which? (one or more)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Give the paragraph beginning “The People allege that the defendant committed the followin…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “[The People [also] allege that the defendant…”?"
   - id: people_also_allege_that
     type: boolean
     prompt: "Include “The People [also] allege that the defendant committed the following l…”?"
@@ -40,7 +42,7 @@ questions:
     options:
       - { id: o1, label: "crime[s]" }
       - { id: o2, label: "lawful act[s] with criminal negligence" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…People allege that the defendant committed the following (crime[s]/[and] lawful act[s] with criminal negligence): ______ <insert alleged…”: which? (one or more)"
   - id: people_allege_that_defendant_2
     type: boolean
     prompt: "Include “The People allege that the defendant committed the following (crime[s…”?"

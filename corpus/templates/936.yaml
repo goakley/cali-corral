@@ -20,14 +20,16 @@ questions:
     options:
       - { id: o1, label: "caused ___ to touch (his/her) own intimate part" }
       - { id: o2, label: "caused ___ to touch the intimate part of defendant [or someone else]" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…disabled or medically incapacitated, the defendant (caused ______ <insert name of complaining witness> to touch (his/her) own intimate…”: which? (one or more)"
   - id: element_1_alternative
     type: choice
     options:
       - { id: o1, label: "1A—defendant touched" }
       - { id: o2, label: "1B—caused complaining witness to touch" }
     prompt: "Which alternative for element 1?"
-  - { id: or, type: boolean, prompt: "Include “or ___’s”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______’s <insert name or description…” in Element 2: “…witness> bare skin must have touched the defendant’s [or ______’s <insert name or description of third person>] intimate part either…”?"
   - id: someone_is_institutionalized_if
     type: boolean
     prompt: "Include “Someone is institutionalized if he or she is a patient in a hospital,…”?"

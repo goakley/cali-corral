@@ -13,7 +13,7 @@ questions:
   - id: an_or_the
     type: choice
     options: [ { id: o1, label: an }, { id: o2, label: the } ]
-    prompt: "Choose one"
+    prompt: "“In deciding whether the People have proved (an/the) allegation beyond a…”: which? (also used in 1 other place)"
   - { id: phase, type: boolean, prompt: "Include “phase of the”?" }
   - id: disregard_it_completely
     type: boolean

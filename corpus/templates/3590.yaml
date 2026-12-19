@@ -22,7 +22,7 @@ questions:
   - id: you_may_request_court
     type: choice
     options: [ { id: o1, label: "you may request" }, { id: o2, label: "the court will provide" } ]
-    prompt: "Choose one"
+    prompt: "“…stress and/or trauma. Before you leave the courthouse, (you may request/the court will provide) written information about…”: which?"
   - id: service_on_jury_trial_2
     type: choice
     options:
@@ -30,7 +30,7 @@ questions:
         label: "Service on a jury trial [that involves evidence of violence] may cause stress a…"
       - id: o2
         label: "or trauma. Before you leave the courthouse, (you may request/the court will pro…"
-    prompt: "Choose one"
+    prompt: "“[Service on a jury trial [that involves evidence of violence] may cause stress and/or…]”: which?"
   - id: service_on_jury_trial
     type: boolean
     prompt: "Include “Service on a jury trial [that involves evidence of violence] may caus…”?"

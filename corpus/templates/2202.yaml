@@ -28,7 +28,7 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes a (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….]”: which?"
   - id: motor_vehicle_includes_passenger
     type: boolean
     prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
@@ -38,7 +38,7 @@ questions:
   - id: motor_vehicle
     type: multi
     options: [ { id: o1, label: "motor vehicle" }, { id: o2, label: highway } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*motor vehicle*/[and] *highway*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_motor_vehicle
     type: boolean
     prompt: "Include “The term[s] (motor vehicle/[and] highway) (is/are) defined in another…”?"

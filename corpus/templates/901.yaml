@@ -21,14 +21,14 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 7: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
   - id: by_causing_object
     type: multi
     options:
       - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
       - { id: o2, label: "by touching something held by or attached to the other person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The touching can be done indirectly (by causing an object [or someone else] to touch the other person/[or] by touching….]”: which? (one or more)"
   - id: touching_can_be_done
     type: boolean
     prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
@@ -47,7 +47,7 @@ questions:
       - { id: o1, label: "county jail" }
       - { id: o2, label: "city jail" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“*custodial officer*[A (county jail/city jail/______ <insert other detention facility>) is a local detention…”: which?"
   - id: county_jail_city_jail
     type: boolean
     prompt: "Include “A (county jail/city jail/___) is a local detention facility.”?"

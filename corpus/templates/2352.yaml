@@ -28,7 +28,7 @@ questions:
   - id: sell_it
     type: multi
     options: [ { id: o1, label: "to sell it" }, { id: o2, label: "that someone else sell it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “…possessed the controlled substance, (he/she) intended (to sell it/[or] that someone else sell it)”: which? (one or more)"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"
@@ -48,7 +48,7 @@ questions:
   - id: selling
     type: multi
     options: [ { id: o1, label: selling }, { id: o2, label: "attempting to sell" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element ______: “…possessed cannabis, (he/she) knew that (he/she) was (selling/[or] attempting to sell) cannabis to another person…”: which? (one or more)"
   - id: two_prior_convictions
     type: boolean
     prompt: "Include the paragraph “The defendant has at least two prior convictions for possession of…”?"
@@ -58,8 +58,10 @@ questions:
   - id: hired_employed_used
     type: choice
     options: [ { id: o1, label: hired }, { id: o2, label: employed }, { id: o3, label: used } ]
-    prompt: "Choose one"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+    prompt: "“The defendant was 21 years of age or older when (he/she) (hired/employed/used) a person 20 years of age or…”: which? (also used in 1 other place)"
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in “…a person 20 years of age or younger to [unlawfully] (cultivate[,]/[or]…”? (also used in 1 other place)"
   - id: cultivate
     type: multi
     options:
@@ -71,11 +73,13 @@ questions:
       - { id: o6, label: "give away" }
       - { id: o7, label: "prepare for sale" }
       - { id: o8, label: peddle }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a person 20 years of age or younger to [unlawfully] (cultivate[,]/[or] transport[,]/[or] carry[,]/[or] sell[,]/[or] offer to… cannabis;”: which? (one or more) (also used in 1 other place)"
   - id: defendant_was_21_years
     type: boolean
     prompt: "Give the paragraph beginning “The defendant was 21 years of age or older when (he/she) (h…”?"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: it_also_includes_every
     type: boolean
     prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
@@ -91,7 +95,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

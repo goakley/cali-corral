@@ -24,7 +24,7 @@ questions:
       - { id: o1, label: "a structure" }
       - { id: o2, label: "forest land" }
       - { id: o3, label: property }
-    prompt: "Choose one"
+    prompt: "Element 1: “…set fire to[,] [or] burned[,] [or caused the burning of] (a structure/forest land/property)”: which?"
   - id: person_acts_recklessly_when
     type: boolean
     prompt: "Include “A person acts recklessly when (1) he or she is aware that his or her…”?"
@@ -39,7 +39,7 @@ questions:
       - { id: o3, label: tunnel }
       - { id: o4, label: "power plant" }
       - { id: o5, label: "commercial or public tent" }
-    prompt: "Choose one"
+    prompt: "“[A *structure* is any (building/bridge/tunnel/power plant/commercial or public tent).]”: which?"
   - id: structure_is_any_building
     type: boolean
     prompt: "Include “A structure is any (building/bridge/tunnel/power plant/commercial or…”?"

@@ -32,7 +32,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…alleged>, please refer to the separate instructions that I (will give/have given) you on that crime.”: which?"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

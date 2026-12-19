@@ -14,7 +14,7 @@ questions:
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "“…and answers only to evaluate the meaning and importance of (the/a) character witness’s…”: which?"
   - { id: witness_plural, type: boolean, prompt: "Include the “s” in “witness[s]”?" }
 body:
   - - "The attorney for the People was allowed to ask defendant’s character witness"

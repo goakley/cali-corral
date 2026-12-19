@@ -17,25 +17,27 @@ errata:
     status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in “The defendant is charged [in Count ______] with [unlawfully] (purchasing an alcoholic…”? (also used in 1 other place)"
   - id: furnishing
     type: multi
     options:
       - { id: o1, label: furnishing }
       - { id: o2, label: giving }
       - { id: o3, label: "giving away" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…an alcoholic beverage for[,]/[or] (furnishing[,]/[or] giving[,]/[or] giving away) an alcoholic beverage…”: which? (one or more)"
   - id: purchasing_alcoholic_beverage
     type: multi
     options:
       - { id: o1, label: "purchasing an alcoholic beverage for" }
       - id: o2
         label: "(furnishing[,]/[or] giving[,]/[or] giving away) an alcoholic beverage to"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant is charged [in Count ______] with [unlawfully] (purchasing an alcoholic beverage for[,]/[or] (furnishing[,]/[or] giving[,]/[or]… a person under 21 years old…”: which? (one or more)"
   - id: death
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: "great bodily injury" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[There may be more than one cause of (death/[or] great bodily injury). An act causes (death/[or]…”: which? (one or more)"
   - id: in_violation_business_professions
     type: boolean
     prompt: "Include “in violation of Business and Professions Code section 25658”?"
@@ -45,17 +47,17 @@ questions:
       - { id: o1, label: furnished }
       - { id: o2, label: gave }
       - { id: o3, label: "gave away" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “[unlawfully](purchased an alcoholic beverage for[,]/[or] (furnished[,]/[or] gave[,]/[or] gave away) an alcoholic beverage…”: which? (one or more)"
   - id: purchased_alcoholic_beverage
     type: multi
     options:
       - { id: o1, label: "purchased an alcoholic beverage for" }
       - { id: o2, label: "(furnished[,]/[or] gave[,]/[or] gave away) an alcoholic beverage to" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant [unlawfully] (purchased an alcoholic beverage for[,]/[or] (furnished[,]/[or] gave[,]/[or] gave… ______ <insert name of…”: which? (one or more)"
   - id: himself_herself
     type: multi
     options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "another person" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “…beverage caused (death/[or] great bodily injury) to (himself/herself/[or] another person)”: which? (one or more)"
   - id: alcoholic_beverage_includes
     type: boolean
     prompt: "Include “An alcoholic beverage includes ___.”?"
@@ -65,7 +67,7 @@ questions:
   - id: death_2
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: injury } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…cause of (death/[or] great bodily injury). An act causes (death/[or] injury) only if it is a substantial…”: which? (one or more) (also used in 2 other places)"
   - id: there_may_be_more
     type: boolean
     prompt: "Include “There may be more than one cause of (death/[or] great bodily injury).…”?"
@@ -78,7 +80,7 @@ questions:
   - id: employee
     type: multi
     options: [ { id: o1, label: employee }, { id: o2, label: agent } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “[or (his/her) (employee/[or] agent)]______’s <insert name of…”: which? (one or more) (also used in 2 other places)"
   - id: his_her_employee_agent
     type: boolean
     prompt: "Include “or (his/her) (employee/[or] agent)”?"

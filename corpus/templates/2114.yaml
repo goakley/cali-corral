@@ -17,8 +17,10 @@ questions:
   - id: blood_breath
     type: choice
     options: [ { id: o1, label: blood }, { id: o2, label: breath } ]
-    prompt: "Choose one"
-  - { id: alleged, type: boolean, prompt: "Include “alleged”?" }
+    prompt: "“…beyond a reasonable doubt that a sample of the defendant’s (blood/breath) was taken within three hours…”: which?"
+  - id: alleged
+    type: boolean
+    prompt: "Include the bracketed “alleged” in “…was taken within three hours of the defendant’s [alleged] driving and that a chemical…”?"
   - id: if_people_have_proved
     type: boolean
     prompt: "Include “If the People have proved beyond a reasonable doubt that a sample of…”?"

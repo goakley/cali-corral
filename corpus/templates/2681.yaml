@@ -14,7 +14,7 @@ questions:
   - id: disturbing
     type: multi
     options: [ { id: o1, label: disturbing }, { id: o2, label: "breaking up" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (disturbing/[or] breaking up) a public meeting [in…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 403”?"
@@ -23,11 +23,11 @@ questions:
     options:
       - { id: o1, label: "implicit customs or usages of" }
       - { id: o2, label: "explicit rules for governing" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…should have known that (his/her) acts violated the (implicit customs or usages of/[or] explicit rules for governing) the meeting, you may…”: which? (one or more)"
   - id: customs
     type: multi
     options: [ { id: o1, label: customs }, { id: o2, label: usages }, { id: o3, label: rules } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…should have known that (his/her) acts violated those (customs[,]/[or] usages[,]/[or] rules)”: which? (one or more)"
   - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
   - id: when_deciding_whether_defendant
     type: boolean

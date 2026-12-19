@@ -15,8 +15,10 @@ questions:
     options:
       - { id: o1, label: "for personal medical purposes" }
       - { id: o2, label: "as the primary caregiver of a patient with a medical need" }
-    prompt: "Which apply? (one or more)"
-  - { id: approved, type: boolean, prompt: "Include “or approved”?" }
+    prompt: "“…Use Act allows a person to possess or cultivate cannabis (for personal medical purposes/[or] as the primary caregiver of a patient with a… when a physician has…”: which? (one or more)"
+  - id: approved
+    type: boolean
+    prompt: "Include the bracketed “or approved” in “…with a medical need) when a physician has recommended [or approved] such use. The amount of…”?"
   - id: primary_caregiver_is_someone
     type: boolean
     prompt: "Include “A primary caregiver is someone who has consistently assumed responsib…”?"

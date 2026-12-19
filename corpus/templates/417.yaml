@@ -16,15 +16,18 @@ questions:
   - id: murder
     type: multi
     options: [ { id: o1, label: murder }, { id: o2, label: "attempted murder" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of a conspiracy cannot be held criminally responsible for (murder/[or] attempted murder) solely because the…”: which? (one or more) (also used in 1 other place)"
   - id: member_conspiracy_cannot_be
     type: boolean
     prompt: "Include “A member of a conspiracy cannot be held criminally responsible for (m…”?"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "Element 3: “______ <insert nontarget offense[s]> (was/were) [a] natural and probable…”: which?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 3: “______ <insert nontarget offense[s]> (was/were) [a] natural and probable…”?"
+    suggest: { when: consequence_plural, then: false, else: true }
   - id: defendant_is_not_responsible
     type: boolean
     prompt: "Include “The defendant is not responsible for the acts of another person who w…”?"

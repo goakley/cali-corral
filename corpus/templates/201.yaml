@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, April 2010, February 2012"
-  body_sha256: af010de6b075259a168fc68c672e881d2ace3412cdc48f55fb925c3cd4341117
+  body_sha256: "af010de6b075259a168fc68c672e881d2ace3412cdc48f55fb925c3cd4341117"
 review: "machine-checked"
 questions:
   - { id: or, type: boolean, prompt: "Include “, or ___”?" }
   - id: dictionary
     type: choice
     options: [ { id: o1, label: ", a dictionary" }, { id: o2, label: "[, or ___]" } ]
-    prompt: "Choose one"
+    prompt: "“Do not use the Internet (, a dictionary/[, or ______ <insert other relevant source of information or means… in any way in connection…”: which?"
 body:
   - - "Do not use the Internet "
     - choice: dictionary

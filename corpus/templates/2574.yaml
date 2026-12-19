@@ -14,14 +14,14 @@ questions:
   - id: selling_transporting
     type: choice
     options: [ { id: o1, label: selling }, { id: o2, label: transporting } ]
-    prompt: "Choose one"
+    prompt: "“[Two or more people may (sell/transport) something at the same time.]”: which? (also used in 3 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 18730”?"
   - id: sold_transported
     type: choice
     options: [ { id: o1, label: sold }, { id: o2, label: transported } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (sold/transported) a destructive device”: which? (also used in 2 other places)"
   - id: as_used_here_selling
     type: boolean
     prompt: "Include “As used here, selling means exchanging something for money, services,…”?"
@@ -43,7 +43,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to (sell/transport) it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to (sell/t…”?"

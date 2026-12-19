@@ -17,7 +17,9 @@ questions:
   - id: it_is_not_necessary
     type: boolean
     prompt: "Include “It is not necessary that the child actually be irritated or disturbed.”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…that the child actually be irritated or disturbed.][It is [also] not necessary that the child…”?"
   - id: it_is_also_not
     type: boolean
     prompt: "Include “It is [also] not necessary that the child actually be touched.”?"

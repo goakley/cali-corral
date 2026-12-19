@@ -14,12 +14,17 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 480”?"
-  - { id: made, type: boolean, prompt: "Include “made”?" }
-  - { id: possessed, type: boolean, prompt: "Include “possessed”?" }
+  - id: made
+    type: boolean
+    prompt: "Include the bracketed “made” in Element 1: “The defendant [made] [or] [possessed] (a/an)…”?"
+  - id: possessed
+    type: boolean
+    prompt: "Include the bracketed “possessed” in Element 1: “The defendant [made] [or] [possessed] (a/an) (die/[or] plate/[or]…”?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant [made] [or] [possessed] (a/an) (die/[or] plate/[or]…”: which?"
+    articleFor: die
   - id: die
     type: multi
     options:
@@ -30,7 +35,7 @@ questions:
       - { id: o5, label: metal }
       - { id: o6, label: machine }
       - { id: o7, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant [made] [or] [possessed] (a/an) (die/[or] plate/[or] apparatus/[or] paper/[or] metal/[or] machine/[or] ______…”: which? (one or more) (also used in 1 other place)"
   - id: element_2
     type: boolean
     prompt: "Include element 2 (“The defendant knew of the equipment’s presence”)?"
@@ -42,7 +47,7 @@ questions:
       - { id: o3, label: lumps }
       - { id: o4, label: pieces }
       - { id: o5, label: nuggets }
-    prompt: "Choose one"
+    prompt: "Element (2/3): “…______ <insert other item>)(coin/gold dust/gold or silver (bars/bullion/lumps/pieces/nuggets)/bank notes or bills)”: which?"
   - id: coin_gold_dust_gold
     type: choice
     options:
@@ -50,14 +55,14 @@ questions:
       - { id: o2, label: "gold dust" }
       - { id: o3, label: "gold or silver (bars/bullion/lumps/pieces/nuggets)" }
       - { id: o4, label: "bank notes or bills" }
-    prompt: "Choose one"
+    prompt: "Element (2/3): “…other item>) had been or would be used to counterfeit (coin/gold dust/gold or silver (bars/bullion/lumps/pieces/nuggets)/bank notes or bills)”: which?"
   - id: two_more_people_may
     type: boolean
     prompt: "Include “Two or more people may possess something at the same time.”?"
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

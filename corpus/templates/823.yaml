@@ -37,7 +37,7 @@ questions:
       - { id: o1, label: suffer }
       - { id: o2, label: "be injured" }
       - { id: o3, label: "be endangered" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…negligent when (he/she) caused or permitted the child to (suffer[,]/[or] be injured[,]/[or] be endangered)”: which? (one or more)"
   - id: element_2_2
     type: boolean
     prompt: "Include element (2/3) (“The defendant did not act while reasonably discip…”)?"

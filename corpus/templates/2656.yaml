@@ -24,32 +24,34 @@ questions:
       - { id: o1, label: resisting }
       - { id: o2, label: obstructing }
       - { id: o3, label: delaying }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant committed at least one of the alleged acts of (resisting[,]/[or] obstructing[,]/[or] delaying) a (peace officer/public…”: which? (one or more)"
   - id: peace_officer_public_officer
     type: choice
     options:
       - { id: o1, label: "peace officer" }
       - { id: o2, label: "public officer" }
       - { id: o3, label: "emergency medical technician" }
-    prompt: "Choose one"
+    prompt: "“…a photograph or making an audio or video recording of a (*peace officer*/*public officer*/*emergency medical technician*) while the officer is in a…”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 148(a)”?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “______ <insert name, excluding title> was (a/an) (peace officer/public…”: which?"
+    articleFor: peace_officer_public_officer
   - id: resisted
     type: multi
     options:
       - { id: o1, label: resisted }
       - { id: o2, label: obstructed }
       - { id: o3, label: delayed }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[[The People allege that the defendant (resisted[,]/[or] obstructed[,]/[or] delayed) ______ <insert name,…”: which? (one or more) (also used in 1 other place)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…have known, that ______ <insert name, excluding title> was (a/an) (peace officer/public…”: which?"
+    articleFor: peace_officer_public_officer
   - id: person_who_is_employed
     type: boolean
     prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
@@ -66,7 +68,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_peace_officer_public"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"
@@ -78,13 +80,13 @@ questions:
     options:
       - { id: o1, label: "unlawfully arresting or detaining someone" }
       - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not lawfully performing his or her duties if he or she is (unlawfully arresting or detaining someone/[or] using unreasonable or excessive…. Instruction 2670 explains…”: which? (one or more)"
   - id: when_arrest_detention
     type: multi
     options:
       - { id: o1, label: "when an arrest or detention is unlawful" }
       - { id: o2, label: "when force is unreasonable or excessive" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force in his or her duties). Instruction 2670 explains (when an arrest or detention is unlawful/[and] when force is unreasonable or excessive).]”: which? (one or more)"
   - id: peace_officer_is_not
     type: boolean
     prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"

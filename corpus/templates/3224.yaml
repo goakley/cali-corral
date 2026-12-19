@@ -27,8 +27,10 @@ questions:
   - id: other_2
     type: choice
     options: [ { id: o1, label: other }, { id: o2, label: an } ]
-    prompt: "Choose one"
-  - { id: other, type: boolean, prompt: "Include “(other/an)”?" }
+    prompt: "“…harm[,]/[or ]threat[s] of great bodily harm[,]/[or ][(other/an)] act[s] revealing a high…”: which? (also used in 2 other places)"
+  - id: other
+    type: boolean
+    prompt: "Include the bracketed “(other/an)” in “…bodily harm[,]/[or ]threat[s] of great bodily harm[,]/[or ][(other/an)] act[s] revealing a high…”? (also used in 1 other place)"
   - id: great_violence
     type: multi
     options:
@@ -37,7 +39,7 @@ questions:
       - { id: o3, label: "threat[s] of great bodily harm" }
       - id: o4
         label: "[(other/an)] act[s] revealing a high degree of cruelty, viciousness, or callous…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…that the crime[s] [in Count[s] ______] involved (great violence[,]/[or ]great bodily harm[,]/[or ]threat[s] of great bodily….]”: which? (one or more) (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
@@ -52,11 +54,11 @@ questions:
       - { id: o3, label: "threatened to inflict great bodily harm" }
       - id: o4
         label: "committed (other/an) act[s] showing a high degree of cruelty, viciousness, or c…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “During the commission of the crime[s], the defendant (used great violence[,]/[or ]inflicted great bodily harm[,]/[or ]threatened to…”: which? (one or more)"
   - id: type_level
     type: choice
     options: [ { id: o1, label: type }, { id: o2, label: level } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The (type/level) of (violence[,]/[or ]bodily…”: which?"
   - id: violence
     type: multi
     options:
@@ -64,7 +66,7 @@ questions:
       - { id: o2, label: "bodily harm" }
       - { id: o3, label: "threat of bodily harm" }
       - { id: o4, label: "cruelty, viciousness, or callousness" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The (type/level) of (violence[,]/[or ]bodily harm[,]/[or ]threat of bodily harm[,]/[or ]cruelty,… was distinctively worse than…”: which? (one or more)"
   - id: great_violence_2
     type: multi
     options:
@@ -72,7 +74,7 @@ questions:
       - { id: o2, label: cruelty }
       - { id: o3, label: viciousness }
       - { id: o4, label: callousness }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[For the crime to have been committed with (great violence[,]/[or ]cruelty[,]/[or ]viciousness[,]/[or ]callousness), no one needs to actually…”: which? (one or more) (also used in 1 other place)"
   - id: for_crime_have_been
     type: boolean
     prompt: "Include “For the crime to have been committed with (great violence[,]/[or ]cru…”?"
@@ -91,7 +93,9 @@ questions:
   - id: act_discloses_callousness_when
     type: boolean
     prompt: "Include “An act discloses callousness when it demonstrates a lack of sympathy…”?"
-  - { id: other_3, type: boolean, prompt: "Include “other”?" }
+  - id: other_3
+    type: boolean
+    prompt: "Include the bracketed “other” in “…]threatened to inflict great bodily harm[,]/[or ]committed [other] acts showing a high degree…”?"
   - id: used_great_violence_2
     type: multi
     options:
@@ -100,14 +104,14 @@ questions:
       - { id: o3, label: "threatened to inflict great bodily harm" }
       - id: o4
         label: "committed [other] acts showing a high degree of cruelty, viciousness, or callou…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…proved at least one of the following: that the defendant (used great violence[,]/[or ]inflicted great bodily harm[,]/[or ]threatened to…. However, you need not all…”: which? (one or more)"
   - id: use_great_violence
     type: multi
     options:
       - { id: o1, label: "use of great violence" }
       - { id: o2, label: "infliction of great bodily harm" }
       - { id: o3, label: "threat to inflict great bodily harm" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…cruelty, viciousness, or callousness)[s][constitutes the (use of great violence[,]/[or ]infliction of great bodily harm[,]/[or ]threat to…][or][show a high degree of…”: which? (one or more)"
   - id: constitutes_use_great_violence
     type: boolean
     prompt: "Include “constitutes the (use of great violence[,]/[or ]infliction of great bo…”?"

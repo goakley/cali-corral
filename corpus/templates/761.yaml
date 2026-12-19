@@ -23,7 +23,7 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“You must decide whether (the/each) defendant will be sentenced…”: which?"
   - id: unless_i_specifically_instruct
     type: boolean
     prompt: "Include “unless I specifically instruct you not to consider something from an…”?"

@@ -11,7 +11,9 @@ source:
 review: "machine-checked"
 questions:
   - { id: his_her_agent, type: boolean, prompt: "Include “or (his/her) agent”?" }
-  - { id: agent, type: boolean, prompt: "Include “or agent”?" }
+  - id: agent
+    type: boolean
+    prompt: "Include the bracketed “or agent” in “…accomplice of a defendant, then no act done by the officer [or agent] may be attributed to the…”? (also used in 1 other place)"
   - id: as_used_in_this
     type: boolean
     prompt: "Include “As used in this instruction, an agent is a person who does something…”?"

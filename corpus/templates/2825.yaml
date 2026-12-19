@@ -25,15 +25,15 @@ questions:
       - { id: o3, label: procuring }
       - { id: o4, label: counseling }
       - { id: o5, label: advising }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (aiding in[,]/[or] assisting in[,]/[or] procuring[,]/[or] counseling[,]/[or] advising) the (preparation/[or]…”: which? (one or more)"
   - id: preparation
     type: multi
     options: [ { id: o1, label: preparation }, { id: o2, label: presentation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…procuring[,]/[or] counseling[,]/[or] advising) the (preparation/[or] presentation) of a (false/[or] fraudulent)…”: which? (one or more) (also used in 3 other places)"
   - id: "false"
     type: multi
     options: [ { id: o1, label: "false" }, { id: o2, label: fraudulent } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…advising) the (preparation/[or] presentation) of a (false/[or] fraudulent) (tax return[,]/[or]…”: which? (one or more) (also used in 6 other places)"
   - id: tax_return
     type: multi
     options:
@@ -41,7 +41,7 @@ questions:
       - { id: o2, label: affidavit }
       - { id: o3, label: claim }
       - { id: o4, label: "other document" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…presentation) of a (false/[or] fraudulent) (tax return[,]/[or] affidavit[,]/[or] claim[,]/[or other] document) [in violation of Revenue and…”: which? (one or more) (also used in 5 other places)"
   - id: in_violation_revenue_taxation
     type: boolean
     prompt: "Include “in violation of Revenue and Taxation Code section 19705(a)(2)”?"
@@ -53,11 +53,11 @@ questions:
       - { id: o3, label: procured }
       - { id: o4, label: counseled }
       - { id: o5, label: advised }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (aided in[,]/assisted in[,]/[or] procured[,]/[or] counseled[,]/[or] advised) the (preparation/[or]…”: which? (one or more)"
   - id: personal_income_corporation
     type: choice
     options: [ { id: o1, label: "personal income" }, { id: o2, label: corporation } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…claim[,]/[or other] document) required under the (personal income/corporation) tax laws”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant knew that the (tax return[,]/[or] a…”)?"
@@ -67,7 +67,7 @@ questions:
   - id: prepare
     type: multi
     options: [ { id: o1, label: prepare }, { id: o2, label: present } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…he or she does something that encourages another person to (prepare/[or] present) the (false/[or] fraudulent)…”: which? (one or more)"
   - id: defendant_does_not_need
     type: boolean
     prompt: "Include “The defendant does not need to personally prepare the document or eve…”?"

@@ -20,41 +20,45 @@ questions:
   - id: possessing
     type: multi
     options: [ { id: o1, label: possessing }, { id: o2, label: receiving } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[If you find the defendant guilty of (possessing/[or] receiving) (a/an) (forged[,]/[or]…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…charged [in Count ______] with (possessing/[or] receiving) (a/an) (forged[,]/[or]…”: which?"
+    articleFor: forged
   - id: forged
     type: multi
     options:
       - { id: o1, label: forged }
       - { id: o2, label: altered }
       - { id: o3, label: counterfeit }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the defendant guilty of (possessing/[or] receiving) (a/an) (forged[,]/[or] altered[,]/[or] counterfeit) document, you must then…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 475(a)”?"
   - id: possessed
     type: multi
     options: [ { id: o1, label: possessed }, { id: o2, label: received } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (possessed/[or] received) (a/an) (forged[,]/[or]…”: which? (one or more) (also used in 1 other place)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (possessed/[or] received) (a/an) (forged[,]/[or]…”: which?"
+    articleFor: forged
   - id: document
     type: multi
     options: [ { id: o1, label: document }, { id: o2, label: "completed ___" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…(a/an) (forged[,]/[or] altered[,]/[or] counterfeit) (document/[or] completed ______ <insert type[s] of document[s] from Pen. Code, § 470(d)>)”: which? (one or more)"
   - id: pass
     type: multi
     options:
       - { id: o1, label: pass }
       - { id: o2, label: use }
       - { id: o3, label: "aid the passage or use of" }
-    prompt: "Which apply? (one or more)"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+    prompt: "Element 3: “The defendant intended to (pass[,]/[or] use[,]/[or] aid the passage or use of) the document as genuine”: which? (one or more)"
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -62,7 +66,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -71,7 +75,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -81,7 +85,7 @@ questions:
   - id: passes
     type: multi
     options: [ { id: o1, label: passes }, { id: o2, label: uses } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“A person (*passes*/[or] *uses*) a document if he or she…”: which? (one or more)"
   - id: person_alters_document_if
     type: boolean
     prompt: "Include “A person alters a document if he or she adds to, erases, or changes a…”?"
@@ -91,7 +95,8 @@ questions:
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…find the defendant guilty of (possessing/[or] receiving) (a/an) (forged[,]/[or]…”: which?"
+    articleFor: forged
   - id: check_bond_bank_bill
     type: choice
     options:
@@ -102,7 +107,7 @@ questions:
       - { id: o5, label: "cashier’s check" }
       - { id: o6, label: "traveler’s check" }
       - { id: o7, label: "money order" }
-    prompt: "Choose one"
+    prompt: "“…document, you must then decide whether the value of the (check/bond/bank bill/note/cashier’s check/traveler’s check/money order) was more than $950. If you…”: which? (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of (possessing/[or] receiving) (a/an…”?"

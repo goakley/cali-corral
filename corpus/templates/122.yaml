@@ -13,12 +13,14 @@ questions:
   - id: a_or_the
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "The" } ]
-    prompt: "Choose one"
+    prompt: "“(A/The) defendant[s] in this case,…”: which?"
   - id: is_corporation_are_corporations
     type: choice
     options: [ { id: o1, label: "is a corporation" }, { id: o2, label: "are corporations" } ]
-    prompt: "Choose one"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+    prompt: "“…case, ______ <insert name[s] of corporate defendant[s]>, (is a corporation/are corporations). Under the law, a…”: which?"
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…to refer to the defendant[s], those instructions [also] apply to ______ <insert…”?"
 body:
   - - { choice: a_or_the, options: [ [ "A" ], [ "The" ] ] }
     - " defendant"

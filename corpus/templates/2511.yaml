@@ -25,15 +25,15 @@ questions:
       - { id: o2, label: purchased }
       - { id: o3, label: received }
       - { id: o4, label: possessed }
-    prompt: "Choose one"
+    prompt: "“[The People allege that the defendant (owned/purchased/received/possessed) the following firearms:…”: which? (also used in 2 other places)"
   - id: two
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: two } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant had previously been convicted of (a/two) (felony/misdemeanor[s])”: which? (also used in 1 other place)"
   - id: felony_misdemeanor_s
     type: choice
     options: [ { id: o1, label: felony }, { id: o2, label: "misdemeanor[s]" } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant had previously been convicted of (a/two) (felony/misdemeanor[s])”: which? (also used in 1 other place)"
   - id: element_4_alternative
     type: choice
     options:
@@ -58,7 +58,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -77,7 +77,7 @@ questions:
       - { id: o1, label: abandon }
       - { id: o2, label: "dispose of" }
       - { id: o3, label: destroy }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “(He/She) possessed the firearm in order to (abandon[,]/[or] dispose of[,]/[or] destroy) it”: which? (one or more)"
   - id: if_you_conclude_that
     type: boolean
     prompt: "Give the paragraph beginning “If you conclude that the defendant possessed a firearm, tha…”?"
@@ -87,7 +87,7 @@ questions:
       - { id: o1, label: "found the firearm" }
       - id: o2
         label: "took the firearm from a person who was committing a crime against the defendant"
-    prompt: "Choose one"
+    prompt: "Element 1: “(He/She) (found the firearm/took the firearm from a person who was committing a crime against…”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“If the defendant was transporting the firearm to…”)?"

@@ -26,9 +26,11 @@ questions:
       - { id: o4, label: "give away" }
       - { id: o5, label: "transport for sale" }
       - { id: o6, label: import }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with offering to (sell/furnish/administer/give away/transport for sale/import) ______ <insert type of…”: which? (also used in 2 other places)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] offered to (sell/furnish/admi…”?"
   - id: element_3_alternative
     type: choice
     options:

@@ -7,20 +7,20 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: ca6ffbe1e612ca2019b9cf839c792bb9464fb8c40473422b5d7c28bf51247cf5
+  body_sha256: "ca6ffbe1e612ca2019b9cf839c792bb9464fb8c40473422b5d7c28bf51247cf5"
 review: "machine-checked"
 questions:
   - id: jane_doe_john_doe
     type: choice
     options: [ { id: o1, label: "___" }, { id: o2, label: "Jane Doe" }, { id: o3, label: "John Doe" } ]
-    prompt: "Choose one"
+    prompt: "“…the defendant reasonably and in good faith believed that (______ <insert name of complaining witness>/Jane Doe/John Doe) consented to the charged…”: which?"
   - id: whether_alleged_victim
     type: multi
     options:
       - { id: o1, label: "whether the alleged victim consented to the charged act[s]" }
       - id: o2
         label: "whether the defendant reasonably and in good faith believed that (___/Jane Doe/…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…You may consider this evidence only to help you decide (whether the alleged victim consented to the charged act[s]/[and] whether the…. Do not consider this…”: which? (one or more)"
   - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
 body:
   - - "You have heard evidence that "

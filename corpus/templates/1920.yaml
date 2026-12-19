@@ -20,13 +20,13 @@ questions:
       - { id: o4, label: duplicating }
       - { id: o5, label: reproducing }
       - { id: o6, label: counterfeiting }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (altering[,]/[or] falsifying[,]/[or] forging[,]/[or] duplicating[,]/[or]… a (driver’s license/[or]…”: which? (one or more)"
   - id: driver_license
     type: multi
     options:
       - { id: o1, label: "driver’s license" }
       - { id: o2, label: "government-issued identification card" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…duplicating[,]/[or] reproducing[,]/[or] counterfeiting) a (driver’s license/[or] government-issued identification card) [in violation of Penal Code…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 470a”?"
@@ -39,11 +39,11 @@ questions:
       - { id: o4, label: duplicated }
       - { id: o5, label: reproduced }
       - { id: o6, label: counterfeited }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (altered[,]/[or] falsified[,]/[or] forged[,]/[or] duplicated[,]/[or]… the following documents:…”: which? (one or more) (also used in 2 other places)"
   - id: driver_license_2
     type: multi
     options: [ { id: o1, label: "driver’s license" }, { id: o2, label: "identification card" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When the defendant did that act, (he/she) intended that the (driver’s license/[or] identification card) be used to help commit…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -52,7 +52,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"

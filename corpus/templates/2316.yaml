@@ -20,9 +20,11 @@ questions:
       - { id: o4, label: give }
       - { id: o5, label: furnish }
       - { id: o6, label: deliver }
-    prompt: "Choose one"
+    prompt: "“…defendant is charged [in Count ______] with intending to (sell/transport/administer/give/furnish/deliver) a noncontrolled substance in…”: which? (also used in 2 other places)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] offered to (sell/transport/ad…”?"
   - id: selling_for_purpose_this
     type: boolean
     prompt: "Include “Selling for the purpose of this instruction means exchanging a noncon…”?"

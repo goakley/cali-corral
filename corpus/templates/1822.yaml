@@ -14,11 +14,13 @@ questions:
   - id: bicycle_vessel
     type: choice
     options: [ { id: o1, label: bicycle }, { id: o2, label: vessel } ]
-    prompt: "Choose one"
+    prompt: "“[A *taking* requires that the (bicycle/vessel) be moved for any distance,…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 499b”?"
-  - { id: operate, type: boolean, prompt: "Include “or operate”?" }
+  - id: operate
+    type: boolean
+    prompt: "Include the bracketed “or operate” in Element 2: “When the defendant acted, (he/she) intended to use [or operate] the (bicycle/vessel) for any…”?"
   - id: taking_requires_that_bicycle
     type: boolean
     prompt: "Include “A taking requires that the (bicycle/vessel) be moved for any distance…”?"

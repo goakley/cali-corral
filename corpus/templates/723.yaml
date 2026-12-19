@@ -20,7 +20,7 @@ questions:
   - id: prevent_arrest
     type: multi
     options: [ { id: o1, label: "to prevent arrest" }, { id: o2, label: "to escape from custody" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is charged with the special circumstance of murder (to prevent arrest/[or] to escape from custody) [in violation of Penal Code…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 190.2(a)(5)”?"
@@ -43,7 +43,7 @@ questions:
   - id: confinement_placement
     type: choice
     options: [ { id: o1, label: confinement }, { id: o2, label: placement } ]
-    prompt: "Choose one"
+    prompt: "“[*Lawful custody* includes (confinement/placement) in (county jail/prison/the…”: which?"
   - id: county_jail_prison_california
     type: choice
     options:

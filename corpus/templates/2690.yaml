@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: be81839b7fe8cffb0f52023bbf8e8d067154ee02a619a331e871943ed8aa3dac
+  body_sha256: "be81839b7fe8cffb0f52023bbf8e8d067154ee02a619a331e871943ed8aa3dac"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,7 @@ questions:
     options:
       - { id: o1, label: "in a public place" }
       - { id: o2, label: "in a building or on the grounds of ___" }
-    prompt: "Choose one"
+    prompt: "Element 2: “When the defendant used those words, (he/she) was (in a public place/in a building or on the grounds of ______ <insert description of…”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant was not (a registered student of th…”)?"
@@ -26,7 +26,7 @@ questions:
     options:
       - { id: o1, label: "a registered student of the school" }
       - { id: o2, label: "a person engaged in lawful employee-related activity" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant was not (a registered student of the school/[or] a person engaged in lawful employee-related…”: which? (one or more)"
   - id: defendant_is_not_guilty
     type: boolean
     prompt: "Include “The defendant is not guilty of this crime if (he/she) reasonably and…”?"

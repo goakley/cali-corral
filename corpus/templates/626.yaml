@@ -7,13 +7,13 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2014"
-  body_sha256: aa056eed650d02c8a181f55a0e7f59bc639b42ac5615d097dcebce481f59d76a
+  body_sha256: "aa056eed650d02c8a181f55a0e7f59bc639b42ac5615d097dcebce481f59d76a"
 review: "machine-checked"
 questions:
   - id: murder
     type: multi
     options: [ { id: o1, label: murder }, { id: o2, label: "voluntary manslaughter" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…met this burden, you must find the defendant not guilty of (murder/[or] voluntary manslaughter).”: which? (one or more)"
 body:
   - - "Voluntary intoxication may cause a person to be unconscious of his or her actions. A very intoxicated person may still be capable of physical movement but may not be aware of his or her actions or the nature of those actions."
   - - "A person is "

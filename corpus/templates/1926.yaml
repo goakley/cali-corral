@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: government }
       - { id: o2, label: public }
       - { id: o3, label: corporate }
-    prompt: "Choose one"
+    prompt: "“…an impression of a counterfeit (government/public/corporate) seal][in violation of Penal…”: which?"
   - id: impression_counterfeit_government_public
     type: boolean
     prompt: "Include “or an impression of a counterfeit (government/public/corporate) seal”?"
@@ -36,9 +36,11 @@ questions:
       - { id: o4, label: "a corporation" }
       - id: o5
         label: "a public seal legally authorized or recognized by any state, government, or cou…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…seal [or an impression of a counterfeit seal] of (this state[,]/[or] a legally authorized public officer[,]/[or] a court of…”: which? (one or more)"
   - { id: impression_seal, type: boolean, prompt: "Include “or impression of the seal”?" }
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -46,7 +48,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -55,7 +57,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -68,7 +70,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

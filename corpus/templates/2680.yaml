@@ -14,18 +14,19 @@ questions:
   - id: picketing
     type: multi
     options: [ { id: o1, label: picketing }, { id: o2, label: parading } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (picketing/[or] parading) near a courthouse [in…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 169”?"
   - id: picketed
     type: multi
     options: [ { id: o1, label: picketed }, { id: o2, label: paraded } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (picketed/[or] paraded) in or near a state court…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…or impede the administration of justice/[or] to influence (a/an) (judge[,]/[or] juror[,]/[or]…”: which?"
+    articleFor: judge
   - id: judge
     type: multi
     options:
@@ -33,14 +34,14 @@ questions:
       - { id: o2, label: juror }
       - { id: o3, label: witness }
       - { id: o4, label: "officer of the court" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…the administration of justice/[or] to influence (a/an) (judge[,]/[or] juror[,]/[or] witness[,]/[or] officer of the court) in the discharge of his or…”: which? (one or more)"
   - id: interfere_with_obstruct
     type: multi
     options:
       - { id: o1, label: "to interfere with, obstruct, or impede the administration of justice" }
       - id: o2
         label: "to influence (a/an) (judge[,]/[or] juror[,]/[or] witness[,]/[or] officer of the…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When the defendant acted, (he/she) did so with the intent (to interfere with, obstruct, or impede the administration of justice/[or] to…”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

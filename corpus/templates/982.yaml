@@ -14,14 +14,14 @@ questions:
   - id: firearm_deadly_weapon
     type: choice
     options: [ { id: o1, label: firearm }, { id: o2, label: "deadly weapon" } ]
-    prompt: "Choose one"
+    prompt: "“…defendant is charged [in Count ______] with brandishing a (firearm/deadly weapon) to resist arrest or…”: which? (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 417.8”?"
   - id: him_her_someone_else
     type: choice
     options: [ { id: o1, label: "him/her" }, { id: o2, label: "someone else" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…or to prevent a peace officer from arresting or detaining (him/her/someone else)”: which?"
   - id: firearm_is_any_device
     type: boolean
     prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
@@ -46,7 +46,7 @@ questions:
       - { id: o1, label: firearm }
       - { id: o2, label: "deadly weapon" }
       - { id: o3, label: "great bodily injury" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*firearm*[,]/*deadly weapon*[,]/[and] *great bodily injury*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_firearm_deadly
     type: boolean
     prompt: "Include “The term[s] (firearm[,]/deadly weapon[,]/[and] great bodily injury) (…”?"

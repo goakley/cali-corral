@@ -11,14 +11,16 @@ source:
 review: "machine-checked"
 questions:
   - { id: acted_maliciously, type: boolean, prompt: "Include “acted maliciously”?" }
-  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “…allegation[s] that the defendant [acted maliciously] [and] [(acted in furtherance of a…”?"
   - id: acted_in_furtherance
     type: multi
     options:
       - { id: o1, label: "acted in furtherance of a conspiracy" }
       - { id: o2, label: "used or threatened to use force" }
       - { id: o3, label: "acted to obtain money or something of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[s][acted maliciously][and][(acted in furtherance of a conspiracy/[or] used or threatened to use force/[or]…]”: which? (one or more)"
   - id: acted_in_furtherance_conspiracy
     type: boolean
     prompt: "Include “(acted in furtherance of a conspiracy/[or] used or threatened to use…”?"
@@ -37,20 +39,20 @@ questions:
       - { id: o1, label: witness }
       - { id: o2, label: victim }
       - { id: o3, label: "person other than (him/her)self" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element (2B/2): “…to use force or violence on the person or property of a (witness[,]/[or] victim[,]/[or] person other than (him/her)self)”: which? (one or more)"
   - id: element_2c
     type: boolean
     prompt: "Include element (2C/3) (“The defendant acted (in order to obtain (money/[o…”)?"
   - id: money
     type: multi
     options: [ { id: o1, label: money }, { id: o2, label: "something of value" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element (2C/3): “(in order to obtain (money/[or] something of value)/[or] at the request of…”: which? (one or more)"
   - id: in_order_obtain
     type: multi
     options:
       - { id: o1, label: "in order to obtain (money/[or] something of value)" }
       - { id: o2, label: "at the request of someone else in exchange for something of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element (2C/3): “The defendant acted (in order to obtain (money/[or] something of value)/[or] at the request of someone…”: which? (one or more)"
   - id: instruction_s_explain_s
     type: boolean
     prompt: "Include “Instruction[s] ___ explain[s] when someone is acting in a conspiracy…”?"
@@ -60,12 +62,12 @@ questions:
   - id: this_each
     type: choice
     options: [ { id: o1, label: this }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“The People have the burden of proving (this/each) allegation beyond a…”: which?"
   - { id: for_any_allegation, type: boolean, prompt: "Include “for any allegation”?" }
   - id: this
     type: choice
     options: [ { id: o1, label: this }, { id: o2, label: the } ]
-    prompt: "Choose one"
+    prompt: "“…met this burden [for any allegation], you must find that (this/the) allegation has not been…”: which?"
   - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
   - id: instruction_plural
     type: boolean

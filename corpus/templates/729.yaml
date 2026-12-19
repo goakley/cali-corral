@@ -18,7 +18,7 @@ questions:
       - { id: o3, label: religion }
       - { id: o4, label: nationality }
       - { id: o5, label: "country of origin" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…in[,]/[or] aid and abet) the murder, the deceased person’s (race[,]/color[,]/religion[,]/nationality[,]/[or] country of origin) must have been a substantial…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 190.2(a)(16)”?"
@@ -28,7 +28,7 @@ questions:
       - { id: o1, label: commit }
       - { id: o2, label: "participate in" }
       - { id: o3, label: "aid and abet" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[If the defendant had more than one reason to (commit[,]/participate in[,]/[or] aid and abet) the murder, the deceased…”: which? (one or more)"
   - id: if_defendant_had_more
     type: boolean
     prompt: "Include “If the defendant had more than one reason to (commit[,]/participate i…”?"

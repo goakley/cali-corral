@@ -20,7 +20,7 @@ questions:
       - { id: o2, label: "an epileptic seizure" }
       - { id: o3, label: "involuntary intoxication" }
       - { id: o4, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“Unconsciousness may be caused by (a blackout[,]/[or] an epileptic seizure[,]/[or] involuntary intoxication[,]/[or]….”: which? (one or more)"
   - id: defense_unconsciousness_may_not
     type: boolean
     prompt: "Include “The defense of unconsciousness may not be based on voluntary intoxica…”?"

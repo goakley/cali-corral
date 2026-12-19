@@ -17,11 +17,11 @@ questions:
   - id: manufacturing
     type: choice
     options: [ { id: o1, label: manufacturing }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “A substance used in, to be used in, or produced during the (manufacturing/______ <insert description of alleged other process>) process contained ______…”: which? (also used in 1 other place)"
   - id: weight_volume
     type: choice
     options: [ { id: o1, label: weight }, { id: o2, label: volume } ]
-    prompt: "Choose one"
+    prompt: "“[In deciding whether the required (weight/volume) has been proved, do not take…”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant was substantially involved in the d…”)?"

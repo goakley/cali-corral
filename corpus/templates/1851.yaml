@@ -14,7 +14,7 @@ questions:
   - id: petty_theft
     type: multi
     options: [ { id: o1, label: "petty theft" }, { id: o2, label: shoplifting } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you find the defendant guilty of (petty theft/[or] shoplifting), you must then decide…”: which? (one or more)"
   - id: for_limited_purpose
     type: boolean
     prompt: "Include “or for the limited purpose of ___”?"

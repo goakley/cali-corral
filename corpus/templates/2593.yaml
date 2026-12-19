@@ -17,11 +17,11 @@ questions:
       - { id: o1, label: purchasing }
       - { id: o2, label: possessing }
       - { id: o3, label: using }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with unlawfully (purchasing[,]/[or] possessing[,]/[or] using) (tear gas/[or] a tear gas…”: which? (one or more)"
   - id: tear_gas
     type: multi
     options: [ { id: o1, label: "tear gas" }, { id: o2, label: "a tear gas weapon" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The defendant used (tear gas/[or] a tear gas weapon) against a peace officer…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 22810”?"
@@ -31,21 +31,21 @@ questions:
       - { id: o1, label: purchased }
       - { id: o2, label: possessed }
       - { id: o3, label: used }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…you agree that the People have proved that the defendant (purchased[,]/[or] possessed[,]/[or] used) at least one of the alleged…”: which? (one or more) (also used in 1 other place)"
   - id: item_containing_tear
     type: multi
     options:
       - { id: o1, label: "an item containing tear gas" }
       - { id: o2, label: "a tear gas weapon" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (purchased[,]/[or] possessed[,]/[or] used) (an item containing tear gas/[or] a tear gas weapon)”: which? (one or more)"
   - id: item_weapon
     type: choice
     options: [ { id: o1, label: item }, { id: o2, label: weapon } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…defendant (purchased[,]/[or] possessed[,]/[or] used) the (item/weapon), the defendant knew that it…”: which? (also used in 1 other place)"
   - id: contained_tear_gas_was
     type: choice
     options: [ { id: o1, label: "contained tear gas" }, { id: o2, label: "was a tear gas weapon" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…used) the (item/weapon), the defendant knew that it (contained tear gas/was a tear gas weapon)”: which?"
   - id: element_3_ground
     type: choice
     options:
@@ -57,24 +57,26 @@ questions:
     options:
       - { id: o1, label: "was not acting in self-defense" }
       - { id: o2, label: "had been convicted of ___" }
-    prompt: "Choose one"
+    prompt: "Element 3: “…possessed[,]/[or] used) the (item/weapon), the defendant (was not acting in self-defense/had been convicted of ______ <insert applicable offense>)”: which?"
   - id: projectile_tear_gas_by
     type: choice
     options:
       - { id: o1, label: "a projectile" }
       - { id: o2, label: "tear gas by any method other than an aerosol spray" }
-    prompt: "Choose one"
+    prompt: "Element 3: “(could expel (a projectile/tear gas by any method other than an aerosol spray)/[or] contained more than 2.5…”: which?"
   - id: could_expel_projectile
     type: multi
     options:
       - id: o1
         label: "could expel (a projectile/tear gas by any method other than an aerosol spray)"
       - { id: o2, label: "contained more than 2.5 ounces net weight of aerosol spray" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The tear gas weapon (could expel (a projectile/tear gas by any method other than an aerosol spray)/[or]…”: which? (one or more)"
   - id: tear_gas_weapon_is
     type: boolean
     prompt: "Include “A tear gas weapon is a shell, cartridge, or bomb capable of being dis…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…exploded to release or emit tear gas.][A *tear gas weapon* [also] means a revolver, pistol,…”?"
   - id: tear_gas_weapon_also
     type: boolean
     prompt: "Include “A tear gas weapon [also] means a revolver, pistol, fountain pen gun,…”?"
@@ -90,21 +92,21 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
   - id: tear_gas_tear_gas
     type: choice
     options: [ { id: o1, label: "tear gas" }, { id: o2, label: "tear gas weapons" } ]
-    prompt: "Choose one"
+    prompt: "“…People allege that the defendant possessed the following (tear gas/tear gas weapons): ______ <insert description…”: which?"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant possessed the following (tear ga…”?"
   - id: tear_gas_2
     type: multi
     options: [ { id: o1, label: "tear gas" }, { id: o2, label: "tear gas weapon" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of official duties and, when the defendant used the (tear gas/[or] tear gas weapon), the defendant knew or…”: which? (one or more)"
   - id: defendant_used_tear_gas
     type: boolean
     prompt: "Include “The defendant used (tear gas/[or] a tear gas weapon) against a peace…”?"

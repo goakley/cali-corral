@@ -16,7 +16,9 @@ errata:
     evidence: "calcrim-2026, PDF p. 2191, line 25 (“name[s] of alleged lesser offense[s]>,];”)"
     status: confirmed
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"

@@ -14,7 +14,7 @@ questions:
   - id: in_each_count_in_2
     type: choice
     options: [ { id: o1, label: "in each count" }, { id: o2, label: "in Count[s] ___" } ]
-    prompt: "Choose one"
+    prompt: "“[in Count[s] ______][(in each count/in Count[s] ______)][If you decide that the…”: which? (also used in 1 other place)"
   - id: in_each_count_in
     type: boolean
     prompt: "Include “(in each count/in Count[s] ___)”?"

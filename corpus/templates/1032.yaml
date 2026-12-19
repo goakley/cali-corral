@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2018"
-  body_sha256: fcf40a0a87f0dd21cbb74eb032b1faea8ee78ed2fc4bd37c613d59de8087b093
+  body_sha256: "fcf40a0a87f0dd21cbb74eb032b1faea8ee78ed2fc4bd37c613d59de8087b093"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,22 +17,26 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The effect of (a/an) (intoxicating/anesthetic/cont…”: which?"
+    articleFor: intoxicating_anesthetic_controlled
   - id: intoxicating_anesthetic_controlled
     type: choice
     options:
       - { id: o1, label: intoxicating }
       - { id: o2, label: anesthetic }
       - { id: o3, label: controlled }
-    prompt: "Choose one"
+    prompt: "Element 2: “The effect of (a/an) (intoxicating/anesthetic/controlled) substance prevented the…”: which?"
   - id: ejaculation_is_not_required
     type: boolean
     prompt: "Include “Ejaculation is not required.”?"
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "“[______ <If appropriate, insert controlled substance[s]> (is/are) [a] controlled substance[s].]”: which?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…<If appropriate, insert controlled substance[s]> (is/are) [a] controlled substance[s].]”?"
+    suggest: { when: substance_plural, then: false, else: true }
   - id: is_are_controlled_substance
     type: boolean
     prompt: "Include “___ (is/are) [a] controlled substance[s].”?"

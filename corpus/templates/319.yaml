@@ -13,22 +13,22 @@ questions:
   - id: read_played
     type: choice
     options: [ { id: o1, label: read }, { id: o2, label: played } ]
-    prompt: "Choose one"
+    prompt: "“…trial, but (his/her) testimony, taken at another time, was (read/played) for you. In addition to this…”: which? (also used in 1 other place)"
   - id: another_other
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
-    prompt: "Choose one"
+    prompt: "“…that ______ <insert name of unavailable witness> made (another/other) statement[s]. [I am…”: which?"
   - id: i_am_referring_statement
     type: boolean
     prompt: "Include “I am referring to the statement[s] about which ___ testified.”?"
   - id: that_those
     type: choice
     options: [ { id: o1, label: that }, { id: o2, label: those } ]
-    prompt: "Choose one"
+    prompt: "“…that ______ <insert name of unavailable witness> made (that/those) other statement[s], you may…”: which? (also used in 1 other place)"
   - id: it_them
     type: choice
     options: [ { id: o1, label: it }, { id: o2, label: them } ]
-    prompt: "Choose one"
+    prompt: "“…only consider (it/them) in a limited way. You may only use (it/them) in deciding whether to…”: which?"
   - { id: statement_plural, type: boolean, prompt: "Include the “s” in “statement[s]”?" }
 body:
   - - { field: "unavailable_witness.name", hint: "insert name of unavailable witness" }

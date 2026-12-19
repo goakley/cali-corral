@@ -14,7 +14,7 @@ questions:
   - id: custody
     type: multi
     options: [ { id: o1, label: custody }, { id: o2, label: visitation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Count ______] with depriving someone else of the right to (custody/[or] visitation) [in violation of Penal Code…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 278.5”?"
@@ -26,17 +26,17 @@ questions:
       - { id: o3, label: kept }
       - { id: o4, label: withheld }
       - { id: o5, label: concealed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (took[,]/[or] enticed away[,]/[or] kept[,]/[or] withheld[,]/[or] concealed) a child”: which? (one or more)"
   - id: his_her_its
     type: choice
     options: [ { id: o1, label: "his/her" }, { id: o2, label: its } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “(he/she)(deprived a lawful custodian of (his/her/its) right to custody/[or]…”: which?"
   - id: deprived_lawful_custodian
     type: multi
     options:
       - { id: o1, label: "deprived a lawful custodian of (his/her/its) right to custody" }
       - { id: o2, label: "deprived a person of a lawful right to visitation" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “When the defendant acted, (he/she) maliciously (deprived a lawful custodian of (his/her/its) right to custody/[or] deprived a…”: which? (one or more)"
   - id: public_agency_has_right
     type: boolean
     prompt: "Include “A public agency has the right to custody if it has been given protect…”?"

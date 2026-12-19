@@ -14,7 +14,7 @@ questions:
   - id: defendant
     type: choice
     options: [ { id: o1, label: "The defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“(The defendant/______ <insert name or description of principal if not defendant>) acted *willfully* if…”: which? (also used in 2 other places)"
   - id: attempted_murder_was_done
     type: boolean
     prompt: "Include “The attempted murder was done willfully and with deliberation and pre…”?"

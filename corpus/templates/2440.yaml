@@ -7,36 +7,36 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2009, October 2010"
-  body_sha256: a66b41f1521f45efb47f0eac589a64c8e78f079606fbb794c1a50b8e15790c52
+  body_sha256: "a66b41f1521f45efb47f0eac589a64c8e78f079606fbb794c1a50b8e15790c52"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: opening
     type: multi
     options: [ { id: o1, label: opening }, { id: o2, label: maintaining } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (opening/[or] maintaining) a place for the (sale/[or]…”: which? (one or more)"
   - id: sale
     type: multi
     options: [ { id: o1, label: sale }, { id: o2, label: use } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…______] with (opening/[or] maintaining) a place for the (sale/[or] use) of a (controlled…”: which? (one or more)"
   - id: controlled_substance
     type: multi
     options: [ { id: o1, label: "controlled substance" }, { id: o2, label: "narcotic drug" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…maintaining) a place for the (sale/[or] use) of a (controlled substance/[or] narcotic drug) [in violation of Health and…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11366”?"
   - id: opened
     type: multi
     options: [ { id: o1, label: opened }, { id: o2, label: maintained } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (opened/[or] maintained) a place”: which? (one or more) (also used in 1 other place)"
   - id: sell
     type: multi
     options:
       - { id: o1, label: sell }
       - { id: o2, label: "give away" }
       - { id: o3, label: "allow others to use" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…(opened/[or] maintained) the place with the intent to (sell[,]/[or] give away[,]/[or] allow others to use) a (controlled substance/[or]…”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

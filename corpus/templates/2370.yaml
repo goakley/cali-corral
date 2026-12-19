@@ -25,7 +25,7 @@ questions:
       - { id: o3, label: harvesting }
       - { id: o4, label: drying }
       - { id: o5, label: processing }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (planting[,] [or]/cultivating[,] [or]/harvesting[,] [or]/drying[,] [or]/processing) more than six living…”: which? (one or more)"
   - { id: any_part_thereof, type: boolean, prompt: "Include “or any part thereof,”?" }
   - id: in_violation_health_safety
     type: boolean
@@ -38,7 +38,7 @@ questions:
       - { id: o3, label: harvested }
       - { id: o4, label: dried }
       - { id: o5, label: processed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (planted[,] [or]/cultivated[,] [or]/harvested[,] [or]/dried[,] [or]/processed) more than six cannabis plants”: which? (one or more) (also used in 2 other places)"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"
@@ -61,7 +61,7 @@ questions:
       - { id: o1, label: "The defendant’s conduct caused ___" }
       - id: o2
         label: "The defendant intentionally or with gross negligence caused substantial environ…"
-    prompt: "Choose one"
+    prompt: "Element ______: “(The defendant’s conduct caused ______ <insert description of statutory violation…”: which?"
   - id: two_prior_convictions
     type: boolean
     prompt: "Include the paragraph “The defendant has at least two prior convictions for ___”?"

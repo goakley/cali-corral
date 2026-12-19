@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: "school property" }
       - { id: o2, label: "park property" }
       - { id: o3, label: "hospital grounds" }
-    prompt: "Choose one"
+    prompt: "“…charged [in Count ______] with battery against a person on (school property/park property/hospital grounds) [in violation of Penal Code…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 243.2”?"
@@ -28,7 +28,7 @@ questions:
       - { id: o1, label: "school property" }
       - { id: o2, label: "park property" }
       - { id: o3, label: "the grounds of a hospital" }
-    prompt: "Choose one"
+    prompt: "Element 2: “When the defendant acted, (he/she) was on (school property/park property/the grounds of a hospital)”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant did not act (in self-defense[,]/[or…”)?"
@@ -38,14 +38,14 @@ questions:
       - { id: o1, label: "in self-defense" }
       - { id: o2, label: "in defense of someone else" }
       - { id: o3, label: "while reasonably disciplining a child" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant did not act (in self-defense[,]/[or] in defense of someone else[,]/[or] while reasonably…”: which? (one or more)"
   - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
   - id: by_causing_object
     type: multi
     options:
       - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
       - { id: o2, label: "by touching something held by or attached to the other person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The touching can be done indirectly (by causing an object [or someone else] to touch the other person/[or] by touching….]”: which? (one or more)"
   - id: touching_can_be_done
     type: boolean
     prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
@@ -64,7 +64,7 @@ questions:
       - { id: o9, label: "evening high school" }
       - { id: o10, label: "technical school" }
       - { id: o11, label: "community college" }
-    prompt: "Choose one"
+    prompt: "“[A *school* is any (elementary school/junior high school/four-year high school/senior high school/adult….]”: which?"
   - id: school_is_any_elementary
     type: boolean
     prompt: "Include “A school is any (elementary school/junior high school/four-year high…”?"
@@ -74,7 +74,7 @@ questions:
   - id: licensed_specifically_exempt_from
     type: choice
     options: [ { id: o1, label: licensed }, { id: o2, label: "specifically exempt from licensing" } ]
-    prompt: "Choose one"
+    prompt: "“…diagnosis, care, and treatment of human illness that is (licensed/specifically exempt from licensing) under state law.]”: which?"
   - id: hospital_is_any_facility
     type: boolean
     prompt: "Include “A hospital is any facility for the diagnosis, care, and treatment of…”?"

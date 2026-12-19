@@ -22,7 +22,7 @@ questions:
   - id: have_been_will_be
     type: choice
     options: [ { id: o1, label: "have been" }, { id: o2, label: "will be" } ]
-    prompt: "Choose one"
+    prompt: "“[For each count charging murder,] (Y/y)ou (have been/will be) given verdict forms for…”: which?"
   - { id: second_degree_murder, type: boolean, prompt: "Include “second degree murder”?" }
   - id: voluntary_manslaughter
     type: boolean
@@ -33,21 +33,21 @@ questions:
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
+    prompt: "“[s](second degree murder[,]/[(and/or)] voluntary manslaughter[,]/(a…”: which?"
   - id: second_degree_murder_2
     type: multi
     options:
       - { id: o1, label: "second degree murder" }
       - { id: o2, label: "[(and/or)] voluntary manslaughter" }
       - { id: o3, label: "(and/or) involuntary manslaughter" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the first degree murder charge[s] before considering the (second degree murder[,]/[(and/or)] voluntary manslaughter[,]/(and/or) involuntary… charge[s]. However, I can…”: which? (one or more)"
   - id: voluntary_involuntary_voluntary_involuntary
     type: choice
     options:
       - { id: o1, label: voluntary }
       - { id: o2, label: involuntary }
       - { id: o3, label: "voluntary or involuntary" }
-    prompt: "Choose one"
+    prompt: "“…I can accept a verdict of guilty or not guilty of (voluntary/involuntary/voluntary or involuntary) manslaughter only if all of…”: which?"
   - id: i_can_accept_verdict
     type: boolean
     prompt: "Include “and I can accept a verdict of guilty or not guilty of (voluntary/invo…”?"
@@ -70,7 +70,7 @@ questions:
   - id: voluntary_involuntary
     type: choice
     options: [ { id: o1, label: voluntary }, { id: o2, label: involuntary } ]
-    prompt: "Choose one"
+    prompt: "Element 5: “…murder, but also agree that the defendant is guilty of (voluntary/involuntary) manslaughter, complete and…”: which? (also used in 7 other places)"
   - id: element_5_3
     type: boolean
     prompt: "Include element 5 (“If all of you agree that the defendant is not gui…”)?"

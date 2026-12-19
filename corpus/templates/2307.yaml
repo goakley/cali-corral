@@ -14,11 +14,19 @@ questions:
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “, in violation of Health and Safety Code section 11395,”?"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] possessed ______ <insert…”?"
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in Element 5: “…defendant was previously convicted of a violation of ______[,] <insert applicable drug…”?"
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in Element 5: “…drug offense listed in Health and Safety Code, § 11395(c)> [and] a violation of ______…”?"
   - { id: violation, type: boolean, prompt: "Include “and a violation of ___”?" }
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: people_do_not_need
     type: boolean
     prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
@@ -28,7 +36,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something, to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something, to posses…”?"

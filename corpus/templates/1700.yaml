@@ -44,7 +44,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant entered (a/an) (building/room within a…”: which?"
+    articleFor: building_room_within_building
   - id: building_room_within_building
     type: choice
     options:
@@ -53,11 +54,12 @@ questions:
       - { id: o3, label: "locked vehicle" }
       - { id: o4, label: structure }
       - { id: o5, label: "___" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant entered (a/an) (building/room within a building/locked vehicle/structure/______ <insert other…”: which?"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “When (he/she) entered (a/an) (building/room within the…”: which?"
+    articleFor: building_room_within_building_2
   - id: building_room_within_building_2
     type: choice
     options:
@@ -66,15 +68,15 @@ questions:
       - { id: o3, label: "locked vehicle" }
       - { id: o4, label: structure }
       - { id: o5, label: "option 5" }
-    prompt: "Choose one"
+    prompt: "Element 2: “When (he/she) entered (a/an) (building/room within the building/locked vehicle/structure/<insert other statutory…, (he/she) intended to commit…”: which?"
   - id: theft
     type: multi
     options: [ { id: o1, label: theft }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…do not have to prove that the defendant actually committed (theft/[or] ______ <insert one or more felonies>).]”: which? (one or more) (also used in 1 other place)"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of burglary, it is burglary of the s…”?"

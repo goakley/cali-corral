@@ -26,7 +26,7 @@ questions:
       - { id: o1, label: "___’s home" }
       - id: o2
         label: "any location known by ___’s parent[, legal guardian, or custodian] as a place w…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 6: “…lure, or transport,] (him/her), for any purpose, away from (______’s <insert name of minor> home/[or] any location known by ______’s <insert…”: which? (one or more)"
   - { id: legal_guardian, type: boolean, prompt: "Include “or legal guardian”?" }
   - id: element_9
     type: boolean

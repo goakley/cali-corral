@@ -16,7 +16,7 @@ questions:
       - { id: o1, label: "is a ___ person" }
       - id: o2
         label: "has a good reputation for ___ in the community where (he/she) lives or works"
-    prompt: "Which apply? (one or more)"
+    prompt: "“You have heard testimony that the defendant (is a ______ <insert character trait relevant to crime[s] committed> person/[or] has….”: which? (one or more)"
   - id: whether_defendant_committed
     type: boolean
     prompt: "Include “whether the defendant committed ___”?"

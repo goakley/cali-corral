@@ -14,40 +14,42 @@ questions:
   - id: using_force
     type: multi
     options: [ { id: o1, label: "using force" }, { id: o2, label: "threatening to use force" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (using force/[or] threatening to use force) against a person to cause…”: which? (one or more)"
   - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
   - id: testimony
     type: multi
     options: [ { id: o1, label: testimony }, { id: o2, label: information } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…threatening to use force)[or someone else](give false (testimony/[or] information)/[or] withhold true…”: which? (one or more) (also used in 1 other place)"
   - id: give_false_testimony
     type: multi
     options:
       - { id: o1, label: "give false (testimony/[or] information)" }
       - { id: o2, label: "withhold true (testimony/[or] information)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…against a person to cause that person [or someone else] to (give false (testimony/[or] information)/[or] withhold true (testimony/[or] information)) [in violation of Penal Code…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 137(b)”?"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] (used force/[or] threatened…”?"
   - id: used_force
     type: multi
     options: [ { id: o1, label: "used force" }, { id: o2, label: "threatened to use force" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant [unlawfully] (used force/[or] threatened to use force) against ______ <insert…”: which? (one or more)"
   - id: used_force_2
     type: multi
     options: [ { id: o1, label: "used force" }, { id: o2, label: "made the threat" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When the defendant (used force/[or] made the threat), (he/she) intended to cause…”: which? (one or more) (also used in 1 other place)"
   - id: give_false_testimony_2
     type: multi
     options: [ { id: o1, label: "give false testimony" }, { id: o2, label: "withhold true testimony" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…of person defendant allegedly sought to influence> to (give false testimony/[or] withhold true testimony)”: which? (one or more)"
   - id: give_false_material
     type: multi
     options:
       - { id: o1, label: "give false material information about a crime to" }
       - { id: o2, label: "withhold true material information about a crime from" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…of person defendant allegedly sought to influence> to (give false material information about a crime to/[or] withhold true material… a law enforcement official”: which? (one or more)"
   - id: element_2_alternative
     type: choice
     options:
@@ -63,7 +65,7 @@ questions:
   - id: a_or_the
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "The" } ]
-    prompt: "Choose one"
+    prompt: "“[(A/The) (district attorney[,]/[or]…”: which?"
   - id: district_attorney
     type: multi
     options:
@@ -74,20 +76,20 @@ questions:
       - { id: o5, label: "Attorney General" }
       - { id: o6, label: "deputy attorney general" }
       - { id: o7, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(A/The) (district attorney[,]/[or] deputy district attorney[,]/[or] city attorney[,]/[or]… is a *law enforcement…”: which? (one or more)"
   - id: district_attorney_deputy_district
     type: boolean
     prompt: "Include “(A/The) (district attorney[,]/[or] deputy district attorney[,]/[or] c…”?"
   - id: testimony_information
     type: choice
     options: [ { id: o1, label: testimony }, { id: o2, label: information } ]
-    prompt: "Choose one"
+    prompt: "“…allegedly sought to influence> actually (gave false (testimony/information)/[or] withheld true…”: which? (also used in 1 other place)"
   - id: gave_false_testimony
     type: multi
     options:
       - { id: o1, label: "gave false (testimony/information)" }
       - { id: o2, label: "withheld true (testimony/information)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…person defendant allegedly sought to influence> actually (gave false (testimony/information)/[or] withheld true (testimony/information)).]”: which? (one or more)"
   - id: people_do_not_need
     type: boolean
     prompt: "Include “The People do not need to prove that ___ actually (gave false (testim…”?"

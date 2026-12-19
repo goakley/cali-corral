@@ -13,12 +13,14 @@ questions:
   - id: a_or
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
-  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+    prompt: "“You have been given (a/______ <insert number>) verdict form[s] for the…”: which?"
+  - id: additional
+    type: boolean
+    prompt: "Include the bracketed “additional” in “…given (a/______ <insert number>) verdict form[s] for the [additional] allegation[s] that ______…”? (also used in 1 other place)"
   - id: any_this
     type: choice
     options: [ { id: o1, label: any }, { id: o2, label: this } ]
-    prompt: "Choose one"
+    prompt: "“…verdict, all of you must agree. If you reach a verdict on (any/this) [additional] allegation,…”: which?"
   - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
   - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
 body:

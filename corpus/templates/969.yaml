@@ -17,7 +17,7 @@ questions:
   - id: driver
     type: multi
     options: [ { id: o1, label: driver }, { id: o2, label: owner } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant was the (driver/[or] owner) of a vehicle”: which? (one or more)"
   - id: vehicle_owner_who_permits
     type: boolean
     prompt: "Include “A vehicle owner who permits someone else to shoot a firearm from the…”?"
@@ -30,7 +30,7 @@ questions:
   - id: firearm
     type: choice
     options: [ { id: o1, label: firearm }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“[The term[s] (*firearm*/______ <insert other term>) (is/are) defined in another…”: which?"
   - id: term_s_firearm_is
     type: boolean
     prompt: "Include “The term[s] (firearm/___) (is/are) defined in another instruction to…”?"

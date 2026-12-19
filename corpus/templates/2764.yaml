@@ -13,18 +13,18 @@ questions:
   - id: escaped
     type: multi
     options: [ { id: o1, label: escaped }, { id: o2, label: "attempted to escape" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you conclude that the defendant (escaped/[or] attempted to escape), that conduct was not…”: which? (one or more)"
   - id: death
     type: multi
     options:
       - { id: o1, label: death }
       - { id: o2, label: "forcible sexual attack" }
       - { id: o3, label: "substantial bodily injury" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant was faced with a specific threat of (death[,]/[or] forcible sexual attack[,]/[or] substantial bodily injury) in the immediate future”: which? (one or more)"
   - id: there_there
     type: choice
     options: [ { id: o1, label: "There" }, { id: o2, label: there } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…the defendant to make a complaint to the authorities/[or] (There/there) was a history of complaints…”: which?"
   - id: there_was_no
     type: multi
     options:
@@ -32,7 +32,7 @@ questions:
         label: "There was no time for the defendant to make a complaint to the authorities"
       - id: o2
         label: "(There/there) was a history of complaints that were not acted on, so that a rea…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “(There was no time for the defendant to make a complaint to the authorities/[or]…”: which? (one or more)"
   - id: other_than_person_who
     type: boolean
     prompt: "Include “other than the person who was the source of the threatened harm to th…”?"

@@ -14,20 +14,22 @@ questions:
   - id: withhold_collect_truthfully_account
     type: choice
     options: [ { id: o1, label: withhold }, { id: o2, label: "collect, or truthfully account for," } ]
-    prompt: "Choose one"
+    prompt: "“…a reasonable doubt that the amount the defendant failed to (withhold/collect, or truthfully account for,) and pay to the Franchise Tax…”: which?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…to (withhold/collect, or truthfully account for,) and pay (a/an) (tax/[or] amount required to…”: which?"
+    articleFor: tax
   - id: tax
     type: multi
     options: [ { id: o1, label: tax }, { id: o2, label: "amount required to be withheld" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…or truthfully account for,) and pay (a/an) (tax/[or] amount required to be withheld) to the Franchise Tax Board…”: which? (one or more) (also used in 1 other place)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…to (withhold/collect, or truthfully account for,) and pay (a/an) (tax/[or] amount required to…”: which?"
+    articleFor: tax
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove the exact amount owed. The People mus…”?"

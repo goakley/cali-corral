@@ -12,11 +12,13 @@ review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] possessed a controlled…”?"
   - id: sell_it
     type: multi
     options: [ { id: o1, label: "to sell it" }, { id: o2, label: "that someone else sell it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “…possessed the controlled substance, (he/she) intended (to sell it/[or] that someone else sell it)”: which? (one or more)"
   - id: element_5_alternative
     type: choice
     options:
@@ -32,7 +34,9 @@ questions:
   - id: in_order_prove_that
     type: boolean
     prompt: "Give the paragraph beginning “In order to prove that the defendant is guilty of this crim…”?"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: people_do_not_need
     type: boolean
     prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
@@ -42,7 +46,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

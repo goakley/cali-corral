@@ -23,7 +23,7 @@ questions:
       - { id: o2, label: "conspired to commit" }
       - { id: o3, label: "aided and abetted" }
       - { id: o4, label: facilitated }
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant willfully (committed/conspired to commit/aided and abetted/facilitated) a lewd or lascivious act on…”: which? (also used in 1 other place)"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“In (committing/conspiring to commit/aiding and ab…”)?"
@@ -34,7 +34,7 @@ questions:
       - { id: o2, label: "conspiring to commit" }
       - { id: o3, label: "aiding and abetting" }
       - { id: o4, label: facilitating }
-    prompt: "Choose one"
+    prompt: "Element 4: “In (committing/conspiring to commit/aiding and abetting/facilitating) the act, the defendant used…”: which?"
   - id: lewd_lascivious_act_includes
     type: boolean
     prompt: "Include “A lewd or lascivious act includes causing someone to touch his or her…”?"
@@ -42,7 +42,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.specific_facility_from_pen"
-    prompt: "Choose one"
+    prompt: "“…or volunteer of a public or private facility, including (a/an) ______ <insert specific…”: which?"
   - id: actually_arousing_appealing_gratifying
     type: boolean
     prompt: "Include “Actually arousing, appealing to, or gratifying the lust, passions, or…”?"

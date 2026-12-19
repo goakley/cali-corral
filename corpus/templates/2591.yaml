@@ -26,7 +26,7 @@ questions:
       - { id: o1, label: owned }
       - { id: o2, label: possessed }
       - { id: o3, label: "had under (his/her) custody or control" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (owned/possessed/had under (his/her) custody or control) ammunition”: which? (also used in 1 other place)"
   - id: felony_misdemeanor_two_offenses
     type: choice
     options:
@@ -34,7 +34,7 @@ questions:
       - { id: o2, label: "a misdemeanor" }
       - { id: o3, label: "two offenses of brandishing a firearm" }
       - { id: o4, label: "the crime of ___" }
-    prompt: "Choose one"
+    prompt: "“…agreed, that the defendant was previously convicted of a (a felony/a misdemeanor/two offenses of brandishing a firearm/the crime of ______…. This stipulation means that…”: which?"
   - id: element_3_alternative
     type: choice
     options:
@@ -52,7 +52,7 @@ questions:
         label: "The previous conviction was within 10 years of the date the defendant possessed…"
       - id: o2
         label: "The defendant was less than 30 years old at the time (he/she) possessed the amm…"
-    prompt: "Choose one"
+    prompt: "Element 4: “(The previous conviction was within 10 years of the date the defendant possessed the…”: which?"
   - id: juvenile_court_finding_is
     type: boolean
     prompt: "Include “A juvenile court finding is the same as a conviction.”?"
@@ -65,7 +65,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -90,7 +90,7 @@ questions:
       - { id: o1, label: "found the ammunition" }
       - id: o2
         label: "took the ammunition from a person who was committing a crime against the defend…"
-    prompt: "Choose one"
+    prompt: "Element 1: “(He/She) (found the ammunition/took the ammunition from a person who was committing a crime…”: which?"
   - id: if_you_conclude_that
     type: boolean
     prompt: "Give the paragraph beginning “If you conclude that the defendant possessed ammunition, th…”?"

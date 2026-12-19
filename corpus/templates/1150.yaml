@@ -18,21 +18,21 @@ questions:
   - id: money_proceeds
     type: choice
     options: [ { id: o1, label: money }, { id: o2, label: proceeds } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The (money/proceeds) that ______ <insert name>…”: which?"
   - id: loaned_advanced_charged_against
     type: choice
     options:
       - { id: o1, label: "loaned to" }
       - { id: o2, label: "advanced to" }
       - { id: o3, label: "charged against" }
-    prompt: "Choose one"
+    prompt: "Element 2: “Money that was (loaned to/advanced to/charged against) ______ <insert name> by a…”: which?"
   - id: kept_managed_was_prostitute
     type: choice
     options:
       - { id: o1, label: kept }
       - { id: o2, label: managed }
       - { id: o3, label: "was a prostitute at" }
-    prompt: "Choose one"
+    prompt: "Element 2: “…to/charged against) ______ <insert name> by a person who (kept/managed/was a prostitute at) the house or other place…”: which?"
   - id: element_2_alternative
     type: choice
     options:
@@ -48,7 +48,7 @@ questions:
     options:
       - { id: o1, label: "over the age of 16 years" }
       - { id: o2, label: "under the age of 16 years" }
-    prompt: "Choose one"
+    prompt: "Element 3: “______ <insert name> was a minor (over the age of 16 years/under the age of 16 years) when (he/she) engaged in the…”: which?"
   - { id: other_compensation, type: boolean, prompt: "Include “or other compensation”?" }
   - id: under_law_person_becomes
     type: boolean

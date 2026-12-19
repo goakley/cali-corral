@@ -13,7 +13,9 @@ questions:
   - id: other_violent_criminal_activity
     type: boolean
     prompt: "Include “The other violent criminal activity alleged in this case will be desc…”?"
-  - { id: sanity, type: boolean, prompt: "Include “and sanity”?" }
+  - id: sanity
+    type: boolean
+    prompt: "Include the bracketed “and sanity” in “…disregard any jury instruction given to you in the guilt [and sanity] phase[s] of this trial if it…”?"
   - id: you_must_disregard_any
     type: boolean
     prompt: "Include “You must disregard any jury instruction given to you in the guilt [an…”?"

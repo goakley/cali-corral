@@ -17,7 +17,9 @@ errata:
     status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in “The defendant is charged [in Count ______] with [unlawfully] permitting a person under 21…”? (also used in 1 other place)"
   - id: in_violation_business_professions
     type: boolean
     prompt: "Include “in violation of Business and Professions Code section 25658(d)”?"
@@ -33,7 +35,7 @@ questions:
   - id: employee
     type: multi
     options: [ { id: o1, label: employee }, { id: o2, label: agent } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “[or (his/her) (employee/[or] agent)]______’s <insert name of…”: which? (one or more) (also used in 2 other places)"
   - id: his_her_employee_agent
     type: boolean
     prompt: "Include “or (his/her) (employee/[or] agent)”?"

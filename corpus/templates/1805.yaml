@@ -14,8 +14,10 @@ questions:
   - id: grand_petty_2
     type: choice
     options: [ { id: o1, label: grand }, { id: o2, label: petty } ]
-    prompt: "Choose one"
-  - { id: grand_petty, type: boolean, prompt: "Include “grand/petty”?" }
+    prompt: "“[in Count ______][grand/petty][in violation of Penal Code…”: which?"
+  - id: grand_petty
+    type: boolean
+    prompt: "Include the bracketed “grand/petty” in “The defendant is charged [in Count ______] with [grand/petty] theft by trick [in violation…”?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 484”?"
@@ -27,7 +29,7 @@ questions:
       - { id: o1, label: "to deprive the owner of it permanently" }
       - id: o2
         label: "to remove it from the owner’s [or owner’s agent’s] possession for so extended a…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “When the defendant obtained the property, (he/she) intended (to deprive the owner of it permanently/[or] to remove it from the owner’s [or…”: which? (one or more)"
   - { id: owner_agent_3, type: boolean, prompt: "Include “or the owner’s agent’s”?" }
   - id: obtaining_owner_owner_agent
     type: boolean

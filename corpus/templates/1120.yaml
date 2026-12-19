@@ -19,17 +19,17 @@ questions:
     options:
       - { id: o1, label: "lived in the same home with" }
       - { id: o2, label: "had recurring access to" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (lived in the same home with/[or] had recurring access to) a minor child”: which? (one or more)"
   - id: substantial_sexual_conduct
     type: multi
     options:
       - { id: o1, label: "substantial sexual conduct" }
       - { id: o2, label: "lewd or lascivious conduct" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant engaged in three or more acts of (substantial sexual conduct/[or] lewd or lascivious conduct) with the child”: which? (one or more)"
   - id: other_person_penis
     type: multi
     options: [ { id: o1, label: "the other person’s penis" }, { id: o2, label: "any foreign object" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of the child’s or perpetrator’s vagina or rectum by (the other person’s penis/[or] any foreign object).]”: which? (one or more)"
   - id: substantial_sexual_conduct_means
     type: boolean
     prompt: "Include “Substantial sexual conduct means oral copulation or masturbation of e…”?"
@@ -39,7 +39,9 @@ questions:
   - id: lewd_lascivious_conduct_is
     type: boolean
     prompt: "Include “Lewd or lascivious conduct is any willful touching of a child accompl…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…is wearing may be touched.][*Lewd or lascivious conduct* [also] includes causing a child to…”?"
   - id: lewd_lascivious_conduct_also
     type: boolean
     prompt: "Include “Lewd or lascivious conduct [also] includes causing a child to touch h…”?"

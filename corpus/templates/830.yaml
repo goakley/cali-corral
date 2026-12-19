@@ -22,7 +22,7 @@ questions:
   - id: elder_dependent_adult
     type: choice
     options: [ { id: o1, label: elder }, { id: o2, label: "dependent adult" } ]
-    prompt: "Choose one"
+    prompt: "“[A person who does not have care or custody of (an elder/a dependent adult) may still have a *legal duty…”: which? (also used in 3 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 368(b)(1)”?"
@@ -40,18 +40,18 @@ questions:
       - { id: o1, label: suffer }
       - { id: o2, label: "be injured" }
       - { id: o3, label: "be endangered" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…______ <insert name of elder or dependent adult> to (suffer/[or] be injured/[or] be endangered))”: which? (one or more) (also used in 1 other place)"
   - id: inflicted_suffering_on
     type: multi
     options:
       - { id: o1, label: "inflicted suffering on ___" }
       - id: o2
         label: "caused or permitted ___ to (suffer/[or] be injured/[or] be endangered)"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (inflicted suffering on ______ <insert name or description of elder or dependent… under circumstances or…”: which? (one or more)"
   - id: is_was
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: was } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…<insert name or description of elder or dependent adult> (is/was) (an elder/a dependent adult)”: which?"
   - id: element_5
     type: boolean
     prompt: "Include element 5 (“The defendant had a legal duty to supervise and c…”)?"
@@ -70,7 +70,7 @@ questions:
       - { id: o1, label: "health facility" }
       - { id: o2, label: "psychiatric health facility" }
       - { id: o3, label: "chemical dependency recovery hospital" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…between 18 and 64 years old who is an inpatient in a (health facility/psychiatric health facility/[or] chemical dependency recovery hospital).]”: which? (one or more)"
   - id: dependent_adult_is_also
     type: boolean
     prompt: "Include “A dependent adult is also someone between 18 and 64 years old who is…”?"

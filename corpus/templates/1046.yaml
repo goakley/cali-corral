@@ -10,9 +10,13 @@ source:
   body_sha256: "1d06e62da2e33a49ece8f1dadacc950e91344bb0a610ad73bf8fa68b26e8100b"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “___”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “______ <insert name[s] if not all…” in “The defendant[s] [______ <insert name[s] if not all defendants in trial charged with this count>] (is/are) charged [in Count…”?"
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: with, type: boolean, prompt: "Include “with ___”?" }
+  - id: with
+    type: boolean
+    prompt: "Include the bracketed “with ______ <insert name[s] or…” in “…with committing sexual penetration by acting in concert [with ______ <insert name[s] or description[s] of uncharged participant[s]>] [in violation of Penal Code…”?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code sections 264.1 and 289(a)(1)”?"
@@ -22,11 +26,13 @@ questions:
   - id: element_1_2
     type: boolean
     prompt: "Include element (1/2) (“The defendant voluntarily aided and abetted someo…”)?"
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert name[s] or…” in “To decide whether the defendant[s] [or ______ <insert name[s] or description[s] of uncharged participant[s]>] committed sexual…”? (also used in 1 other place)"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on that crime. To decide…”: which? (also used in 1 other place)"
   - id: prove_crime_sexual_penetration
     type: boolean
     prompt: "Include “To prove the crime of sexual penetration in concert, the People do no…”?"

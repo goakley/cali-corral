@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2013"
-  body_sha256: db5774922e752fd81c42961945f1e71f2593ed3f3a492a13d853aa447e79ab7e
+  body_sha256: "db5774922e752fd81c42961945f1e71f2593ed3f3a492a13d853aa447e79ab7e"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: providing_causing
     type: choice
     options: [ { id: o1, label: providing }, { id: o2, label: causing } ]
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (providing/causing) a child to engage in a lewd…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 266j”?"
@@ -25,7 +25,7 @@ questions:
       - { id: o2, label: transported }
       - { id: o3, label: provided }
       - { id: o4, label: "made available" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant intentionally (gave/transported/provided/made available) a child to someone else so…”: which?"
   - id: give_transport_provide_make
     type: choice
     options:
@@ -33,14 +33,14 @@ questions:
       - { id: o2, label: transport }
       - { id: o3, label: provide }
       - { id: o4, label: "make available" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant offered to (give/transport/provide/make available) a child to someone else so…”: which? (also used in 1 other place)"
   - id: caused_persuaded_induced
     type: choice
     options:
       - { id: o1, label: caused }
       - { id: o2, label: persuaded }
       - { id: o3, label: induced }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (caused/persuaded/induced) a child to engage in a lewd…”: which?"
   - id: element_1_alternative
     type: choice
     options:

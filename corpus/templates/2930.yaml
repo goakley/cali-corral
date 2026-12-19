@@ -17,7 +17,7 @@ questions:
   - id: land
     type: multi
     options: [ { id: o1, label: land }, { id: o2, label: "a building" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully entered (land/[or] a building) belonging to someone else”: which? (one or more)"
   - { id: property_right, type: boolean, prompt: "Include “or property right”?" }
   - id: owner_land
     type: multi
@@ -25,21 +25,21 @@ questions:
       - { id: o1, label: "owner of the land" }
       - { id: o2, label: "owner’s agent" }
       - { id: o3, label: "person in lawful possession of the land" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…damage a lawful business or occupation carried on by the (owner of the land[,]/[or] owner’s agent[,]/[or] person in lawful possession of the land))”: which? (one or more) (also used in 1 other place)"
   - id: damage_someone_else
     type: multi
     options:
       - { id: o1, label: "to damage someone else’s property [or property right]" }
       - id: o2
         label: "to interfere with, obstruct, or damage a lawful business or occupation carried…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When the defendant entered, (he/she) intended (to damage someone else’s property [or property right]/[or] to interfere with,…”: which? (one or more)"
   - id: damage_someone_else_2
     type: multi
     options:
       - { id: o1, label: "damage someone else’s property [or property right]" }
       - id: o2
         label: "interfere with, obstruct, or damage a lawful business or occupation carried on…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant actually did (damage someone else’s property [or property right]/[or] interfere with, obstruct,…”: which? (one or more)"
   - id: agent_is_person_who
     type: boolean
     prompt: "Include “An agent is a person who is authorized to act for someone else in dea…”?"

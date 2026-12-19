@@ -10,7 +10,9 @@ source:
   body_sha256: "e2d14814b51a22e2e6d67dd6c41bc040a0ded216ddd54b70f0ebcc0e483b38dc"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -18,15 +20,19 @@ questions:
     type: boolean
     prompt: "Include “or the lesser crime[s] of ___”?"
   - { id: for_each_crime, type: boolean, prompt: "Include “, for each crime,”?" }
-  - { id: more_than, type: boolean, prompt: "Include “more than”?" }
-  - { id: more, type: boolean, prompt: "Include “or more”?" }
+  - id: more_than
+    type: boolean
+    prompt: "Include the bracketed “more than” in “…proved the additional allegation that the crime involved [more than] a specified amount [or more]…”? (also used in 1 other place)"
+  - id: more
+    type: boolean
+    prompt: "Include the bracketed “or more” in “…that the crime involved [more than] a specified amount [or more] of the controlled substance.…”? (also used in 1 other place)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
   - id: weight_volume
     type: choice
     options: [ { id: o1, label: weight }, { id: o2, label: volume } ]
-    prompt: "Choose one"
+    prompt: "“[In deciding whether the required (weight/volume) has been proved, do not take…”: which?"
   - id: element_2
     type: boolean
     prompt: "Include element 2 (“The defendant was substantially involved in the p…”)?"

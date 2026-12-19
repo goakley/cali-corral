@@ -14,13 +14,13 @@ questions:
   - id: officer
     type: multi
     options: [ { id: o1, label: officer }, { id: o2, label: agent } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…with ______ <insert offense charged> while acting as an (officer/[or] agent) of a corporation.”: which? (one or more) (also used in 1 other place)"
   - id: personally_committed_was_direct
     type: choice
     options:
       - { id: o1, label: "personally committed" }
       - { id: o2, label: "was a direct participant in" }
-    prompt: "Choose one"
+    prompt: "“The People must prove that the defendant (personally committed/was a direct participant in) the crime charged. The fact…”: which?"
   - id: prove_that_defendant_personally
     type: boolean
     prompt: "Include “To prove that the defendant personally committed the crime charged, t…”?"
@@ -31,7 +31,7 @@ questions:
       - { id: o2, label: authorized }
       - { id: o3, label: caused }
       - { id: o4, label: permitted }
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant (failed to/authorized/caused/permitted) ______ <insert description…”: which?"
   - id: prove_that_defendant_was
     type: boolean
     prompt: "Give the paragraph beginning “To prove that the defendant was a direct participant in the…”?"

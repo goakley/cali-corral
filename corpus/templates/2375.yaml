@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, April 2010, October 2010, April 2011, February 2015, September 2018"
-  body_sha256: cd63e4e77513245f17aabfb26dc389d35de21e7a97f07ddc2e1d5fd8d0e1b075
+  body_sha256: "cd63e4e77513245f17aabfb26dc389d35de21e7a97f07ddc2e1d5fd8d0e1b075"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -16,7 +16,7 @@ questions:
     options:
       - { id: o1, label: "more than 28.5 grams of cannabis" }
       - { id: o2, label: "more than 8 grams of concentrated cannabis" }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with possessing (more than 28.5 grams of cannabis/more than 8 grams of concentrated cannabis), a controlled substance [in…”: which? (also used in 4 other places)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11357(b)”?"
@@ -50,7 +50,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

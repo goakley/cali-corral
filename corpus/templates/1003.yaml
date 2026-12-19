@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026-supplement"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2012, August 2013, March 2022, October 2026"
-  body_sha256: eec5df70cb5ae51dadc73c686ff462da12ccdbb60bb648a259ac11c84b08b0fb
+  body_sha256: "eec5df70cb5ae51dadc73c686ff462da12ccdbb60bb648a259ac11c84b08b0fb"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -24,7 +24,7 @@ questions:
         label: "not aware of the essential characteristics of the act because the perpetrator t…"
       - id: o4
         label: "not aware of the essential characteristics of the act because the perpetrator f…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is *unconscious of the nature of the act* if the person is (unconscious or asleep/[or] not aware that the act is occurring/[or] not aware of….”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

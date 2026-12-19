@@ -16,14 +16,14 @@ questions:
     options:
       - { id: o1, label: "an access card" }
       - { id: o2, label: "a document authorizing payment by an access card" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…with forgery committed by signing a false signature on (an access card/[or] a document authorizing payment by an access card) [in violation of Penal Code…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 484f(b)”?"
   - id: someone_else_name
     type: multi
     options: [ { id: o1, label: "someone else’s name" }, { id: o2, label: "a false name" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant signed (someone else’s name/[or] a false name) on [an access card] [or] [a…”: which? (one or more)"
   - { id: access_card_2, type: boolean, prompt: "Include “an access card”?" }
   - id: sales_slip
     type: multi
@@ -31,7 +31,7 @@ questions:
       - { id: o1, label: "sales slip" }
       - { id: o2, label: "sales draft" }
       - { id: o3, label: "document for the payment of money" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…else’s name/[or] a false name)[an access card][or][a (sales slip[,]/[or] sales draft[,]/[or] document for the payment of money) to complete an access card…”: which? (one or more)"
   - id: sales_slip_sales_draft
     type: boolean
     prompt: "Include “a (sales slip[,]/[or] sales draft[,]/[or] document for the payment of…”?"
@@ -42,7 +42,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "anything of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…can be used, alone or with another access card, to obtain (money[,]/[or] goods[,]/[or] services[,]/[or] anything of value), or that can be used to…”: which? (one or more)"
   - id: other_than_transfer_originated
     type: boolean
     prompt: "Include “, other than a transfer originated solely by a paper document”?"
@@ -50,18 +50,22 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.description_e_g_atm"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert description,…”: which?"
   - id: is_access_card
     type: boolean
     prompt: "Include “(A/An) ___ is an access card.”?"
   - id: who_has_agreed_with
     type: boolean
     prompt: "Include “or who has agreed with a card issuer to pay debts arising from the is…”?"
-  - { id: person, type: boolean, prompt: "Include “or person”?" }
+  - id: person
+    type: boolean
+    prompt: "Include the bracketed “or person” in “A *card issuer* is a company [or person] [or the agent of a company…”?"
   - id: agent_company_person
     type: boolean
     prompt: "Include “or the agent of a company or person”?"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money_2
     type: multi
     options:
@@ -69,7 +73,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -78,7 +82,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -90,11 +94,11 @@ questions:
     options:
       - { id: o1, label: "access cards" }
       - { id: o2, label: "documents authorizing payment by an access card" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant forged the following (access cards/[or] documents authorizing payment by an access card): ______ <insert description…”: which? (one or more)"
   - id: cards_documents
     type: choice
     options: [ { id: o1, label: cards }, { id: o2, label: documents } ]
-    prompt: "Choose one"
+    prompt: "“…proved that the defendant forged at least one of these (cards/documents) and you all agree on which…”: which? (also used in 1 other place)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant forged the following (access car…”?"

@@ -26,12 +26,15 @@ questions:
       - { id: o1, label: intoxicating }
       - { id: o2, label: anesthetic }
       - { id: o3, label: controlled }
-    prompt: "Choose one"
+    prompt: "Element 2: “An (intoxicating/anesthetic/controlled) substance prevented the…”: which? (also used in 1 other place)"
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "“[______ <If appropriate, insert controlled substance> (is/are) [a] controlled substance[s].]”: which?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…<If appropriate, insert controlled substance> (is/are) [a] controlled substance[s].]”?"
+    suggest: { when: substance_plural, then: false, else: true }
   - id: is_are_controlled_substance
     type: boolean
     prompt: "Include “___ (is/are) [a] controlled substance[s].”?"

@@ -29,25 +29,25 @@ questions:
   - id: prevent
     type: multi
     options: [ { id: o1, label: prevent }, { id: o2, label: discourage } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “(tried to (prevent/[or] discourage)/(prevented/[or]…”: which? (one or more) (also used in 4 other places)"
   - id: prevented
     type: multi
     options: [ { id: o1, label: prevented }, { id: o2, label: discouraged } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “(tried to (prevent/[or] discourage)/(prevented/[or] discouraged))______ <insert name/descripti…”: which? (one or more) (also used in 3 other places)"
   - id: tried_prevent_discourage_prevented
     type: choice
     options:
       - { id: o1, label: "tried to (prevent/[or] discourage)" }
       - { id: o2, label: "(prevented/[or] discouraged)" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant maliciously (tried to (prevent/[or] discourage)/(prevented/[or] discouraged)) ______ <insert name/descripti…”: which? (also used in 3 other places)"
   - id: attending
     type: multi
     options: [ { id: o1, label: attending }, { id: o2, label: "giving testimony at" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…of person defendant allegedly sought to influence> from (attending/[or] giving testimony at) ______ <insert type of…”: which? (one or more)"
   - id: he_she_someone_else
     type: choice
     options: [ { id: o1, label: "he/she" }, { id: o2, label: "someone else" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…allegedly sought to influence> from making a report that (he/she/someone else) was a victim of a crime to…”: which?"
   - id: before_charge_s_was
     type: boolean
     prompt: "Include “Before the charge[s] (was/were) filed,”?"
@@ -59,17 +59,17 @@ questions:
       - { id: o3, label: information }
       - { id: o4, label: "probation violation" }
       - { id: o5, label: "parole violation" }
-    prompt: "Choose one"
+    prompt: "Element 1: “…from cooperating or providing information so that a (complaint/indictment/information/probation violation/parole violation) could be sought and…”: which?"
   - id: causing
     type: multi
     options: [ { id: o1, label: causing }, { id: o2, label: seeking } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…defendant allegedly sought to influence>(arresting[,]/[or] (causing/[or] seeking) the arrest of [,])”: which? (one or more)"
   - id: arresting
     type: multi
     options:
       - { id: o1, label: arresting }
       - { id: o2, label: "(causing/[or] seeking) the arrest of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…of person defendant allegedly sought to influence> from (arresting[,]/[or] (causing/[or] seeking) the arrest of [,]) someone in connection with a…”: which? (one or more)"
   - id: element_1_alternative
     type: choice
     options:
@@ -81,17 +81,17 @@ questions:
   - id: witness
     type: multi
     options: [ { id: o1, label: witness }, { id: o2, label: "crime victim" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…of person defendant allegedly sought to influence> was a (witness/[or] crime victim)”: which? (one or more)"
   - id: preventing
     type: multi
     options: [ { id: o1, label: preventing }, { id: o2, label: discouraging } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “(he/she)was(trying to (prevent/[or] discourage)/(preventing/[or] discouraging))______ <insert name/descripti…”: which? (one or more)"
   - id: trying_prevent_discourage_preventing
     type: choice
     options:
       - { id: o1, label: "trying to (prevent/[or] discourage)" }
       - { id: o2, label: "(preventing/[or] discouraging)" }
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant knew (he/she) was (trying to (prevent/[or] discourage)/(preventing/[or] discouraging)) ______ <insert name/descripti…”: which?"
   - id: person_acts_maliciously_when
     type: boolean
     prompt: "Include “A person acts maliciously when he or she unlawfully intends to annoy,…”?"
@@ -106,7 +106,7 @@ questions:
       - { id: o3, label: "probation or parole officer" }
       - { id: o4, label: "correctional officer" }
       - { id: o5, label: "judicial officer" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element •: “Who has reported a crime to a (peace officer[,]/[or] prosecutor[,]/[or] probation or parole officer[,]/[or]…”: which? (one or more)"
   - id: knows_about_existence
     type: boolean
     prompt: "Include the bullet “Who knows about the existence or nonexistence of facts relat…”?"
@@ -128,7 +128,7 @@ questions:
   - id: victim
     type: multi
     options: [ { id: o1, label: victim }, { id: o2, label: witness } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…was not successful in preventing or discouraging the (victim/[or] witness).]”: which? (one or more)"
   - id: it_is_not_defense
     type: boolean
     prompt: "Include “It is not a defense that the defendant was not successful in preventi…”?"

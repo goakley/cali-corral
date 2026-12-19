@@ -13,14 +13,14 @@ questions:
   - id: on_his_her_person
     type: choice
     options: [ { id: o1, label: "on (his/her) person" }, { id: o2, label: "within a vehicle" } ]
-    prompt: "Choose one"
+    prompt: "“(carrying a concealed firearm (on (his/her) person/within a vehicle)[,]/causing a firearm to be…”: which?"
   - id: carrying_concealed_firearm
     type: multi
     options:
       - { id: o1, label: "carrying a concealed firearm (on (his/her) person/within a vehicle)" }
       - { id: o2, label: "causing a firearm to be carried concealed within a vehicle" }
       - { id: o3, label: "carrying a loaded firearm" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you find the defendant guilty of unlawfully (carrying a concealed firearm (on (his/her) person/within a vehicle)[,]/causing a… [under Count[s] ______], you…”: which? (one or more)"
   - { id: under_count_s, type: boolean, prompt: "Include “under Count[s] ___”?" }
   - id: prohibition
     type: choice
@@ -36,7 +36,7 @@ questions:
       - { id: o2, label: purchase }
       - { id: o3, label: receive }
       - { id: o4, label: possess }
-    prompt: "Choose one"
+    prompt: "Element 1: “A court had ordered that the defendant not (own/purchase/receive/possess) a firearm”: which?"
   - id: element_2b
     type: boolean
     prompt: "Give element 2B (“The defendant knew about the court’s order”)? (restraining orders; not probation orders)"
@@ -46,7 +46,7 @@ questions:
       - { id: o1, label: "a felony" }
       - { id: o2, label: "two offenses of brandishing a firearm" }
       - { id: o3, label: "the crime of ___" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant had previously been convicted of (a felony/two offenses of brandishing a firearm/the crime of ______ <insert…”: which?"
   - id: element_2c
     type: boolean
     prompt: "Give element 2C (prior conviction within 10 years / defendant under 30)? (misdemeanor convictions or juvenile findings)"
@@ -55,7 +55,7 @@ questions:
     options:
       - { id: o1, label: "carried the firearm" }
       - { id: o2, label: "caused the firearm to be carried concealed in a vehicle" }
-    prompt: "Choose one"
+    prompt: "Element 2: “…conviction was within 10 years of the date the defendant (carried the firearm/caused the firearm to be carried concealed in a vehicle)./The defendant was less than…”: which? (also used in 1 other place)"
   - id: previous_conviction_was_within
     type: choice
     options:
@@ -63,7 +63,7 @@ questions:
         label: "The previous conviction was within 10 years of the date the defendant (carried…"
       - id: o2
         label: "The defendant was less than 30 years old at the time (he/she) (carried the fire…"
-    prompt: "Choose one"
+    prompt: "Element 2: “(The previous conviction was within 10 years of the date the defendant (carried the…”: which?"
   - id: juvenile_court_finding_is
     type: boolean
     prompt: "Include “A juvenile court finding is the same as a conviction.”?"
@@ -77,14 +77,14 @@ questions:
       - { id: o2, label: purchase }
       - { id: o3, label: receive }
       - { id: o4, label: possess }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…convicted of a crime/a court ordered the defendant not to (own[,]/purchase[,]/receive[,]/[or] possess) a firearm) only in deciding…”: which? (one or more)"
   - id: defendant_was_previously_convicted
     type: choice
     options:
       - { id: o1, label: "the defendant was previously convicted of a crime" }
       - id: o2
         label: "a court ordered the defendant not to (own[,]/purchase[,]/receive[,]/[or] posses…"
-    prompt: "Choose one"
+    prompt: "“[You may consider evidence, if any, that (the defendant was previously convicted of a crime/a court ordered the defendant not… only in deciding whether the…”: which?"
   - id: for_limited_purpose
     type: boolean
     prompt: "Include “or for the limited purpose of ___”?"

@@ -13,17 +13,17 @@ questions:
   - id: defendant_people
     type: choice
     options: [ { id: o1, label: "the defendant" }, { id: o2, label: "the People" } ]
-    prompt: "Choose one"
+    prompt: "“((the defendant/the People) must prove/it must be…”: which?"
   - id: defendant_people_must_prove
     type: choice
     options:
       - { id: o1, label: "(the defendant/the People) must prove" }
       - { id: o2, label: "it must be proved" }
-    prompt: "Choose one"
+    prompt: "“…mentally competent. In order to overcome this presumption, ((the defendant/the People) must prove/it must be proved) that it is more likely than…”: which?"
   - id: mental_disorder_developmental_disability
     type: choice
     options: [ { id: o1, label: "mental disorder" }, { id: o2, label: "developmental disability" } ]
-    prompt: "Choose one"
+    prompt: "“…the defendant is now mentally incompetent because of a (mental disorder/developmental disability).”: which?"
   - id: developmental_disability_is_disability
     type: boolean
     prompt: "Include “A developmental disability is a disability that begins before a perso…”?"

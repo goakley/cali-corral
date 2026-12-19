@@ -10,7 +10,9 @@ source:
   body_sha256: "484293f8abff3fae323f318d93995701ad802a45e82a93301fb3c20f61bb0a20"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…defendant guilty of the crime[s] charged in Count[s] ______[,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -30,7 +32,7 @@ questions:
   - id: adult_fully_emancipated_minor
     type: choice
     options: [ { id: o1, label: "an adult" }, { id: o2, label: "a fully emancipated minor" } ]
-    prompt: "Choose one"
+    prompt: "“*Domestic violence* means abuse committed against (an adult/a fully emancipated minor) who is a (spouse[,]/[or]…”: which?"
   - id: spouse
     type: multi
     options:
@@ -42,14 +44,14 @@ questions:
       - id: o6
         label: "person with whom the defendant is having or has had a dating relationship"
       - { id: o7, label: "person who was or is engaged to the defendant" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…against (an adult/a fully emancipated minor) who is a (spouse[,]/[or] former spouse[,]/[or] cohabitant[,]/[or] former cohabitant[,]/[or]….”: which? (one or more)"
   - id: term_dating_relationship_means
     type: boolean
     prompt: "Include “The term dating relationship means frequent, intimate associations pr…”?"
   - id: husband_wife_domestic_partners
     type: choice
     options: [ { id: o1, label: "husband and wife" }, { id: o2, label: "domestic partners" } ]
-    prompt: "Choose one"
+    prompt: "“…of property, (4) the parties’ holding themselves out as (husband and wife/domestic partners), (5) the continuity of the…”: which?"
   - id: term_cohabitants_means_two
     type: boolean
     prompt: "Include “The term cohabitants means two unrelated persons living together for…”?"
@@ -72,7 +74,7 @@ questions:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
       - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “He or she intended to, and did in fact, (aid, facilitate, promote, encourage, or instigate the commission of the crime/[or]…”: which? (one or more)"
   - id: person_is_accomplice_if
     type: boolean
     prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"

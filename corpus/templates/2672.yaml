@@ -25,7 +25,7 @@ questions:
       - { id: o4, label: "a semiautomatic firearm" }
       - { id: o5, label: "a machine gun" }
       - { id: o6, label: "an assault weapon" }
-    prompt: "Choose one"
+    prompt: "“…assault against a peace officer[,]/[or] assault with (force likely to produce great bodily injury/a deadly weapon/a firearm/a… against a peace…”: which? (also used in 2 other places)"
   - id: battery_against_peace
     type: multi
     options:
@@ -34,7 +34,7 @@ questions:
       - id: o3
         label: "assault with (force likely to produce great bodily injury/a deadly weapon/a fir…"
       - { id: o4, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is not guilty of the crime of (battery against a peace officer[,]/[or] assault against a peace officer[,]/[or]… if the officer was not…”: which? (one or more)"
   - id: battery
     type: multi
     options:
@@ -42,11 +42,11 @@ questions:
       - { id: o2, label: assault }
       - id: o3
         label: "assault with (force likely to produce great bodily injury/a deadly weapon/a fir…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…arrest, the defendant may be guilty of the lesser crime of (battery[,]/[or] assault[,]/[or] assault with (force likely to produce great bodily….”: which? (one or more) (also used in 1 other place)"
   - id: self_defense
     type: multi
     options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force, and the defendant used only reasonable force in (self-defense/[or] defense of another), then the defendant is not…”: which? (one or more)"
   - id: peace_officer_may_use
     type: boolean
     prompt: "Include “A peace officer may use reasonable non-deadly force to arrest or deta…”?"
@@ -69,7 +69,7 @@ questions:
         label: "protracted loss or impairment of function of any bodily member or organ"
       - { id: o5, label: "a wound requiring extensive suturing" }
       - { id: o6, label: "serious disfigurement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Such an injury may include[, but is not limited to,]: (loss of consciousness/concussion/bone fracture/protracted loss or impairment of….]”: which? (one or more)"
   - id: serious_bodily_injury_means
     type: boolean
     prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
@@ -79,7 +79,9 @@ questions:
   - id: peace_officer_who_makes
     type: boolean
     prompt: "Include “A peace officer who makes or attempts to make an arrest need not retr…”?"
-  - { id: of, type: boolean, prompt: "Include “of ___”?" }
+  - id: of
+    type: boolean
+    prompt: "Include the bracketed “of ______ <insert crimes>” in “…met this burden, you must find the defendant not guilty [of ______ <insert crimes>].”?"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
 body:
   - - "The defendant is not guilty of the crime of "

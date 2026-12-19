@@ -14,7 +14,9 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 647(b)”?"
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert other synonyms for…” in Element 1: “The defendant requested [or ______ <insert other synonyms for “solicit,” as appropriate>] that another person engage…”?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The other person received the communication conta…”)?"

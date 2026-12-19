@@ -10,7 +10,9 @@ source:
   body_sha256: "1b03cc606ffc89067ac22262a9ce5e81293617406b686f794ddd5bb5126dbae7"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -24,7 +26,7 @@ questions:
       - { id: o1, label: "an assault weapon" }
       - { id: o2, label: "a machine gun" }
       - { id: o3, label: "a .50 BMG rifle" }
-    prompt: "Choose one"
+    prompt: "“[The term (*assault weapon*/*machine gun*/*.50 BMG rifle*) is defined in another…”: which? (also used in 7 other places)"
   - id: attempted_commission
     type: boolean
     prompt: "Include “or attempted commission”?"
@@ -35,7 +37,7 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.type_weapon_from_pen"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert type of…”: which?"
   - id: is_assault_weapon
     type: boolean
     prompt: "Include “(A/An) ___ is an assault weapon.”?"
@@ -45,7 +47,7 @@ questions:
       - { id: o1, label: shoots }
       - { id: o2, label: "is designed to shoot" }
       - { id: o3, label: "can readily be restored to shoot" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A *machine gun* is any weapon that (shoots[,]/[or] is designed to shoot[,]/[or] can readily be restored to shoot) automatically more than one…”: which? (one or more)"
   - id: machine_gun_is_any
     type: boolean
     prompt: "Include “A machine gun is any weapon that (shoots[,]/[or] is designed to shoot…”?"
@@ -53,8 +55,10 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.name_weapon_deemed_by"
-    prompt: "Choose one"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+    prompt: "“…function of the trigger and without manual reloading.][(A/An) ______ <insert name of…”: which?"
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…and Firearms as readily convertible to a machine gun> is [also] a *machine gun.*]”?"
   - id: is_also_machine_gun
     type: boolean
     prompt: "Include “(A/An) ___ is [also] a machine gun.”?"

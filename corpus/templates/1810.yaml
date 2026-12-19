@@ -20,7 +20,9 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 484b”?"
-  - { id: construction, type: boolean, prompt: "Include “construction”?" }
+  - id: construction
+    type: boolean
+    prompt: "Include the bracketed “construction” in Element 2: “…for which the money was provided/[or] to pay for the [construction] (services[,]/[or]…”? (also used in 1 other place)"
   - id: services
     type: multi
     options:
@@ -28,15 +30,17 @@ questions:
       - { id: o2, label: labor }
       - { id: o3, label: materials }
       - { id: o4, label: equipment }
-    prompt: "Which apply? (one or more)"
-  - { id: either, type: boolean, prompt: "Include “either”?" }
+    prompt: "Element 2: “…the money was provided/[or] to pay for the [construction] (services[,]/[or] labor[,]/[or] materials[,]/[or] equipment) for which the money was…”: which? (one or more) (also used in 1 other place)"
+  - id: either
+    type: boolean
+    prompt: "Include the bracketed “either” in Element 2: “The defendant willfully failed [either] (to complete the…”?"
   - id: complete_improvements_for
     type: multi
     options:
       - { id: o1, label: "to complete the improvements for which the money was provided" }
       - id: o2
         label: "to pay for the [construction] (services[,]/[or] labor[,]/[or] materials[,]/[or]…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant willfully failed [either] (to complete the improvements for which the money was provided/[or] to pay for the…”: which? (one or more) (also used in 1 other place)"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The wrongful diversion caused the failure (to com…”)?"

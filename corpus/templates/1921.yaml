@@ -18,11 +18,11 @@ questions:
       - { id: o1, label: possessing }
       - { id: o2, label: displaying }
       - { id: o3, label: "causing [or permitting] to be displayed" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (possessing[,]/[or] displaying[,]/[or] causing [or permitting] to be displayed) (an/a) (altered[,]/[or]…”: which? (one or more)"
   - id: an_or_a
     type: choice
     options: [ { id: o1, label: an }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "“…causing [or permitting] to be displayed) (an/a) (altered[,]/[or]…”: which?"
   - id: altered
     type: multi
     options:
@@ -32,24 +32,26 @@ questions:
       - { id: o4, label: duplicated }
       - { id: o5, label: reproduced }
       - { id: o6, label: counterfeited }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…causing [or permitting] to be displayed) (an/a) (altered[,]/[or] falsified[,]/[or] forged[,]/[or] duplicated[,]/[or]… (driver’s license/[or]…”: which? (one or more) (also used in 2 other places)"
   - id: driver_license
     type: multi
     options:
       - { id: o1, label: "driver’s license" }
       - { id: o2, label: "government-issued identification card" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…duplicated[,]/[or] reproduced[,]/[or] counterfeited) (driver’s license/[or] government-issued identification card) [in violation of Penal Code…”: which? (one or more) (also used in 4 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 470b”?"
-  - { id: permitted, type: boolean, prompt: "Include “or permitted”?" }
+  - id: permitted
+    type: boolean
+    prompt: "Include the bracketed “or permitted” in Element 1: “(possessed[,]/[or] displayed[,]/[or] caused [or permitted] to be displayed)(driver’s…”? (also used in 4 other places)"
   - id: possessed
     type: multi
     options:
       - { id: o1, label: possessed }
       - { id: o2, label: displayed }
       - { id: o3, label: "caused [or permitted] to be displayed" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (possessed[,]/[or] displayed[,]/[or] caused [or permitted] to be displayed) the following documents:…”: which? (one or more) (also used in 2 other places)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -58,7 +60,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -74,7 +76,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

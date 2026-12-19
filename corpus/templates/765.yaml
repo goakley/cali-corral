@@ -17,11 +17,11 @@ questions:
   - id: defendant
     type: choice
     options: [ { id: o1, label: "the defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“The People allege as an aggravating circumstance that (the defendant/______ <insert name of defendant>) was convicted of ______…”: which? (also used in 2 other places)"
   - id: the_or_an
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…<insert name of defendant>) was convicted of (the/an) alleged crime, you must…”: which? (also used in 1 other place)"
     suggest: { when: "convictions>1", then: o2, else: o1 }
   - id: except_for_alleged_criminal
     type: boolean

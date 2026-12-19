@@ -20,7 +20,7 @@ questions:
   - id: on_his_her_person
     type: choice
     options: [ { id: o1, label: "on (his/her) person" }, { id: o2, label: "in a vehicle" } ]
-    prompt: "Choose one"
+    prompt: "“…Count ______] with unlawfully carrying a loaded firearm (on (his/her) person/in a vehicle) [in violation of Penal Code…”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 25850(a)”?"
@@ -30,7 +30,7 @@ questions:
       - { id: o1, label: "an incorporated city" }
       - id: o2
         label: "in an unincorporated area where it was unlawful to discharge a firearm"
-    prompt: "Choose one"
+    prompt: "Element 3: “…defendant was in a public place or on a public street in (an incorporated city/in an unincorporated area where it was unlawful to discharge a…”: which?"
   - id: public_place_is_place
     type: boolean
     prompt: "Include “A public place is a place that is open and accessible to anyone who w…”?"
@@ -55,7 +55,7 @@ questions:
       - { id: o1, label: "an incorporated city" }
       - id: o2
         label: "in an unincorporated area where it is unlawful to discharge a firearm"
-    prompt: "Choose one"
+    prompt: "“[______ <insert location> is (an incorporated city/in an unincorporated area where it is unlawful to discharge a….]”: which?"
   - id: is_incorporated_city_in
     type: boolean
     prompt: "Include “___ is (an incorporated city/in an unincorporated area where it is un…”?"

@@ -33,7 +33,7 @@ questions:
   - id: fired
     type: multi
     options: [ { id: o1, label: fired }, { id: o2, label: "attempted to fire" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a weapon in a menacing manner[,]/[or ]intentionally (fired/[or ]attempted to fire) a weapon[,]/[or…”: which? (one or more)"
   - id: struck
     type: multi
     options:
@@ -41,7 +41,7 @@ questions:
       - { id: o2, label: stabbed }
       - { id: o3, label: slashed }
       - { id: o4, label: hit }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…]attempted to fire) a weapon[,]/[or ]intentionally (struck[,]/[or ]stabbed[,]/[or ]slashed[,]/[or ]hit][,]/[or ]attempted to…”: which? (one or more)"
   - id: strike
     type: multi
     options:
@@ -49,7 +49,7 @@ questions:
       - { id: o2, label: stab }
       - { id: o3, label: slash }
       - { id: o4, label: hit }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…]stabbed[,]/[or ]slashed[,]/[or ]hit][,]/[or ]attempted to (strike[,]/[or ]stab[,]/[or ]slash[,]/[or ]hit) another person with a weapon)”: which? (one or more)"
   - id: knowingly_carried_weapon
     type: multi
     options:
@@ -60,7 +60,7 @@ questions:
       - { id: o5, label: "intentionally (struck[,]/[or ]stabbed[,]/[or ]slashed[,]/[or ]hit)]" }
       - id: o6
         label: "attempted to (strike[,]/[or ]stab[,]/[or ]slash[,]/[or ]hit) another person wit…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…while committing the crime[s] [in Count[s] ______], (knowingly carried a weapon[,]/[or ]knowingly had a weapon available for use[,]/[or….”: which? (one or more)"
   - id: device_instrument_object_that
     type: boolean
     prompt: "Include “A device, instrument, or object that is capable of being used to infl…”?"

@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: altering }
       - { id: o2, label: corrupting }
       - { id: o3, label: falsifying }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is charged [in Count ______] with forgery committed by (altering[,]/corrupting[,]/[or] falsifying) a legal document [in…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 470(c)”?"
@@ -27,12 +27,13 @@ questions:
       - { id: o1, label: altered }
       - { id: o2, label: corrupted }
       - { id: o3, label: falsified }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (altered[,]/corrupted[,]/[or] falsified) a document”: which? (one or more)"
   - { id: record, type: boolean, prompt: "Include “a record of”?" }
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “That document was [a record of] (a/an) (will[,]/codicil[,]/conveyanc…”: which?"
+    articleFor: will
   - id: will
     type: multi
     options:
@@ -42,15 +43,17 @@ questions:
       - { id: o4, label: "court judgment" }
       - { id: o5, label: "officer’s return to a court’s process" }
       - { id: o6, label: "other legal writing that the law accepts as evidence" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “That document was [a record of] (a/an) (will[,]/codicil[,]/conveyance[,]/[or] court judgment[,]/[or] officer’s return to a…”: which? (one or more)"
   - id: altered_2
     type: multi
     options:
       - { id: o1, label: altered }
       - { id: o2, label: corrupted }
       - { id: o3, label: falsified }
-    prompt: "Which apply? (one or more)"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+    prompt: "“[The People allege that the defendant (altered[,]/[or] corrupted[,]/[or] falsified) the following documents:…”: which? (one or more) (also used in 2 other places)"
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -58,7 +61,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -67,7 +70,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"

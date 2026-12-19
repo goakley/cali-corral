@@ -14,29 +14,29 @@ questions:
   - id: escape
     type: multi
     options: [ { id: o1, label: escape }, { id: o2, label: "attempted escape" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (escape/[or] attempted escape) following (a remand/an…”: which? (one or more)"
   - id: remand_arrest
     type: choice
     options: [ { id: o1, label: "a remand" }, { id: o2, label: "an arrest" } ]
-    prompt: "Choose one"
+    prompt: "“…______] with (escape/[or] attempted escape) following (a remand/an arrest) [in violation of Penal Code…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 836.6”?"
   - id: magistrate_judge
     type: choice
     options: [ { id: o1, label: magistrate }, { id: o2, label: judge } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was remanded, which means that a (magistrate/judge) ordered (him/her) placed…”: which?"
   - id: police_agency_peace_officer
     type: choice
     options: [ { id: o1, label: "police agency" }, { id: o2, label: "peace officer" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…trate/judge)(him/her)(sheriff[,]/[or] marshal[,]/[or other] (police agency/peace officer))”: which? (also used in 1 other place)"
   - id: sheriff
     type: multi
     options:
       - { id: o1, label: sheriff }
       - { id: o2, label: marshal }
       - { id: o3, label: "other (police agency/peace officer)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…ordered (him/her) placed into the custody of a (sheriff[,]/[or] marshal[,]/[or other] (police agency/peace officer))”: which? (one or more)"
   - id: element_1_alternative
     type: choice
     options: [ { id: o1, label: "1A—remanded" }, { id: o2, label: "1B—arrested" } ]
@@ -44,14 +44,14 @@ questions:
   - id: escaped
     type: multi
     options: [ { id: o1, label: escaped }, { id: o2, label: "attempted to escape" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (escaped/[or] attempted to escape) from the custody of the…”: which? (one or more)"
   - id: sheriff_2
     type: multi
     options:
       - { id: o1, label: sheriff }
       - { id: o2, label: marshal }
       - { id: o3, label: "other (police agency/peace officer)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…(escaped/[or] attempted to escape) from the custody of the (sheriff[,]/marshal[,]/[or other] (police agency/peace officer))”: which? (one or more)"
   - id: sworn_member_authorized_by
     type: boolean
     prompt: "Include “A sworn member of ___, authorized by ___ to ___, is a peace officer.”?"

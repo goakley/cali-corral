@@ -21,26 +21,31 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The effect of (a/an) (intoxicating/anesthetic/cont…”: which?"
+    articleFor: intoxicating_anesthetic_controlled
   - id: intoxicating_anesthetic_controlled
     type: choice
     options:
       - { id: o1, label: intoxicating }
       - { id: o2, label: anesthetic }
       - { id: o3, label: controlled }
-    prompt: "Choose one"
+    prompt: "Element 2: “The effect of (a/an) (intoxicating/anesthetic/controlled) substance prevented the…”: which? (also used in 1 other place)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…knew or reasonably should have known that the effect of (a/an) (intoxicating/anesthetic/cont…”: which?"
+    articleFor: intoxicating_anesthetic_controlled
   - id: ejaculation_is_not_required
     type: boolean
     prompt: "Include “Ejaculation is not required.”?"
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "“[______ <If appropriate, insert controlled substance> (is/are) [a] controlled substance[s].]”: which?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…<If appropriate, insert controlled substance> (is/are) [a] controlled substance[s].]”?"
+    suggest: { when: substance_plural, then: false, else: true }
   - id: is_are_controlled_substance
     type: boolean
     prompt: "Include “___ (is/are) [a] controlled substance[s].”?"

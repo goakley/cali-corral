@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: sale }
       - { id: o2, label: transfer }
       - { id: o3, label: conveyance }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant is charged [in Count ______] with the fraudulent (sale/[or] transfer/[or] conveyance) of personal identifying…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 530.5(d)(1)”?"
@@ -27,15 +27,17 @@ questions:
       - { id: o1, label: sold }
       - { id: o2, label: transferred }
       - { id: o3, label: conveyed }
-    prompt: "Which apply? (one or more)"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+    prompt: "Element 1: “The defendant (sold/[or] transferred/[or] conveyed) the personal identifying…”: which? (one or more)"
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,] [or] something [else] of value)”?"
   - id: money
     type: multi
     options:
       - { id: o1, label: money }
       - { id: o2, label: goods }
       - { id: o3, label: "services[,] [or] something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,] [or] something [else] of value), or to cause damage to a…”: which? (one or more)"
   - id: as_used_here_person
     type: boolean
     prompt: "Include “As used here, person means a human being, whether living or dead, or…”?"

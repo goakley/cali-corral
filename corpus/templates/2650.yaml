@@ -19,17 +19,17 @@ questions:
     options:
       - { id: o1, label: "threatened to kill" }
       - { id: o2, label: "threatened to cause serious bodily harm to" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willingly (threatened to kill/[or] threatened to cause serious bodily harm to) (a/an) ______ <insert title…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_person_specified_in"
-    prompt: "Choose one"
+    prompt: "Element 1: “…to kill/[or] threatened to cause serious bodily harm to) (a/an) ______ <insert title of…”: which?"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_person_specified_in"
-    prompt: "Choose one"
+    prompt: "Element 1: “…Pen. Code, § 76(a)>[or a member of the immediate family of (a/an) ______ <insert title of…”: which?"
   - id: member_immediate_family
     type: boolean
     prompt: "Include “or a member of the immediate family of (a/an) ___”?"
@@ -40,12 +40,12 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_person_specified_in"
-    prompt: "Choose one"
+    prompt: "Element 3: “…(he/she) knew that the person (he/she) threatened was (a/an) ______ <insert title of…”: which?"
   - id: a_or_an_4
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_person_specified_in"
-    prompt: "Choose one"
+    prompt: "Element 3: “…Pen. Code, § 76(a)>[or a member of the immediate family of (a/an) ______ <insert title of…”: which?"
   - id: for_safety_his_her
     type: boolean
     prompt: "Include “or for the safety of (his/her) immediate family”?"
@@ -149,10 +149,7 @@ body:
           - "The person threatened reasonably feared for "
           - { pronoun: victim, forms: [ his, her ] }
           - " safety "
-          - opt:
-              - "or for the safety of "
-              - { pronoun: victim, forms: [ his, her ] }
-              - " immediate family"
+          - opt: [ "or for the safety of ", { pronoun: victim, forms: [ his, her ] }, " immediate family" ]
             if: for_safety_his_her
         end: "(;/.)"
         and: "[AND]"

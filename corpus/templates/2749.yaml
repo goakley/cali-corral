@@ -14,39 +14,41 @@ questions:
   - id: bringing_sending
     type: choice
     options: [ { id: o1, label: bringing }, { id: o2, label: sending } ]
-    prompt: "Choose one"
+    prompt: "“[in Count ______](bringing/sending/[or] assisting in (bringing/sending))(______ <insert type of…”: which? (also used in 7 other places)"
   - id: bringing
     type: multi
     options:
       - { id: o1, label: bringing }
       - { id: o2, label: sending }
       - { id: o3, label: "assisting in (bringing/sending)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (bringing/sending/[or] assisting in (bringing/sending)) (______ <insert type of…”: which? (one or more) (also used in 1 other place)"
   - id: controlled_substance_object_intended
     type: choice
     options:
       - { id: o1, label: "___, a controlled substance" }
       - id: o2
         label: "an object intended for use to inject or consume controlled substances"
-    prompt: "Choose one"
+    prompt: "“…(bringing/sending/[or] assisting in (bringing/sending)) (______ <insert type of controlled substance>, a controlled substance/an object…, into a penal institution…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 4573”?"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] (brought/sent/[or] assisted…”?"
   - id: brought
     type: multi
     options:
       - { id: o1, label: brought }
       - { id: o2, label: sent }
       - { id: o3, label: "assisted in (bringing/sending)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (brought/sent/[or] assisted in (bringing/sending)) the following items: ______…”: which? (one or more) (also used in 2 other places)"
   - id: controlled_substance
     type: multi
     options:
       - { id: o1, label: "a controlled substance" }
       - id: o2
         label: "an object intended for use to inject or consume controlled substances"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…(brought/sent/[or] assisted in (bringing/sending)) (a controlled substance/[or] an object intended for use to inject or consume… into a penal institution [or…”: which? (one or more)"
   - id: onto_grounds_penal_institution
     type: boolean
     prompt: "Include “or onto the grounds of a penal institution”?"
@@ -56,14 +58,14 @@ questions:
       - { id: o1, label: "a controlled substance" }
       - id: o2
         label: "an object intended for use to inject or consume a controlled substance"
-    prompt: "Choose one"
+    prompt: "Element 2: “…(bringing/sending/[or] assisting in (bringing/sending)) (a controlled substance/an object intended for use to inject or consume a controlled… into a penal institution [or…”: which?"
   - id: substance_nature_character_as
     type: choice
     options:
       - { id: o1, label: "of the substance’s nature or character as a controlled substance" }
       - id: o2
         label: "that the object was intended to be used for injecting or consuming a controlled…"
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant knew (of the substance’s nature or character as a controlled substance/that the object…”: which?"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The controlled substance was [an analog of] ___”)?"
@@ -86,8 +88,10 @@ questions:
       - { id: o4, label: "county road camp" }
       - id: o5
         label: "place where prisoners of the state prison are located under the custody of pris…"
-    prompt: "Which apply? (one or more)"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+    prompt: "“A *penal institution* is a (state prison[,]/[or] prison camp or farm[,]/[or] jail[,]/[or] county road….”: which? (one or more)"
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: usable_amount_is_quantity
     type: boolean
     prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
@@ -100,7 +104,7 @@ questions:
   - id: substance_item
     type: choice
     options: [ { id: o1, label: substance }, { id: o2, label: item } ]
-    prompt: "Choose one"
+    prompt: "“…offense if (he/she) was authorized to (bring/send) the (substance/item) into the penal institution…”: which? (also used in 1 other place)"
   - id: law
     type: multi
     options:
@@ -108,7 +112,7 @@ questions:
       - { id: o2, label: "a person in charge of the penal institution" }
       - id: o3
         label: "an officer of the penal institution empowered by the person in charge of the in…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the (substance/item) into the penal institution by (law[,]/[or] a person in charge of the penal institution[,]/[or] an officer of the…. The People have the burden…”: which? (one or more)"
   - id: defendant_is_not_guilty
     type: boolean
     prompt: "Include “The defendant is not guilty of this offense if (he/she) was authorize…”?"

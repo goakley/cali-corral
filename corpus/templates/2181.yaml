@@ -14,7 +14,7 @@ questions:
   - id: vehicle_code_section
     type: multi
     options: [ { id: o1, label: "2800.1(a)" }, { id: o2, label: "2800.2" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[in Count ______][in violation of Vehicle Code section[s] (2800.1(a)/[or] 2800.2)]”: which? (one or more)"
   - id: in_violation_vehicle_code
     type: boolean
     prompt: "Include “in violation of Vehicle Code section[s] (2800.1(a)/[or] 2800.2)”?"

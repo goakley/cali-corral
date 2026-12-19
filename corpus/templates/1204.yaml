@@ -26,7 +26,7 @@ questions:
     options:
       - { id: o1, label: "or to help (himself/herself) escape" }
       - { id: o2, label: "or to prevent the other person from sounding an alarm" }
-    prompt: "Choose one"
+    prompt: "Element 4: “[or to help (himself/herself) escape/or to prevent the other person from sounding an alarm]”: which?"
   - id: help_himself_herself_escape
     type: boolean
     prompt: "Include “or to help (himself/herself) escape/or to prevent the other person fr…”?"
@@ -51,7 +51,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on that crime.”: which?"
   - id: fear_as_used_in
     type: boolean
     prompt: "Include “Fear, as used in this instruction, means fear of injury to the person…”?"

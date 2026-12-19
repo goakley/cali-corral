@@ -20,21 +20,21 @@ questions:
       - { id: o1, label: "did an act or engaged in conduct that encouraged a riot" }
       - { id: o2, label: "urged others to commit acts of force or violence" }
       - { id: o3, label: "urged others to burn or destroy property" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (did an act or engaged in conduct that encouraged a riot[,]/[or] urged others to…”: which? (one or more)"
   - id: riot_would_occur
     type: multi
     options:
       - { id: o1, label: "a riot would occur" }
       - { id: o2, label: "acts of force or violence would happen" }
       - { id: o3, label: "property would be burned or destroyed" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…that produced a clear, present, and immediate danger that (a riot would occur/[or] acts of force or violence would happen/[or] property would…”: which? (one or more)"
   - id: rioted
     type: multi
     options:
       - { id: o1, label: rioted }
       - { id: o2, label: "committed acts of force or violence" }
       - { id: o3, label: "burned or destroyed property" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove that anyone actually (rioted/[or] committed acts of force or violence/[or] burned or destroyed property).]”: which? (one or more)"
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove that anyone actually (rioted/[or] com…”?"

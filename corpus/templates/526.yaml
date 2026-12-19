@@ -10,11 +10,14 @@ source:
   body_sha256: "75773f10cb17b7cfc59eebd1c00050f4f3fff90bd6d18676988d8a286c9fefc9"
 review: "machine-checked"
 questions:
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in Element 1: “The perpetrator committed [an] act[s] that (was/were)…”?"
+    suggest: { when: act_plural, then: false, else: true }
   - id: another_person
     type: multi
     options: [ { id: o1, label: "another person" }, { id: o2, label: "a fetus" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The perpetrator’s act[s] caused the death of (another person/[or] a fetus)”: which? (one or more)"
   - id: for_murder_liability_attach
     type: boolean
     prompt: "Include “For murder liability to attach to a parent as an aider and abettor ba…”?"

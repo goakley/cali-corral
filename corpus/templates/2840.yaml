@@ -13,28 +13,43 @@ questions:
   - id: may_have_did
     type: choice
     options: [ { id: o1, label: "may have" }, { id: o2, label: did } ]
-    prompt: "Choose one"
+    prompt: "“The People presented evidence that the defendant (may have/did) not file[d] [a] tax…”: which?"
   - { id: d, type: boolean, prompt: "Include “d” (“not file [d]”)?" }
-  - { id: a, type: boolean, prompt: "Include “a”?" }
-  - { id: a_2, type: boolean, prompt: "Include “a”?" }
-  - { id: a_3, type: boolean, prompt: "Include “a”?" }
-  - { id: a_4, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…evidence that the defendant (may have/did) not file[d] [a] tax return[s] for [a]…”?"
+    suggest: { when: return_plural, then: false, else: true }
+  - id: a_2
+    type: boolean
+    prompt: "Include the bracketed “a” in “…defendant (may have/did) not file[d] [a] tax return[s] for [a] year[s] not charged in this…”?"
+    suggest: { when: year_plural, then: false, else: true }
+  - id: a_3
+    type: boolean
+    prompt: "Include the bracketed “a” in “…of the evidence that the defendant did not file [a] tax return[s] for…”?"
+    suggest: { when: return_plural, then: false, else: true }
+  - id: a_4
+    type: boolean
+    prompt: "Include the bracketed “a” in “If you conclude that the defendant did not file [a] tax return[s] for…”?"
+    suggest: { when: return_plural, then: false, else: true }
   - id: defendant_acted_with
     type: multi
     options: [ { id: o1, label: "A. Intent" }, { id: o2, label: "B. Accident or Mistake" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Which alternatives to give: A (intent) and/or B (accident or mistake)? (one or more)"
   - id: except_for_limited_purpose
     type: boolean
     prompt: "Include “except for the limited purpose of ___”?"
-  - { id: a_5, type: boolean, prompt: "Include “a”?" }
+  - id: a_5
+    type: boolean
+    prompt: "Include the bracketed “a” in “If you conclude that the defendant did not file [a] tax return[s] for…”?"
+    suggest: { when: return_plural, then: false, else: true }
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…<insert charged offense>. The People must still prove (the/each) (charge/[and] allegation)…”: which?"
   - id: charge
     type: multi
     options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…charged offense>. The People must still prove (the/each) (charge/[and] allegation) beyond a reasonable doubt.”: which? (one or more)"
   - id: do_not_conclude_from
     type: boolean
     prompt: "Include “Do not conclude from this evidence that the defendant has a bad chara…”?"

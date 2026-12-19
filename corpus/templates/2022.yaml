@@ -17,14 +17,14 @@ questions:
       - { id: o1, label: "his/her" }
       - { id: o2, label: "another person’s" }
       - { id: o3, label: "a corporation’s" }
-    prompt: "Choose one"
+    prompt: "“…in writing that a false written statement about (his/her/another person’s/a corporation’s) (financial condition[,]/[or]…”: which?"
   - id: financial_condition
     type: multi
     options:
       - { id: o1, label: "financial condition" }
       - { id: o2, label: means }
       - { id: o3, label: "ability to pay" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…statement about (his/her/another person’s/a corporation’s) (financial condition[,]/[or] means[,]/[or] ability to pay) was true [in violation of…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 532a(3)”?"
@@ -33,14 +33,14 @@ questions:
     options:
       - { id: o1, label: "in which the defendant had an interest" }
       - { id: o2, label: "for which the defendant was acting" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…ability to pay)(another person/a firm or corporation (in which the defendant had an interest/[or] for which the defendant was acting))”: which? (one or more)"
   - id: another_person_firm_corporation
     type: choice
     options:
       - { id: o1, label: "another person" }
       - id: o2
         label: "a firm or corporation (in which the defendant had an interest/[or] for which th…"
-    prompt: "Choose one"
+    prompt: "Element 1: “…condition[,]/[or] means[,]/[or] ability to pay) of (another person/a firm or corporation (in which the defendant had an interest/[or]…”: which?"
   - id: element_1_alternative
     type: choice
     options:
@@ -58,17 +58,17 @@ questions:
       - { id: o6, label: "discount of an account receivable" }
       - id: o7
         label: "making, acceptance, discount, sale, or endorsement of a bill of exchange or pro…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “Based on the second statement, the defendant obtained the (delivery of personal property[,]/[or] payment of cash[,]/[or] making of a… for ((his/her) benefit/the…”: which? (one or more)"
   - id: other_person_corporation
     type: choice
     options: [ { id: o1, label: "other person" }, { id: o2, label: corporation } ]
-    prompt: "Choose one"
+    prompt: "Element 4: “…or promissory note)((his/her) benefit/the benefit of the (other person/corporation))”: which?"
   - id: his_her_benefit_benefit
     type: choice
     options:
       - { id: o1, label: "(his/her) benefit" }
       - { id: o2, label: "the benefit of the (other person/corporation)" }
-    prompt: "Choose one"
+    prompt: "Element 4: “…endorsement of a bill of exchange or promissory note) for ((his/her) benefit/the benefit of the (other person/corporation))”: which?"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant represented that the following s…”?"

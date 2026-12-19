@@ -19,7 +19,7 @@ questions:
       - { id: o3, label: destroying }
       - { id: o4, label: damaging }
       - { id: o5, label: "obstructing the use of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (removing[,]/[or] injuring[,]/[or] destroying[,]/[or] damaging[,]/[or] obstructing… a wireless communication…”: which? (one or more)"
   - id: any_public_safety_agency
     type: boolean
     prompt: "Include “or any public safety agency”?"
@@ -34,7 +34,7 @@ questions:
       - { id: o3, label: destroyed }
       - { id: o4, label: damaged }
       - { id: o5, label: "obstructed the use of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant unlawfully (removed[,]/[or] injured[,]/[or] destroyed[,]/[or] damaged/[or] obstructed the use of) a wireless communication…”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

@@ -23,7 +23,7 @@ questions:
       - { id: o3, label: kept }
       - { id: o4, label: withheld }
       - { id: o5, label: concealed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant maliciously (took[,]/[or] enticed away[,]/[or] kept[,]/[or] withheld[,]/[or] concealed) a child from (his/her)…”: which? (one or more)"
   - id: public_agency_has_right
     type: boolean
     prompt: "Include “A public agency has the right to custody if it has been given protect…”?"
@@ -45,7 +45,7 @@ questions:
       - { id: o1, label: "is unable to take custody of the child" }
       - { id: o2, label: "refuses to take custody of the child" }
       - { id: o3, label: "abandons his or her family" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A parent loses his or her right to custody if he or she (is unable to take custody of the child[,]/[or] refuses to take custody of the….]”: which? (one or more)"
   - id: parent_loses_his_her
     type: boolean
     prompt: "Include “A parent loses his or her right to custody if he or she (is unable to…”?"

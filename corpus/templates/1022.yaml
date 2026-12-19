@@ -14,7 +14,7 @@ questions:
   - id: state_prison_local_detention
     type: choice
     options: [ { id: o1, label: "state prison" }, { id: o2, label: "a local detention facility" } ]
-    prompt: "Choose one"
+    prompt: "“[______ <insert name of facility> is a (state prison/local detention facility).][A state prison is any…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 287(e)”?"

@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New March 2021"
-  body_sha256: b939b6c2e324cc2db454ac0f08d531bbeac7c5bfc4ca5cf449a2fd905e9ba6dd
+  body_sha256: "b939b6c2e324cc2db454ac0f08d531bbeac7c5bfc4ca5cf449a2fd905e9ba6dd"
 review: "machine-checked"
 questions:
   - id: choose_foreperson_decide_whether
@@ -15,19 +15,19 @@ questions:
     options:
       - { id: o1, label: "choose a foreperson" }
       - { id: o2, label: "decide whether to retain the same foreperson" }
-    prompt: "Choose one"
+    prompt: "“…you go to the jury room, the first thing you should do is (choose a foreperson/decide whether to retain the same foreperson). The foreperson should see…”: which?"
   - { id: or, type: boolean, prompt: "Include “, or ___”?" }
   - id: dictionary
     type: choice
     options: [ { id: o1, label: ", a dictionary" }, { id: o2, label: "[, or ___]" } ]
-    prompt: "Choose one"
+    prompt: "“It is very important that you not use the Internet (, a dictionary/[, or ______ <insert other relevant source of information>]) in any way in connection…”: which?"
   - id: these_exhibits_will_be
     type: choice
     options:
       - id: o1
         label: "These exhibits will be sent into the jury room with you when you begin to delib…"
       - { id: o2, label: "If you wish to see any exhibits, please request them in writing." }
-    prompt: "Choose one"
+    prompt: "“…exhibits you think will help you in your deliberations. (These exhibits will be sent into the jury room with you when you begin to…]”: which?"
   - id: during_trial_several_items
     type: boolean
     prompt: "Include “During the trial, several items were received into evidence as exhibi…”?"
@@ -40,8 +40,13 @@ questions:
   - id: do_not_take_anything
     type: boolean
     prompt: "Include “Do not take anything I said or did during the trial as an indication…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
-  - { id: appropriate, type: boolean, prompt: "Include “appropriate”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “You will be given [a] verdict form[s]. As soon as…”?"
+    suggest: { when: form_plural, then: false, else: true }
+  - id: appropriate
+    type: boolean
+    prompt: "Include the bracketed “appropriate” in “…agreed on a verdict, the foreperson must date and sign the [appropriate] verdict form[s] and notify…”?"
   - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
 body:
   - - "When you go to the jury room, the first thing you should do is "

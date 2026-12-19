@@ -7,18 +7,18 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: bd7e0fbcf56acfd14c351d53bf0e03ac7bc59f5bc27a98160d15eb1afc9ffee9
+  body_sha256: "bd7e0fbcf56acfd14c351d53bf0e03ac7bc59f5bc27a98160d15eb1afc9ffee9"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: forging_altering
     type: choice
     options: [ { id: o1, label: forging }, { id: o2, label: altering } ]
-    prompt: "Choose one"
+    prompt: "“[in Count ______]((forging/altering) a prescription/giving…”: which?"
   - id: forged_altered
     type: choice
     options: [ { id: o1, label: "a forged" }, { id: o2, label: "an altered" } ]
-    prompt: "Choose one"
+    prompt: "“…______]((forging/altering) a prescription/giving someone (a forged/an altered) prescription/using [or…”: which? (also used in 1 other place)"
   - { id: attempting_use, type: boolean, prompt: "Include “or attempting to use”?" }
   - id: forging_altering_prescription_giving
     type: choice
@@ -26,20 +26,20 @@ questions:
       - { id: o1, label: "(forging/altering) a prescription" }
       - { id: o2, label: "giving someone (a forged/an altered) prescription" }
       - { id: o3, label: "using [or attempting to use] (a forged/an altered) prescription" }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with ((forging/altering) a prescription/giving someone (a forged/an altered)… for a narcotic drug [in…”: which?"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11368”?"
   - id: forged_altered_2
     type: choice
     options: [ { id: o1, label: forged }, { id: o2, label: altered } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (forged/altered) a prescription”: which?"
   - id: prescription_with_forged_fictitious
     type: choice
     options:
       - { id: o1, label: "a prescription with a forged or fictitious signature" }
       - { id: o2, label: "an altered prescription" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant gave someone (a prescription with a forged or fictitious signature/an altered prescription)”: which?"
   - { id: attempted_use, type: boolean, prompt: "Include “or attempted to use”?" }
   - id: element_1_alternative
     type: choice
@@ -56,7 +56,7 @@ questions:
     options:
       - { id: o1, label: "signature on the prescription was forged or fictitious" }
       - { id: o2, label: "prescription was altered" }
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant knew that the (signature on the prescription was forged or fictitious/prescription was altered)”: which?"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

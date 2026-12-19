@@ -7,19 +7,21 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2008, February 2013, February 2014, March 2017, September 2019, September 2024,* February 2026"
-  body_sha256: aee9b62fe6591ecb490cbc71103405fdf4efcd3a06d5c6fa0872948f4821edfc
+  body_sha256: "aee9b62fe6591ecb490cbc71103405fdf4efcd3a06d5c6fa0872948f4821edfc"
 review: "machine-checked"
 questions:
-  - { id: may_have, type: boolean, prompt: "Include “may have”?" }
+  - id: may_have
+    type: boolean
+    prompt: "Include the bracketed “may have” in “The People presented evidence that the defendant [may have] committed the crime[s] of…”?"
   - { id: did_commit, type: boolean, prompt: "Include “and did commit”?" }
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…sex offense[s]> ______. The People must still prove (the/each) ______ (charge/[and]…”: which?"
   - id: charge
     type: multi
     options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…______. The People must still prove (the/each) ______ (charge/[and] allegation) beyond a reasonable doubt.”: which? (one or more)"
   - id: except_for_limited_purpose
     type: boolean
     prompt: "Include “except for the limited purpose of ___”?"

@@ -20,7 +20,7 @@ questions:
       - { id: o1, label: owned }
       - { id: o2, label: possessed }
       - { id: o3, label: "had under (his/her) custody or control" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (owned/possessed/had under (his/her) custody or control) ammunition”: which? (also used in 1 other place)"
   - id: own_purchase_receive_possess
     type: choice
     options:
@@ -28,7 +28,7 @@ questions:
       - { id: o2, label: purchase }
       - { id: o3, label: receive }
       - { id: o4, label: possess }
-    prompt: "Choose one"
+    prompt: "“…or agreed, that a court ordered the defendant not to (own/purchase/receive/possess) a firearm. This stipulation…”: which? (also used in 1 other place)"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The defendant knew of the court’s order”)?"
@@ -38,7 +38,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -63,7 +63,7 @@ questions:
       - { id: o1, label: "found the ammunition" }
       - id: o2
         label: "took the ammunition from a person who was committing a crime against the defend…"
-    prompt: "Choose one"
+    prompt: "Element 1: “(He/She) (found the ammunition/took the ammunition from a person who was committing a crime…”: which?"
   - id: if_you_conclude_that
     type: boolean
     prompt: "Give the paragraph beginning “If you conclude that the defendant possessed ammunition, th…”?"

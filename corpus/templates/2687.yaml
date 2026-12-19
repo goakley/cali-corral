@@ -17,7 +17,7 @@ questions:
   - id: disturb_public_peace
     type: multi
     options: [ { id: o1, label: "disturb the public peace" }, { id: o2, label: "commit a crime" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant intended to (disturb the public peace/[or] commit a crime)”: which? (one or more)"
   - id: as_used_here_person
     type: boolean
     prompt: "Include “As used here, a person intends to disturb the public peace if he or s…”?"
@@ -25,13 +25,13 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.description"
-    prompt: "Choose one"
+    prompt: "“(A/An) ______ <insert description>…”: which?"
   - id: immediately_commit_criminal
     type: multi
     options:
       - { id: o1, label: "immediately commit criminal or violent acts" }
       - { id: o2, label: "incite others to immediately commit acts of violence" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…caution to believe that the people present intend to (immediately commit criminal or violent acts/[or] incite others to immediately….”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

@@ -24,7 +24,7 @@ questions:
       - { id: o1, label: "in self-defense" }
       - { id: o2, label: "in defense of someone else" }
       - { id: o3, label: "while reasonably disciplining a child" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant did not act (in self-defense/[or] in defense of someone else/[or] while reasonably disciplining…”: which? (one or more)"
   - { id: but_is_not_limited, type: boolean, prompt: "Include “, but is not limited to”?" }
   - id: loss_consciousness
     type: multi
@@ -36,7 +36,7 @@ questions:
         label: "protracted loss or impairment of function of any bodily member or organ"
       - { id: o5, label: "a wound requiring extensive suturing" }
       - { id: o6, label: "serious disfigurement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Such an injury may include[, but is not limited to]: (loss of consciousness/concussion/bone fracture/protracted loss or impairment of….]”: which? (one or more)"
   - id: serious_bodily_injury_means
     type: boolean
     prompt: "Include “A serious bodily injury means a serious impairment of physical condit…”?"
@@ -49,7 +49,7 @@ questions:
     options:
       - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
       - { id: o2, label: "by touching something held by or attached to the other person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The touching can be done indirectly (by causing an object [or someone else] to touch the other person/[or] by touching….]”: which? (one or more)"
   - id: touching_can_be_done
     type: boolean
     prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"

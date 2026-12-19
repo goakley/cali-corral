@@ -14,17 +14,18 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“[in Count ______](use of (a/an) (destructive device/[or]…”: which?"
+    articleFor: destructive_device
   - id: destructive_device
     type: multi
     options: [ { id: o1, label: "destructive device" }, { id: o2, label: explosive } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[in Count ______](use of (a/an) (destructive device/[or] explosive)/committing arson)[in…”: which? (one or more) (also used in 2 other places)"
   - id: use_destructive_device_explosive
     type: choice
     options:
       - { id: o1, label: "use of (a/an) (destructive device/[or] explosive)" }
       - { id: o2, label: "committing arson" }
-    prompt: "Choose one"
+    prompt: "“…defendant is charged [in Count ______] with terrorizing by (use of (a/an) (destructive device/[or] explosive)/committing arson) [in violation of Penal Code…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 11413”?"
@@ -34,7 +35,8 @@ questions:
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…exploded or ignited [or attempted to explode or ignite] (a/an) (destructive device/[or]…”: which?"
+    articleFor: destructive_device
   - id: element_1_alternative
     type: choice
     options: [ { id: o1, label: "1A—destructive device or explosive" }, { id: o2, label: "1B—arson" } ]
@@ -43,28 +45,29 @@ questions:
   - id: device
     type: multi
     options: [ { id: o1, label: device }, { id: o2, label: explosive } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “(used [or attempted to use] the (device/[or] explosive)/committed the arson)______…”: which? (one or more)"
   - id: used_attempted_use_device
     type: choice
     options:
       - { id: o1, label: "used [or attempted to use] the (device/[or] explosive)" }
       - { id: o2, label: "committed the arson" }
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant (used [or attempted to use] the (device/[or] explosive)/committed the arson) in or around ______ <insert…”: which?"
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“(exploded or ignited [or attempted to explode or ignite] (a/an) (destructive device/[or]…”: which?"
+    articleFor: destructive_device
   - id: exploded_ignited_attempted_explode
     type: choice
     options:
       - id: o1
         label: "exploded or ignited [or attempted to explode or ignite] (a/an) (destructive dev…"
       - { id: o2, label: "committed arson" }
-    prompt: "Choose one"
+    prompt: "“To decide whether the defendant (exploded or ignited [or attempted to explode or ignite] (a/an) (destructive…, please refer to the…”: which?"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…arson), please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - id: explosive_is_any_substance
     type: boolean
     prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
@@ -81,7 +84,7 @@ questions:
   - id: explosive
     type: multi
     options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*explosive*/[and] *destructive device*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_explosive_destructive
     type: boolean
     prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"

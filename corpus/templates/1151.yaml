@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2011, February 2012, August 2012, February 2015, April 2020, March 2021"
-  body_sha256: a5f8f75c008b7440ccc6272c97972b6226fbf3f101fa5abc716e5224d379cde9
+  body_sha256: "a5f8f75c008b7440ccc6272c97972b6226fbf3f101fa5abc716e5224d379cde9"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,7 @@ questions:
   - id: persuaded_procured
     type: choice
     options: [ { id: o1, label: persuaded }, { id: o2, label: procured } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant successfully (persuaded/procured) ______ <insert name> to…”: which? (also used in 1 other place)"
   - id: promises
     type: multi
     options:
@@ -25,7 +25,7 @@ questions:
       - { id: o2, label: threats }
       - { id: o3, label: violence }
       - { id: o4, label: "any device or scheme" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant used (promises[,]/threats[,]/violence[,]/[or] any device or scheme) to (cause/persuade/encourage/…”: which? (one or more) (also used in 1 other place)"
   - id: cause_persuade_encourage_induce
     type: choice
     options:
@@ -33,14 +33,14 @@ questions:
       - { id: o2, label: persuade }
       - { id: o3, label: encourage }
       - { id: o4, label: induce }
-    prompt: "Choose one"
+    prompt: "Element 1: “…ses[,]/threats[,]/violence[,]/[or] any device or scheme) to (cause/persuade/encourage/induce) ______ <insert name> to…”: which? (also used in 1 other place)"
   - id: although_defendant_efforts_need
     type: boolean
     prompt: "Include “, although the defendant’s efforts need not have been successful”?"
   - id: arranged_procured_position
     type: choice
     options: [ { id: o1, label: arranged }, { id: o2, label: "procured a position" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (arranged/procured a position) for ______ <insert name> to…”: which?"
   - id: abused_position_confidence_authority
     type: boolean
     prompt: "Include “or abused a position of confidence or authority”?"
@@ -50,7 +50,7 @@ questions:
       - { id: o1, label: "be a prostitute" }
       - { id: o2, label: "enter any place where prostitution is encouraged or allowed" }
       - { id: o3, label: "enter or leave California for the purpose of prostitution" }
-    prompt: "Choose one"
+    prompt: "Element 1: “…authority] to (persuade/procure) ______ <insert name> to (be a prostitute/enter any place where prostitution is encouraged or allowed/enter…”: which?"
   - id: received_gave_agreed_receive
     type: choice
     options:
@@ -58,7 +58,7 @@ questions:
       - { id: o2, label: gave }
       - { id: o3, label: "agreed to receive" }
       - { id: o4, label: "agreed to give" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (received/gave/agreed to receive/agreed to give) money or something of value…”: which?"
   - id: persuading_attempting_persuade_procuring
     type: choice
     options:
@@ -66,13 +66,13 @@ questions:
       - { id: o2, label: "attempting to persuade" }
       - { id: o3, label: procuring }
       - { id: o4, label: "attempting to procure" }
-    prompt: "Choose one"
+    prompt: "Element 1: “…to give) money or something of value in exchange for (persuading/attempting to persuade/procuring/attempting to procure) ______ <insert name> to (be…”: which?"
   - id: be_prostitute_enter_leave
     type: choice
     options:
       - { id: o1, label: "be a prostitute" }
       - { id: o2, label: "enter or leave California for the purpose of prostitution" }
-    prompt: "Choose one"
+    prompt: "Element 1: “…to procure) ______ <insert name> to (be a prostitute/enter or leave California for the purpose of prostitution)”: which?"
   - id: element_1_alternative
     type: choice
     options:
@@ -90,13 +90,13 @@ questions:
   - id: q_16_years_old_older
     type: choice
     options: [ { id: o1, label: "16 years old or older" }, { id: o2, label: "under the age of 16" } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “______ <insert name> was (16 years old or older/under the age of 16) at the time the defendant…”: which?"
   - id: prostitute_already
     type: multi
     options:
       - { id: o1, label: "a prostitute already" }
       - { id: o2, label: "an undercover police officer" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[It does not matter whether ______ <insert name> was (a prostitute already/[or] an undercover police officer).]”: which? (one or more)"
   - id: it_does_not_matter
     type: boolean
     prompt: "Include “It does not matter whether ___ was (a prostitute already/[or] an unde…”?"
@@ -108,7 +108,7 @@ questions:
   - id: her_his
     type: choice
     options: [ { id: o1, label: her }, { id: o2, label: his } ]
-    prompt: "Choose one"
+    prompt: "“…all the circumstances, including the person’s age and (her/his) relationship to the…”: which?"
   - id: duress_means_direct_implied
     type: boolean
     prompt: "Include “Duress means a direct or implied threat of force, violence, danger, h…”?"

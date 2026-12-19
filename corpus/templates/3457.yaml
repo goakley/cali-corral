@@ -16,19 +16,19 @@ questions:
   - id: has_had
     type: choice
     options: [ { id: o1, label: has }, { id: o2, label: had } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “(He/She) (has/had) a severe mental disorder”: which?"
   - id: is_was
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: was } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The severe mental disorder (is/was) not in remission or…”: which?"
   - id: cannot_could_not
     type: choice
     options: [ { id: o1, label: cannot }, { id: o2, label: "could not" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The severe mental disorder (is/was) not in remission or (cannot/could not) be kept in remission without…”: which?"
   - id: presently_represents_represented
     type: choice
     options: [ { id: o1, label: "presently represents" }, { id: o2, label: represented } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “Because of (his/her) severe mental disorder, (he/she) (presently represents/represented) a substantial danger of…”: which?"
   - id: personality_adjustment_disorder
     type: multi
     options:
@@ -36,7 +36,7 @@ questions:
       - { id: o2, label: epilepsy }
       - { id: o3, label: "mental retardation or other developmental disabilities" }
       - { id: o4, label: "addiction to or abuse of intoxicating substances" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*severe mental disorder*[It does not include (a personality or adjustment disorder[,]/[or] epilepsy[,]/[or] mental retardation or….]”: which? (one or more)"
   - id: it_does_not_include
     type: boolean
     prompt: "Include “It does not include (a personality or adjustment disorder[,]/[or] epi…”?"
@@ -61,7 +61,10 @@ questions:
   - id: substantial_danger_physical_harm
     type: boolean
     prompt: "Include “A substantial danger of physical harm does not require proof of a rec…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “You will receive [a] verdict form[s] on which to…”?"
+    suggest: { when: form_plural, then: false, else: true }
   - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
 body:
   - - "The petition alleges that "

@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: f2444b9f3de148ee42ba46f087dbef5d4b76f61bad7146924bfc7531298670be
+  body_sha256: "f2444b9f3de148ee42ba46f087dbef5d4b76f61bad7146924bfc7531298670be"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,7 @@ questions:
   - id: owned
     type: multi
     options: [ { id: o1, label: owned }, { id: o2, label: operated } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant knew that (he/she) (owned/[or] operated) a chop shop”: which? (one or more) (also used in 1 other place)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

@@ -18,7 +18,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “The penetration was accomplished by using (a/an) (foreign object[,]/[or]…”: which?"
+    articleFor: foreign_object
   - id: foreign_object
     type: multi
     options:
@@ -27,13 +28,13 @@ questions:
       - { id: o3, label: instrument }
       - { id: o4, label: device }
       - { id: o5, label: "unknown object" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The penetration was accomplished by using (a/an) (foreign object[,]/[or] substance[,]/[or] instrument[,]/[or] device[,]/[or] unknown…”: which? (one or more)"
   - id: committing_act_causing_act
     type: choice
     options:
       - { id: o1, label: "committing the act" }
       - { id: o2, label: "causing the act to be committed" }
-    prompt: "Choose one"
+    prompt: "Element 4: “…submitted to the act because (he/she) believed the person (committing the act/causing the act to be committed) was someone (he/she) knew,…”: which?"
   - id: used_artifice_pretense
     type: boolean
     prompt: "Include “used an artifice or pretense,”?"
@@ -46,7 +47,7 @@ questions:
         label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
       - id: o3
         label: "causing the other person to penetrate, however slightly, his or her own genital…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Sexual penetration* means (penetration, however slight, of the genital or anal opening of the other… for the purpose of sexual…”: which? (one or more)"
   - id: foreign_object_substance_instrument
     type: boolean
     prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"

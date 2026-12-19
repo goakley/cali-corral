@@ -13,7 +13,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…is charged with the special circumstance of murdering (a/an) (operator/driver/station…”: which?"
+    articleFor: operator_driver_station_agent
   - id: operator_driver_station_agent
     type: choice
     options:
@@ -21,33 +22,35 @@ questions:
       - { id: o2, label: driver }
       - { id: o3, label: "station agent" }
       - { id: o4, label: "ticket agent" }
-    prompt: "Choose one"
+    prompt: "“…charged with the special circumstance of murdering (a/an) (operator/driver/station agent/ticket agent) of (a/an) ______ <insert…”: which? (also used in 2 other places)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.name_vehicle_transportation_entity"
-    prompt: "Choose one"
+    prompt: "“…(a/an) (operator/driver/station agent/ticket agent) of (a/an) ______ <insert name of…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 190.25”?"
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “______ <insert name of decedent> was (a/an) (operator/driver/station…”: which?"
+    articleFor: operator_driver_station_agent
   - id: a_or_an_4
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.name_vehicle_transportation_entity"
-    prompt: "Choose one"
+    prompt: "Element 2: “…was (a/an) (operator/driver/station agent/ticket agent) of (a/an) ______ <insert name of…”: which?"
   - id: a_or_an_5
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…have known, that ______ <insert name of decedent> was (a/an) (operator/driver/station…”: which?"
+    articleFor: operator_driver_station_agent
   - id: a_or_an_6
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.name_vehicle_transportation_entity"
-    prompt: "Choose one"
+    prompt: "Element 3: “…was (a/an) (operator/driver/station agent/ticket agent) of (a/an) ______ <insert name of…”: which?"
 body:
   - - "The defendant is charged with the special circumstance of murdering "
     - { choice: a_or_an, options: [ [ a ], [ an ] ] }

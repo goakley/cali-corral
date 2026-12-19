@@ -7,31 +7,34 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2019"
-  body_sha256: ee3324534c47141dd6d5c819eb4019563ab95ebc0c4bfe75b974c1924802f772
+  body_sha256: "ee3324534c47141dd6d5c819eb4019563ab95ebc0c4bfe75b974c1924802f772"
 review: "machine-checked"
 questions:
   - id: statement_s
     type: multi
     options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+    prompt: "“[The evidence needed to support the (statement[s]/[or] testimony) of one accomplice cannot be…”: which? (one or more) (also used in 1 other place)"
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “…then ______ <insert name[s] of witness[es]> (was/were) [an] accomplice[s] to…”?"
+    suggest: { when: accomplice_plural, then: false, else: true }
   - id: statement_s_2
     type: multi
     options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The accomplice’s (statement[s]/[and] testimony) (is/are) supported by other…”: which? (one or more) (also used in 1 other place)"
   - id: mentioned_by_witness
     type: multi
     options:
       - { id: o1, label: "mentioned by the witness in the statement" }
       - { id: o2, label: "about which the witness testified" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…be proved>, and it does not need to support every fact (mentioned by the witness in the statement/[or] about which the witness testified). On the other hand, it is…”: which? (one or more)"
   - id: evidence_needed_support_statement
     type: boolean
     prompt: "Include “The evidence needed to support the (statement[s]/[or] testimony) of o…”?"
   - id: statement
     type: multi
     options: [ { id: o1, label: statement }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“Any (statement/[or] testimony) of an accomplice that tends…”: which? (one or more) (also used in 1 other place)"
   - id: circumstance_plural
     type: boolean
     prompt: "Include the “s” in “circumstance[s]”?"

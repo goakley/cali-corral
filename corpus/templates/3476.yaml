@@ -10,11 +10,13 @@ source:
   body_sha256: "8013b182d78af00cc4fde89fb6a56d0dc5c2de6507a9d1250a5ffcb83fcfc0dc"
 review: "machine-checked"
 questions:
-  - { id: possessor, type: boolean, prompt: "Include “or possessor”?" }
+  - id: possessor
+    type: boolean
+    prompt: "Include the bracketed “or possessor” in “The owner [or possessor] of (real/[or] personal)…”?"
   - id: real
     type: multi
     options: [ { id: o1, label: real }, { id: o2, label: personal } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The owner [or possessor] of (real/[or] personal) property may use reasonable…”: which? (one or more)"
   - id: family_member_guest_master
     type: choice
     options:
@@ -23,7 +25,7 @@ questions:
       - { id: o3, label: master }
       - { id: o4, label: servant }
       - { id: o5, label: ward }
-    prompt: "Choose one"
+    prompt: "“…may also use reasonable force to protect the property of a (family member/guest/master/servant/ward) from immediate harm.]”: which?"
   - id: person_may_also_use
     type: boolean
     prompt: "Include “A person may also use reasonable force to protect the property of a (…”?"

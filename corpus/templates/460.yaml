@@ -20,7 +20,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…offense>, please refer to the separate instructions that I (will give/have given) you on that crime.”: which?"
   - id: defendant_may_be_guilty
     type: boolean
     prompt: "Include “The defendant may be guilty of attempt even if you conclude that ___…”?"

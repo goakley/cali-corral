@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: ad4262b02fc1cd4bba8e0d40ab28b0f3a3c11ce24128b488e14e93c84db3f0b0
+  body_sha256: "ad4262b02fc1cd4bba8e0d40ab28b0f3a3c11ce24128b488e14e93c84db3f0b0"
 review: "machine-checked"
 questions:
   - id: battered_women_syndrome_intimate
@@ -16,7 +16,7 @@ questions:
       - { id: o1, label: "battered women’s syndrome" }
       - { id: o2, label: "intimate partner battering" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…______ <insert name of expert> regarding the effect of (battered women’s syndrome/intimate partner battering/______ <insert other….”: which? (also used in 1 other place)"
 body:
   - - "You have heard testimony from "
     - { field: "expert.name", hint: "insert name of expert" }

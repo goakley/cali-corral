@@ -17,14 +17,15 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was present at the location of (a/an) (riot[,]/[or] rout[,]/[or]…”: which?"
+    articleFor: riot
   - id: riot
     type: multi
     options:
       - { id: o1, label: riot }
       - { id: o2, label: rout }
       - { id: o3, label: "unlawful assembly" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not have to prove that the defendant participated in the (riot[,]/[or] rout[,]/[or] unlawful assembly).]”: which? (one or more)"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The defendant was not a public officer or a perso…”)?"
@@ -39,7 +40,7 @@ questions:
     options:
       - { id: o1, label: "to commit a crime" }
       - { id: o2, label: "to do a lawful act in a violent manner" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…assembly occurs when two or more people assemble together (to commit a crime/[or] to do a lawful act in a violent manner).”: which? (one or more)"
   - id: when_two_more_people
     type: boolean
     prompt: "Include “When two or more people assemble to do a lawful act in a violent mann…”?"
@@ -50,7 +51,7 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.description"
-    prompt: "Choose one"
+    prompt: "“(A/An) ______ <insert description>…”: which?"
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove that the defendant participated in th…”?"

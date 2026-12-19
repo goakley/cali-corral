@@ -25,7 +25,7 @@ questions:
   - id: threat
     type: multi
     options: [ { id: o1, label: threat }, { id: o2, label: force } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant is charged [in Count ______] with extortion by (threat/[or] force) [in violation of Penal Code…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 518”?"
@@ -34,27 +34,27 @@ questions:
     options:
       - { id: o1, label: "threatened to unlawfully injure" }
       - { id: o2, label: "used force against" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (threatened to unlawfully injure/[or] used force against) (another person or a third…”: which? (one or more)"
   - id: another_person_third
     type: multi
     options:
       - { id: o1, label: "another person or a third person" }
       - { id: o2, label: "the property of another person or a third person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…(threatened to unlawfully injure/[or] used force against) (another person or a third person/[or] the property of another person or a third person)”: which? (one or more)"
   - id: that_person_relative_family
     type: boolean
     prompt: "Include “, or that person’s relative or family member,”?"
   - id: him_her_any_them
     type: choice
     options: [ { id: o1, label: him }, { id: o2, label: her }, { id: o3, label: "any of them" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…relative or family member,][or to expose or connect (him/her/any of them) with a (disgrace[,]/[or]…”: which?"
   - id: disgrace
     type: multi
     options:
       - { id: o1, label: disgrace }
       - { id: o2, label: crime }
       - { id: o3, label: deformity }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…to expose or connect (him/her/any of them) with a (disgrace[,]/[or] crime[,]/[or] deformity)]”: which? (one or more)"
   - id: expose_connect_him_her
     type: boolean
     prompt: "Include “or to expose or connect (him/her/any of them) with a (disgrace[,]/[or…”?"
@@ -68,18 +68,20 @@ questions:
   - id: making_threat
     type: multi
     options: [ { id: o1, label: "making the threat" }, { id: o2, label: "using force" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When (making the threat/[or] using force), the defendant intended to…”: which? (one or more)"
   - id: fear
     type: multi
     options: [ { id: o1, label: fear }, { id: o2, label: force } ]
-    prompt: "Which apply? (one or more)"
-  - { id: property, type: boolean, prompt: "Include “or property”?" }
+    prompt: "Element 2: “…using force), the defendant intended to use that (fear/[or] force) to obtain the other person’s…”: which? (one or more)"
+  - id: property
+    type: boolean
+    prompt: "Include the bracketed “or property” in Element 2: “…using force)(fear/[or] force)(to give the defendant money [or property]/[or] to give the defendant…”? (also used in 3 other places)"
   - id: sexual_conduct
     type: multi
     options:
       - { id: o1, label: "sexual conduct" }
       - { id: o2, label: "an image of an intimate body part" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…to give the defendant anything of value [that involves (sexual conduct/[or] an image of an intimate body part)]/[or] to do an official act)”: which? (one or more) (also used in 3 other places)"
   - id: that_involves_sexual_conduct
     type: boolean
     prompt: "Include “that involves (sexual conduct/[or] an image of an intimate body part)”?"
@@ -90,11 +92,11 @@ questions:
       - id: o2
         label: "to give the defendant anything of value [that involves (sexual conduct/[or] an…"
       - { id: o3, label: "to do an official act" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…(fear/[or] force) to obtain the other person’s consent (to give the defendant money [or property]/[or] to give the defendant anything of…”: which? (one or more) (also used in 1 other place)"
   - id: threat_2
     type: multi
     options: [ { id: o1, label: threat }, { id: o2, label: "use of force" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “As a result of the (threat/[or] use of force), the other person consented…”: which? (one or more) (also used in 1 other place)"
   - id: gave_defendant_money
     type: multi
     options:
@@ -102,11 +104,11 @@ questions:
       - id: o2
         label: "gave the defendant anything of value [that involves (sexual conduct/[or] an ima…"
       - { id: o3, label: "did an official act" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “…of the (threat/[or] use of force), the other person then (gave the defendant money [or property]/[or] gave the defendant anything of value…”: which? (one or more)"
   - id: threat_use_force
     type: choice
     options: [ { id: o1, label: threat }, { id: o2, label: "use of force" } ]
-    prompt: "Choose one"
+    prompt: "“The (threat/use of force) must be the controlling…”: which?"
   - id: threatening_do_something_that
     type: boolean
     prompt: "Include “Threatening to do something that a person has a legal right to do is…”?"
@@ -123,42 +125,42 @@ questions:
       - id: o2
         label: "give the defendant anything of value [that involves (sexual conduct/[or] an ima…"
       - { id: o3, label: "do an official act" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…interest so greatly that he or she would be likely to (give the defendant money [or property]/[or] give the defendant anything of value… to prevent the fact from…”: which? (one or more)"
   - id: secret_is_fact_that
     type: boolean
     prompt: "Give the paragraph beginning “A secret is a fact that:”?"
   - id: or
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…of the same or opposite sex or between humans and animals(;/.)”: which?"
   - id: sexual_intercourse_including_genital
     type: boolean
     prompt: "Give the paragraph beginning “Sexual intercourse, including genital-genital, oral-genital…”?"
   - id: or_2
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“Penetration of the vagina or rectum by any object(;/.)”: which?"
   - id: penetration_vagina_rectum_by
     type: boolean
     prompt: "Give the paragraph beginning “Penetration of the vagina or rectum by any object(;/.)”?"
   - id: or_3
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…for the purpose of sexual stimulation of the viewer(;/.)”: which?"
   - id: masturbation_for_purpose_sexual
     type: boolean
     prompt: "Give the paragraph beginning “Masturbation for the purpose of sexual stimulation of the v…”?"
   - id: or_4
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…abuse for the purpose of sexual stimulation of the viewer(;/.)”: which?"
   - id: sadomasochistic_abuse_for_purpose
     type: boolean
     prompt: "Give the paragraph beginning “Sadomasochistic abuse for the purpose of sexual stimulation…”?"
   - id: or_5
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…person for the purpose of sexual stimulation of the viewer(;/.)”: which?"
   - id: exhibition_genitals_pubic_rectal
     type: boolean
     prompt: "Give the paragraph beginning “Exhibition of the genitals or the pubic or rectal area of a…”?"

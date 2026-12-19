@@ -25,7 +25,7 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes a (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….]”: which?"
   - id: motor_vehicle_includes_passenger
     type: boolean
     prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"

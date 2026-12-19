@@ -13,7 +13,7 @@ questions:
   - id: out_court_before_trial
     type: choice
     options: [ { id: o1, label: "out of court" }, { id: o2, label: "before trial" } ]
-    prompt: "Choose one"
+    prompt: "“…______ <insert defendant’s name> made a statement (out of court/before trial). You may consider that…”: which?"
 body:
   - - "You have heard evidence that defendant "
     - { field: "defendant.name", hint: "insert defendant’s name" }

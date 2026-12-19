@@ -33,7 +33,7 @@ questions:
   - id: nose
     type: multi
     options: [ { id: o1, label: nose }, { id: o2, label: ear }, { id: o3, label: lip } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 5: “Slit someone’s (nose[, ]/ear[,]/[or] lip)”: which? (one or more)"
   - id: element_6
     type: boolean
     prompt: "Include element 6 (“Put out someone’s eye or injured someone’s eye in…”)?"

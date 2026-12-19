@@ -16,7 +16,7 @@ questions:
       - { id: o1, label: abandon }
       - { id: o2, label: "dispose of" }
       - { id: o3, label: destroy }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…______ <insert name of controlled substance> in order to (abandon[,]/[or] dispose of[,]/[or] destroy) it”: which? (one or more)"
 body:
   - - "If you conclude that the defendant possessed "
     - { field: "text.name_controlled_substance", hint: "insert name of controlled substance" }

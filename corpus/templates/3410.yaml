@@ -16,15 +16,15 @@ questions:
       - { id: o1, label: "(was/were) committed" }
       - { id: o2, label: "(was/were) discovered" }
       - { id: o3, label: "should have been discovered" }
-    prompt: "Choose one"
+    prompt: "“…began within ______ years of the date the crime[s] ((was/were) committed/(was/were) discovered/should have been discovered). The present prosecution…”: which?"
   - id: victim_law_enforcement_officer
     type: choice
     options: [ { id: o1, label: victim }, { id: o2, label: "law enforcement officer" } ]
-    prompt: "Choose one"
+    prompt: "“[A crime *should have been discovered* when the (victim/law enforcement officer) was aware of facts that…”: which?"
   - id: person_law_enforcement_officer
     type: choice
     options: [ { id: o1, label: person }, { id: o2, label: "law enforcement officer" } ]
-    prompt: "Choose one"
+    prompt: "“…of facts that would have alerted a reasonably diligent (person/law enforcement officer) in the same circumstances to…”: which?"
   - id: crime_should_have_been
     type: boolean
     prompt: "Include “A crime should have been discovered when the (victim/law enforcement…”?"

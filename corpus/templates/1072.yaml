@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: f9be3e1eeeabd21dd09d93f4be85200be8ef2b1dddf5424de8a70f5bb4a48408
+  body_sha256: "f9be3e1eeeabd21dd09d93f4be85200be8ef2b1dddf5424de8a70f5bb4a48408"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,7 @@ questions:
   - id: younger_older
     type: choice
     options: [ { id: o1, label: younger }, { id: o2, label: older } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…was under the age of 18 but not more than three years (younger/older) than the defendant”: which?"
   - id: ejaculation_is_not_required
     type: boolean
     prompt: "Include “Ejaculation is not required.”?"

@@ -28,25 +28,27 @@ questions:
       - { id: o1, label: "___, a controlled substance" }
       - id: o2
         label: "an object intended for use to inject or consume controlled substances"
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with possessing (______ <insert type of controlled substance>, a controlled substance/an object…, in a penal institution [in…”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 4573.6”?"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] possessed (a controlled…”?"
   - id: on_grounds_penal_institution
     type: boolean
     prompt: "Include “or on the grounds of a penal institution”?"
   - id: substance_object
     type: choice
     options: [ { id: o1, label: "substance’s" }, { id: o2, label: "object’s" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant knew of the (substance’s/object’s) presence”: which?"
   - id: substance_nature_character_as
     type: choice
     options:
       - { id: o1, label: "of the substance’s nature or character as a controlled substance" }
       - id: o2
         label: "that the object was intended to be used for injecting or consuming controlled s…"
-    prompt: "Choose one"
+    prompt: "Element 3: “The defendant knew (of the substance’s nature or character as a controlled substance/that the object…”: which?"
   - id: element_4_alternative
     type: choice
     options: [ { id: o1, label: "4A" }, { id: o2, label: "4B" } ]
@@ -66,7 +68,7 @@ questions:
   - id: county
     type: multi
     options: [ { id: o1, label: county }, { id: o2, label: city } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…prison[,]/[or] prison camp or farm[,]/[or] (county/[or] city) jail[,]/[or] county road…”: which? (one or more)"
   - id: sheriff
     type: multi
     options:
@@ -74,7 +76,7 @@ questions:
       - { id: o2, label: "chief of police" }
       - { id: o3, label: "peace officer" }
       - { id: o4, label: "probation officer" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…prisoners or inmates are being held under the custody of a (sheriff[,]/[or] chief of police[,]/[or] peace officer[,]/[or] probation officer)”: which? (one or more)"
   - id: state_prison
     type: multi
     options:
@@ -87,8 +89,10 @@ questions:
         label: "place where prisoners of the state prison are located under the custody of pris…"
       - id: o7
         label: "place where prisoners or inmates are being held under the custody of a (sheriff…"
-    prompt: "Which apply? (one or more)"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+    prompt: "“A *penal institution* is a (state prison[,]/[or] prison camp or farm[,]/[or] (county/[or] city) jail[,]/[or]….”: which? (one or more)"
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: usable_amount_is_quantity
     type: boolean
     prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
@@ -104,7 +108,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -120,7 +124,7 @@ questions:
   - id: substance_item
     type: choice
     options: [ { id: o1, label: substance }, { id: o2, label: item } ]
-    prompt: "Choose one"
+    prompt: "“…of this offense if (he/she) was authorized to possess the (substance/item) by (the rules of the…”: which? (also used in 1 other place)"
   - id: department_corrections_prison_jail
     type: choice
     options:
@@ -131,8 +135,10 @@ questions:
       - { id: o5, label: camp }
       - { id: o6, label: farm }
       - { id: o7, label: place }
-    prompt: "Choose one"
-  - { id: other, type: boolean, prompt: "Include “other”?" }
+    prompt: "“…to possess the (substance/item) by (the rules of the (Department of Corrections/prison/jail/institution/camp/farm/place)/[or] the specific…”: which?"
+  - id: other
+    type: boolean
+    prompt: "Include the bracketed “other” in “…the (warden[,]/[or] superintendent[,]/[or] jailer[,]/[or] [other] person in charge of the…”?"
   - id: prison_jail_institution_camp
     type: choice
     options:
@@ -142,7 +148,7 @@ questions:
       - { id: o4, label: camp }
       - { id: o5, label: farm }
       - { id: o6, label: place }
-    prompt: "Choose one"
+    prompt: "“…jailer[,]/[or] [other] person in charge of the (prison/jail/institution/camp/farm/place)). The People have the burden…”: which?"
   - id: warden
     type: multi
     options:
@@ -151,7 +157,7 @@ questions:
       - { id: o3, label: jailer }
       - id: o4
         label: "[other] person in charge of the (prison/jail/institution/camp/farm/place)"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the specific authorization of the (warden[,]/[or] superintendent[,]/[or] jailer[,]/[or] [other] person in charge of…. The People have the burden…”: which? (one or more)"
   - id: rules_department_corrections
     type: multi
     options:
@@ -159,7 +165,7 @@ questions:
         label: "the rules of the (Department of Corrections/prison/jail/institution/camp/farm/p…"
       - id: o2
         label: "the specific authorization of the (warden[,]/[or] superintendent[,]/[or] jailer…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…(he/she) was authorized to possess the (substance/item) by (the rules of the (Department of Corrections/prison/jail/institution/camp/farm/place)…. The People have the burden…”: which? (one or more)"
   - id: defendant_is_not_guilty_2
     type: boolean
     prompt: "Include “The defendant is not guilty of this offense if (he/she) was authorize…”?"

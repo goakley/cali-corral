@@ -14,16 +14,21 @@ questions:
   - id: child_children
     type: choice
     options: [ { id: o1, label: child }, { id: o2, label: children } ]
-    prompt: "Choose one"
+    prompt: "“…[in Count ______] with failing to provide for (his/her) (child/children) [in violation of Penal Code…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 270”?"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
-  - { id: and, type: boolean, prompt: "Include “and”?" }
+    prompt: "Element 2: “______ <insert name[s] of child or children> (was/were) [a] minor[s]”: which? (also used in 1 other place)"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 2: “______ <insert name[s] of child or children> (was/were) [a] minor[s]”?"
+    suggest: { when: minor_plural, then: false, else: true }
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “*Necessities* are necessary clothing, food, shelter, [and] medical care[, or other…”?"
   - id: other_remedial_care
     type: boolean
     prompt: "Include “, or other remedial care”?"

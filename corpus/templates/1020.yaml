@@ -20,11 +20,11 @@ questions:
     options:
       - { id: o1, label: "mental disorder" }
       - { id: o2, label: "developmental or physical disability" }
-    prompt: "Choose one"
+    prompt: "Element 2: “The other person had a (mental disorder/developmental or physical disability) that prevented (him/her)…”: which? (also used in 1 other place)"
   - id: state_hospital_mental_health
     type: choice
     options: [ { id: o1, label: "state hospital" }, { id: o2, label: "mental health facility" } ]
-    prompt: "Choose one"
+    prompt: "“[______ <Insert name of facility> is a (state hospital/mental health facility).][A *state hospital* or…”: which?"
   - id: is_state_hospital_mental
     type: boolean
     prompt: "Include “___ is a (state hospital/mental health facility).”?"

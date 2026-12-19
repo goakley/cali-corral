@@ -11,7 +11,10 @@ source:
 review: "machine-checked"
 people: { expert: { label: "The expert witness", uses: [ name ] } }
 questions:
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…conclusions as an expert witness, (he/she) considered [a] statement[s] made by ______…”?"
+    suggest: { when: statement_plural, then: false, else: true }
   - id: i_am_referring_only
     type: boolean
     prompt: "Include “I am referring only to the statement[s] ___.”?"

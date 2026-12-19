@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: fbc850eb2949c0532850b00128395647a5ffa45b3671c6d63f5223e41a451547
+  body_sha256: "fbc850eb2949c0532850b00128395647a5ffa45b3671c6d63f5223e41a451547"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -19,7 +19,7 @@ questions:
     options:
       - { id: o1, label: "to commit a crime" }
       - { id: o2, label: "to do a lawful act in a violent manner" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…assembly occurs when two or more people assemble together (to commit a crime/[or] to do a lawful act in a violent manner).”: which? (one or more)"
   - id: when_two_more_people
     type: boolean
     prompt: "Include “When two or more people assemble to do a lawful act in a violent mann…”?"

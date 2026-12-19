@@ -10,7 +10,9 @@ source:
   body_sha256: "a92d4389b67dc200fbf18344e0b9033af6ba25a9850ddea3ce4d570a27e5c317"
 review: "machine-checked"
 questions:
-  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “…disability/[,] cerebral palsy/[,] epilepsy/[,] [and] autism).][A developmental…”?"
   - id: intellectual_disability
     type: multi
     options:
@@ -18,11 +20,13 @@ questions:
       - { id: o2, label: "cerebral palsy" }
       - { id: o3, label: epilepsy }
       - { id: o4, label: "[and] autism" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A *developmental disability* includes (intellectual disability/[,] cerebral palsy/[,] epilepsy/[,] [and] autism).][A developmental disability…”: which? (one or more)"
   - id: developmental_disability_includes_intellectual
     type: boolean
     prompt: "Include “A developmental disability includes (intellectual disability/[,] cere…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…epilepsy/[,] [and] autism).][A developmental disability [also] includes disabling…”?"
   - id: developmental_disability_also_includes
     type: boolean
     prompt: "Include “A developmental disability [also] includes disabling conditions that…”?"
@@ -38,7 +42,10 @@ questions:
   - id: dangerous_self_others_does
     type: boolean
     prompt: "Include “Dangerous to self or others does not require proof of a recent overt…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “You will receive [a] verdict form[s] on which to…”?"
+    suggest: { when: form_plural, then: false, else: true }
   - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
 body:
   - - "The petition alleges that "

@@ -17,19 +17,21 @@ questions:
       - { id: o1, label: possessing }
       - { id: o2, label: manufacturing }
       - { id: o3, label: "attempting to manufacture" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (possessing[,]/[or] manufacturing[,]/[or] attempting to manufacture) a weapon, specifically…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
-  - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
+    prompt: "“…manufacturing[,]/[or] attempting to manufacture)[(a/an)]______ <insert type of…”: which?"
+  - id: a_an
+    type: boolean
+    prompt: "Include the bracketed “(a/an)” in Element 4: “(was [(a/an)] ______ <insert type of…”?"
   - id: official_officer_employee
     type: choice
     options:
       - { id: o1, label: official }
       - { id: o2, label: officer }
       - { id: o3, label: employee }
-    prompt: "Choose one"
+    prompt: "“…to or from a penal institution/under the custody of an (official/officer/employee) of a penal institution)[in…”: which? (also used in 1 other place)"
   - id: in_penal_institution_being
     type: choice
     options:
@@ -37,7 +39,7 @@ questions:
       - { id: o2, label: "being taken to or from a penal institution" }
       - id: o3
         label: "under the custody of an (official/officer/employee) of a penal institution"
-    prompt: "Choose one"
+    prompt: "“…weapon from Pen. Code, § 4502, e.g., “explosive”>, while (in a penal institution/being taken to or from a penal institution/under the custody… [in violation of Penal Code…”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 4502”?"
@@ -49,19 +51,19 @@ questions:
       - { id: o3, label: "had under (his/her) custody or control" }
       - { id: o4, label: manufactured }
       - { id: o5, label: "attempted to manufacture" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (possessed[,]/[or] carried on (his/her) person[,]/[or] had under (his/her) custody… the following weapons:…”: which? (one or more) (also used in 2 other places)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…manufactured[,]/[or] attempted to manufacture)[(a/an)]______ <insert type of…”: which?"
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 4: “(was [(a/an)] ______ <insert type of…”: which?"
   - id: was_could_be_used
     type: choice
     options: [ { id: o1, label: "was [(a/an)] ___" }, { id: o2, label: "could be used ___" } ]
-    prompt: "Choose one"
+    prompt: "Element 4: “The defendant knew that the object (was [(a/an)] ______ <insert type of weapon from Pen. Code, § 4502, e.g.,…”: which?"
   - id: state_prison
     type: multi
     options:
@@ -69,7 +71,7 @@ questions:
       - { id: o2, label: "prison camp or farm" }
       - { id: o3, label: "county jail" }
       - { id: o4, label: "county road camp" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“A *penal institution* is a (state prison[,]/[or] prison camp or farm[,]/[or] county jail[,]/[or] county road camp).”: which? (one or more)"
   - id: metal_knuckles_means_any
     type: boolean
     prompt: "Include “Metal knuckles means any device or instrument made wholly or partiall…”?"
@@ -82,9 +84,13 @@ questions:
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
-  - { id: s, type: boolean, prompt: "Include “s”?" }
+    prompt: "“…type of explosive from Health & Saf. Code, § 12000> (is/are) [an] *explosive*[*s*].]”: which?"
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “…of explosive from Health & Saf. Code, § 12000> (is/are) [an] *explosive*[*s*].]”?"
+  - id: s
+    type: boolean
+    prompt: "Include the bracketed “*s*” in “…from Health & Saf. Code, § 12000> (is/are) [an] *explosive*[*s*].]”?"
   - id: is_are_explosive_s
     type: boolean
     prompt: "Include “___ (is/are) [an] explosive[s].”?"
@@ -109,7 +115,9 @@ questions:
   - id: tear_gas_weapon_is
     type: boolean
     prompt: "Include “A tear gas weapon is a shell, cartridge, or bomb capable of being dis…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…exploded to release or emit tear gas.][A *tear gas weapon* [also] means a revolver, pistol,…”?"
   - id: tear_gas_weapon_also
     type: boolean
     prompt: "Include “A tear gas weapon [also] means a revolver, pistol, fountain pen gun,…”?"
@@ -119,12 +127,14 @@ questions:
   - id: a_or_an_4
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
-    prompt: "Choose one"
-  - { id: a_an_2, type: boolean, prompt: "Include “(A/An)”?" }
+    prompt: "“[[(A/An)] ______ <insert type of…”: which?"
+  - id: a_an_2
+    type: boolean
+    prompt: "Include the bracketed “(A/An)” in “[[(A/An)] ______ <insert type of…”?"
   - id: is_means_includes_2
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: means }, { id: o3, label: includes } ]
-    prompt: "Choose one"
+    prompt: "“…from Pen. Code, § 4502, not covered in above definitions> (is/means/includes) ______ <insert appropriate…”: which?"
   - id: is_means_includes
     type: boolean
     prompt: "Include “[(A/An)] ___ (is/means/includes) ___.”?"
@@ -132,21 +142,21 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.type_weapon_from_pen_3"
-    prompt: "Choose one"
+    prompt: "“…be used in a harmless way in deciding if the object is (a/an) ______ <insert type of…”: which?"
   - id: you_may_consider_evidence
     type: boolean
     prompt: "Include “You may consider evidence that the object could be used in a harmless…”?"
   - id: displayed_visible
     type: choice
     options: [ { id: o1, label: displayed }, { id: o2, label: visible } ]
-    prompt: "Choose one"
+    prompt: "“…carried by the defendant on (his/her) person[,]/[or] (displayed/visible)).]”: which?"
   - id: concealable
     type: multi
     options:
       - { id: o1, label: concealable }
       - { id: o2, label: "carried by the defendant on (his/her) person" }
       - { id: o3, label: "(displayed/visible)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove that the object was (concealable[,]/[or] carried by the defendant on (his/her) person[,]/[or]….]”: which? (one or more)"
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove that the object was (concealable[,]/[…”?"
@@ -156,7 +166,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

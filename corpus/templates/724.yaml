@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: bd56ed5830e4b7a1d063b660e354a30514695266bfb5e10be7c147cb96b487b8
+  body_sha256: "bd56ed5830e4b7a1d063b660e354a30514695266bfb5e10be7c147cb96b487b8"
 review: "machine-checked"
 questions:
   - id: peace_officer_federal_law
@@ -16,7 +16,7 @@ questions:
       - { id: o1, label: "peace officer" }
       - { id: o2, label: "federal law enforcement officer" }
       - { id: o3, label: firefighter }
-    prompt: "Choose one"
+    prompt: "Element 1: “…performing (his/her) duties as a (peace officer/federal law enforcement officer/firefighter)]”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 190.2(a)”?"
@@ -39,7 +39,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_peace_officer"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"
@@ -48,7 +48,7 @@ questions:
     options:
       - { id: o1, label: "fire department" }
       - { id: o2, label: "fire protection or firefighting agency" }
-    prompt: "Choose one"
+    prompt: "“…officer, employee, or member of a (governmentally operated (fire department/fire protection or firefighting agency) in this state/federal fire…”: which?"
   - id: governmentally_operated_fire_department
     type: choice
     options:
@@ -56,7 +56,7 @@ questions:
         label: "governmentally operated (fire department/fire protection or firefighting agency…"
       - { id: o2, label: "federal fire department" }
       - { id: o3, label: "federal fire protection or firefighting agency" }
-    prompt: "Choose one"
+    prompt: "“…anyone who is an officer, employee, or member of a (governmentally operated (fire department/fire protection or firefighting agency) in…, whether or not he or she is…”: which?"
   - id: firefighter_includes_anyone_who
     type: boolean
     prompt: "Include “A firefighter includes anyone who is an officer, employee, or member…”?"
@@ -65,13 +65,13 @@ questions:
     options:
       - { id: o1, label: "unlawfully arresting or detaining someone" }
       - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not lawfully performing his or her duties if he or she is (unlawfully arresting or detaining someone/[or] using unreasonable or excessive…. Instruction 2670 explains…”: which? (one or more)"
   - id: when_arrest_detention
     type: multi
     options:
       - { id: o1, label: "when an arrest or detention is unlawful" }
       - { id: o2, label: "when force is unreasonable or excessive" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force in his or her duties). Instruction 2670 explains (when an arrest or detention is unlawful/[and] when force is unreasonable or excessive).]”: which? (one or more)"
   - id: peace_officer_is_not
     type: boolean
     prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"

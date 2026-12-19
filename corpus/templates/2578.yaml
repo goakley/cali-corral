@@ -14,25 +14,25 @@ questions:
   - id: exploding
     type: multi
     options: [ { id: o1, label: exploding }, { id: o2, label: igniting } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (exploding/[or] igniting) (an explosive/[or] a…”: which? (one or more)"
   - id: explosive
     type: multi
     options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…charged [in Count ______] with (exploding/[or] igniting) (an explosive/[or] a destructive device) causing (death[,]/mayhem[,]/[…”: which? (one or more) (also used in 1 other place)"
   - id: death
     type: multi
     options:
       - { id: o1, label: death }
       - { id: o2, label: mayhem }
       - { id: o3, label: "great bodily injury" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[An act causes (death[,]/mayhem[,]/[or] great bodily injury) if the (death/injury) is the…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 18755”?"
   - id: exploded
     type: multi
     options: [ { id: o1, label: exploded }, { id: o2, label: ignited } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully and maliciously (exploded/[or] ignited) (an explosive/[or] a…”: which? (one or more)"
   - id: great_bodily_injury_means
     type: boolean
     prompt: "Include “Great bodily injury means significant or substantial physical injury.…”?"
@@ -55,14 +55,14 @@ questions:
   - id: explosive_2
     type: multi
     options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*explosive*/[and] *destructive device*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_explosive_destructive
     type: boolean
     prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
   - id: death_injury
     type: choice
     options: [ { id: o1, label: death }, { id: o2, label: injury } ]
-    prompt: "Choose one"
+    prompt: "“…(death[,]/mayhem[,]/[or] great bodily injury) if the (death/injury) is the direct, natural, and…”: which? (also used in 3 other places)"
   - id: act_causes_death_mayhem
     type: boolean
     prompt: "Include “An act causes (death[,]/mayhem[,]/[or] great bodily injury) if the (d…”?"
@@ -86,7 +86,7 @@ questions:
   - id: nose
     type: multi
     options: [ { id: o1, label: nose }, { id: o2, label: ear }, { id: o3, label: lip } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“Slitting someone’s (nose[,]/ear[,]/[or] lip)”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

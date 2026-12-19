@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2014"
-  body_sha256: af937d143205e894054a11e2e0fc788a71f37909610d3bc1f70b312883112cab
+  body_sha256: "af937d143205e894054a11e2e0fc788a71f37909610d3bc1f70b312883112cab"
 review: "machine-checked"
 questions:
   - id: accused_defendant_crime
@@ -15,11 +15,11 @@ questions:
     options:
       - { id: o1, label: "accused the defendant of the crime" }
       - { id: o2, label: "tended to connect the defendant with the commission of the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…that someone made a statement outside of court that (accused the defendant of the crime/[or] tended to connect the defendant with the… and the defendant did not…”: which? (one or more)"
   - id: any
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: any } ]
-    prompt: "Choose one"
+    prompt: "“…not consider this evidence in determining the guilt of (the/any) other defendant[s].]”: which?"
   - id: you_must_not_consider
     type: boolean
     prompt: "Include “You must not consider this evidence in determining the guilt of (the/…”?"

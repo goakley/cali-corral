@@ -13,13 +13,13 @@ questions:
   - id: stolen_extorted
     type: choice
     options: [ { id: o1, label: stolen }, { id: o2, label: extorted } ]
-    prompt: "Choose one"
+    prompt: "“The defendant is not guilty of receiving (stolen/extorted) property if (he/she)…”: which? (also used in 1 other place)"
   - id: return_property_its
     type: multi
     options:
       - { id: o1, label: "return the property to its owner" }
       - { id: o2, label: "deliver the property to law enforcement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[This defense does not apply if the defendant decided to (return the property to its owner/[or] deliver the property to law enforcement) only after (he/she)…”: which? (one or more) (also used in 1 other place)"
   - id: bought_received_concealed_withheld
     type: choice
     options:
@@ -27,15 +27,17 @@ questions:
       - { id: o2, label: received }
       - { id: o3, label: concealed }
       - { id: o4, label: withheld }
-    prompt: "Choose one"
+    prompt: "“…to law enforcement) only after (he/she) wrongfully (bought/received/concealed/withheld) the property.][The defense…”: which? (also used in 1 other place)"
   - id: this_defense_does_not
     type: boolean
     prompt: "Include “This defense does not apply if the defendant decided to (return the p…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…ght/received/concealed/withheld) the property.][The defense [also] does not apply if the…”?"
   - id: sell_conceal_withhold
     type: choice
     options: [ { id: o1, label: sell }, { id: o2, label: conceal }, { id: o3, label: withhold } ]
-    prompt: "Choose one"
+    prompt: "“…ought/received/concealed/withheld) it, but later decided to (sell/conceal/withhold) the property.]”: which?"
   - id: defense_also_does_not
     type: boolean
     prompt: "Include “The defense [also] does not apply if the defendant intended to (retur…”?"

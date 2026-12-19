@@ -14,7 +14,9 @@ questions:
   - id: in_violation_vehicle_code
     type: boolean
     prompt: "Include “in violation of Vehicle Code section 20002”?"
-  - { id: owned, type: boolean, prompt: "Include “owned and”?" }
+  - id: owned
+    type: boolean
+    prompt: "Include the bracketed “owned and” in Element (b): “…and address of the driver of the vehicle the defendant [owned and] was a passenger in]”?"
   - id: knew_from_nature_accident
     type: boolean
     prompt: "Include “or knew from the nature of the accident that it was probable that pro…”?"
@@ -24,14 +26,14 @@ questions:
   - id: owner_passenger_in_control
     type: choice
     options: [ { id: o1, label: owner }, { id: o2, label: "passenger in control" } ]
-    prompt: "Choose one"
+    prompt: "“The (owner/passenger in control) may provide the required…”: which? (also used in 2 other places)"
   - id: be_involved_in_accident
     type: boolean
     prompt: "Include “To be involved in an accident means to be connected with the accident…”?"
   - id: owned_was_passenger_in
     type: choice
     options: [ { id: o1, label: owned }, { id: o2, label: "was a passenger in" } ]
-    prompt: "Choose one"
+    prompt: "“…any vehicle other than the one the defendant allegedly (owned/was a passenger in).]”: which?"
   - id: property_damaged_may_include
     type: boolean
     prompt: "Include “The property damaged may include any vehicle other than the one the d…”?"

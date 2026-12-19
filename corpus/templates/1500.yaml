@@ -42,14 +42,14 @@ questions:
   - id: structure
     type: multi
     options: [ { id: o1, label: structure }, { id: o2, label: property } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…highly probable consequences would be the burning of the (structure/[or] property) or when he or she acts with…”: which? (one or more)"
   - id: length_time_person_spends
     type: boolean
     prompt: "Include “The length of time the person spends considering whether to commit ar…”?"
   - id: dwelling
     type: multi
     options: [ { id: o1, label: dwelling }, { id: o2, label: structure } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A (dwelling/[or] structure) is *inhabited* if someone…”: which? (one or more) (also used in 2 other places)"
   - id: dwelling_structure_is_inhabited
     type: boolean
     prompt: "Include “A (dwelling/[or] structure) is inhabited if someone lives there and e…”?"
@@ -66,7 +66,7 @@ questions:
       - { id: o2, label: garage }
       - { id: o3, label: office }
       - { id: o4, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *dwelling* includes any (structure/garage/office/______) that is attached to the…”: which?"
   - id: dwelling_includes_any_structure
     type: boolean
     prompt: "Include “A dwelling includes any (structure/garage/office/___) that is attache…”?"

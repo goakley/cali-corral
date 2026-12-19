@@ -7,13 +7,13 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised October 2010, August 2015, February 2016"
-  body_sha256: ec07018e8a8970bbf46562b68efe232880210a85e8d65fde304e987ef0cb3e47
+  body_sha256: "ec07018e8a8970bbf46562b68efe232880210a85e8d65fde304e987ef0cb3e47"
 review: "machine-checked"
 questions:
   - id: theft
     type: multi
     options: [ { id: o1, label: theft }, { id: o2, label: robbery } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…(he/she) did not have the intent required for the crime of (theft/[or] robbery).”: which? (one or more) (also used in 1 other place)"
   - id: claim_right_defense_does
     type: boolean
     prompt: "Include “The claim-of-right defense does not apply if the defendant attempted…”?"

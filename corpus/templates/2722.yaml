@@ -12,20 +12,22 @@ review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
-  - { id: california, type: boolean, prompt: "Include “California”?" }
+  - id: california
+    type: boolean
+    prompt: "Include the bracketed “California” in Element 1: “(serving a sentence in a [California] state prison/confined in a…”?"
   - id: serving_sentence_in_california
     type: choice
     options:
       - { id: o1, label: "serving a sentence in a [California] state prison" }
       - { id: o2, label: "confined in a local detention facility" }
-    prompt: "Choose one"
+    prompt: "Element 2: “…human bodily substances)(a peace officer/an employee of a (state prison/local detention facility))”: which? (also used in 1 other place)"
   - id: placed
     type: multi
     options:
       - { id: o1, label: placed }
       - { id: o2, label: threw }
       - { id: o3, label: "caused to be placed or thrown" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…committed an act of gassing, that is, (he/she) (placed[,]/[or] threw[,]/[or] caused to be placed or thrown) (human excrement/human…”: which? (one or more)"
   - id: human_excrement_human_urine
     type: choice
     options:
@@ -33,14 +35,16 @@ questions:
       - { id: o2, label: "human urine" }
       - { id: o3, label: "human bodily fluids or substances" }
       - { id: o4, label: "a mixture containing human bodily substances" }
-    prompt: "Choose one"
+    prompt: "Element 2: “…threw[,]/[or] caused to be placed or thrown) (human excrement/human urine/human bodily fluids or substances/a mixture containing… on the body of (a peace…”: which? (also used in 1 other place)"
   - id: peace_officer_employee_state
     type: choice
     options:
       - { id: o1, label: "a peace officer" }
       - { id: o2, label: "an employee of a (state prison/local detention facility)" }
-    prompt: "Choose one"
-  - { id: membranes, type: boolean, prompt: "Include “or membranes”?" }
+    prompt: "Element 2: “…mixture containing human bodily substances) on the body of (a peace officer/an employee of a (state prison/local detention facility))”: which? (also used in 1 other place)"
+  - id: membranes
+    type: boolean
+    prompt: "Include the bracketed “or membranes” in Element 3: “…or substances/mixture) actually made contact with the skin [or membranes] of (a peace officer/an…”?"
   - id: division_juvenile_justice
     type: boolean
     prompt: "Include “, Division of Juvenile Justice,”?"
@@ -50,11 +54,11 @@ questions:
       - { id: o1, label: "confined in ___" }
       - id: o2
         label: "committed to the Department of Corrections and Rehabilitation[, Division of Juv…"
-    prompt: "Choose one"
+    prompt: "“…is *serving a sentence in a state prison* if he or she is (confined in ______ <insert name of institution from Pen. Code, § 5003>/committed to… by an order made according…”: which?"
   - id: confinement_commitment
     type: choice
     options: [ { id: o1, label: confinement }, { id: o2, label: commitment } ]
-    prompt: "Choose one"
+    prompt: "“…according to law[, regardless of both the purpose of the (confinement/commitment) and the validity of the…”: which? (also used in 1 other place)"
   - id: regardless_both_purpose_confinement
     type: boolean
     prompt: "Include “, regardless of both the purpose of the (confinement/commitment) and…”?"
@@ -73,7 +77,7 @@ questions:
       - { id: o1, label: "county jail" }
       - { id: o2, label: "city jail" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A (county jail/city jail/______ <insert description>) is a *local detention…”: which?"
   - id: county_jail_city_jail
     type: boolean
     prompt: "Include “A (county jail/city jail/___) is a local detention facility.”?"

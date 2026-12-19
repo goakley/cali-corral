@@ -18,7 +18,7 @@ questions:
     options:
       - { id: o1, label: "custody in a secure facility" }
       - { id: o2, label: "a state-operated conditional release program" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “It is necessary to keep (him/her) in (custody in a secure facility/[or] a state-operated conditional release program) to ensure the health and…”: which? (one or more)"
   - id: you_may_consider_evidence
     type: boolean
     prompt: "Include “You may consider evidence that ___ failed to participate in or comple…”?"

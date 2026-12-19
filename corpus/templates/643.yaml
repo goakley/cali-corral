@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New August 2009; Revised September 2024"
-  body_sha256: e7d4094e8bb26ec6d2b9e89d5cce1e7379b2387eb73e7df16d32828b93981531
+  body_sha256: "e7d4094e8bb26ec6d2b9e89d5cce1e7379b2387eb73e7df16d32828b93981531"
 review: "machine-checked"
 questions:
   - id: for_each_count_charging
@@ -16,15 +16,17 @@ questions:
   - id: have_been_will_be
     type: choice
     options: [ { id: o1, label: "have been" }, { id: o2, label: "will be" } ]
-    prompt: "Choose one"
+    prompt: "“[For each count charging second degree murder,] (Y/y)ou (have been/will be) given verdict forms for…”: which?"
   - id: voluntary_involuntary
     type: choice
     options: [ { id: o1, label: voluntary }, { id: o2, label: involuntary } ]
-    prompt: "Choose one"
+    prompt: "“…forms for guilty of second degree murder, guilty of (voluntary/involuntary) manslaughter and not guilty.”: which? (also used in 6 other places)"
   - id: as_with_all_charges
     type: boolean
     prompt: "Include “As with all the charges in this case,”?"
-  - { id: per_count, type: boolean, prompt: "Include “per count”?" }
+  - id: per_count
+    type: boolean
+    prompt: "Include the bracketed “per count” in “…form. You will complete and sign only one verdict form [per count]. [Return the unused verdict…”?"
   - id: return_unused_verdict_forms
     type: boolean
     prompt: "Include “Return the unused verdict forms to me, unsigned.”?"

@@ -13,30 +13,30 @@ questions:
   - id: parent_guardian
     type: choice
     options: [ { id: o1, label: parent }, { id: o2, label: guardian }, { id: o3, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“A (parent/guardian/______ <insert title of other person legally permitted to… is not guilty of ______…”: which?"
   - id: a_or_or
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: or } ]
-    prompt: "Choose one"
+    prompt: "“…<insert crime>(he/she)(justifiable physical force/[(a/or) another] justifiable…”: which?"
   - { id: another, type: boolean, prompt: "Include “(a/or) another”?" }
   - id: justifiable_physical_force_another
     type: choice
     options:
       - { id: o1, label: "justifiable physical force" }
       - { id: o2, label: "[(a/or) another] justifiable method" }
-    prompt: "Choose one"
+    prompt: "“…is not guilty of ______ <insert crime> if (he/she) used (justifiable physical force/[(a/or) another] justifiable method) to discipline a child.…”: which?"
   - id: physical_force
     type: multi
     options: [ { id: o1, label: "Physical force" }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…another] justifiable method) to discipline a child. (Physical force/[or] ______ <insert other method of punishment>) is justifiable if a…”: which? (one or more)"
   - id: physical_force_2
     type: multi
     options: [ { id: o1, label: "physical force" }, { id: o2, label: method } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…was necessary under the circumstances and that the (physical force/[or] method) used was reasonable.”: which? (one or more)"
   - id: force
     type: multi
     options: [ { id: o1, label: force }, { id: o2, label: "method of punishment" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The People must prove beyond a reasonable doubt that the (force/[or] method of punishment) used was not justifiable. If…”: which? (one or more)"
 body:
   - - "A "
     - choice: parent_guardian

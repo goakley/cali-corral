@@ -7,18 +7,18 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: c610cd8ccbde27f0e8fa72d6a5f01948a6c728ac9cd60e5123311a5ae0b14cda
+  body_sha256: "c610cd8ccbde27f0e8fa72d6a5f01948a6c728ac9cd60e5123311a5ae0b14cda"
 review: "machine-checked"
 questions:
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "“If you find (the/a) defendant guilty of first…”: which?"
   - { id: one_more, type: boolean, prompt: "Include “one or more of”?" }
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“The People have the burden of proving (the/each) special circumstance beyond…”: which?"
   - id: you_must_return_verdict
     type: boolean
     prompt: "Include “You must return a verdict form stating true or not true for each spec…”?"
@@ -29,7 +29,7 @@ questions:
       - { id: o1, label: "consider each special circumstance separately" }
       - id: o2
         label: "[and you must] consider each special circumstance separately for each defendant"
-    prompt: "Choose one"
+    prompt: "“[You must (consider each special circumstance separately/[and you must] consider each special….]”: which?"
   - id: you_must_consider_each
     type: boolean
     prompt: "Include “You must (consider each special circumstance separately/[and you must…”?"

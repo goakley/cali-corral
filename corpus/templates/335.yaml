@@ -7,24 +7,27 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, April 2010, August 2012, February 2016, March 2019, March 2023"
-  body_sha256: a382d1f644e1ff834dc62e8c6e3483487f30525e308e3ea3afffaf5519358fa2
+  body_sha256: "a382d1f644e1ff834dc62e8c6e3483487f30525e308e3ea3afffaf5519358fa2"
 review: "machine-checked"
 questions:
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “…then ______ <insert name[s] of witness[es]> (was/were) [an] accomplice[s] to…”?"
+    suggest: { when: accomplice_plural, then: false, else: true }
   - id: statement
     type: multi
     options: [ { id: o1, label: statement }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The evidence needed to support the (statement/[or] testimony) of one accomplice cannot be…”: which? (one or more) (also used in 3 other places)"
   - id: statement_2
     type: multi
     options: [ { id: o1, label: "a statement" }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…testimony) of an accomplice alone. You may use (a statement/[or] testimony) of an accomplice that tends…”: which? (one or more)"
   - id: mentioned_by_accomplice
     type: multi
     options:
       - { id: o1, label: "mentioned by the accomplice in the statement" }
       - { id: o2, label: "about which the witness testified" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…charged crime, and it does not need to support every fact (mentioned by the accomplice in the statement/[or] about which the witness testified). On the other hand, it is…”: which? (one or more)"
   - id: evidence_needed_support_statement
     type: boolean
     prompt: "Include “The evidence needed to support the (statement/[or] testimony) of one…”?"

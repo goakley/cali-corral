@@ -50,10 +50,14 @@ export function semanticIssues(t: Template): ValidationIssue[] {
         .join("/");
       if (labels !== "a/an")
         add(`/questions/${i}`, `articleFor needs options labeled "a" and "an"`);
-      if (
+      const follows = (t.questions ?? []).find((x) => x.id === q.articleFor);
+      if (follows !== undefined) {
+        if (follows.type !== "choice" && follows.type !== "multi")
+          add(`/questions/${i}`, `articleFor "${q.articleFor}" must be a choice or multi question`);
+      } else if (
         !/^(count|text\.[a-z][a-z0-9_]*|[a-z][a-z0-9_]*\.(name|title|agency))$/.test(q.articleFor)
       ) {
-        add(`/questions/${i}`, `articleFor "${q.articleFor}" is not a field path`);
+        add(`/questions/${i}`, `articleFor "${q.articleFor}" is not a field path or question`);
       }
     }
     if (q.suggestFrom !== undefined) {
@@ -85,9 +89,12 @@ export function semanticIssues(t: Template): ValidationIssue[] {
       try {
         for (const r of conditionRefs(q.suggest.when))
           if (
-            !["count", "multi"].includes((t.questions ?? []).find((x) => x.id === r.q)?.type ?? "")
+            !["count", "multi", "boolean"].includes(
+              (t.questions ?? []).find((x) => x.id === r.q)?.type ?? "",
+            )
           )
-            add(p, `a suggestion follows only count and multi questions, not "${r.q}"`);
+            add(p, `a suggestion follows only count, multi and boolean questions, not "${r.q}"`);
+          else if (r.q === q.id) add(p, "a suggestion can't follow its own question");
       } catch (e) {
         add(p, e instanceof ConditionError ? e.message : String(e));
       }

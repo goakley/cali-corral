@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: cbfb6814578abeeb6df613223c590d4f3614f99de4bcbbf9aaa02856d5f96469
+  body_sha256: "cbfb6814578abeeb6df613223c590d4f3614f99de4bcbbf9aaa02856d5f96469"
 review: "machine-checked"
 questions:
   - id: because_more_than_one
@@ -16,14 +16,14 @@ questions:
   - id: both_all
     type: choice
     options: [ { id: o1, label: "Both" }, { id: o2, label: "All" } ]
-    prompt: "Choose one"
+    prompt: "“[(Both/All) defendants in this case are…”: which?"
   - id: both_all_defendants_in
     type: boolean
     prompt: "Include “(Both/All) defendants in this case are charged with the same crimes.”?"
   - id: all_both
     type: choice
     options: [ { id: o1, label: all }, { id: o2, label: both } ]
-    prompt: "Choose one"
+    prompt: "“…defendant separately. If you cannot reach a verdict on (all/both) of the defendants, or on any…”: which?"
 body:
   - note: "Alternative A—different charges for different defendants"
     governs: [ because_more_than_one ]

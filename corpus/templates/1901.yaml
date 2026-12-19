@@ -18,27 +18,29 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.type_negotiable_instrument"
-    prompt: "Choose one"
+    prompt: "Element 1: “(the back of a check/(a/an) ______ <insert type of…”: which?"
   - id: back_check
     type: choice
     options: [ { id: o1, label: "the back of a check" }, { id: o2, label: "(a/an) ___" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant signed (the back of a check/(a/an) ______ <insert type of negotiable instrument>) with (the name of the payee…”: which?"
   - id: check
     type: choice
     options: [ { id: o1, label: check }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…of negotiable instrument>)(the name of the payee of that (check/______ <insert type of negotiable instrument>)/[or] the name of another…”: which?"
   - id: cash_that_check_negotiate
     type: choice
     options: [ { id: o1, label: "cash that check" }, { id: o2, label: "negotiate that instrument" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…the name of another person whose signature was required to (cash that check/negotiate that instrument))”: which?"
   - id: name_payee_that
     type: multi
     options:
       - { id: o1, label: "the name of the payee of that (check/___)" }
       - id: o2
         label: "the name of another person whose signature was required to (cash that check/neg…"
-    prompt: "Which apply? (one or more)"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+    prompt: "Element 1: “…______ <insert type of negotiable instrument>) with (the name of the payee of that (check/______ <insert type of negotiable…”: which? (one or more)"
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -46,7 +48,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -55,7 +57,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -75,7 +77,7 @@ questions:
       - { id: o5, label: "cashier’s check" }
       - { id: o6, label: "traveler’s check" }
       - { id: o7, label: "money order" }
-    prompt: "Choose one"
+    prompt: "“…you must then decide whether the value of the ______ (check/bond/bank bill/note/cashier’s check/traveler’s check/money order) was more than $950. If you…”: which? (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of forgery by endorsement, you must…”?"

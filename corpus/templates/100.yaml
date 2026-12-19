@@ -27,7 +27,9 @@ questions:
     type: choice
     options: [ { id: o1, label: then }, { id: o2, label: now } ]
     prompt: "“The trial will (then/now) proceed”"
-  - { id: before, type: boolean, prompt: "Include “before”?" }
+  - id: before
+    type: boolean
+    prompt: "Include the bracketed “before” in “After you have heard all the evidence and [before] the attorneys (give/have…”?"
   - id: give_have_given
     type: choice
     options: [ { id: o1, label: give }, { id: o2, label: "have given" } ]

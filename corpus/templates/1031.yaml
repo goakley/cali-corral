@@ -10,9 +10,13 @@ source:
   body_sha256: "2f74cc5d92b28eb56f95d10aec0c403c430a4e75acad474ea2682f09adb52268"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “___”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “______ <insert name[s] if not all…” in “The defendant[s] [______ <insert name[s] if not all defendants in trial charged with this count>] (is/are) charged [in Count…”?"
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: with, type: boolean, prompt: "Include “with ___”?" }
+  - id: with
+    type: boolean
+    prompt: "Include the bracketed “with ______ <insert name[s] or…” in “…Count ______] with committing sodomy by acting in concert [with ______ <insert name[s] or description[s] of uncharged participant[s]>] [in violation of Penal Code…”?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 286(d)”?"
@@ -22,11 +26,13 @@ questions:
   - id: element_1_2
     type: boolean
     prompt: "Include element (1/2) (“The defendant voluntarily aided and abetted someo…”)?"
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert name[s] or…” in “To decide whether the defendant[s] [or ______ <insert name[s] or description[s] of uncharged participant[s]>] committed sodomy, please…”? (also used in 1 other place)"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…sodomy, please refer to the separate instructions that I (will give/have given) you on that crime. To decide…”: which? (also used in 1 other place)"
   - id: prove_crime_sodomy_in
     type: boolean
     prompt: "Include “To prove the crime of sodomy in concert, the People do not have to pr…”?"

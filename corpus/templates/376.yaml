@@ -13,7 +13,7 @@ questions:
   - id: stolen_extorted
     type: choice
     options: [ { id: o1, label: stolen }, { id: o2, label: extorted } ]
-    prompt: "Choose one"
+    prompt: "“…you conclude that the property had in fact been recently (stolen/extorted), you may not convict the…”: which?"
   - id: you_may_also_consider
     type: boolean
     prompt: "Include “You may also consider whether ___.”?"

@@ -20,14 +20,14 @@ questions:
       - { id: o1, label: "dwelling house" }
       - { id: o2, label: apartment }
       - { id: o3, label: "other residential place" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…defendant willfully entered or remained in a noncommercial (dwelling house[,]/[or] apartment[,]/[or other] residential place) belonging to someone else”: which? (one or more)"
   - id: owner
     type: multi
     options:
       - { id: o1, label: owner }
       - { id: o2, label: "owner’s agent" }
       - { id: o3, label: "person in lawful possession of the property" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…defendant entered or remained without the consent of the (owner[,]/[or] owner’s agent[,]/[or] person in lawful possession of the property)”: which? (one or more)"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant was not a public officer or employe…”)?"

@@ -17,15 +17,15 @@ questions:
   - id: visited
     type: multi
     options: [ { id: o1, label: visited }, { id: o2, label: "was present in" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully and intentionally (visited/[or] was present in) a place where someone else…”: which? (one or more)"
   - id: smoking
     type: multi
     options: [ { id: o1, label: smoking }, { id: o2, label: using } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…was present in) a place where someone else was (smoking/[or] using) ______ <insert controlled…”: which? (one or more) (also used in 3 other places)"
   - id: smoke
     type: multi
     options: [ { id: o1, label: smoke }, { id: o2, label: use } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant knew that the other person intended to (smoke/[or] use) the controlled substance”: which? (one or more)"
   - id: if_you_conclude_that
     type: boolean
     prompt: "Include “If you conclude that the defendant was present at the scene of the cr…”?"

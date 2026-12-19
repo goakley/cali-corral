@@ -28,11 +28,14 @@ questions:
   - id: conducted
     type: multi
     options: [ { id: o1, label: conducted }, { id: o2, label: "attempted to conduct" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (conducted/[or] attempted to conduct) one or more financial…”: which? (one or more) (also used in 2 other places)"
   - id: element_2a
     type: boolean
     prompt: "Include element 2A (“The financial transaction involved [a] monetary i…”)?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 2A: “The financial transaction involved [a] monetary instrument[s] with…”?"
+    suggest: { when: instrument_plural, then: false, else: true }
   - id: promote
     type: multi
     options:
@@ -41,7 +44,7 @@ questions:
       - { id: o3, label: establish }
       - { id: o4, label: "carry on" }
       - { id: o5, label: facilitate }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3A: “When the defendant did so, (he/she) intended to (promote/[or] manage/[or] establish/[or] carry on/[or] facilitate) criminal activity”: which? (one or more)"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The attorney defendant accepted a fee for represe…”)?"
@@ -56,7 +59,7 @@ questions:
   - id: any_national_bank_banking
     type: choice
     options: [ { id: o1, label: "any national bank or banking institution" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“*Financial institution* means (any national bank or banking institution/______ <insert appropriate entity from… located or doing business in…”: which?"
   - id: deposit
     type: multi
     options:
@@ -68,19 +71,21 @@ questions:
       - { id: o6, label: pledge }
       - { id: o7, label: payment }
       - { id: o8, label: exchange }
-    prompt: "Which apply? (one or more)"
+    prompt: "“A *transaction* includes the (deposit/[or] withdrawal/[or] transfer/[or] bailment/[or] loan/[or] pledge/[or]… of (currency/[or] a monetary…”: which? (one or more)"
   - id: currency
     type: multi
     options:
       - { id: o1, label: currency }
       - { id: o2, label: "a monetary instrument" }
       - { id: o3, label: "the electronic, wire, magnetic, or manual transfer" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…loan/[or] pledge/[or] payment/[or] exchange) of (currency/[or] a monetary instrument/[or] the electronic, wire, magnetic, or manual… of funds between accounts…”: which? (one or more)"
   - id: money_united_states
     type: multi
     options: [ { id: o1, label: "money of the United States of America" }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
-  - { id: death, type: boolean, prompt: "Include “death or”?" }
+    prompt: "“A *monetary instrument* means (money of the United States of America/[or] ______ <insert appropriate item from….”: which? (one or more)"
+  - id: death
+    type: boolean
+    prompt: "Include the bracketed “death or” in “…punishable under the laws of the state of California by [death or] imprisonment in the state…”?"
   - id: criminal_offense_punishable
     type: multi
     options:
@@ -88,7 +93,7 @@ questions:
         label: "a criminal offense punishable under the laws of the state of California by [dea…"
       - id: o2
         label: "a criminal offense committed in another jurisdiction, which, under the laws of…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Criminal activity* means (a criminal offense punishable under the laws of the state of California by [death….”: which? (one or more)"
   - id: bank
     type: multi
     options:
@@ -101,15 +106,19 @@ questions:
       - { id: o7, label: "money transmitter" }
       - { id: o8, label: "insurance company" }
       - { id: o9, label: "investment or private bank" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a bank draft or check issued or made out by a foreign (bank/[or] savings and loan/[or] casa de cambio/[or] credit union/[or] currency… [or any other foreign…”: which? (one or more)"
   - id: any_other_foreign_financial
     type: boolean
     prompt: "Include “or any other foreign financial institution that provides similar fina…”?"
   - id: foreign_bank_draft_means
     type: boolean
     prompt: "Include “Foreign bank draft means a bank draft or check issued or made out by…”?"
-  - { id: total, type: boolean, prompt: "Include “total”?" }
-  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
+  - id: total
+    type: boolean
+    prompt: "Include the bracketed “total” in “…guilty of this crime, you must then determine whether the [total] value of the [attempted]…”?"
+  - id: attempted
+    type: boolean
+    prompt: "Include the bracketed “attempted” in “…you must then determine whether the [total] value of the [attempted] transaction[s] was more than…”?"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of this crime, you must then determi…”?"

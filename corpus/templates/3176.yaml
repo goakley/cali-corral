@@ -20,14 +20,14 @@ questions:
       - { id: o1, label: "disabled or disfigured someone permanently" }
       - id: o2
         label: "deprived someone else of a limb, organ, or other part of (his/her) body"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…of the crime, the defendant unlawfully and maliciously (disabled or disfigured someone permanently/[or] deprived someone else of a limb,…”: which? (one or more)"
   - id: permanently_disable_disfigure
     type: multi
     options:
       - { id: o1, label: "permanently disable or disfigure the other person" }
       - id: o2
         label: "deprive the other person of a limb, organ, or other part of (his/her) body"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When the defendant acted, (he/she) intended to (permanently disable or disfigure the other person/[or] deprive the other person of…”: which? (one or more)"
   - id: disfiguring_injury_may_be
     type: boolean
     prompt: "Include “A disfiguring injury may be permanent even if it can be repaired by m…”?"

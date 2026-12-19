@@ -7,20 +7,20 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, April 2010, April 2011, March 2017, February 2026"
-  body_sha256: e25ef35b42fa6d9ad72d2f70101bad73b402d469d3c14027d93e8b6c498a1904
+  body_sha256: "e25ef35b42fa6d9ad72d2f70101bad73b402d469d3c14027d93e8b6c498a1904"
 review: "machine-checked"
 questions:
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
+    prompt: "“[s][(and/or) other allegation[s]][s]”: which?"
   - id: other_allegation_s
     type: boolean
     prompt: "Include “(and/or) other allegation[s]”?"
   - id: in_this_case
     type: choice
     options: [ { id: o1, label: "in this case" }, { id: o2, label: "of ___" } ]
-    prompt: "Choose one"
+    prompt: "“[For you to find a person guilty of the crime[s] (in this case/of ______ <insert name[s] of alleged offense[s] and count[s], e.g.,…, [or to find the…”: which?"
   - id: find_allegation_s_true
     type: boolean
     prompt: "Include “or to find the allegation[s] of ___ true”?"
@@ -37,7 +37,7 @@ questions:
   - id: in_this_case_2
     type: choice
     options: [ { id: o1, label: "in this case" }, { id: o2, label: "of ___" } ]
-    prompt: "Choose one"
+    prompt: "“[For you to find a person guilty of the crime[s] (in this case/of ______ <insert offense(s)>) [or to find ______ <insert…”: which?"
   - { id: find_true, type: boolean, prompt: "Include “or to find ___ true”?" }
   - id: intentionally_fail_do_required
     type: boolean

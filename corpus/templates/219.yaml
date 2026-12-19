@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New August 2009; Revised August 2015"
-  body_sha256: eb065fd054c34ae71c5afe2340d976a25ee7d18a5b040c7b6c636da016098876
+  body_sha256: "eb065fd054c34ae71c5afe2340d976a25ee7d18a5b040c7b6c636da016098876"
 review: "machine-checked"
 questions:
   - id: declare_respondent_sexually_violent
@@ -16,7 +16,7 @@ questions:
       - { id: o1, label: "declare respondent a sexually violent predator" }
       - { id: o2, label: "declare respondent a mentally disordered offender" }
       - { id: o3, label: "extend respondent’s commitment" }
-    prompt: "Choose one"
+    prompt: "“The fact that a petition to (declare respondent a sexually violent predator/declare respondent a mentally… has been filed is not…”: which?"
 body:
   - - "The fact that a petition to "
     - choice: declare_respondent_sexually_violent

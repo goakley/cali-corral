@@ -23,7 +23,7 @@ questions:
       - { id: o1, label: possessing }
       - { id: o2, label: using }
       - { id: o3, label: controlling }
-    prompt: "Choose one"
+    prompt: "“[in Count ______]((possessing/using/controlling)/[or] (designing/constructing/…”: which?"
   - id: designing_constructing_building_altering
     type: choice
     options:
@@ -34,14 +34,14 @@ questions:
       - { id: o5, label: fabricating }
       - { id: o6, label: installing }
       - { id: o7, label: attaching }
-    prompt: "Choose one"
+    prompt: "“[in Count ______]((possessing/using/controlling)/[or] (designing/constructing/building/altering/fabricating/installing/attaching))(store/conceal/smuggle/transp…”: which?"
   - id: possessing_using_controlling
     type: multi
     options:
       - { id: o1, label: "(possessing/using/controlling)" }
       - id: o2
         label: "(designing/constructing/building/altering/fabricating/installing/attaching)"
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with ((possessing/using/controlling)/[or] (designing/constructing/building/altering/fabric… a false compartment with the…”: which? (one or more)"
   - id: store_conceal_smuggle_transport
     type: choice
     options:
@@ -49,7 +49,7 @@ questions:
       - { id: o2, label: conceal }
       - { id: o3, label: smuggle }
       - { id: o4, label: transport }
-    prompt: "Choose one"
+    prompt: "“…a false compartment with the intent to (store/conceal/smuggle/transport) a controlled substance in a…”: which? (also used in 2 other places)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11366.8”?"
@@ -69,41 +69,44 @@ questions:
       - { id: o5, label: fabricated }
       - { id: o6, label: installed }
       - { id: o7, label: attached }
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant (designed/constructed/built/altered/fabricated/installed/attached) a false compartment…”: which?"
   - id: for_in_to
     type: choice
     options: [ { id: o1, label: for }, { id: o2, label: in }, { id: o3, label: to } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…/altered/fabricated/installed/attached) a false compartment (for/in/to) a vehicle with the intent to…”: which?"
   - id: possessed_used_controlled
     type: choice
     options:
       - { id: o1, label: possessed }
       - { id: o2, label: used }
       - { id: o3, label: controlled }
-    prompt: "Choose one"
-  - { id: otherwise, type: boolean, prompt: "Include “otherwise”?" }
+    prompt: "Element 1: “The defendant (possessed/used/controlled) a false compartment with the…”: which?"
+  - id: otherwise
+    type: boolean
+    prompt: "Include the bracketed “otherwise” in “*false compartment*(conceal[,]/hide[,]/[or] [otherwise] prevent discovery of)((a/an)…”?"
   - id: conceal
     type: multi
     options:
       - { id: o1, label: conceal }
       - { id: o2, label: hide }
       - { id: o3, label: "[otherwise] prevent discovery of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…factory equipment of a vehicle and intended or designed to (conceal[,]/hide[,]/[or] [otherwise] prevent discovery of) any controlled substance. A…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…[otherwise] prevent discovery of)((a/an) (false/modified/altered)…”: which?"
+    articleFor: false_modified_altered_2
   - id: false_modified_altered_2
     type: choice
     options: [ { id: o1, label: "false" }, { id: o2, label: modified }, { id: o3, label: altered } ]
-    prompt: "Choose one"
+    prompt: "“…[otherwise] prevent discovery of)((a/an) (false/modified/altered) fuel tank[,]/original…”: which?"
   - id: modified_altered_changed
     type: choice
     options:
       - { id: o1, label: modified }
       - { id: o2, label: altered }
       - { id: o3, label: changed }
-    prompt: "Choose one"
+    prompt: "“…tank[,]/original factory equipment of a vehicle that is (modified/altered/changed)[,]/[or] a compartment,…”: which?"
   - id: false_modified_altered
     type: multi
     options:
@@ -112,14 +115,14 @@ questions:
         label: "original factory equipment of a vehicle that is (modified/altered/changed)"
       - id: o3
         label: "a compartment, space, or box that is added to, or made or created from, existin…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of) any controlled substance. A false compartment may be ((a/an) (false/modified/altered) fuel tank[,]/original factory equipment of a….”: which? (one or more)"
   - id: two_more_people_may
     type: boolean
     prompt: "Include “Two or more people may possess something at the same time.”?"
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -167,7 +170,14 @@ body:
         text:
           - "The defendant "
           - choice: designed_constructed_built
-            options: [ [ designed ], [ constructed ], [ built ], [ altered ], [ fabricated ], [ installed ], [ attached ] ]
+            options:
+              - [ designed ]
+              - [ constructed ]
+              - [ built ]
+              - [ altered ]
+              - [ fabricated ]
+              - [ installed ]
+              - [ attached ]
           - " a false compartment "
           - { choice: for_in_to, options: [ [ for ], [ in ], [ to ] ] }
           - " a vehicle with the intent to "
@@ -177,7 +187,7 @@ body:
         end: "."
         and: "OR"
         if: element_2
-        label: with-and
+        label: "with-and"
         note: "B. Designed, Built, etc."
         strayClose: e1
   - - "A "

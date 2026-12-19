@@ -10,7 +10,9 @@ source:
   body_sha256: "7c3b7be0d2957c2a5091c0a58ac000f8401ffa8229930de363b5ac0d0212d58d"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -46,7 +48,7 @@ questions:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
       - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “He or she intended to, and did in fact, (aid, facilitate, promote, encourage, or instigate the commission of the crime/[or]…”: which? (one or more)"
   - id: person_is_accomplice_if
     type: boolean
     prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"

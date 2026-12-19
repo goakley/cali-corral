@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: f105b63f2ff79cd4aed8416374d5ddce5ee382e5e6fcfb21ab0420a1f77a51e2
+  body_sha256: "f105b63f2ff79cd4aed8416374d5ddce5ee382e5e6fcfb21ab0420a1f77a51e2"
 review: "machine-checked"
 questions:
   - id: room_within_inhabited_house
@@ -21,7 +21,7 @@ questions:
       - { id: o3, label: "floating home" }
       - { id: o4, label: "trailer coach" }
       - { id: o5, label: "part of a building" }
-    prompt: "Choose one"
+    prompt: "“[A (house/vessel/floating home/trailer coach/part of a building) is *inhabited* if someone…”: which? (also used in 1 other place)"
   - id: house_vessel_floating_home
     type: boolean
     prompt: "Include “A (house/vessel/floating home/trailer coach/part of a building) is in…”?"
@@ -35,7 +35,7 @@ questions:
       - { id: o2, label: garage }
       - { id: o3, label: office }
       - { id: o4, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *house* includes any (structure/garage/office/______) that is attached to the…”: which?"
   - id: house_includes_any_structure
     type: boolean
     prompt: "Include “A house includes any (structure/garage/office/___) that is attached t…”?"

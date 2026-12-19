@@ -14,21 +14,23 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 4501.5”?"
-  - { id: california, type: boolean, prompt: "Include “California”?" }
+  - id: california
+    type: boolean
+    prompt: "Include the bracketed “California” in Element 2: “…(he/she) acted, the defendant was serving a sentence in a [California] state prison”?"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The defendant did not act (in self-defense/[or] i…”)?"
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
   - id: by_causing_object
     type: multi
     options:
       - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
       - { id: o2, label: "by touching something held by or attached to the other person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The touching can be done indirectly (by causing an object [or someone else] to touch the other person/[or] by touching….]”: which? (one or more)"
   - id: touching_can_be_done
     type: boolean
     prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
@@ -37,18 +39,18 @@ questions:
     options:
       - { id: o1, label: "Corrections and Rehabilitation, Division of Juvenile Justice" }
       - { id: o2, label: "Corrections and Rehabilitation" }
-    prompt: "Choose one"
+    prompt: "“…from Pen. Code, § 5003>/committed to the Department of (Corrections and Rehabilitation, Division of Juvenile Justice/Corrections and…)[, regardless of both the…”: which?"
   - id: confined_in_committed_department
     type: choice
     options:
       - { id: o1, label: "confined in ___" }
       - id: o2
         label: "committed to the Department of (Corrections and Rehabilitation, Division of Juv…"
-    prompt: "Choose one"
+    prompt: "“…is *serving a sentence in a state prison* if he or she is (confined in ______ <insert name of institution from Pen. Code, § 5003>/committed to… by an order made according…”: which?"
   - id: confinement_commitment
     type: choice
     options: [ { id: o1, label: confinement }, { id: o2, label: commitment } ]
-    prompt: "Choose one"
+    prompt: "“…Rehabilitation))[, regardless of both the purpose of the (confinement/commitment) and the validity of the…”: which? (also used in 1 other place)"
   - id: regardless_both_purpose_confinement
     type: boolean
     prompt: "Include “, regardless of both the purpose of the (confinement/commitment) and…”?"

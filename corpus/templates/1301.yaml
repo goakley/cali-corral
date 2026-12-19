@@ -22,6 +22,7 @@ questions:
     type: choice
     prompt: "“a” or “an” before the kind of court order"
     options: [ { id: a, label: a }, { id: an, label: an } ]
+    articleFor: temporary_restraining_order_injunction
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
     type: boolean
@@ -36,7 +37,7 @@ questions:
       - { id: o1, label: "temporary restraining order" }
       - { id: o2, label: injunction }
       - { id: o3, label: "option 3" }
-    prompt: "Choose one"
+    prompt: "“…must then decide whether the People have proved that a/an (temporary restraining order/injunction/<describe other court order>) ______) prohibiting the defendant…”: which?"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Give the paragraph beginning “If you find the defendant guilty of stalking [in Count[s]__…”?"
@@ -73,14 +74,15 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“[The terms and conditions of (a/an) (restraining order/injunction…”: which?"
+    articleFor: restraining_order_injunction
   - id: restraining_order_injunction
     type: choice
     options:
       - { id: o1, label: "restraining order" }
       - { id: o2, label: injunction }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[The terms and conditions of (a/an) (restraining order/injunction/______ <describe other court order>) remain enforceable despite…”: which?"
   - id: terms_conditions_restraining_order
     type: boolean
     prompt: "Include “The terms and conditions of (a/an) (restraining order/injunction/___)…”?"

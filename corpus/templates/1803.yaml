@@ -13,8 +13,10 @@ questions:
   - id: employee_agent
     type: choice
     options: [ { id: o1, label: employee }, { id: o2, label: agent } ]
-    prompt: "Choose one"
-  - { id: services, type: boolean, prompt: "Include “or services”?" }
+    prompt: "Element 1: “The defendant was an (employee/agent) of ______ <insert name of…”: which?"
+  - id: services
+    type: boolean
+    prompt: "Include the bracketed “or services” in Element 2: “The defendant committed theft of property [or services] from ______ <insert name of…”? (also used in 1 other place)"
   - id: agent_is_person_who
     type: boolean
     prompt: "Include “An agent is a person who represents someone else in dealing with othe…”?"

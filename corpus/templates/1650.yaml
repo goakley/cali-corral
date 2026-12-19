@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2017, March 2019"
-  body_sha256: da83557e2b215837748d96dc3979b3d77be2711f28934003a3416242963b6efa
+  body_sha256: "da83557e2b215837748d96dc3979b3d77be2711f28934003a3416242963b6efa"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -25,7 +25,7 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes a (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….]”: which?"
   - id: motor_vehicle_includes_passenger
     type: boolean
     prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
@@ -41,7 +41,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -52,7 +52,7 @@ questions:
       - { id: o2, label: "injury to the person’s family or property" }
       - id: o3
         label: "immediate injury to someone else present during the incident or to that person’…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[*Fear*, as used here, means fear of (injury to the person himself or herself[,]/[or] injury to the person’s family or….]”: which? (one or more)"
   - id: fear_as_used_here
     type: boolean
     prompt: "Include “Fear, as used here, means fear of (injury to the person himself or he…”?"

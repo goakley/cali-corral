@@ -22,7 +22,7 @@ questions:
       - { id: o3, label: declared }
       - { id: o4, label: deposed }
       - { id: o5, label: certified }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant gave an affidavit in which (he/she) (swore[,]/[or] affirmed[,]/[or] declared[,]/[or] deposed[,]/[or] certified) that (he/she) would…”: which? (one or more)"
   - id: testify
     type: multi
     options:
@@ -30,18 +30,18 @@ questions:
       - { id: o2, label: declare }
       - { id: o3, label: depose }
       - { id: o4, label: certify }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…that attempt may show that the defendant did not intend to (testify[,]/[or] declare[,]/[or] depose[,]/[or] certify) falsely. It is up to you to…”: which? (one or more)"
   - id: tribunal
     type: multi
     options:
       - { id: o1, label: tribunal }
       - { id: o2, label: officer }
       - { id: o3, label: person }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…declare[,]/[or] depose[,]/[or] certify) before a competent (tribunal[,]/[or] officer[,]/[or] person) in connection with a case…”: which? (one or more)"
   - id: oath_affirmation
     type: choice
     options: [ { id: o1, label: oath }, { id: o2, label: affirmation } ]
-    prompt: "Choose one"
+    prompt: "Element 5: “The defendant knew (he/she) was making the statement under (oath/affirmation)”: which? (also used in 2 other places)"
   - id: oath_is_affirmation_any
     type: boolean
     prompt: "Include “An oath is an affirmation or any other method authorized by law to af…”?"
@@ -63,15 +63,18 @@ questions:
       - { id: o1, label: "that the oath was given or taken in an irregular manner" }
       - id: o2
         label: "that the defendant did not go before or take the oath in the presence of the of…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[It is not a defense (that the oath was given or taken in an irregular manner/[or] that the defendant did… as long as the defendant…”: which? (one or more)"
   - id: it_is_not_defense
     type: boolean
     prompt: "Include “It is not a defense (that the oath was given or taken in an irregular…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…oath in another case involving the same facts, but made [a] statement[s] that (was/were)…”?"
+    suggest: { when: statement_plural, then: false, else: true }
   - id: that_those
     type: choice
     options: [ { id: o1, label: that }, { id: o2, label: those } ]
-    prompt: "Choose one"
+    prompt: "“…but made [a] statement[s] that (was/were) different from (that/those) in the affidavit, you may,…”: which?"
   - id: if_you_find_beyond
     type: boolean
     prompt: "Include “If you find beyond a reasonable doubt that after the defendant made t…”?"

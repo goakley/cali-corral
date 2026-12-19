@@ -14,7 +14,7 @@ questions:
   - id: officer
     type: multi
     options: [ { id: o1, label: officer }, { id: o2, label: agent } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…with ______ <insert offense charged> while acting as an (officer/[or] agent) of a corporation.”: which? (one or more) (also used in 1 other place)"
   - id: failed_authorized_caused_permitted
     type: choice
     options:
@@ -22,7 +22,7 @@ questions:
       - { id: o2, label: authorized }
       - { id: o3, label: caused }
       - { id: o4, label: permitted }
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant (failed to/authorized/caused/permitted) ______ <insert description…”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant knew ___”)?"

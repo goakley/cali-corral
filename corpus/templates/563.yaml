@@ -7,13 +7,13 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, April 2010, February 2014, September 2020, September 2023"
-  body_sha256: cc62d5a353ae6fe34e2b62037479584db71935ca712d52423cc62e58bbabc98a
+  body_sha256: "cc62d5a353ae6fe34e2b62037479584db71935ca712d52423cc62e58bbabc98a"
 review: "machine-checked"
 questions:
   - id: defendant_s_defendant_s
     type: choice
     options: [ { id: o1, label: "The defendant[s]" }, { id: o2, label: "Defendant[s] ___" } ]
-    prompt: "Choose one"
+    prompt: "“(The defendant[s]/Defendant[s] ______ <insert name[s]>) (is/are) charged [in Count…”: which?"
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
     type: boolean
@@ -21,33 +21,39 @@ questions:
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "“To prove that (the/a) defendant is guilty of this…”: which? (also used in 3 other places)"
   - { id: one_more, type: boolean, prompt: "Include “one or more of”?" }
   - id: other_defendant_s
     type: multi
     options: [ { id: o1, label: "the other defendant[s]" }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…intended to agree and did agree with [one or more of] (the other defendant[s]/[or] ______ <insert name[s] or description[s] of… to intentionally and…”: which? (one or more)"
   - id: one
     type: choice
     options: [ { id: o1, label: "The" }, { id: o2, label: "One of the" } ]
-    prompt: "Choose one"
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+    prompt: "Element 3: “(The/One of the) defendant[s][,] [or ______…”: which?"
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in Element 3: “(The/One of the) defendant[s][,] [or ______ <insert name[s]…”?"
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert name[s] or…” in Element 3: “(The/One of the) defendant[s][,] [or ______ <insert name[s] or description[s] of coparticipant[s]>][,] [or (both/all) of them]…”?"
+  - id: choice_2
+    type: boolean
+    prompt: "Include the bracketed “,” in Element 3: “…<insert name[s] or description[s] of coparticipant[s]>][,] [or (both/all) of them]…”?"
   - id: both_all
     type: choice
     options: [ { id: o1, label: both }, { id: o2, label: all } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…name[s] or description[s] of coparticipant[s]>][,][or (both/all) of them][at least one…”: which?"
   - { id: both_all_them, type: boolean, prompt: "Include “or (both/all) of them”?" }
   - { id: at_least_one, type: boolean, prompt: "Include “at least one of”?" }
   - id: at_least_one_these
     type: choice
     options: [ { id: o1, label: "At least one of these" }, { id: o2, label: "This" } ]
-    prompt: "Choose one"
+    prompt: "Element 4: “(At least one of these/This) overt act[s] was committed…”: which?"
   - id: this_these
     type: choice
     options: [ { id: o1, label: this }, { id: o2, label: these } ]
-    prompt: "Choose one"
+    prompt: "“To decide whether (the/a) defendant committed (this/these) overt act[s], consider all…”: which?"
   - id: you_must_all_agree
     type: boolean
     prompt: "Include “You must all agree that at least one alleged overt act was committed…”?"

@@ -17,15 +17,15 @@ questions:
         label: "failing to perform a legal duty following a vehicle accident that caused injury"
       - id: o2
         label: "failing to perform a legal duty following a vehicle accident that caused proper…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“The crime[s] of (failing to perform a legal duty following a vehicle accident that caused… (is a/are) lesser crime[s]…”: which? (one or more)"
   - id: is_are
     type: choice
     options: [ { id: o1, label: "is a" }, { id: o2, label: are } ]
-    prompt: "Choose one"
+    prompt: "“…following a vehicle accident that caused property damage) (is a/are) lesser crime[s] than failing…”: which?"
   - id: death
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: "permanent, serious injury" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a legal duty following a vehicle accident that caused (death/[or] permanent, serious injury).”: which? (one or more) (also used in 2 other places)"
   - id: failing_perform_legal_duty
     type: boolean
     prompt: "Include “failing to perform a legal duty following a vehicle accident that cau…”?"

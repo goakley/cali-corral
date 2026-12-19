@@ -23,7 +23,7 @@ questions:
       - { id: o1, label: "dwelling house" }
       - { id: o2, label: "part of a building" }
       - { id: o3, label: "trailer coach" }
-    prompt: "Choose one"
+    prompt: "“[A (house/part of a building/trailer coach) is *inhabited* if someone…”: which? (also used in 2 other places)"
   - id: it_is_not_required
     type: boolean
     prompt: "Include “It is not required that another person actually see the exposed genit…”?"
@@ -43,14 +43,16 @@ questions:
       - { id: o2, label: garage }
       - { id: o3, label: office }
       - { id: o4, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *house* includes any (structure/garage/office/______ <insert other description>) that is attached to the…”: which?"
   - id: house_includes_any_structure
     type: boolean
     prompt: "Include “A house includes any (structure/garage/office/___) that is attached t…”?"
   - id: trailer_coach_is_vehicle
     type: boolean
     prompt: "Include “A trailer coach is a vehicle without its own mode of power, designed…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “A *trailer coach* is [also] a park trailer that is…”?"
   - id: trailer_coach_is_also
     type: boolean
     prompt: "Give the paragraph beginning “A trailer coach is [also] a park trailer that is intended f…”?"

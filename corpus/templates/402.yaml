@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, April 2010, February 2013, August 2014, February 2015, September 2019, September 2023"
-  body_sha256: ef58154b63a9cd5d061f266ecad61a02204801143e8648a65ae1657eec28dfbd
+  body_sha256: "ef58154b63a9cd5d061f266ecad61a02204801143e8648a65ae1657eec28dfbd"
 review: "machine-checked"
 questions:
   - id: do_not_consider_evidence
@@ -16,7 +16,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on that crime.”: which?"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant originally intended to aid and a…”?"

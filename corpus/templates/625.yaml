@@ -9,34 +9,40 @@ source:
   revision_line: "New January 2006; Revised August 2014, February 2016, March 2019, October 2021"
   body_sha256: "7f68a50f06a87c8a2edb5b025e587be18177971158fecfefbb26f461533b88c6"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The sentence's period is printed inside the last optional phrase (“[or the defendant ______ <insert other specific intent …>.]”), so without that phrase the sentence ends “…intent to kill” with no period. Reproduced as printed."
+    evidence: "calcrim-2026, printed p. 389, first paragraph (“[or the defendant ______ <insert other specific intent required in a homicide charge or other charged offense>.]”)"
+    status: confirmed
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
   - id: defendant_acted_with_deliberation
     type: boolean
     prompt: "Include “the defendant acted with deliberation and premeditation[,]”?"
-  - { id: or_2, type: boolean, prompt: "Include “or”?" }
-  - { id: choice_3, type: boolean, prompt: "Include “,”?" }
   - id: defendant_was_unconscious_when
     type: boolean
     prompt: "Include “[or] the defendant was unconscious when (he/she) acted[,]”?"
   - { id: defendant, type: boolean, prompt: "Include “or the defendant ___.”?" }
 body:
   - - "You may consider evidence, if any, of the defendant’s voluntary intoxication only in a limited way. You may consider that evidence only in deciding whether the defendant acted with an intent to kill"
-    - { opt: [ "," ], if: choice }
+    - opt: [ "," ]
+      if: "(defendant_acted_with_deliberation & defendant_was_unconscious_when) | (defendant_acted_with_deliberation & defendant) | (defendant_was_unconscious_when & defendant)"
     - " "
-    - { opt: [ or ], if: or }
+    - opt: [ or ]
+      if: "defendant_acted_with_deliberation & !defendant_was_unconscious_when & !defendant"
     - " "
-    - opt: [ "the defendant acted with deliberation and premeditation", { opt: [ "," ], if: choice_2 } ]
+    - opt:
+        - "the defendant acted with deliberation and premeditation"
+        - opt: [ "," ]
+          if: "defendant_acted_with_deliberation & (defendant_was_unconscious_when | defendant)"
       if: defendant_acted_with_deliberation
     - " "
     - opt:
-        - { opt: [ or ], if: or_2 }
+        - { opt: [ or ], if: "defendant_was_unconscious_when & !defendant" }
         - " the defendant was unconscious when "
         - { pronoun: defendant, forms: [ he, she ] }
         - " acted"
-        - { opt: [ "," ], if: choice_3 }
+        - { opt: [ "," ], if: "defendant_was_unconscious_when & defendant" }
       if: defendant_was_unconscious_when
     - " "
     - opt:
@@ -45,6 +51,7 @@ body:
           hint: "insert other specific intent required in a homicide charge or other charged offense"
         - "."
       if: defendant
+    - { erratum: e1, if: "!defendant" }
   - - "A person is "
     - { em: "voluntarily intoxicated" }
     - " if he or she becomes intoxicated by willingly using any intoxicating drug, drink, or other substance knowing that it could produce an intoxicating effect, or willingly assuming the risk of that effect."

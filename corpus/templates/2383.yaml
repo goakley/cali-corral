@@ -19,7 +19,7 @@ questions:
       - { id: o3, label: "give away" }
       - { id: o4, label: possess }
       - { id: o5, label: "possess for sale" }
-    prompt: "Choose one"
+    prompt: "“…with using someone under 18 years of age as an agent to (transport/sell/give away/possess/possess for sale) ______ <insert type of…”: which? (also used in 1 other place)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11380(a)”?"
@@ -52,7 +52,7 @@ questions:
       - { id: o3, label: "given away" }
       - { id: o4, label: possessed }
       - { id: o5, label: "possessed for sale" }
-    prompt: "Choose one"
+    prompt: "“…knew which specific controlled substance was to be (transported/sold/given away/possessed/possessed for sale), only that (he/she) was…”: which?"
   - id: people_do_not_need
     type: boolean
     prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"

@@ -20,7 +20,7 @@ questions:
       - { id: o1, label: disease }
       - { id: o2, label: defect }
       - { id: o3, label: disorder }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[Do not consider evidence of mental (disease[,]/[or] defect[,]/[or] disorder) when deciding if ______…”: which? (one or more)"
   - { id: failed_act, type: boolean, prompt: "Include “or failed to act”?" }
   - id: do_not_consider_evidence
     type: boolean

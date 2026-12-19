@@ -14,11 +14,11 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…is guilty of another crime. The People must still prove (the/each) (charge/[and] allegation)…”: which?"
   - id: charge
     type: multi
     options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of another crime. The People must still prove (the/each) (charge/[and] allegation) beyond a reasonable doubt.”: which? (one or more)"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
   - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
 body:

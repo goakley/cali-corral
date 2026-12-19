@@ -18,9 +18,11 @@ questions:
       - { id: o2, label: furnish }
       - { id: o3, label: administer }
       - { id: o4, label: "give away" }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with offering to (sell/furnish/administer/give away) ______ <insert type of…”: which? (also used in 2 other places)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] offered to (sell/furnish/admi…”?"
   - id: element_3_alternative
     type: choice
     options:

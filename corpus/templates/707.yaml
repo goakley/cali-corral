@@ -16,19 +16,22 @@ questions:
   - id: statement_s
     type: multi
     options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The evidence needed to support the (statement[s]/[or] testimony) of one accomplice cannot be…”: which? (one or more) (also used in 2 other places)"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+    prompt: "“…on the question of whether the special circumstance[s] (was/were) proved, you must decide…”: which? (also used in 3 other places)"
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “…proved, you must decide whether (he/she/they) (was/were) [an] accomplice[s]. A person is…”?"
+    suggest: { when: accomplice_plural, then: false, else: true }
   - id: aid_facilitate_promote
     type: multi
     options:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of the offense"
       - { id: o2, label: "participate in a criminal conspiracy to commit the offense" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “He or she intended to, and did, in fact, (aid, facilitate, promote, encourage, or instigate the commission of the…”: which? (one or more)"
   - { id: will_be_committed, type: boolean, prompt: "Include “will be committed or”?" }
   - id: accomplice_does_not_need
     type: boolean
@@ -36,7 +39,7 @@ questions:
   - id: person_those
     type: choice
     options: [ { id: o1, label: "the person" }, { id: o2, label: those } ]
-    prompt: "Choose one"
+    prompt: "“…pretends to join in a crime only to detect or prosecute (the person/those) who commit[s] that crime is…”: which?"
   - id: person_who_lacks_criminal
     type: boolean
     prompt: "Include “A person who lacks criminal intent but who pretends to join in a crim…”?"
@@ -46,29 +49,35 @@ questions:
   - id: you_may_not_conclude
     type: boolean
     prompt: "Give the paragraph beginning “You may not conclude that a child under 14 years old was an…”?"
-  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+  - id: an_2
+    type: boolean
+    prompt: "Include the bracketed “an” in “…that ______ <insert name[s] of witness[es]> (was/were) [an] accomplice[s], then you may…”?"
+    suggest: { when: accomplice_plural, then: false, else: true }
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
+    prompt: "“…circumstance[s] requiring proof of additional crime> (is/are) true based on (his/her/their)…”: which?"
   - id: statement_s_2
     type: multi
     options: [ { id: o1, label: "statement[s]" }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The accomplice’s (statement[s]/[and] testimony) (is/are) supported by other…”: which? (one or more) (also used in 1 other place)"
   - id: mentioned_by_witness
     type: multi
     options:
       - { id: o1, label: "mentioned by the witness in the statement" }
       - { id: o2, label: "about which the witness testified" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…be proved>, and it does not need to support every fact (mentioned by the witness in the statement/[or] about which the witness testified). On the other hand, it is…”: which? (one or more)"
   - id: evidence_needed_support_statement
     type: boolean
     prompt: "Include “The evidence needed to support the (statement[s]/[or] testimony) of o…”?"
   - id: statement
     type: multi
     options: [ { id: o1, label: statement }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
-  - { id: an_3, type: boolean, prompt: "Include “an”?" }
+    prompt: "“Any (statement/[or] testimony) of an accomplice that tends…”: which? (one or more) (also used in 1 other place)"
+  - id: an_3
+    type: boolean
+    prompt: "Include the bracketed “an” in “…that ______ <insert name[s] of witness[es]> (was/were) not [an] accomplice[s], you should…”?"
+    suggest: { when: accomplice_plural, then: false, else: true }
   - id: circumstance_plural
     type: boolean
     prompt: "Include the “s” in “circumstance[s]”?"

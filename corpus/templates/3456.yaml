@@ -17,11 +17,13 @@ questions:
       - { id: o2, label: epilepsy }
       - { id: o3, label: "mental retardation or other developmental disabilities" }
       - { id: o4, label: "addiction to or abuse of intoxicating substances" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*severe mental disorder*[It does not include (a personality or adjustment disorder[,]/[or] epilepsy[,]/[or] mental retardation or….]”: which? (one or more)"
   - id: it_does_not_include
     type: boolean
     prompt: "Include “It does not include (a personality or adjustment disorder[,]/[or] epi…”?"
-  - { id: on, type: boolean, prompt: "Include “on ___”?" }
+  - id: on
+    type: boolean
+    prompt: "Include the bracketed “on ______ <insert date of hearing, if…” in “…if during the year before the Board of Parole hearing, [on ______ <insert date of hearing, if desired>], the person:”?"
   - id: element_1
     type: boolean
     prompt: "Include element 1 (“Was physically violent except in self-defense(;/.…”)?"
@@ -43,7 +45,10 @@ questions:
   - id: substantial_danger_physical_harm
     type: boolean
     prompt: "Include “A substantial danger of physical harm does not require proof of a rec…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “You will receive [a] verdict form[s] on which to…”?"
+    suggest: { when: form_plural, then: false, else: true }
   - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
 body:
   - - "The petition alleges that "

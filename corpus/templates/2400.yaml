@@ -14,7 +14,7 @@ questions:
   - id: using
     type: multi
     options: [ { id: o1, label: using }, { id: o2, label: "being under the influence of" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The defendant is not guilty of (using/[or] being under the influence of) ______ <insert controlled…”: which? (one or more)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11550”?"

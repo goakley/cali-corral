@@ -14,8 +14,10 @@ questions:
   - id: grand_petty_2
     type: choice
     options: [ { id: o1, label: grand }, { id: o2, label: petty } ]
-    prompt: "Choose one"
-  - { id: grand_petty, type: boolean, prompt: "Include “grand/petty”?" }
+    prompt: "“[in Count ______][grand/petty][in violation of Penal Code…”: which?"
+  - id: grand_petty
+    type: boolean
+    prompt: "Include the bracketed “grand/petty” in “The defendant is charged [in Count ______] with [grand/petty] theft by false pretense [in…”?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 484”?"
@@ -62,7 +64,9 @@ questions:
     type: boolean
     prompt: "Include “For petty theft, the property taken can be of any value, no matter ho…”?"
   - { id: owner_agent_2, type: boolean, prompt: "Include “or an owner’s agent”?" }
-  - { id: agent, type: boolean, prompt: "Include “or agent”?" }
+  - id: agent
+    type: boolean
+    prompt: "Include the bracketed “or agent” in “…the falsehood is an important part of the reason the owner [or agent] decides to give up the…”? (also used in 3 other places)"
   - id: if_owner_agent_gives
     type: boolean
     prompt: "Include “If the owner [or agent] gives up property some time after the pretens…”?"

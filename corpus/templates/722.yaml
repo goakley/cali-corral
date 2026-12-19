@@ -13,23 +13,26 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…charged with the special circumstance of murder by use of (a/an) (bomb[,]/[or] explosive[,]/[o…”: which?"
+    articleFor: bomb
   - id: bomb
     type: multi
     options:
       - { id: o1, label: bomb }
       - { id: o2, label: explosive }
       - { id: o3, label: "destructive device" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…purpose of this special circumstance, *delivery* of (a/an) (bomb[,]/[or] explosive[,]/[or] destructive device) includes throwing it.]”: which? (one or more)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The murder was committed by using (a/an) (bomb[,]/[or] explosive[,]/[o…”: which?"
+    articleFor: bomb
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…destructive device) was planted, hidden, or concealed in (a/an) (place[,]/[or] area[,]/[or]…”: which?"
+    articleFor: place
   - id: place
     type: multi
     options:
@@ -38,14 +41,14 @@ questions:
       - { id: o3, label: dwelling }
       - { id: o4, label: building }
       - { id: o5, label: structure }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…device) was planted, hidden, or concealed in (a/an) (place[,]/[or] area[,]/[or] dwelling[,]/[or] building[,]/[or] structure)”: which? (one or more)"
   - id: mailed_delivered
     type: multi
     options:
       - { id: o1, label: "mailed or delivered" }
       - { id: o2, label: "attempted to mail or deliver" }
       - { id: o3, label: "caused to be mailed or delivered" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (mailed or delivered[,]/[or] attempted to mail or deliver[,]/[or] caused to be… the (bomb[,]/[or]…”: which? (one or more)"
   - id: element_2_alternative
     type: choice
     options:
@@ -68,7 +71,8 @@ questions:
   - id: a_or_an_4
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…the purpose of this special circumstance, *delivery* of (a/an) (bomb[,]/[or] explosive[,]/[o…”: which?"
+    articleFor: bomb
   - id: for_purpose_this_special
     type: boolean
     prompt: "Include “For the purpose of this special circumstance, delivery of (a/an) (bom…”?"

@@ -14,11 +14,11 @@ questions:
   - id: two
     type: choice
     options: [ { id: o1, label: two }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“The defendant has been prosecuted for theft under (two/______ <insert number>) theories: ______ <insert…”: which?"
   - id: both_all
     type: choice
     options: [ { id: o1, label: both }, { id: o2, label: all } ]
-    prompt: "Choose one"
+    prompt: "“…has different requirements, and I have instructed you on (both/all).”: which?"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

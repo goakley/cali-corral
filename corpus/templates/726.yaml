@@ -17,7 +17,7 @@ questions:
       - { id: o2, label: judge }
       - { id: o3, label: "government official" }
       - { id: o4, label: juror }
-    prompt: "Choose one"
+    prompt: "Element 3: “…(him/her) from performing (his/her) official duties as a (prosecutor/judge/government official/juror)/[or] in retaliation for…”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 190.2(a)”?"
@@ -28,16 +28,16 @@ questions:
         label: "to prevent (him/her) from performing (his/her) official duties as a (prosecutor…"
       - id: o2
         label: "in retaliation for ___’s performance of (his/her) official duties as a (prosecu…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…intended that ______ <insert name of decedent> be killed (to prevent (him/her) from performing (his/her) official duties as a…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     articleFor: "text.title_government_official_position"
-    prompt: "Choose one"
+    prompt: "“[(A/An) ______ <insert title of…”: which?"
   - id: elected_appointed
     type: choice
     options: [ { id: o1, label: elected }, { id: o2, label: appointed } ]
-    prompt: "Choose one"
+    prompt: "“…<insert title of government official’s position> is an (elected/appointed) government official.]”: which?"
   - id: is_elected_appointed_government
     type: boolean
     prompt: "Include “(A/An) ___ is an (elected/appointed) government official.”?"

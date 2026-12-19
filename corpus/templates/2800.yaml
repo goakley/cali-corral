@@ -14,7 +14,7 @@ questions:
   - id: file_tax_return
     type: multi
     options: [ { id: o1, label: "file a tax return with" }, { id: o2, label: "supply information to" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with failing to (file a tax return with/[or] supply information to) the Franchise Tax Board [in…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_revenue_taxation
     type: boolean
     prompt: "Include “in violation of Revenue and Taxation Code section 19701(a)”?"
@@ -23,36 +23,36 @@ questions:
     options:
       - { id: o1, label: "file a tax return" }
       - { id: o2, label: "supply required information" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant repeatedly failed to (file a tax return/[or] supply required information) over a period of two years…”: which? (one or more)"
   - id: file_return
     type: multi
     options: [ { id: o1, label: "file the return" }, { id: o2, label: "supply required information" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant’s failure to (file the return/[or] supply required information) resulted in an estimated…”: which? (one or more)"
   - id: return_had_not
     type: multi
     options:
       - { id: o1, label: "a return had not been filed" }
       - { id: o2, label: "information had not been supplied" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the Franchise Tax Board issued a certificate stating that (a return had not been filed/[or] information had not been supplied) as required by law, you may…”: which? (one or more)"
   - id: return_was_not
     type: multi
     options:
       - { id: o1, label: "the return was not filed" }
       - { id: o2, label: "the information was not supplied" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…by law, you may but are not required to conclude that (the return was not filed/[or] the information was not supplied).]”: which? (one or more)"
   - id: if_people_prove_beyond
     type: boolean
     prompt: "Include “If the People prove beyond a reasonable doubt that the Franchise Tax…”?"
   - id: president
     type: multi
     options: [ { id: o1, label: president }, { id: o2, label: "chief operating officer" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…prove beyond a reasonable doubt that the defendant was the (president/[or] chief operating officer) of a corporation, you may…”: which? (one or more)"
   - id: filing_return_with
     type: multi
     options:
       - { id: o1, label: "filing a return with" }
       - { id: o2, label: "supplying information to" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…conclude that the defendant is the person responsible for (filing a return with/[or] supplying information to) the Franchise Tax Board as…”: which? (one or more)"
   - id: if_people_prove_beyond_2
     type: boolean
     prompt: "Include “If the People prove beyond a reasonable doubt that the defendant was…”?"
@@ -62,7 +62,7 @@ questions:
   - id: unreported
     type: multi
     options: [ { id: o1, label: unreported }, { id: o2, label: underreported } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove that the (unreported/[or] underreported) income came from illegal…”: which? (one or more)"
   - id: people_do_not_have_2
     type: boolean
     prompt: "Include “The People do not have to prove that the (unreported/[or] underreport…”?"

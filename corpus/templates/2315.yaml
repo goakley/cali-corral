@@ -20,7 +20,7 @@ questions:
       - { id: o4, label: giving }
       - { id: o5, label: furnishing }
       - { id: o6, label: delivering }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (selling/transporting/administering/giving/furnishing/delivering) a substance in lieu of…”: which?"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
   - id: agreed_consented_offered_arranged
     type: choice
@@ -30,7 +30,7 @@ questions:
       - { id: o3, label: offered }
       - { id: o4, label: arranged }
       - { id: o5, label: negotiated }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (agreed/consented/offered/arranged/negotiated) to (sell/transport/administer…”: which?"
   - id: sell_transport_administer_give
     type: choice
     options:
@@ -40,7 +40,7 @@ questions:
       - { id: o4, label: give }
       - { id: o5, label: furnish }
       - { id: o6, label: deliver }
-    prompt: "Choose one"
+    prompt: "Element 1: “…(agreed/consented/offered/arranged/negotiated) to (sell/transport/administer/give/furnish/deliver) ______ <insert name of…”: which?"
   - id: sold_transported_administered_gave
     type: choice
     options:
@@ -50,7 +50,7 @@ questions:
       - { id: o4, label: gave }
       - { id: o5, label: furnished }
       - { id: o6, label: delivered }
-    prompt: "Choose one"
+    prompt: "Element 2: “After doing so, the defendant (sold/transported/administered/gave/furnished/delivered) a substance in lieu of…”: which?"
   - id: selling_for_purpose_this
     type: boolean
     prompt: "Include “Selling for the purpose of this instruction means exchanging the subs…”?"

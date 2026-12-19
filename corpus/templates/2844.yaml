@@ -10,7 +10,9 @@ source:
   body_sha256: "29e7de6f5575f2066feca14f3aed5542603cc0a87ba62b91d27dc582f337d249"
 review: "machine-checked"
 questions:
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “In this case, the People are [also] using the *cash expenditures…”?"
   - id: using_cash_expenditures_method
     type: boolean
     prompt: "Include “using the cash expenditures method”?"

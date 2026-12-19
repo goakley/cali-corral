@@ -7,28 +7,28 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: c824357fe8aa4b2d8c142a94db7d0772d9546fc10d19c19e2712e06aa61105c1
+  body_sha256: "c824357fe8aa4b2d8c142a94db7d0772d9546fc10d19c19e2712e06aa61105c1"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: damaging
     type: multi
     options: [ { id: o1, label: damaging }, { id: o2, label: "tampering with" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (damaging/[or] tampering with) a vehicle [in violation of…”: which? (one or more)"
   - id: in_violation_vehicle_code
     type: boolean
     prompt: "Include “in violation of Vehicle Code section 10852”?"
   - id: damaged
     type: multi
     options: [ { id: o1, label: damaged }, { id: o2, label: "tampered with" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully (damaged/[or] tampered with) someone else’s vehicle [or…”: which? (one or more)"
   - id: contents_that_vehicle
     type: boolean
     prompt: "Include “or the contents of that vehicle”?"
   - id: broke
     type: multi
     options: [ { id: o1, label: broke }, { id: o2, label: removed } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully (broke/[or] removed) part of someone else’s…”: which? (one or more)"
   - id: element_1_alternative
     type: choice
     options:

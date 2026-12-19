@@ -13,7 +13,7 @@ questions:
   - id: his_her
     type: multi
     options: [ { id: o1, label: "his/her" }, { id: o2, label: "someone else’s" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…if, because of threat or menace, (he/she) believed that (his/her/[or] someone else’s) life would be in immediate…”: which? (one or more) (also used in 1 other place)"
   - id: people_must_prove_beyond
     type: boolean
     prompt: "Include “The People must prove beyond a reasonable doubt that the defendant di…”?"

@@ -22,7 +22,7 @@ questions:
     options:
       - { id: o1, label: "a school children attend" }
       - { id: o2, label: "a public place where children normally congregate" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is charged [in Count ______] with loitering at or near (a school children attend/[or] a public place where children normally congregate) [in violation of Penal Code…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 653b”?"
@@ -31,11 +31,11 @@ questions:
     options:
       - { id: o1, label: "the chief administrative official of that school" }
       - { id: o2, label: "___" }
-    prompt: "Choose one"
+    prompt: "Element 1B: “…within 72 hours after having been asked to leave by (the chief administrative official of that school/______ <insert name of other…]”: which?"
   - id: school
     type: multi
     options: [ { id: o1, label: school }, { id: o2, label: "public place" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…did not have a lawful purpose for being at or near the (school/[or] public place)”: which? (one or more)"
   - id: element_1_alternative
     type: multi
     options: [ { id: o1, label: "1A" }, { id: o2, label: "1B" } ]

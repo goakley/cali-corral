@@ -18,7 +18,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The penetration was accomplished by using (a/an) (foreign object[,]/[or]…”: which?"
+    articleFor: foreign_object
   - id: foreign_object
     type: multi
     options:
@@ -27,7 +28,7 @@ questions:
       - { id: o3, label: instrument }
       - { id: o4, label: device }
       - { id: o5, label: "unknown object" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The penetration was accomplished by using (a/an) (foreign object[,]/[or] substance[,]/[or] instrument[,]/[or] device[,]/[or] unknown…”: which? (one or more)"
   - id: by_force_violence_duress
     type: boolean
     prompt: "Include “by force, violence, duress, menace, or fear of immediate and unlawful…”?"
@@ -46,7 +47,7 @@ questions:
         label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
       - id: o3
         label: "causing the other person to penetrate, however slightly, his or her own genital…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Sexual penetration* means (penetration, however slight, of the genital or anal opening of the other… for the purpose of sexual…”: which? (one or more)"
   - id: foreign_object_substance_instrument
     type: boolean
     prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"
@@ -65,7 +66,7 @@ questions:
       - { id: o1, label: dated }
       - { id: o2, label: "were married" }
       - { id: o3, label: "had been married" }
-    prompt: "Choose one"
+    prompt: "“[Evidence that the defendant and the other person (dated/were married/had been married) is not enough by itself to…”: which?"
   - id: evidence_that_defendant_other
     type: boolean
     prompt: "Include “Evidence that the defendant and the other person (dated/were married/…”?"
@@ -75,7 +76,7 @@ questions:
       - { id: o1, label: requested }
       - { id: o2, label: suggested }
       - { id: o3, label: communicated }
-    prompt: "Choose one"
+    prompt: "“[Evidence that the other person (requested/suggested/communicated) that the defendant use a…”: which?"
   - id: evidence_that_other_person
     type: boolean
     prompt: "Include “Evidence that the other person (requested/suggested/communicated) tha…”?"

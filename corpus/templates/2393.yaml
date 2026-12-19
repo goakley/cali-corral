@@ -14,7 +14,9 @@ questions:
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11361(a)”?"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] (encouraged/persuaded/solicit…”?"
   - id: encouraged_persuaded_solicited_intimidated
     type: choice
     options:
@@ -23,7 +25,7 @@ questions:
       - { id: o3, label: solicited }
       - { id: o4, label: intimidated }
       - { id: o5, label: induced }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant [unlawfully] (encouraged/persuaded/solicited/intimidated/induced) ______ <insert name of…”: which?"
   - id: it_also_includes_every
     type: boolean
     prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"

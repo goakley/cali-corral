@@ -17,25 +17,27 @@ questions:
   - id: q_1_2_3
     type: choice
     options: [ { id: o1, label: "(1)" }, { id: o2, label: "(2)" }, { id: o3, label: "(3)" } ]
-    prompt: "Choose one"
+    prompt: "“…same offense][in violation of Penal Code section 530.5(c)((1)/(2)/(3))]”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 530.5(c)((1)/(2)/(3))”?"
   - id: another_person_ten_more
     type: choice
     options: [ { id: o1, label: "another person" }, { id: o2, label: "ten or more other persons" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…acquired or kept the personal identifying information of (another person/ten or more other persons)”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The defendant has a prior conviction for ___”)?"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,] [or] something [else] of value)”?"
   - id: money
     type: multi
     options:
       - { id: o1, label: money }
       - { id: o2, label: goods }
       - { id: o3, label: "services[,] [or] something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person in order to cause a loss of (money[,]/[or] goods[,]/[or] services[,] [or] something [else] of value), or to cause damage to a…”: which? (one or more)"
   - id: as_used_here_person
     type: boolean
     prompt: "Include “As used here, person means a human being, whether living or dead, or…”?"

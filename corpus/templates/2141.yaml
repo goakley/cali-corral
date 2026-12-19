@@ -11,18 +11,22 @@ source:
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: permanent, type: boolean, prompt: "Include “permanent”?" }
+  - id: permanent
+    type: boolean
+    prompt: "Include the bracketed “permanent” in “[in Count ______](death/[or] [permanent] injury)[in violation of…”?"
   - id: death
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: "[permanent] injury" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a legal duty following a vehicle accident that caused (death/[or] [permanent] injury) to another person [in…”: which? (one or more)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
-  - { id: owned, type: boolean, prompt: "Include “owned and”?" }
+  - id: owned
+    type: boolean
+    prompt: "Include the bracketed “owned and” in Element 1: “The defendant [owned and] was riding as a passenger in…”?"
   - { id: permanent_serious, type: boolean, prompt: "Include “permanent, serious”?" }
   - id: death_2
     type: multi
     options: [ { id: o1, label: "the death of" }, { id: o2, label: "[permanent, serious] injury to" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The accident caused (the death of/[or] [permanent, serious] injury to) someone else”: which? (one or more)"
   - id: knew_from_nature_accident
     type: boolean
     prompt: "Include “or knew from the nature of the accident that it was probable that ano…”?"
@@ -31,11 +35,11 @@ questions:
     options:
       - { id: o1, label: "the person struck" }
       - { id: o2, label: "the driver or occupants of any vehicle collided with" }
-    prompt: "Choose one"
+    prompt: "Element (b): “…license, or any other available identification, to (the person struck/the driver or occupants of any vehicle collided with) or any peace officer at the…”: which? (also used in 1 other place)"
   - id: owned_was_passenger_in
     type: choice
     options: [ { id: o1, label: owned }, { id: o2, label: "was a passenger in" } ]
-    prompt: "Choose one"
+    prompt: "Element •: “The registration number of the vehicle (he/she) (owned/was a passenger in)”: which?"
   - id: owner_information
     type: boolean
     prompt: "Include the bullet “The name and current residence address of the owner of the vehicle…” (defendant not the owner)?"
@@ -48,7 +52,7 @@ questions:
   - id: owner_passenger_in_control
     type: choice
     options: [ { id: o1, label: owner }, { id: o2, label: "passenger in control" } ]
-    prompt: "Choose one"
+    prompt: "“…in control)*Reasonable assistance*[The (owner/passenger in control) is not required to provide…”: which? (also used in 2 other places)"
   - id: owner_passenger_in_control_2
     type: boolean
     prompt: "Include “The (owner/passenger in control) is not required to provide assistanc…”?"
@@ -61,11 +65,11 @@ questions:
   - id: death_3
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: "[permanent, serious] injury" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[An accident causes (death/[or] [permanent, serious] injury) if the (death/[or] injury)…”: which? (one or more) (also used in 1 other place)"
   - id: death_4
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: injury } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…causes (death/[or] [permanent, serious] injury) if the (death/[or] injury) is the direct, natural, and…”: which? (one or more) (also used in 4 other places)"
   - id: accident_causes_death_permanent
     type: boolean
     prompt: "Include “An accident causes (death/[or] [permanent, serious] injury) if the (d…”?"
@@ -164,14 +168,16 @@ body:
         text: [ "The name and current residence address of the driver of the vehicle" ]
         end: "(;/.)"
         and: "[AND]"
-      - { note: "Give following sentence if defendant not owner of vehicle.", governs: [ owner_information ] }
+      - note: "Give following sentence if defendant not owner of vehicle."
+        governs: [ owner_information ]
       - n: "•"
         text:
           - "The name and current residence address of the owner of the vehicle if the defendant is not the owner"
         end: "(;/.)"
         and: "[AND]"
         if: owner_information
-      - { note: "Give following sentence if occupants of defendant’s vehicle were injured.", governs: [ occupant_information ] }
+      - note: "Give following sentence if occupants of defendant’s vehicle were injured."
+        governs: [ occupant_information ]
       - n: "•"
         text:
           - "The names and current residence addresses of any occupants of the defendant’s vehicle who were injured in the accident"

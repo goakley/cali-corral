@@ -17,7 +17,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on kidnapping. You must…”: which?"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
   - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
 body:

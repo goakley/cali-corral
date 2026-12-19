@@ -14,18 +14,18 @@ questions:
   - id: taking
     type: multi
     options: [ { id: o1, label: taking }, { id: o2, label: "attempting to take" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant is charged [in Count ______] with intentionally (taking/[or] attempting to take) a firearm from a…”: which? (one or more)"
   - id: peace_public
     type: choice
     options: [ { id: o1, label: peace }, { id: o2, label: public } ]
-    prompt: "Choose one"
+    prompt: "“…(taking/[or] attempting to take) a firearm from a (peace/public) officer while the officer…”: which? (also used in 3 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 148(d)”?"
   - id: took_removed
     type: multi
     options: [ { id: o1, label: "took or removed" }, { id: o2, label: "attempted to take or remove" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (took or removed/[or] attempted to take or remove) a firearm from ______’s…”: which? (one or more)"
   - { id: immediate_presence, type: boolean, prompt: "Include “or immediate presence”?" }
   - id: element_5
     type: boolean
@@ -33,7 +33,7 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 5: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - { id: at_least_one, type: boolean, prompt: "Include “at least one of”?" }
   - id: element_1
     type: boolean
@@ -81,7 +81,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_peace_public_officer"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"
@@ -90,13 +90,13 @@ questions:
     options:
       - { id: o1, label: "unlawfully arresting or detaining someone" }
       - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not lawfully performing his or her duties if he or she is (unlawfully arresting or detaining someone/[or] using unreasonable or excessive…. Instruction 2670 explains…”: which? (one or more)"
   - id: when_arrest_detention
     type: multi
     options:
       - { id: o1, label: "when an arrest or detention is unlawful" }
       - { id: o2, label: "when force is unreasonable or excessive" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force in his or her duties). Instruction 2670 explains (when an arrest or detention is unlawful/[and] when force is unreasonable or excessive).]”: which? (one or more)"
   - id: peace_officer_is_not
     type: boolean
     prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"

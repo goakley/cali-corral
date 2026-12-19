@@ -17,14 +17,14 @@ questions:
   - id: theft
     type: multi
     options: [ { id: o1, label: theft }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…do not have to prove that the defendant actually committed (theft/[or] ______ <insert one or more felonies>).]”: which? (one or more) (also used in 1 other place)"
   - id: slim_jim_other
     type: multi
     options:
       - { id: o1, label: "a slim jim or other lockout tool" }
       - { id: o2, label: "a shaved key, jiggler key, or lock pick" }
       - { id: o3, label: "an electronic device such as a signal extender" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Forcibly entered*[including (a slim jim or other lockout tool[, ]/a shaved key, jiggler key, or lock…,][including (breaking a…”: which? (one or more)"
   - id: including_slim_jim_other
     type: boolean
     prompt: "Include “including (a slim jim or other lockout tool[, ]/a shaved key, jiggler…”?"
@@ -35,14 +35,14 @@ questions:
       - { id: o2, label: "cutting a convertible top" }
       - { id: o3, label: "punching a lock" }
       - { id: o4, label: "prying open a door" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…electronic device such as a signal extender),][including (breaking a window[,]/cutting a convertible top[,]/punching a lock[,]/[or] prying…]”: which? (one or more)"
   - id: including_breaking_window_cutting
     type: boolean
     prompt: "Include “including (breaking a window[,]/cutting a convertible top[,]/punching…”?"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove that the defendant actually committed…”?"

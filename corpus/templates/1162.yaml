@@ -15,25 +15,27 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 647(a)”?"
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert other synonyms for…” in Element 1: “The defendant requested [or ______ <insert other synonyms for “solicit,” as appropriate>] that another person engage…”?"
   - id: his_her_own
     type: multi
     options: [ { id: o1, label: "(his/her) own" }, { id: o2, label: "another person’s" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…that another person engage in the touching of ((his/her) own/[or] another person’s) (genitals[,]/[or]…”: which? (one or more)"
   - id: genitals
     type: multi
     options:
       - { id: o1, label: genitals }
       - { id: o2, label: buttocks }
       - { id: o3, label: "female breast" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…in the touching of ((his/her) own/[or] another person’s) (genitals[,]/[or] buttocks[,]/[or] female breast)”: which? (one or more)"
   - { id: in_public_view, type: boolean, prompt: "Include “or in public view”?" }
   - id: public_place
     type: multi
     options:
       - { id: o1, label: "a public place" }
       - { id: o2, label: "a place open to the public [or in public view]" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…that the other person engage in the requested conduct in (a public place/[or] a place open to the public [or in public view])”: which? (one or more) (also used in 2 other places)"
   - id: element_7
     type: boolean
     prompt: "Include element 7 (“The other person received the communication conta…”)?"

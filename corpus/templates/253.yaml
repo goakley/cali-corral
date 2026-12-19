@@ -20,18 +20,18 @@ questions:
       - { id: o1, label: criminal }
       - { id: o2, label: gross }
       - { id: o3, label: ordinary }
-    prompt: "Choose one"
+    prompt: "“[(Criminal/Gross/Ordinary) negligence is defined in the…”: which?"
   - id: criminal_gross_ordinary_negligence
     type: boolean
     prompt: "Include “(Criminal/Gross/Ordinary) negligence is defined in the instructions o…”?"
   - id: criminal_gross
     type: choice
     options: [ { id: o1, label: "Criminal" }, { id: o2, label: "Gross" } ]
-    prompt: "Choose one"
+    prompt: "“(*Criminal*/*Gross*) *negligence* involves more…”: which?"
   - id: criminal_gross_2
     type: choice
     options: [ { id: o1, label: criminal }, { id: o2, label: gross } ]
-    prompt: "Choose one"
+    prompt: "“…inattention, or mistake in judgment. A person acts with (criminal/gross) negligence when:”: which? (also used in 1 other place)"
   - id: criminal_gross_negligence_involves
     type: boolean
     prompt: "Give the paragraph beginning “(Criminal/Gross) negligence involves more than ordinary car…”?"
@@ -42,7 +42,7 @@ questions:
         label: "does something that a reasonably careful person would not do in the same situat…"
       - id: o2
         label: "fails to do something that a reasonably careful person would do in the same sit…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…or someone else. A person is negligent if he or she (does something that a reasonably careful person would not do in the same….]”: which? (one or more)"
   - id: ordinary_negligence_is_failure
     type: boolean
     prompt: "Include “Ordinary negligence is the failure to use reasonable care to prevent…”?"

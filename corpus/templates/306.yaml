@@ -13,7 +13,7 @@ questions:
   - id: people_defense
     type: choice
     options: [ { id: o1, label: "People" }, { id: o2, label: defense } ]
-    prompt: "Choose one"
+    prompt: "“An attorney for the (People/defense) failed to disclose: ______…”: which?"
   - id: within_legal_time_period
     type: boolean
     prompt: "Include “within the legal time period”?"

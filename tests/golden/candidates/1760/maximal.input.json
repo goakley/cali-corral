@@ -2,14 +2,14 @@
   "answers": {
     "in_count": true,
     "in_violation_penal_code": true,
-    "an": true,
+    "an": false,
     "theft_from_vehicle": [
       "o1",
       "o2",
       "o3",
       "o4"
     ],
-    "an_2": true,
+    "an_2": false,
     "intended_sell_exchange": [
       "o1",
       "o2"
@@ -28,7 +28,7 @@
     "in_deciding_whether_defendant": true,
     "also": true,
     "in_deciding_whether_defendant_2": true,
-    "an_3": true,
+    "an_3": false,
     "theft_from_vehicle_3": [
       "o1",
       "o2",
@@ -36,7 +36,7 @@
       "o4"
     ],
     "in_deciding_whether_combined": true,
-    "an_4": true,
+    "an_4": false,
     "vehicle_theft": [
       "o1",
       "o2",

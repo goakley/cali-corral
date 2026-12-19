@@ -13,7 +13,7 @@ questions:
   - id: making
     type: multi
     options: [ { id: o1, label: making }, { id: o2, label: "causing to be made" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“((making/[or] causing to be made) a false written statement as…”: which? (one or more)"
   - id: making_causing_be
     type: multi
     options:
@@ -23,7 +23,7 @@ questions:
         label: "obtaining a benefit using a false written statement as charged in Count ___"
       - id: o3
         label: "representing as true a false written statement as charged in Count ___"
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you find the defendant guilty of ((making/[or] causing to be made) a false written statement as charged in Count…, you must then decide…”: which? (one or more)"
   - id: name
     type: multi
     options:
@@ -31,7 +31,7 @@ questions:
       - { id: o2, label: "social security number" }
       - { id: o3, label: "business name" }
       - { id: o4, label: "business address" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the People must prove that the defendant used a fictitious (name[,]/[or] social security number[,]/[or] business name[,]/[or] business address).]”: which? (one or more)"
   - id: prove_this_allegation_people
     type: boolean
     prompt: "Include “To prove this allegation, the People must prove that the defendant us…”?"
@@ -40,7 +40,7 @@ questions:
     options:
       - { id: o1, label: "represented that (he/she) was someone else" }
       - { id: o2, label: "claimed that (he/she) represented a business when (he/she) did not" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the People must prove that the defendant falsely (represented that (he/she) was someone else/[or] claimed that (he/she) represented a….]”: which? (one or more)"
   - id: prove_this_allegation_people_2
     type: boolean
     prompt: "Include “To prove this allegation, the People must prove that the defendant fa…”?"

@@ -10,7 +10,9 @@ source:
   body_sha256: "aaad2518b6797fb763256e0e2525055ae8ccbce7e95589d1ae62ec9cb4f140ce"
 review: "machine-checked"
 questions:
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “In this case, the People are [also] using what is called the…”?"
   - id: using_bank_deposits_method
     type: boolean
     prompt: "Include “using the bank deposits method”?"

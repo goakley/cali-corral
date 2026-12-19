@@ -20,7 +20,7 @@ questions:
   - id: contacting
     type: multi
     options: [ { id: o1, label: contacting }, { id: o2, label: "attempting to contact" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (contacting/[or] attempting to contact) a minor with the intent to…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 288.3(a)”?"
@@ -29,7 +29,7 @@ questions:
     options:
       - { id: o1, label: "contacted or communicated with" }
       - { id: o2, label: "attempted to contact or communicate with" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (contacted or communicated with/[or] attempted to contact or communicate with) a minor”: which? (one or more)"
   - id: under_law_person_becomes
     type: boolean
     prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
@@ -47,14 +47,14 @@ questions:
       - { id: o8, label: wire }
       - { id: o9, label: computer }
       - { id: o10, label: "radio communications [device or system]" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…or communication may take place personally or by using (an agent or agency/[or] any print medium/[or] any postal service/[or] a common….]”: which? (one or more)"
   - id: that_contact_communication_may
     type: boolean
     prompt: "Include “That contact or communication may take place personally or by using (…”?"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
 body:
   - - "The defendant is charged "
@@ -96,7 +96,8 @@ body:
           alts: minor_knowledge
           or: "[OR]"
           options:
-            - { text: "The defendant knew or reasonably should have known that the person was a minor", end: "(;/.)" }
+            - text: "The defendant knew or reasonably should have known that the person was a minor"
+              end: "(;/.)"
             - { text: "The defendant believed that the person was a minor", end: "." }
   - [ "A ", { em: minor }, " is a person under the age of 18." ]
   - - opt:

@@ -15,7 +15,7 @@ questions:
     options:
       - { id: o1, label: "opinion that the tax laws violate his or her constitutional rights" }
       - { id: o2, label: "disagreement with the government’s tax collection system" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A person’s (opinion that the tax laws violate his or her constitutional rights/[or]… does not constitute a good…”: which? (one or more)"
   - id: person_opinion_that_tax
     type: boolean
     prompt: "Include “A person’s (opinion that the tax laws violate his or her constitution…”?"

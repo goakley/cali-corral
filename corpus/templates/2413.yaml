@@ -17,11 +17,11 @@ questions:
       - { id: o1, label: using }
       - { id: o2, label: permitting }
       - { id: o3, label: causing }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (using[,]/[or] permitting[,]/[or] causing) a hypodermic (needle/[or]…”: which? (one or more)"
   - id: needle
     type: multi
     options: [ { id: o1, label: needle }, { id: o2, label: syringe } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…have either directly or indirectly caused the hypodermic (needle/[or] syringe) to be used for a purpose…”: which? (one or more)"
   - { id: be_used, type: boolean, prompt: "Include “to be used”?" }
   - id: in_violation_business_professions
     type: boolean
@@ -29,11 +29,11 @@ questions:
   - id: sell
     type: multi
     options: [ { id: o1, label: sell }, { id: o2, label: furnish } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…(needle/[or] syringe) from someone who had a license to (sell/[or] furnish) the (needle/[or] syringe)”: which? (one or more)"
   - id: used
     type: multi
     options: [ { id: o1, label: used }, { id: o2, label: permitted }, { id: o3, label: caused } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (used[,]/[or] permitted[,]/[or] caused) that hypodermic (needle/[or]…”: which? (one or more)"
   - id: defendant_may_have_either
     type: boolean
     prompt: "Include “The defendant may have either directly or indirectly caused the hypod…”?"

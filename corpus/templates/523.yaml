@@ -22,7 +22,7 @@ questions:
   - id: this_one_more_these
     type: choice
     options: [ { id: o1, label: this }, { id: o2, label: "one or more of these" } ]
-    prompt: "Choose one"
+    prompt: "“…association with a person or group with (this/one or more of these) actual or perceived…”: which? (also used in 2 other places)"
   - id: disability
     type: multi
     options:
@@ -34,7 +34,7 @@ questions:
       - { id: o6, label: "sexual orientation" }
       - id: o7
         label: "association with a person or group with (this/one or more of these) actual or p…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…part, because of the deceased person’s actual or perceived (disability[,]/[or] gender[,]/[or] nationality[,]/[or] race or ethnicity[,]/[or]….”: which? (one or more)"
   - id: disability_2
     type: multi
     options:
@@ -46,7 +46,7 @@ questions:
       - { id: o6, label: "sexual orientation" }
       - id: o7
         label: "association with a person or group having (this/one or more of these) actual or…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…person based on the other person’s actual or perceived (disability[,]/[or] gender[,]/[or] nationality[,]/[or] race or ethnicity[,]/[or]…”: which? (one or more)"
   - id: term_disability_is_explained
     type: boolean
     prompt: "Include “The term disability is explained in Instruction 1353, to which you sh…”?"
@@ -65,7 +65,9 @@ questions:
   - id: sexual_orientation_means_heterosexuality
     type: boolean
     prompt: "Include “Sexual orientation means heterosexuality, homosexuality, or bisexuali…”?"
-  - { id: s, type: boolean, prompt: "Include “s”?" }
+  - id: s
+    type: boolean
+    prompt: "Include the bracketed “*s*” in “…or more of these*) *actual or perceived characteristic*[*s*] includes (advocacy…”?"
   - { id: adjacent, type: boolean, prompt: "Include “, or adjacent to,”?" }
   - id: advocacy_for
     type: multi
@@ -73,7 +75,7 @@ questions:
       - { id: o1, label: "advocacy for" }
       - { id: o2, label: "identification with" }
       - { id: o3, label: "being on the ground owned or rented by[, or adjacent to,]" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…these*) *actual or perceived characteristic*[*s*] includes (advocacy for[,]/identification with[,]/[or] being on the ground owned or rented… a (person[,]/group[,]/family[…”: which? (one or more)"
   - id: person
     type: multi
     options:
@@ -89,11 +91,11 @@ questions:
       - { id: o10, label: "public agency" }
       - { id: o11, label: library }
       - { id: o12, label: "other entity" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…on the ground owned or rented by[, or adjacent to,]) a (person[,]/group[,]/family[,]/community center[,]/educational… that has, or is identified…”: which? (one or more)"
   - id: that_one_more_those
     type: choice
     options: [ { id: o1, label: that }, { id: o2, label: "one or more of those" } ]
-    prompt: "Choose one"
+    prompt: "“…entity) that has, or is identified with people who have, (that/one or more of those) characteristic[s].]”: which?"
   - id: association_with_person_group
     type: boolean
     prompt: "Include “Association with a person or group with (this/one or more of these) a…”?"

@@ -25,7 +25,7 @@ questions:
       - { id: o3, label: "floating home" }
       - { id: o4, label: "trailer coach" }
       - { id: o5, label: "part of a building" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant entered an inhabited (house [or a room within an inhabited house]/vessel/floating home/trailer coach/part…”: which? (also used in 1 other place)"
   - { id: room_within_house, type: boolean, prompt: "Include “or room within the house”?" }
   - id: house_room_within_house
     type: choice
@@ -35,7 +35,7 @@ questions:
       - { id: o3, label: "floating home" }
       - { id: o4, label: "trailer coach" }
       - { id: o5, label: "part of a building" }
-    prompt: "Choose one"
+    prompt: "Element 2: “When the defendant entered the (house [or room within the house]/vessel/floating home/trailer coach/part of a building), (he/she) intended to commit…”: which? (also used in 1 other place)"
   - id: before_he_she_escaped
     type: boolean
     prompt: "Include “before (he/she) escaped to a place of temporary safety”?"
@@ -46,7 +46,7 @@ questions:
       - { id: o2, label: garage }
       - { id: o3, label: office }
       - { id: o4, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *house* includes any (structure/garage/office/______ <insert description>) that is attached to the…”: which?"
   - id: house_includes_any_structure
     type: boolean
     prompt: "Include “A house includes any (structure/garage/office/___) that is attached t…”?"
@@ -60,14 +60,14 @@ questions:
         label: "threatening to retaliate against her or against a third person with a reasonabl…"
       - id: o3
         label: "threatening to have her or a third person incarcerated, arrested, or deported"
-    prompt: "Choose one"
+    prompt: "“…a woman [who was not his wife], without her consent, by (using force, duress, menace, or fear of immediate and unlawful bodily injury to her….]”: which?"
   - id: defendant_intended_commit_rape
     type: boolean
     prompt: "Include “The defendant intended to commit rape if he intended to have sexual i…”?"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those)…”: which?"
   - id: decide_whether_defendant_intended
     type: boolean
     prompt: "Include “To decide whether the defendant intended to commit ___, please refer…”?"

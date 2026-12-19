@@ -14,13 +14,18 @@ questions:
   - id: defendant_s_defendant_s
     type: choice
     options: [ { id: o1, label: "the defendant[s]" }, { id: o2, label: "Defendant[s] ___" } ]
-    prompt: "Choose one"
-  - { id: any, type: boolean, prompt: "Include “any of”?" }
+    prompt: "“In deciding whether the People have proved that (the defendant[s]/Defendant[s] ______ <insert name[s] of defendant[s] if codefendant… committed [any of] the…”: which? (also used in 1 other place)"
+  - id: any
+    type: boolean
+    prompt: "Include the bracketed “any of” in “…not apply to all defendants; see Bench Notes>) committed [any of] the crime[s] charged, you…”?"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "Element 2: “______ <insert name[s] of coconspirator[s]> (was/were) [a] member[s] of and…”: which?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 2: “______ <insert name[s] of coconspirator[s]> (was/were) [a] member[s] of and…”?"
+    suggest: { when: member_plural, then: false, else: true }
   - id: you_may_not_consider
     type: boolean
     prompt: "Include “You may not consider statements made by a person who was not a member…”?"

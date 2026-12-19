@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2009, February 2012, February 2025"
-  body_sha256: e96bc0160916bf33264832aad39b50d82e109a634dbabc4c04b6eace482789ac
+  body_sha256: "e96bc0160916bf33264832aad39b50d82e109a634dbabc4c04b6eace482789ac"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: stun_gun
     type: multi
     options: [ { id: o1, label: "stun gun" }, { id: o2, label: "less lethal weapon" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant is charged [in Count ______] with assault with a (stun gun/[or] less lethal weapon) [in violation of Penal Code…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 244.5(b)”?"
@@ -24,7 +24,7 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 5: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - id: stun_gun_is_anything
     type: boolean
     prompt: "Include “A stun gun is anything, except a less lethal weapon, that is used or…”?"
@@ -40,7 +40,7 @@ questions:
     options:
       - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
       - { id: o2, label: "by touching something held by or attached to the other person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The touching can be done indirectly (by causing an object [or someone else] to touch the other person/[or] by touching….]”: which? (one or more)"
   - id: touching_can_be_done
     type: boolean
     prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"

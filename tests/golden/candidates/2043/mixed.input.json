@@ -1,22 +1,18 @@
 {
   "answers": {
     "in_count": true,
-    "or": false,
     "sale": [
-      "o1"
+      "o2"
     ],
-    "in_violation_penal_code": false,
+    "in_violation_penal_code": true,
     "sold": [
-      "o1",
-      "o3"
+      "o2"
     ],
-    "specific_person": "o2",
+    "specific_person": "o1",
     "credit": [
-      "o1",
-      "o3",
-      "o5"
+      "o2",
+      "o4"
     ],
-    "or_3": false,
     "or_2": true,
     "as_used_here_person": false
   },

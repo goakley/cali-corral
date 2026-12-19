@@ -7,15 +7,17 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, February 2016, February 2025, February 2026"
-  body_sha256: b22184e945c83061f55c5bb08ba59ce3fd7dcb306591d27f5e041a9a1a24d2a1
+  body_sha256: "b22184e945c83061f55c5bb08ba59ce3fd7dcb306591d27f5e041a9a1a24d2a1"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
-  - { id: former, type: boolean, prompt: "Include “former”?" }
+    prompt: "“…is charged [in Count ______] with battery against (the/a) [defendant’s [former]]…”: which? (also used in 1 other place)"
+  - id: former
+    type: boolean
+    prompt: "Include the bracketed “former” in “[in Count ______](the/a)[defendant’s [former]](spouse/cohabitant/fiancé/per…”? (also used in 1 other place)"
   - { id: defendant_former, type: boolean, prompt: "Include “defendant’s [former]”?" }
   - id: spouse_cohabitant_fianc_person
     type: choice
@@ -26,7 +28,7 @@ questions:
       - id: o4
         label: "person with whom the defendant currently has, or previously had, a dating relat…"
       - { id: o5, label: "parent of the defendant’s child" }
-    prompt: "Choose one"
+    prompt: "“…with battery against (the/a) [defendant’s [former]] (spouse/cohabitant/fiancé/person with whom the defendant currently has, or… [in violation of Penal Code…”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 243(e)(1)”?"
@@ -37,21 +39,21 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - { id: someone_else, type: boolean, prompt: "Include “or someone else”?" }
   - id: by_causing_object
     type: multi
     options:
       - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
       - { id: o2, label: "by touching something held by or attached to the other person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The touching can be done indirectly (by causing an object [or someone else] to touch the other person/[or] by touching….]”: which? (one or more)"
   - id: touching_can_be_done
     type: boolean
     prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"
   - id: husband_wife_domestic_partners
     type: choice
     options: [ { id: o1, label: "husband and wife" }, { id: o2, label: "domestic partners" } ]
-    prompt: "Choose one"
+    prompt: "“…of property, (4) the parties’ holding themselves out as (husband and wife/domestic partners), (5) the continuity of the…”: which?"
   - id: term_cohabitants_means_two
     type: boolean
     prompt: "Include “The term cohabitants means two unrelated persons living together for…”?"
@@ -64,7 +66,7 @@ questions:
   - id: mother_father
     type: choice
     options: [ { id: o1, label: mother }, { id: o2, label: father } ]
-    prompt: "Choose one"
+    prompt: "“[A person is considered to be the (mother/father) of another person’s child if…”: which?"
   - id: person_is_considered_be
     type: boolean
     prompt: "Include “A person is considered to be the (mother/father) of another person’s…”?"

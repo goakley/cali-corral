@@ -7,14 +7,14 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2016"
-  body_sha256: e341af11e63aaac2209c579ba5cbd1e8223c9c37296a9374e012414c363dfcc5
+  body_sha256: "e341af11e63aaac2209c579ba5cbd1e8223c9c37296a9374e012414c363dfcc5"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: state_prison_local_detention
     type: choice
     options: [ { id: o1, label: "state prison" }, { id: o2, label: "a local detention facility" } ]
-    prompt: "Choose one"
+    prompt: "“[______ <Insert name of facility> is a (state prison/local detention facility).][A *state prison* is any…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 286(e)”?"

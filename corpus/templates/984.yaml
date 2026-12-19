@@ -18,7 +18,7 @@ questions:
     options:
       - { id: o1, label: "in a public place in an incorporated city" }
       - { id: o2, label: "on a public street" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When the defendant did so, (he/she) was (in a public place in an incorporated city/[or] on a public street)”: which? (one or more)"
   - id: firearm_capable_being_concealed
     type: boolean
     prompt: "Include “A firearm capable of being concealed on the person also includes any…”?"

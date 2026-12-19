@@ -14,15 +14,15 @@ questions:
   - id: another_person
     type: multi
     options: [ { id: o1, label: "another person" }, { id: o2, label: "a fetus" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…at least one direct but ineffective step toward killing (another person/[or] a fetus)”: which? (one or more)"
   - id: that
     type: choice
     options: [ { id: o1, label: that }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The defendant intended to kill (that/a) (person/[or] fetus)”: which?"
   - id: person
     type: multi
     options: [ { id: o1, label: person }, { id: o2, label: fetus } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant intended to kill (that/a) (person/[or] fetus)”: which? (one or more)"
   - id: person_who_attempts_commit
     type: boolean
     prompt: "Include “A person who attempts to commit murder is guilty of attempted murder…”?"
@@ -32,25 +32,28 @@ questions:
   - id: fetus_is_unborn_human
     type: boolean
     prompt: "Include “A fetus is an unborn human being that has progressed beyond the embry…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “A person may intend to kill a primary target and also [a] secondary target[s] within a…”?"
+    suggest: { when: target_plural, then: false, else: true }
   - id: or
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“The type of weapon used(;/.)”: which?"
   - id: type_weapon_used
     type: boolean
     prompt: "Give the paragraph beginning “The type of weapon used(;/.)”?"
   - id: or_2
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“The number of shots fired(;/.)”: which?"
   - id: number_shots_fired
     type: boolean
     prompt: "Give the paragraph beginning “The number of shots fired(;/.)”?"
   - id: or_3
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…in attempted murder count[s] on concurrent-intent theory>(;/.)”: which?"
   - id: distance_between_defendant
     type: boolean
     prompt: "Give the paragraph beginning “The distance between the defendant and ___(;/.)”?"

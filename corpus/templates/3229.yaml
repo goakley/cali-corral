@@ -25,16 +25,22 @@ questions:
       - { id: o2, label: "unlawfully prevented or dissuaded witnesses from testifying" }
       - { id: o3, label: "suborned perjury" }
       - { id: o4, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…allegation[s] that the defendant [in Count[s] ______] (threatened witnesses[,]/[or ]unlawfully prevented or dissuaded witnesses from….]”: which? (one or more) (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
   - id: people_have_alleged_that
     type: boolean
     prompt: "Include “The People have alleged that the defendant [in Count[s] ___] (threate…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
-  - { id: a_2, type: boolean, prompt: "Include “a”?" }
-  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a ” in “(threatened [a ]witness[es]/[or ]prevented [a…”?"
+  - id: a_2
+    type: boolean
+    prompt: "Include the bracketed “a ” in “(threatened [a ]witness[es]/[or ]prevented [a ]witness[es] from…”?"
+  - id: a_3
+    type: boolean
+    prompt: "Include the bracketed “a ” in “…]prevented [a ]witness[es] from testifying/[or ]dissuaded [a ]witness[es] from…”?"
   - id: threatened_witness_es
     type: multi
     options:
@@ -43,7 +49,7 @@ questions:
       - { id: o3, label: "dissuaded [a ]witness[es] from testifying" }
       - { id: o4, label: "suborned perjury" }
       - { id: o5, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…this allegation, the People must prove that the defendant (threatened [a ]witness[es]/[or ]prevented [a ]witness[es] from testifying/[or….”: which? (one or more) (also used in 1 other place)"
   - id: person_defendant_reasonably_believed
     type: boolean
     prompt: "Include “or a person the defendant reasonably believed to be someone”?"
@@ -55,7 +61,7 @@ questions:
       - { id: o3, label: "probation or parole officer" }
       - { id: o4, label: "correctional officer" }
       - { id: o5, label: "judicial officer" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“Who has reported a crime to a (peace officer[,]/[or] prosecutor[,]/[or] probation or parole officer[,]/[or]…”: which? (one or more)"
   - id: who_knows_about
     type: multi
     options:
@@ -63,7 +69,7 @@ questions:
       - { id: o2, label: "Whose declaration under oath has been or may be received as evidence" }
       - id: o3
         label: "Who has reported a crime to a (peace officer[,]/[or] prosecutor[,]/[or] probati…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Which kinds of witness or victim to describe? (one or more)"
   - id: element_choice
     type: boolean
     prompt: "Include element • (“Who has been served with a subpoena issued under…”)?"
@@ -85,19 +91,33 @@ questions:
   - id: dissuaded_means_persuaded_advised
     type: boolean
     prompt: "Include “Dissuaded means persuaded or advised not to do something.”?"
-  - { id: a_4, type: boolean, prompt: "Include “a”?" }
+  - id: a_4
+    type: boolean
+    prompt: "Include the bracketed “a ” in “…induced, or assisted witnesses to willfully make [a ]false statement[s] under…”?"
   - id: suborned_perjury_means_encouraged
     type: boolean
     prompt: "Include “Suborned perjury means encouraged, induced, or assisted witnesses to…”?"
   - id: induced_means_persuaded_convinced
     type: boolean
     prompt: "Include “Induced means persuaded, convinced, influenced, or instructed.”?"
-  - { id: a_5, type: boolean, prompt: "Include “a”?" }
-  - { id: a_6, type: boolean, prompt: "Include “a”?" }
-  - { id: a_7, type: boolean, prompt: "Include “a”?" }
-  - { id: a_8, type: boolean, prompt: "Include “a”?" }
-  - { id: a_9, type: boolean, prompt: "Include “a”?" }
-  - { id: a_10, type: boolean, prompt: "Include “a”?" }
+  - id: a_5
+    type: boolean
+    prompt: "Include the bracketed “a ” in “(threatened [a ]witness[es]/[or ]prevented [a…”?"
+  - id: a_6
+    type: boolean
+    prompt: "Include the bracketed “a ” in “(threatened [a ]witness[es]/[or ]prevented [a ]witness[es] from…”?"
+  - id: a_7
+    type: boolean
+    prompt: "Include the bracketed “a ” in “…]prevented [a ]witness[es] from testifying/[or ]dissuaded [a ]witness[es] from…”?"
+  - id: a_8
+    type: boolean
+    prompt: "Include the bracketed “a ” in “…that interfered with the judicial process>)[s](threatening [a ]witness[es]/[or ]preventing…”?"
+  - id: a_9
+    type: boolean
+    prompt: "Include the bracketed “a ” in “…process>)[s](threatening [a ]witness[es]/[or ]preventing [a ]witness[es] from…”?"
+  - id: a_10
+    type: boolean
+    prompt: "Include the bracketed “a ” in “…[a ]witness[es] from testifying/[or ]dissuading [a ]witness[es] from…”?"
   - id: threatening_witness_es
     type: multi
     options:
@@ -106,7 +126,7 @@ questions:
       - { id: o3, label: "dissuading [a ]witness[es] from testifying" }
       - { id: o4, label: "suborning perjury" }
       - { id: o5, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not need to agree on which act[s] or conduct constitutes (threatening [a ]witness[es]/[or ]preventing [a ]witness[es] from testifying/[or….”: which? (one or more)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"

@@ -17,18 +17,20 @@ questions:
   - id: loss
     type: multi
     options: [ { id: o1, label: loss }, { id: o2, label: injury } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “(the same (loss/[or] injury)/payment of the same…”: which? (one or more) (also used in 2 other places)"
   - id: same_loss_injury_payment
     type: choice
     options:
       - { id: o1, label: "the same (loss/[or] injury)" }
       - { id: o2, label: "payment of the same health-care benefit" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant presented two or more claims for (the same (loss/[or] injury)/payment of the same health-care benefit) to (the same/[or] more than…”: which? (also used in 2 other places)"
   - id: same
     type: multi
     options: [ { id: o1, label: "the same" }, { id: o2, label: "more than one" } ]
-    prompt: "Which apply? (one or more)"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+    prompt: "Element 1: “…injury)/payment of the same health-care benefit) to (the same/[or] more than one) insurer”: which? (one or more)"
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -36,7 +38,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -45,7 +47,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -55,7 +57,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…by demanding payment under a contract of insurance for (a/an) ((loss/[or] injury)/health-ca…”: which?"
+    articleFor: same_loss_injury_payment
   - id: claim_for_payment_health
     type: boolean
     prompt: "Include “A claim for payment of a health-care benefit includes a claim submitt…”?"

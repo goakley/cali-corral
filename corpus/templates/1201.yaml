@@ -14,14 +14,14 @@ questions:
   - id: child_person_with_mental
     type: choice
     options: [ { id: o1, label: child }, { id: o2, label: "person with a mental impairment" } ]
-    prompt: "Choose one"
+    prompt: "“…defendant is charged [in Count ______] with kidnapping a (child/person with a mental impairment) who was incapable of giving…”: which? (also used in 7 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 207”?"
   - id: physical_force_fear
     type: choice
     options: [ { id: o1, label: "physical force" }, { id: o2, label: fear } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant used (physical force/fear) to take and carry away an…”: which?"
   - id: mental_impairment_includes_impairment
     type: boolean
     prompt: "Include “A mental impairment includes impairment due to intoxication.”?"

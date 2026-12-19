@@ -17,7 +17,7 @@ questions:
   - id: parent_guardian
     type: choice
     options: [ { id: o1, label: parent }, { id: o2, label: guardian } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was the (parent/guardian) of ______ <insert name of…”: which?"
   - id: who_was_in_company
     type: boolean
     prompt: "Include “or ___, who was in the company of ___, or both,”?"
@@ -26,26 +26,28 @@ questions:
     options:
       - { id: o1, label: "consume an alcoholic beverage" }
       - { id: o2, label: "use ___, a controlled substance," }
-    prompt: "Which apply? (one or more)"
-  - { id: and, type: boolean, prompt: "Include “and ___”?" }
+    prompt: "Element 2: “…of ______ <insert name of defendant’s child>, or both,] to (consume an alcoholic beverage/[or] use ______ <insert controlled substance listed… in the defendant’s home”: which? (one or more) (also used in 1 other place)"
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and ______ <insert name of other person…” in Element 3: “______ <insert name of defendant’s child> [and ______ <insert name of other person under 18 years old>] (was/were) under 18 years…”?"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…______ <insert name of other person under 18 years old>] (was/were) under 18 years old at the…”: which?"
   - { id: both, type: boolean, prompt: "Include “or ___, or both,”?" }
   - id: consuming_alcoholic_beverage
     type: multi
     options:
       - { id: o1, label: "consuming the alcoholic beverage" }
       - { id: o2, label: "using the controlled substance" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 5: “As a result of (consuming the alcoholic beverage/[or] using the controlled substance), ______ <insert name of…”: which? (one or more)"
   - id: had_blood_alcohol
     type: multi
     options:
       - id: o1
         label: "had a blood-alcohol concentration of 0.05 percent or greater, as measured by a…"
       - { id: o2, label: "was under the influence of a controlled substance" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 5: “…of defendant’s child or other person under 18 years old> (had a blood-alcohol concentration of 0.05 percent or greater, as measured by a…”: which? (one or more)"
   - id: alcoholic_beverage_includes
     type: boolean
     prompt: "Include “An alcoholic beverage includes ___.”?"

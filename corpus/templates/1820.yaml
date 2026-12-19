@@ -45,7 +45,7 @@ questions:
       - { id: o8, label: trailer }
       - { id: o9, label: semitrailer }
       - { id: o10, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A *vehicle* includes a (passenger vehicle/motorcycle/motor scooter/bus/schoolbus/commercial vehicle/truck….]”: which? (one or more)"
   - id: vehicle_includes_passenger_vehicle
     type: boolean
     prompt: "Include “A vehicle includes a (passenger vehicle/motorcycle/motor scooter/bus/…”?"
@@ -55,7 +55,7 @@ questions:
       - { id: o1, label: "an ambulance" }
       - { id: o2, label: "a distinctively marked law enforcement vehicle" }
       - { id: o3, label: "a distinctively marked fire department vehicle" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The vehicle was (an ambulance/a distinctively marked law enforcement vehicle/a distinctively marked…”: which?"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Give the paragraph beginning “If you find the defendant guilty of unlawfully taking or dr…”?"
@@ -83,7 +83,10 @@ body:
                   - { pronoun: defendant, forms: [ he, she ] }
                   - " intended to deprive the owner of possession or ownership of the vehicle for any period of time"
                 end: ";"
-              - { n: "3", text: [ "The vehicle was worth more than $950", { erratum: e1 } ], end: ".", and: "AND" }
+              - n: "3"
+                text: [ "The vehicle was worth more than $950", { erratum: e1 } ]
+                end: "."
+                and: "AND"
           - note: "Alternative B—posttheft driving"
             elements:
               - n: "1"

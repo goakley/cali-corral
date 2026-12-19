@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised January 2007, February 2012"
-  body_sha256: afe9a6308535fd95078b7543a986b6ca70519a302ffec58f37622b8c1833d3af
+  body_sha256: "afe9a6308535fd95078b7543a986b6ca70519a302ffec58f37622b8c1833d3af"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: "uninhabited house" }
       - { id: o2, label: "uninhabited building" }
       - { id: o3, label: "unoccupied motor vehicle" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant is charged [in Count ______] with shooting at an (uninhabited house[,]/[or] uninhabited building[,]/[or] unoccupied motor vehicle) [in violation of Penal Code…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 247(b)”?"
@@ -30,7 +30,7 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - id: structure_garage_office
     type: choice
     options:
@@ -38,7 +38,7 @@ questions:
       - { id: o2, label: garage }
       - { id: o3, label: office }
       - { id: o4, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A house includes any (structure/garage/office/______ <insert other structure>) that is attached to the…”: which?"
   - id: house_includes_any_structure
     type: boolean
     prompt: "Include “A house includes any (structure/garage/office/___) that is attached t…”?"
@@ -53,7 +53,7 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes a (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….]”: which?"
   - id: motor_vehicle_includes_passenger
     type: boolean
     prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"
@@ -63,7 +63,7 @@ questions:
   - id: firearm
     type: choice
     options: [ { id: o1, label: firearm }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“[The term[s] (*firearm*/______ <insert other term>) (is/are) defined in another…”: which?"
   - id: term_s_firearm_is
     type: boolean
     prompt: "Include “The term[s] (firearm/___) (is/are) defined in another instruction to…”?"

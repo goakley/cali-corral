@@ -22,7 +22,9 @@ questions:
   - id: has_witness_been_convicted
     type: boolean
     prompt: "Include “Has the witness been convicted of a felony?”?"
-  - { id: other, type: boolean, prompt: "Include “other”?" }
+  - id: other
+    type: boolean
+    prompt: "Include the bracketed “other” in “[Has the witness engaged in [other] conduct that reflects on his…”?"
   - id: has_witness_engaged_in
     type: boolean
     prompt: "Include “Has the witness engaged in [other] conduct that reflects on his or he…”?"

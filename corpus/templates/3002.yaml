@@ -14,22 +14,22 @@ questions:
   - id: b
     type: choice
     options: [ { id: o1, label: "(a)" }, { id: o2, label: "(b)" } ]
-    prompt: "Choose one"
+    prompt: "“…______](his/her)[in violation of Penal Code section 1320((a)/(b))]”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 1320((a)/(b))”?"
   - id: charged_with_convicted
     type: choice
     options: [ { id: o1, label: "charged with" }, { id: o2, label: "convicted of" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant was (charged with/convicted of) the commission of a…”: which?"
   - id: felony_misdemeanor
     type: choice
     options: [ { id: o1, label: felony }, { id: o2, label: misdemeanor } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…was (charged with/convicted of) the commission of a (felony/misdemeanor) in (this case/case number…”: which?"
   - id: this_case_case_number
     type: choice
     options: [ { id: o1, label: "this case" }, { id: o2, label: "case number ___" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…of) the commission of a (felony/misdemeanor) in (this case/case number ______)”: which?"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant willfully failed to appear within 14 days o…”?"

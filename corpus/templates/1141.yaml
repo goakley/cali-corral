@@ -15,7 +15,7 @@ questions:
   - id: sent
     type: multi
     options: [ { id: o1, label: sent }, { id: o2, label: brought } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…brought)[or knowingly caused obscene matter to be (sent/[or] brought) into California]”: which? (one or more)"
   - id: knowingly_caused_obscene_matter
     type: boolean
     prompt: "Include “or knowingly caused obscene matter to be (sent/[or] brought) into Cal…”?"
@@ -29,18 +29,18 @@ questions:
       - { id: o5, label: developed }
       - { id: o6, label: duplicated }
       - { id: o7, label: printed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant knowingly (possessed[,]/[or] prepared[,]/[or] published[,]/[or] produced[,]/[or]… obscene matter in California”: which? (one or more)"
   - id: distributed
     type: multi
     options:
       - { id: o1, label: distributed }
       - { id: o2, label: showed }
       - { id: o3, label: exchanged }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (distributed/[or] showed/[or] exchanged) obscene matter (to/with)…”: which? (one or more)"
   - id: with
     type: choice
     options: [ { id: o1, label: to }, { id: o2, label: with } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…(distributed/[or] showed/[or] exchanged) obscene matter (to/with) someone else”: which?"
   - id: element_1_alternative
     type: choice
     options:
@@ -55,8 +55,10 @@ questions:
       - { id: o1, label: "showed a person under the age of 18 years" }
       - id: o2
         label: "contained digitally altered or artificial intelligence-generated data depicting…"
-    prompt: "Which apply? (one or more)"
-  - { id: personally, type: boolean, prompt: "Include “personally”?" }
+    prompt: "Element 3: “When the defendant acted, (he/she) knew that the matter (showed a person under the age of 18 years/[or] contained digitally altered or… who was [personally]…”: which? (one or more)"
+  - id: personally
+    type: boolean
+    prompt: "Include the bracketed “personally” in Element 3: “…appears to be a person under the age of 18 years) who was [personally] engaging in or simulating…”?"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“When the defendant acted, (he/she) intended to (s…”)?"
@@ -66,7 +68,7 @@ questions:
       - { id: o1, label: "sell or distribute" }
       - { id: o2, label: "distribute, show, or exchange" }
       - { id: o3, label: distribute }
-    prompt: "Choose one"
+    prompt: "Element 4: “When the defendant acted, (he/she) intended to (sell or distribute/distribute, show, or exchange/distribute) the matter to someone else…”: which?"
   - id: for_money_other_commercial
     type: boolean
     prompt: "Include “for money or other commercial benefit”?"
@@ -74,7 +76,7 @@ questions:
   - id: m_m
     type: choice
     options: [ { id: o1, label: "M" }, { id: o2, label: m } ]
-    prompt: "Choose one"
+    prompt: "“[As used here, ](*M*/*m*)*atter* means any…”: which?"
   - id: you_may_consider_evidence
     type: boolean
     prompt: "Include “You may consider evidence of local community standards in deciding wh…”?"
@@ -84,7 +86,7 @@ questions:
       - id: o1
         label: "all persons under the age of 18 depicted in the matter are legally emancipated"
       - { id: o2, label: "it only shows lawful conduct between spouses" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[Matter is not considered obscene under the law if (all persons under the age of 18 depicted in the matter are legally emancipated/[or]….]”: which? (one or more)"
   - id: matter_is_not_considered
     type: boolean
     prompt: "Include “Matter is not considered obscene under the law if (all persons under…”?"
@@ -102,7 +104,7 @@ questions:
       - { id: o3, label: "anal intercourse" }
       - { id: o4, label: "anal oral copulation" }
       - { id: o5, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Sexual conduct* means actual or simulated (sexual intercourse/[or] oral copulation[,]/[or] anal intercourse[,]/[or] anal oral…. An act is simulated when it…”: which? (one or more)"
   - id: distribute_means_transfer_possession
     type: boolean
     prompt: "Include “To distribute means to transfer possession, whether or not the transf…”?"
@@ -121,11 +123,13 @@ questions:
       - { id: o4, label: dissemination }
       - { id: o5, label: distribution }
       - { id: o6, label: publicity }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…value, consider whether the circumstances of its (production[,]/presentation[,]/sale[,]/dissemination[,]/distribution[,]/publicity) indicate that the matter was…”: which? (one or more)"
   - id: in_deciding_matter_nature
     type: boolean
     prompt: "Include “In deciding the matter’s nature and whether it lacks serious literary…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…artistic, political, or scientific value, you may [also] consider whether the…”?"
   - id: in_deciding_whether_matter
     type: boolean
     prompt: "Include “In deciding whether the matter lacks serious literary, artistic, poli…”?"
@@ -141,11 +145,11 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: another_person_other_people
     type: choice
     options: [ { id: o1, label: "another person" }, { id: o2, label: "other people" } ]
-    prompt: "Choose one"
+    prompt: "“…the right to control it), either personally or through (another person/other people).]”: which?"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -155,7 +159,9 @@ questions:
   - id: defendant_is_not_guilty
     type: boolean
     prompt: "Include “The defendant is not guilty of this crime if (he/she) was engaging in…”?"
-  - { id: agent, type: boolean, prompt: "Include “or agent”?" }
+  - id: agent
+    type: boolean
+    prompt: "Include the bracketed “or agent” in “…is not guilty of this offense if (he/she) was a member [or agent] of a law enforcement or…”? (also used in 1 other place)"
   - id: person_is_agent_law
     type: boolean
     prompt: "Include “A person is an agent of a law enforcement or prosecuting agency if he…”?"

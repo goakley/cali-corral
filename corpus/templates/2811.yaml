@@ -20,25 +20,26 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…[in Count ______] with intentionally making and signing (a/an) (false/[or] inaccurate) (tax…”: which?"
+    articleFor: "false"
   - id: "false"
     type: multi
     options: [ { id: o1, label: "false" }, { id: o2, label: inaccurate } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Count ______] with intentionally making and signing (a/an) (false/[or] inaccurate) (tax return[,]/[or]…”: which? (one or more) (also used in 2 other places)"
   - id: tax_return
     type: multi
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
       - { id: o3, label: "other document" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…making and signing (a/an) (false/[or] inaccurate) (tax return[,]/[or] statement[,]/[or other] document) provided to the Franchise…”: which? (one or more) (also used in 4 other places)"
   - id: in_violation_revenue_taxation
     type: boolean
     prompt: "Include “in violation of Revenue and Taxation Code section 19705(a)(1)”?"
   - id: contained
     type: multi
     options: [ { id: o1, label: contained }, { id: o2, label: "was verified by" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The (tax return[,]/[or] statement[,]/[or other] document) (contained/[or] was verified by) a written declaration that…”: which? (one or more)"
   - id: although_people_must_prove
     type: boolean
     prompt: "Include “Although the People must prove that the statement was material, the P…”?"
@@ -48,11 +49,12 @@ questions:
       - { id: o1, label: return }
       - { id: o2, label: statement }
       - { id: o3, label: "other document" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…reasonable doubt that the defendant’s name is signed to a (return[,]/[or] statement[,]/[or other] document) filed with the Franchise Tax…”: which? (one or more)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…signed the document. [A document can be filed using (a/an) (computer modem[,]/[or]…”: which?"
+    articleFor: computer_modem
   - id: computer_modem
     type: multi
     options:
@@ -61,25 +63,27 @@ questions:
       - { id: o3, label: "optical disk" }
       - { id: o4, label: "facsimile machine" }
       - { id: o5, label: telephone }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…signed the document. [A document can be filed using (a/an) (computer modem[,]/[or] magnetic media[,]/[or] optical disk[,]/[or] facsimile….]]”: which? (one or more)"
   - id: document_can_be_filed
     type: boolean
     prompt: "Include “A document can be filed using (a/an) (computer modem[,]/[or] magnetic…”?"
   - id: if_people_prove_beyond
     type: boolean
     prompt: "Include “If the People prove beyond a reasonable doubt that the defendant’s na…”?"
-  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+  - id: additional
+    type: boolean
+    prompt: "Include the bracketed “additional” in “…have to prove the exact amount of (unreported income/[or] [additional] tax owed).]”?"
   - id: unreported_income
     type: multi
     options: [ { id: o1, label: "unreported income" }, { id: o2, label: "[additional] tax owed" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove the exact amount of (unreported income/[or] [additional] tax owed).]”: which? (one or more)"
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove the exact amount of (unreported incom…”?"
   - id: unreported
     type: multi
     options: [ { id: o1, label: unreported }, { id: o2, label: underreported } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove that the (unreported/[or] underreported) income came from illegal…”: which? (one or more)"
   - id: people_do_not_have_2
     type: boolean
     prompt: "Include “The People do not have to prove that the (unreported/[or] underreport…”?"

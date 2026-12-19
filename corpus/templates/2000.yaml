@@ -17,14 +17,16 @@ questions:
   - id: aided_abetted
     type: boolean
     prompt: "“committed the following crime[s] [or aided and abetted …]”: include “or aided and abetted”?"
-  - { id: solicited, type: boolean, prompt: "Include “or solicited”?" }
+  - id: solicited
+    type: boolean
+    prompt: "Include the bracketed “or” in “[s][[or] [aided and abetted] [or] [solicited] [or] [conspired…”? (also used in 1 other place)"
   - id: conspired_with_someone_else
     type: boolean
     prompt: "Include “conspired with someone else”?"
   - id: presented
     type: multi
     options: [ { id: o1, label: presented }, { id: o2, label: "caused to be presented" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (presented/[or] caused to be presented) a false or fraudulent claim…”: which? (one or more)"
   - id: theft
     type: multi
     options:
@@ -32,29 +34,29 @@ questions:
       - { id: o2, label: destruction }
       - { id: o3, label: damage }
       - { id: o4, label: conversion }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…falsely or fraudulently claimed payment for a loss due to (theft[,]/[or] destruction[,]/[or] damage[,]/[or] conversion) of (a motor vehicle[,]/[or]…”: which? (one or more)"
   - id: motor_vehicle
     type: multi
     options:
       - { id: o1, label: "a motor vehicle" }
       - { id: o2, label: "a motor vehicle part" }
       - { id: o3, label: "contents of a motor vehicle" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…destruction[,]/[or] damage[,]/[or] conversion) of (a motor vehicle[,]/[or] a motor vehicle part[,]/[or] contents of a motor vehicle)”: which? (one or more)"
   - id: prepared
     type: multi
     options:
       - { id: o1, label: prepared }
       - { id: o2, label: made }
       - { id: o3, label: "signed or subscribed" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (prepared[,]/[or] made[,]/[or] signed or subscribed) a document with the intent…”: which? (one or more)"
   - id: present_use_it
     type: multi
     options: [ { id: o1, label: "present or use it" }, { id: o2, label: "allow it to be presented" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…signed or subscribed) a document with the intent to (present or use it/[or] allow it to be presented) to support a false or…”: which? (one or more)"
   - id: made
     type: multi
     options: [ { id: o1, label: made }, { id: o2, label: "caused to be made" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (made/[or] caused to be made) a false or fraudulent claim…”: which? (one or more)"
   - { id: on_behalf, type: boolean, prompt: "Include “or on behalf of”?" }
   - id: element_1_alternative
     type: choice
@@ -66,7 +68,9 @@ questions:
       - { id: o5, label: "1E—submitted claim for health-care benefit not used" }
       - { id: o6, label: "1F—presented claim for health-care benefit undercharges" }
     prompt: "Which alternative for element 1?"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -74,7 +78,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -83,7 +87,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -93,15 +97,16 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…by requesting payment under a contract of insurance for (a/an) ((loss/[or] injury)/health-ca…”: which?"
+    articleFor: loss_injury_health_care
   - id: loss
     type: multi
     options: [ { id: o1, label: loss }, { id: o2, label: injury } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“*claims, makes, or presents a claim for payment*(a/an)((loss/[or] injury)/health-care benefit)”: which? (one or more)"
   - id: loss_injury_health_care
     type: choice
     options: [ { id: o1, label: "(loss/[or] injury)" }, { id: o2, label: "health-care benefit" } ]
-    prompt: "Choose one"
+    prompt: "“…payment under a contract of insurance for (a/an) ((loss/[or] injury)/health-care benefit).”: which?"
   - id: claim_for_payment_health
     type: boolean
     prompt: "Include “A claim for payment of a health-care benefit includes a claim submitt…”?"

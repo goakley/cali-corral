@@ -14,7 +14,7 @@ questions:
   - id: state_prison_county_jail
     type: choice
     options: [ { id: o1, label: "state prison" }, { id: o2, label: "county jail" } ]
-    prompt: "Choose one"
+    prompt: "“[in Count ______][in a (state prison/county jail)][in violation of Penal Code…”: which? (also used in 1 other place)"
   - id: in_state_prison_county
     type: boolean
     prompt: "Include “in a (state prison/county jail)”?"
@@ -25,29 +25,31 @@ questions:
   - id: burn
     type: multi
     options: [ { id: o1, label: burn }, { id: o2, label: destroy } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…commit acts of force or violence[,]/[or] urged others to (burn/[or] destroy) property)”: which? (one or more)"
   - id: did_act_engaged
     type: multi
     options:
       - { id: o1, label: "did an act [or engaged in conduct] that encouraged a riot" }
       - { id: o2, label: "urged others to commit acts of force or violence" }
       - { id: o3, label: "urged others to (burn/[or] destroy) property" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (did an act [or engaged in conduct] that encouraged a riot[,]/[or] urged others to…”: which? (one or more)"
   - id: burned
     type: multi
     options: [ { id: o1, label: burned }, { id: o2, label: destroyed } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…of force or violence would happen/[or] property would be (burned/[or] destroyed))”: which? (one or more)"
   - id: acts_force_violence
     type: multi
     options:
       - { id: o1, label: "acts of force or violence would happen" }
       - { id: o2, label: "property would be (burned/[or] destroyed)" }
-    prompt: "Which apply? (one or more)"
-  - { id: conduct, type: boolean, prompt: "Include “or conduct”?" }
+    prompt: "Element 2: “…that produced a clear, present, and immediate danger that (acts of force or violence would happen/[or] property would be (burned/[or] destroyed))”: which? (one or more)"
+  - id: conduct
+    type: boolean
+    prompt: "Include the bracketed “or conduct” in Element 4: “As a result of the defendant’s action [or conduct], a riot occurred [in a…”?"
   - id: state_prison
     type: multi
     options: [ { id: o1, label: "state prison" }, { id: o2, label: "county jail" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…peace may happen in any place of confinement, including a (state prison/[or] county jail).]”: which? (one or more)"
   - id: disturbance_public_peace_may
     type: boolean
     prompt: "Include “A disturbance of the public peace may happen in any place of confinem…”?"
@@ -62,7 +64,7 @@ questions:
         label: "protracted loss or impairment of function of any bodily member or organ"
       - { id: o5, label: "a wound requiring extensive suturing" }
       - { id: o6, label: "serious disfigurement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Such an injury may include[, but is not limited to]: (loss of consciousness/concussion/bone fracture/protracted loss or impairment of….”: which? (one or more)"
   - { id: unlawfully, type: boolean, prompt: "Include “and unlawfully”?" }
   - id: commit_acts_force_violence
     type: boolean

@@ -23,7 +23,7 @@ questions:
     options:
       - { id: o1, label: "to insult, humiliate, or intimidate that person for a sexual purpose" }
       - { id: o2, label: "to physically harm the person for a sexual purpose" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…abuse* includes touching a person’s intimate part[s] (to insult, humiliate, or intimidate that person for a sexual purpose/[or] to….]”: which? (one or more)"
   - id: sexual_abuse_includes_touching
     type: boolean
     prompt: "Include “Sexual abuse includes touching a person’s intimate part[s] (to insult…”?"

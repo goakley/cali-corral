@@ -16,7 +16,7 @@ questions:
   - id: entered
     type: multi
     options: [ { id: o1, label: entered }, { id: o2, label: "was entering" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “An intruder unlawfully and forcibly (entered/[or] was entering) the defendant’s home”: which? (one or more) (also used in 1 other place)"
   - { id: reasonably_believed, type: boolean, prompt: "Include “or reasonably believed”?" }
   - id: great_bodily_injury_means
     type: boolean

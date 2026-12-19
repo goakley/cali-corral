@@ -14,7 +14,7 @@ questions:
   - id: building
     type: multi
     options: [ { id: o1, label: building }, { id: o2, label: structure } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A (building/[or] structure) is *inhabited* if someone…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 647(i)”?"

@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised September 2018, March 2023, February 2025, February 2026"
-  body_sha256: c64579e99897d1ab86bae5efc29afd52fe5983ea3e127f3e7bc12c08e189bc81
+  body_sha256: "c64579e99897d1ab86bae5efc29afd52fe5983ea3e127f3e7bc12c08e189bc81"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -20,7 +20,7 @@ questions:
       - { id: o1, label: counseled }
       - { id: o2, label: helped }
       - { id: o3, label: caused }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “[or (counseled[,]/[or] helped[,]/[or] caused) the attempted burning of](a…”: which? (one or more)"
   - id: counseled_helped_caused_attempted
     type: boolean
     prompt: "Include “or (counseled[,]/[or] helped[,]/[or] caused) the attempted burning of”?"
@@ -30,14 +30,14 @@ questions:
       - { id: o1, label: "a structure" }
       - { id: o2, label: "forest land" }
       - { id: o3, label: property }
-    prompt: "Choose one"
+    prompt: "Element 1: “…helped[,]/[or] caused) the attempted burning of] (a structure/forest land/property)”: which? (also used in 1 other place)"
   - id: structure
     type: multi
     options:
       - { id: o1, label: structure }
       - { id: o2, label: "forest land" }
       - { id: o3, label: property }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…highly probable consequences would be the burning of the (structure/[or] forest land/[or] property) or when he or she acts with…”: which? (one or more)"
   - id: building_bridge_tunnel_power
     type: choice
     options:
@@ -46,7 +46,7 @@ questions:
       - { id: o3, label: tunnel }
       - { id: o4, label: "power plant" }
       - { id: o5, label: "commercial or public tent" }
-    prompt: "Choose one"
+    prompt: "“[A *structure* is any (building/bridge/tunnel/power plant/commercial or public tent).]”: which?"
   - id: structure_is_any_building
     type: boolean
     prompt: "Include “A structure is any (building/bridge/tunnel/power plant/commercial or…”?"

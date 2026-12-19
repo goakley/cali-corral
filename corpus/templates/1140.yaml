@@ -24,7 +24,7 @@ questions:
       - { id: o2, label: sending }
       - { id: o3, label: distributing }
       - { id: o4, label: "offering to exhibit or distribute" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (exhibiting[,]/sending[,]/distributing[,]/[or] offering to exhibit or distribute) harmful material to a minor…”: which? (one or more)"
   - id: person_defendant_believed_was
     type: boolean
     prompt: "Include “or to a person the defendant believed was a minor”?"
@@ -45,7 +45,7 @@ questions:
       - { id: o3, label: "caused to be sent" }
       - { id: o4, label: distributed }
       - { id: o5, label: "offered to exhibit or distribute" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (exhibited[,]/sent[,]/caused to be sent[,]/distributed[,]/[or] offered to exhibit or… harmful material depicting a…”: which? (one or more) (also used in 1 other place)"
   - id: book_magazine_newspaper
     type: multi
     options:
@@ -57,7 +57,7 @@ questions:
       - id: o4
         label: "any recording, transcription, or mechanical, chemical, or electrical reproducti…"
       - { id: o5, label: "any other articles, equipment, machines, or materials" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Material,* as used in this instruction, means any (book, magazine, newspaper, video recording, or other printed or written…. [*Material* includes live…”: which? (one or more)"
   - id: material_includes_live_recorded
     type: boolean
     prompt: "Include “Material includes live or recorded telephone messages when transmitte…”?"
@@ -85,7 +85,7 @@ questions:
       - { id: o4, label: dissemination }
       - { id: o5, label: distribution }
       - { id: o6, label: publicity }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…value, consider whether the circumstances of its (production[,]/presentation[,]/sale[,]/dissemination[,]/distribution[,]/publicity) indicate that the material…”: which? (one or more)"
   - id: in_deciding_material_nature
     type: boolean
     prompt: "Include “In deciding the material’s nature and whether it lacks serious litera…”?"

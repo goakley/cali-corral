@@ -28,7 +28,7 @@ questions:
       - { id: o4, label: persuaded }
       - { id: o5, label: induced }
       - { id: o6, label: coerced }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (promoted/[or] employed/[or] used/[or] persuaded/[or] induced/[or] coerced) a minor who was under…”: which? (one or more)"
   - id: minor_age
     type: choice
     options: [ { id: o1, label: "18" }, { id: o2, label: "14" } ]
@@ -42,11 +42,11 @@ questions:
       - { id: o4, label: persuading }
       - { id: o5, label: inducing }
       - { id: o6, label: coercing }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant knew that (he/she) was (promoting/[or] employing/[or] using/[or] persuading/[or] inducing/[or] coercing) a minor of that age to pose…”: which? (one or more)"
   - id: parent
     type: multi
     options: [ { id: o1, label: parent }, { id: o2, label: guardian } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant was the (parent/[or] guardian) in control of a minor who…”: which? (one or more)"
   - id: element_1_alternative
     type: choice
     options:
@@ -66,14 +66,14 @@ questions:
   - id: m_m
     type: choice
     options: [ { id: o1, label: "M" }, { id: o2, label: m } ]
-    prompt: "Choose one"
+    prompt: "“[As used here, ](*M*/*m*)*atter* means any…”: which?"
   - id: in_which_all
     type: multi
     options:
       - id: o1
         label: "in which all of the persons depicted under the age of 18 are legally emancipated"
       - { id: o2, label: "that only depicts lawful conduct between spouses" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of this instruction *matter* does not include material (in which all of the persons depicted under the age of 18 are legally….]”: which? (one or more)"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction matter does not include material…”?"
@@ -88,7 +88,7 @@ questions:
       - { id: o3, label: "anal intercourse" }
       - { id: o4, label: "anal oral copulation" }
       - { id: o5, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Sexual conduct* means actual or simulated (sexual intercourse/[or] oral copulation[,]/[or] anal intercourse[,]/[or] anal oral…. An act is simulated when it…”: which? (one or more)"
   - id: use_for_commercial_purposes
     type: boolean
     prompt: "Include “Use for commercial purposes includes intending to trade the matter de…”?"

@@ -14,18 +14,18 @@ questions:
   - id: drinking_consuming
     type: choice
     options: [ { id: o1, label: drinking }, { id: o2, label: consuming } ]
-    prompt: "Choose one"
+    prompt: "“[in Count ______](purchasing/[or] (drinking/consuming))[in violation of Business…”: which?"
   - id: purchasing
     type: multi
     options: [ { id: o1, label: purchasing }, { id: o2, label: "(drinking/consuming)" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (purchasing/[or] (drinking/consuming)) an alcoholic beverage when…”: which? (one or more)"
   - id: in_violation_business_professions
     type: boolean
     prompt: "Include “in violation of Business and Professions Code section 25658(b)”?"
   - id: drank_consumed
     type: choice
     options: [ { id: o1, label: drank }, { id: o2, label: consumed } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (drank/consumed) an alcoholic beverage at a…”: which?"
   - id: element_1_alternative
     type: choice
     options: [ { id: o1, label: "1A—purchased" }, { id: o2, label: "1B—drank or consumed" } ]

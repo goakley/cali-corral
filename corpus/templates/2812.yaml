@@ -14,7 +14,7 @@ questions:
   - id: "false"
     type: multi
     options: [ { id: o1, label: "false" }, { id: o2, label: fraudulent } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[in Count ______](supplying (false/[or] fraudulent) information/[or]…”: which? (one or more) (also used in 4 other places)"
   - id: making
     type: multi
     options:
@@ -22,19 +22,21 @@ questions:
       - { id: o2, label: verifying }
       - { id: o3, label: signing }
       - { id: o4, label: rendering }
-    prompt: "Which apply? (one or more)"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "“…______](supplying (false/[or] fraudulent) information/[or] (making[,]/[or] verifying [,]/[or] signing[,]/[or] rendering) [a] (false/[or] fraudulent)…”: which? (one or more)"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…verifying [,]/[or] signing[,]/[or] rendering) [a] (false/[or] fraudulent) (tax…”?"
   - id: tax_return_s
     type: multi
     options: [ { id: o1, label: "tax return[s]" }, { id: o2, label: "statement[s]" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…signing[,]/[or] rendering) [a] (false/[or] fraudulent) (tax return[s]/[or] statement[s]))[in violation of Revenue and…”: which? (one or more)"
   - id: supplying_false_fraudulent
     type: multi
     options:
       - { id: o1, label: "supplying (false/[or] fraudulent) information" }
       - id: o2
         label: "(making[,]/[or] verifying [,]/[or] signing[,]/[or] rendering) [a] (false/[or] f…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (supplying (false/[or] fraudulent) information/[or] (making[,]/[or] verifying… to the Franchise Tax Board…”: which? (one or more)"
   - id: in_violation_revenue_taxation
     type: boolean
     prompt: "Include “in violation of Revenue and Taxation Code section 19706”?"
@@ -45,51 +47,55 @@ questions:
       - { id: o2, label: verified }
       - { id: o3, label: signed }
       - { id: o4, label: rendered }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “(supplied information/[or] (made[,]/[or] verified[,]/[or] signed[,]/[or] rendered))[a](tax return[s]/[or]…”: which? (one or more) (also used in 1 other place)"
   - id: supplied_information
     type: multi
     options:
       - { id: o1, label: "supplied information" }
       - { id: o2, label: "(made[,]/[or] verified[,]/[or] signed[,]/[or] rendered)" }
-    prompt: "Which apply? (one or more)"
-  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+    prompt: "Element 1: “The defendant (supplied information/[or] (made[,]/[or] verified[,]/[or] signed[,]/[or] rendered)) [a] (tax return[s]/[or]…”: which? (one or more)"
+  - id: a_2
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 1: “…(made[,]/[or] verified[,]/[or] signed[,]/[or] rendered)) [a] (tax return[s]/[or]…”?"
   - id: tax_return_s_2
     type: multi
     options: [ { id: o1, label: "tax return[s]" }, { id: o2, label: "statement[s] provided" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…verified[,]/[or] signed[,]/[or] rendered)) [a] (tax return[s]/[or] statement[s] provided) to the Franchise Tax Board”: which? (one or more)"
   - id: information
     type: multi
     options:
       - { id: o1, label: information }
       - { id: o2, label: "tax return" }
       - { id: o3, label: statement }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The (information[,]/[or] tax return[,]/[or] statement) was (false/[or] fraudulent)”: which? (one or more)"
   - id: tax_return
     type: multi
     options: [ { id: o1, label: "tax return" }, { id: o2, label: statement } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…verified[,]/[or] signed[,]/[or] rendered) the (tax return/[or] statement), (he/she) knew that it…”: which? (one or more)"
   - id: element_3_alternative
     type: choice
     options: [ { id: o1, label: "3A—information" }, { id: o2, label: "3B—tax return or statement" } ]
     prompt: "Which alternative for element 3?"
-  - { id: additional, type: boolean, prompt: "Include “additional”?" }
+  - id: additional
+    type: boolean
+    prompt: "Include the bracketed “additional” in “…have to prove the exact amount of (unreported income/[or] [additional] tax owed). The People must…”? (also used in 1 other place)"
   - id: unreported_income
     type: multi
     options: [ { id: o1, label: "unreported income" }, { id: o2, label: "[additional] tax owed" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove the exact amount of (unreported income/[or] [additional] tax owed). The People must prove…”: which? (one or more)"
   - id: failed_report_income
     type: multi
     options:
       - { id: o1, label: "failed to report income" }
       - { id: o2, label: "owed [additional] taxes" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…must prove beyond a reasonable doubt that the defendant (failed to report income/[or] owed [additional] taxes).]”: which? (one or more)"
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove the exact amount of (unreported incom…”?"
   - id: unreported
     type: multi
     options: [ { id: o1, label: unreported }, { id: o2, label: underreported } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove that the (unreported/[or] underreported) income came from illegal…”: which? (one or more)"
   - id: people_do_not_have_2
     type: boolean
     prompt: "Include “The People do not have to prove that the (unreported/[or] underreport…”?"

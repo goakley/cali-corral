@@ -12,15 +12,17 @@ review: "machine-checked"
 questions:
   - { id: attempting_commit, type: boolean, prompt: "Include “or attempting to commit”?" }
   - { id: attempted_robbery, type: boolean, prompt: "Include “or attempted robbery”?" }
-  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “…(has/have) successfully escaped from the scene[,] [and] (is/are) no longer being…”? (also used in 1 other place)"
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
+    prompt: "“(He/She/They) (is/are) not or (is/are) no longer being chased(;…”: which?"
   - id: and_2
     type: multi
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…(has/have) unchallenged possession of the property(; [and]/.)]”: which? (one or more)"
   - id: he_she_they_has
     type: boolean
     prompt: "Include “(He/She/They) (has/have) unchallenged possession of the property(; [a…”?"
@@ -31,7 +33,9 @@ questions:
     type: boolean
     prompt: "Give the paragraph beginning “The crime of robbery [or attempted robbery] continues until…”?"
   - { id: attempted_burglary, type: boolean, prompt: "Include “or attempted burglary”?" }
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…(has/have) successfully escaped from the scene[,] [and] (is/are) no longer…”?"
   - id: has_have_unchallenged_possession
     type: boolean
     prompt: "Include “, and (has/have) unchallenged possession of the property”?"
@@ -39,7 +43,9 @@ questions:
     type: boolean
     prompt: "Include “The crime of burglary [or attempted burglary] continues until the per…”?"
   - { id: attempted, type: boolean, prompt: "Include “or attempted ___”?" }
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: choice_2
+    type: boolean
+    prompt: "Include the bracketed “,” in “…(has/have) successfully escaped from the scene[,] [and] (is/are) no longer…”?"
   - id: is_are_no_longer
     type: boolean
     prompt: "Include “, and (is/are) no longer in continuous physical control of the person…”?"

@@ -7,14 +7,16 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2012, March 2024*"
-  body_sha256: fe9d6dce6ed1961d0eb4b6dc6146104385699e364a1909ff938f862ad4a8cf43
+  body_sha256: "fe9d6dce6ed1961d0eb4b6dc6146104385699e364a1909ff938f862ad4a8cf43"
 review: "machine-checked"
 questions:
-  - { id: omission, type: boolean, prompt: "Include “or omission”?" }
+  - id: omission
+    type: boolean
+    prompt: "Include the bracketed “or omission” in “…of (injury/______ <insert other description>). An act [or omission] causes (injury/______…”?"
   - id: injury
     type: choice
     options: [ { id: o1, label: injury }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“[There may be more than one cause of (injury/______ <insert other description>). An act [or omission] causes…”: which? (also used in 3 other places)"
   - id: there_may_be_more
     type: boolean
     prompt: "Include “There may be more than one cause of (injury/___). An act [or omission…”?"

@@ -7,23 +7,23 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: da2c4ed984287003882a2102e0447cecadab052a6ac4c14768a9094dd78da4e3
+  body_sha256: "da2c4ed984287003882a2102e0447cecadab052a6ac4c14768a9094dd78da4e3"
 review: "machine-checked"
 questions:
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "“If you decide that (the/a) defendant is guilty of first…”: which?"
   - id: this_these
     type: choice
     options: [ { id: o1, label: this }, { id: o2, label: these } ]
-    prompt: "Choose one"
+    prompt: "“…actual killer acted with the intent to kill in order for (this/these) special circumstance[s] to…”: which? (also used in 2 other places)"
   - id: aider_abettor
     type: multi
     options:
       - { id: o1, label: "an aider and abettor" }
       - { id: o2, label: "a member of a conspiracy" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…actual killer but who is guilty of first degree murder as (an aider and abettor/[or] a member of a conspiracy), the People must prove that…”: which? (one or more)"
   - id: if_you_decide_that
     type: boolean
     prompt: "Include “If you decide that the defendant is guilty of first degree murder, bu…”?"

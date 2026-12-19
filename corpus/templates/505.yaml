@@ -28,49 +28,55 @@ questions:
       - { id: o2, label: manslaughter }
       - { id: o3, label: "attempted murder" }
       - { id: o4, label: "attempted voluntary manslaughter" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is not guilty of (murder/[or] manslaughter/attempted murder/[or] attempted voluntary manslaughter) if (he/she) was justified in…”: which? (one or more) (also used in 1 other place)"
   - id: killing_attempting_kill
     type: choice
     options: [ { id: o1, label: killing }, { id: o2, label: "attempting to kill" } ]
-    prompt: "Choose one"
+    prompt: "“…voluntary manslaughter) if (he/she) was justified in (killing/attempting to kill) someone in (self-defense/[or]…”: which?"
   - id: self_defense
     type: multi
     options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…deciding whether the defendant was justified in acting in (self-defense/[or] defense of another).]”: which? (one or more)"
   - id: he_she
     type: multi
     options:
       - { id: o1, label: "he/she" }
       - { id: o2, label: "someone else" }
       - { id: o3, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant reasonably believed that (he/she/[or] someone else/[or] ______ <insert name or description of third party>) was in imminent danger of…”: which? (one or more)"
   - id: under_circumstances_in_which
     type: choice
     options:
       - { id: o1, label: "___" }
       - id: o2
         label: "___ under circumstances in which (he/she) reasonably believed that (he/she) would…"
-    prompt: "Choose one"
+    prompt: "Element 1: “…party>)was[or was in imminent danger of being a victim of (______ <insert inherently forcible and atrocious crime such as rape or…]”: which?"
   - id: was_in_imminent_danger
     type: boolean
     prompt: "Include “or was in imminent danger of being a victim of (___/under circumstanc…”?"
   - id: himself_herself
     type: multi
     options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
-    prompt: "Which apply? (one or more)"
-  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
-  - { id: deadly, type: boolean, prompt: "Include “deadly”?" }
+    prompt: "“…was imminent danger of death or great bodily injury to (himself/herself/[or] someone else). Defendant’s belief must…”: which? (one or more)"
+  - id: attempted
+    type: boolean
+    prompt: "Include the bracketed “attempted” in “…If the defendant used more force than was reasonable, the [attempted] killing was not justified.”? (also used in 1 other place)"
+  - id: deadly
+    type: boolean
+    prompt: "Include the bracketed “deadly” in “[Danger is *imminent* if, when the defendant used [deadly] force, the danger actually…”?"
   - id: danger_is_imminent_if
     type: boolean
     prompt: "Include “Danger is imminent if, when the defendant used [deadly] force, the da…”?"
   - id: he_she_2
     type: multi
     options: [ { id: o1, label: "he/she" }, { id: o2, label: "someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The defendant’s belief that (he/she/[or] someone else) was threatened may be…”: which? (one or more)"
   - id: defendant_belief_that_he
     type: boolean
     prompt: "Include “The defendant’s belief that (he/she/[or] someone else) was threatened…”?"
-  - { id: others, type: boolean, prompt: "Include “or others”?" }
+  - id: others
+    type: boolean
+    prompt: "Include the bracketed “or others” in “…of decedent/victim> threatened or harmed the defendant [or others] in the past, you may…”?"
   - id: if_you_find_that
     type: boolean
     prompt: "Include “If you find that ___ threatened or harmed the defendant [or others] i…”?"
@@ -89,7 +95,7 @@ questions:
       - { id: o1, label: death }
       - { id: o2, label: "great bodily injury" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…necessary, to pursue an assailant until the danger of (death/great bodily injury/______ <insert forcible and atrocious crime>) has passed. This is so even…”: which?"
   - id: defendant_is_not_required
     type: boolean
     prompt: "Include “A defendant is not required to retreat. He or she is entitled to stan…”?"

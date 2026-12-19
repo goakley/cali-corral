@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: d4c3a7c2db939fc2ae8da923d0c1687284c987f44192884f9ee3be46ca2df7d2
+  body_sha256: "d4c3a7c2db939fc2ae8da923d0c1687284c987f44192884f9ee3be46ca2df7d2"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -21,7 +21,7 @@ questions:
       - { id: o2, label: encouraged }
       - { id: o3, label: induced }
       - { id: o4, label: intimidated }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant voluntarily (asked/[or] encouraged /[or] induced/[or] intimidated) a minor to commit the crime…”: which? (one or more)"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“At the time of the offense, the minor was 16 or 1…”)?"
@@ -31,7 +31,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…offense>, please refer to the separate instructions that I (will give/have given) you on that crime.”: which?"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Give the paragraph beginning “If you find the defendant guilty of solicitation, you must…”?"

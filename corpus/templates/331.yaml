@@ -7,35 +7,46 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2022"
-  body_sha256: b58262ae554071d0f51fdd95d80f88d8dcdd7afe3e7f19d93aa4804b9dd5d70a
+  body_sha256: "b58262ae554071d0f51fdd95d80f88d8dcdd7afe3e7f19d93aa4804b9dd5d70a"
 review: "machine-checked"
 questions:
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “(developmental disability[,]/[or] [a] (cognitive[,]/[or]…”?"
   - id: cognitive
     type: multi
     options:
       - { id: o1, label: cognitive }
       - { id: o2, label: mental }
       - { id: o3, label: communication }
-    prompt: "Which apply? (one or more)"
+    prompt: "“(developmental disability[,]/[or] [a] (cognitive[,]/[or] mental[,]/[or] communication) impairment)”: which? (one or more) (also used in 2 other places)"
   - id: developmental_disability
     type: multi
     options:
       - { id: o1, label: "developmental disability" }
       - { id: o2, label: "[a] (cognitive[,]/[or] mental[,]/[or] communication) impairment" }
-    prompt: "Which apply? (one or more)"
-  - { id: a_2, type: boolean, prompt: "Include “a”?" }
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: a_3, type: boolean, prompt: "Include “a”?" }
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+    prompt: "“In evaluating the testimony of a person with a (developmental disability[,]/[or] [a] (cognitive[,]/[or] mental[,]/[or]…, consider all of the factors…”: which? (one or more) (also used in 2 other places)"
+  - id: a_2
+    type: boolean
+    prompt: "Include the bracketed “a” in “(developmental disability[,]/[or] [a] (cognitive[,]/[or]…”?"
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…mental[,]/[or] communication) impairment)[,] may perform differently as a…”?"
+  - id: a_3
+    type: boolean
+    prompt: "Include the bracketed “a” in “(developmental disability[,]/[or] [a] (cognitive[,]/[or]…”?"
+  - id: choice_2
+    type: boolean
+    prompt: "Include the bracketed “,” in “…mental[,]/[or] communication) impairment)[,] solely because he or she has…”?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…impairment)[,] solely because he or she has such (a/an) (disability/[or] impairment).”: which?"
+    articleFor: disability
   - id: disability
     type: multi
     options: [ { id: o1, label: disability }, { id: o2, label: impairment } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…impairment)[,] solely because he or she has such (a/an) (disability/[or] impairment).”: which? (one or more)"
 body:
   - - "In evaluating the testimony of a person with a "
     - any: developmental_disability

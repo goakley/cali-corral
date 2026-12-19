@@ -21,14 +21,14 @@ questions:
       - { id: o2, label: made }
       - { id: o3, label: manufactured }
       - { id: o4, label: "disposed of" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (possessed/made/manufactured/disposed of) flammable or combustible…”: which?"
   - id: structure_forest_land_property
     type: choice
     options:
       - { id: o1, label: "a structure" }
       - { id: o2, label: "forest land" }
       - { id: o3, label: property }
-    prompt: "Choose one"
+    prompt: "Element 2: “…to use the material or device to set fire to or burn (a structure/forest land/property)”: which?"
   - id: it_is_not_device
     type: boolean
     prompt: "Include “It is not a device commercially manufactured primarily for illuminati…”?"
@@ -43,7 +43,7 @@ questions:
       - { id: o3, label: tunnel }
       - { id: o4, label: "power plant" }
       - { id: o5, label: "commercial or public tent" }
-    prompt: "Choose one"
+    prompt: "“[A *structure* means any (building/bridge/tunnel/power plant/commercial or public tent).]”: which?"
   - id: structure_means_any_building
     type: boolean
     prompt: "Include “A structure means any (building/bridge/tunnel/power plant/commercial…”?"
@@ -59,7 +59,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

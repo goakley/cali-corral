@@ -10,11 +10,13 @@ source:
   body_sha256: "6b0f99795755ef831f036715050b7a92698a70e17868c66d79d46c0f856381a5"
 review: "machine-checked"
 questions:
-  - { id: about, type: boolean, prompt: "Include “or about”?" }
+  - id: about
+    type: boolean
+    prompt: "Include the bracketed “or about” in “It is alleged that the crime[s] occurred on [or about] ______ <insert alleged…”?"
   - id: it_they
     type: choice
     options: [ { id: o1, label: it }, { id: o2, label: they } ]
-    prompt: "Choose one"
+    prompt: "“…took place exactly on (that/those) day[s] but only that (it/they) happened reasonably close to…”: which?"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
   - { id: day_plural, type: boolean, prompt: "Include the “s” in “day[s]”?" }
 body:

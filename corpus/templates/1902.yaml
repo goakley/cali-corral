@@ -15,12 +15,14 @@ questions:
   - id: handwriting_seal
     type: choice
     options: [ { id: o1, label: handwriting }, { id: o2, label: seal } ]
-    prompt: "Choose one"
+    prompt: "“…the defendant guilty of forging [or counterfeiting] the (handwriting/seal) of another person, you must…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 470(b)”?"
   - { id: counterfeited, type: boolean, prompt: "Include “or counterfeited”?" }
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -28,7 +30,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -37,7 +39,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -57,7 +59,7 @@ questions:
       - { id: o5, label: "cashier’s check" }
       - { id: o6, label: "traveler’s check" }
       - { id: o7, label: "money order" }
-    prompt: "Choose one"
+    prompt: "“…you must then decide whether the value of the ______ (check/bond/bank bill/note/cashier’s check/traveler’s check/money order) was more than $950. If you…”: which? (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of forging [or counterfeiting] the (…”?"

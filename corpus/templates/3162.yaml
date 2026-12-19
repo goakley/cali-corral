@@ -10,7 +10,9 @@ source:
   body_sha256: "afcb568cf29ad16b286530aa7dec7265075824ce7cea59ba23f7520ce6492043"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…defendant guilty of the crime[s] charged in Count[s] ______[,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -23,7 +25,7 @@ questions:
     options:
       - { id: o1, label: "under the age of 5 years" }
       - { id: o2, label: "70 years of age or older" }
-    prompt: "Choose one"
+    prompt: "“…inflicted great bodily injury on someone who was (under the age of 5 years/70 years of age or older). [You must decide whether…”: which? (also used in 1 other place)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
@@ -49,7 +51,7 @@ questions:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
       - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “He or she intended to, and did in fact, (aid, facilitate, promote, encourage, or instigate the commission of the crime/[or]…”: which? (one or more)"
   - id: person_is_accomplice_if
     type: boolean
     prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"

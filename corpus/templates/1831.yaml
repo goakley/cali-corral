@@ -21,27 +21,29 @@ questions:
     type: boolean
     prompt: "Include “in violation of Penal Code section 523”?"
   - { id: other_writing, type: boolean, prompt: "Include “or other writing”?" }
-  - { id: writing, type: boolean, prompt: "Include “or writing”?" }
+  - id: writing
+    type: boolean
+    prompt: "Include the bracketed “or writing” in “[The threat can be directly stated in the letter [or writing] or can be implied by the…”? (also used in 5 other places)"
   - id: other_person_someone
     type: multi
     options:
       - { id: o1, label: "the other person or someone else" }
       - { id: o2, label: "the property of the other person or someone else" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…writing], the defendant threatened to unlawfully injure (the other person or someone else/[or] the property of the other person or someone else)”: which? (one or more)"
   - id: that_person_relative_family
     type: boolean
     prompt: "Include “, or that person’s relative or family member,”?"
   - id: him_her_any_them
     type: choice
     options: [ { id: o1, label: him }, { id: o2, label: her }, { id: o3, label: "any of them" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…relative or family member,][or to expose or connect (him/her/any of them) with a (disgrace[,]/[or]…”: which?"
   - id: disgrace
     type: multi
     options:
       - { id: o1, label: disgrace }
       - { id: o2, label: crime }
       - { id: o3, label: deformity }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…to expose or connect (him/her/any of them) with a (disgrace[,]/[or] crime[,]/[or] deformity)]”: which? (one or more)"
   - id: expose_connect_him_her
     type: boolean
     prompt: "Include “or to expose or connect (him/her/any of them) with a (disgrace[,]/[or…”?"
@@ -52,13 +54,15 @@ questions:
       - { id: o2, label: "2B—threatened to accuse of crime" }
       - { id: o3, label: "2C—threatened to expose secret" }
     prompt: "Which alternative for element 2?"
-  - { id: property, type: boolean, prompt: "Include “or property”?" }
+  - id: property
+    type: boolean
+    prompt: "Include the bracketed “or property” in Element 3: “[or writing](money [or property]/[or] the performance of an…”? (also used in 2 other places)"
   - id: money_property
     type: multi
     options:
       - { id: o1, label: "money [or property]" }
       - { id: o2, label: "the performance of an official act" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…[or writing], the defendant intended to use fear to obtain (money [or property]/[or] the performance of an official act) with the other person’s…”: which? (one or more)"
   - id: threat_can_be_directly
     type: boolean
     prompt: "Include “The threat can be directly stated in the letter [or writing] or can b…”?"
@@ -71,7 +75,7 @@ questions:
       - { id: o1, label: written }
       - { id: o2, label: dictated }
       - { id: o3, label: composed }
-    prompt: "Choose one"
+    prompt: "“…does not need to be signed and does not need to have been (written/dictated/composed) by the defendant.]”: which?"
   - id: letter_writing_does_not
     type: boolean
     prompt: "Include “The letter [or writing] does not need to be signed and does not need…”?"
@@ -83,7 +87,7 @@ questions:
     options:
       - { id: o1, label: "give the defendant money [or property]" }
       - { id: o2, label: "do an official act" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[It is not required that the intended recipient actually (give the defendant money [or property]/[or] do an official act).]”: which? (one or more)"
   - id: it_is_not_required
     type: boolean
     prompt: "Include “It is not required that the intended recipient actually (give the def…”?"
@@ -95,7 +99,7 @@ questions:
     options:
       - { id: o1, label: "give the defendant money[or property]" }
       - { id: o2, label: "do an official act" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…interest so greatly that he or she would be likely to (give the defendant money[or property]/[or] do an official act) to prevent the fact from…”: which? (one or more)"
   - id: secret_is_fact_that
     type: boolean
     prompt: "Give the paragraph beginning “A secret is a fact that:”?"

@@ -37,7 +37,7 @@ questions:
   - id: property
     type: multi
     options: [ { id: o1, label: property }, { id: o2, label: merchandise } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…committed grand theft if the sum of the value of all (property/[or] merchandise) [referenced in Count ______]…”: which? (one or more)"
   - id: referenced_in_count
     type: boolean
     prompt: "Include “referenced in Count ___”?"
@@ -53,7 +53,7 @@ questions:
       - { id: o1, label: "an automobile" }
       - { id: o2, label: "a horse" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[Theft of (an automobile/a horse/______ <insert other item listed in statute>) is grand theft if the value…”: which?"
   - id: theft_automobile_horse_is
     type: boolean
     prompt: "Include “Theft of (an automobile/a horse/___) is grand theft if the value of t…”?"
@@ -63,7 +63,7 @@ questions:
   - id: fruit_nuts
     type: choice
     options: [ { id: o1, label: fruit }, { id: o2, label: nuts }, { id: o3, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“[Theft of (fruit/nuts/______ <insert other item listed in statute>) worth more than $950 is…”: which?"
   - id: theft_fruit_nuts_worth
     type: boolean
     prompt: "Include “Theft of (fruit/nuts/___) worth more than $950 is grand theft.”?"
@@ -74,15 +74,15 @@ questions:
       - { id: o2, label: shellfish }
       - { id: o3, label: "aquacultural products" }
       - { id: o4, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[Theft of (fish/shellfish/aquacultural products/______ <insert other item listed in statute>) worth more than $950 is…”: which?"
   - id: it_they
     type: choice
     options: [ { id: o1, label: it }, { id: o2, label: they } ]
-    prompt: "Choose one"
+    prompt: "“…listed in statute>) worth more than $950 is grand theft if (it/they) (is/are) taken from a…”: which?"
   - id: commercial_fishery_research_operation
     type: choice
     options: [ { id: o1, label: "commercial fishery" }, { id: o2, label: "research operation" } ]
-    prompt: "Choose one"
+    prompt: "“…$950 is grand theft if (it/they) (is/are) taken from a (commercial fishery/research operation).]”: which?"
   - id: theft_fish_shellfish_aquacultural
     type: boolean
     prompt: "Include “Theft of (fish/shellfish/aquacultural products/___) worth more than $…”?"
@@ -94,7 +94,7 @@ questions:
     options:
       - { id: o1, label: "market value of the property" }
       - { id: o2, label: "market wage for the services performed" }
-    prompt: "Choose one"
+    prompt: "“[The value of (property/services) is the fair (market value of the property/market wage for the services performed).]”: which?"
   - id: value_property_services_is
     type: boolean
     prompt: "Include “The value of (property/services) is the fair (market value of the pro…”?"

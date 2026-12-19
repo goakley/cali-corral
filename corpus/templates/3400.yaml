@@ -13,11 +13,11 @@ questions:
   - id: aided_abetted
     type: multi
     options: [ { id: o1, label: "aided and abetted" }, { id: o2, label: "conspired with" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…be guilty of ______ <insert crime[s] charged> if (he/she) (aided and abetted/[or] conspired with) someone else to commit…”: which? (one or more)"
   - id: aided_abetted_2
     type: multi
     options: [ { id: o1, label: "aided and abetted" }, { id: o2, label: "conspired to commit" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…(that/those) crime[s]. If you conclude that the defendant (aided and abetted/[or] conspired to commit) ______ <insert crime[s]…”: which? (one or more)"
   - id: however_defendant_may_also
     type: boolean
     prompt: "Include “However, the defendant may also be guilty of ___ if (he/she) (aided a…”?"

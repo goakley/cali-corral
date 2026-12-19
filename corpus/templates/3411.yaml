@@ -16,7 +16,7 @@ questions:
   - id: intent
     type: multi
     options: [ { id: o1, label: intent }, { id: o2, label: "mental state" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…crime[s]> require[s] that a defendant act with a specific (intent/[and/or] mental state). The act and the…”: which? (one or more) (also used in 3 other places)"
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
   - { id: require_plural, type: boolean, prompt: "Include the “s” in “require[s]”?" }
 body:

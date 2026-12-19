@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2010, February 2025"
-  body_sha256: fbb55aee54bd5ce27bbb2c6b3e3541610a2466acf681a82f34fc8f1323f8c38c
+  body_sha256: "fbb55aee54bd5ce27bbb2c6b3e3541610a2466acf681a82f34fc8f1323f8c38c"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -32,7 +32,7 @@ questions:
   - id: nose
     type: multi
     options: [ { id: o1, label: nose }, { id: o2, label: ear }, { id: o3, label: lip } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 5: “Slit someone’s (nose[,]/ear[,]/[or] lip)”: which? (one or more)"
   - id: element_6
     type: boolean
     prompt: "Include element 6 (“Put out someone’s eye or injure someone’s eye in…”)?"
@@ -42,7 +42,7 @@ questions:
     options:
       - { id: o1, label: "by causing an object [or someone else] to touch the other person" }
       - { id: o2, label: "by touching something held by or attached to the other person" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The touching can be done indirectly (by causing an object [or someone else] to touch the other person/[or] by touching….]”: which? (one or more)"
   - id: touching_can_be_done
     type: boolean
     prompt: "Include “The touching can be done indirectly (by causing an object [or someone…”?"

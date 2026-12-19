@@ -7,15 +7,21 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2018"
-  body_sha256: b6894488e2fb12601f380c5220a81fbc7bdb3807004e57a2f074c71470a95d22
+  body_sha256: "b6894488e2fb12601f380c5220a81fbc7bdb3807004e57a2f074c71470a95d22"
 review: "machine-checked"
 questions:
   - id: witness_was_witnesses_were
     type: choice
     options: [ { id: o1, label: "A witness was" }, { id: o2, label: "Witnesses were" } ]
-    prompt: "Choose one"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
-  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+    prompt: "“(A witness was/Witnesses were) allowed to testify as [an]…”: which?"
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “(A witness was/Witnesses were) allowed to testify as [an] expert[s] and to give [an]…”?"
+    suggest: { when: expert_plural, then: false, else: true }
+  - id: an_2
+    type: boolean
+    prompt: "Include the bracketed “an” in “…were) allowed to testify as [an] expert[s] and to give [an] opinion[s]. You must…”?"
+    suggest: { when: opinion_plural, then: false, else: true }
   - id: expert_witness_may_be
     type: boolean
     prompt: "Include “An expert witness may be asked a hypothetical question. A hypothetica…”?"

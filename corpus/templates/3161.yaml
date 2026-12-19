@@ -10,7 +10,9 @@ source:
   body_sha256: "9382bcaa9e7c3e74e2a9f2874e52a73f08c8dc977a46bcf30532e7aa02dedb61"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…defendant guilty of the crime[s] charged in Count[s] ______[,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -21,7 +23,7 @@ questions:
   - id: comatose
     type: multi
     options: [ { id: o1, label: comatose }, { id: o2, label: "permanently paralyzed" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…caused ______ <insert name of injured person> to become (comatose/[or] permanently paralyzed). [You must decide whether…”: which? (one or more)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
@@ -33,7 +35,7 @@ questions:
     options:
       - { id: o1, label: "become comatose due to brain injury" }
       - { id: o2, label: "suffer permanent paralysis" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…acts caused ______ <insert name of injured person> to (become comatose due to brain injury/[or] suffer permanent paralysis)”: which? (one or more)"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“___ was not an accomplice to the crime”)?"
@@ -53,7 +55,7 @@ questions:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
       - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “He or she intended to, and did in fact, (aid, facilitate, promote, encourage, or instigate the commission of the crime/[or]…”: which? (one or more)"
   - id: person_is_accomplice_if
     type: boolean
     prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"

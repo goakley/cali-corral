@@ -17,7 +17,7 @@ questions:
       - { id: o2, label: "bank deposits" }
       - { id: o3, label: "cash expenditures" }
       - { id: o4, label: "specific items" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you conclude based on the (net worth[,]/[or] bank deposits[,]/[or] cash expenditures[,]/[or] specific items) method that the defendant…”: which? (one or more)"
   - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
   - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }

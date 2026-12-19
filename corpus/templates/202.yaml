@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, April 2008, August 2009, February 2012, March 2019, September 2020, March 2021, October 2025"
-  body_sha256: e39fad5f6a5813e379f3d9bbba0094fed29f636d162bebb1b7fb10181e20a28c
+  body_sha256: "e39fad5f6a5813e379f3d9bbba0094fed29f636d162bebb1b7fb10181e20a28c"
 review: "machine-checked"
 questions:
   - id: you_have_been_given
@@ -19,7 +19,7 @@ questions:
     options:
       - { id: o1, label: "court reporter’s record be read to" }
       - { id: o2, label: "court’s recording be played for" }
-    prompt: "Choose one"
+    prompt: "“…[and stipulations] at trial, you may ask that the (court reporter’s record be read to/court’s recording be played for) you. It is the record that…”: which? (also used in 1 other place)"
   - id: do_not_ask_court
     type: boolean
     prompt: "Include “Do not ask the court reporter questions during the readback and do no…”?"
@@ -30,7 +30,7 @@ questions:
       - id: o2
         label: "collected and retained by the court but not as a part of the case record"
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“At the end of the trial, your notes will be (collected and destroyed/collected and retained by the court but not as a part of….”: which?"
 body:
   - - opt:
         - "You have been given notebooks and may have taken notes during the trial. You may use your notes during deliberations."

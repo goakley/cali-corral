@@ -28,7 +28,7 @@ questions:
       - { id: o3, label: tortured }
       - { id: o4, label: wounded }
       - { id: o5, label: killed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (maimed[,]/[or] mutilated[,]/[or] tortured[,]/[or] wounded[,]/[or] killed) a living animal)”: which? (one or more)"
   - id: torture_means_every_act
     type: boolean
     prompt: "Include “Torture means every act, failure to act, or neglect that causes or pe…”?"

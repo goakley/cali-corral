@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2012, February 2026"
-  body_sha256: ed90eab62d5ff70bbfac15297a48ae70e6eab6dad7b8a20e324bb9bba00321b2
+  body_sha256: "ed90eab62d5ff70bbfac15297a48ae70e6eab6dad7b8a20e324bb9bba00321b2"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -20,7 +20,7 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - id: aircraft_is_airplane_other
     type: boolean
     prompt: "Include “An aircraft is an airplane or other craft intended for and capable of…”?"
@@ -30,7 +30,7 @@ questions:
   - id: firearm
     type: choice
     options: [ { id: o1, label: firearm }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“[The term[s] (*firearm*/______ <insert other term>) (is/are) defined in another…”: which?"
   - id: term_s_firearm_is
     type: boolean
     prompt: "Include “The term[s] (firearm/___) (is/are) defined in another instruction to…”?"

@@ -15,11 +15,11 @@ questions:
     options:
       - { id: o1, label: "out of prison custody" }
       - { id: o2, label: "free of a new felony conviction" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a separate prison term for the crime and did not remain (out of prison custody/[and] free of a new felony conviction) for (5/10) years.”: which? (one or more)"
   - id: q_5_10
     type: choice
     options: [ { id: o1, label: "5" }, { id: o2, label: "10" } ]
-    prompt: "Choose one"
+    prompt: "“…prison custody/[and] free of a new felony conviction) for (5/10) years.”: which? (also used in 2 other places)"
   - id: element_2_alternative
     type: multi
     options:
@@ -32,14 +32,14 @@ questions:
   - id: following_escape
     type: multi
     options: [ { id: o1, label: "following an escape" }, { id: o2, label: "for a parole violation" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…term for a crime* if he or she is placed back in custody (following an escape/[or] for a parole violation).][If a person is returned to…”: which? (one or more)"
   - id: person_is_still_serving
     type: boolean
     prompt: "Include “A person is still serving a separate prison term for a crime if he or…”?"
   - id: escape
     type: multi
     options: [ { id: o1, label: "an escape" }, { id: o2, label: "a parole violation" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…violation).][If a person is returned to custody following (an escape/[or] a parole violation) and is also sentenced to…”: which? (one or more)"
   - id: if_person_is_returned
     type: boolean
     prompt: "Include “If a person is returned to custody following (an escape/[or] a parole…”?"
@@ -48,15 +48,17 @@ questions:
     options:
       - { id: o1, label: "is placed back in custody for a parole violation" }
       - { id: o2, label: "has unlawfully escaped from custody" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…custody*[A person is also *in prison custody* if he or she (is placed back in custody for a parole violation/[or] has unlawfully escaped from….]”: which? (one or more)"
   - id: person_is_also_in
     type: boolean
     prompt: "Include “A person is also in prison custody if he or she (is placed back in cu…”?"
   - id: a_or_the
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: the } ]
-    prompt: "Choose one"
-  - { id: a_the, type: boolean, prompt: "Include “(a/the)”?" }
+    prompt: "“*prison term*[(a/the)](state prison/federal penal…”: which?"
+  - id: a_the
+    type: boolean
+    prompt: "Include the bracketed “(a/the)” in “A *prison term* includes confinement in [(a/the)] (state prison/federal penal…”?"
   - id: state_prison_federal_penal
     type: choice
     options:
@@ -66,7 +68,7 @@ questions:
       - { id: o4, label: "Division of Juvenile Justice" }
       - { id: o5, label: "Department of Youth and Community Restoration" }
       - { id: o6, label: "___" }
-    prompt: "Choose one"
+    prompt: "“A *prison term* includes confinement in [(a/the)] (state prison/federal penal institution/California Youth Authority/Division of….”: which?"
   - id: prison_term_includes_commitment
     type: boolean
     prompt: "Include “A prison term includes commitment to the State Department of Mental H…”?"

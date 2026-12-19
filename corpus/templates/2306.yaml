@@ -20,11 +20,13 @@ questions:
   - id: health_safety_code_section
     type: multi
     options: [ { id: o1, label: "11350.5" }, { id: o2, label: "11377.5" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Code>[in violation of Health and Safety Code section[s] (11350.5[,]/[and/or] 11377.5)]”: which? (one or more)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section[s] (11350.5[,]/[and/or…”?"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: usable_amount_is_quantity
     type: boolean
     prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
@@ -37,7 +39,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

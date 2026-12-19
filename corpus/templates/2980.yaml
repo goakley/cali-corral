@@ -32,23 +32,25 @@ questions:
     options: [ { id: o1, label: "doing so" }, { id: o2, label: "failing to do so" } ]
     prompt: "Element A2: “In (doing so/[or] failing to do so)”, matching element A1 (one or more)"
     suggestFrom: committed_act
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in Element 2: “In (doing so/[or] failing to do so)[,] the defendant (caused[,]/[or]…”?"
   - id: causing
     type: multi
     options: [ { id: o1, label: causing }, { id: o2, label: encouraging } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…do so)[,](caused[,]/[or] encouraged[,]/[or] contributed to (causing/[or] encouraging))[or continue to…”: which? (one or more)"
   - id: caused
     type: multi
     options:
       - { id: o1, label: caused }
       - { id: o2, label: encouraged }
       - { id: o3, label: "contributed to (causing/[or] encouraging)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “In (doing so/[or] failing to do so)[,] the defendant (caused[,]/[or] encouraged[,]/[or] contributed to (causing/[or] encouraging)) a minor to become [or…”: which? (one or more)"
   - { id: continue_be, type: boolean, prompt: "Include “or continue to be”?" }
   - id: dependent_delinquent
     type: choice
     options: [ { id: o1, label: dependent }, { id: o2, label: delinquent } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…encouraging)) a minor to become [or continue to be] a (dependent /delinquent) child of the juvenile court”: which? (also used in 1 other place)"
   - id: act
     type: multi
     options:
@@ -57,21 +59,21 @@ questions:
       - { id: o3, label: threat }
       - { id: o4, label: command }
       - { id: o5, label: persuasion }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant by (act[,]/[or] failure to act[,]/[or] threat[,]/[or] command[,]/[or] persuasion) induced or tried to induce a…”: which? (one or more)"
   - id: minor_delinquent_child_juvenile
     type: choice
     options:
       - { id: o1, label: minor }
       - { id: o2, label: "delinquent child of the juvenile court" }
       - { id: o3, label: "dependent child of the juvenile court" }
-    prompt: "Choose one"
+    prompt: "“…command[,]/[or] persuasion) induced or tried to induce a (minor/delinquent child of the juvenile court/dependent child of the juvenile court) to do either of the…”: which?"
   - id: do_any_act_follow
     type: choice
     options:
       - { id: o1, label: "Do any act" }
       - { id: o2, label: "Follow any course of conduct" }
       - { id: o3, label: "Live in a way" }
-    prompt: "Choose one"
+    prompt: "Element 2: “(Do any act/Follow any course of conduct/Live in a way) that would cause or…”: which?"
   - id: defendant_by_act_failure
     type: boolean
     prompt: "Give Alternative B (induced minor to come or remain under jurisdiction of juvenile court or not to follow court order)?"
@@ -106,7 +108,9 @@ questions:
   - id: guardian_means_legal_guardian
     type: boolean
     prompt: "Include “A guardian means the legal guardian of a child.”?"
-  - { id: guardian, type: boolean, prompt: "Include “or guardian”?" }
+  - id: guardian
+    type: boolean
+    prompt: "Include the bracketed “or guardian” in “…minor may become a *dependent child* if his or her parent [or guardian] has intentionally inflicted…”? (also used in 17 other places)"
   - id: minor_may_become_dependent
     type: boolean
     prompt: "Include “A minor may become a dependent child if his or her parent [or guardia…”?"
@@ -136,7 +140,7 @@ questions:
       - { id: o1, label: "mental illness" }
       - { id: o2, label: "developmental disability" }
       - { id: o3, label: "substance abuse" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element (1/2/3): “…care for the child due to the parent’s [or guardian’s] (mental illness[,]/[or] developmental disability[,]/[or] substance abuse)”: which? (one or more)"
   - id: minor_cannot_become_dependent
     type: boolean
     prompt: "Include “A minor cannot become a dependent child based only on the fact that t…”?"
@@ -155,7 +159,7 @@ questions:
       - { id: o1, label: "his or her parent’s [or guardian’s] conduct" }
       - id: o2
         label: "the lack of a parent [or guardian] who is capable of providing appropriate care"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A minor may become a *dependent child* if (his or her parent’s [or guardian’s] conduct[,]/[or] the lack of a parent [or… has caused the minor to…”: which? (one or more)"
   - id: however_minor_cannot_become
     type: boolean
     prompt: "Include “However, a minor cannot become a dependent child on this basis if the…”?"
@@ -165,13 +169,13 @@ questions:
   - id: parent
     type: multi
     options: [ { id: o1, label: parent }, { id: o2, label: guardian } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “(his or her (parent/[or] guardian)/[or] a member of his or her…”: which? (one or more) (also used in 1 other place)"
   - id: his_her_parent_2
     type: multi
     options:
       - { id: o1, label: "his or her (parent/[or] guardian)" }
       - { id: o2, label: "a member of his or her household" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…or she has been subjected to an act or acts of cruelty by (his or her (parent/[or] guardian)/[or] a member of his or her household), or the parent [or guardian]…”: which? (one or more)"
   - id: minor_may_become_dependent_4
     type: boolean
     prompt: "Give the paragraph beginning “A minor may become a dependent child if he or she:”?"
@@ -205,7 +209,9 @@ questions:
   - id: delinquent_child_is_minor
     type: boolean
     prompt: "Include “A delinquent child is a minor whom a court has found to have committe…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “[A *delinquent child* is [also] a minor who has violated a…”? (also used in 2 other places)"
   - id: delinquent_child_is_also
     type: boolean
     prompt: "Include “A delinquent child is [also] a minor who has violated a curfew based…”?"
@@ -233,33 +239,33 @@ questions:
       - { id: o10, label: "employing a minor to perform obscene acts" }
       - id: o11
         label: "preparing, selling, or distributing obscene matter depicting a minor"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[*Sexual abuse* includes (rape[,]/[and] statutory rape[,]/[and] rape in concert[,]/[and] incest[,]/[and]….]”: which? (one or more)"
   - id: sexual_abuse_includes_rape
     type: boolean
     prompt: "Include “Sexual abuse includes (rape[,]/[and] statutory rape[,]/[and] rape in…”?"
   - id: parent_guardian
     type: choice
     options: [ { id: o1, label: parent }, { id: o2, label: guardian }, { id: o3, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“To decide whether the (parent/guardian/______ <insert description of person alleged to have committed abuse>) committed (that/one of…”: which?"
   - id: that_one_those
     type: choice
     options: [ { id: o1, label: that }, { id: o2, label: "one of those" } ]
-    prompt: "Choose one"
+    prompt: "“…of person alleged to have committed abuse>) committed (that/one of those) crime[s], please refer to…”: which?"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…crime[s], please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - id: or
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…penis of another person, whether or not semen is emitted(;/.)]”: which?"
   - id: any_penetration_however_slight
     type: boolean
     prompt: "Include “Any penetration, however slight, of the vagina or anal opening of one…”?"
   - id: or_2
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…of one person and the mouth or tongue of another person(;/.)]”: which?"
   - id: any_sexual_contact_between
     type: boolean
     prompt: "Include “Any sexual contact between the genitals or anal opening of one person…”?"
@@ -269,18 +275,18 @@ questions:
   - id: or_3
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…purpose[, unless it is done for a valid medical purpose](;/.)]”: which?"
   - id: any_intrusion_by_one
     type: boolean
     prompt: "Include “Any intrusion by one person into the genitals or anal opening of anot…”?"
   - id: or_4
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…by a child, for purposes of sexual arousal or gratification(;/.) [However, *sexual abuse*…”: which?"
   - id: or_5
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…the child, or acts performed for a valid medical purpose(;/.)]]”: which?"
   - id: however_sexual_abuse_does
     type: boolean
     prompt: "Include “However, sexual abuse does not include touching that may be reasonabl…”?"
@@ -290,7 +296,7 @@ questions:
   - id: or_6
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…of the perpetrator’s genitals in the child’s presence(;/.)]”: which?"
   - id: intentional_masturbation_perpetrator_genitals
     type: boolean
     prompt: "Include “The intentional masturbation of the perpetrator’s genitals in the chi…”?"
@@ -301,7 +307,7 @@ questions:
         label: "someone who knows that he or she is aiding, assisting, employing, using, persua…"
       - id: o2
         label: "a person responsible for a child’s welfare who knows that he or she is permitti…"
-    prompt: "Choose one"
+    prompt: "“[Conduct by (someone who knows that he or she is aiding, assisting, employing, using,… a child to engage in[, or…”: which?"
   - id: assist_others_engage_in
     type: boolean
     prompt: "Include “, or assist others to engage in,”?"
@@ -312,11 +318,11 @@ questions:
       - { id: o2, label: "a live performance involving obscene sexual conduct" }
       - id: o3
         label: "posing or modeling, alone or with others, for purposes of preparing a film, pho…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a child to engage in[, or assist others to engage in,] (prostitution[,]/[or] a live performance involving obscene sexual conduct[,]/[or]…(;/.) [A *person responsible…”: which? (one or more)"
   - id: or_7
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…other pictorial depiction involving obscene sexual conduct)(;/.) [A *person responsible for a…”: which?"
   - id: parent_2
     type: multi
     options:
@@ -325,11 +331,11 @@ questions:
       - { id: o3, label: "foster parent" }
       - id: o4
         label: "licensed administrator or employee of a public or private residential home, res…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…[A *person responsible for a child’s welfare* is a (parent[,]/[or] guardian[,]/[or] foster parent[,]/[or] licensed administrator or…(;/.)]]”: which? (one or more)"
   - id: or_8
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…home, residential school, or other residential institution)(;/.)]]”: which?"
   - id: person_responsible_for_child
     type: boolean
     prompt: "Include “A person responsible for a child’s welfare is a (parent[,]/[or] guard…”?"
@@ -342,7 +348,7 @@ questions:
       - { id: o1, label: "the sexual trafficking of a child" }
       - id: o2
         label: "providing food, shelter, or payment to a child in exchange for the performance…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[Commercial sexual exploitation including (the sexual trafficking of a child/[or] providing food, shelter, or payment to a….]”: which? (one or more)"
   - id: commercial_sexual_exploitation_including
     type: boolean
     prompt: "Include “Commercial sexual exploitation including (the sexual trafficking of a…”?"
@@ -356,14 +362,14 @@ questions:
       - { id: o5, label: streaming }
       - { id: o6, label: "accessing through electronic or digital media" }
       - { id: o7, label: "[or] exchanging," }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(Depicting a child in/[,] [or] (K/k)nowingly (developing/[,] duplicating/[,] printing/[,] downloading/[,] streaming/[,] accessing… any (film/[,] photograph/[,]…”: which? (one or more)"
   - id: depicting_child_in
     type: multi
     options:
       - { id: o1, label: "Depicting a child in" }
       - id: o2
         label: "[or] (K/k)nowingly (developing/[,] duplicating/[,] printing/[,] downloading/[,]…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[(Depicting a child in/[,] [or] (K/k)nowingly (developing/[,] duplicating/[,]… any (film/[,] photograph/[,]…”: which? (one or more)"
   - id: film
     type: multi
     options:
@@ -373,7 +379,7 @@ questions:
       - { id: o4, label: "video recording" }
       - { id: o5, label: negative }
       - { id: o6, label: "[or] slide" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…electronic or digital media/[,] [or] exchanging,) any (film/[,] photograph/[,] videotape/[,] video recording/[,] negative/[,] [or] slide) knowing that it shows a…”: which? (one or more)"
   - id: conduct_by_person
     type: multi
     options:
@@ -383,7 +389,7 @@ questions:
       - { id: o3, label: "conduct by a person engaged in law enforcement activities" }
       - id: o4
         label: "conduct by an employee engaged in work for a commercial film developer while ac…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…sexual conduct. [However, *sexual abuse* does not include (conduct by a person engaged in legitimate medical, scientific, or educational….]]”: which? (one or more)"
   - id: however_sexual_abuse_does_2
     type: boolean
     prompt: "Include “However, sexual abuse does not include (conduct by a person engaged i…”?"

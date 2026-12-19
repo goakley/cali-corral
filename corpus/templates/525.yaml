@@ -16,18 +16,19 @@ questions:
   - id: defendant
     type: choice
     options: [ { id: o1, label: "The defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “(The defendant/______ <insert name or description of principal if not defendant>) killed a person by shooting…”: which? (also used in 1 other place)"
   - id: defendant_2
     type: choice
     options: [ { id: o1, label: "the defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “When (the defendant/______ <insert name or description of principal if not defendant>) shot a firearm, (the…”: which? (also used in 1 other place)"
   - id: firearm_is_any_device
     type: boolean
     prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes (a/an) (passenger vehicle/motorcycle…”: which?"
+    articleFor: passenger_vehicle_motorcycle_motor
   - id: passenger_vehicle_motorcycle_motor
     type: choice
     options:
@@ -39,7 +40,7 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes (a/an) (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….]”: which?"
   - id: motor_vehicle_includes_passenger
     type: boolean
     prompt: "Include “A motor vehicle includes (a/an) (passenger vehicle/motorcycle/motor s…”?"
@@ -52,14 +53,14 @@ questions:
       - { id: o1, label: "great bodily injury" }
       - { id: o2, label: firearm }
       - { id: o3, label: "motor vehicle" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*great bodily injury*[,]/*firearm*[,]/[and] *motor vehicle*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_great_bodily
     type: boolean
     prompt: "Include “The term[s] (great bodily injury[,]/firearm[,]/[and] motor vehicle) (…”?"
   - id: he_she
     type: choice
     options: [ { id: o1, label: "he/she" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“…that the person shot at suffer great bodily injury when (he/she/______ <insert name or description of principal if not defendant>) shot from the vehicle.…”: which?"
   - id: people_must_prove_that
     type: boolean
     prompt: "Include “The People must prove that the defendant intended that the person sho…”?"

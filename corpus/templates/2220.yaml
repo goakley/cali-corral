@@ -14,9 +14,11 @@ questions:
   - id: suspended
     type: multi
     options: [ { id: o1, label: suspended }, { id: o2, label: revoked } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the defendant that (his/her) driving privilege had been (suspended/[or] revoked), you may but are not…”: which? (one or more) (also used in 1 other place)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
-  - { id: for, type: boolean, prompt: "Include “for ___”?" }
+  - id: for
+    type: boolean
+    prompt: "Include the bracketed “for ______ <insert basis for suspension…” in Element 1: “…(his/her) driving privilege was (suspended/[or] revoked) [for ______ <insert basis for suspension or revocation>]”?"
   - id: any_more_recent_address
     type: boolean
     prompt: "Include “or any more recent address reported by the person, a court, or a law…”?"
@@ -37,7 +39,7 @@ questions:
       - { id: o6, label: "commercial vehicle" }
       - { id: o7, label: "truck tractor and trailer" }
       - { id: o8, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A *motor vehicle* includes a (passenger vehicle/motorcycle/motor scooter/bus/school bus/commercial vehicle/truck….]”: which?"
   - id: motor_vehicle_includes_passenger
     type: boolean
     prompt: "Include “A motor vehicle includes a (passenger vehicle/motorcycle/motor scoote…”?"

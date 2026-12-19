@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: eb9872730e890a7e6a87b59a6e4f42534a969f9ec94ce6704dc7311e5d83b143
+  body_sha256: "eb9872730e890a7e6a87b59a6e4f42534a969f9ec94ce6704dc7311e5d83b143"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The penetration was accomplished by using (a/an) (foreign object[,]/[or]…”: which?"
+    articleFor: foreign_object
   - id: foreign_object
     type: multi
     options:
@@ -26,7 +27,7 @@ questions:
       - { id: o3, label: instrument }
       - { id: o4, label: device }
       - { id: o5, label: "unknown object" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The penetration was accomplished by using (a/an) (foreign object[,]/[or] substance[,]/[or] instrument[,]/[or] device[,]/[or] unknown…”: which? (one or more)"
   - id: penetration_however_slight
     type: multi
     options:
@@ -36,7 +37,7 @@ questions:
         label: "causing another person to penetrate, however slightly, the defendant’s or someo…"
       - id: o3
         label: "causing the other person to penetrate, no matter how slightly, his or her own g…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Sexual penetration* means (penetration, however slight, of the genital or anal openings of another person/[or]… for the purpose of sexual…”: which? (one or more)"
   - id: foreign_object_substance_instrument
     type: boolean
     prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"

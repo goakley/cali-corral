@@ -7,10 +7,12 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, March 2022"
-  body_sha256: be9131b1874804c9e8ca1a8dde78021320a67a8a65597842225909766da97b29
+  body_sha256: "be9131b1874804c9e8ca1a8dde78021320a67a8a65597842225909766da97b29"
 review: "machine-checked"
 questions:
-  - { id: and, type: boolean, prompt: "Include “and”?" }
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “…as lighting, weather conditions, obstructions, distance, [and] duration of observation[,…”?"
   - { id: and_2, type: boolean, prompt: "Include “, and ___”?" }
   - id: was_witness_able_identify
     type: boolean
@@ -18,7 +20,9 @@ questions:
   - id: was_witness_able_identify_2
     type: boolean
     prompt: "Include “Was the witness able to identify the defendant in a photographic or p…”?"
-  - { id: choice, type: boolean, prompt: "Include “___.”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “______ <insert other relevant factors…” in “[______ <insert other relevant factors raised by the evidence>.]”?"
   - id: how_certain_was_witness
     type: boolean
     prompt: "Include “How certain was the witness when he or she made an identification?”?"

@@ -11,15 +11,19 @@ source:
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
-  - { id: or_2, type: boolean, prompt: "Include “or ___”?" }
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert analog of…” in “[in Count ______](methamphetamine [or ______ <insert analog of methamphetamine from Health & Saf. Code, § 11055(d)>]/N-ethylamphetamine/phencyclid…”? (also used in 1 other place)"
+  - id: or_2
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert analog of PCP from…” in “…Code, § 11055(d)>]/N-ethylamphetamine/phencyclidine (PCP) [or ______ <insert analog of PCP from Health & Saf. Code, § 11054(d) or § 11055(e)>])[in violation of Health and…”? (also used in 1 other place)"
   - id: methamphetamine_n_ethylamphetamine_phencyclidine
     type: choice
     options:
       - { id: o1, label: "methamphetamine [or ___]" }
       - { id: o2, label: "N-ethylamphetamine" }
       - { id: o3, label: "phencyclidine (PCP) [or ___]" }
-    prompt: "Choose one"
+    prompt: "“…with possessing substances with the intent to manufacture (methamphetamine [or ______ <insert analog of methamphetamine from Health & Saf.… [in violation of Health and…”: which? (also used in 1 other place)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11383.5”?"
@@ -29,7 +33,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

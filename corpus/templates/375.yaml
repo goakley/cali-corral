@@ -10,17 +10,19 @@ source:
   body_sha256: "4cbefff4904c5494dee28bda9ead5545624f049b7e01dd8ac558e88215021b4e"
 review: "machine-checked"
 questions:
-  - { id: may_have, type: boolean, prompt: "Include “may have”?" }
+  - id: may_have
+    type: boolean
+    prompt: "Include the bracketed “may have” in “[The People presented evidence that the defendant [may have] committed ((another/other)…”?"
   - id: another_other
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
-    prompt: "Choose one"
+    prompt: "“…evidence that the defendant [may have] committed ((another/other) offense[s]/the offense[s] of…”: which?"
   - id: another_other_offense_s
     type: choice
     options:
       - { id: o1, label: "(another/other) offense[s]" }
       - { id: o2, label: "the offense[s] of ___" }
-    prompt: "Choose one"
+    prompt: "“…presented evidence that the defendant [may have] committed ((another/other) offense[s]/the offense[s] of ______ <insert description of alleged… that (was/were) not charged…”: which?"
   - id: people_presented_evidence_that
     type: boolean
     prompt: "Include “The People presented evidence that the defendant [may have] committed…”?"
@@ -29,14 +31,14 @@ questions:
     options:
       - { id: o1, label: "of other behavior by the defendant that was not charged in this case" }
       - { id: o2, label: "that the defendant ___" }
-    prompt: "Choose one"
+    prompt: "“[The People presented evidence (of other behavior by the defendant that was not charged in this case/that the….]”: which?"
   - id: people_presented_evidence_other
     type: boolean
     prompt: "Include “The People presented evidence (of other behavior by the defendant tha…”?"
   - id: uncharged_offense_s_act
     type: choice
     options: [ { id: o1, label: "uncharged offense[s]" }, { id: o2, label: "act[s]" } ]
-    prompt: "Choose one"
+    prompt: "“…of the evidence that the defendant in fact committed the (uncharged offense[s]/act[s]). Proof by a preponderance of…”: which? (also used in 2 other places)"
   - id: defendant_was_person_who
     type: boolean
     prompt: "Include “The defendant was the person who committed the offense[s] alleged in…”?"
@@ -52,7 +54,9 @@ questions:
   - id: defendant_alleged_actions_were
     type: boolean
     prompt: "Include “The defendant’s alleged actions were not the result of mistake or acc…”?"
-  - { id: scheme, type: boolean, prompt: "Include “or scheme”?" }
+  - id: scheme
+    type: boolean
+    prompt: "Include the bracketed “or scheme” in “[The defendant had a plan [or scheme] to commit the offense[s]…”?"
   - id: defendant_had_plan_scheme
     type: boolean
     prompt: "Include “The defendant had a plan [or scheme] to commit the offense[s] alleged…”?"
@@ -63,7 +67,7 @@ questions:
   - id: offense_s
     type: multi
     options: [ { id: o1, label: "offense[s]" }, { id: o2, label: "act[s]" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the similarity or lack of similarity between the uncharged (offense[s]/[and] act[s]) and the charged offense[s].]”: which? (one or more)"
   - id: in_evaluating_this_evidence
     type: boolean
     prompt: "Include “In evaluating this evidence, consider the similarity or lack of simil…”?"
@@ -79,11 +83,11 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…has been proved]. The People must still prove (the/each) (charge/[and] allegation)…”: which?"
   - id: charge
     type: multi
     options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…has been proved]. The People must still prove (the/each) (charge/[and] allegation) beyond a reasonable doubt.”: which? (one or more)"
   - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
   - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
 body:

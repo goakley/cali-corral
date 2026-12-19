@@ -7,20 +7,26 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New March 2019; Revised October 2025"
-  body_sha256: c51a5d1901e742156e3416b50cd868f9f7c752de26e059fa4d5e625c641c0533
+  body_sha256: "c51a5d1901e742156e3416b50cd868f9f7c752de26e059fa4d5e625c641c0533"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 311.11(a)”?"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
-  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in Element 1: “The defendant possessed or controlled matter that contained [an] image[s] of a minor…”?"
+    suggest: { when: image_plural, then: false, else: true }
+  - id: an_2
+    type: boolean
+    prompt: "Include the bracketed “an” in Element 3: “The defendant knew that the matter contained [an] image[s] of a minor…”?"
+    suggest: { when: image_plural, then: false, else: true }
   - { id: as_used_here, type: boolean, prompt: "Include “As used here,”?" }
   - id: m_m
     type: choice
     options: [ { id: o1, label: "M" }, { id: o2, label: m } ]
-    prompt: "Choose one"
+    prompt: "“[As used here, ](*M*/*m*)*atter* means any visual…”: which?"
   - id: film
     type: multi
     options:
@@ -33,7 +39,7 @@ questions:
       - { id: o7, label: "video recording" }
       - { id: o8, label: "computer-generated media" }
       - { id: o9, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…](*M*/*m*)*atter* means any visual work[s], including any (film/filmstrip/photograph/negative/slide/photocopy/video….”: which? (one or more)"
   - id: matter_includes_digitally_altered
     type: boolean
     prompt: "Include “Matter includes digitally altered and artificial intelligence-generat…”?"
@@ -49,7 +55,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it) either personally or through…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -67,7 +73,7 @@ questions:
       - { id: o3, label: "anal intercourse" }
       - { id: o4, label: "anal oral copulation" }
       - { id: o5, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Sexual conduct* means actual or simulated (sexual intercourse/[or] oral copulation[,]/[or] anal intercourse[,]/[or] anal oral…. An act is simulated when it…”: which? (one or more)"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"

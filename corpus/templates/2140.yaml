@@ -17,17 +17,19 @@ errata:
     status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: permanent, type: boolean, prompt: "Include “permanent”?" }
+  - id: permanent
+    type: boolean
+    prompt: "Include the bracketed “permanent” in “[in Count ______](death/[or] [permanent] injury)[in violation of…”?"
   - id: death
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: "[permanent] injury" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a legal duty following a vehicle accident that caused (death/[or] [permanent] injury) to another person [in…”: which? (one or more)"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
   - { id: permanent_serious, type: boolean, prompt: "Include “permanent, serious”?" }
   - id: death_2
     type: multi
     options: [ { id: o1, label: "the death of" }, { id: o2, label: "[permanent, serious] injury to" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The accident caused (the death of/[or] [permanent, serious] injury to) someone else”: which? (one or more)"
   - id: knew_from_nature_accident
     type: boolean
     prompt: "Include “or knew from the nature of the accident that it was probable that ano…”?"
@@ -36,7 +38,7 @@ questions:
     options:
       - { id: o1, label: "the person struck" }
       - { id: o2, label: "the driver or occupants of any vehicle collided with" }
-    prompt: "Choose one"
+    prompt: "Element (c): “To give to (the person struck/the driver or occupants of any vehicle collided with) or any peace officer at the…”: which? (also used in 1 other place)"
   - id: owner_information
     type: boolean
     prompt: "Include the bullet “The name and current residence address of the owner of the vehicle…” (defendant not the owner)?"
@@ -61,11 +63,11 @@ questions:
   - id: death_3
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: "[permanent, serious] injury" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[An accident causes (death/[or] [permanent, serious] injury) if the (death/[or] injury)…”: which? (one or more) (also used in 1 other place)"
   - id: death_4
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: injury } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…causes (death/[or] [permanent, serious] injury) if the (death/[or] injury) is the direct, natural, and…”: which? (one or more) (also used in 4 other places)"
   - id: accident_causes_death_permanent
     type: boolean
     prompt: "Include “An accident causes (death/[or] [permanent, serious] injury) if the (d…”?"
@@ -141,14 +143,16 @@ body:
           - " driving"
         end: "(;/.)"
         and: "[AND]"
-      - { note: "Give following sentence if defendant not owner of vehicle.", governs: [ owner_information ] }
+      - note: "Give following sentence if defendant not owner of vehicle."
+        governs: [ owner_information ]
       - n: "•"
         text:
           - "The name and current residence address of the owner of the vehicle if the defendant is not the owner"
         end: "(;/.)"
         and: "[AND]"
         if: owner_information
-      - { note: "Give following sentence if occupants of defendant’s vehicle were injured.", governs: [ occupant_information ] }
+      - note: "Give following sentence if occupants of defendant’s vehicle were injured."
+        governs: [ occupant_information ]
       - n: "•"
         text:
           - "The names and current residence addresses of any occupants of the defendant’s vehicle who were injured in the accident"

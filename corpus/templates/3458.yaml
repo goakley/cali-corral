@@ -10,7 +10,10 @@ source:
   body_sha256: "b26cde230084329dbfd3cad0e0a3f1fbaa2262abb8405b3609b6d69931d3cd93"
 review: "machine-checked"
 questions:
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “You will receive [a] verdict form[s] on which to…”?"
+    suggest: { when: form_plural, then: false, else: true }
   - { id: form_plural, type: boolean, prompt: "Include the “s” in “form[s]”?" }
 body:
   - - "The petition alleges that "

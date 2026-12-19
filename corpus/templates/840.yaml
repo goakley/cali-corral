@@ -23,8 +23,10 @@ questions:
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
-  - { id: former, type: boolean, prompt: "Include “former”?" }
+    prompt: "“…is charged [in Count ______] with inflicting an injury on (the/a) [defendant’s [former]]…”: which? (also used in 1 other place)"
+  - id: former
+    type: boolean
+    prompt: "Include the bracketed “former” in “[in Count ______](the/a)[defendant’s [former]](spouse/cohabitant/fiancé/par…”? (also used in 1 other place)"
   - { id: defendant_former, type: boolean, prompt: "Include “defendant’s [former]”?" }
   - id: spouse_cohabitant_fianc_parent
     type: choice
@@ -35,7 +37,7 @@ questions:
       - { id: o4, label: "parent of the defendant’s child" }
       - id: o5
         label: "person with whom the defendant has, or previously had, an engagement or dating…"
-    prompt: "Choose one"
+    prompt: "“…inflicting an injury on (the/a) [defendant’s [former]] (spouse/cohabitant/fiancé/parent of the defendant’s child/person with whom the… that resulted in a traumatic…”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 273.5(a)”?"
@@ -46,7 +48,7 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - id: including_injury_as_result
     type: boolean
     prompt: "Include “, including injury as a result of strangulation or suffocation”?"
@@ -56,7 +58,7 @@ questions:
   - id: spouses_domestic_partners
     type: choice
     options: [ { id: o1, label: spouses }, { id: o2, label: "domestic partners" } ]
-    prompt: "Choose one"
+    prompt: "“…of property, (4) the parties’ holding themselves out as (spouses/domestic partners), (5) the continuity of the…”: which?"
   - id: term_cohabitants_means_two
     type: boolean
     prompt: "Include “The term cohabitants means two unrelated persons living together for…”?"
@@ -72,7 +74,7 @@ questions:
   - id: mother_father
     type: choice
     options: [ { id: o1, label: mother }, { id: o2, label: father } ]
-    prompt: "Choose one"
+    prompt: "“[A person is considered to be the (mother/father) of another person’s child if…”: which?"
   - id: person_is_considered_be
     type: boolean
     prompt: "Include “A person is considered to be the (mother/father) of another person’s…”?"

@@ -13,8 +13,11 @@ questions:
   - id: will_soon_begin_is
     type: choice
     options: [ { id: o1, label: "will soon begin" }, { id: o2, label: "is now" } ]
-    prompt: "Choose one"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+    prompt: "“To the alternate juror[s]: The jury (will soon begin/is now) deliberating, but you are…”: which?"
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “…(will soon begin/is now) deliberating, but you are still [an] alternate juror[s] and are…”?"
+    suggest: { when: juror_plural, then: false, else: true }
   - id: not_even_with_each
     type: boolean
     prompt: "Include “, and not even with each other”?"

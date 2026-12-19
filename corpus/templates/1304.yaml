@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New August 2006"
-  body_sha256: f9c5e98d5cce1d46cc5ecf3124cac897af10cbdc1fe56f331c688b5ceccf064e
+  body_sha256: "f9c5e98d5cce1d46cc5ecf3124cac897af10cbdc1fe56f331c688b5ceccf064e"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -16,7 +16,7 @@ questions:
     options:
       - { id: o1, label: "terrorism by cross burning" }
       - { id: o2, label: "terrorism by religious symbol desecration" }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (terrorism by cross burning/terrorism by religious symbol desecration) [in violation of Penal Code…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 11411(c)”?"

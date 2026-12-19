@@ -21,21 +21,27 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
-  - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
-  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
-  - { id: actual, type: boolean, prompt: "Include “actual”?" }
+    prompt: "“…that the crime[s] [in Count[s] ______] involved [(a/an)] [attempted] [or] [actual]…”: which?"
+  - id: a_an
+    type: boolean
+    prompt: "Include the bracketed “(a/an)” in “…that the crime[s] [in Count[s] ______] involved [(a/an)] [attempted] [or] [actual]…”? (also used in 1 other place)"
+  - id: attempted
+    type: boolean
+    prompt: "Include the bracketed “attempted” in “…that the crime[s] [in Count[s] ______] involved [(a/an)] [attempted] [or] [actual] (taking/[or]…”? (also used in 1 other place)"
+  - id: actual
+    type: boolean
+    prompt: "Include the bracketed “actual” in “…[in Count[s] ______] involved [(a/an)] [attempted] [or] [actual] (taking/[or] damage) of…”? (also used in 1 other place)"
   - id: taking
     type: multi
     options: [ { id: o1, label: taking }, { id: o2, label: damage } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…______] involved [(a/an)] [attempted] [or] [actual] (taking/[or] damage) of great monetary value.]”: which? (one or more) (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…alleged that the crime[s] [in Count[s] ______] involved [(a/an)] [attempted] [or] [actual]…”: which?"
   - id: people_have_alleged_that
     type: boolean
     prompt: "Include “The People have alleged that the crime[s] [in Count[s] ___] involved…”?"
@@ -45,21 +51,21 @@ questions:
       - { id: o1, label: "attempted to take" }
       - { id: o2, label: "actually took" }
       - { id: o3, label: damaged }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “During the commission of the crime[s], the defendant (attempted to take/[or ]actually took/damaged) ______ <insert description…”: which? (one or more)"
   - id: in_determining_whether_monetary
     type: boolean
     prompt: "Include “In determining whether the monetary value was great, you may consider…”?"
   - id: item_damage
     type: choice
     options: [ { id: o1, label: item }, { id: o2, label: damage } ]
-    prompt: "Choose one"
+    prompt: "“…all of you agree that the People have proved that the (item/damage) that the defendant…”: which?"
   - id: attempted_take_2
     type: multi
     options:
       - { id: o1, label: "attempted to take" }
       - { id: o2, label: took }
       - { id: o3, label: caused }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…have proved that the (item/damage) that the defendant (attempted to take/took /[or] caused) was of great monetary value.…”: which? (one or more)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"

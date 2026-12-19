@@ -19,7 +19,7 @@ questions:
       - { id: o4, label: detained }
       - { id: o5, label: concealed }
       - { id: o6, label: harbored }
-    prompt: "Choose one"
+    prompt: "“The defendant is not guilty of kidnapping if (he/she) (took/stole/enticed away/detained/concealed/harbored) a child under the age of 14…”: which?"
   - id: people_have_burden_proving
     type: boolean
     prompt: "Include “The People have the burden of proving beyond a reasonable doubt that…”?"

@@ -13,11 +13,11 @@ questions:
   - id: defendant_s
     type: choice
     options: [ { id: o1, label: "The defendant[s]" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“(The defendant[s]/______ <insert name[s] of self-represented defendant[s]>) (has/have) the right to be…”: which?"
   - id: self_represented_defendant
     type: choice
     options: [ { id: o1, label: "self-represented defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“The court applies the rules of evidence and procedure to a (self-represented defendant/______ <insert name[s] of self-represented defendant[s]>).”: which?"
 body:
   - - choice: defendant_s
       options:

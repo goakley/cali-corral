@@ -15,7 +15,7 @@ questions:
     options:
       - { id: o1, label: "lawful custodian of a right to custody" }
       - { id: o2, label: "person of a right to visitation" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant did not maliciously deprive a (lawful custodian of a right to custody/[or] person of a right to visitation) if the defendant:”: which? (one or more) (also used in 1 other place)"
   - id: one_way_child_may
     type: boolean
     prompt: "Include “One way a child may suffer emotional harm is if he or she has a paren…”?"

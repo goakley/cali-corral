@@ -16,18 +16,18 @@ questions:
   - id: doctor_s
     type: multi
     options: [ { id: o1, label: "doctor(s)" }, { id: o2, label: "medical staff" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The failure of the (doctor(s)/[or] medical staff) to use reasonable care in…”: which? (one or more)"
   - id: doctor_s_2
     type: multi
     options: [ { id: o1, label: "doctor[s]" }, { id: o2, label: "medical staff" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is legally responsible for the death even though the (doctor[s]/[or] medical staff) may have failed to use…”: which? (one or more) (also used in 1 other place)"
   - id: failure_doctor_s_medical
     type: boolean
     prompt: "Include “The failure of the (doctor(s)/[or] medical staff) to use reasonable c…”?"
   - id: murder
     type: multi
     options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…have been more physically vulnerable is not a defense to (murder/[or] manslaughter). If the defendant’s act was…”: which? (one or more)"
   - id: may_have_suffered_from
     type: boolean
     prompt: "Include “___ may have suffered from an illness or physical condition that made…”?"

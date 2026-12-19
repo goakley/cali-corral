@@ -13,7 +13,7 @@ questions:
   - id: know_what_use_amount
     type: choice
     options: [ { id: o1, label: "know what" }, { id: o2, label: "use the amount of care that" } ]
-    prompt: "Choose one"
+    prompt: "“A person with a physical disability is required to (know what/use the amount of care that) a reasonably careful person…”: which? (also used in 1 other place)"
 body:
   - - "A person with a physical disability is required to "
     - choice: know_what_use_amount

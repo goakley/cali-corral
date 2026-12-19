@@ -13,30 +13,38 @@ questions:
   - id: murder_manslaughter
     type: choice
     options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
-    prompt: "Choose one"
+    prompt: "“[For each count charging (murder/manslaughter),](Y/y)(have been/will…”: which?"
   - id: for_each_count_charging
     type: boolean
     prompt: "Include “For each count charging (murder/manslaughter),”?"
   - id: have_been_will_be
     type: choice
     options: [ { id: o1, label: "have been" }, { id: o2, label: "will be" } ]
-    prompt: "Choose one"
+    prompt: "“[For each count charging (murder/manslaughter),] (Y/y)ou (have been/will be) given verdict forms for…”: which?"
   - id: guilty_first_degree_murder
     type: boolean
     prompt: "Include “guilty of first degree murder”?"
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…be) given verdict forms for [guilty of first degree murder][,] [guilty of second degree…”?"
   - id: guilty_second_degree_murder
     type: boolean
     prompt: "Include “guilty of second degree murder”?"
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: choice_2
+    type: boolean
+    prompt: "Include the bracketed “,” in “…of first degree murder][,] [guilty of second degree murder][,] [guilty of voluntary…”?"
   - id: guilty_voluntary_manslaughter
     type: boolean
     prompt: "Include “guilty of voluntary manslaughter”?"
-  - { id: choice_3, type: boolean, prompt: "Include “,”?" }
+  - id: choice_3
+    type: boolean
+    prompt: "Include the bracketed “,” in “…second degree murder][,] [guilty of voluntary manslaughter][,] [guilty of involuntary…”?"
   - id: guilty_involuntary_manslaughter
     type: boolean
     prompt: "Include “guilty of involuntary manslaughter”?"
-  - { id: choice_4, type: boolean, prompt: "Include “,”?" }
+  - id: choice_4
+    type: boolean
+    prompt: "Include the bracketed “,” in “…manslaughter][,] [guilty of involuntary manslaughter][,] and not guilty.”?"
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
@@ -47,12 +55,16 @@ questions:
       - { id: o1, label: "second degree murder" }
       - { id: o2, label: voluntary }
       - { id: o3, label: involuntary }
-    prompt: "Which apply? (one or more)"
-  - { id: all, type: boolean, prompt: "Include “all of”?" }
+    prompt: "“…the first degree murder charge[s] before considering the (second degree murder[,]/[(and/or)] voluntary/involuntary) manslaughter charge[s].…”: which? (one or more)"
+  - id: all
+    type: boolean
+    prompt: "Include the bracketed “all of” in “…only if all of you have found the defendant not guilty of [all of] the greater crime[s].”?"
   - id: as_with_all_charges
     type: boolean
     prompt: "Include “As with all the charges in this case,”?"
-  - { id: per_count, type: boolean, prompt: "Include “per count”?" }
+  - id: per_count
+    type: boolean
+    prompt: "Include the bracketed “per count” in “…form. You will complete and sign only one verdict form [per count]. [Return the unused verdict…”?"
   - id: return_unused_verdict_forms
     type: boolean
     prompt: "Include “Return the unused verdict forms to me, unsigned.”?"
@@ -70,7 +82,7 @@ questions:
   - id: voluntary_involuntary
     type: choice
     options: [ { id: o1, label: voluntary }, { id: o2, label: involuntary } ]
-    prompt: "Choose one"
+    prompt: "Element 5: “…murder, but also agree that the defendant is guilty of (voluntary/involuntary) manslaughter, complete and…”: which? (also used in 7 other places)"
   - id: element_3_2
     type: boolean
     prompt: "Include element 3 (“If all of you agree that the defendant is not gui…”)?"

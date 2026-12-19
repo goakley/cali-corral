@@ -19,7 +19,8 @@ questions:
     options:
       - { id: o1, label: "A—posted bail or acted as surety" }
       - { id: o2, label: "B—verified, published, acknowledged, or proved a written document" }
-      - { id: o3, label: "C—did an act that might cause liability, payment, penalty, or benefit" }
+      - id: o3
+        label: "C—did an act that might cause liability, payment, penalty, or benefit"
     prompt: "Which acts in element 2? (one or more)"
   - id: might_cause
     type: multi
@@ -28,7 +29,7 @@ questions:
       - { id: o2, label: "that person to pay any amount of money" }
       - { id: o3, label: "that person to be subject to any charge, forfeiture, or penalty" }
       - { id: o4, label: "the defendant or anyone else to receive a benefit as a result" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element C: “…done by the person being falsely impersonated, might cause (that person to be liable in a lawsuit or criminal prosecution/[or] that person to…”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }
@@ -58,7 +59,8 @@ body:
                 end: "(;/.)"
           - elements:
               - n: "B(1)"
-                text: [ "Verified, published, acknowledged, or proved, in the name of that person, any written document" ]
+                text:
+                  - "Verified, published, acknowledged, or proved, in the name of that person, any written document"
                 end: ";"
               - n: "B(2)"
                 text:

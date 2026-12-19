@@ -17,14 +17,14 @@ questions:
   - id: q_0_08_0_04
     type: choice
     options: [ { id: o1, label: "0.08" }, { id: o2, label: "0.04" } ]
-    prompt: "Choose one"
+    prompt: "“…injury while] driving with a blood alcohol level of (0.08/0.04) percent or more)[or the…”: which? (also used in 1 other place)"
   - id: causing_injury_while
     type: multi
     options:
       - { id: o1, label: "[causing injury while] driving under the influence" }
       - id: o2
         label: "[causing injury while] driving with a blood alcohol level of (0.08/0.04) percen…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you find the defendant guilty of ([causing injury while] driving under the influence/[or] [causing injury while]…, [or the lesser offense of…”: which? (one or more)"
   - id: driving_with_blood_alcohol
     type: boolean
     prompt: "Include “or driving with a blood alcohol level of (0.08/0.04) percent or more”?"
@@ -34,7 +34,7 @@ questions:
   - id: another_other
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
-    prompt: "Choose one"
+    prompt: "“…allegation that the defendant has been convicted of (another/other) driving under the influence…”: which?"
     suggest: { when: "priors>1", then: o2, else: o1 }
   - id: for_limited_purpose
     type: boolean
@@ -49,7 +49,7 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…separately.] The People have the burden of proving (the/each) alleged conviction beyond a…”: which?"
     suggest: { when: "priors>1", then: o2, else: o1 }
   - id: for_any_alleged_conviction
     type: boolean

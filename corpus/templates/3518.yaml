@@ -27,12 +27,12 @@ questions:
   - id: multiple
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: multiple } ]
-    prompt: "Choose one"
+    prompt: "“For count[s] ______, you will receive (a/multiple) verdict form[s]. Follow…”: which?"
   - { id: for_that_count, type: boolean, prompt: "Include “for that count”?" }
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…agree the People have proved that (he/she) is guilty of (the/a) lesser crime, complete and…”: which?"
   - { id: as_that_count, type: boolean, prompt: "Include “as to that count”?" }
   - id: for_count_s_you
     type: boolean

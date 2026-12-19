@@ -14,7 +14,7 @@ questions:
   - id: methamphetamine_n_ethylamphetamine
     type: choice
     options: [ { id: o1, label: methamphetamine }, { id: o2, label: "N-ethylamphetamine" } ]
-    prompt: "Choose one"
+    prompt: "“…with possessing substances with the intent to manufacture (methamphetamine/N-ethylamphetamine) [in violation of Health and…”: which? (also used in 1 other place)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11383.5(a)”?"
@@ -23,14 +23,14 @@ questions:
     options:
       - { id: o1, label: "methylamine and phenyl-2-propanone" }
       - { id: o2, label: "ethylamine and phenyl-2-propanone" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant possessed both (methylamine and phenyl-2-propanone/ethylamine and phenyl-2-propanone) at the same time”: which?"
   - id: two_more_people_may
     type: boolean
     prompt: "Include “Two or more people may possess something at the same time.”?"
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

@@ -7,11 +7,15 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: de4166ba22d462fba891c9619eb8c577286d98ae76ec088abbd250c95a7fb041
+  body_sha256: "de4166ba22d462fba891c9619eb8c577286d98ae76ec088abbd250c95a7fb041"
 review: "machine-checked"
 questions:
-  - { id: the, type: boolean, prompt: "Include “the”?" }
-  - { id: choice, type: boolean, prompt: "Include “___”?" }
+  - id: the
+    type: boolean
+    prompt: "Include the bracketed “the” in “The fact that physical restraints have been placed on [the] defendant[s] [______ <insert…”?"
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “______ <insert name[s] of defendant[s]…” in “…physical restraints have been placed on [the] defendant[s] [______ <insert name[s] of defendant[s] if multiple defendants in case but not all… is not evidence. Do not…”?"
 body:
   - - "The fact that physical restraints have been placed on "
     - { opt: [ the ], if: the }

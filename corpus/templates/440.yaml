@@ -17,11 +17,11 @@ questions:
   - id: felony_felonies
     type: choice
     options: [ { id: o1, label: felony }, { id: o2, label: felonies } ]
-    prompt: "Choose one"
+    prompt: "“[To decide whether the perpetrator committed the (felony/felonies) of ______ <insert…”: which?"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those)…”: which?"
   - id: decide_whether_perpetrator_committed
     type: boolean
     prompt: "Include “To decide whether the perpetrator committed the (felony/felonies) of…”?"

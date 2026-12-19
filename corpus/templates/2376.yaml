@@ -14,18 +14,20 @@ questions:
   - id: cannabis_concentrated_cannabis
     type: choice
     options: [ { id: o1, label: cannabis }, { id: o2, label: "concentrated cannabis" } ]
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with possessing (cannabis/concentrated cannabis), a controlled substance, on…”: which? (also used in 4 other places)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11357(c)”?"
   - id: q_28_5_grams_8
     type: choice
     options: [ { id: o1, label: "28.5 grams" }, { id: o2, label: "8 grams" } ]
-    prompt: "Choose one"
+    prompt: "Element 5: “…cannabis) was in a usable amount but not more than (28.5 grams/8 grams)”: which?"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: it_also_includes_every
     type: boolean
     prompt: "Include “It also includes every compound, manufacture, salt, derivative, mixtu…”?"
@@ -50,7 +52,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

@@ -18,14 +18,14 @@ questions:
       - { id: o2, label: "for reward" }
       - { id: o3, label: "to commit extortion" }
       - { id: o4, label: "to get from a different person money or something valuable" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with kidnapping (for ransom[,]/[or] for reward[,]/[or] to commit extortion[,]/[or] to get from a… [that resulted in…”: which? (one or more) (also used in 1 other place)"
   - id: death
     type: multi
     options:
       - { id: o1, label: death }
       - { id: o2, label: "bodily harm" }
       - { id: o3, label: "exposure to a substantial likelihood of death" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…person money or something valuable)[that resulted in (death[,]/[or] bodily harm[,]/[or] exposure to a substantial likelihood of death)][in violation of Penal Code…”: which? (one or more)"
   - id: that_resulted_in_death
     type: boolean
     prompt: "Include “that resulted in (death[,]/[or] bodily harm[,]/[or] exposure to a sub…”?"
@@ -44,7 +44,7 @@ questions:
       - { id: o7, label: inveigled }
       - { id: o8, label: enticed }
       - { id: o9, label: decoyed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (kidnapped[,]/[or] abducted[,]/[or] seized[,]/[or] confined[,]/[or]… a person”: which? (one or more) (also used in 2 other places)"
   - id: element_2_alternative
     type: choice
     options:
@@ -85,25 +85,25 @@ questions:
       - { id: o2, label: "for reward" }
       - { id: o3, label: "to commit extortion" }
       - { id: o4, label: "to get from a different person money or something valuable" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you find the defendant guilty of kidnapping (for ransom [,]/[or] for reward[,]/[or] to commit extortion[,]/[or] to get from a…, you must then decide…”: which? (one or more)"
   - id: die_suffer_bodily_harm
     type: choice
     options: [ { id: o1, label: die }, { id: o2, label: "suffer bodily harm" } ]
-    prompt: "Choose one"
+    prompt: "“…or something valuable)(caused the kidnapped person to (die/suffer bodily harm)/[or] intentionally confined…”: which?"
   - id: caused_kidnapped_person
     type: multi
     options:
       - { id: o1, label: "caused the kidnapped person to (die/suffer bodily harm)" }
       - id: o2
         label: "intentionally confined the kidnapped person in a way that created a substantial…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…have proved the additional allegation that the defendant (caused the kidnapped person to (die/suffer bodily harm)/[or] intentionally confined….”: which? (one or more)"
   - id: bodily_harm_means_any
     type: boolean
     prompt: "Include “Bodily harm means any substantial physical injury resulting from the…”?"
   - id: death_bodily_harm
     type: choice
     options: [ { id: o1, label: death }, { id: o2, label: "bodily harm" } ]
-    prompt: "Choose one"
+    prompt: "“…______’s <insert name of allegedly kidnapped person> (death/bodily harm) if:”: which? (also used in 4 other places)"
   - id: defendant_caused_death_bodily
     type: boolean
     prompt: "Give the paragraph beginning “The defendant caused ___’s (death/bodily harm) if:”?"

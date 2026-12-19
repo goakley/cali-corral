@@ -25,18 +25,18 @@ questions:
   - id: explosive
     type: multi
     options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Count ______] with recklessly or maliciously possessing (an explosive/[or] a destructive device) (in[,]/on[,]/[or] near)…”: which? (one or more) (also used in 1 other place)"
   - id: in
     type: multi
     options: [ { id: o1, label: in }, { id: o2, label: on }, { id: o3, label: near } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…possessing (an explosive/[or] a destructive device) (in[,]/on[,]/[or] near) ______ <insert type of place…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 18715”?"
   - id: substance
     type: multi
     options: [ { id: o1, label: substance }, { id: o2, label: device } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “At the time the defendant possessed the (substance/[or] device), (he/she) was”: which? (one or more)"
   - id: explosive_is_any_substance
     type: boolean
     prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
@@ -53,14 +53,14 @@ questions:
   - id: explosive_2
     type: multi
     options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*explosive*/[and] *destructive device*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_explosive_destructive
     type: boolean
     prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
   - id: explosive_3
     type: multi
     options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not need to prove that the (explosive/[or] destructive device) was set to explode.]”: which? (one or more)"
   - id: people_do_not_need
     type: boolean
     prompt: "Include “The People do not need to prove that the (explosive/[or] destructive…”?"
@@ -70,14 +70,14 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
   - id: explosive_s
     type: multi
     options: [ { id: o1, label: "explosive[s]" }, { id: o2, label: "destructive device[s]" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…People allege that the defendant possessed the following (explosive[s]/[or] destructive device[s]): ______ <insert description…”: which? (one or more)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Include “The People allege that the defendant possessed the following (explosi…”?"
@@ -103,7 +103,7 @@ questions:
       - { id: o6, label: hotel }
       - { id: o7, label: "other public building" }
       - { id: o8, label: "private habitation" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“in or near a (theater[,]/hall[,]/school[,]/college[,]/church[,]/hotel[,]/[or] other public…”: which? (one or more)"
   - id: plane
     type: multi
     options:
@@ -112,7 +112,7 @@ questions:
       - { id: o3, label: car }
       - { id: o4, label: "cable road or cable car" }
       - { id: o5, label: "boat carrying paying passengers" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“in, on, or near a (plane[,]/passenger train[,]/car[,]/cable road or cable car[,]/boat carrying paying…”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

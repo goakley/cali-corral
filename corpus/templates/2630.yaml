@@ -23,7 +23,7 @@ questions:
       - { id: o4, label: made }
       - { id: o5, label: hid }
       - { id: o6, label: moved }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully, intentionally, and wrongfully (changed[,]/[or] planted[,]/[or] placed[,]/[or] made[,]/[or] hid[,]/[or] moved) ______ <insert name/descripti…”: which? (one or more) (also used in 1 other place)"
   - id: changing
     type: multi
     options:
@@ -33,18 +33,18 @@ questions:
       - { id: o4, label: making }
       - { id: o5, label: hiding }
       - { id: o6, label: moving }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant knew (he/she) was (changing[,]/[or] planting[,]/[or] placing[,]/[or] making[,]/[or] hiding[,]/[or] moving) the ______ <insert…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.type_court_proceeding_specified"
-    prompt: "Choose one"
+    prompt: "Element 3: “…at issue> being wrongfully produced as genuine or true in (a/an) ______ <insert type of court…”: which?"
   - id: someone_being_charged
     type: multi
     options:
       - { id: o1, label: "someone being charged with a crime" }
       - { id: o2, label: "the ___ being wrongfully produced as genuine or true in (a/an) ___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…(he/she) intended that (his/her) action would result in (someone being charged with a crime/[or] the ______ <insert name/description of…”: which? (one or more)"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“When the defendant acted, (he/she) was a peace of…”)?"

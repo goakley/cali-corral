@@ -10,7 +10,9 @@ source:
   body_sha256: "677b195ac683316b44038ddd2e116b20428ad2eb4e88ec77d4691029db0a399c"
 review: "machine-checked"
 questions:
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “In this case, the People are [also] using the *specific items…”?"
   - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___”?" }
   - id: if_on_other_hand
     type: boolean

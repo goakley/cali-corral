@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2010, February 2015, August 2016, September 2018"
-  body_sha256: bf18fbb4362078855244af3475921d5d900f4315c7c300dadce3a29a07eba29a
+  body_sha256: "bf18fbb4362078855244af3475921d5d900f4315c7c300dadce3a29a07eba29a"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: "offering to give away" }
       - { id: o2, label: "offering to transport for sale" }
       - { id: o3, label: "attempting to transport for sale" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (offering to give away/[or] offering to transport for sale/[or] attempting to… more than 28.5 grams of…”: which? (one or more)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11360(a)”?"
@@ -27,15 +27,15 @@ questions:
       - { id: o1, label: "offered to give away" }
       - { id: o2, label: "offered to transport for sale" }
       - { id: o3, label: "attempted to transport for sale" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (offered to give away/[or] offered to transport for sale/[or] attempted to transport… cannabis, a controlled…”: which? (one or more) (also used in 1 other place)"
   - id: offer
     type: multi
     options: [ { id: o1, label: offer }, { id: o2, label: attempt } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “When the defendant made the (offer/[or] attempt), (he/she) intended to (give…”: which? (one or more)"
   - id: give_away
     type: multi
     options: [ { id: o1, label: "give away" }, { id: o2, label: "transport for sale" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…made the (offer/[or] attempt), (he/she) intended to (give away/[or] transport for sale) the controlled substance”: which? (one or more)"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"

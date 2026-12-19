@@ -14,11 +14,11 @@ questions:
   - id: owning
     type: multi
     options: [ { id: o1, label: owning }, { id: o2, label: controlling } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant not guilty of failing to use ordinary care in (owning/[or] controlling) an attack dog if:”: which? (one or more)"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
+    prompt: "“…(______ <insert name[s] of person[s] allegedly attacked> (was/were) not trespassing[,]/[or]…”: which? (also used in 1 other place)"
   - id: defense_alternative
     type: multi
     options:
@@ -32,13 +32,13 @@ questions:
       - { id: o1, label: owner }
       - { id: o2, label: "owner’s agent" }
       - { id: o3, label: "person who lawfully possesses the property" }
-    prompt: "Choose one"
+    prompt: "“…someone who (enters a residence without the consent of the (owner/owner’s agent/person who lawfully possesses the property)[,]/[or] enters land…”: which? (also used in 1 other place)"
   - id: enclosed_by_fence
     type: multi
     options:
       - { id: o1, label: "enclosed by a fence" }
       - { id: o2, label: "posted with “no trespassing” signs" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…who lawfully possesses the property)[,]/[or] enters land (enclosed by a fence/[or] posted with “no trespassing” signs) and refuses to leave the…”: which? (one or more)"
   - id: enters_residence_without
     type: multi
     options:
@@ -47,21 +47,23 @@ questions:
       - id: o2
         label: "enters land (enclosed by a fence/[or] posted with “no trespassing” signs) and r…"
       - { id: o3, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A *trespasser* is someone who (enters a residence without the consent of the (owner/owner’s agent/person who….]”: which? (one or more)"
   - id: trespasser_is_someone_who
     type: boolean
     prompt: "Include “A trespasser is someone who (enters a residence without the consent o…”?"
   - id: provoking_includes_but_is
     type: boolean
     prompt: "Include “Provoking includes, but is not limited to, approaching, in a threaten…”?"
-  - { id: choice, type: boolean, prompt: "Include “___”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “______ <insert name[s] of person[s]…” in “…allegedly attacked> (was/were) not trespassing[,]/[or] [______ <insert name[s] of person[s] allegedly attacked>] did not provoke the…”? (also used in 1 other place)"
   - id: was_were_not
     type: multi
     options:
       - { id: o1, label: "___ (was/were) not trespassing" }
       - { id: o2, label: "[___] did not provoke the dog" }
       - { id: o3, label: "the dog was not being used in military or police work" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…have the burden of proving beyond a reasonable doubt that (______ <insert name[s] of person[s] allegedly attacked> (was/were) not…. If the People have not met…”: which? (one or more)"
   - id: people_have_burden_proving
     type: boolean
     prompt: "Include “The People have the burden of proving beyond a reasonable doubt that…”?"
@@ -71,7 +73,7 @@ questions:
       - { id: o1, label: "___ (was/were) trespassing" }
       - { id: o2, label: "[___] provoked the dog" }
       - { id: o3, label: "the dog was being used in military or police work" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…defendant must prove that it is more likely than not that (______ <insert name[s] of person[s] allegedly attacked> (was/were)….]”: which? (one or more)"
   - id: defendant_has_burden_proving
     type: boolean
     prompt: "Include “The defendant has the burden of proving this defense by a preponderan…”?"

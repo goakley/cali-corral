@@ -20,14 +20,16 @@ questions:
       - { id: o1, label: "held a person hostage" }
       - id: o2
         label: "held a person against his or her will, by force or threat of force, in defiance…"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (held a person hostage/[or] held a person against his or her will, by force or… inside a (prison/facility…”: which? (one or more)"
   - id: prison_facility_under_jurisdiction
     type: choice
     options:
       - { id: o1, label: prison }
       - { id: o2, label: "facility under the jurisdiction of the Department of Corrections" }
-    prompt: "Choose one"
-  - { id: california, type: boolean, prompt: "Include “California”?" }
+    prompt: "Element 1: “…threat of force, in defiance of official orders) inside a (prison/facility under the jurisdiction of the Department of Corrections)”: which?"
+  - id: california
+    type: boolean
+    prompt: "Include the bracketed “California” in Element 2: “…the defendant acted, (he/she) was serving a sentence in a [California] state prison”?"
   - id: division_juvenile_justice
     type: boolean
     prompt: "Include “, Division of Juvenile Justice,”?"
@@ -37,11 +39,11 @@ questions:
       - { id: o1, label: "confined in ___" }
       - id: o2
         label: "committed to the Department of Corrections and Rehabilitation[, Division of Juv…"
-    prompt: "Choose one"
+    prompt: "“…is *serving a sentence in a state prison* if he or she is (confined in ______ <insert name of institution from Pen. Code, § 5003>/committed to… by an order made according…”: which?"
   - id: confinement_commitment
     type: choice
     options: [ { id: o1, label: confinement }, { id: o2, label: commitment } ]
-    prompt: "Choose one"
+    prompt: "“…Justice,])[, regardless of both the purpose of the (confinement/commitment) and the validity of the…”: which? (also used in 1 other place)"
   - id: regardless_both_purpose_confinement
     type: boolean
     prompt: "Include “, regardless of both the purpose of the (confinement/commitment) and…”?"

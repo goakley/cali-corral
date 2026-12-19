@@ -121,15 +121,15 @@ describe("suggestions from the number of copies (Q12)", () => {
     expect(suggestAnswers(t, input({}))).toEqual({});
   });
 
-  it("follows only count and multi questions, with answers the question allows", () => {
+  it("follows only count, multi and boolean questions, with answers the question allows", () => {
     const msgs = (qs: unknown[]): string[] => validateTemplate(base(qs)).map((i) => i.message);
     expect(
       msgs([
         priors,
-        { ...each, suggest: { when: "separately", then: "each", else: "the" } },
-        separately,
+        each,
+        { ...separately, suggest: { when: "each=each", then: true, else: false } },
       ]),
-    ).toContainEqual(`a suggestion follows only count and multi questions, not "separately"`);
+    ).toContainEqual(`a suggestion follows only count, multi and boolean questions, not "each"`);
     expect(
       msgs([
         priors,
@@ -185,5 +185,89 @@ describe("suggestions from the number of copies (Q12)", () => {
     expect(s({ intents: [] })).toEqual({});
     expect(s({ intents: ["negligence"] })).toEqual({ either: false });
     expect(s({ intents: ["general", "negligence"] })).toEqual({ either: true });
+  });
+
+  it("follows a plural switch: “[a] statement[s]”", () => {
+    const plural = { id: "plural", type: "boolean" };
+    const a = { id: "a", type: "boolean", suggest: { when: "plural", then: false, else: true } };
+    const tm = {
+      schema: 1,
+      id: "999",
+      title: "Test",
+      source: { file: "x", release: "x", revision_line: "x", body_sha256: "0".repeat(64) },
+      review: "machine-checked",
+      questions: [plural, a],
+      body: [
+        [
+          "He considered ",
+          { opt: ["a"], if: "a" },
+          " statement",
+          { opt: ["s"], if: "plural" },
+          ".",
+        ],
+      ],
+    } as unknown as Template;
+    expect(validateTemplate(tm)).toEqual([]);
+    const s = (answers: Record<string, boolean>) => suggestAnswers(tm, { answers, people: {} });
+    expect(s({})).toEqual({});
+    expect(s({ plural: true })).toEqual({ a: false });
+    expect(s({ plural: false })).toEqual({ a: true });
+  });
+});
+
+describe("a/an from the chosen words (863)", () => {
+  const tm = {
+    schema: 1,
+    id: "999",
+    title: "Test",
+    source: { file: "x", release: "x", revision_line: "x", body_sha256: "0".repeat(64) },
+    review: "machine-checked",
+    questions: [
+      {
+        id: "a_an",
+        type: "choice",
+        options: [
+          { id: "o1", label: "a" },
+          { id: "o2", label: "an" },
+        ],
+        articleFor: "who",
+      },
+      {
+        id: "who",
+        type: "multi",
+        options: [
+          { id: "driver", label: "driver" },
+          { id: "operator", label: "operator" },
+          { id: "other", label: "[other] worker" },
+        ],
+      },
+    ],
+    body: [
+      [
+        "Was ",
+        { choice: "a_an", options: [["a"], ["an"]] },
+        " ",
+        {
+          any: "who",
+          options: [["driver"], [{ sep: "or" }, " operator"], [{ sep: "or" }, " other worker"]],
+        },
+        ".",
+      ],
+    ],
+  } as unknown as Template;
+  const s = (answers: Record<string, string[]>) => suggestAnswers(tm, { answers, people: {} });
+
+  it("validates", () => {
+    expect(validateTemplate(tm)).toEqual([]);
+  });
+
+  it("suggests from the first chosen item, in printed order", () => {
+    expect(s({ who: ["operator"] })).toEqual({ a_an: "o2" });
+    expect(s({ who: ["operator", "driver"] })).toEqual({ a_an: "o1" });
+  });
+
+  it("makes no guess before an answer or from a label that isn't a plain word", () => {
+    expect(s({})).toEqual({});
+    expect(s({ who: ["other"] })).toEqual({});
   });
 });

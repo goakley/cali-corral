@@ -14,7 +14,9 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 166”?"
-  - { id: lawfully, type: boolean, prompt: "Include “lawfully”?" }
+  - id: lawfully
+    type: boolean
+    prompt: "Include the bracketed “lawfully” in Element 1: “A court [lawfully] issued a written order that…”?"
   - id: people_must_prove_that
     type: boolean
     prompt: "Include “The People must prove that the defendant knew about the court order a…”?"

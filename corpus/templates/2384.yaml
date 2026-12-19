@@ -18,7 +18,7 @@ questions:
       - { id: o2, label: inducing }
       - { id: o3, label: encouraging }
       - { id: o4, label: intimidating }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (soliciting/inducing/encouraging/intimidating) someone under 18 years of…”: which?"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
   - id: solicited_induced_encouraged_intimidated
     type: choice
@@ -27,8 +27,10 @@ questions:
       - { id: o2, label: induced }
       - { id: o3, label: encouraged }
       - { id: o4, label: intimidated }
-    prompt: "Choose one"
-  - { id: of, type: boolean, prompt: "Include “of”?" }
+    prompt: "Element 1: “The defendant willfully (solicited/induced/encouraged/intimidated) ______ <insert name of…”: which?"
+  - id: of
+    type: boolean
+    prompt: "Include the bracketed “of” in Element 1: “…description of Health and Safety Code violation alleged> [of] a controlled substance”?"
   - id: element_2_alternative
     type: choice
     options:
@@ -47,7 +49,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…alleged>, please refer to the separate instructions that I (will give/have given) you on that crime.”: which?"
   - id: under_law_person_becomes
     type: boolean
     prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"

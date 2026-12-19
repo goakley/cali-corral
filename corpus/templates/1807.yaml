@@ -20,7 +20,7 @@ questions:
   - id: elder_dependent_adult
     type: choice
     options: [ { id: o1, label: "an elder" }, { id: o2, label: "a dependent adult" } ]
-    prompt: "Choose one"
+    prompt: "“…is someone who has the care, custody, or control of (a/an) (elder/dependent adult), or is someone who stands in…”: which? (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 368”?"
@@ -32,17 +32,17 @@ questions:
       - { id: o3, label: forgery }
       - { id: o4, label: fraud }
       - { id: o5, label: "identity theft" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant committed (theft[,]/embezzlement[,]/forgery[,]/fraud[,]/[or] identity theft)”: which? (one or more) (also used in 1 other place)"
   - id: property_taken
     type: multi
     options:
       - { id: o1, label: "property taken" }
       - { id: o2, label: "personal identifying information used" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The (property taken/[or] personal identifying information used) was (owned by/that of) (an…”: which? (one or more)"
   - id: owned_by_that
     type: choice
     options: [ { id: o1, label: "owned by" }, { id: o2, label: "that of" } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “…taken/[or] personal identifying information used) was (owned by/that of) (an elder/a dependent adult)”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“The property, goods, or services obtained was wor…”)?"
@@ -51,7 +51,7 @@ questions:
     options:
       - { id: o1, label: "owner of the property" }
       - { id: o2, label: "person to whom the identifying information belonged" }
-    prompt: "Choose one"
+    prompt: "Element 4: “The defendant knew or reasonably should have known that the (owner of the property/person to whom the identifying information belonged) was (an elder/a dependent…”: which?"
   - id: element_4_alternative
     type: multi
     options:
@@ -61,7 +61,7 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…theft), please refer to the separate instructions that I (will give/have given) you on (that/those) crime[s].”: which?"
   - id: elder_is_someone_who
     type: boolean
     prompt: "Include “An elder is someone who is at least 65 years old.”?"
@@ -71,13 +71,15 @@ questions:
   - id: this_definition_includes_adult
     type: boolean
     prompt: "Include “This definition includes an adult who has physical or developmental d…”?"
-  - { id: psychiatric, type: boolean, prompt: "Include “psychiatric”?" }
+  - id: psychiatric
+    type: boolean
+    prompt: "Include the bracketed “psychiatric” in “…between 18 and 64 years old who is an inpatient in a [psychiatric] health facility [or chemical…”?"
   - id: chemical_dependency_recovery_hospital_2
     type: choice
     options:
       - { id: o1, label: "or chemical dependency recovery hospital" }
       - { id: o2, label: "or ___" }
-    prompt: "Choose one"
+    prompt: "“…who is an inpatient in a [psychiatric] health facility [or chemical dependency recovery hospital/or ______ <insert relevant type of health…] that provides 24-hour…”: which?"
   - id: chemical_dependency_recovery_hospital
     type: boolean
     prompt: "Include “or chemical dependency recovery hospital/or ___”?"
@@ -87,11 +89,13 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…is someone who has the care, custody, or control of (a/an) (elder/dependent adult), or…”: which?"
+    articleFor: elder_dependent_adult
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…or is someone who stands in a position of trust with (a/an) (elder/dependent adult).]”: which?"
+    articleFor: elder_dependent_adult
   - id: caretaker_is_someone_who
     type: boolean
     prompt: "Include “A caretaker is someone who has the care, custody, or control of (a/an…”?"

@@ -10,7 +10,9 @@ source:
   body_sha256: "7be4bc0665b908410163a5d9c0e405abb026c90a6b01a042ff5d16ffaf60aba5"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -21,7 +23,7 @@ questions:
   - id: great_bodily_injury
     type: multi
     options: [ { id: o1, label: "great bodily injury" }, { id: o2, label: death } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[An act causes (great bodily injury/[or] death) if the (injury/[or] death)…”: which? (one or more) (also used in 1 other place)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved these allegations for…”?"
@@ -31,7 +33,7 @@ questions:
   - id: great_bodily_injury_2
     type: multi
     options: [ { id: o1, label: "great bodily injury to" }, { id: o2, label: "the death of" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…People also have proved that the defendant’s act caused (great bodily injury to/[or] the death of) a person [who was not an…”: which? (one or more)"
   - id: who_was_not_accomplice
     type: boolean
     prompt: "Include “who was not an accomplice to the crime”?"
@@ -47,7 +49,7 @@ questions:
   - id: injury
     type: multi
     options: [ { id: o1, label: injury }, { id: o2, label: death } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[An act causes (great bodily injury/[or] death) if the (injury/[or] death) is the direct *natural and…”: which? (one or more) (also used in 4 other places)"
   - id: act_causes_great_bodily
     type: boolean
     prompt: "Include “An act causes (great bodily injury/[or] death) if the (injury/[or] de…”?"
@@ -57,7 +59,7 @@ questions:
   - id: charged_against_intended_by
     type: choice
     options: [ { id: o1, label: "charged against" }, { id: o2, label: "intended by" } ]
-    prompt: "Choose one"
+    prompt: "“…if he or she is subject to prosecution for the identical (charged against/intended by) the defendant [of which the…”: which?"
   - id: which_intentional_discharge_firearm
     type: boolean
     prompt: "Include “of which the intentional discharge of a firearm was a natural and pro…”?"
@@ -67,7 +69,7 @@ questions:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
       - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “He or she intended to, and did in fact, (aid, facilitate, promote, encourage, or instigate the commission of the crime/[or]…”: which? (one or more)"
   - id: person_is_accomplice_if
     type: boolean
     prompt: "Give the paragraph beginning “A person is an accomplice if he or she is subject to prosec…”?"

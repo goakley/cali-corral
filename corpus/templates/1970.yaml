@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2015"
-  body_sha256: a8043b23108c67dcef76419205487437195d64c6e6db825344a85922dae6cfb8
+  body_sha256: "a8043b23108c67dcef76419205487437195d64c6e6db825344a85922dae6cfb8"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -19,15 +19,16 @@ questions:
       - { id: o3, label: delivering }
       - { id: o4, label: using }
       - { id: o5, label: "attempting to use" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[If you find the defendant guilty of (making[,]/[or] drawing[,]/[or] delivering[,]/[or] using[,]/[or] attempting to use) (a/an) (check[,]/[or]…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…delivering[,]/[or] using[,]/[or] attempting to use) (a/an) (check[,]/[or] draft[,]/[or]…”: which?"
+    articleFor: check
   - id: check
     type: multi
     options: [ { id: o1, label: check }, { id: o2, label: draft }, { id: o3, label: order } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…corporation) for payment of money authorized by (check[,]/[or] draft[,]/[or] order).]”: which? (one or more) (also used in 3 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 476a”?"
@@ -39,11 +40,12 @@ questions:
       - { id: o3, label: delivered }
       - { id: o4, label: used }
       - { id: o5, label: "attempted to use" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (made[,]/[or] drew[,]/[or] delivered[,]/[or] used[,]/[or] attempted to use) the following items: ______…”: which? (one or more) (also used in 5 other places)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…delivered[,]/[or] used[,]/[or] attempted to use) (a/an) (check[,]/[or] draft[,]/[or]…”: which?"
+    articleFor: check
   - id: bank_depositary
     type: multi
     options:
@@ -51,49 +53,53 @@ questions:
       - { id: o2, label: person }
       - { id: o3, label: firm }
       - { id: o4, label: corporation }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…as used here, is an arrangement or understanding with a (bank or depositary[,]/[or] person[,]/[or] firm[,]/[or] corporation) for payment of money…”: which? (one or more) (also used in 1 other place)"
   - id: for_himself_herself
     type: multi
     options:
       - { id: o1, label: "for (himself/herself)" }
       - { id: o2, label: "as an agent or representative of someone else" }
       - { id: o3, label: "as an officer of a corporation" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant acted (for (himself/herself)[,]/[or] as an agent or representative of someone else[,]/[or]…”: which? (one or more)"
   - id: were_was
     type: choice
     options: [ { id: o1, label: were }, { id: o2, label: was } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…to use) the (check[,]/[or] draft[,]/[or] order), there (were/was) insufficient (funds in/[or]…”: which? (also used in 1 other place)"
   - id: funds_in
     type: multi
     options: [ { id: o1, label: "funds in" }, { id: o2, label: "credit with" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…draft[,]/[or] order), there (were/was) insufficient (funds in/[or] credit with) the (bank or depositary[,]/[o…”: which? (one or more)"
   - id: checks
     type: multi
     options: [ { id: o1, label: checks }, { id: o2, label: drafts }, { id: o3, label: orders } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…draft[,]/[or] order) and all other outstanding (checks[,]/[or] drafts[,]/[or] orders) on that account”: which? (one or more)"
   - id: funds
     type: multi
     options: [ { id: o1, label: funds }, { id: o2, label: credit } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “The defendant knew that there (were/was) insufficient (funds/[or] credit) available in that account”: which? (one or more)"
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
-    prompt: "Choose one"
+    prompt: "“(A/An) (*check*[,]/[or]…”: which?"
+    articleFor: check_2
   - id: check_2
     type: multi
     options: [ { id: o1, label: check }, { id: o2, label: draft }, { id: o3, label: order } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“(A/An) (*check*[,]/[or] *draft*[,]/[or] *order*) is a written document…”: which? (one or more)"
   - id: a_or_an_4
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“A person *makes or draws* (a/an) (check[,]/[or] draft[,]/[or]…”: which?"
+    articleFor: check
   - id: causes_it_be_written
     type: boolean
     prompt: "Include “or causes it to be written”?"
   - id: credit_as_used_here
     type: boolean
     prompt: "Include “Credit, as used here, is an arrangement or understanding with a (bank…”?"
-  - { id: else, type: boolean, prompt: "Include “else”?" }
+  - id: else
+    type: boolean
+    prompt: "Include the bracketed “else” in “…goods[,]/[or] services[,]/[or] something [else] of value)”?"
   - id: money
     type: multi
     options:
@@ -101,7 +107,7 @@ questions:
       - { id: o2, label: goods }
       - { id: o3, label: services }
       - { id: o4, label: "something [else] of value" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to deceive another person either to cause a loss of (money[,]/[or] goods[,]/[or] services[,]/[or] something [else] of value), or to cause damage to, a…”: which? (one or more)"
   - id: governmental_agency_corporation_business
     type: choice
     options:
@@ -110,7 +116,7 @@ questions:
       - { id: o3, label: "a business" }
       - { id: o4, label: "an association" }
       - { id: o5, label: "the body politic" }
-    prompt: "Choose one"
+    prompt: "“[For the purpose of this instruction, a *person* includes (a governmental agency/a corporation/a business/an association/the body politic).]”: which?"
   - id: for_purpose_this_instruction
     type: boolean
     prompt: "Include “For the purpose of this instruction, a person includes (a governmenta…”?"
@@ -120,11 +126,12 @@ questions:
   - id: uses
     type: multi
     options: [ { id: o1, label: uses }, { id: o2, label: "attempts to use" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[A person (*uses*/[or] *attempts to use*) (a/an) (check[,]/[or]…”: which? (one or more)"
   - id: a_or_an_5
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“[A person (*uses*/[or] *attempts to use*) (a/an) (check[,]/[or] draft[,]/[or]…”: which?"
+    articleFor: check
   - id: person_uses_attempts_use
     type: boolean
     prompt: "Include “A person (uses/[or] attempts to use) (a/an) (check[,]/[or] draft[,]/[…”?"
@@ -134,18 +141,20 @@ questions:
   - id: a_or_an_6
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…delivering[,]/[or] using[,]/[or] attempting to use) (a/an) (check[,]/[or] draft[,]/[or]…”: which?"
+    articleFor: check
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of (making[,]/[or] drawing[,]/[or] d…”?"
   - id: a_or_an_7
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…delivered[,]/[or] used[,]/[or] attempted to use) (a/an) (check[,]/draft[,]/[or]…”: which?"
+    articleFor: check_3
   - id: check_3
     type: multi
     options: [ { id: o1, label: check }, { id: o2, label: draft }, { id: o3, label: order } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…delivered[,]/[or] used[,]/[or] attempted to use) (a/an) (check[,]/draft[,]/[or] order) knowing that there were…”: which? (one or more) (also used in 7 other places)"
   - id: even_if_defendant_made
     type: boolean
     prompt: "Give the paragraph beginning “Even if the defendant (made[,]/[or] drew[,]/[or] delivered[…”?"

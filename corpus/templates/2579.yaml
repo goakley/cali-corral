@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2012"
-  body_sha256: a71866aeb29f0e36e680b33a3b6e64f8f03149584a994c6e2e30ae0c9225227f
+  body_sha256: "a71866aeb29f0e36e680b33a3b6e64f8f03149584a994c6e2e30ae0c9225227f"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,11 +17,11 @@ questions:
       - { id: o1, label: substance }
       - { id: o2, label: material }
       - { id: o3, label: "combination of substances and materials" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The defendant did not unlawfully possess a (substance[,]/[or] material[,]/[or] combination of substances and materials) if (he/she) had a valid…”: which? (one or more)"
   - id: explosive
     type: multi
     options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…and materials) if (he/she) had a valid permit to make (an explosive/[or] a destructive device). The People have the burden…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 18720”?"
@@ -41,7 +41,7 @@ questions:
   - id: explosive_2
     type: multi
     options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*explosive*/[and] *destructive device*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_explosive_destructive
     type: boolean
     prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"
@@ -51,7 +51,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

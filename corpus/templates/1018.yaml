@@ -24,7 +24,7 @@ questions:
         label: "not aware of the essential characteristics of the act because the perpetrator t…"
       - id: o4
         label: "not aware of the essential characteristics of the act because the perpetrator f…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is *unconscious of the nature of the act* if he or she is (unconscious or asleep/[or] not aware that the act is occurring/[or] not aware of….”: which? (one or more)"
 body:
   - - "The defendant is charged "
     - { opt: [ "in Count ", { field: count } ], if: in_count }

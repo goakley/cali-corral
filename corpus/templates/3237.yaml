@@ -10,7 +10,9 @@ source:
   body_sha256: "fef730bb5775937ab7a4090f72507abc8d312fef7f695a45cad16cc294eaf0b2"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged [in Count[s] ______[,]] [or of attempting to commit…”?"
   - { id: in_count_s, type: boolean, prompt: "Include “in Count[s] ___[,]”?" }
   - id: attempting_commit_that_those
     type: boolean
@@ -25,7 +27,7 @@ questions:
       - { id: o2, label: "mandatory supervision" }
       - { id: o3, label: "postrelease community supervision" }
       - { id: o4, label: parole }
-    prompt: "Choose one"
+    prompt: "“…allegation that ______ <insert name of defendant> was on (probation/mandatory supervision/postrelease community supervision/parole) when the defendant committed…”: which? (also used in 1 other place)"
   - id: if_you_find_defendant
     type: boolean
     prompt: "Include “If you find the defendant guilty of the crime[s] charged [in Count[s]…”?"

@@ -17,15 +17,15 @@ questions:
   - id: is_was
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: was } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (is/was) an attorney”: which?"
   - id: cash
     type: multi
     options: [ { id: o1, label: cash }, { id: o2, label: "___" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of a controlled substances expert on the source of the (cash/[or] ______ <insert type[s] of negotiable instrument[s]>)(;/.)]”: which? (one or more)"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “…______ <insert type[s] of negotiable instrument[s]>) (was/were) obtained from the…”: which? (also used in 1 other place)"
   - id: sale_possession_for_sale
     type: choice
     options:
@@ -35,30 +35,41 @@ questions:
       - { id: o4, label: manufacture }
       - { id: o5, label: "offer to sell" }
       - { id: o6, label: "offer to manufacture" }
-    prompt: "Choose one"
-  - { id: of, type: boolean, prompt: "Include “of”?" }
-  - { id: a, type: boolean, prompt: "Include “a”?" }
-  - { id: of_2, type: boolean, prompt: "Include “of”?" }
+    prompt: "Element 3: “…of negotiable instrument[s]>) (was/were) obtained from the (sale/possession for sale/transportation/manufacture/offer to sell/offer to manufacture) [of] ______ <insert name[s]…”: which? (also used in 2 other places)"
+  - id: of
+    type: boolean
+    prompt: "Include the bracketed “of” in Element 3: “…to sell/offer to manufacture) [of] ______ <insert name[s] of…”?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in Element 3: “…[of] ______ <insert name[s] of controlled substance[s]>, [a] controlled substance[s]”?"
+    suggest: { when: substance_plural, then: false, else: true }
+  - id: of_2
+    type: boolean
+    prompt: "Include the bracketed “of” in Element 5A: “…to sell/offer to manufacture) [of] a controlled substance”?"
   - id: element_5_alternative
     type: multi
-    options: [ { id: o1, label: "5A—intent to participate" }, { id: o2, label: "5B—intent to disguise source" } ]
+    options:
+      - { id: o1, label: "5A—intent to participate" }
+      - { id: o2, label: "5B—intent to disguise source" }
     prompt: "Which alternative for element 5? (one or both)"
-  - { id: the, type: boolean, prompt: "Include “the”?" }
+  - id: the
+    type: boolean
+    prompt: "Include the bracketed “the” in “An *attorney* is someone licensed by [the] (California State Bar/______…”?"
   - id: california_state_bar
     type: choice
     options: [ { id: o1, label: "California State Bar" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“An *attorney* is someone licensed by [the] (California State Bar/______ <insert name of licensing state or country>) to practice law.”: which?"
   - id: or
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“[Whether the defendant had paid employment(;/.)]”: which?"
   - id: whether_defendant_had_paid
     type: boolean
     prompt: "Include “Whether the defendant had paid employment(;/.)”?"
   - id: or_2
     type: choice
     options: [ { id: o1, label: ";" }, { id: o2, label: "." } ]
-    prompt: "Choose one"
+    prompt: "“…______ <insert type[s] of negotiable instrument[s]>)(;/.)]”: which?"
   - id: opinion_controlled_substances_expert
     type: boolean
     prompt: "Include “The opinion of a controlled substances expert on the source of the (c…”?"
@@ -74,7 +85,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"

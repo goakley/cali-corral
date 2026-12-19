@@ -14,7 +14,10 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 496.5”?"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in Element 1: “The defendant possessed property that was obtained through [an] act[s] of (theft from a…”?"
+    suggest: { when: act_plural, then: false, else: true }
   - id: theft_from_vehicle
     type: multi
     options:
@@ -22,16 +25,21 @@ questions:
       - { id: o2, label: "unlawful entry of a vehicle" }
       - { id: o3, label: "burglary of a locked vehicle" }
       - { id: o4, label: "vehicle tampering" }
-    prompt: "Which apply? (one or more)"
-  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+    prompt: "Element 1: “…property that was obtained through [an] act[s] of (theft from a vehicle[,]/[or] unlawful entry of a vehicle[,]/[or] burglary of a…”: which? (one or more)"
+  - id: an_2
+    type: boolean
+    prompt: "Include the bracketed “an” in Element 3: “…exchange the property for value/[or] intended to act with [an]other person[s] to sell or…”?"
+    suggest: { when: person_plural, then: false, else: true }
   - id: intended_sell_exchange
     type: multi
     options:
       - { id: o1, label: "intended to sell or exchange the property for value" }
       - id: o2
         label: "intended to act with [an]other person[s] to sell or exchange the property for v…"
-    prompt: "Which apply? (one or more)"
-  - { id: combined, type: boolean, prompt: "Include “combined”?" }
+    prompt: "Element 3: “The defendant (intended to sell or exchange the property for value/[or] intended to act with…”: which? (one or more)"
+  - id: combined
+    type: boolean
+    prompt: "Include the bracketed “combined” in Element 5: “The [combined] value of the property was…”?"
   - id: two_more_people_can
     type: boolean
     prompt: "Include “Two or more people can possess the property at the same time.”?"
@@ -47,15 +55,20 @@ questions:
       - { id: o2, label: "burglary of a locked vehicle" }
       - { id: o3, label: "vehicle tampering" }
       - { id: o4, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…sold or exchanged for value any property obtained through (theft from a vehicle[,]/[or] burglary of a locked vehicle[,]/[or] vehicle….]”: which? (one or more)"
   - id: in_deciding_whether_defendant
     type: boolean
     prompt: "Include “In deciding whether the defendant intended to sell or exchange the pr…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…to sell or exchange the property for value, you may [also] consider whether the…”? (also used in 1 other place)"
   - id: in_deciding_whether_defendant_2
     type: boolean
     prompt: "Include “In deciding whether the defendant intended to sell or exchange the pr…”?"
-  - { id: an_3, type: boolean, prompt: "Include “an”?" }
+  - id: an_3
+    type: boolean
+    prompt: "Include the bracketed “an” in “…may include the value of other property obtained through [an] act[s] of (theft from a…”?"
+    suggest: { when: act_plural, then: false, else: true }
   - id: theft_from_vehicle_3
     type: multi
     options:
@@ -63,11 +76,14 @@ questions:
       - { id: o2, label: "unlawful entry of a vehicle" }
       - { id: o3, label: "auto burglary" }
       - { id: o4, label: "vehicle tampering" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…value of other property obtained through [an] act[s] of (theft from a vehicle[,]/[or] unlawful entry of a vehicle[,]/[or] auto… that the defendant possessed…”: which? (one or more)"
   - id: in_deciding_whether_combined
     type: boolean
     prompt: "Include “In deciding whether the combined value of the property is more than $…”?"
-  - { id: an_4, type: boolean, prompt: "Include “an”?" }
+  - id: an_4
+    type: boolean
+    prompt: "Include the bracketed “an” in “…for value and that property was also obtained through [an] act[s] of (vehicle…”?"
+    suggest: { when: act_plural, then: false, else: true }
   - id: vehicle_theft
     type: multi
     options:
@@ -75,21 +91,21 @@ questions:
       - { id: o2, label: "unlawful entry of a vehicle" }
       - { id: o3, label: "burglary of a locked vehicle" }
       - { id: o4, label: "vehicle tampering" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…and that property was also obtained through [an] act[s] of (vehicle theft[,]/[or] unlawful entry of a vehicle[,]/[or] burglary of a locked….]”: which? (one or more)"
   - id: in_deciding_whether_combined_2
     type: boolean
     prompt: "Include “In deciding whether the combined value of the property is more than $…”?"
   - id: identity_identities
     type: choice
     options: [ { id: o1, label: identity }, { id: o2, label: identities } ]
-    prompt: "Choose one"
+    prompt: "“[The prosecution is not required to prove the (identity/identities) of the person[s] who…”: which?"
   - id: vehicle_theft_2
     type: multi
     options:
       - { id: o1, label: "vehicle theft" }
       - { id: o2, label: "burglary of a locked vehicle" }
       - { id: o3, label: "vehicle tampering" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of the person[s] who committed the act[s] of (vehicle theft[,]/[or] burglary of a locked vehicle[,]/[or] vehicle tampering).]”: which? (one or more)"
   - id: prosecution_is_not_required
     type: boolean
     prompt: "Include “The prosecution is not required to prove the (identity/identities) of…”?"

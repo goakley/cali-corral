@@ -17,14 +17,16 @@ errata:
     status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in “The defendant is charged [in Count ______] with [unlawfully] possessing an alcoholic…”? (also used in 1 other place)"
   - id: in_violation_business_professions
     type: boolean
     prompt: "Include “in violation of Business and Professions Code section 25662(a)”?"
   - id: in_on
     type: choice
     options: [ { id: o1, label: in }, { id: o2, label: on } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant [unlawfully] possessed an alcoholic beverage (in/on) a (street[,]/[or]…”: which?"
   - id: street
     type: multi
     options:
@@ -32,7 +34,7 @@ questions:
       - { id: o2, label: highway }
       - { id: o3, label: "public place" }
       - { id: o4, label: "a place open to the public" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…[unlawfully] possessed an alcoholic beverage (in/on) a (street[,]/[or] highway[,]/[or] public place[,]/[or] a place open to the public)”: which? (one or more)"
   - id: alcoholic_beverage_includes
     type: boolean
     prompt: "Include “An alcoholic beverage includes ___.”?"
@@ -45,7 +47,7 @@ questions:
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…something to possess it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to possess…”?"
@@ -57,7 +59,7 @@ questions:
       - { id: o3, label: "responsible adult relative" }
       - { id: o4, label: employer }
       - { id: o5, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…a timely manner, the reasonable instructions of (his/her) (parent/legal guardian/responsible adult relative/employer/______ <insert name or… to deliver [or dispose of]…”: which?"
   - { id: dispose, type: boolean, prompt: "Include “or dispose of”?" }
   - id: defendant_did_not_unlawfully
     type: boolean

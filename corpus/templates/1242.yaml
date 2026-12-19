@@ -21,7 +21,7 @@ questions:
       - { id: o1, label: restrained }
       - { id: o2, label: detained }
       - { id: o3, label: confined }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant intentionally [and unlawfully] (restrained[,]/[or] detained[,]/[or] confined) a person”: which? (one or more)"
   - id: act_is_done_against
     type: boolean
     prompt: "Include “An act is done against a person’s will if that person does not consen…”?"

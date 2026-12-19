@@ -7,38 +7,38 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New March 2023"
-  body_sha256: affee198c2707b0b53d27f5eede6e369d0d4a076b8fef31db3d257e74c238556
+  body_sha256: "affee198c2707b0b53d27f5eede6e369d0d4a076b8fef31db3d257e74c238556"
 review: "machine-checked"
 questions:
   - id: is_was
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: was } ]
-    prompt: "Choose one"
+    prompt: "“______ <insert name of alleged victim>((is/was) a (violent/______ <insert…”: which? (also used in 1 other place)"
   - id: violent
     type: choice
     options: [ { id: o1, label: violent }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“______ <insert name of alleged victim>((is/was) a (violent/______ <insert character trait>) person/(has/had) a character…”: which?"
   - id: has_had
     type: choice
     options: [ { id: o1, label: has }, { id: o2, label: had } ]
-    prompt: "Choose one"
+    prompt: "“…a (violent/______ <insert character trait>) person/(has/had) a character trait for…”: which?"
   - id: violence
     type: choice
     options: [ { id: o1, label: violence }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“…character trait>) person/(has/had) a character trait for (violence/______ <insert character trait>))[and testimony that ______…”: which?"
   - id: is_was_violent_person
     type: choice
     options:
       - { id: o1, label: "(is/was) a (violent/___) person" }
       - { id: o2, label: "(has/had) a character trait for (violence/___)" }
-    prompt: "Choose one"
+    prompt: "“…testimony that ______ <insert name of alleged victim> ((is/was) a (violent/______ <insert character trait>) person/(has/had) a character… [and testimony that ______…”: which?"
   - id: not_violent_person_does
     type: choice
     options:
       - { id: o1, label: "not a violent person" }
       - { id: o2, label: "does not have a character trait for violence" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…that ______ <insert name of alleged victim> (is/was) (not a violent person/does not have a character trait for violence/______ <insert…][You have also heard…”: which?"
   - id: testimony_that_is_was
     type: boolean
     prompt: "Include “and testimony that ___ (is/was) (not a violent person/does not have a…”?"
@@ -47,52 +47,55 @@ questions:
     options:
       - { id: o1, label: "is a violent person" }
       - { id: o2, label: "has a character trait for violence" }
-    prompt: "Choose one"
+    prompt: "“…trait>)][You have also heard testimony that the defendant (is a violent person/has a character trait for violence) [and testimony that the…”: which?"
   - id: is_not_violent_person
     type: choice
     options:
       - { id: o1, label: "is not a violent person" }
       - { id: o2, label: "does not have a character trait for violence" }
-    prompt: "Choose one"
+    prompt: "“…trait for violence) [and testimony that the defendant (is not a violent person/does not have a character trait for violence)].]”: which?"
   - id: testimony_that_defendant_is
     type: boolean
     prompt: "Include “and testimony that the defendant (is not a violent person/does not ha…”?"
   - id: you_have_also_heard
     type: boolean
     prompt: "Include “You have also heard testimony that the defendant (is a violent person…”?"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “(committed ([an]other offense[s]/the…”?"
+    suggest: { when: offense_plural, then: false, else: true }
   - id: other_offense_s_offense
     type: choice
     options: [ { id: o1, label: "[an]other offense[s]" }, { id: o2, label: "the offense[s] of ___" } ]
-    prompt: "Choose one"
+    prompt: "“(committed ([an]other offense[s]/the offense[s] of ______ <insert description of alleged offense[s]>)/______ <insert description…”: which?"
   - id: committed_other_offense_s
     type: choice
     options:
       - { id: o1, label: "committed ([an]other offense[s]/the offense[s] of ___)" }
       - { id: o2, label: "___" }
-    prompt: "Choose one"
+    prompt: "“The People presented evidence that the defendant (committed ([an]other offense[s]/the offense[s] of ______ <insert description of… and was not charged with…”: which?"
   - id: that_those_offense_s
     type: choice
     options:
       - { id: o1, label: that }
       - { id: o2, label: "those offense[s]" }
       - { id: o3, label: "act[s]" }
-    prompt: "Choose one"
+    prompt: "“…under Evid. Code, § 1103(b)>) and was not charged with (that/those offense[s]/act[s]) in this case.”: which?"
   - id: uncharged_offense_s_act
     type: choice
     options: [ { id: o1, label: "uncharged offense[s]" }, { id: o2, label: "act[s]" } ]
-    prompt: "Choose one"
+    prompt: "“…consider the similarity or lack of similarity between the (uncharged offense[s]/act[s]) and the charged offense[s].]”: which? (also used in 1 other place)"
   - id: is_violent_person_has_2
     type: choice
     options: [ { id: o1, label: "is a violent person" }, { id: o2, label: "has a trait for violence" } ]
-    prompt: "Choose one"
+    prompt: "“…for the limited purpose of deciding whether the defendant (is a violent person/has a trait for violence) and acted in conformity with…”: which?"
   - id: people_presented_evidence_that
     type: boolean
     prompt: "Give the paragraph beginning “The People presented evidence that the defendant (committed…”?"
   - id: violence_2
     type: choice
     options: [ { id: o1, label: violence }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“A person’s character for (violence/______ <insert other relevant trait>) may be shown by evidence of…”: which? (also used in 2 other places)"
   - id: only_in_deciding_charges
     type: boolean
     prompt: "Include “and only in deciding the charges of ___”?"
@@ -105,18 +108,18 @@ questions:
   - id: has_have
     type: choice
     options: [ { id: o1, label: has }, { id: o2, label: have } ]
-    prompt: "Choose one"
+    prompt: "“…charge[s]>[or that the ______ <insert allegation[s]> (has/have) been proved](the/each)(charge…”: which?"
   - id: that_has_have_been
     type: boolean
     prompt: "Include “or that the ___ (has/have) been proved”?"
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…(has/have) been proved]. The People must still prove (the/each) (charge/[and] allegation)…”: which?"
   - id: charge
     type: multi
     options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…been proved]. The People must still prove (the/each) (charge/[and] allegation) beyond a reasonable doubt.”: which? (one or more)"
   - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
   - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
 body:

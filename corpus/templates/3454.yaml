@@ -16,14 +16,22 @@ questions:
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
-  - { id: s, type: boolean, prompt: "Include “s”?" }
-  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+    prompt: "“…of crime[s] enumerated in Welf. & Inst. Code, § 6600(b)> (is/are) also [a] *sexually violent…”: which?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…enumerated in Welf. & Inst. Code, § 6600(b)> (is/are) [a] *sexually violent…”?"
+  - id: s
+    type: boolean
+    prompt: "Include the bracketed “*s*” in “…§ 6600(b)> (is/are) also [a] *sexually violent offense*[*s*] when the offense[s] (is/are)…”?"
+  - id: a_2
+    type: boolean
+    prompt: "Include the bracketed “a” in “…enumerated in Welf. & Inst. Code, § 6600(b)> (is/are) also [a] *sexually violent…”?"
   - id: is_are_also_sexually
     type: boolean
     prompt: "Include “___ (is/are) also [a] sexually violent offense[s] when the offense[s]…”?"
-  - { id: current, type: boolean, prompt: "Include “or current”?" }
+  - id: current
+    type: boolean
+    prompt: "Include the bracketed “or current” in “[A prior [or current] conviction for one of the…”?"
   - id: prior_current_conviction_for
     type: boolean
     prompt: "Include “A prior [or current] conviction for one of the offenses I have just d…”?"

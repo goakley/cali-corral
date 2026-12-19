@@ -160,7 +160,7 @@ The maintainer helper `pnpm --filter @cali-corral/engine stamp <n>` fills `body_
   options: [{ id: self, label: "self-defense" }, { id: other, label: "defense of someone else" }]
 ```
 
-A `count` question (with `min` and optional `max`) asks how many copies of repeatable content to give, and a question marked `each: <count>` is asked once per copy (§4.8). A question may name `suggestFrom: <question>`, a question of the same type and options whose answer is suggested for it (1808 asks its repeated artifice list twice, at the attorney's request; the UI pre-fills the second from the first for the user to confirm).
+A `count` question (with `min` and optional `max`) asks how many copies of repeatable content to give, and a question marked `each: <count>` is asked once per copy (§4.8). An `(a/an)` choice may name `articleFor`: the field whose value follows it, or a choice or multi question whose chosen words follow it (863: "(a/an) (operator/driver/…)"; a multi uses its first chosen item in printed order; no suggestion when that label starts with markup or a blank). A question may name `suggestFrom: <question>`, a question of the same type and options whose answer is suggested for it (1808 asks its repeated artifice list twice, at the attorney's request; the UI pre-fills the second from the first for the user to confirm).
 
 Question ids are the stable contract with saved case files (§11). Every question must be used; every reference must resolve. Whether a question is *relevant* is computed, not declared: a question is relevant when rendering consults it under the current answers (`render(...).relevant`), so dependent questions appear and disappear automatically.
 
@@ -304,7 +304,7 @@ body:
 - **Copies.** Jury copy k uses printed copy k; later copies reuse the last printed copy. In an element list, a later copy takes the next number and, if it has no conjunction, the repeat's `and`. A printed copy's bracket is `if: "@copy"` (always true).
 - **Per-copy answers.** Questions marked `each: <count>` and every `text.<id>` field inside the copies are answered per copy, stored as `<id>#<k>` in `answers` and `text` (`date_conviction#2`). People, pronouns and `count` stay shared. Annotated origins carry the `#k` key.
 - **Rendering.** `expandRepeats(template, answers)` replaces each repeat with its copies, renaming per-copy questions and fields, before rendering; the renderer never sees a `repeat` node.
-- **Suggestions from the count.** A boolean or choice question may carry `suggest: { when: "priors>1", then: …, else: … }`. `when` may test only count and multi questions (2980: "[either]" is suggested when both intents are picked); nothing is suggested until they are answered (a multi counts as answered once something is picked). `suggestAnswers` returns it for the user to confirm (QUESTIONS Q12).
+- **Suggestions from the count.** A boolean or choice question may carry `suggest: { when: "priors>1", then: …, else: … }`. `when` may test count, multi and boolean questions (2980: "[either]" is suggested when both intents are picked; "[a] statement[s]": "[a]" is suggested when the plural isn't); nothing is suggested until they are answered (a multi counts as answered once something is picked). `suggestAnswers` returns it for the user to confirm (QUESTIONS Q12).
 - **Validation.** Per-copy questions and fields are used only inside their repeat; `@copy` only inside a repeat; repeats don't nest; a count question governs one repeat; `each` names a count question.
 
 ## 5. Rendering engine

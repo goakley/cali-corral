@@ -18,7 +18,7 @@ questions:
       - { id: o2, label: furnishing }
       - { id: o3, label: administering }
       - { id: o4, label: importing }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (selling[,]/[or] furnishing[,]/[or] administering/importing) cannabis, a controlled…”: which? (one or more)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11360(a)”?"
@@ -29,7 +29,7 @@ questions:
       - { id: o2, label: furnished }
       - { id: o3, label: administered }
       - { id: o4, label: "imported into California" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (sold[,]/[or] furnished[,]/[or] administered[,]/[or] imported into California) a controlled substance”: which? (one or more) (also used in 1 other place)"
   - id: element_5
     type: boolean
     prompt: "Include element 5 (“The controlled substance was in a usable amount”)?"
@@ -45,7 +45,9 @@ questions:
   - id: person_administers_substance_if
     type: boolean
     prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: usable_amount_is_quantity
     type: boolean
     prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
@@ -65,7 +67,7 @@ questions:
       - { id: o2, label: furnished }
       - { id: o3, label: administered }
       - { id: o4, label: imported }
-    prompt: "Choose one"
+    prompt: "“…knew which specific controlled substance (he/she) (sold/furnished/administered/imported).]”: which?"
   - id: people_do_not_need
     type: boolean
     prompt: "Include “The People do not need to prove that the defendant knew which specifi…”?"
@@ -76,11 +78,11 @@ questions:
       - { id: o2, label: furnish }
       - { id: o3, label: administer }
       - { id: o4, label: import }
-    prompt: "Choose one"
+    prompt: "“…does not have to actually hold or touch something to (sell/furnish/administer/import) it. It is enough if the…”: which?"
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…it. It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to (sell/f…”?"

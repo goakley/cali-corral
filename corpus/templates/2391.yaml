@@ -18,15 +18,17 @@ questions:
       - { id: o2, label: furnish }
       - { id: o3, label: administer }
       - { id: o4, label: "give away" }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with offering to (sell/furnish/administer/give away) cannabis, a controlled…”: which? (also used in 2 other places)"
   - id: q_18_14
     type: choice
     options: [ { id: o1, label: "18" }, { id: o2, label: "14" } ]
-    prompt: "Choose one"
+    prompt: "“…away) cannabis, a controlled substance, to someone under (18/14) years of age [in violation…”: which? (also used in 1 other place)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11361”?"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] offered to (sell/furnish/admi…”?"
   - id: selling_for_purpose_this
     type: boolean
     prompt: "Include “Selling for the purpose of this instruction means exchanging the cann…”?"

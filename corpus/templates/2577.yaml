@@ -14,18 +14,18 @@ questions:
   - id: exploding
     type: multi
     options: [ { id: o1, label: exploding }, { id: o2, label: igniting } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (exploding/[or] igniting) (an explosive/[or] a…”: which? (one or more)"
   - id: explosive
     type: multi
     options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…charged [in Count ______] with (exploding/[or] igniting) (an explosive/[or] a destructive device) causing bodily injury to…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 18750”?"
   - id: exploded
     type: multi
     options: [ { id: o1, label: exploded }, { id: o2, label: ignited } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully and maliciously (exploded/[or] ignited) (an explosive/[or] a…”: which? (one or more)"
   - id: explosive_is_any_substance
     type: boolean
     prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
@@ -42,7 +42,7 @@ questions:
   - id: explosive_2
     type: multi
     options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*explosive*/[and] *destructive device*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_explosive_destructive
     type: boolean
     prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"

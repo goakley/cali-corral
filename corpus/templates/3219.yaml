@@ -10,7 +10,9 @@ source:
   body_sha256: "4538168023fd4db82118f491abfce7e0fb5f7f12065b06ad05d8c202dfd534b1"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…defendant guilty of the crime[s] charged in Count[s] ______[,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -24,7 +26,7 @@ questions:
       - { id: o2, label: "attempt to take" }
       - { id: o3, label: damage }
       - { id: o4, label: destroy }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…the defendant acted together with two or more persons to (take[,]/[or] attempt to take[,]/[or] damage[,]/[or] destroy) any property.”: which? (one or more) (also used in 1 other place)"
   - id: attempted_commission
     type: boolean
     prompt: "Include “or attempted commission”?"

@@ -7,23 +7,23 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2008, February 2016, August 2016, September 2019, April 2020, September 2023, February 2025,* February 2026*"
-  body_sha256: e536208ade58270ea57680a19772a6d5a4d367d3473dabb6c27436ca5addf361
+  body_sha256: "e536208ade58270ea57680a19772a6d5a4d367d3473dabb6c27436ca5addf361"
 review: "machine-checked"
 questions:
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "“If you decide that (the/a) defendant is guilty of first…”: which?"
   - id: this_these
     type: choice
     options: [ { id: o1, label: this }, { id: o2, label: these } ]
-    prompt: "Choose one"
+    prompt: "“…defendant was the actual killer, then, in order to find (this/these) special circumstance[s]…”: which? (also used in 1 other place)"
   - id: aider_abettor
     type: multi
     options:
       - { id: o1, label: "an aider and abettor" }
       - { id: o2, label: "a member of a conspiracy" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…actual killer but who is guilty of first degree murder as (an aider and abettor/[or] a member of a conspiracy), the People must prove…”: which? (one or more)"
   - id: person_acts_with_reckless
     type: boolean
     prompt: "Include “A person acts with reckless indifference to human life when he or she…”?"
@@ -33,15 +33,24 @@ questions:
   - id: if_you_decide_that
     type: boolean
     prompt: "Include “If you decide that the defendant is guilty of first degree murder, bu…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “Did the defendant know that [a] lethal weapon[s] would be…”?"
+    suggest: { when: weapon_plural, then: false, else: true }
   - id: did_defendant_know_that
     type: boolean
     prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] would be p…”?"
-  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - id: a_2
+    type: boolean
+    prompt: "Include the bracketed “a” in “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
+    suggest: { when: weapon_plural, then: false, else: true }
   - id: did_defendant_know_that_2
     type: boolean
     prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
-  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - id: a_3
+    type: boolean
+    prompt: "Include the bracketed “a” in “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
+    suggest: { when: weapon_plural, then: false, else: true }
   - id: did_defendant_know_that_3
     type: boolean
     prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"

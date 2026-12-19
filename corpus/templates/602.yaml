@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: "peace officer" }
       - { id: o2, label: firefighter }
       - { id: o3, label: "custodial officer" }
-    prompt: "Choose one"
+    prompt: "“…additional allegation that (he/she) attempted to murder a (peace officer/firefighter/custodial officer).”: which?"
   - id: peace_officer_firefighter_custodial_2
     type: choice
     options:
@@ -26,7 +26,7 @@ questions:
       - { id: o3, label: "custodial officer" }
       - { id: o4, label: "custody assistant" }
       - { id: o5, label: "nonsworn uniformed employee of a sheriff’s department" }
-    prompt: "Choose one"
+    prompt: "Element 1: “______ <insert officer’s name, excluding title> was a (peace officer/firefighter/custodial officer/custody assistant/nonsworn uniformed… lawfully performing…”: which? (also used in 2 other places)"
   - id: person_who_is_employed
     type: boolean
     prompt: "Include “A person who is employed as a police officer by ___ is a peace office…”?"
@@ -37,7 +37,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_peace_officer_firefighter"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"
@@ -46,7 +46,7 @@ questions:
     options:
       - { id: o1, label: "fire department" }
       - { id: o2, label: "fire protection or firefighting agency" }
-    prompt: "Choose one"
+    prompt: "“…officer, employee, or member of a (governmentally operated (fire department/fire protection or firefighting agency) in this state/federal fire…”: which?"
   - id: governmentally_operated_fire_department
     type: choice
     options:
@@ -54,22 +54,24 @@ questions:
         label: "governmentally operated (fire department/fire protection or firefighting agency…"
       - { id: o2, label: "federal fire department" }
       - { id: o3, label: "federal fire protection or firefighting agency" }
-    prompt: "Choose one"
+    prompt: "“…anyone who is an officer, employee, or member of a (governmentally operated (fire department/fire protection or firefighting agency) in…, whether or not he or she is…”: which?"
   - id: firefighter_includes_anyone_who
     type: boolean
     prompt: "Include “A firefighter includes anyone who is an officer, employee, or member…”?"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
-    prompt: "Choose one"
-  - { id: a_an, type: boolean, prompt: "Include “A/An”?" }
+    prompt: "“*custodial officer*[[A/An] (county jail/city…”: which?"
+  - id: a_an
+    type: boolean
+    prompt: "Include the bracketed “A/An” in “*custodial officer*[[A/An] (county jail/city…”?"
   - id: county_jail_city_jail_2
     type: choice
     options:
       - { id: o1, label: "county jail" }
       - { id: o2, label: "city jail" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“*custodial officer*[[A/An] (county jail/city jail/______ <insert other detention facility>) is a local detention…”: which?"
   - id: county_jail_city_jail
     type: boolean
     prompt: "Include “[A/An] (county jail/city jail/___) is a local detention facility.”?"
@@ -82,14 +84,15 @@ questions:
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“[A person designated as (a/an) (correctional officer/jailer/…”: which?"
+    articleFor: correctional_officer_jailer
   - id: correctional_officer_jailer
     type: choice
     options:
       - { id: o1, label: "correctional officer" }
       - { id: o2, label: jailer }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "“[A person designated as (a/an) (correctional officer/jailer/______ <insert similar title>) employed by the county of…”: which?"
   - id: person_designated_as_correctional
     type: boolean
     prompt: "Include “A person designated as (a/an) (correctional officer/jailer/___) emplo…”?"
@@ -102,7 +105,7 @@ questions:
       - id: o1
         label: "A prison, jail, camp, or other correctional facility used for the confinement o…"
       - { id: o2, label: "___ is a detention facility for the purpose of this definition." }
-    prompt: "Choose one"
+    prompt: "“…the care or control of inmates in a detention facility. [A prison, jail, camp, or other correctional facility used for the confinement of…]]”: which?"
   - id: prison_jail_camp_other
     type: boolean
     prompt: "Include “A prison, jail, camp, or other correctional facility used for the con…”?"
@@ -114,13 +117,13 @@ questions:
     options:
       - { id: o1, label: "unlawfully arresting or detaining someone" }
       - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not lawfully performing his or her duties if he or she is (unlawfully arresting or detaining someone/[or] using unreasonable or excessive…. Instruction 2670 explains…”: which? (one or more)"
   - id: when_arrest_detention
     type: multi
     options:
       - { id: o1, label: "when an arrest or detention is unlawful" }
       - { id: o2, label: "when force is unreasonable or excessive" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force in his or her duties). Instruction 2670 explains (when an arrest or detention is unlawful/[and] when force is unreasonable or excessive).]”: which? (one or more)"
   - id: peace_officer_is_not
     type: boolean
     prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"

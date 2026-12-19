@@ -17,7 +17,7 @@ questions:
       - { id: o1, label: making }
       - { id: o2, label: offering }
       - { id: o3, label: "or accepting" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (making[,]/[or] offering[,]/or accepting) a bet [in violation of Penal…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 337a(a)(6)”?"
@@ -27,14 +27,16 @@ questions:
       - { id: o1, label: made }
       - { id: o2, label: offered }
       - { id: o3, label: "or accepted" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (made[,]/[or] offered[,]/or accepted) a bet”: which? (one or more)"
   - id: pay_money_winner
     type: multi
     options:
       - { id: o1, label: "pay money to the winner" }
       - { id: o2, label: "give the winner something of value" }
-    prompt: "Which apply? (one or more)"
-  - { id: or, type: boolean, prompt: "Include “or ___”?" }
+    prompt: "“…that if an uncertain future event happens, the loser will (pay money to the winner/[or] give the winner something of value). [A bet includes a wager…”: which? (one or more)"
+  - id: or
+    type: boolean
+    prompt: "Include the bracketed “or ______ <insert description of event…” in “…including but not limited to any kind of sporting contest [or ______ <insert description of event from Pen. Code, § 337a>].][It is not necessary that…”?"
   - id: bet_includes_wager_made
     type: boolean
     prompt: "Include “A bet includes a wager made on the outcome of any actual or purported…”?"

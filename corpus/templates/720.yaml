@@ -19,7 +19,7 @@ questions:
   - id: defendant
     type: choice
     options: [ { id: o1, label: "The defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “(The defendant/______ <insert name or description of principal if not defendant>) expected the financial gain…”: which?"
 body:
   - - "The defendant is charged with the special circumstance of murder for financial gain "
     - opt: [ "in violation of Penal Code section 190.2", "(", a, ")", "(", "1", ")" ]

@@ -14,25 +14,26 @@ questions:
   - id: giving
     type: multi
     options: [ { id: o1, label: giving }, { id: o2, label: offering } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (giving/[or] offering) a bribe to a (ministerial…”: which? (one or more)"
   - id: ministerial_officer_government_employee
     type: choice
     options:
       - { id: o1, label: "ministerial officer" }
       - { id: o2, label: "government employee" }
       - { id: o3, label: "government appointee" }
-    prompt: "Choose one"
+    prompt: "“[The (officer/employee/appointee) does not need to have…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 67.5”?"
   - id: gave
     type: multi
     options: [ { id: o1, label: gave }, { id: o2, label: offered } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (gave/[or] offered) a bribe to (a/an)…”: which? (one or more)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant (gave/[or] offered) a bribe to (a/an) (ministerial officer/employee…”: which?"
+    articleFor: ministerial_officer_government_employee
   - id: state_california_city_county
     type: choice
     options:
@@ -40,14 +41,14 @@ questions:
       - { id: o2, label: "City of ___" }
       - { id: o3, label: "County of ___" }
       - { id: o4, label: "___" }
-    prompt: "Choose one"
+    prompt: "Element 1: “…to (a/an) (ministerial officer/employee/appointee) of the (State of California/City of ______ <insert name of city>/County of ______ <insert… [or to someone acting on the…”: which?"
   - id: officer_employee_appointee
     type: choice
     options:
       - { id: o1, label: "officer’s" }
       - { id: o2, label: "employee’s" }
       - { id: o3, label: "appointee’s" }
-    prompt: "Choose one"
+    prompt: "Element 1: “…from Pen. Code, § 67.5>)[or to someone acting on the (officer’s/employee’s/appointee’s) behalf]”: which? (also used in 1 other place)"
   - id: someone_acting_on_officer
     type: boolean
     prompt: "Include “or to someone acting on the (officer’s/employee’s/appointee’s) behalf”?"
@@ -59,7 +60,7 @@ questions:
       - { id: o3, label: vote }
       - { id: o4, label: opinion }
       - { id: o5, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “…influence that (officer’s/employee’s/appointee’s) official (act[,]/decision[,]/vote[,]/opinion[,]/[or] ______ <insert description of alleged…”: which? (one or more)"
   - id: act_2
     type: multi
     options:
@@ -68,7 +69,7 @@ questions:
       - { id: o3, label: vote }
       - { id: o4, label: opinion }
       - { id: o5, label: proceeding }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The official (act[,]/decision[,]/vote[,]/opinion[,]/[or] proceeding) the defendant sought to…”: which? (one or more)"
   - id: ministerial_officer_is_officer
     type: boolean
     prompt: "Include “A ministerial officer is an officer who has a clear and mandatory dut…”?"
@@ -78,7 +79,7 @@ questions:
       - { id: o1, label: "accepted the bribe" }
       - { id: o2, label: "performed the requested act" }
       - { id: o3, label: "deliberately failed to perform a duty" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The (officer/employee/appointee) does not need to have (accepted the bribe[,]/[or] performed the requested act[,]/[or] deliberately failed….]”: which? (one or more)"
   - id: officer_employee_appointee_does
     type: boolean
     prompt: "Include “The (officer/employee/appointee) does not need to have (accepted the…”?"

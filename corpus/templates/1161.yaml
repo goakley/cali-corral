@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised September 2017, March 2019"
-  body_sha256: f5cb6c43dac33dea809560cbcd0a34c1135045d2c1b2e734530ee075509d7105
+  body_sha256: "f5cb6c43dac33dea809560cbcd0a34c1135045d2c1b2e734530ee075509d7105"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,21 +17,21 @@ questions:
   - id: his_her_own
     type: multi
     options: [ { id: o1, label: "(his/her) own" }, { id: o2, label: "another person’s" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully engaged in the touching of ((his/her) own/[or] another person’s) (genitals[,]/[or]…”: which? (one or more)"
   - id: genitals
     type: multi
     options:
       - { id: o1, label: genitals }
       - { id: o2, label: buttocks }
       - { id: o3, label: "female breast" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…in the touching of ((his/her) own/[or] another person’s) (genitals[,]/[or] buttocks[,]/[or] female breast)”: which? (one or more)"
   - { id: public_view, type: boolean, prompt: "Include “or to public view”?" }
   - id: public_place
     type: multi
     options:
       - { id: o1, label: "a public place" }
       - { id: o2, label: "a place open to the public [or to public view]" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…time the defendant engaged in the conduct, (he/she) was in (a public place/[or] a place open to the public [or to public view])”: which? (one or more)"
   - id: as_used_here_public
     type: boolean
     prompt: "Include “As used here, a public place is a place that is open and accessible t…”?"

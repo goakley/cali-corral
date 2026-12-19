@@ -50,7 +50,9 @@ questions:
   - id: defendant_is_charged_in
     type: boolean
     prompt: "Include “The defendant is charged [in Count ___] with murder, under a theory o…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “The defendant may [also] be guilty of murder, under a…”?"
   - { id: attempted_commit, type: boolean, prompt: "Include “or attempted to commit”?" }
   - id: committed_attempted_commit
     type: multi
@@ -58,21 +60,21 @@ questions:
       - { id: o1, label: "committed [or attempted to commit]" }
       - { id: o2, label: "aided and abetted" }
       - { id: o3, label: "was a member of a conspiracy to commit" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (committed [or attempted to commit][,]/[or] aided and abetted[,]/[or] was a member… ______ <insert felony or…”: which? (one or more)"
   - id: intended_commit
     type: multi
     options:
       - { id: o1, label: "intended to commit" }
       - { id: o2, label: "intended to aid and abet the perpetrator in committing" }
       - { id: o3, label: "intended that one or more of the members of the conspiracy commit" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant (intended to commit[,]/[or] intended to aid and abet the perpetrator in… ______ <insert felony or…”: which? (one or more)"
   - { id: attempt_commit, type: boolean, prompt: "Include “or attempt to commit”?" }
   - id: whom_defendant_was
     type: multi
     options:
       - { id: o1, label: "whom the defendant was aiding and abetting" }
       - { id: o2, label: "with whom the defendant conspired" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “…or felonies from Pen. Code, § 189>, then a perpetrator, (whom the defendant was aiding and abetting/[or] with whom the defendant conspired), committed [or attempted to…”: which? (one or more)"
   - { id: attempting_commit, type: boolean, prompt: "Include “or attempting to commit”?" }
   - id: person_may_be_guilty
     type: boolean
@@ -80,11 +82,11 @@ questions:
   - id: defendant
     type: multi
     options: [ { id: o1, label: "the defendant" }, { id: o2, label: "the perpetrator" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“To decide whether (the defendant/[and] the perpetrator) committed [or attempted to…”: which? (one or more)"
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…a crime, please refer to the separate instructions that I (will give/have given) you on aiding and…”: which? (also used in 1 other place)"
   - id: decide_whether_defendant_aided
     type: boolean
     prompt: "Include “To decide whether the defendant aided and abetted a crime, please ref…”?"
@@ -97,11 +99,11 @@ questions:
       - { id: o1, label: "intended to commit" }
       - { id: o2, label: "aid and abet" }
       - { id: o3, label: "been a member of a conspiracy to commit" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The defendant must have (intended to commit[,]/[or] aid and abet[,]/[or] been a member of a conspiracy to commit) the (felony/felonies) of…”: which? (one or more)"
   - id: felony_felonies
     type: choice
     options: [ { id: o1, label: felony }, { id: o2, label: felonies } ]
-    prompt: "Choose one"
+    prompt: "“…abet[,]/[or] been a member of a conspiracy to commit) the (felony/felonies) of ______ *insert felony or…”: which? (also used in 2 other places)"
   - id: defendant_must_have_intended
     type: boolean
     prompt: "Include “The defendant must have (intended to commit[,]/[or] aid and abet[,]/[…”?"
@@ -111,7 +113,7 @@ questions:
   - id: victim_intended_victim
     type: choice
     options: [ { id: o1, label: victim }, { id: o2, label: "intended victim" } ]
-    prompt: "Choose one"
+    prompt: "“[It is not required that the person killed be the (victim/intended victim) of the (felony/felonies).]”: which?"
   - id: it_is_not_required_2
     type: boolean
     prompt: "Include “It is not required that the person killed be the (victim/intended vic…”?"
@@ -124,15 +126,24 @@ questions:
   - id: person_acts_with_reckless
     type: boolean
     prompt: "Include “A person acts with reckless indifference to human life when he or she…”?"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “Did the defendant know that [a] lethal weapon[s] would be…”?"
+    suggest: { when: weapon_plural, then: false, else: true }
   - id: did_defendant_know_that
     type: boolean
     prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] would be p…”?"
-  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+  - id: a_2
+    type: boolean
+    prompt: "Include the bracketed “a” in “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
+    suggest: { when: weapon_plural, then: false, else: true }
   - id: did_defendant_know_that_2
     type: boolean
     prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
-  - { id: a_3, type: boolean, prompt: "Include “a”?" }
+  - id: a_3
+    type: boolean
+    prompt: "Include the bracketed “a” in “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
+    suggest: { when: weapon_plural, then: false, else: true }
   - id: did_defendant_know_that_3
     type: boolean
     prompt: "Give the paragraph beginning “Did the defendant know that [a] lethal weapon[s] (was/were)…”?"
@@ -193,7 +204,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_peace_officer"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"

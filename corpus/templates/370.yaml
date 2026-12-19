@@ -19,29 +19,29 @@ questions:
   - id: any_crimes_crime
     type: choice
     options: [ { id: o1, label: "any of the crimes" }, { id: o2, label: "the crime" } ]
-    prompt: "Choose one"
+    prompt: "“(commit (any of the crimes/the crime) charged/[or] ______ <insert…”: which?"
   - id: commit_any_crimes
     type: multi
     options:
       - { id: o1, label: "commit (any of the crimes/the crime) charged" }
       - { id: o2, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not required to prove that the defendant had a motive to (commit (any of the crimes/the crime) charged/[or] ______ <insert conduct alleged in…. In reaching your verdict…”: which? (one or more)"
   - id: allegation
     type: multi
     options: [ { id: o1, label: allegation }, { id: o2, label: "special circumstance" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“(that the defendant is guilty/[or] that an (allegation/[or] special circumstance) is true)(the defendant is…”: which? (one or more) (also used in 1 other place)"
   - id: that_defendant_is
     type: multi
     options:
       - { id: o1, label: "that the defendant is guilty" }
       - { id: o2, label: "that an (allegation/[or] special circumstance) is true" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“Having a motive may be a factor tending to show (that the defendant is guilty/[or] that an (allegation/[or] special circumstance) is true). Not having a motive may be…”: which? (one or more)"
   - id: defendant_is_not
     type: multi
     options:
       - { id: o1, label: "the defendant is not guilty" }
       - { id: o2, label: "that an (allegation/[or] special circumstance) is not true" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…true). Not having a motive may be a factor tending to show (the defendant is not guilty/[or] that an (allegation/[or] special circumstance) is….”: which? (one or more)"
 body:
   - - "The People are not required to prove that the defendant had a motive to "
     - any: commit_any_crimes

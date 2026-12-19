@@ -27,11 +27,11 @@ questions:
   - id: prior_during
     type: choice
     options: [ { id: o1, label: "Prior to" }, { id: o2, label: "During" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “(Prior to/During) the commission of the crime,…”: which?"
   - id: had_developed
     type: choice
     options: [ { id: o1, label: had }, { id: o2, label: developed } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…to/During) the commission of the crime, the defendant (had/developed) a relationship with ______…”: which?"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"

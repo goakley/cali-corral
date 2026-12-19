@@ -18,7 +18,7 @@ questions:
       - { id: o3, label: harvesting }
       - { id: o4, label: drying }
       - { id: o5, label: processing }
-    prompt: "Which apply? (one or more)"
+    prompt: "“(Planting[,] [or]/cultivating[,] [or]/harvesting[,] [or]/drying[,] [or]/processing) cannabis is lawful if…”: which? (one or more)"
   - id: their_designated_primary_caregivers
     type: boolean
     prompt: "Include “and their designated primary caregivers”?"
@@ -33,7 +33,7 @@ questions:
       - { id: o3, label: harvest }
       - { id: o4, label: dry }
       - { id: o5, label: process }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…reasonable doubt that the defendant was not authorized to (plant[,] [or]/cultivate[,] [or]/harvest[,] [or]/dry[,] [or]/process) cannabis for medical…”: which? (one or more)"
 body:
   - - any: planting
       options:

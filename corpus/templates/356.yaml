@@ -7,13 +7,13 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: cd62e09c3033f63e99d88356bf792e5f473ec9907eb64087e88d71885ef58c5c
+  body_sha256: "cd62e09c3033f63e99d88356bf792e5f473ec9907eb64087e88d71885ef58c5c"
 review: "machine-checked"
 questions:
   - id: about_which_officer_s
     type: choice
     options: [ { id: o1, label: "about which Officer[s] ___ testified" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“[I am referring to the statement (about which Officer[s] ______ testified/______ <insert other description to….]”: which?"
   - id: i_am_referring_statement
     type: boolean
     prompt: "Include “I am referring to the statement (about which Officer[s] ___ testified…”?"

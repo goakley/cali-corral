@@ -18,9 +18,11 @@ questions:
       - { id: o2, label: furnishing }
       - { id: o3, label: administering }
       - { id: o4, label: "giving away" }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (selling/furnishing/administering/giving away) ______ <insert type of…”: which?"
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] (sold/furnished/administered/…”?"
   - id: sold_furnished_administered_gave
     type: choice
     options:
@@ -28,7 +30,7 @@ questions:
       - { id: o2, label: furnished }
       - { id: o3, label: administered }
       - { id: o4, label: "gave away" }
-    prompt: "Choose one"
+    prompt: "“…knew which specific controlled substance (he/she) (sold/furnished/administered/gave away).]”: which?"
   - id: element_7
     type: boolean
     prompt: "Include element 7 (“The controlled substance was in a usable amount”)?"
@@ -53,7 +55,9 @@ questions:
   - id: person_administers_substance_if
     type: boolean
     prompt: "Include “A person administers a substance if he or she applies it directly to…”?"
-  - { id: debris, type: boolean, prompt: "Include “or debris”?" }
+  - id: debris
+    type: boolean
+    prompt: "Include the bracketed “or debris” in “…used by someone as a controlled substance. Useless traces [or debris] are not usable amounts. On…”?"
   - id: usable_amount_is_quantity
     type: boolean
     prompt: "Include “A usable amount is a quantity that is enough to be used by someone as…”?"
@@ -67,11 +71,11 @@ questions:
       - { id: o2, label: "furnish it" }
       - { id: o3, label: "administer it" }
       - { id: o4, label: "give it away" }
-    prompt: "Choose one"
+    prompt: "“…does not have to actually hold or touch something to (sell it/furnish it/administer it/give it away). It is enough if the person…”: which?"
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…it/give it away). It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to (sell i…”?"

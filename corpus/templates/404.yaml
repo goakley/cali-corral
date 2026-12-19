@@ -13,7 +13,7 @@ questions:
   - id: took
     type: multi
     options: [ { id: o1, label: took }, { id: o2, label: used }, { id: o3, label: "was given" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“Someone is *intoxicated* if he or she (took[,]/[or] used[,]/[or] was given) any drug, drink, or other…”: which? (one or more)"
   - id: do_not_consider_evidence
     type: boolean
     prompt: "Include “Do not consider evidence of intoxication in deciding whether ___ is a…”?"

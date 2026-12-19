@@ -13,13 +13,13 @@ questions:
   - id: murder
     type: multi
     options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is not guilty of (murder/[or] manslaughter) if (he/she) killed someone…”: which? (one or more) (also used in 1 other place)"
   - id: suddenly_provoked_by
     type: multi
     options:
       - { id: o1, label: "suddenly provoked by ___" }
       - { id: o2, label: "suddenly drawn into combat by ___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant was (suddenly provoked by ______ <insert name of decedent>/[or] suddenly drawn into…”: which? (one or more)"
   - id: that_is_inherently_deadly
     type: boolean
     prompt: "Include “that is inherently deadly or dangerous or one”?"

@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2013"
-  body_sha256: c20d5925a2a1d96997912b98d8857fcb2f917ef28dddf1a86f2a54804b3959d7
+  body_sha256: "c20d5925a2a1d96997912b98d8857fcb2f917ef28dddf1a86f2a54804b3959d7"
 review: "machine-checked"
 questions:
   - id: in_violation_penal_code
@@ -19,7 +19,7 @@ questions:
   - id: criminal
     type: multi
     options: [ { id: o1, label: criminal }, { id: o2, label: juvenile } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “…of decedent>(to prevent (him/her) from testifying in a (criminal/[or] juvenile) proceeding/[or] in…”: which? (one or more) (also used in 1 other place)"
   - id: prevent_him_her
     type: multi
     options:
@@ -27,7 +27,7 @@ questions:
         label: "to prevent (him/her) from testifying in a (criminal/[or] juvenile) proceeding"
       - id: o2
         label: "in retaliation for (his/her) testimony in a (criminal/[or] juvenile) proceeding"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 4: “…intended that ______ <insert name of decedent> be killed (to prevent (him/her) from testifying in a (criminal/[or] juvenile) proceeding/[or]…”: which? (one or more)"
   - id: killing_is_committed_during
     type: boolean
     prompt: "Include “A killing is committed during the commission [or attempted commission…”?"

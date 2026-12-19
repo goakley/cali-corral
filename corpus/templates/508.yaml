@@ -23,23 +23,25 @@ questions:
       - { id: o2, label: manslaughter }
       - { id: o3, label: "attempted murder" }
       - { id: o4, label: "attempted voluntary manslaughter" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is not guilty of (murder/[or] manslaughter/attempted murder/[or] attempted voluntary manslaughter) if (he/she) (killed/attempted…”: which? (one or more)"
   - id: killed_attempted_kill
     type: choice
     options: [ { id: o1, label: killed }, { id: o2, label: "attempted to kill" } ]
-    prompt: "Choose one"
+    prompt: "“…murder/[or] attempted voluntary manslaughter) if (he/she) (killed/attempted to kill) someone while trying to…”: which?"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
-  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
+    prompt: "“…trying to arrest him or her for a violent felony. Such (a/an) [attempted] killing is…”: which?"
+  - id: attempted
+    type: boolean
+    prompt: "Include the bracketed “attempted” in “…to arrest him or her for a violent felony. Such (a/an) [attempted] killing is justified, and…”? (also used in 4 other places)"
   - id: crime_that_crime_threatened
     type: choice
     options:
       - { id: o1, label: "the crime of ___" }
       - id: o2
         label: "___, and that crime threatened the defendant or others with death or great bodi…"
-    prompt: "Choose one"
+    prompt: "Element 1: “…or detain ______ <insert name of decedent> for committing (the crime of ______ <insert forcible and atrocious crime, i.e., felony that…”: which? (also used in 3 other places)"
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The defendant had reason to believe that ___ pose…”)?"
@@ -49,7 +51,7 @@ questions:
   - id: murder_2
     type: multi
     options: [ { id: o1, label: murder }, { id: o2, label: manslaughter } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…you must find the defendant not guilty of [attempted] (murder/[or] manslaughter).”: which? (one or more)"
   - { id: belief_plural, type: boolean, prompt: "Include the “s” in “belief[s]”?" }
 body:
   - - "The defendant is not guilty of "

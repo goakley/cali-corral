@@ -14,21 +14,21 @@ questions:
   - id: giving_away
     type: multi
     options: [ { id: o1, label: "giving away" }, { id: o2, label: "transporting for sale" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (giving away/[or] transporting for sale) more than 28.5 grams of…”: which? (one or more)"
   - id: in_violation_health_safety
     type: boolean
     prompt: "Include “in violation of Health and Safety Code section 11360(a)”?"
   - id: gave_away_transported_for
     type: choice
     options: [ { id: o1, label: "gave away" }, { id: o2, label: "transported for sale" } ]
-    prompt: "Choose one"
+    prompt: "“…knew which specific controlled substance (he/she) (gave away/transported).]”: which?"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"
   - id: gave_away
     type: multi
     options: [ { id: o1, label: "gave away" }, { id: o2, label: "transported for sale" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…proved the additional allegation that when the defendant (gave away/[or] transported for sale) cannabis, (he/she) was 18…”: which? (one or more)"
   - id: under_law_person_becomes
     type: boolean
     prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
@@ -53,11 +53,11 @@ questions:
   - id: give_it_away_transport
     type: choice
     options: [ { id: o1, label: "give it away" }, { id: o2, label: "transport it" } ]
-    prompt: "Choose one"
+    prompt: "“…does not have to actually hold or touch something to (give it away/transport it). It is enough if the person…”: which?"
   - id: control_over_it
     type: multi
     options: [ { id: o1, label: "control over it" }, { id: o2, label: "the right to control it" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…it away/transport it). It is enough if the person has (control over it/[or] the right to control it), either personally or…”: which? (one or more)"
   - id: person_does_not_have
     type: boolean
     prompt: "Include “A person does not have to actually hold or touch something to (give i…”?"

@@ -10,12 +10,14 @@ source:
   body_sha256: "19a653ede653afc7c6133714bd1b27e58d4904e8af94a9bb98c49fdd7d33a702"
 review: "machine-checked"
 questions:
-  - { id: may_have, type: boolean, prompt: "Include “may have”?" }
+  - id: may_have
+    type: boolean
+    prompt: "Include the bracketed “may have” in “The People presented evidence that the defendant [may have] committed domestic violence…”?"
   - { id: specifically, type: boolean, prompt: "Include “, specifically: ___”?" }
   - id: adult_fully_emancipated_minor
     type: choice
     options: [ { id: o1, label: "an adult" }, { id: o2, label: "a fully emancipated minor" } ]
-    prompt: "Choose one"
+    prompt: "“[*Domestic violence* means abuse committed against (an adult/a fully emancipated minor) who is a (spouse[,]/[or]…”: which?"
   - id: spouse
     type: multi
     options:
@@ -26,7 +28,7 @@ questions:
       - { id: o5, label: "person with whom the defendant has had a child" }
       - { id: o6, label: "person who dated or is dating the defendant" }
       - { id: o7, label: "person who was or is engaged to the defendant" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…against (an adult/a fully emancipated minor) who is a (spouse[,]/[or] former spouse[,]/[or] cohabitant[,]/[or] former cohabitant[,]/[or]….]”: which? (one or more)"
   - id: domestic_violence_means_abuse
     type: boolean
     prompt: "Include “Domestic violence means abuse committed against (an adult/a fully ema…”?"
@@ -53,16 +55,16 @@ questions:
       - { id: o18, label: "son-in-law" }
       - { id: o19, label: "daughter-in-law" }
       - { id: o20, label: "___" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[*Domestic violence* means abuse committed against a (spouse[,]/[or] former spouse[,]/[or] cohabitant[,]/[or] former cohabitant[,]/[or]… of the defendant.]”: which? (one or more)"
   - id: domestic_violence_means_abuse_2
     type: boolean
     prompt: "Include “Domestic violence means abuse committed against a (spouse[,]/[or] for…”?"
-  - { id: or, type: boolean, prompt: "Include “or”?" }
+  - id: or
+    type: boolean
+    prompt: "“Abuse means … bodily injury, [or] [committing sexual assault]”: include “or” before “committing sexual assault” (“injury, or committing sexual assault, or placing …”)?"
   - id: committing_sexual_assault
     type: boolean
     prompt: "Include “committing sexual assault”?"
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
-  - { id: or_2, type: boolean, prompt: "Include “or”?" }
   - { id: engaging_in, type: boolean, prompt: "Include “, or engaging in ___”?" }
   - id: fully_emancipated_minor_is
     type: boolean
@@ -77,11 +79,11 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
-    prompt: "Choose one"
+    prompt: "“…involving domestic violence>. The People must still prove (the/each) (charge/[and] allegation)…”: which?"
   - id: charge
     type: multi
     options: [ { id: o1, label: charge }, { id: o2, label: allegation } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…domestic violence>. The People must still prove (the/each) (charge/[and] allegation) beyond a reasonable doubt.”: which? (one or more)"
   - id: except_for_limited_purpose
     type: boolean
     prompt: "Include “except for the limited purpose of ___”?"
@@ -149,12 +151,12 @@ body:
       if: domestic_violence_means_abuse_2
   - - { em: "Abuse" }
     - " means intentionally or recklessly causing or attempting to cause bodily injury, "
-    - { opt: [ or ], if: or }
+    - { opt: [ or ], if: "committing_sexual_assault & or" }
     - " "
     - { opt: [ "committing sexual assault" ], if: committing_sexual_assault }
-    - { opt: [ "," ], if: choice }
+    - { opt: [ "," ], if: committing_sexual_assault }
     - " "
-    - { opt: [ or ], if: or_2 }
+    - { opt: [ or ], if: "!engaging_in" }
     - " placing another person in reasonable fear of imminent serious bodily injury to himself or herself or to someone else"
     - opt:
         - ", or engaging in "

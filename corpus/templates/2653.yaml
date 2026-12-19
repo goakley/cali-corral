@@ -14,18 +14,18 @@ questions:
   - id: firearm_weapon
     type: choice
     options: [ { id: o1, label: firearm }, { id: o2, label: weapon } ]
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with taking a (firearm/weapon) from a (peace/public)…”: which? (also used in 1 other place)"
   - id: peace_public
     type: choice
     options: [ { id: o1, label: peace }, { id: o2, label: public } ]
-    prompt: "Choose one"
+    prompt: "“…[in Count ______] with taking a (firearm/weapon) from a (peace/public) officer while (resisting[,]/o…”: which? (also used in 3 other places)"
   - id: resisting
     type: multi
     options:
       - { id: o1, label: resisting }
       - { id: o2, label: obstructing }
       - { id: o3, label: delaying }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a (firearm/weapon) from a (peace/public) officer while (resisting[,]/obstructing[,]/[or] delaying) the officer in performing or…”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 148”?"
@@ -35,7 +35,7 @@ questions:
       - { id: o1, label: resisted }
       - { id: o2, label: obstructed }
       - { id: o3, label: delayed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The defendant willfully (resisted[,]/obstructed[,]/[or] delayed) ______ <insert officer’s…”: which? (one or more) (also used in 1 other place)"
   - { id: immediate_presence, type: boolean, prompt: "Include “or immediate presence”?" }
   - id: element_5
     type: boolean
@@ -43,7 +43,7 @@ questions:
   - id: in_self_defense
     type: multi
     options: [ { id: o1, label: "in self-defense" }, { id: o2, label: "in defense of someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 5: “The defendant did not act (in self-defense/[or] in defense of someone else)”: which? (one or more)"
   - id: firearm_is_any_device
     type: boolean
     prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
@@ -63,14 +63,14 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     articleFor: "text.title_peace_public_officer"
-    prompt: "Choose one"
+    prompt: "“[The duties of (a/an) ______ <insert title of…”: which?"
   - id: duties_include
     type: boolean
     prompt: "Include “The duties of (a/an) ___ include ___.”?"
   - id: peace_officer
     type: multi
     options: [ { id: o1, label: "peace officer" }, { id: o2, label: "public officer" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…a photograph or making an audio or video recording of a (*peace officer*/[or] *public officer*) while the officer is in a…”: which? (one or more)"
   - id: taking_photograph_making_audio
     type: boolean
     prompt: "Include “Taking a photograph or making an audio or video recording of a (peace…”?"
@@ -79,13 +79,13 @@ questions:
     options:
       - { id: o1, label: "unlawfully arresting or detaining someone" }
       - { id: o2, label: "using unreasonable or excessive force in his or her duties" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…not lawfully performing his or her duties if he or she is (unlawfully arresting or detaining someone/[or] using unreasonable or excessive…. Instruction 2670 explains…”: which? (one or more)"
   - id: when_arrest_detention
     type: multi
     options:
       - { id: o1, label: "when an arrest or detention is unlawful" }
       - { id: o2, label: "when force is unreasonable or excessive" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…force in his or her duties). Instruction 2670 explains (when an arrest or detention is unlawful/[and] when force is unreasonable or excessive).]”: which? (one or more)"
   - id: peace_officer_is_not
     type: boolean
     prompt: "Include “A peace officer is not lawfully performing his or her duties if he or…”?"

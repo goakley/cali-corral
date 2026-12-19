@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2020"
-  body_sha256: e99075d6b2b2751aa8154ffedcba4e9664871362e5ef4d312156ccd73ca70161
+  body_sha256: "e99075d6b2b2751aa8154ffedcba4e9664871362e5ef4d312156ccd73ca70161"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,7 +17,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The penetration was accomplished by using (a/an) (foreign object[,]/[or]…”: which?"
+    articleFor: foreign_object
   - id: foreign_object
     type: multi
     options:
@@ -26,18 +27,19 @@ questions:
       - { id: o3, label: instrument }
       - { id: o4, label: device }
       - { id: o5, label: "unknown object" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The penetration was accomplished by using (a/an) (foreign object[,]/[or] substance[,]/[or]instrument[,]/[or]device[,]/[or] unknown object)”: which? (one or more)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “The effect of (a/an) (intoxicating/anesthetic/cont…”: which?"
+    articleFor: intoxicating_anesthetic_controlled
   - id: intoxicating_anesthetic_controlled
     type: choice
     options:
       - { id: o1, label: intoxicating }
       - { id: o2, label: anesthetic }
       - { id: o3, label: controlled }
-    prompt: "Choose one"
+    prompt: "Element 3: “The effect of (a/an) (intoxicating/anesthetic/controlled) substance prevented the…”: which?"
   - id: penetration_however_slight
     type: multi
     options:
@@ -47,12 +49,15 @@ questions:
         label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
       - id: o3
         label: "causing the other person to penetrate, however slightly, his or her own genital…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Sexual penetration* means (penetration, however slight, of the genital or anal opening of the other… for the purpose of sexual…”: which? (one or more)"
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
-  - { id: a, type: boolean, prompt: "Include “a”?" }
+    prompt: "“[______ <If appropriate, insert controlled substance> (is/are) [a] controlled substance[s].]”: which?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…<If appropriate, insert controlled substance> (is/are) [a] controlled substance[s].]”?"
+    suggest: { when: substance_plural, then: false, else: true }
   - id: is_are_controlled_substance
     type: boolean
     prompt: "Include “___ (is/are) [a] controlled substance[s].”?"

@@ -13,11 +13,11 @@ questions:
   - id: escape
     type: multi
     options: [ { id: o1, label: escape }, { id: o2, label: "attempted escape" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you find the defendant guilty of (escape/[or] attempted escape) following (remand/arrest),…”: which? (one or more) (also used in 1 other place)"
   - id: remand_arrest
     type: choice
     options: [ { id: o1, label: remand }, { id: o2, label: arrest } ]
-    prompt: "Choose one"
+    prompt: "“…guilty of (escape/[or] attempted escape) following (remand/arrest), you must then decide…”: which?"
   - id: people_must_prove_that
     type: boolean
     prompt: "Include “The People must prove that the defendant personally used force or vio…”?"
@@ -32,7 +32,7 @@ questions:
         label: "protracted loss or impairment of function of any bodily member or organ"
       - { id: o5, label: "a wound requiring extensive suturing" }
       - { id: o6, label: "serious disfigurement" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…Such an injury may include[, but is not limited to]: (loss of consciousness/concussion/bone fracture/protracted loss or impairment of….”: which? (one or more)"
   - id: act_causes_bodily_injury
     type: boolean
     prompt: "Include “An act causes bodily injury to another person if the injury is the di…”?"

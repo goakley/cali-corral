@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised December 2008, October 2010, April 2011, October 2025*"
-  body_sha256: ffa78a5d8c4c916fbc26ed37cfe8840049b9c54a9f38a2af0c28c57cfcc53735
+  body_sha256: "ffa78a5d8c4c916fbc26ed37cfe8840049b9c54a9f38a2af0c28c57cfcc53735"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -23,36 +23,38 @@ questions:
       - { id: o1, label: "gross vehicular manslaughter while intoxicated" }
       - { id: o2, label: "gross vehicular manslaughter" }
       - { id: o3, label: "vehicular manslaughter with ordinary negligence while intoxicated." }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…with ordinary negligence is a lesser crime than (gross vehicular manslaughter while intoxicated/[and] gross vehicular…]”: which? (one or more)"
   - id: vehicular_manslaughter_with_ordinary
     type: boolean
     prompt: "Include “Vehicular manslaughter with ordinary negligence is a lesser crime tha…”?"
   - id: driving_vehicle_operating_vessel
     type: choice
     options: [ { id: o1, label: "driving a vehicle" }, { id: o2, label: "operating a vessel" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “While (driving a vehicle/operating a vessel), the defendant committed (a…”: which?"
   - id: misdemeanor
     type: multi
     options:
       - { id: o1, label: "a misdemeanor" }
       - { id: o2, label: "an infraction" }
       - { id: o3, label: "a lawful act in an unlawful manner" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…a vehicle/operating a vessel), the defendant committed (a misdemeanor[,]/[or] an infraction/[or] a lawful act in an unlawful manner)”: which? (one or more)"
   - id: misdemeanor_2
     type: multi
     options:
       - { id: o1, label: misdemeanor }
       - { id: o2, label: infraction }
       - { id: o3, label: "otherwise lawful act" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The (misdemeanor[,]/[or] infraction/[or] otherwise lawful act) was dangerous to human life…”: which? (one or more) (also used in 2 other places)"
   - id: misdemeanor_s
     type: multi
     options: [ { id: o1, label: "misdemeanor[s]" }, { id: o2, label: "infraction[s]" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…People allege that the defendant committed the following (misdemeanor[s]/[and] infraction[s]): ______ <insert…”: which? (one or more)"
   - id: people_allege_that_defendant
     type: boolean
     prompt: "Give the paragraph beginning “The People allege that the defendant committed the followin…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “[The People [also] allege that the defendant…”?"
   - id: people_also_allege_that
     type: boolean
     prompt: "Include “The People [also] allege that the defendant committed the following o…”?"
@@ -67,7 +69,7 @@ questions:
         label: "does something that a reasonably careful person would not do in the same situat…"
       - id: o2
         label: "fails to do something that a reasonably careful person would do in the same sit…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…or someone else. A person is negligent if he or she (does something that a reasonably careful person would not do in the same….”: which? (one or more)"
   - id: person_facing_sudden_unexpected
     type: boolean
     prompt: "Include “A person facing a sudden and unexpected emergency situation not cause…”?"
@@ -83,21 +85,21 @@ questions:
       - { id: o1, label: "misdemeanor[s]" }
       - { id: o2, label: "infraction[s]" }
       - { id: o3, label: "lawful act[s] that might cause death" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…People allege that the defendant committed the following (misdemeanor[s][,]/[and] infraction[s][,]/[and] lawful act[s] that might cause death): ______ <insert alleged…”: which? (one or more)"
   - id: misdemeanors
     type: multi
     options:
       - { id: o1, label: misdemeanors }
       - { id: o2, label: infractions }
       - { id: o3, label: "otherwise lawful acts that might cause death" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…that the defendant committed at least one of these alleged (misdemeanors[,]/[or] infractions[,]/[or] otherwise lawful acts that might cause death) and you all agree on which…”: which? (one or more)"
   - id: misdemeanor_3
     type: multi
     options:
       - { id: o1, label: misdemeanor }
       - { id: o2, label: infraction }
       - { id: o3, label: "otherwise lawful act that might cause death" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…acts that might cause death) and you all agree on which (misdemeanor[,]/[or] infraction[,]/[or] otherwise lawful act that might cause death) the defendant committed.]”: which? (one or more)"
   - id: people_allege_that_defendant_2
     type: boolean
     prompt: "Include “The People allege that the defendant committed the following (misdeme…”?"

@@ -7,29 +7,42 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised June 2007, December 2008, February 2014, August 2015, September 2017, September 2020, March 2023"
-  body_sha256: d95a5025f36044759bf8176d6f2a54d4330a971a27ef8917c2c24951881e98a0
+  body_sha256: "d95a5025f36044759bf8176d6f2a54d4330a971a27ef8917c2c24951881e98a0"
 review: "machine-checked"
 questions:
-  - { id: an, type: boolean, prompt: "Include “an”?" }
-  - { id: oral, type: boolean, prompt: "Include “oral”?" }
-  - { id: and, type: boolean, prompt: "Include “and”?" }
-  - { id: a, type: boolean, prompt: "Include “a”?" }
-  - { id: written, type: boolean, prompt: "Include “written”?" }
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “You have heard evidence that the defendant made [an] [oral] [and] [a] [written]…”?"
+  - id: oral
+    type: boolean
+    prompt: "Include the bracketed “oral” in “You have heard evidence that the defendant made [an] [oral] [and] [a] [written]…”?"
+  - id: and
+    type: boolean
+    prompt: "Include the bracketed “and” in “You have heard evidence that the defendant made [an] [oral] [and] [a] [written] statement[s]…”?"
+  - id: a
+    type: boolean
+    prompt: "Include the bracketed “a” in “…heard evidence that the defendant made [an] [oral] [and] [a] [written] statement[s]…”?"
+  - id: written
+    type: boolean
+    prompt: "Include the bracketed “written” in “…evidence that the defendant made [an] [oral] [and] [a] [written] statement[s] (before the…”?"
   - id: before_trial_while_court
     type: choice
     options:
       - { id: o1, label: "before the trial" }
       - { id: o2, label: "while the court was not in session" }
-    prompt: "Choose one"
+    prompt: "“…made [an] [oral] [and] [a] [written] statement[s] (before the trial/while the court was not in session). You must decide whether the…”: which?"
   - id: such_these
     type: choice
     options: [ { id: o1, label: such }, { id: o2, label: "of these" } ]
-    prompt: "Choose one"
-  - { id: a_2, type: boolean, prompt: "Include “a”?" }
+    prompt: "“…session). You must decide whether the defendant made any (such/of these) statement[s], in whole or in…”: which?"
+  - id: a_2
+    type: boolean
+    prompt: "Include the bracketed “a” in “…or in part. If you decide that the defendant made such [a] statement[s], consider the…”?"
+    suggest: { when: statement_plural, then: false, else: true }
   - id: the_or_a
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "“[Consider with caution any statement made by (the/a) defendant tending to show…”: which?"
   - id: consider_with_caution_any
     type: boolean
     prompt: "Include “Consider with caution any statement made by (the/a) defendant tending…”?"

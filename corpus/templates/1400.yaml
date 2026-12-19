@@ -26,15 +26,17 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those)…”: which? (also used in 2 other places)"
   - id: decide_whether_ongoing_organized
     type: boolean
     prompt: "Include “To decide whether the ongoing organized association or group has, as…”?"
-  - { id: the, type: boolean, prompt: "Include “The”?" }
+  - id: the
+    type: boolean
+    prompt: "Include the bracketed “The” in Element 1: “[The] (commission of[,]/[or]…”?"
   - id: having_having
     type: choice
     options: [ { id: o1, label: "Having" }, { id: o2, label: having } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…solicitation to commit[,]/[or] conviction of[,]/[or] (Having/having) a juvenile petition…”: which?"
   - id: commission
     type: multi
     options:
@@ -44,7 +46,7 @@ questions:
       - { id: o4, label: "solicitation to commit" }
       - { id: o5, label: "conviction of" }
       - { id: o6, label: "(Having/having) a juvenile petition sustained for commission of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “[The] (commission of[,]/[or] attempted commission of[,]/[or] conspiracy to commit[,]/[or]… (any combination of two or…”: which? (one or more)"
   - id: one_more_following_crimes
     type: boolean
     prompt: "Include “one or more of the following crimes”?"
@@ -54,7 +56,7 @@ questions:
       - { id: o1, label: "any combination of two or more of the following crimes" }
       - id: o2
         label: "[or] two or more occurrences of [one or more of the following crimes]:"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…a juvenile petition sustained for commission of) (any combination of two or more of the following crimes/[,] [or] two or more… ______ <insert one or more…”: which? (one or more)"
   - { id: defendant, type: boolean, prompt: "Include “or the defendant”?" }
   - id: decide_whether_member_gang
     type: boolean
@@ -68,7 +70,9 @@ questions:
   - id: you_may_not_find
     type: boolean
     prompt: "Include “You may not find that there was a pattern of criminal gang activity u…”?"
-  - { id: any, type: boolean, prompt: "Include “any of”?" }
+  - id: any
+    type: boolean
+    prompt: "Include the bracketed “any of” in “…criminal conduct* means committing or attempting to commit [any of] the following crime[s]:…”?"
   - id: decide_whether_member_gang_2
     type: boolean
     prompt: "Include “To decide whether a member of the gang [or the defendant] committed _…”?"

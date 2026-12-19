@@ -14,7 +14,7 @@ questions:
   - id: explosive_dirk_dagger
     type: choice
     options: [ { id: o1, label: explosive }, { id: o2, label: "dirk or dagger" } ]
-    prompt: "Choose one"
+    prompt: "“…[in Count ______] with unlawfully carrying a concealed (explosive/dirk or dagger) [in violation of Penal Code…”: which? (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 21310”?"
@@ -23,7 +23,7 @@ questions:
     options:
       - { id: o1, label: "was an explosive" }
       - { id: o2, label: "could readily be used as a stabbing weapon" }
-    prompt: "Choose one"
+    prompt: "Element 4: “The defendant knew that it (was an explosive/could readily be used as a stabbing weapon)”: which?"
   - id: explosive_is_any_substance
     type: boolean
     prompt: "Include “An explosive is any substance, or combination of substances, (1) whos…”?"
@@ -40,7 +40,7 @@ questions:
       - { id: o1, label: pocketknife }
       - { id: o2, label: "nonlocking folding knife" }
       - { id: o3, label: "folding knife that is not prohibited by Penal Code section 21510" }
-    prompt: "Choose one"
+    prompt: "“[A (pocketknife/nonlocking folding knife/folding knife that is not prohibited by Penal… is not a *dirk or dagger*…”: which?"
   - id: pocketknife_nonlocking_folding_knife
     type: boolean
     prompt: "Include “A (pocketknife/nonlocking folding knife/folding knife that is not pro…”?"
@@ -52,13 +52,13 @@ questions:
     options:
       - { id: o1, label: "was an explosive" }
       - { id: o2, label: "could be used as a stabbing weapon" }
-    prompt: "Choose one"
+    prompt: "“[When deciding whether the defendant knew the object (was an explosive/could be used as a stabbing weapon), consider all the…”: which?"
   - id: destination_defendant
     type: multi
     options:
       - { id: o1, label: "the destination of the defendant" }
       - { id: o2, label: "the alteration of the object from standard form" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…including the time and place of possession. Consider also (the destination of the defendant[,]/the alteration of the object from standard form[,]) and other facts, if any.]”: which? (one or more)"
   - id: when_deciding_whether_defendant
     type: boolean
     prompt: "Include “When deciding whether the defendant knew the object (was an explosive…”?"

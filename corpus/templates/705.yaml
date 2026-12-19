@@ -13,7 +13,7 @@ questions:
   - id: each
     type: choice
     options: [ { id: o1, label: each }, { id: o2, label: the } ]
-    prompt: "Choose one"
+    prompt: "“…a particular intent or mental state. The instruction for (each/the) special circumstance…”: which?"
   - id: circumstance_plural
     type: boolean
     prompt: "Include the “s” in “circumstance[s]”?"

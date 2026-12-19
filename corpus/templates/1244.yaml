@@ -22,13 +22,13 @@ questions:
   - id: and_or_or
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
-    prompt: "Choose one"
+    prompt: "“[in Count ______](causing, inducing, or persuading /(and/or) attempting to cause, induce,…”: which?"
   - id: causing_inducing_persuading_attempting
     type: choice
     options:
       - { id: o1, label: "causing, inducing, or persuading" }
       - { id: o2, label: "(and/or) attempting to cause, induce, or persuade" }
-    prompt: "Choose one"
+    prompt: "“The defendant is charged [in Count ______] with (causing, inducing, or persuading /(and/or) attempting to cause, induce, or persuade) a minor to engage in a…”: which?"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 236.1(c)”?"
@@ -38,7 +38,7 @@ questions:
       - { id: o1, label: caused }
       - { id: o2, label: induced }
       - { id: o3, label: persuaded }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (caused/[or] induced/[or] persuaded) [or] attempted to…”: which? (one or more) (also used in 1 other place)"
   - id: attempted
     type: boolean
     prompt: "Include “attempted to (cause/induce/persuade)” in element 1?"
@@ -46,18 +46,20 @@ questions:
   - id: cause
     type: multi
     options: [ { id: o1, label: cause }, { id: o2, label: induce }, { id: o3, label: persuade } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “(caused/[or] induced/[or] persuaded)[or] attempted to (cause/[or] induce/[or] persuade)]”: which? (one or more)"
   - id: commit
     type: multi
     options: [ { id: o1, label: commit }, { id: o2, label: maintain } ]
-    prompt: "Which apply? (one or more)"
-  - { id: felony, type: boolean, prompt: "Include “felony”?" }
+    prompt: "Element 2: “When the defendant acted, (he/she) intended to (commit/[or] maintain) a [felony] violation of…”: which? (one or more)"
+  - id: felony
+    type: boolean
+    prompt: "Include the bracketed “felony” in Element 2: “…acted, (he/she) intended to (commit/[or] maintain) a [felony] violation of ______ <insert…”?"
   - id: other_person_was
     type: multi
     options:
       - { id: o1, label: "the other person was under 18 years of age" }
       - { id: o2, label: "the defendant believed that the person was under 18 years of age" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “When the defendant did so, (the other person was under 18 years of age/[or] the defendant believed that the…”: which? (one or more)"
   - { id: defendant_agent_s, type: boolean, prompt: "Include “or defendant’s agent[s]”?" }
   - id: under_law_person_becomes
     type: boolean

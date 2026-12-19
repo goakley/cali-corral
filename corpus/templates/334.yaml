@@ -20,15 +20,18 @@ questions:
   - id: statement
     type: multi
     options: [ { id: o1, label: statement }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The evidence needed to support the (statement/[or] testimony) of one accomplice cannot be…”: which? (one or more) (also used in 3 other places)"
   - id: defendant
     type: choice
     options: [ { id: o1, label: "the defendant" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "“…______ <insert name[s] of witness[es]> as evidence against (the defendant/______ <insert names of defendants> ) [regarding the crime[s] of…”: which?"
   - id: regarding_crime_s
     type: boolean
     prompt: "Include “regarding the crime[s] of ___”?"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “…whether ______ <insert name[s] of witness[es>) (was/were) [an] accomplice[s] [to…”?"
+    suggest: { when: accomplice_plural, then: false, else: true }
   - id: that_those_crime_s
     type: boolean
     prompt: "Include “to (that/those) crime[s]”?"
@@ -38,12 +41,15 @@ questions:
       - id: o1
         label: "aid, facilitate, promote, encourage, or instigate the commission of the crime"
       - { id: o2, label: "participate in a criminal conspiracy to commit the crime" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “He or she intended to, and did in fact, (aid, facilitate, promote, encourage, or instigate the commission of the…”: which? (one or more)"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
-  - { id: an_2, type: boolean, prompt: "Include “an”?" }
+    prompt: "“…than not that ______ <insert name[s] of witness[es]> (was/were) [an] accomplice[s].]”: which?"
+  - id: an_2
+    type: boolean
+    prompt: "Include the bracketed “an” in “…not that ______ <insert name[s] of witness[es]> (was/were) [an] accomplice[s].]”?"
+    suggest: { when: accomplice_plural, then: false, else: true }
   - id: burden_is_on_defendant
     type: boolean
     prompt: "Include “The burden is on the defendant to prove that it is more likely than n…”?"
@@ -62,17 +68,17 @@ questions:
   - id: declarant
     type: multi
     options: [ { id: o1, label: declarant }, { id: o2, label: witness } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“If you decide that a (declarant/[or] witness) was not an accomplice, then…”: which? (one or more) (also used in 1 other place)"
   - id: statement_2
     type: multi
     options: [ { id: o1, label: "a statement" }, { id: o2, label: testimony } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…his or her (statement/[or] testimony) alone. You may use (a statement/[or] testimony) of an accomplice that tends…”: which? (one or more)"
   - id: mentioned_by_accomplice
     type: multi
     options:
       - { id: o1, label: "mentioned by the accomplice in the statement" }
       - { id: o2, label: "about which the accomplice testified" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…crime[s], and it does not need to support every fact (mentioned by the accomplice in the statement/[or] about which the accomplice testified). On the other hand, it is…”: which? (one or more)"
   - id: evidence_needed_support_statement
     type: boolean
     prompt: "Include “The evidence needed to support the (statement/[or] testimony) of one…”?"

@@ -7,10 +7,12 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006"
-  body_sha256: b0dbb832d2b6353aa1758297d6a8a608245ff03dd168b7d53077f585c3e28602
+  body_sha256: "b0dbb832d2b6353aa1758297d6a8a608245ff03dd168b7d53077f585c3e28602"
 review: "machine-checked"
 questions:
-  - { id: only, type: boolean, prompt: "Include “only”?" }
+  - id: only
+    type: boolean
+    prompt: "Include the bracketed “only” in “…has been convicted of a felony, you may consider that fact [only] in evaluating the…”? (also used in 1 other place)"
   - id: if_you_find_that
     type: boolean
     prompt: "Include “If you find that a witness has been convicted of a felony, you may co…”?"

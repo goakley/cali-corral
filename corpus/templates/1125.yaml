@@ -23,14 +23,14 @@ questions:
     options:
       - { id: o1, label: "a minor" }
       - { id: o2, label: "a person (he/she) believed to be a minor" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant arranged a meeting with (a minor /[or] a person (he/she) believed to be a minor)”: which? (one or more)"
   - id: expose_his_her
     type: multi
     options:
       - { id: o1, label: "expose (his/her) genitals or pubic or rectal area" }
       - { id: o2, label: "have the minor expose (his/her) genitals or pubic or rectal area" }
       - { id: o3, label: "engage in lewd or lascivious behavior" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “At that meeting, the defendant intended to (expose (his/her) genitals or pubic or rectal area/[or] have the minor expose…”: which? (one or more)"
   - id: under_law_person_becomes
     type: boolean
     prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"

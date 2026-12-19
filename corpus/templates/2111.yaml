@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised August 2006, June 2007, April 2008, August 2015, March 2018, February 2026*"
-  body_sha256: a929a6e88828678c0910e6a32747b224f91b4f2fafae102ea4bb020377c1a7eb
+  body_sha256: "a929a6e88828678c0910e6a32747b224f91b4f2fafae102ea4bb020377c1a7eb"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
@@ -17,8 +17,10 @@ questions:
   - id: blood_breath
     type: choice
     options: [ { id: o1, label: blood }, { id: o2, label: breath } ]
-    prompt: "Choose one"
-  - { id: alleged, type: boolean, prompt: "Include “alleged”?" }
+    prompt: "“…beyond a reasonable doubt that a sample of the defendant’s (blood/breath) was taken within three hours…”: which?"
+  - id: alleged
+    type: boolean
+    prompt: "Include the bracketed “alleged” in “…was taken within three hours of the defendant’s [alleged] driving and that a chemical…”?"
   - id: if_people_have_proved
     type: boolean
     prompt: "Include “If the People have proved beyond a reasonable doubt that a sample of…”?"

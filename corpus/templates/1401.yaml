@@ -10,15 +10,19 @@ source:
   body_sha256: "a04951b556ba2186e7153bfcc45a2871a13518dd4819eac3211943c70e2e3d72"
 review: "machine-checked"
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…guilty of the crime[s] charged in Count[s] ______ [,] [or of attempting to commit…”?"
   - id: that_those_crime_s
     type: choice
     options: [ { id: o1, label: that }, { id: o2, label: "those crime[s]" } ]
-    prompt: "Choose one"
+    prompt: "“[s][s]______[,][or of attempting to commit (that/those crime[s])][,][or the lesser offense[s]…”: which?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those crime[s])”?"
-  - { id: choice_2, type: boolean, prompt: "Include “,”?" }
+  - id: choice_2
+    type: boolean
+    prompt: "Include the bracketed “,” in “…[,] [or of attempting to commit (that/those crime[s])][,][or the lesser offense[s] of…”?"
   - id: lesser_offense_s
     type: boolean
     prompt: "Include “or the lesser offense[s] of ___”?"
@@ -29,14 +33,14 @@ questions:
       - { id: o1, label: "for the benefit of" }
       - { id: o2, label: "at the direction of" }
       - { id: o3, label: "in association with" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…allegation that the defendant committed that crime (for the benefit of[,]/at the direction of[,]/[or] in association with) a criminal street gang. [You…”: which? (one or more) (also used in 1 other place)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"
   - id: was_were
     type: choice
     options: [ { id: o1, label: was }, { id: o2, label: were } ]
-    prompt: "Choose one"
+    prompt: "“…decide whether the crime[s] charged in Count[s] ______ (was/were) committed on the grounds of,…”: which?"
   - id: elementary
     type: multi
     options:
@@ -45,14 +49,14 @@ questions:
       - { id: o3, label: "junior high" }
       - { id: o4, label: middle }
       - { id: o5, label: high }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…grounds of, or within 1,000 feet of a public or private (elementary/[or] vocational/[or] junior high/[or] middle/[or] high) school open to or being used…”: which? (one or more)"
   - id: you_must_also_decide
     type: boolean
     prompt: "Include “You must also decide whether the crime[s] charged in Count[s] ___ (wa…”?"
   - id: committed
     type: multi
     options: [ { id: o1, label: committed }, { id: o2, label: "attempted to commit" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (committed/[or] attempted to commit) the crime (for the benefit…”: which? (one or more)"
   - id: criminal_street_gang_is
     type: boolean
     prompt: "Include “A criminal street gang is defined in another instruction to which you…”?"
@@ -62,15 +66,17 @@ questions:
   - id: will_give_have_given
     type: choice
     options: [ { id: o1, label: "will give" }, { id: o2, label: "have given" } ]
-    prompt: "Choose one"
+    prompt: "“…please refer to the separate instructions that I (will give/have given) you on (that/those)…”: which? (also used in 1 other place)"
   - id: decide_whether_organized_association
     type: boolean
     prompt: "Include “To decide whether the organized association or group has, as one of i…”?"
-  - { id: the, type: boolean, prompt: "Include “The”?" }
+  - id: the
+    type: boolean
+    prompt: "Include the bracketed “The” in Element 1: “[The] (commission of[,]/[or]…”?"
   - id: having_having
     type: choice
     options: [ { id: o1, label: "Having" }, { id: o2, label: having } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…solicitation to commit[,]/[or] conviction of[,]/[or] (Having/having) a juvenile petition…”: which?"
   - id: commission
     type: multi
     options:
@@ -80,7 +86,7 @@ questions:
       - { id: o4, label: "solicitation to commit" }
       - { id: o5, label: "conviction of" }
       - { id: o6, label: "(Having/having) a juvenile petition sustained for commission of" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “[The] (commission of[,]/[or] attempted commission of[,]/[or] conspiracy to commit[,]/[or]… (any combination of two or…”: which? (one or more)"
   - id: one_more_following_crimes
     type: boolean
     prompt: "Include “one or more of the following crimes”?"
@@ -90,7 +96,7 @@ questions:
       - { id: o1, label: "any combination of two or more of the following crimes" }
       - id: o2
         label: "[or] two or more occurrences of [one or more of the following crimes]:"
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…a juvenile petition sustained for commission of) (any combination of two or more of the following crimes/[,][or] two or more… ______ <insert one or more…”: which? (one or more)"
   - { id: defendant, type: boolean, prompt: "Include “or the defendant”?" }
   - id: decide_whether_member_gang
     type: boolean

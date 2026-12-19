@@ -7,15 +7,24 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New August 2009; Revised April 2010"
-  body_sha256: a121c5b5224f8a33ccbf38e71bd9cab41928c7ead28b8a9ff2ce034ff1716ce2
+  body_sha256: "a121c5b5224f8a33ccbf38e71bd9cab41928c7ead28b8a9ff2ce034ff1716ce2"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The first paragraph prints “(sale/ [or] transfer [or] conveyance)”, with no “/” before “[or] conveyance”. Read as three options, as element 1 prints them (“(sold/ [or] transferred/ [or] conveyed)”), like 853A and 1808."
+    evidence: "calcrim-2026, printed p. 1349, first paragraph (“with the knowing (sale/ [or] transfer [or] conveyance)”)"
+    status: confirmed
+    audience: internal
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
-  - { id: or, type: boolean, prompt: "Include “or”?" }
   - id: sale
     type: multi
-    options: [ { id: o1, label: sale }, { id: o2, label: "transfer [or] conveyance" } ]
-    prompt: "Which apply? (one or more)"
+    options:
+      - { id: o1, label: sale }
+      - { id: o2, label: transfer }
+      - { id: o3, label: conveyance }
+    prompt: "“charged … with the knowing (sale/[or] transfer [or] conveyance)”: which? (one or more)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 530.5(d)(2)”?"
@@ -25,11 +34,11 @@ questions:
       - { id: o1, label: sold }
       - { id: o2, label: transferred }
       - { id: o3, label: conveyed }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant (sold/[or] transferred/[or] conveyed) the personal identifying…”: which? (one or more)"
   - id: specific_person
     type: choice
     options: [ { id: o1, label: "a specific person" }, { id: o2, label: "___" } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…conveyed) the personal identifying information of (a specific person/______ <insert name of victim>)”: which?"
   - id: credit
     type: multi
     options:
@@ -38,9 +47,10 @@ questions:
       - { id: o3, label: services }
       - { id: o4, label: "real property" }
       - { id: o5, label: "medical information" }
-    prompt: "Which apply? (one or more)"
-  - { id: or_3, type: boolean, prompt: "Include “or”?" }
-  - { id: or_2, type: boolean, prompt: "Include “[or] ___”?" }
+    prompt: "Element 2: “…information would be used to obtain or attempt to obtain (credit/[or] goods/[or] services/[or] real property/[or] medical information) [[or] ______ <insert other…”: which? (one or more)"
+  - id: or_2
+    type: boolean
+    prompt: "Include the bracketed “or” in Element 2: “…services/[or] real property/[or] medical information)[[or] ______ <insert other…”?"
   - id: as_used_here_person
     type: boolean
     prompt: "Include “As used here, person means a human being, whether living or dead, or…”?"
@@ -49,7 +59,8 @@ body:
     - { opt: [ "in Count ", { field: count } ], if: in_count }
     - " with the knowing "
     - any: sale
-      options: [ [ sale ], [ { sep: or }, " transfer ", { opt: [ or ], if: or }, " conveyance" ] ]
+      slashMissing: { before: 2, erratum: e1 }
+      options: [ [ sale ], [ { sep: or }, " transfer" ], [ " ", { sep: or }, " conveyance" ] ]
     - " of personal identifying information "
     - opt: [ "in violation of Penal Code section 530.5", "(", d, ")", "(", "2", ")" ]
       if: in_violation_penal_code
@@ -79,7 +90,7 @@ body:
               - [ { sep: or }, " medical information" ]
           - " "
           - opt:
-              - { opt: [ or ], if: or_3 }
+              - { opt: [ or ], if: or_2 }
               - " "
               - { field: "text.other_unlawful_purpose", hint: "insert other unlawful purpose" }
             if: or_2

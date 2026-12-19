@@ -18,7 +18,8 @@ questions:
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 2: “The penetration was accomplished by using (a/an) (foreign object[,]/[or]…”: which?"
+    articleFor: foreign_object
   - id: foreign_object
     type: multi
     options:
@@ -27,7 +28,7 @@ questions:
       - { id: o3, label: instrument }
       - { id: o4, label: device }
       - { id: o5, label: "unknown object" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 2: “The penetration was accomplished by using (a/an) (foreign object[,]/[or] substance[,]/[or] instrument[,]/[or] device[,]/[or] unknown…”: which? (one or more)"
   - id: penetration_however_slight
     type: multi
     options:
@@ -37,7 +38,7 @@ questions:
         label: "causing the other person to penetrate, however slightly, the defendant’s or som…"
       - id: o3
         label: "causing the other person to penetrate, however slightly, his or her own genital…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“*Sexual penetration* means (penetration, however slight, of the genital or anal opening of the other… for the purpose of sexual…”: which? (one or more)"
   - id: unconscious_asleep
     type: multi
     options:
@@ -47,7 +48,7 @@ questions:
         label: "not aware of the essential characteristics of the act because the perpetrator t…"
       - id: o4
         label: "not aware of the essential characteristics of the act because the perpetrator f…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is *unconscious of the nature of the act* if he or she is (unconscious or asleep/[or] not aware that the act is occurring/[or] not aware of….”: which? (one or more)"
   - id: foreign_object_substance_instrument
     type: boolean
     prompt: "Include “A foreign object, substance, instrument, or device includes any part…”?"

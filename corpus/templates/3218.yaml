@@ -15,8 +15,15 @@ errata:
     note: "In the “acted in concert” alternative of element 1, “[who attempted to (sell[,]/[or] exchange[,]/[or] return property]” never closes its list. Read as “(sell/exchange/return) property”."
     evidence: "calcrim-2026, PDF p. 2283, line 22 (“attempted to (sell[,]/[ or] exchange[,]/[ or] return property] for”)"
     status: confirmed
+  - id: e2
+    kind: wording
+    note: "In the “acted in concert” alternative of element 1, “for value” is printed both before the optional phrase and after it (“property for value[ or] [who attempted to (…) property] for value”), so without the phrase the element reads “property for value for value”. Reproduced as printed."
+    evidence: "calcrim-2026, printed p. 2159, element 1 (“returned) property for value[ or] [who attempted to (sell[,]/[ or] exchange[,]/[ or] return property] for value;]”)"
+    status: confirmed
 questions:
-  - { id: choice, type: boolean, prompt: "Include “,”?" }
+  - id: choice
+    type: boolean
+    prompt: "Include the bracketed “,” in “…defendant guilty of the crime[s] charged in Count[s] ______[,] [or of attempting to commit…”?"
   - id: attempting_commit_that_those
     type: boolean
     prompt: "Include “or of attempting to commit (that/those) crime[s]”?"
@@ -29,29 +36,31 @@ questions:
       - { id: o1, label: sold }
       - { id: o2, label: exchanged }
       - { id: o3, label: returned }
-    prompt: "Which apply? (one or more)"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
+    prompt: "Element 1: “((sold[,]/[or] exchanged[,]/[or] returned) property/[or] attempted to…”: which? (one or more) (also used in 1 other place)"
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “…property for value that had been obtained through [an] act[s] of (shoplifting[,]/[or…”?"
+    suggest: { when: act_plural, then: false, else: true }
   - id: shoplifting
     type: multi
     options:
       - { id: o1, label: shoplifting }
       - { id: o2, label: theft }
       - { id: o3, label: burglary }
-    prompt: "Which apply? (one or more)"
+    prompt: "“…for value that had been obtained through [an] act[s] of (shoplifting[,]/[or] theft[,]/[or] burglary) from a retail business and…”: which? (one or more) (also used in 3 other places)"
   - id: attempted_commission
     type: boolean
     prompt: "Include “or attempted commission”?"
   - id: sell
     type: multi
     options: [ { id: o1, label: sell }, { id: o2, label: exchange }, { id: o3, label: return } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…exchanged[,]/[or] returned) property/[or] attempted to (sell[,]/[or] exchange[,]/[or] return) property)”: which? (one or more) (also used in 1 other place)"
   - id: sold_exchanged_returned_2
     type: multi
     options:
       - { id: o1, label: "(sold[,]/[or] exchanged[,]/[or] returned) property" }
       - { id: o2, label: "attempted to (sell[,]/[or] exchange[,]/[or] return) property" }
-    prompt: "Which apply? (one or more)"
-  - { id: or, type: boolean, prompt: "Include “or”?" }
+    prompt: "Element 1: “((sold[,]/[or] exchanged[,]/[or] returned) property/[or] attempted to (sell[,]/[or]… for value”: which? (one or more)"
   - id: who_attempted_sell_exchange
     type: boolean
     prompt: "Include “who attempted to (sell[,]/[or] exchange[,]/[or] return) property”?"
@@ -61,15 +70,25 @@ questions:
       - id: o1
         label: "((sold[,]/[or] exchanged[,]/[or] returned) property/[or] attempted to (sell[,]/…"
       - { id: o2, label: "defendant acted in concert" }
-    prompt: "Which apply? (one or more)"
-  - { id: an_2, type: boolean, prompt: "Include “an”?" }
-  - { id: attempted, type: boolean, prompt: "Include “attempted”?" }
+    prompt: "Element 1: which alternatives to give, the defendant acting alone and/or in concert? (one or more)"
+  - id: an_2
+    type: boolean
+    prompt: "Include the bracketed “an” in Element 2: “This property had been obtained through [an] act[s] of (shoplifting[,]/[or…”?"
+    suggest: { when: act_plural, then: false, else: true }
+  - id: attempted
+    type: boolean
+    prompt: "Include the bracketed “attempted” in Element 3: “At the time of the [attempted] (sale[,]/[or] exchange[,]/[or…”?"
   - id: sale
     type: multi
     options: [ { id: o1, label: sale }, { id: o2, label: exchange }, { id: o3, label: return } ]
-    prompt: "Which apply? (one or more)"
-  - { id: an_3, type: boolean, prompt: "Include “an”?" }
-  - { id: combined, type: boolean, prompt: "Include “combined”?" }
+    prompt: "Element 3: “At the time of the [attempted] (sale[,]/[or] exchange[,]/[or] return) of the property for value,…”: which? (one or more)"
+  - id: an_3
+    type: boolean
+    prompt: "Include the bracketed “an” in Element 3: “…defendant knew that the property had been obtained though [an] act[s] of (shoplifting[,]/[or…”?"
+    suggest: { when: act_plural, then: false, else: true }
+  - id: combined
+    type: boolean
+    prompt: "Include the bracketed “combined” in Element 4: “The [combined] value of the property was…”?"
   - id: in_deciding_value_property
     type: boolean
     prompt: "Include “In deciding the value of the property, you may add together the value…”?"
@@ -153,7 +172,7 @@ body:
                 - any: sold
                   options: [ [ sold, { sep: "," } ], [ { sep: or }, " exchanged", { sep: "," } ], [ { sep: or }, " returned" ] ]
                 - " property for value "
-                - { opt: [ or ], if: or }
+                - { opt: [ or ], if: who_attempted_sell_exchange }
                 - " "
                 - opt:
                     - "who attempted to "
@@ -162,6 +181,7 @@ body:
                       options: [ [ sell, { sep: "," } ], [ { sep: or }, " exchange", { sep: "," } ], [ { sep: or }, " return" ] ]
                     - " property"
                   if: who_attempted_sell_exchange
+                - { erratum: e2, if: "!who_attempted_sell_exchange" }
                 - " for value"
               end: ";"
       - n: "2"

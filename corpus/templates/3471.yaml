@@ -10,20 +10,22 @@ source:
   body_sha256: "fa4f3dfd43535bcd8dbf72e96f9b1fe70e34b6dde9972a926fd5adf8e188d0ca"
 review: "machine-checked"
 questions:
-  - { id: who, type: boolean, prompt: "Include “or who”?" }
+  - id: who
+    type: boolean
+    prompt: "Include the bracketed “or who” in “(engages in mutual combat/[or who] starts a fight)”?"
   - id: engages_in_mutual_combat
     type: choice
     options:
       - { id: o1, label: "engages in mutual combat" }
       - { id: o2, label: "[or who] starts a fight" }
-    prompt: "Choose one"
+    prompt: "“A person who (engages in mutual combat/[or who] starts a fight) has a right to self-defense…”: which?"
   - id: element_3
     type: boolean
     prompt: "Include element 3 (“(He/She) gave (his/her) opponent a chance to stop…”)?"
   - id: or_or
     type: choice
     options: [ { id: o1, label: "," }, { id: o2, label: or } ]
-    prompt: "Choose one"
+    prompt: "“…deadly force and was not required to try to stop fighting(,/or) communicate the desire to…”: which?"
   - id: give_opponent_chance_stop
     type: boolean
     prompt: "Include “, or give the opponent a chance to stop fighting”?"

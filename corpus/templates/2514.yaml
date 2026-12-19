@@ -16,29 +16,31 @@ questions:
   - id: self_defense
     type: multi
     options: [ { id: o1, label: "self-defense" }, { id: o2, label: "defense of another" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…deciding whether the defendant was justified in acting in (self-defense/[or] defense of another).]”: which? (one or more) (also used in 1 other place)"
   - id: he_she_someone_else
     type: choice
     options:
       - { id: o1, label: "he/she" }
       - { id: o2, label: "someone else" }
       - { id: o3, label: "___" }
-    prompt: "Choose one"
+    prompt: "Element 1: “The defendant reasonably believed that (he/she/someone else/______ <insert name of third party>) was in imminent danger of…”: which?"
   - id: reasonably_appeared_have_been
     type: boolean
     prompt: "Include “or reasonably appeared to have been necessary”?"
   - id: himself_herself
     type: multi
     options: [ { id: o1, label: "himself/herself" }, { id: o2, label: "someone else" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…there was imminent danger of great bodily injury to (himself/herself/[or] someone else). Defendant’s belief must…”: which? (one or more)"
   - id: he_she_someone_else_2
     type: choice
     options: [ { id: o1, label: "he/she" }, { id: o2, label: "someone else" } ]
-    prompt: "Choose one"
+    prompt: "“[The defendant’s belief that (he/she/someone else) was threatened may be…”: which?"
   - id: defendant_belief_that_he
     type: boolean
     prompt: "Include “The defendant’s belief that (he/she/someone else) was threatened may…”?"
-  - { id: others, type: boolean, prompt: "Include “or others”?" }
+  - id: others
+    type: boolean
+    prompt: "Include the bracketed “or others” in “…threatened defendant> threatened or harmed the defendant [or others] in the past, you may…”?"
   - id: if_you_find_that
     type: boolean
     prompt: "Include “If you find that ___ threatened or harmed the defendant [or others] i…”?"

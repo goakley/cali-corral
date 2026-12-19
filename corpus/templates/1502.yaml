@@ -14,7 +14,7 @@ questions:
   - id: inhabited_structure
     type: multi
     options: [ { id: o1, label: "inhabited structure" }, { id: o2, label: "inhabited property" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is charged [in Count ______] with arson that burned an (inhabited structure/[or] inhabited property) [in violation of Penal Code…”: which? (one or more) (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 451(b)”?"
@@ -24,18 +24,18 @@ questions:
       - { id: o1, label: counseled }
       - { id: o2, label: helped }
       - { id: o3, label: caused }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “[or (counseled[,]/[or] helped[,]/[or] caused) the burning of](a…”: which? (one or more)"
   - id: counseled_helped_caused_burning
     type: boolean
     prompt: "Include “or (counseled[,]/[or] helped[,]/[or] caused) the burning of”?"
   - id: structure
     type: multi
     options: [ { id: o1, label: "a structure" }, { id: o2, label: property } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…(counseled[,]/[or] helped[,]/[or] caused) the burning of] (a structure/[or] property)”: which? (one or more)"
   - id: structure_2
     type: multi
     options: [ { id: o1, label: structure }, { id: o2, label: property } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…highly probable consequences would be the burning of the (structure/[or] property) or when he or she acts with…”: which? (one or more) (also used in 1 other place)"
   - id: property_means_personal_property
     type: boolean
     prompt: "Include “Property means personal property or land other than forest land.”?"

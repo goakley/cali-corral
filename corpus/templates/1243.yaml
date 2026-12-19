@@ -25,8 +25,10 @@ questions:
   - id: commit
     type: multi
     options: [ { id: o1, label: commit }, { id: o2, label: maintain } ]
-    prompt: "Which apply? (one or more)"
-  - { id: felony, type: boolean, prompt: "Include “felony”?" }
+    prompt: "Element 2B: “When the defendant acted, (he/she) intended to (commit/[or] maintain) a [felony] violation of…”: which? (one or more)"
+  - id: felony
+    type: boolean
+    prompt: "Include the bracketed “felony” in Element 2B: “…acted, (he/she) intended to (commit/[or] maintain) a [felony] violation of ______ <insert…”?"
   - id: element_2_alternative
     type: multi
     options:
@@ -48,7 +50,7 @@ questions:
       - { id: o8, label: menace }
       - id: o9
         label: "threat of unlawful injury to the victim or to another person under circumstance…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…of another person’s liberty accomplished through (force[,]/[or] fear[,]/[or] fraud[,]/[or] deceit[,]/[or] coercion[,]/[or]….”: which? (one or more)"
   - id: forced_labor_services_as
     type: boolean
     prompt: "Include “Forced labor or services, as used here, means labor or services that…”?"
@@ -63,7 +65,7 @@ questions:
         label: "a direct or implied threat to destroy, conceal, remove, confiscate, or possess…"
       - id: o2
         label: "knowingly destroying, concealing, removing, confiscating, or possessing any act…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[*Duress* includes (a direct or implied threat to destroy, conceal, remove, confiscate, or possess any….]”: which? (one or more)"
   - id: duress_includes_direct_implied
     type: boolean
     prompt: "Include “Duress includes (a direct or implied threat to destroy, conceal, remo…”?"
@@ -84,7 +86,7 @@ questions:
       - { id: o3, label: "debt bondage" }
       - id: o4
         label: "providing or facilitating the possession of any controlled substance to impair…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to believe that failing to perform an act would result in (serious harm to or physical restraint against someone else/[or] the abuse or….]”: which? (one or more)"
   - id: coercion_includes_any_scheme
     type: boolean
     prompt: "Include “Coercion includes any scheme, plan, or pattern intended to cause a pe…”?"
@@ -95,7 +97,7 @@ questions:
       - { id: o2, label: "used coercion" }
       - id: o3
         label: "deprived another person of personal liberty or violated that other person’s per…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“[When you decide whether the defendant (used *duress*/[or] used *coercion*/[or] *deprived another person of personal…, consider all of the…”: which? (one or more)"
   - { id: defendant_agent_s, type: boolean, prompt: "Include “or defendant’s agent[s]”?" }
   - id: when_you_decide_whether
     type: boolean

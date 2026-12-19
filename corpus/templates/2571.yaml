@@ -7,22 +7,23 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2012"
-  body_sha256: a1ca83503fc9825fb72940b5fc5e6bfeaa6f9ff5ed821e89b998375dd36989a2
+  body_sha256: "a1ca83503fc9825fb72940b5fc5e6bfeaa6f9ff5ed821e89b998375dd36989a2"
 review: "machine-checked"
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: carrying
     type: multi
     options: [ { id: o1, label: carrying }, { id: o2, label: placing } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (carrying/[or] placing) (an explosive/[or] a…”: which? (one or more)"
   - id: explosive
     type: multi
     options: [ { id: o1, label: "an explosive" }, { id: o2, label: "a destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“…is charged [in Count ______] with (carrying/[or] placing) (an explosive/[or] a destructive device) on (a/an) (common…”: which? (one or more) (also used in 4 other places)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "“…placing) (an explosive/[or] a destructive device) on (a/an) (common carrier/boat/plane/ca…”: which?"
+    articleFor: common_carrier_boat_plane
   - id: common_carrier_boat_plane
     type: choice
     options:
@@ -32,33 +33,35 @@ questions:
       - { id: o4, label: car }
       - { id: o5, label: bus }
       - { id: o6, label: "___" }
-    prompt: "Choose one"
+    prompt: "“…(an explosive/[or] a destructive device) on (a/an) (common carrier/boat/plane/car/bus/______ <insert type of other vehicle>) that transports paying…”: which? (also used in 2 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 18725”?"
   - id: carried
     type: multi
     options: [ { id: o1, label: carried }, { id: o2, label: placed } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “The defendant willfully (carried/[or] placed) (an explosive/[or] a…”: which? (one or more) (also used in 2 other places)"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…placed) (an explosive/[or] a destructive device) on (a/an) (common carrier/boat/plane/ca…”: which?"
+    articleFor: common_carrier_boat_plane
   - id: another
     type: choice
     options: [ { id: o1, label: "or another" }, { id: o2, label: a } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…a destructive device)(hand baggage[,]/a roll[,]/(or another/a) container)(a/an)(common…”: which?"
   - id: hand_baggage
     type: multi
     options:
       - { id: o1, label: "hand baggage" }
       - { id: o2, label: "a roll" }
       - { id: o3, label: "(or another/a) container" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…placed) (an explosive/[or] a destructive device) in (hand baggage[,]/a roll[,]/(or another/a) container) while on board (a/an)…”: which? (one or more)"
   - id: a_or_an_3
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 1: “…roll[,]/(or another/a) container) while on board (a/an) (common carrier/boat/plane/ca…”: which?"
+    articleFor: common_carrier_boat_plane
   - id: element_1_alternative
     type: choice
     options:
@@ -82,7 +85,7 @@ questions:
   - id: explosive_2
     type: multi
     options: [ { id: o1, label: explosive }, { id: o2, label: "destructive device" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The term[s] (*explosive*/[and] *destructive device*) (is/are) defined in another…”: which? (one or more)"
   - id: term_s_explosive_destructive
     type: boolean
     prompt: "Include “The term[s] (explosive/[and] destructive device) (is/are) defined in…”?"

@@ -14,30 +14,34 @@ questions:
   - id: bringing_sending
     type: choice
     options: [ { id: o1, label: bringing }, { id: o2, label: sending } ]
-    prompt: "Choose one"
+    prompt: "“[in Count ______](bringing/sending/[or] assisting in (bringing/sending))[in violation of Penal Code…”: which? (also used in 7 other places)"
   - id: bringing
     type: multi
     options:
       - { id: o1, label: bringing }
       - { id: o2, label: sending }
       - { id: o3, label: "assisting in (bringing/sending)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“The defendant is charged [in Count ______] with (bringing/sending/[or] assisting in (bringing/sending)) a weapon into a penal…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 4574”?"
-  - { id: unlawfully, type: boolean, prompt: "Include “unlawfully”?" }
+  - id: unlawfully
+    type: boolean
+    prompt: "Include the bracketed “unlawfully” in Element 1: “The defendant [unlawfully] (brought/sent/[or] assisted…”?"
   - id: brought
     type: multi
     options:
       - { id: o1, label: brought }
       - { id: o2, label: sent }
       - { id: o3, label: "assisted in (bringing/sending)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People allege that the defendant (brought/sent/[or] assisted in (bringing/sending)) the following weapons:…”: which? (one or more) (also used in 2 other places)"
   - id: a_or_an
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
-  - { id: a_an, type: boolean, prompt: "Include “(a/an)”?" }
+    prompt: "Element 1: “…assisted in (bringing/sending))[(a/an)](firearm[,]/[or] deadly…”: which?"
+  - id: a_an
+    type: boolean
+    prompt: "Include the bracketed “(a/an)” in Element 1: “…(brought/sent/[or] assisted in (bringing/sending)) [(a/an)] (firearm[,]/[or] deadly…”? (also used in 1 other place)"
   - id: firearm
     type: multi
     options:
@@ -46,18 +50,18 @@ questions:
       - { id: o3, label: explosive }
       - { id: o4, label: "tear gas" }
       - { id: o5, label: "tear gas weapon" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…assisted in (bringing/sending)) [(a/an)] (firearm[,]/[or] deadly weapon[,]/[or]explosive[,]/[or] tear gas[,]/[or] tear gas weapon) into a penal institution [or…”: which? (one or more)"
   - id: of
     type: multi
     options: [ { id: o1, label: of }, { id: o2, label: "adjacent to" } ]
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 1: “…tear gas[,]/[or] tear gas weapon)[or onto the grounds (of/[or] adjacent to) a penal institution]”: which? (one or more) (also used in 1 other place)"
   - id: onto_grounds_adjacent_penal
     type: boolean
     prompt: "Include “or onto the grounds (of/[or] adjacent to) a penal institution”?"
   - id: a_or_an_2
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Choose one"
+    prompt: "Element 3: “[(a/an)](firearm[,]/[or] deadly…”: which?"
   - id: firearm_2
     type: multi
     options:
@@ -66,7 +70,7 @@ questions:
       - { id: o3, label: explosive }
       - { id: o4, label: "tear gas" }
       - { id: o5, label: "tear gas weapon" }
-    prompt: "Which apply? (one or more)"
+    prompt: "Element 3: “The defendant knew that the object was [(a/an)] (firearm[,]/[or] deadly weapon[,]/[or] explosive[,]/[or] tear gas[,]/[or] tear gas weapon)”: which? (one or more)"
   - id: state_prison
     type: multi
     options:
@@ -76,7 +80,7 @@ questions:
       - { id: o4, label: "county road camp" }
       - id: o5
         label: "place where prisoners of the state prison are located under the custody of pris…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“A *penal institution* is a (state prison[,]/[or] prison camp or farm[,]/[or] jail[,]/[or] county road….”: which? (one or more)"
   - id: firearm_is_any_device
     type: boolean
     prompt: "Include “A firearm is any device designed to be used as a weapon, from which a…”?"
@@ -98,9 +102,13 @@ questions:
   - id: is_are
     type: choice
     options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "Choose one"
-  - { id: an, type: boolean, prompt: "Include “an”?" }
-  - { id: s, type: boolean, prompt: "Include “s”?" }
+    prompt: "“…type[s] of explosive[s] from Health & Saf. Code, § 12000> (is/are) [an] *explosive*[*s*].]”: which?"
+  - id: an
+    type: boolean
+    prompt: "Include the bracketed “an” in “…of explosive[s] from Health & Saf. Code, § 12000> (is/are) [an] *explosive*[*s*].]”?"
+  - id: s
+    type: boolean
+    prompt: "Include the bracketed “*s*” in “…from Health & Saf. Code, § 12000> (is/are) [an] *explosive*[*s*].]”?"
   - id: is_are_explosive_s
     type: boolean
     prompt: "Include “___ (is/are) [an] explosive[s].”?"
@@ -110,7 +118,9 @@ questions:
   - id: tear_gas_weapon_means
     type: boolean
     prompt: "Include “A tear gas weapon means any shell, cartridge, or bomb capable of bein…”?"
-  - { id: also, type: boolean, prompt: "Include “also”?" }
+  - id: also
+    type: boolean
+    prompt: "Include the bracketed “also” in “…exploded to release or emit tear gas.][A *tear gas weapon* [also] means a revolver, pistol,…”?"
   - id: tear_gas_weapon_also
     type: boolean
     prompt: "Include “A tear gas weapon [also] means a revolver, pistol, fountain pen gun,…”?"
@@ -123,14 +133,14 @@ questions:
   - id: displayed_visible
     type: choice
     options: [ { id: o1, label: displayed }, { id: o2, label: visible } ]
-    prompt: "Choose one"
+    prompt: "“…carried by the defendant on (his/her) person[,]/[or] (displayed/visible)).]”: which?"
   - id: concealable
     type: multi
     options:
       - { id: o1, label: concealable }
       - { id: o2, label: "carried by the defendant on (his/her) person" }
       - { id: o3, label: "(displayed/visible)" }
-    prompt: "Which apply? (one or more)"
+    prompt: "“[The People do not have to prove that the object was (concealable[,]/[or] carried by the defendant on (his/her) person[,]/[or]….]”: which? (one or more)"
   - id: people_do_not_have
     type: boolean
     prompt: "Include “The People do not have to prove that the object was (concealable[,]/[…”?"
@@ -144,7 +154,7 @@ questions:
       - { id: o2, label: "a person in charge of the penal institution" }
       - id: o3
         label: "an officer of the penal institution empowered by the person in charge of the in…"
-    prompt: "Which apply? (one or more)"
+    prompt: "“…to (bring/send) a weapon into the penal institution by (law[,]/[or] a person in charge of the penal institution[,]/[or] an officer of the…. The People have the burden…”: which? (one or more)"
   - id: defendant_is_not_guilty
     type: boolean
     prompt: "Include “The defendant is not guilty of this offense if (he/she) was authorize…”?"
