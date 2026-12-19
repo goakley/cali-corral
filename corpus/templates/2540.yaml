@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised February 2012"
-  body_sha256: e1efc1bbd3e2508e92d5ca9b178e70999161ea8c4ee27b937faf49a6a5b8a4dc
+  body_sha256: "e1efc1bbd3e2508e92d5ca9b178e70999161ea8c4ee27b937faf49a6a5b8a4dc"
 review: "machine-checked"
 questions:
   - id: on_his_her_person
@@ -26,7 +26,6 @@ questions:
     type: choice
     options: [ { id: o1, label: "a felony" }, { id: o2, label: "the crime[s] of ___" } ]
     prompt: "Choose one"
-  - { id: and, type: boolean, prompt: "Include “AND .”?" }
   - id: conviction_is_same_as
     type: boolean
     prompt: "Include “A conviction of ___ is the same as a conviction for a felony.”?"
@@ -90,7 +89,7 @@ body:
           - { field: "text.docket_case_number", hint: "insert docket or case number" }
         end: "(;/.)"
         label: bracketed
-  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: and } ]
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: "@repeat" } ]
   - - opt:
         - "A conviction of "
         - field: "text.name_offense_from_other"

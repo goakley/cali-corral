@@ -17,7 +17,6 @@ questions:
   - id: for_which_judgment_was
     type: boolean
     prompt: "Include “for which judgment was entered”?"
-  - { id: and, type: boolean, prompt: "Include “AND .”?" }
   - id: for_limited_purpose
     type: boolean
     prompt: "Include “or for the limited purpose of ___”?"
@@ -65,7 +64,7 @@ body:
           - { field: "text.docket_case_number", hint: "insert docket or case number" }
         end: "(;/.)"
         label: bracketed
-  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: and } ]
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: "@repeat" } ]
   - - opt:
         - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"
         - { opt: [ s ], if: crime_plural }

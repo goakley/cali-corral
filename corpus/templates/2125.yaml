@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised March 2018"
-  body_sha256: e7a4c5ccead26386846dde6372f73de01bbadf7b408addbea3a404dc3c1b8f1d
+  body_sha256: "e7a4c5ccead26386846dde6372f73de01bbadf7b408addbea3a404dc3c1b8f1d"
 review: "machine-checked"
 questions:
   - id: causing_injury_while_2
@@ -34,7 +34,6 @@ questions:
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
     prompt: "Choose one"
-  - { id: and, type: boolean, prompt: "Include “AND .”?" }
   - id: for_limited_purpose
     type: boolean
     prompt: "Include “or for the limited purpose of ___”?"
@@ -98,7 +97,7 @@ body:
           - { field: "text.docket_case_number", hint: "insert docket or case number" }
         end: "(;/.)"
         label: bracketed
-  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: and } ]
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: "@repeat" } ]
   - - opt:
         - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"
         - { opt: [ s ], if: crime_plural }

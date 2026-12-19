@@ -193,6 +193,11 @@ export function renderProblems(
     ) {
       problems.push(`block does not start with a capital: ${JSON.stringify(text.slice(0, 40))}`);
     }
+    // A paragraph that is empty, or only a connector with punctuation (a
+    // "[AND <Repeat for each …>.]" placeholder rendered without its note,
+    // 2125). A bare "AND" paragraph is printed text (1145, 2352).
+    if (b.kind !== "conj" && /^(?:(?:AND|OR|and|or)?\s*[.,;:])?$/.test(text.trim()))
+      problems.push(`empty or connector-only block: ${JSON.stringify(text)}`);
   }
   // Every element list (a run of element blocks) must end with a period
   // unless its last item introduces a sub-list (":").

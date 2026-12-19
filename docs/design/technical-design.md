@@ -249,7 +249,7 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - `strayClose: <erratum>` on a `with-and` element prints "2. ][text]" for "2.] [text]" (2441).
 - Alternative paragraphs may print their end after the bracket (`endOutside`, "[…](; [or]/.)") with the conjunction built into the end: "(; [or]/.)" gives ";" before another chosen paragraph, "; or" before the last and "." on the last; "(; or/.)" gives "; or" before another (2572, 2578). 2952 prints the end in square brackets, "[; or/.]", read as "(; or/.)" (a normal printed form, not a misprint; attorney review 2026-11-30). "(./;)" may also be printed after the bracket (2840: "[The defendant acted with the intent to … in this case](./;)" / "[OR]" / "[…]"). Such a block may have no conjunction line (`or` omitted) and, with `keepCase`, start lowercase when it finishes the sentence before it (2572: "2. … (he/she) was" / "on a public street or highway; or" …).
 - A label printed "(2A/1)" (2623) reads "2A" when an unlettered element comes before it, and otherwise takes the computed number. A bracket may span elements with a conjunction line between them (2624: "[3. …;" / "AND" / "4. ….]").
-- The built-in flag `@repeat` is always false in v1; it guards "<Repeat for each …>" placeholder lines (1850, 1851).
+- The built-in flag `@repeat` is always false in v1; it guards "<Repeat for each …>" placeholder lines (1850, 1851, 2125, 2126, 2540, 3100, 3101).
 
 ### 4.7 Errata and links to other instructions
 

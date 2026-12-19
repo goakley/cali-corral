@@ -17,7 +17,6 @@ questions:
   - id: for_which_judgment_was
     type: boolean
     prompt: "Include “for which judgment was entered”?"
-  - { id: and, type: boolean, prompt: "Include “AND”?" }
   - id: in_deciding_whether_people
     type: boolean
     prompt: "Include “In deciding whether the People have proved the allegation[s], conside…”?"
@@ -57,7 +56,7 @@ body:
           - { field: "text.docket_case_number", hint: "insert docket or case number" }
         end: "(;/.)"
         label: bracketed
-  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged." } ], if: and } ]
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged." } ], if: "@repeat" } ]
   - - opt:
         - "In deciding whether the People have proved the allegation"
         - { opt: [ s ], if: allegation_plural }
