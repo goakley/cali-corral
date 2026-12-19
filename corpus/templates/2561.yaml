@@ -63,7 +63,7 @@ body:
     - " and the crime of "
     - { field: "text.other_offense_alleged", hint: "insert other offense alleged" }
     - " under Count "
-    - { field: count }
+    - { field: "text.other_offense_count" }
     - ", you must then decide whether the People have proved the additional allegation that "
     - { pronoun: defendant, forms: [ he, she ] }
     - " committed the first crime while committing the second one."

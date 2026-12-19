@@ -20,13 +20,13 @@ body:
   - note: "Give this paragraph when the law does not specify which crime must be sustained or dismissed if the defendant is found guilty of both."
   - - opt:
         - "The defendant is charged in Count "
-        - { field: count }
+        - { field: "text.first_count" }
         - " with "
-        - { field: "text.name_alleged_offense", hint: "insert name of alleged offense" }
+        - { field: "text.first_alleged_offense", hint: "insert name of alleged offense" }
         - " and in Count "
-        - { field: count }
+        - { field: "text.second_count" }
         - " with "
-        - { field: "text.name_alleged_offense", hint: "insert name of alleged offense" }
+        - { field: "text.second_alleged_offense", hint: "insert name of alleged offense" }
         - ". These are alternative charges. If you find the defendant guilty of one of these charges, you must find "
         - { pronoun: defendant, forms: [ him, her ] }
         - " not guilty of the other. You cannot find the defendant guilty of both."
@@ -34,11 +34,11 @@ body:
   - note: "Give the following paragraph when the defendant is charged with both theft and receiving stolen property offenses based on the same incident."
   - - opt:
         - "The defendant is charged in Count "
-        - { field: count }
+        - { field: "text.theft_count" }
         - " with "
         - { field: "text.theft_offense", hint: "insert theft offense" }
         - " and in Count "
-        - { field: count }
+        - { field: "text.receiving_count" }
         - " with "
         - field: "text.receiving_stolen_property_offense"
           hint: "insert receiving stolen property offense"

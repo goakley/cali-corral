@@ -50,15 +50,15 @@ body:
       options:
         - - { any: making, options: [ [ making ], [ { sep: or }, " causing to be made" ] ] }
           - " a false written statement as charged in Count "
-          - { field: count }
+          - { field: "text.count_making" }
           - { sep: "," }
         - - { sep: or }
           - " obtaining a benefit using a false written statement as charged in Count "
-          - { field: count }
+          - { field: "text.count_obtaining" }
           - { sep: "," }
         - - { sep: or }
           - " representing as true a false written statement as charged in Count "
-          - { field: count }
+          - { field: "text.count_representing" }
     - ", you must then decide whether the People have proved that the defendant used false identifying information."
   - { note: "Alternative A—fictitious information" }
   - - opt:

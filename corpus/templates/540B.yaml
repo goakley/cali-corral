@@ -480,7 +480,7 @@ body:
       - opt: [ { bullet: [ "What did the defendant do after lethal force was used?" ] } ]
         if: what_did_defendant_do
       - opt:
-          - bullet: [ { field: "text.any_other_relevant_factors", hint: "insert any other relevant factors" } ]
+          - bullet: [ { field: "text.any_other_relevant_factors_2", hint: "insert any other relevant factors" } ]
         if: choice_2
     if: when_you_decide_whether_2
   - { note: "Give the following instructions when Pen. Code, § 189(f) applies." }

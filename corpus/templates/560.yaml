@@ -86,7 +86,7 @@ questions:
 body:
   - - opt:
         - "The defendant is charged "
-        - { opt: [ "in Count ", { field: count } ], if: in_count }
+        - { opt: [ "in Count ", { field: "text.underlying_crime_count" } ], if: in_count }
         - " with "
         - { field: "text.underlying_crime", hint: "insert underlying crime" }
         - "."
