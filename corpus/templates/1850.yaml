@@ -38,7 +38,11 @@ questions:
   - id: you_must_consider_each
     type: boolean
     prompt: "Include “You must consider each alleged conviction separately.”?"
-  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+    suggest: { when: "priors>1", then: true, else: false }
+  - id: crime_plural
+    type: boolean
+    prompt: "Include the “s” in “crime[s]”?"
+    suggest: { when: "priors>1", then: true, else: false }
 body:
   - - "If you find the defendant guilty of petty theft, you must then decide whether the People have proved the additional allegation that the defendant has been convicted of a theft offense before and served a term in a penal institution as a result of that conviction. It has already been determined that the defendant is the person named in exhibits "
     - field: "text.numbers_descriptions_exhibits"

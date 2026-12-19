@@ -65,3 +65,84 @@ describe("suggestFrom", () => {
     );
   });
 });
+
+describe("suggestions from the number of copies (Q12)", () => {
+  const base = (questions: unknown[]): Template =>
+    ({
+      schema: 1,
+      id: "999",
+      title: "Test",
+      source: { file: "x", release: "x", revision_line: "x", body_sha256: "0".repeat(64) },
+      review: "machine-checked",
+      questions,
+      body: [
+        {
+          elements: [
+            { repeat: "priors", copies: [{ n: "1", text: "A conviction", end: "(;/.)" }] },
+          ],
+        },
+        [
+          "Prove ",
+          { choice: "each", options: [["the"], ["each"]] },
+          " alleged conviction",
+          { opt: [" separately"], if: "separately" },
+          ".",
+        ],
+      ],
+    }) as Template;
+  const priors = { id: "priors", type: "count", min: 1 };
+  const each = {
+    id: "each",
+    type: "choice",
+    options: [
+      { id: "the", label: "the" },
+      { id: "each", label: "each" },
+    ],
+    suggest: { when: "priors>1", then: "each", else: "the" },
+  };
+  const separately = {
+    id: "separately",
+    type: "boolean",
+    suggest: { when: "priors>1", then: true, else: false },
+  };
+  const t = base([priors, each, separately]);
+  const input = (answers: Record<string, number>) => ({ answers, people: {} });
+
+  it("validates", () => {
+    expect(validateTemplate(t)).toEqual([]);
+  });
+
+  it("suggests the plural wording for two or more copies, the singular for one", () => {
+    expect(suggestAnswers(t, input({ priors: 3 }))).toEqual({ each: "each", separately: true });
+    expect(suggestAnswers(t, input({ priors: 1 }))).toEqual({ each: "the", separately: false });
+  });
+
+  it("suggests nothing until the count is answered", () => {
+    expect(suggestAnswers(t, input({}))).toEqual({});
+  });
+
+  it("follows only count questions, with answers the question allows", () => {
+    const msgs = (qs: unknown[]): string[] => validateTemplate(base(qs)).map((i) => i.message);
+    expect(
+      msgs([
+        priors,
+        { ...each, suggest: { when: "separately", then: "each", else: "the" } },
+        separately,
+      ]),
+    ).toContainEqual(`a suggestion follows only count questions, not "separately"`);
+    expect(
+      msgs([
+        priors,
+        { ...each, suggest: { when: "priors>1", then: "every", else: "the" } },
+        separately,
+      ]),
+    ).toContainEqual(`"then" and "else" must be option ids`);
+    expect(
+      msgs([
+        priors,
+        each,
+        { ...separately, suggest: { when: "priors>1", then: "yes", else: false } },
+      ]),
+    ).toContainEqual(`"then" and "else" must be true or false`);
+  });
+});

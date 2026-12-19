@@ -304,6 +304,7 @@ body:
 - **Copies.** Jury copy k uses printed copy k; later copies reuse the last printed copy. In an element list, a later copy takes the next number and, if it has no conjunction, the repeat's `and`. A printed copy's bracket is `if: "@copy"` (always true).
 - **Per-copy answers.** Questions marked `each: <count>` and every `text.<id>` field inside the copies are answered per copy, stored as `<id>#<k>` in `answers` and `text` (`date_conviction#2`). People, pronouns and `count` stay shared. Annotated origins carry the `#k` key.
 - **Rendering.** `expandRepeats(template, answers)` replaces each repeat with its copies, renaming per-copy questions and fields, before rendering; the renderer never sees a `repeat` node.
+- **Suggestions from the count.** A boolean or choice question may carry `suggest: { when: "priors>1", then: …, else: … }`. `when` may test only count questions; nothing is suggested until they are answered. `suggestAnswers` returns it for the user to confirm (QUESTIONS Q12).
 - **Validation.** Per-copy questions and fields are used only inside their repeat; `@copy` only inside a repeat; repeats don't nest; a count question governs one repeat; `each` names a count question.
 
 ## 5. Rendering engine

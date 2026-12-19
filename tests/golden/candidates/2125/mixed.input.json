@@ -8,14 +8,14 @@
     ],
     "driving_with_blood_alcohol": true,
     "lesser_offense_driving_under": false,
-    "another_other": "o1",
+    "another_other": "o2",
     "for_limited_purpose": false,
     "consider_evidence_presented_on": true,
-    "you_must_consider_each": false,
-    "each": "o1",
-    "for_any_alleged_conviction": false,
+    "you_must_consider_each": true,
+    "each": "o2",
+    "for_any_alleged_conviction": true,
     "offense_plural": true,
-    "crime_plural": false
+    "crime_plural": true
   },
   "people": {
     "defendant": {

@@ -15,6 +15,7 @@ questions:
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
     prompt: "Choose one"
+    suggest: { when: "priors>1", then: o2, else: o1 }
   - id: in_deciding_whether_people
     type: boolean
     prompt: "Include “In deciding whether the People have proved the allegation[s], conside…”?"
@@ -22,8 +23,15 @@ questions:
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: any } ]
     prompt: "Choose one"
-  - { id: offense_plural, type: boolean, prompt: "Include the “s” in “offense[s]”?" }
-  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+    suggest: { when: "priors>1", then: o2, else: o1 }
+  - id: offense_plural
+    type: boolean
+    prompt: "Include the “s” in “offense[s]”?"
+    suggest: { when: "priors>1", then: true, else: false }
+  - id: crime_plural
+    type: boolean
+    prompt: "Include the “s” in “crime[s]”?"
+    suggest: { when: "priors>1", then: true, else: false }
   - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
 body:
   - - "The People have alleged that the defendant was previously convicted of "

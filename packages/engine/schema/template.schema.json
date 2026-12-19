@@ -193,6 +193,23 @@
         "each": {
           "$ref": "#/$defs/id",
           "description": "Asked once per copy of the repeatable content governed by this count question (ADR 0008)."
+        },
+        "suggest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["when", "then", "else"],
+          "description": "Suggested answer from the number of copies of repeatable content: `then` when `when` holds, else `else` (QUESTIONS Q12).",
+          "properties": {
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "then": {
+              "type": ["boolean", "string"]
+            },
+            "else": {
+              "type": ["boolean", "string"]
+            }
+          }
         }
       },
       "additionalProperties": false,

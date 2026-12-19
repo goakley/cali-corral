@@ -571,6 +571,13 @@ export interface QuestionBase {
    * question of the `repeat` node it is used in (ADR 0008).
    */
   each?: string;
+  /**
+   * Suggested from how many copies of repeatable content there are: `then`
+   * when `when` holds, else `else` (2125: "(the/each) alleged conviction",
+   * "each" when priors>1). `when` may test only count questions, and nothing
+   * is suggested until they are answered (QUESTIONS Q12).
+   */
+  suggest?: { when: Condition; then: boolean | string; else: boolean | string };
 }
 
 /** How many copies of repeatable content to give (ADR 0008). */

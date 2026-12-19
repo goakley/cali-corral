@@ -7,7 +7,7 @@ Date: 2026-12-18 · Status: accepted (owner asked for it to be built before anyt
 Some instructions mean "as many as needed". CALCRIM marks this in three ways:
 
 - **A placeholder after one copy.** "[1.] A violation of ______ …(;/.)" is followed by "[AND <Repeat for each prior conviction alleged>.]" (1850, 2125, 2126, 2540, 3100, 3101). 1851 prints two copies and then "[AND 3. <Repeat …>.]".
-- **A drafter note after the content.** A sentence ends "… on ______ <insert date of conviction>. <Repeat for each prior conviction alleged>." (1500, 1551, 765). A paragraph is followed by "<Repeat this paragraph for each offense requiring a specific mental state.>" (3426, 3428).
+- **A drafter note after the content.** A sentence ends "… on ______ <insert date of conviction>. <Repeat for each prior conviction alleged>." (1500, 1551, 765). A paragraph is followed by "<Repeat this paragraph for each offense requiring a specific mental state.>" (3426, 3428). The owner decided that 1551 repeats its bullet and 765 its paragraph; 1500 repeats the sentence within element 3A (QUESTIONS Q13).
 - **Identical printed copies.** 3517, 3518 and 3519 print the "______ is a lesser crime of ______ [charged in Count ______.]" paragraph three times.
 
 Until now, each case allowed only the copies CALCRIM prints: one prior conviction (two in 1851), one offense, or at most three lesser/greater pairs. Cases with more priors are routine, so the user would have had to edit the exported document by hand.
@@ -37,4 +37,4 @@ Until now, each case allowed only the copies CALCRIM prints: one prior convictio
   - 600's "repeat the relevant paragraphs for each victim" doesn't say which paragraphs, so it stays a manual edit.
   - 2307's "<…; repeat as necessary>" list of prior drug convictions prints three blanks with their own connectors, so it stays at three.
   - 540B prints no repeat marker, despite an earlier count; its two "other relevant factors" bullets belong to different lists.
-- Wording that depends on the number of copies, such as 2125's "crime[s]" and "(the/each) alleged conviction", is still asked separately. Deriving it from the count is a later improvement (QUESTIONS Q12).
+- Wording that depends on the number of copies, such as 2125's "crime[s]" and "(the/each) alleged conviction", is still a question, but its answer is suggested from the count (`suggest`, QUESTIONS Q12). Suggestions were added conservatively, only where the wording plainly refers to the repeated items.

@@ -15,10 +15,11 @@ questions:
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
     prompt: "Choose one"
+    suggest: { when: "priors>1", then: o2, else: o1 }
   - id: for_which_judgment_was
     type: boolean
     prompt: "Include “for which judgment was entered”?"
-    each: priors
+    suggest: { when: "priors>1", then: true, else: false }
   - id: for_limited_purpose
     type: boolean
     prompt: "Include “or for the limited purpose of ___”?"
@@ -28,14 +29,20 @@ questions:
   - id: you_must_consider_each
     type: boolean
     prompt: "Include “You must consider each alleged conviction separately.”?"
+    suggest: { when: "priors>1", then: true, else: false }
   - id: each
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: each } ]
     prompt: "Choose one"
+    suggest: { when: "priors>1", then: o2, else: o1 }
   - id: for_any_alleged_conviction
     type: boolean
     prompt: "Include “for any alleged conviction”?"
-  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+    suggest: { when: "priors>1", then: true, else: false }
+  - id: crime_plural
+    type: boolean
+    prompt: "Include the “s” in “crime[s]”?"
+    suggest: { when: "priors>1", then: true, else: false }
   - { id: exhibit_plural, type: boolean, prompt: "Include the “s” in “exhibit[s]”?" }
 body:
   - - "If you find the defendant guilty of a crime, you must also decide whether the People have proved the additional allegation that the defendant was previously convicted of "

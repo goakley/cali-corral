@@ -3,6 +3,7 @@
  * them as defaults the user confirms, and they are deterministic.
  */
 
+import { conditionRefs, evalCondition } from "./condition.ts";
 import type { Answer, RenderInput, Template } from "./types.ts";
 
 // Words starting with a vowel letter that take "a", and consonant letters that take "an".
@@ -32,6 +33,14 @@ export function suggestAnswers(t: Template, input: RenderInput): Record<string, 
     if (q.suggestFrom !== undefined) {
       const a = input.answers[q.suggestFrom];
       if (a !== undefined) out[q.id] = Array.isArray(a) ? [...a] : a;
+      continue;
+    }
+    // Wording that follows from the number of copies (Q12): only once the
+    // count is answered.
+    if (q.suggest !== undefined) {
+      const s = q.suggest;
+      if (conditionRefs(s.when).every((r) => typeof input.answers[r.q] === "number"))
+        out[q.id] = evalCondition(s.when, { answers: input.answers, flags: {} }) ? s.then : s.else;
       continue;
     }
     if (q.type !== "choice" || q.articleFor === undefined) continue;

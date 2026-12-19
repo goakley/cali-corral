@@ -22,23 +22,27 @@ questions:
     type: choice
     options: [ { id: o1, label: the }, { id: o2, label: an } ]
     prompt: "Choose one"
+    suggest: { when: "convictions>1", then: o2, else: o1 }
   - id: except_for_alleged_criminal
     type: boolean
     prompt: "Include “except for the alleged criminal activity I discussed in the previous…”?"
-  - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
+  - id: allegation_plural
+    type: boolean
+    prompt: "Include the “s” in “allegation[s]”?"
+    suggest: { when: "convictions>1", then: true, else: false }
 body:
-  - - repeat: convictions
-      copies:
-        - - "The People allege as an aggravating circumstance that "
-          - choice: defendant
-            options: [ [ "the defendant" ], [ { field: "defendant.name", hint: "insert name of defendant" } ] ]
-          - " was convicted of "
-          - { field: "text.name_felony_conviction", hint: "insert name of felony conviction" }
-          - " on "
-          - { field: "text.date_conviction", hint: "insert date of conviction" }
-          - "."
-    - " "
-    - { note: "Repeat for each felony conviction alleged." }
+  - repeat: convictions
+    copies:
+      - - "The People allege as an aggravating circumstance that "
+        - choice: defendant
+          options: [ [ "the defendant" ], [ { field: "defendant.name", hint: "insert name of defendant" } ] ]
+        - " was convicted of "
+        - { field: "text.name_felony_conviction", hint: "insert name of felony conviction" }
+        - " on "
+        - { field: "text.date_conviction", hint: "insert date of conviction" }
+        - "."
+        - " "
+        - { note: "Repeat for each felony conviction alleged." }
   - - "The People must prove "
     - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }
     - " allegation"

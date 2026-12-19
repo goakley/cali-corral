@@ -67,6 +67,29 @@ export function semanticIssues(t: Template): ValidationIssue[] {
       )
         add(`/questions/${i}`, `suggestFrom needs a question of the same type and options`);
     }
+    if (q.suggest !== undefined) {
+      const p = `/questions/${i}/suggest`;
+      if (q.suggestFrom !== undefined || ("articleFor" in q && q.articleFor !== undefined))
+        add(p, "a question takes one kind of suggestion");
+      const ok = (v: boolean | string): boolean =>
+        q.type === "boolean"
+          ? typeof v === "boolean"
+          : q.type === "choice" && q.options.some((o) => o.id === v);
+      if (q.type !== "boolean" && q.type !== "choice")
+        add(p, "only boolean and choice questions take a suggestion");
+      else if (!ok(q.suggest.then) || !ok(q.suggest.else))
+        add(
+          p,
+          `"then" and "else" must be ${q.type === "boolean" ? "true or false" : "option ids"}`,
+        );
+      try {
+        for (const r of conditionRefs(q.suggest.when))
+          if ((t.questions ?? []).find((x) => x.id === r.q)?.type !== "count")
+            add(p, `a suggestion follows only count questions, not "${r.q}"`);
+      } catch (e) {
+        add(p, e instanceof ConditionError ? e.message : String(e));
+      }
+    }
     if (q.type === "count") {
       if (q.max !== undefined && q.max < q.min)
         add(`/questions/${i}`, "a count question's max can't be below its min");

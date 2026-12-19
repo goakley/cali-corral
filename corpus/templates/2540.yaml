@@ -39,9 +39,11 @@ questions:
   - id: you_must_consider_each
     type: boolean
     prompt: "Include “You must consider each alleged conviction separately.”?"
+    suggest: { when: "priors>1", then: true, else: false }
   - id: for_any_alleged_conviction
     type: boolean
     prompt: "Include “for any alleged conviction”?"
+    suggest: { when: "priors>1", then: true, else: false }
   - { id: count_plural, type: boolean, prompt: "Include the “s” in “Count[s]”?" }
   - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
 body:
