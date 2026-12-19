@@ -9,6 +9,7 @@ source:
   revision_line: "New August 2009; Revised August 2013, February 2014, October 2021, September 2024"
   body_sha256: "324f9384d06bebbd1385a7c90901af15839012a801ff3d1b7d635b4487c5767e"
 review: "machine-checked"
+people: { other_person: { label: "The other person" } }
 errata:
   - id: e1
     kind: structure
@@ -207,7 +208,7 @@ body:
               - " "
               - em: "deprived another person of personal liberty or violated that other person’s personal liberty"
         - ", consider all of the circumstances, including the age of the other person, "
-        - { pronoun: defendant, forms: [ his, her ] }
+        - { pronoun: other_person, forms: [ his, her ] }
         - " relationship to the defendant "
         - opt: [ "or defendant’s agent", { opt: [ s ], if: agent_plural } ]
           if: defendant_agent_s
