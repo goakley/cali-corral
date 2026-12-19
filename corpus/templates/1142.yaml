@@ -24,9 +24,9 @@ errata:
     audience: internal
   - id: e3
     kind: wording
-    note: "The article “a” before the pictorial list is printed outside brackets, so with only “[other] pictorial representation” chosen the text reads “a other pictorial representation”, as printed. Consider choosing another item first or rewording when proposing the instruction."
+    note: "The article “a” before the pictorial list is printed outside brackets, so with only “[other] pictorial representation” chosen the text reads “a other pictorial representation”, as printed: what CALCRIM asks for, but ungrammatical (attorney, 2026-12-18). Consider choosing another item first or rewording when proposing the instruction."
     evidence: "calcrim-2026, PDF p. 977, lines 8–10 (“[a picture[,]/ … / [or] [other] pictorial representation]”)"
-    status: proposed
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation
