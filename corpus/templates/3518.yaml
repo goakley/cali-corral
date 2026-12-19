@@ -16,10 +16,14 @@ questions:
   - id: now_i_will_explain
     type: boolean
     prompt: "Include “Now I will explain to you the crimes affected by this instruction [in…”?"
-  - { id: charged_in_count, type: boolean, prompt: "Include “charged in Count ___.”?" }
-  - id: is_lesser_crime_charged
+  - id: charged_in_count
     type: boolean
-    prompt: "Include “___ is a lesser crime of ___ [charged in Count ___.]”?"
+    prompt: "Include “charged in Count ___.”?"
+    each: pairs
+  - id: pairs
+    type: count
+    min: 0
+    prompt: "How many lesser/greater crime pairs to list?"
   - id: multiple
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: multiple } ]
@@ -48,27 +52,29 @@ body:
           if: including_lesser_crimes_lesser
         - ":"
       if: now_i_will_explain
-  - - opt:
-        - { field: "text.crime", hint: "insert crime" }
-        - " is a lesser crime of "
-        - { field: "text.crime", hint: "insert crime" }
-        - " "
-        - { opt: [ "charged in Count ", { field: count }, "." ], if: charged_in_count }
-      if: is_lesser_crime_charged
-  - - opt:
-        - { field: "text.crime", hint: "insert crime" }
-        - " is a lesser crime of "
-        - { field: "text.crime", hint: "insert crime" }
-        - " "
-        - { opt: [ "charged in Count ", { field: count }, "." ], if: charged_in_count }
-      if: is_lesser_crime_charged
-  - - opt:
-        - { field: "text.crime", hint: "insert crime" }
-        - " is a lesser crime of "
-        - { field: "text.crime", hint: "insert crime" }
-        - " "
-        - { opt: [ "charged in Count ", { field: count }, "." ], if: charged_in_count }
-      if: is_lesser_crime_charged
+  - repeat: pairs
+    copies:
+      - - opt:
+            - { field: "text.lesser_crime", hint: "insert crime" }
+            - " is a lesser crime of "
+            - { field: "text.greater_crime", hint: "insert crime" }
+            - " "
+            - { opt: [ "charged in Count ", { field: "text.count_charged" }, "." ], if: charged_in_count }
+          if: "@copy"
+      - - opt:
+            - { field: "text.lesser_crime", hint: "insert crime" }
+            - " is a lesser crime of "
+            - { field: "text.greater_crime", hint: "insert crime" }
+            - " "
+            - { opt: [ "charged in Count ", { field: "text.count_charged" }, "." ], if: charged_in_count }
+          if: "@copy"
+      - - opt:
+            - { field: "text.lesser_crime", hint: "insert crime" }
+            - " is a lesser crime of "
+            - { field: "text.greater_crime", hint: "insert crime" }
+            - " "
+            - { opt: [ "charged in Count ", { field: "text.count_charged" }, "." ], if: charged_in_count }
+          if: "@copy"
   - - "It is up to you to decide the order in which you consider the greater and lesser crimes and the relevant evidence. You do not have to reach a verdict on the greater crime before considering a lesser crime. However, I can accept a verdict of guilty of a lesser crime only if you have found the defendant not guilty of the corresponding greater crime."
   - opt:
       - - "For count"

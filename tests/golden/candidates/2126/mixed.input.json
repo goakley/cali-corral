@@ -1,11 +1,12 @@
 {
   "answers": {
-    "another_other": "o1",
-    "in_deciding_whether_people": false,
-    "any": "o1",
-    "offense_plural": false,
-    "crime_plural": true,
-    "allegation_plural": false
+    "priors": 2,
+    "another_other": "o2",
+    "in_deciding_whether_people": true,
+    "any": "o2",
+    "offense_plural": true,
+    "crime_plural": false,
+    "allegation_plural": true
   },
   "people": {
     "defendant": {
@@ -17,10 +18,14 @@
   },
   "count": "1",
   "text": {
-    "date_conviction": "example date conviction",
-    "docket_case_number": "example docket case number",
-    "name_court": "example name court",
+    "date_conviction#1": "example date conviction#1",
+    "date_conviction#2": "example date conviction#2",
+    "docket_case_number#1": "example docket case number#1",
+    "docket_case_number#2": "example docket case number#2",
+    "name_court#1": "example name court#1",
+    "name_court#2": "example name court#2",
     "numbers_descriptions_exhibits": "example numbers descriptions exhibits",
-    "veh_code_section_violated": "example veh code section violated"
+    "veh_code_section_violated#1": "example veh code section violated#1",
+    "veh_code_section_violated#2": "example veh code section violated#2"
   }
 }

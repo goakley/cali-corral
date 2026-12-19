@@ -1,18 +1,20 @@
 {
   "answers": {
-    "on_his_her_person": "o1",
+    "priors": 2,
+    "on_his_her_person": "o2",
     "carrying_concealed_firearm": [
-      "o2"
+      "o1",
+      "o3"
     ],
-    "under_count_s": true,
-    "felony_crime_s": "o2",
-    "conviction_is_same_as": true,
-    "for_limited_purpose": false,
-    "consider_evidence_presented_on": true,
-    "you_must_consider_each": false,
-    "for_any_alleged_conviction": true,
-    "count_plural": false,
-    "crime_plural": true
+    "under_count_s": false,
+    "felony_crime_s": "o1",
+    "conviction_is_same_as": false,
+    "for_limited_purpose": true,
+    "consider_evidence_presented_on": false,
+    "you_must_consider_each": true,
+    "for_any_alleged_conviction": false,
+    "count_plural": true,
+    "crime_plural": false
   },
   "people": {
     "defendant": {
@@ -24,11 +26,15 @@
   },
   "count": "1",
   "text": {
-    "code_section_alleged": "example code section alleged",
-    "date_conviction": "example date conviction",
-    "docket_case_number": "example docket case number",
+    "code_section_alleged#1": "example code section alleged#1",
+    "code_section_alleged#2": "example code section alleged#2",
+    "date_conviction#1": "example date conviction#1",
+    "date_conviction#2": "example date conviction#2",
+    "docket_case_number#1": "example docket case number#1",
+    "docket_case_number#2": "example docket case number#2",
     "f1": "example f1",
-    "name_court": "example name court",
+    "name_court#1": "example name court#1",
+    "name_court#2": "example name court#2",
     "name_offense_from_other": "example name offense from other",
     "numbers_descriptions_exhibits": "example numbers descriptions exhibits",
     "one_more_weapons_offenses": "example one more weapons offenses",

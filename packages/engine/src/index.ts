@@ -1,6 +1,8 @@
 export * from "./types.ts";
 export { parseCondition, evalCondition, conditionRefs, ConditionError } from "./condition.ts";
 export { renderSource } from "./source.ts";
+export { expandRepeats, copyKey, copyCount } from "./expand.ts";
+export type { Expansion } from "./expand.ts";
 export { render, toPlainText, computeEnd, includedPositions, DEFAULT_FLAGS } from "./render.ts";
 export type { Mode, RenderResult } from "./render.ts";
 export { theyForm, pronounText } from "./pronouns.ts";

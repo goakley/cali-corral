@@ -1,11 +1,15 @@
 {
   "answers": {
-    "as_charged_in_count": true,
-    "for_each_crime_arson": false,
-    "additional_allegation_that_one": "o1",
-    "and_or_or": "o2",
-    "and_or": true,
-    "felony_arson_felony_unlawfully": "o2",
+    "priors": 2,
+    "as_charged_in_count": false,
+    "for_each_crime_arson": true,
+    "additional_allegation_that_one": "o2",
+    "and_or_or#1": "o1",
+    "and_or_or#2": "o2",
+    "and_or#1": true,
+    "and_or#2": false,
+    "felony_arson_felony_unlawfully#1": "o1",
+    "felony_arson_felony_unlawfully#2": "o2",
     "defendant_was_convicted_felony": true,
     "a_or_an": "o2",
     "firefighter": [
@@ -24,7 +28,7 @@
     "person_who_is_employed": false,
     "person_employed_by_is": true,
     "fire_department_fire_protection": "o2",
-    "governmentally_operated_fire_department": "o1",
+    "governmentally_operated_fire_department": "o2",
     "firefighter_includes_anyone_who": false,
     "emergency_worker_includes_emergency": true,
     "great_bodily_injury_means": false,
@@ -64,7 +68,8 @@
   },
   "count": "1",
   "text": {
-    "date_conviction": "example date conviction",
+    "date_conviction#1": "example date conviction#1",
+    "date_conviction#2": "example date conviction#2",
     "description_facts_necessary_make": "example description facts necessary make",
     "f1": "example f1"
   }

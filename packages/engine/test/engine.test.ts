@@ -1952,3 +1952,232 @@ describe("a list printed without one of its slashes (1808)", () => {
     ).toContain('kind must be "structure"');
   });
 });
+
+describe("repeatable content (ADR 0008)", () => {
+  const priors: Question = { id: "priors", type: "count", min: 1, prompt: "How many?" };
+  const entered: Question = { id: "entered", type: "boolean", each: "priors" };
+  // 2125's shape: one printed element, then the "[AND <Repeat …>.]" placeholder.
+  const list = tpl(
+    [
+      "The People allege that the defendant has been convicted of:",
+      {
+        elements: [
+          {
+            repeat: "priors",
+            and: "[AND]",
+            copies: [
+              {
+                n: "1",
+                label: "bracketed",
+                end: "(;/.)",
+                text: [
+                  "A violation of ",
+                  { field: "text.code", hint: "insert code section" },
+                  ", ",
+                  { opt: ["for which judgment was entered "], if: "entered" },
+                  "on ",
+                  { field: "text.date", hint: "insert date" },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      [{ opt: ["AND ", { note: "Repeat for each prior conviction alleged" }, "."], if: "@repeat" }],
+      [
+        { when: ["priors>1", "!priors>1"], options: [["Each"], ["The"]] },
+        " conviction must be proved.",
+      ],
+    ],
+    [priors, entered],
+  );
+  const text = (n: number): Record<string, string> => {
+    const out: Record<string, string> = {};
+    for (let k = 1; k <= n; k++) {
+      out[`code#${k}`] = `PC ${k}`;
+      out[`date#${k}`] = `day ${k}`;
+    }
+    return out;
+  };
+
+  it("validates", () => {
+    expect(validateTemplate(list)).toEqual([]);
+  });
+
+  it("source prints only the copies CALCRIM prints, then the placeholder", () => {
+    expect(renderSource(list)).toEqual([
+      "The People allege that the defendant has been convicted of:",
+      "[1.] A violation of ______ <insert code section>, [for which judgment was entered ]on ______ <insert date>(;/.)",
+      "[AND <Repeat for each prior conviction alleged>.]",
+      "(Each/The) conviction must be proved.",
+    ]);
+  });
+
+  it("gives one numbered element per copy, AND before the last, with per-copy answers", () => {
+    const answers = { priors: 3, "entered#1": true, "entered#2": false, "entered#3": false };
+    expect(jury(list, { answers, text: text(3) })).toBe(
+      [
+        "The People allege that the defendant has been convicted of:",
+        "1. A violation of PC 1, for which judgment was entered on day 1;",
+        "2. A violation of PC 2, on day 2;",
+        "AND",
+        "3. A violation of PC 3, on day 3.",
+        "Each conviction must be proved.",
+      ].join("\n\n"),
+    );
+  });
+
+  it("gives the minimum when the count is unanswered, and asks for it", () => {
+    const r = render(list, { answers: { "entered#1": false }, people: {}, text: text(1) });
+    expect(toPlainText(r)).toContain("1. A violation of PC 1, on day 1.");
+    expect(r.unanswered).toContain("priors");
+    expect(r.relevant).toContain("priors");
+  });
+
+  it("keeps the count within min and max", () => {
+    const capped = tpl(list.body, [{ ...priors, max: 2 }, entered]);
+    const out = jury(capped, { answers: { priors: 5, "entered#1": false, "entered#2": false } });
+    expect(out).toContain("2. A violation of");
+    expect(out).not.toContain("3. A violation of");
+    expect(jury(list, { answers: { priors: 0, "entered#1": false } })).toContain("1. A violation");
+  });
+
+  it("tags per-copy text with the copy's key in annotated mode", () => {
+    const r = render(
+      list,
+      { answers: { priors: 2, "entered#1": true, "entered#2": false }, people: {}, text: text(2) },
+      "annotated",
+    );
+    const origins = r.blocks.flatMap((b) => b.runs.map((x) => x.origin));
+    expect(origins).toContainEqual({ field: "text.date#2" });
+    expect(origins).toContainEqual({ question: "entered#1" });
+  });
+
+  it("uses each printed copy in turn, then reuses the last (1851)", () => {
+    const two = tpl(
+      [
+        {
+          elements: [
+            {
+              repeat: "priors",
+              copies: [
+                { n: "1", text: "First form", end: ";" },
+                { n: "2", text: "Later form", end: "(;/.)", and: "[AND]" },
+              ],
+            },
+          ],
+        },
+      ],
+      [{ ...priors, min: 2 }],
+    );
+    expect(validateTemplate(two)).toEqual([]);
+    expect(renderSource(two)).toEqual(["1. First form;", "[AND]", "2. Later form(;/.)"]);
+    expect(jury(two, { answers: { priors: 3 } })).toBe(
+      ["1. First form;", "2. Later form;", "AND", "3. Later form."].join("\n\n"),
+    );
+    expect(jury(two, { answers: { priors: 2 } })).toBe(
+      ["1. First form;", "AND", "2. Later form."].join("\n\n"),
+    );
+  });
+
+  it("repeats bracketed paragraphs, none when the minimum is zero (3517)", () => {
+    const pairs: Question = { id: "pairs", type: "count", min: 0 };
+    const copy: Block = [{ opt: [{ field: "text.lesser" }, " is a lesser crime."], if: "@copy" }];
+    const t = tpl(["Intro.", { repeat: "pairs", copies: [copy, copy, copy] }, "End."], [pairs]);
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "Intro.",
+      "[______ is a lesser crime.]",
+      "[______ is a lesser crime.]",
+      "[______ is a lesser crime.]",
+      "End.",
+    ]);
+    expect(jury(t, { answers: { pairs: 0 } })).toBe("Intro.\n\nEnd.");
+    expect(
+      jury(t, {
+        answers: { pairs: 4 },
+        text: { "lesser#1": "A", "lesser#4": "D", "lesser#2": "B", "lesser#3": "C" },
+      }),
+    ).toBe(
+      [
+        "Intro.",
+        "A is a lesser crime.",
+        "B is a lesser crime.",
+        "C is a lesser crime.",
+        "D is a lesser crime.",
+        "End.",
+      ].join("\n\n"),
+    );
+  });
+
+  it("repeats a sentence inside its paragraph (1500, 765)", () => {
+    const t = tpl(
+      [
+        [
+          {
+            repeat: "priors",
+            copies: [
+              ["The defendant was convicted on ", { field: "text.date", hint: "insert date" }, "."],
+            ],
+          },
+          " ",
+          { note: "Repeat for each prior conviction alleged", after: "." },
+        ],
+      ],
+      [priors],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual([
+      "The defendant was convicted on ______ <insert date>. <Repeat for each prior conviction alleged>.",
+    ]);
+    expect(jury(t, { answers: { priors: 2 }, text: text(2) })).toBe(
+      "The defendant was convicted on day 1. The defendant was convicted on day 2.",
+    );
+  });
+
+  it("tests a count question with >n", () => {
+    const ctx = { answers: { priors: 2 }, flags: {} };
+    expect(evalCondition("priors>1", ctx)).toBe(true);
+    expect(evalCondition("priors>2", ctx)).toBe(false);
+    expect(parseCondition("entered#2 & x").op).toBe("and");
+  });
+
+  it("rejects per-copy questions and fields used outside their repeat", () => {
+    const leak = tpl(
+      [...list.body, [{ opt: ["judgment"], if: "entered" }, " ", { field: "text.date" }]],
+      [priors, entered],
+    );
+    const msgs = validateTemplate(leak).map((i) => i.message);
+    expect(msgs).toContainEqual(expect.stringContaining(`"entered" is asked for each copy`));
+    expect(msgs).toContainEqual(
+      expect.stringContaining(`field "text.date" is filled in for each copy`),
+    );
+  });
+
+  it("rejects @copy outside a repeat, nested repeats, a non-count repeat and a reused count", () => {
+    const msgs = (body: Block[], qs: Question[]): string[] =>
+      validateTemplate(tpl(body, qs)).map((i) => i.message);
+    expect(msgs([[{ opt: ["x"], if: "@copy" }]], [])).toContainEqual(
+      expect.stringContaining("@copy"),
+    );
+    const inner: Block = { repeat: "priors", copies: ["x"] };
+    expect(msgs([{ repeat: "priors", copies: [inner] }], [priors])).toContainEqual(
+      "repeatable content can't be nested",
+    );
+    expect(msgs([{ repeat: "flag", copies: ["x"] }], [bool("flag")])).toContainEqual(
+      `"flag" must be a count question`,
+    );
+    expect(
+      msgs(
+        [
+          { repeat: "priors", copies: ["x"] },
+          { repeat: "priors", copies: ["y"] },
+        ],
+        [priors],
+      ),
+    ).toContainEqual(`count question "priors" already governs a repeat`);
+    expect(
+      msgs([{ repeat: "priors", copies: ["x"] }], [priors, { ...bool("q"), each: "nope" }]),
+    ).toContainEqual(expect.stringContaining(`"each" must name a count question`));
+  });
+});

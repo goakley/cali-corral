@@ -1,10 +1,11 @@
 {
   "answers": {
+    "priors": 3,
     "petty_theft": [
-      "o1"
+      "o2"
     ],
-    "for_limited_purpose": false,
-    "consider_evidence_presented_on": true
+    "for_limited_purpose": true,
+    "consider_evidence_presented_on": false
   },
   "people": {
     "defendant": {
@@ -16,10 +17,18 @@
   },
   "count": "1",
   "text": {
-    "code_section_violated_as": "example code section violated as",
-    "date_conviction": "example date conviction",
-    "docket_case_number": "example docket case number",
-    "name_court": "example name court",
+    "code_section_violated_as#1": "example code section violated as#1",
+    "code_section_violated_as#2": "example code section violated as#2",
+    "code_section_violated_as#3": "example code section violated as#3",
+    "date_conviction#1": "example date conviction#1",
+    "date_conviction#2": "example date conviction#2",
+    "date_conviction#3": "example date conviction#3",
+    "docket_case_number#1": "example docket case number#1",
+    "docket_case_number#2": "example docket case number#2",
+    "docket_case_number#3": "example docket case number#3",
+    "name_court#1": "example name court#1",
+    "name_court#2": "example name court#2",
+    "name_court#3": "example name court#3",
     "numbers_descriptions_exhibits": "example numbers descriptions exhibits",
     "other_permitted_purpose_e": "example other permitted purpose e"
   }

@@ -1,5 +1,6 @@
 {
   "answers": {
+    "priors": 4,
     "petty_theft": [
       "o1",
       "o2"
@@ -17,10 +18,22 @@
   },
   "count": "1",
   "text": {
-    "code_section_violated_as": "example code section violated as",
-    "date_conviction": "example date conviction",
-    "docket_case_number": "example docket case number",
-    "name_court": "example name court",
+    "code_section_violated_as#1": "example code section violated as#1",
+    "code_section_violated_as#2": "example code section violated as#2",
+    "code_section_violated_as#3": "example code section violated as#3",
+    "code_section_violated_as#4": "example code section violated as#4",
+    "date_conviction#1": "example date conviction#1",
+    "date_conviction#2": "example date conviction#2",
+    "date_conviction#3": "example date conviction#3",
+    "date_conviction#4": "example date conviction#4",
+    "docket_case_number#1": "example docket case number#1",
+    "docket_case_number#2": "example docket case number#2",
+    "docket_case_number#3": "example docket case number#3",
+    "docket_case_number#4": "example docket case number#4",
+    "name_court#1": "example name court#1",
+    "name_court#2": "example name court#2",
+    "name_court#3": "example name court#3",
+    "name_court#4": "example name court#4",
     "numbers_descriptions_exhibits": "example numbers descriptions exhibits",
     "other_permitted_purpose_e": "example other permitted purpose e"
   }

@@ -4,7 +4,8 @@ Questions raised while working. Each says what was chosen in the meantime (the m
 
 ## Open
 
-None.
+- **Q12. Derive count-dependent wording from the number of copies** (2026-12-18, ADR 0008). Instructions with repeatable content still ask separately for wording that follows from how many copies there are: 2125's “crime[s]”, “(the/each) alleged conviction” and “[You must consider each alleged conviction separately.]”; 3100's “(another/other) crime[s]”; 765's “(this/these) allegation[s]”. **Meanwhile:** they stay separate questions, so the user can pick a wording that disagrees with the count. **Question:** should the app suggest (or set) these from the count, e.g. “each” and “crimes” when there are two or more priors? Suggesting keeps the user's final say, as with a/an.
+- **Q13. What a “<Repeat for each …>” note repeats** (2026-12-18, ADR 0008). Where the note follows a sentence inside an element or bullet, the sentence is repeated within the same element or bullet: 1500's “3A. The defendant was convicted of arson on ______. The defendant was convicted of arson on ______.”, likewise 1551's bullet and 765's paragraph. **Meanwhile:** that reading, the most literal one. **Question:** should each copy instead be its own bullet (1551) or paragraph (765)? 3426 and 3428 say “Repeat this paragraph”, so each copy there is its own paragraph.
 
 ## Resolved
 

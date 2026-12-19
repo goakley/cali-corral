@@ -10,6 +10,10 @@ source:
   body_sha256: "43bdf6f3a260f0c25237e9145728b532ca9abba0ced5a19fc6af23571337beb0"
 review: "machine-checked"
 questions:
+  - id: priors
+    type: count
+    min: 1
+    prompt: "How many prior felony convictions are alleged?"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"
@@ -26,13 +30,15 @@ questions:
     type: choice
     options: [ { id: o1, label: and }, { id: o2, label: or } ]
     prompt: "Choose one"
-  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?" }
+    each: priors
+  - { id: and_or, type: boolean, prompt: "Include “(and/or)”?", each: priors }
   - id: felony_arson_felony_unlawfully
     type: choice
     options:
       - { id: o1, label: "felony arson" }
       - { id: o2, label: "[(and/or)] felony unlawfully causing a fire" }
     prompt: "Choose one"
+    each: priors
   - id: defendant_was_convicted_felony
     type: boolean
     prompt: "Include “The defendant was convicted of (felony arson/[(and/or)] felony unlawf…”?"
@@ -159,15 +165,18 @@ body:
   - { note: "Alternative A—prior felony violation(s) of Pen. Code, § 451 or § 452" }
   - bullet:
       - opt:
-          - "The defendant was convicted of "
-          - choice: felony_arson_felony_unlawfully
-            options:
-              - [ "felony arson" ]
-              - - { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }
-                - " felony unlawfully causing a fire"
-          - " on "
-          - { field: "text.date_conviction", hint: "insert date of conviction" }
-          - ". "
+          - repeat: priors
+            copies:
+              - - "The defendant was convicted of "
+                - choice: felony_arson_felony_unlawfully
+                  options:
+                    - [ "felony arson" ]
+                    - - { opt: [ { choice: and_or_or, options: [ [ and ], [ or ] ] } ], if: and_or }
+                      - " felony unlawfully causing a fire"
+                - " on "
+                - { field: "text.date_conviction", hint: "insert date of conviction" }
+                - "."
+          - " "
           - { note: "Repeat for each prior felony conviction alleged." }
         if: defendant_was_convicted_felony
   - { note: "Alternative B—injury to firefighter, peace officer, or EMT" }

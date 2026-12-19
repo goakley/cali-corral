@@ -1,7 +1,10 @@
 {
   "answers": {
+    "priors": 3,
     "another_other": "o2",
-    "for_which_judgment_was": true,
+    "for_which_judgment_was#1": true,
+    "for_which_judgment_was#2": true,
+    "for_which_judgment_was#3": true,
     "in_deciding_whether_people": true,
     "any": "o2",
     "crime_plural": true,
@@ -18,10 +21,18 @@
   },
   "count": "1",
   "text": {
-    "code_section_s_alleged": "example code section s alleged",
-    "date_conviction_judgment": "example date conviction judgment",
-    "docket_case_number": "example docket case number",
-    "name_court": "example name court",
+    "code_section_s_alleged#1": "example code section s alleged#1",
+    "code_section_s_alleged#2": "example code section s alleged#2",
+    "code_section_s_alleged#3": "example code section s alleged#3",
+    "date_conviction_judgment#1": "example date conviction judgment#1",
+    "date_conviction_judgment#2": "example date conviction judgment#2",
+    "date_conviction_judgment#3": "example date conviction judgment#3",
+    "docket_case_number#1": "example docket case number#1",
+    "docket_case_number#2": "example docket case number#2",
+    "docket_case_number#3": "example docket case number#3",
+    "name_court#1": "example name court#1",
+    "name_court#2": "example name court#2",
+    "name_court#3": "example name court#3",
     "number_s_description_s": "example number s description s"
   }
 }

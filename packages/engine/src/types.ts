@@ -25,7 +25,8 @@ export type InlineNode =
   | PronounNode
   | AgreeNode
   | NoteNode
-  | ErratumNode;
+  | ErratumNode
+  | RepeatInline;
 
 /** Emphasized text (italic in the official text). Source: `*text*`. */
 export interface EmNode {
@@ -225,6 +226,45 @@ export interface NoteNode {
   after?: string;
 }
 
+/**
+ * Repeatable content (ADR 0008). CALCRIM prints one or more copies and means
+ * "as many as needed": a sentence followed by "<Repeat for each prior
+ * conviction alleged>" (1500), a paragraph (3426), three identical bracketed
+ * paragraphs (3517), or an element followed by "[AND <Repeat …>.]" (2125).
+ *
+ * `repeat` names a "count" question (how many copies). `copies` holds the
+ * copies as printed; source prints exactly these. Jury copy k uses printed
+ * copy k, and copies past the printed ones reuse the last printed copy. Each
+ * copy has its own answers to the questions marked `each: <repeat>` and its
+ * own text fields (`text.<id>` inside a copy), stored as `<id>#<k>`.
+ */
+export interface RepeatBase {
+  repeat: string;
+}
+
+/** A repeated sentence inside a paragraph (1500, 1551, 765). */
+export interface RepeatInline extends RepeatBase {
+  copies: (Inline[] | string)[];
+  /** Jury text between copies (default " "). */
+  between?: string;
+}
+
+/** Repeated paragraphs (3426, 3517): each copy is one block. */
+export interface RepeatBlock extends RepeatBase {
+  copies: Block[];
+}
+
+/** A repeated element in a numbered list (2125, 1851). */
+export interface RepeatElements extends RepeatBase {
+  copies: Element[];
+  /**
+   * The conjunction for copies after the printed ones when the copy reused has
+   * none: "[AND]" (shown before the last element only), from the printed
+   * placeholder "[AND <Repeat for each prior conviction alleged>.]".
+   */
+  and?: string;
+}
+
 // ---------------------------------------------------------------------------
 // Blocks
 
@@ -236,7 +276,8 @@ export type Block =
   | NoteBlock
   | OptBlock
   | ElementsBlock
-  | AltParagraphsBlock;
+  | AltParagraphsBlock
+  | RepeatBlock;
 
 /**
  * Alternatives printed as separate bracketed paragraphs joined by a
@@ -352,7 +393,7 @@ export interface ElementsBlock {
   continues?: true;
 }
 
-export type ElementItem = Element | NoteBlock | ElementGroup;
+export type ElementItem = Element | NoteBlock | ElementGroup | RepeatElements;
 
 /**
  * Labeled alternative versions of one element position, e.g.
@@ -497,8 +538,13 @@ export interface Element extends Unbalanced {
 //   terms>1             multi question has more than N options selected
 //   a & b, a | b, ( )   conjunction, disjunction, grouping
 //   @multiple_defendants  built-in flag (always false in v1: single defendant)
-//   @repeat             built-in flag (always false in v1: a "<Repeat for each …>"
-//                       placeholder, given once repeatable blocks exist)
+//   @repeat             built-in flag, always false: guards a printed "<Repeat for
+//                       each …>" placeholder line; the copies come from a
+//                       `repeat` node (ADR 0008)
+//   @copy               built-in flag, always true: the bracket around a printed
+//                       copy of repeatable content (3517's three "[______ is a
+//                       lesser crime of ______ …]" paragraphs)
+//   priors>1            a count question's answer is more than N
 export type Condition = string;
 
 // ---------------------------------------------------------------------------
@@ -520,6 +566,19 @@ export interface QuestionBase {
    * a list the attorney wants asked separately).
    */
   suggestFrom?: string;
+  /**
+   * Asked once for each copy of repeatable content: names the "count"
+   * question of the `repeat` node it is used in (ADR 0008).
+   */
+  each?: string;
+}
+
+/** How many copies of repeatable content to give (ADR 0008). */
+export interface CountQuestion extends QuestionBase {
+  type: "count";
+  /** Fewest copies (1851 requires two prior convictions; 3517 allows none). */
+  min: number;
+  max?: number;
 }
 
 export interface BooleanQuestion extends QuestionBase {
@@ -541,7 +600,7 @@ export interface MultiQuestion extends QuestionBase {
   options: QuestionOption[];
 }
 
-export type Question = BooleanQuestion | ChoiceQuestion | MultiQuestion;
+export type Question = BooleanQuestion | ChoiceQuestion | MultiQuestion | CountQuestion;
 
 export interface PersonRole {
   label: string;
@@ -618,7 +677,8 @@ export interface Person {
   pronouns?: Pronouns;
 }
 
-export type Answer = boolean | string | string[];
+/** A count question's answer is a number. */
+export type Answer = boolean | string | string[] | number;
 
 export interface RenderInput {
   answers: Record<string, Answer>;

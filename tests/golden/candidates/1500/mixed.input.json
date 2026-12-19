@@ -1,26 +1,26 @@
 {
   "answers": {
-    "as_charged_in_count": true,
-    "for_each_crime_arson": false,
-    "you_must_decide_whether": true,
-    "including_cost_fire_suppression": false,
+    "priors": 2,
+    "as_charged_in_count": false,
+    "for_each_crime_arson": true,
+    "you_must_decide_whether": false,
+    "including_cost_fire_suppression": true,
     "element_3_alternative": [
-      "o1",
-      "o3"
+      "o2"
     ],
     "structure": [
-      "o2"
+      "o1"
     ],
-    "length_time_person_spends": true,
+    "length_time_person_spends": false,
     "dwelling": [
-      "o2"
+      "o1"
     ],
-    "dwelling_structure_is_inhabited": true,
-    "dwelling_structure_is_inhabited_2": false,
-    "dwelling_structure_is_not": true,
-    "structure_garage_office": "o4",
-    "dwelling_includes_any_structure": true,
-    "count_plural": false
+    "dwelling_structure_is_inhabited": false,
+    "dwelling_structure_is_inhabited_2": true,
+    "dwelling_structure_is_not": false,
+    "structure_garage_office": "o1",
+    "dwelling_includes_any_structure": false,
+    "count_plural": true
   },
   "people": {
     "defendant": {
@@ -32,7 +32,8 @@
   },
   "count": "1",
   "text": {
-    "date_conviction": "example date conviction",
+    "date_conviction#1": "example date conviction#1",
+    "date_conviction#2": "example date conviction#2",
     "f1": "example f1",
     "f3": "example f3"
   }

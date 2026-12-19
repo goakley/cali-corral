@@ -51,6 +51,8 @@ export function renderInlineSource(n: InlineNode): string {
   if ("agree" in n) return n.alt ? `(${n.sg}/${n.pl})` : n.sg;
   if ("note" in n) return `<${n.note}>${n.after ?? ""}`;
   if ("erratum" in n) return n.printed ?? "";
+  // Repeatable content: source prints the copies CALCRIM prints (ADR 0008).
+  if ("repeat" in n) return n.copies.map(inlines).join("");
   const never: never = n;
   throw new Error(`unknown inline node ${JSON.stringify(never)}`);
 }
@@ -90,6 +92,7 @@ function block(b: Block): string[] {
   if ("opt" in b) return bracket(blocks(b.opt), b);
   if ("elements" in b) return b.elements.flatMap(elementItem);
   if ("alts" in b) return altParagraphs(b);
+  if ("repeat" in b) return blocks(b.copies);
   const never: never = b;
   throw new Error(`unknown block ${JSON.stringify(never)}`);
 }
@@ -105,6 +108,7 @@ function bracket(paras: string[], u: Unbalanced = {}): string[] {
 function elementItem(it: ElementItem): string[] {
   if (isNoteItem(it)) return [it.printed ?? `<${it.note}>`];
   if (isElement(it)) return element(it);
+  if ("repeat" in it) return it.copies.flatMap(element);
   if (isGroup(it)) {
     const lines = it.options.flatMap((o, i) => [
       ...(i > 0 && it.or !== undefined ? [it.or] : []),

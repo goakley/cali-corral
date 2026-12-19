@@ -1,20 +1,21 @@
 {
   "answers": {
-    "causing_injury_while_2": true,
-    "q_0_08_0_04": "o2",
+    "priors": 2,
+    "causing_injury_while_2": false,
+    "q_0_08_0_04": "o1",
     "causing_injury_while": [
-      "o1"
+      "o2"
     ],
-    "driving_with_blood_alcohol": false,
-    "lesser_offense_driving_under": true,
-    "another_other": "o2",
-    "for_limited_purpose": true,
-    "consider_evidence_presented_on": false,
-    "you_must_consider_each": true,
-    "each": "o2",
-    "for_any_alleged_conviction": true,
-    "offense_plural": false,
-    "crime_plural": true
+    "driving_with_blood_alcohol": true,
+    "lesser_offense_driving_under": false,
+    "another_other": "o1",
+    "for_limited_purpose": false,
+    "consider_evidence_presented_on": true,
+    "you_must_consider_each": false,
+    "each": "o1",
+    "for_any_alleged_conviction": false,
+    "offense_plural": true,
+    "crime_plural": false
   },
   "people": {
     "defendant": {
@@ -26,11 +27,15 @@
   },
   "count": "1",
   "text": {
-    "date_conviction": "example date conviction",
-    "docket_case_number": "example docket case number",
-    "name_court": "example name court",
+    "date_conviction#1": "example date conviction#1",
+    "date_conviction#2": "example date conviction#2",
+    "docket_case_number#1": "example docket case number#1",
+    "docket_case_number#2": "example docket case number#2",
+    "name_court#1": "example name court#1",
+    "name_court#2": "example name court#2",
     "numbers_descriptions_exhibits": "example numbers descriptions exhibits",
     "other_permitted_purpose_e": "example other permitted purpose e",
-    "veh_code_section_violated": "example veh code section violated"
+    "veh_code_section_violated#1": "example veh code section violated#1",
+    "veh_code_section_violated#2": "example veh code section violated#2"
   }
 }

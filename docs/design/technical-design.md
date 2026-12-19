@@ -160,7 +160,7 @@ The maintainer helper `pnpm --filter @cali-corral/engine stamp <n>` fills `body_
   options: [{ id: self, label: "self-defense" }, { id: other, label: "defense of someone else" }]
 ```
 
-A question may name `suggestFrom: <question>`, a question of the same type and options whose answer is suggested for it (1808 asks its repeated artifice list twice, at the attorney's request; the UI pre-fills the second from the first for the user to confirm).
+A `count` question (with `min` and optional `max`) asks how many copies of repeatable content to give, and a question marked `each: <count>` is asked once per copy (§4.8). A question may name `suggestFrom: <question>`, a question of the same type and options whose answer is suggested for it (1808 asks its repeated artifice list twice, at the attorney's request; the UI pre-fills the second from the first for the user to confirm).
 
 Question ids are the stable contract with saved case files (§11). Every question must be used; every reference must resolve. Whether a question is *relevant* is computed, not declared: a question is relevant when rendering consults it under the current answers (`render(...).relevant`), so dependent questions appear and disappear automatically.
 
@@ -176,7 +176,8 @@ A small expression language used by `if`, `when` and `onlyIf`:
 | `q>n` | multi question `q` has more than `n` options selected |
 | `!a`, `a & b`, `a \| b`, `( )` | negation, conjunction, disjunction, grouping |
 | `@multiple_defendants` | built-in flag; always false in v1 (single defendant) |
-| `@repeat` | built-in flag; always false in v1 (a "<Repeat for each …>" placeholder such as 1851's element 3; needs repeatable blocks) |
+| `@repeat` | built-in flag; always false: a printed "<Repeat for each …>" placeholder such as 1851's element 3 (the copies come from a `repeat` node, §4.8) |
+| `@copy` | built-in flag; always true: the bracket around a printed copy of repeatable content (3517) |
 
 Unanswered questions make atoms false and are reported as unanswered.
 
@@ -249,7 +250,7 @@ Field bindings: `count`, `text.<id>` (free text), `<role>.name|title|agency`.
 - `strayClose: <erratum>` on a `with-and` element prints "2. ][text]" for "2.] [text]" (2441).
 - Alternative paragraphs may print their end after the bracket (`endOutside`, "[…](; [or]/.)") with the conjunction built into the end: "(; [or]/.)" gives ";" before another chosen paragraph, "; or" before the last and "." on the last; "(; or/.)" gives "; or" before another (2572, 2578). 2952 prints the end in square brackets, "[; or/.]", read as "(; or/.)" (a normal printed form, not a misprint; attorney review 2026-11-30). "(./;)" may also be printed after the bracket (2840: "[The defendant acted with the intent to … in this case](./;)" / "[OR]" / "[…]"). Such a block may have no conjunction line (`or` omitted) and, with `keepCase`, start lowercase when it finishes the sentence before it (2572: "2. … (he/she) was" / "on a public street or highway; or" …).
 - A label printed "(2A/1)" (2623) reads "2A" when an unlettered element comes before it, and otherwise takes the computed number. A bracket may span elements with a conjunction line between them (2624: "[3. …;" / "AND" / "4. ….]").
-- The built-in flag `@repeat` is always false in v1; it guards "<Repeat for each …>" placeholder lines (1850, 1851, 2125, 2126, 2540, 3100, 3101).
+- The built-in flag `@repeat` is always false; it guards printed "<Repeat for each …>" placeholder lines (1850, 1851, 2125, 2126, 2540, 3100, 3101). The copies come from a `repeat` item (§4.8).
 
 ### 4.7 Errata and links to other instructions
 
@@ -280,6 +281,30 @@ Errata record suspected misprints and **never change jury text** (spec, Template
 - A drafter note's `after` holds punctuation printed right after it that goes with it, source only (1500: "<insert date of conviction>. <Repeat for each prior conviction alleged>.").
 
 Links: `definition` needs `terms`, `lesser_included` needs `bench_note` (the verbatim Bench Notes entry), and a link can't point to its own instruction. A link without a kind is a plain reference.
+
+### 4.8 Repeatable content (ADR 0008)
+
+Content CALCRIM means to repeat "as needed" is a `repeat` node naming a count question:
+
+```yaml
+questions:
+  - { id: priors, type: count, min: 1, prompt: "How many prior convictions are alleged?" }
+  - { id: entered, type: boolean, each: priors, prompt: "Include “for which judgment was entered”?" }
+body:
+  - elements:
+      - repeat: priors
+        and: "[AND]"          # conjunction for copies past the printed ones
+        copies:               # as printed: source mode prints exactly these
+          - { n: "1", label: bracketed, end: "(;/.)", text: [ … ] }
+  - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: "@repeat" } ]
+```
+
+- **Forms.** An element-list item (`copies` are elements; optional `and`), a block (`copies` are blocks), or an inline node (`copies` are inline content; optional `between`, default " ").
+- **Count questions.** `type: count`, `min` (≥ 0), optional `max`. The answer is a number. An unanswered count gives `min` copies and is reported unanswered; answers outside the range are clamped. Conditions test it with `q>n`.
+- **Copies.** Jury copy k uses printed copy k; later copies reuse the last printed copy. In an element list, a later copy takes the next number and, if it has no conjunction, the repeat's `and`. A printed copy's bracket is `if: "@copy"` (always true).
+- **Per-copy answers.** Questions marked `each: <count>` and every `text.<id>` field inside the copies are answered per copy, stored as `<id>#<k>` in `answers` and `text` (`date_conviction#2`). People, pronouns and `count` stay shared. Annotated origins carry the `#k` key.
+- **Rendering.** `expandRepeats(template, answers)` replaces each repeat with its copies, renaming per-copy questions and fields, before rendering; the renderer never sees a `repeat` node.
+- **Validation.** Per-copy questions and fields are used only inside their repeat; `@copy` only inside a repeat; repeats don't nest; a count question governs one repeat; `each` names a count question.
 
 ## 5. Rendering engine
 

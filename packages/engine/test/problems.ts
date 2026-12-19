@@ -1,5 +1,6 @@
 /** Checks on rendered jury text, shared by property tests and maintainer tools. */
 import { evalCondition } from "../src/condition.ts";
+import { expandRepeats } from "../src/expand.ts";
 import {
   computeEnd,
   DEFAULT_FLAGS,
@@ -120,6 +121,7 @@ function elementLists(blocks: Block[]): ElementItem[][] {
 
 /** The computed punctuation and AND must be ones the printed markup allows. */
 export function markupProblems(t: Template, input: RenderInput): string[] {
+  t = expandRepeats(t, input.answers).template;
   const p: string[] = [];
   const ctx = { answers: input.answers, flags: DEFAULT_FLAGS };
   const qs = new Map((t.questions ?? []).map((q) => [q.id, q]));
@@ -132,7 +134,7 @@ export function markupProblems(t: Template, input: RenderInput): string[] {
         if (g.when !== undefined && !evalCondition(g.when, ctx)) return [];
         const q = qs.get(g.alt);
         const a = input.answers[g.alt];
-        if (!q || q.type === "boolean") return [];
+        if (!q || q.type === "boolean" || q.type === "count") return [];
         return q.options
           .map((o, i) => ((Array.isArray(a) ? a.includes(o.id) : a === o.id) ? i : -1))
           .filter((i) => i >= 0);

@@ -10,6 +10,10 @@ source:
   body_sha256: "036596b7947dd08398b7730cec0cb3ede27cb8b0b31923f18c751d505c705bd6"
 review: "machine-checked"
 questions:
+  - id: convictions
+    type: count
+    min: 1
+    prompt: "How many felony convictions are alleged?"
   - id: defendant
     type: choice
     options: [ { id: o1, label: "the defendant" }, { id: o2, label: "___" } ]
@@ -23,14 +27,17 @@ questions:
     prompt: "Include “except for the alleged criminal activity I discussed in the previous…”?"
   - { id: allegation_plural, type: boolean, prompt: "Include the “s” in “allegation[s]”?" }
 body:
-  - - "The People allege as an aggravating circumstance that "
-    - choice: defendant
-      options: [ [ "the defendant" ], [ { field: "defendant.name", hint: "insert name of defendant" } ] ]
-    - " was convicted of "
-    - { field: "text.name_felony_conviction", hint: "insert name of felony conviction" }
-    - " on "
-    - { field: "text.date_conviction", hint: "insert date of conviction" }
-    - ". "
+  - - repeat: convictions
+      copies:
+        - - "The People allege as an aggravating circumstance that "
+          - choice: defendant
+            options: [ [ "the defendant" ], [ { field: "defendant.name", hint: "insert name of defendant" } ] ]
+          - " was convicted of "
+          - { field: "text.name_felony_conviction", hint: "insert name of felony conviction" }
+          - " on "
+          - { field: "text.date_conviction", hint: "insert date of conviction" }
+          - "."
+    - " "
     - { note: "Repeat for each felony conviction alleged." }
   - - "The People must prove "
     - { when: [ "!allegation_plural", allegation_plural ], options: [ this, these ] }

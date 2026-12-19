@@ -6,11 +6,12 @@
  *   and    := unary ("&" unary)*
  *   unary  := "!" unary | "(" or ")" | atom
  *   atom   := ident (("=" | "~") ident | ">" number)?
- *   ident  := [A-Za-z0-9_@.-]+
+ *   ident  := [A-Za-z0-9_@.#-]+   ("#k" names copy k of a per-copy question, ADR 0008)
  *
  * `q` is true when boolean question q is answered true; `q=opt` when choice
  * question q is answered opt; `q~opt` when multi question q includes opt;
- * `q>n` when multi question q has more than n options selected.
+ * `q>n` when multi question q has more than n options selected, or count
+ * question q is answered with more than n.
  * Identifiers starting with `@` are built-in flags supplied by the context.
  * Unanswered questions make atoms false.
  */
@@ -32,7 +33,7 @@ const cache = new Map<string, Expr>();
 export function parseCondition(src: string): Expr {
   const hit = cache.get(src);
   if (hit) return hit;
-  const tokens = src.match(/[A-Za-z0-9_@.-]+|[!&|()=~>]|\S/g) ?? [];
+  const tokens = src.match(/[A-Za-z0-9_@.#-]+|[!&|()=~>]|\S/g) ?? [];
   let i = 0;
   const peek = (): string | undefined => tokens[i];
   const take = (): string => {
@@ -40,7 +41,7 @@ export function parseCondition(src: string): Expr {
     if (t === undefined) throw new ConditionError(`unexpected end of condition: ${src}`);
     return t;
   };
-  const isIdent = (t: string | undefined): t is string => !!t && /^[A-Za-z0-9_@.-]+$/.test(t);
+  const isIdent = (t: string | undefined): t is string => !!t && /^[A-Za-z0-9_@.#-]+$/.test(t);
 
   function or(): Expr {
     const args = [and()];
@@ -118,6 +119,7 @@ export function evaluate(e: Expr, ctx: EvalContext): boolean {
     }
     case "count": {
       const a = ctx.answers[e.q];
+      if (typeof a === "number") return a > e.n;
       return Array.isArray(a) && a.length > e.n;
     }
     case "flag":

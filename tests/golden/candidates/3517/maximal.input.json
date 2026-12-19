@@ -1,13 +1,10 @@
 {
   "answers": {
+    "pairs": 2,
     "explain_crimes": true,
     "lesser_of_lesser": true,
-    "pair1": true,
-    "pair1_count": true,
-    "pair2": true,
-    "pair2_count": true,
-    "pair3": true,
-    "pair3_count": true,
+    "charged_in_count#1": true,
+    "charged_in_count#2": true,
     "separate_forms": true,
     "for_count": true,
     "the_any": "any",
@@ -27,14 +24,11 @@
   },
   "count": "1",
   "text": {
-    "count1": "example count1",
-    "count2": "example count2",
-    "count3": "example count3",
-    "greater1": "example greater1",
-    "greater2": "example greater2",
-    "greater3": "example greater3",
-    "lesser1": "example lesser1",
-    "lesser2": "example lesser2",
-    "lesser3": "example lesser3"
+    "count_charged#1": "example count charged#1",
+    "count_charged#2": "example count charged#2",
+    "greater_crime#1": "example greater crime#1",
+    "greater_crime#2": "example greater crime#2",
+    "lesser_crime#1": "example lesser crime#1",
+    "lesser_crime#2": "example lesser crime#2"
   }
 }

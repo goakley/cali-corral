@@ -16,6 +16,10 @@ errata:
     evidence: "calcrim-2026, PDF p. 1163, line 25 (“dwellings[, including the cost of fire suppression].]”)"
     status: confirmed
 questions:
+  - id: priors
+    type: count
+    min: 1
+    prompt: "How many prior arson convictions are alleged?"
   - id: as_charged_in_count
     type: boolean
     prompt: "Include “as charged in Count[s] ___”?"
@@ -92,9 +96,12 @@ body:
             elements:
               - n: "3A"
                 text:
-                  - "The defendant was convicted of arson on "
-                  - { field: "text.date_conviction", hint: "insert date of conviction" }
-                  - ". "
+                  - repeat: priors
+                    copies:
+                      - - "The defendant was convicted of arson on "
+                        - { field: "text.date_conviction", hint: "insert date of conviction" }
+                        - "."
+                  - " "
                   - { note: "Repeat for each prior conviction alleged", after: "." }
                 end: ""
           - note: "Alternative 3B—loss exceeding $10.1 million"

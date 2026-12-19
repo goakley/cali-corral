@@ -10,6 +10,7 @@ source:
   body_sha256: "dabb3d754fe99cde10d8a249c654383e7c0055a33a2af7a3e14a3d9732312d86"
 review: "machine-checked"
 questions:
+  - { id: priors, type: count, min: 1, prompt: "How many prior convictions are alleged?" }
   - id: another_other
     type: choice
     options: [ { id: o1, label: another }, { id: o2, label: other } ]
@@ -17,6 +18,7 @@ questions:
   - id: for_which_judgment_was
     type: boolean
     prompt: "Include “for which judgment was entered”?"
+    each: priors
   - id: for_limited_purpose
     type: boolean
     prompt: "Include “or for the limited purpose of ___”?"
@@ -50,20 +52,23 @@ body:
     - "."
   - [ "The People allege that the defendant has been convicted of:" ]
   - elements:
-      - n: "1"
-        text:
-          - "A violation of "
-          - { field: "text.code_section_alleged", hint: "insert code section alleged" }
-          - ", "
-          - { opt: [ "for which judgment was entered" ], if: for_which_judgment_was }
-          - " on "
-          - { field: "text.date_conviction_judgment", hint: "insert date of conviction/judgment" }
-          - ", in the "
-          - { field: "text.name_court", hint: "insert name of court" }
-          - ", in Case Number "
-          - { field: "text.docket_case_number", hint: "insert docket or case number" }
-        end: "(;/.)"
-        label: bracketed
+      - repeat: priors
+        and: "[AND]"
+        copies:
+          - n: "1"
+            text:
+              - "A violation of "
+              - { field: "text.code_section_alleged", hint: "insert code section alleged" }
+              - ", "
+              - { opt: [ "for which judgment was entered" ], if: for_which_judgment_was }
+              - " on "
+              - { field: "text.date_conviction_judgment", hint: "insert date of conviction/judgment" }
+              - ", in the "
+              - { field: "text.name_court", hint: "insert name of court" }
+              - ", in Case Number "
+              - { field: "text.docket_case_number", hint: "insert docket or case number" }
+            end: "(;/.)"
+            label: bracketed
   - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: "@repeat" } ]
   - - opt:
         - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"

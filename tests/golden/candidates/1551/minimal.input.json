@@ -1,11 +1,12 @@
 {
   "answers": {
+    "priors": 1,
     "as_charged_in_count": false,
     "for_each_crime_arson": false,
     "additional_allegation_that_one": "o1",
-    "and_or_or": "o1",
-    "and_or": false,
-    "felony_arson_felony_unlawfully": "o1",
+    "and_or_or#1": "o1",
+    "and_or#1": false,
+    "felony_arson_felony_unlawfully#1": "o1",
     "defendant_was_convicted_felony": false,
     "a_or_an": "o1",
     "firefighter": [
@@ -62,7 +63,7 @@
   },
   "count": "1",
   "text": {
-    "date_conviction": "example date conviction",
+    "date_conviction#1": "example date conviction#1",
     "description_facts_necessary_make": "example description facts necessary make",
     "f1": "example f1"
   }

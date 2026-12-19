@@ -7,6 +7,7 @@
  */
 
 import { conditionRefs, evalCondition, type EvalContext } from "./condition.ts";
+import { expandRepeats } from "./expand.ts";
 import { pronounText } from "./pronouns.ts";
 import { renderInlineSource } from "./source.ts";
 import { BLANK, cleanJuryText } from "./text.ts";
@@ -35,13 +36,17 @@ import { isElement, isGroup, toInlines } from "./walk.ts";
 
 export type Mode = "jury" | "annotated";
 
-/** Built-in flags available to conditions. v1 supports a single defendant. */
 /**
- * Built-in flags, all false in v1. `repeat` guards a "<Repeat for each …>"
- * placeholder (1851's element 3): it stands for another copy of the content
- * above it, which needs repeatable blocks, so v1 never gives it.
+ * Built-in flags. v1 supports a single defendant. `repeat` (always false)
+ * guards a printed "<Repeat for each …>" placeholder line (1851's element 3):
+ * the copies themselves come from a `repeat` node (ADR 0008). `copy` (always
+ * true) is the bracket around a printed copy of repeatable content (3517).
  */
-export const DEFAULT_FLAGS: Record<string, boolean> = { multiple_defendants: false, repeat: false };
+export const DEFAULT_FLAGS: Record<string, boolean> = {
+  multiple_defendants: false,
+  repeat: false,
+  copy: true,
+};
 
 interface Ctx {
   t: Template;
@@ -74,6 +79,9 @@ export interface RenderResult extends Rendered {
 }
 
 export function render(t: Template, input: RenderInput, mode: Mode = "jury"): RenderResult {
+  // Repeatable content becomes as many copies as asked for (ADR 0008).
+  const x = expandRepeats(t, input.answers);
+  t = x.template;
   const ctx: Ctx = {
     t,
     input,
@@ -86,6 +94,8 @@ export function render(t: Template, input: RenderInput, mode: Mode = "jury"): Re
     lastNumber: {},
     continued: false,
   };
+  for (const q of x.consulted) ctx.consulted.add(q);
+  for (const q of x.unanswered) ctx.unanswered.add(q);
   const out: RenderedBlock[] = [];
   t.body.forEach((b, i) => {
     ctx.continued = continuedAfter(t.body, i, ctx);
@@ -371,6 +381,7 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
     );
     return;
   }
+  if ("repeat" in b) throw new Error("repeat blocks are expanded before rendering");
   const never: never = b;
   throw new Error(`unknown block ${JSON.stringify(never)}`);
 }
@@ -763,6 +774,7 @@ function node(
     if (n.position) o.erratumWhen = n.position;
     return [{ text: "", origin: o }];
   }
+  if ("repeat" in n) throw new Error("repeat nodes are expanded before rendering");
   const never: never = n;
   throw new Error(`unknown inline node ${JSON.stringify(never)}`);
 }

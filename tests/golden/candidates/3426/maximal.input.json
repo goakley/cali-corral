@@ -1,7 +1,10 @@
 {
   "answers": {
+    "offenses": 3,
     "failed_do_act": true,
-    "failed_act": true,
+    "failed_act#1": true,
+    "failed_act#2": true,
+    "failed_act#3": true,
     "voluntary_intoxication_is_not": true
   },
   "people": {
@@ -14,10 +17,16 @@
   },
   "count": "1",
   "text": {
-    "first_charged_offense_requiring": "example first charged offense requiring",
-    "first_charged_offense_requiring_2": "example first charged offense requiring 2",
+    "first_charged_offense_requiring#1": "example first charged offense requiring#1",
+    "first_charged_offense_requiring#2": "example first charged offense requiring#2",
+    "first_charged_offense_requiring#3": "example first charged offense requiring#3",
+    "first_charged_offense_requiring_2#1": "example first charged offense requiring 2#1",
+    "first_charged_offense_requiring_2#2": "example first charged offense requiring 2#2",
+    "first_charged_offense_requiring_2#3": "example first charged offense requiring 2#3",
     "general_intent_offense_s": "example general intent offense s",
     "specific_mental_state_required": "example specific mental state required",
-    "specific_mental_state_required_2": "example specific mental state required 2"
+    "specific_mental_state_required_2#1": "example specific mental state required 2#1",
+    "specific_mental_state_required_2#2": "example specific mental state required 2#2",
+    "specific_mental_state_required_2#3": "example specific mental state required 2#3"
   }
 }

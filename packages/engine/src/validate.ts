@@ -61,13 +61,18 @@ export function semanticIssues(t: Template): ValidationIssue[] {
       if (!from) add(`/questions/${i}`, `suggestFrom names unknown question "${q.suggestFrom}"`);
       else if (
         from.type !== q.type ||
-        (from.type !== "boolean" &&
-          q.type !== "boolean" &&
+        ("options" in from &&
+          "options" in q &&
           from.options.map((o) => o.id).join() !== q.options.map((o) => o.id).join())
       )
         add(`/questions/${i}`, `suggestFrom needs a question of the same type and options`);
     }
-    if (q.type !== "boolean") {
+    if (q.type === "count") {
+      if (q.max !== undefined && q.max < q.min)
+        add(`/questions/${i}`, "a count question's max can't be below its min");
+      if (q.each !== undefined) add(`/questions/${i}`, "a count question can't be asked per copy");
+    }
+    if (q.type === "choice" || q.type === "multi") {
       const ids = new Set<string>();
       for (const o of q.options) {
         if (ids.has(o.id)) add(`/questions/${i}`, `duplicate option id "${o.id}"`);
@@ -75,8 +80,46 @@ export function semanticIssues(t: Template): ValidationIssue[] {
       }
     }
   });
+  for (const [i, q] of (t.questions ?? []).entries()) {
+    if (q.each === undefined) continue;
+    if (questions.get(q.each)?.type !== "count")
+      add(`/questions/${i}`, `"each" must name a count question, not "${q.each}"`);
+  }
   const roles = new Set(["defendant", ...Object.keys(t.people ?? {})]);
-  const used = new Set<string>();
+  // Repeatable content (ADR 0008): the repeat being walked, if any. A per-copy
+  // question or text field may be used only inside its own repeat.
+  let scope: string | undefined;
+  let here = "/body";
+  const usedIds = new Set<string>();
+  const used = {
+    add(q: string): void {
+      usedIds.add(q);
+      const each = questions.get(q)?.each;
+      if (each !== undefined && each !== scope)
+        add(here, `"${q}" is asked for each copy of "${each}", so use it only inside that repeat`);
+    },
+    has: (q: string): boolean => usedIds.has(q),
+  };
+  const fieldScopes = new Map<string, Set<string>>();
+  const repeats = new Set<string>();
+  function checkRepeat(r: { repeat: string }, path: string): boolean {
+    here = path;
+    if (scope !== undefined) {
+      add(path, "repeatable content can't be nested");
+      return false;
+    }
+    used.add(r.repeat);
+    const q = questions.get(r.repeat);
+    if (q?.type !== "count") add(path, `"${r.repeat}" must be a count question`);
+    if (repeats.has(r.repeat)) add(path, `count question "${r.repeat}" already governs a repeat`);
+    repeats.add(r.repeat);
+    return true;
+  }
+  function inScope(r: string, f: () => void): void {
+    scope = r;
+    f();
+    scope = undefined;
+  }
   const errata = new Map((t.errata ?? []).map((e) => [e.id, e]));
   const anchored = new Set<string>();
   (t.errata ?? []).forEach((e, i) => {
@@ -118,7 +161,10 @@ export function semanticIssues(t: Template): ValidationIssue[] {
     }
     for (const f of conditionFlags(src)) {
       if (!(f in DEFAULT_FLAGS)) add(path, `unknown flag "@${f}"`);
+      if (f === "copy" && scope === undefined)
+        add(path, `"@copy" belongs inside repeatable content`);
     }
+    here = path;
     for (const r of conditionRefs(src)) {
       used.add(r.q);
       const q = questions.get(r.q);
@@ -129,15 +175,18 @@ export function semanticIssues(t: Template): ValidationIssue[] {
       if (r.kind === "is" && q.type !== "boolean") {
         add(
           path,
-          `"${r.q}" is a ${q.type} question; test it with ${q.type === "choice" ? "=" : "~"}option`,
+          q.type === "count"
+            ? `"${r.q}" is a count question; test it with >n`
+            : `"${r.q}" is a ${q.type} question; test it with ${q.type === "choice" ? "=" : "~"}option`,
         );
       }
       if (r.kind === "eq" && q.type !== "choice") add(path, `"${r.q}=..." needs a choice question`);
       if (r.kind === "has" && q.type !== "multi") add(path, `"${r.q}~..." needs a multi question`);
-      if (r.kind === "count" && q.type !== "multi") add(path, `"${r.q}>n" needs a multi question`);
+      if (r.kind === "count" && q.type !== "multi" && q.type !== "count")
+        add(path, `"${r.q}>n" needs a multi or count question`);
       if (
         (r.kind === "eq" || r.kind === "has") &&
-        q.type !== "boolean" &&
+        (q.type === "choice" || q.type === "multi") &&
         !q.options.some((o) => o.id === r.v)
       ) {
         add(path, `question "${r.q}" has no option "${r.v}"`);
@@ -172,10 +221,24 @@ export function semanticIssues(t: Template): ValidationIssue[] {
   }
 
   function walkNode(n: InlineNode, path: string, inAny: boolean): void {
+    here = path;
     if ("em" in n) return walkInlines(n.em, `${path}/em`, inAny);
+    if ("repeat" in n) {
+      if (inAny) add(path, "repeatable content can't be an alternative's option");
+      if (checkRepeat(n, path))
+        inScope(n.repeat, () =>
+          n.copies.forEach((c, k) => walkInlines(c, `${path}/copies/${k}`, inAny)),
+        );
+      return;
+    }
     if ("field" in n) {
       const role = n.field.split(".")[0]!;
       if (n.field !== "count" && role !== "text") checkRole(role, path);
+      if (role === "text") {
+        const s = fieldScopes.get(n.field) ?? new Set<string>();
+        s.add(scope ?? "");
+        fieldScopes.set(n.field, s);
+      }
       return;
     }
     if ("opt" in n) {
@@ -301,7 +364,12 @@ export function semanticIssues(t: Template): ValidationIssue[] {
   function walkBlocks(bs: Block[], path: string): void {
     bs.forEach((b, i) => {
       const p = `${path}/${i}`;
+      here = p;
       if (typeof b === "string" || Array.isArray(b)) return walkInlines(b, p, false);
+      if ("repeat" in b) {
+        if (checkRepeat(b, p)) inScope(b.repeat, () => walkBlocks(b.copies, `${p}/copies`));
+        return;
+      }
       if ("p" in b) return walkInlines(b.p, `${p}/p`, false);
       if ("bullet" in b) return walkInlines(b.bullet, `${p}/bullet`, false);
       if ("note" in b) {
@@ -321,6 +389,12 @@ export function semanticIssues(t: Template): ValidationIssue[] {
       if ("elements" in b) {
         b.elements.forEach((it, j) => {
           const ep = `${p}/elements/${j}`;
+          here = ep;
+          if ("repeat" in it) {
+            if (checkRepeat(it, ep))
+              inScope(it.repeat, () => walkBlocks([{ elements: it.copies }], `${ep}/copies`));
+            return;
+          }
           if (isNoteItem(it)) {
             for (const g of it.governs ?? [])
               if (!questions.has(g)) add(ep, `note governs unknown question "${g}"`);
@@ -383,7 +457,7 @@ export function semanticIssues(t: Template): ValidationIssue[] {
             used.add(it.alt);
             const q = questions.get(it.alt);
             if (!q) add(ep, `unknown question "${it.alt}"`);
-            else if (q.type === "boolean")
+            else if (q.type !== "choice" && q.type !== "multi")
               add(ep, `"${it.alt}" must be a choice or multi question`);
             else if (q.options.length !== it.options.length) {
               add(
@@ -429,6 +503,14 @@ export function semanticIssues(t: Template): ValidationIssue[] {
   });
   for (const q of questions.keys()) {
     if (!used.has(q)) add("/questions", `question "${q}" is never used`);
+  }
+  for (const [f, scopes] of fieldScopes) {
+    const inRepeat = [...scopes].filter((s) => s !== "");
+    if (inRepeat.length && scopes.size > 1)
+      add(
+        "/body",
+        `field "${f}" is filled in for each copy of "${inRepeat[0]}", so use it only there`,
+      );
   }
   return issues;
 }

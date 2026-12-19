@@ -153,6 +153,7 @@ class Drafter {
   q(type: Question["type"], labels: string[] = []): string {
     const id = `q${++this.n}`;
     if (type === "boolean") this.questions.push({ id, type });
+    else if (type === "count") throw new Error("autodraft doesn't draft count questions");
     else
       this.questions.push({
         id,

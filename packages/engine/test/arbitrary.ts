@@ -10,6 +10,7 @@ import type {
   RenderInput,
   Template,
 } from "../src/types.ts";
+import { expandRepeats } from "../src/expand.ts";
 import { suggestAnswers } from "../src/suggest.ts";
 import { allElements, toInlines } from "../src/walk.ts";
 
@@ -98,6 +99,9 @@ export function answersArb(t: Template): fc.Arbitrary<Record<string, Answer>> {
   const entries: Record<string, fc.Arbitrary<Answer>> = {};
   for (const q of t.questions ?? []) {
     if (q.type === "boolean") entries[q.id] = fc.boolean();
+    else if (q.type === "count")
+      // Up to three copies past the minimum (ADR 0008).
+      entries[q.id] = fc.integer({ min: q.min, max: Math.min(q.max ?? q.min + 3, q.min + 3) });
     else if (q.type === "choice") entries[q.id] = fc.constantFrom(...q.options.map((o) => o.id));
     else {
       const ids = q.options.map((o) => o.id);
@@ -110,6 +114,21 @@ export function answersArb(t: Template): fc.Arbitrary<Record<string, Answer>> {
 }
 
 export function inputArb(t: Template): fc.Arbitrary<RenderInput> {
+  const counts = (t.questions ?? []).filter((q) => q.type === "count");
+  if (counts.length === 0) return flatInputArb(t);
+  // Repeatable content: pick the copy counts, then answer for each copy.
+  const countArb: Record<string, fc.Arbitrary<Answer>> = {};
+  for (const q of counts)
+    countArb[q.id] = fc.integer({ min: q.min, max: Math.min(q.max ?? q.min + 3, q.min + 3) });
+  return fc.record(countArb).chain((c) =>
+    flatInputArb(expandRepeats(t, c).template).map((inp) => ({
+      ...inp,
+      answers: { ...inp.answers, ...c },
+    })),
+  );
+}
+
+function flatInputArb(t: Template): fc.Arbitrary<RenderInput> {
   const n = needs(t);
   const people: Record<string, fc.Arbitrary<Person>> = {};
   for (const r of n.roles) people[r] = personArb();
@@ -125,9 +144,18 @@ export function inputArb(t: Template): fc.Arbitrary<RenderInput> {
 
 /** Deterministic inputs for golden candidates. */
 export function fixedInput(t: Template, kind: "minimal" | "maximal" | "mixed"): RenderInput {
-  const answers: Record<string, Answer> = {};
+  // Repeatable content: the minimum, one more, or two more copies.
+  const counts: Record<string, Answer> = {};
+  for (const q of t.questions ?? [])
+    if (q.type === "count") {
+      const want = q.min + (kind === "minimal" ? 0 : kind === "mixed" ? 1 : 2);
+      counts[q.id] = q.max === undefined ? want : Math.min(q.max, want);
+    }
+  t = expandRepeats(t, counts).template;
+  const answers: Record<string, Answer> = { ...counts };
   (t.questions ?? []).forEach((q, i) => {
     const alt = i % 2 === 0;
+    if (q.type === "count") return;
     if (q.type === "boolean") answers[q.id] = kind === "maximal" || (kind === "mixed" && alt);
     else if (q.type === "choice") {
       const opts = q.options;

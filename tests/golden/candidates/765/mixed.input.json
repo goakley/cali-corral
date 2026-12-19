@@ -1,9 +1,10 @@
 {
   "answers": {
-    "defendant": "o1",
-    "the_or_an": "o2",
-    "except_for_alleged_criminal": true,
-    "allegation_plural": false
+    "convictions": 2,
+    "defendant": "o2",
+    "the_or_an": "o1",
+    "except_for_alleged_criminal": false,
+    "allegation_plural": true
   },
   "people": {
     "defendant": {
@@ -15,7 +16,9 @@
   },
   "count": "1",
   "text": {
-    "date_conviction": "example date conviction",
-    "name_felony_conviction": "example name felony conviction"
+    "date_conviction#1": "example date conviction#1",
+    "date_conviction#2": "example date conviction#2",
+    "name_felony_conviction#1": "example name felony conviction#1",
+    "name_felony_conviction#2": "example name felony conviction#2"
   }
 }

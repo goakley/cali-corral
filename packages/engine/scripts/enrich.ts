@@ -686,7 +686,7 @@ export function enrich(input: Template): { t: Template; todo: Todo[] } {
     const d = describe.get(q.id);
     const nq: Question = { ...q, id: d?.id ?? q.id };
     if (d && !q.prompt) nq.prompt = d.prompt;
-    if (nq.type !== "boolean" && d?.labels) {
+    if ((nq.type === "choice" || nq.type === "multi") && d?.labels) {
       nq.options = nq.options.map((o, i) => ({ ...o, label: d.labels![i] || o.label }));
     }
     if (!emitted.has(nq.id)) outQs.push(nq);

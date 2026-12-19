@@ -10,6 +10,7 @@ source:
   body_sha256: "8a6f2e36d2be24170c8ca83b23db9ee6e1b4fb144e4550817928168a3afbe877"
 review: "machine-checked"
 questions:
+  - { id: priors, type: count, min: 2, prompt: "How many prior convictions are alleged?" }
   - id: petty_theft
     type: multi
     options: [ { id: o1, label: "petty theft" }, { id: o2, label: shoplifting } ]
@@ -29,31 +30,33 @@ body:
     - ". You must decide whether the evidence proves that the defendant was previously convicted of the alleged crimes."
   - [ "The People allege that the defendant was previously convicted of:" ]
   - elements:
-      - n: "1"
-        text:
-          - "A violation of "
-          - field: "text.code_section_violated_as"
-            hint: "insert code section violated, as listed in Pen. Code, § 666.1(a)(2)"
-          - ", on "
-          - { field: "text.date_conviction", hint: "insert date of conviction" }
-          - ", in the "
-          - { field: "text.name_court", hint: "insert name of court" }
-          - ", in Case Number "
-          - { field: "text.docket_case_number", hint: "insert docket or case number" }
-        end: ";"
-      - n: "2"
-        text:
-          - "A violation of "
-          - field: "text.code_section_violated_as"
-            hint: "insert code section violated, as listed in Pen. Code, § 666.1(a)(2)"
-          - ", on "
-          - { field: "text.date_conviction", hint: "insert date of conviction" }
-          - ", in the "
-          - { field: "text.name_court", hint: "insert name of court" }
-          - ", in Case Number "
-          - { field: "text.docket_case_number", hint: "insert docket or case number" }
-        end: "(;/.)"
-        and: "[AND]"
+      - repeat: priors
+        copies:
+          - n: "1"
+            text:
+              - "A violation of "
+              - field: "text.code_section_violated_as"
+                hint: "insert code section violated, as listed in Pen. Code, § 666.1(a)(2)"
+              - ", on "
+              - { field: "text.date_conviction", hint: "insert date of conviction" }
+              - ", in the "
+              - { field: "text.name_court", hint: "insert name of court" }
+              - ", in Case Number "
+              - { field: "text.docket_case_number", hint: "insert docket or case number" }
+            end: ";"
+          - n: "2"
+            text:
+              - "A violation of "
+              - field: "text.code_section_violated_as"
+                hint: "insert code section violated, as listed in Pen. Code, § 666.1(a)(2)"
+              - ", on "
+              - { field: "text.date_conviction", hint: "insert date of conviction" }
+              - ", in the "
+              - { field: "text.name_court", hint: "insert name of court" }
+              - ", in Case Number "
+              - { field: "text.docket_case_number", hint: "insert docket or case number" }
+            end: "(;/.)"
+            and: "[AND]"
       - n: "3"
         text: [ { note: "Repeat for each prior conviction alleged" } ]
         end: "."

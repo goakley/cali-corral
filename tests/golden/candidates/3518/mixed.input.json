@@ -1,9 +1,9 @@
 {
   "answers": {
+    "pairs": 1,
     "including_lesser_crimes_lesser": true,
     "now_i_will_explain": false,
-    "charged_in_count": true,
-    "is_lesser_crime_charged": false,
+    "charged_in_count#1": true,
     "multiple": "o1",
     "for_that_count": false,
     "the_or_a": "o1",
@@ -23,7 +23,9 @@
   },
   "count": "1",
   "text": {
-    "crime": "example crime",
-    "f10": "example f10"
+    "count_charged#1": "example count charged#1",
+    "f10": "example f10",
+    "greater_crime#1": "example greater crime#1",
+    "lesser_crime#1": "example lesser crime#1"
   }
 }

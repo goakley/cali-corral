@@ -147,7 +147,7 @@
           "$ref": "#/$defs/id"
         },
         "type": {
-          "enum": ["boolean", "choice", "multi"]
+          "enum": ["boolean", "choice", "multi", "count"]
         },
         "prompt": {
           "type": "string"
@@ -179,24 +179,60 @@
               }
             }
           }
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count questions: the fewest copies (ADR 0008)."
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Count questions: the most copies, if limited."
+        },
+        "each": {
+          "$ref": "#/$defs/id",
+          "description": "Asked once per copy of the repeatable content governed by this count question (ADR 0008)."
         }
       },
       "additionalProperties": false,
-      "if": {
-        "properties": {
-          "type": {
-            "const": "boolean"
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["boolean", "count"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "options": false
+            }
+          },
+          "else": {
+            "required": ["options"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "count"
+              }
+            }
+          },
+          "then": {
+            "required": ["min"]
+          },
+          "else": {
+            "properties": {
+              "min": false,
+              "max": false
+            }
           }
         }
-      },
-      "then": {
-        "properties": {
-          "options": false
-        }
-      },
-      "else": {
-        "required": ["options"]
-      }
+      ]
     },
     "content": {
       "oneOf": [
@@ -474,6 +510,27 @@
               "$ref": "#/$defs/condition"
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repeat", "copies"],
+          "description": "A repeated sentence (ADR 0008): the copies as printed.",
+          "properties": {
+            "repeat": {
+              "$ref": "#/$defs/id"
+            },
+            "copies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/content"
+              }
+            },
+            "between": {
+              "type": "string"
+            }
+          }
         }
       ]
     },
@@ -576,6 +633,27 @@
                   },
                   {
                     "$ref": "#/$defs/group"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["repeat", "copies"],
+                    "description": "A repeated element (ADR 0008): the copies as printed; `and` is the conjunction for copies past them.",
+                    "properties": {
+                      "repeat": {
+                        "$ref": "#/$defs/id"
+                      },
+                      "copies": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "$ref": "#/$defs/element"
+                        }
+                      },
+                      "and": {
+                        "enum": ["AND", "[AND]", "OR", "[OR]"]
+                      }
+                    }
                   }
                 ]
               }
@@ -600,6 +678,24 @@
         },
         {
           "$ref": "#/$defs/altParagraphs"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repeat", "copies"],
+          "description": "Repeated paragraphs (ADR 0008): each copy is one block, as printed.",
+          "properties": {
+            "repeat": {
+              "$ref": "#/$defs/id"
+            },
+            "copies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/block"
+              }
+            }
+          }
         }
       ]
     },

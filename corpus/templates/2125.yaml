@@ -10,6 +10,7 @@ source:
   body_sha256: "e7a4c5ccead26386846dde6372f73de01bbadf7b408addbea3a404dc3c1b8f1d"
 review: "machine-checked"
 questions:
+  - { id: priors, type: count, min: 1, prompt: "How many prior convictions are alleged?" }
   - id: causing_injury_while_2
     type: boolean
     prompt: "Include “causing injury while”?"
@@ -85,18 +86,21 @@ body:
     - "."
   - [ "The People allege that the defendant has been convicted of:" ]
   - elements:
-      - n: "1"
-        text:
-          - "A violation of "
-          - { field: "text.veh_code_section_violated", hint: "insert Veh. Code section violated" }
-          - ", on "
-          - { field: "text.date_conviction", hint: "insert date of conviction" }
-          - ", in the "
-          - { field: "text.name_court", hint: "insert name of court" }
-          - ", in Case Number "
-          - { field: "text.docket_case_number", hint: "insert docket or case number" }
-        end: "(;/.)"
-        label: bracketed
+      - repeat: priors
+        and: "[AND]"
+        copies:
+          - n: "1"
+            text:
+              - "A violation of "
+              - { field: "text.veh_code_section_violated", hint: "insert Veh. Code section violated" }
+              - ", on "
+              - { field: "text.date_conviction", hint: "insert date of conviction" }
+              - ", in the "
+              - { field: "text.name_court", hint: "insert name of court" }
+              - ", in Case Number "
+              - { field: "text.docket_case_number", hint: "insert docket or case number" }
+            end: "(;/.)"
+            label: bracketed
   - [ { opt: [ "AND ", { note: "Repeat for each prior conviction alleged" }, "." ], if: "@repeat" } ]
   - - opt:
         - "Consider the evidence presented on this allegation only when deciding whether the defendant was previously convicted of the crime"

@@ -1,5 +1,6 @@
 {
   "answers": {
+    "offenses": 3,
     "disease": [
       "o1",
       "o2",
@@ -18,9 +19,13 @@
   },
   "count": "1",
   "text": {
-    "name_alleged_offense": "example name alleged offense",
+    "name_alleged_offense#1": "example name alleged offense#1",
+    "name_alleged_offense#2": "example name alleged offense#2",
+    "name_alleged_offense#3": "example name alleged offense#3",
     "name_nontarget_offense": "example name nontarget offense",
     "name_target_offense": "example name target offense",
-    "specific_mental_state_required": "example specific mental state required"
+    "specific_mental_state_required#1": "example specific mental state required#1",
+    "specific_mental_state_required#2": "example specific mental state required#2",
+    "specific_mental_state_required#3": "example specific mental state required#3"
   }
 }
