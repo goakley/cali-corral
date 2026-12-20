@@ -102,6 +102,17 @@ function tokenize(s: string): Tok[] {
       i = end + 1;
       continue;
     }
+    // "stress and/or trauma" (3590, 3220): a slash between words is text, not
+    // alternatives; "(and/or)" is still a choice.
+    if (
+      c === "/" &&
+      /\s(and)$/.test(s.slice(Math.max(0, i - 4), i)) &&
+      /^or\s/.test(s.slice(i + 1, i + 4))
+    ) {
+      buf += c;
+      i++;
+      continue;
+    }
     if (c === "[" || c === "]" || c === "(" || c === ")" || c === "/") {
       flush();
       out.push({ t: c });

@@ -55,25 +55,9 @@ questions:
   - id: when_computing_amount_loss
     type: boolean
     prompt: "Include “When computing the amount of loss according to this instruction, do n…”?"
-  - id: property_value_loss_amount_2
-    type: choice
-    options:
-      - { id: o1, label: "The property value and" }
-      - { id: o2, label: "or loss amount was greater than $ ___." }
-    prompt: "“[The property value and/or loss amount was greater than $ ______ <insert amount alleged>.]”: which?"
   - id: property_value_loss_amount
     type: boolean
     prompt: "Include “The property value and/or loss amount was greater than $ ___.”?"
-  - id: if_you_find_defendant_3
-    type: choice
-    options:
-      - id: o1
-        label: "If you find the defendant guilty of more than one felony violation of receiving…"
-      - id: o2
-        label: "or loss amount in Count[s] ___ to determine whether the total value and"
-      - id: o3
-        label: "or loss amount was more than $___ if the People prove that the crimes arose fro…"
-    prompt: "“[If you find the defendant guilty of more than one felony violation of receiving…]”: which?"
   - id: if_you_find_defendant_2
     type: boolean
     prompt: "Include “If you find the defendant guilty of more than one felony violation of…”?"
@@ -168,28 +152,19 @@ body:
       if: when_computing_amount_loss
   - { note: "Alternative B: Penal Code section 496 violation(s)" }
   - - opt:
-        - choice: property_value_loss_amount_2
-          options:
-            - [ "The property value and" ]
-            - - "or loss amount was greater than $ "
-              - { field: "text.amount_alleged", hint: "insert amount alleged" }
-              - "."
-          bare: true
+        - "The property value and/or loss amount was greater than $ "
+        - { field: "text.amount_alleged", hint: "insert amount alleged" }
+        - "."
       if: property_value_loss_amount
   - - opt:
-        - choice: if_you_find_defendant_3
-          options:
-            - - "If you find the defendant guilty of more than one felony violation of receiving stolen property, you may combine the stolen property value and"
-            - - "or loss amount in Count"
-              - { opt: [ s ], if: count_plural }
-              - " "
-              - field: "text.specify_all_counts_that"
-                hint: "specify all counts that jury may use to compute cumulative total loss"
-              - " to determine whether the total value and"
-            - - "or loss amount was more than $"
-              - { field: "text.amount_alleged", hint: "insert amount alleged" }
-              - " if the People prove that the crimes arose from a common scheme or plan."
-          bare: true
+        - "If you find the defendant guilty of more than one felony violation of receiving stolen property, you may combine the stolen property value and/or loss amount in Count"
+        - { opt: [ s ], if: count_plural }
+        - " "
+        - field: "text.specify_all_counts_that"
+          hint: "specify all counts that jury may use to compute cumulative total loss"
+        - " to determine whether the total value and/or loss amount was more than $"
+        - { field: "text.amount_alleged", hint: "insert amount alleged" }
+        - " if the People prove that the crimes arose from a common scheme or plan."
       if: if_you_find_defendant_2
   - - opt: [ "The value of property is the fair market value of the property." ]
       if: value_property_is_fair

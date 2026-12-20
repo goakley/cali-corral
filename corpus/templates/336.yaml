@@ -12,7 +12,7 @@ review: "machine-checked"
 errata:
   - id: e1
     kind: structure
-    note: "Element 3's two bracketed lists print their leading words inside the first alternative (“[or to the special circumstance/ [or] to evidence in aggravation]”, “[or proves the existence of a special circumstance/ [or] evidence in aggravation]”). Read as shared by both alternatives: “or (to the special circumstance/[or] to evidence in aggravation)” and “or proves the existence of (a special circumstance/[or] evidence in aggravation)”, so either alternative can be given alone."
+    note: "Element 3's two bracketed lists print their leading words inside the first alternative (“[or to the special circumstance/ [or] to evidence in aggravation]”, “[or proves the existence of a special circumstance/ [or] evidence in aggravation]”). Read as shared by both alternatives: “or (to the special circumstance/[or] to evidence in aggravation)” and “or proves the existence of (a special circumstance/[or] evidence in aggravation)”, so either alternative can be given alone. The paragraph after “informant alone.” has the same flaw (“[Nor may you find a special circumstance true/ [or] use evidence in aggravation based on the (statement/[or] testimony) of that in-custody informant alone.]”) and is read the same way: “Nor may you (find a special circumstance true/[or] use evidence in aggravation) based on … alone.”"
     evidence: "calcrim-2026, printed p. 109, element 3"
     status: confirmed
     audience: internal
@@ -58,10 +58,9 @@ questions:
   - id: nor_may_you
     type: multi
     options:
-      - { id: o1, label: "Nor may you find a special circumstance true" }
-      - id: o2
-        label: "use evidence in aggravation based on the (statement/[or] testimony) of that in-…"
-    prompt: "“…<insert charged crime[s]>(statement/[or] testimony)[Nor may you find a special circumstance true/[or] use evidence in aggravation based…]”: which? (one or more)"
+      - { id: o1, label: "find a special circumstance true" }
+      - { id: o2, label: "use evidence in aggravation" }
+    prompt: "“Nor may you (find a special circumstance true/[or] use evidence in aggravation) based on the (statement/[or] testimony) of that in-custody informant alone.”: which? (one or more)"
   - id: nor_may_you_find
     type: boolean
     prompt: "Include “Nor may you find a special circumstance true/[or] use evidence in agg…”?"
@@ -163,14 +162,14 @@ body:
     - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }
     - " of that in-custody informant alone. "
     - opt:
+        - "Nor may you "
+        - { erratum: e1 }
         - any: nor_may_you
-          options:
-            - [ "Nor may you find a special circumstance true" ]
-            - - { sep: or }
-              - " use evidence in aggravation based on the "
-              - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }
-              - " of that in-custody informant alone."
+          options: [ [ "find a special circumstance true" ], [ { sep: or }, " use evidence in aggravation" ] ]
           bare: true
+        - " based on the "
+        - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }
+        - " of that in-custody informant alone."
       if: nor_may_you_find
   - - "You may use the "
     - { any: statement, options: [ [ statement ], [ { sep: or }, " testimony" ] ] }

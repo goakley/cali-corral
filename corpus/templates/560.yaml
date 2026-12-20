@@ -23,6 +23,11 @@ errata:
     note: "The article is printed as a fixed “a” before a choice whose options don't all take it, so some choices read “a attempted murder”. Reproduced as printed."
     evidence: "calcrim-2026, PDF p. 378, line 35 (“provocative act was a (murder/attempted murder)”)"
     status: confirmed
+  - id: e3
+    kind: punctuation
+    note: "The sentence's period is printed inside the second alternative (“(both/all ______ <insert number>.)”), so with “both” the sentence “…I will instruct you on both” has no period. Reproduced as printed."
+    evidence: "calcrim-2026, PDF pp. 377–382, paragraph “Each theory of first degree murder has different requirements…”"
+    status: confirmed
 questions:
   - id: goes_beyond_necessary
     type: boolean
@@ -213,6 +218,7 @@ body:
           - - "Each theory of first degree murder has different requirements, and I will instruct you on "
             - choice: both_all
               options: [ [ both ], [ "all ", { field: "text.number", hint: "insert number" }, "." ] ]
+            - { erratum: e3, if: "both_all=o1" }
           - - "You may not find the defendant guilty of first degree murder unless all of you agree that the People have proved that the defendant committed murder. But all of you do not need to agree on the same theory."
         if: defendant_has_been_prosecuted
       - { note: "A. Deliberation and Premeditation", governs: [ defendant_is_guilty_first ] }

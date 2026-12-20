@@ -9,6 +9,12 @@ source:
   revision_line: "New September 2018"
   body_sha256: "7bfcf1393e13a52d485ccdba39dd352e777e1395a80a1ed712b69e1eb10008fd"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The sentence's period is printed inside the last alternative (“(cannabis[,]/[or] concentrated cannabis[,]/[or] cannabis products.)”), so without “cannabis products” the sentence has no period before “If the People have not met this burden…”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF pp. 2378–2381, burden paragraph"
+    status: confirmed
 questions:
   - id: possess
     type: multi
@@ -163,6 +169,7 @@ body:
         - [ cannabis, { sep: "," } ]
         - [ { sep: or }, " concentrated cannabis", { sep: "," } ]
         - [ { sep: or }, " cannabis products." ]
+    - { erratum: e1, if: "!cannabis~o3" }
     - " If the People have not met this burden, you must find the defendant not guilty of this crime."
   - - opt:
         - { em: "Cannabis" }

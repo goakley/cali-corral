@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised December 2008, October 2010, April 2011, October 2025*"
   body_sha256: "ffa78a5d8c4c916fbc26ed37cfe8840049b9c54a9f38a2af0c28c57cfcc53735"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The sentence's period is printed inside the last alternative (“(gross vehicular manslaughter while intoxicated/[and] gross vehicular manslaughter/[and] vehicular manslaughter with ordinary negligence while intoxicated.)”), so without the last alternative the sentence has no period. Reproduced as printed."
+    evidence: "calcrim-2026, PDF pp. 435–438, paragraph “Vehicular manslaughter with ordinary negligence is a lesser crime than …”"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -131,6 +137,7 @@ body:
             - [ "gross vehicular manslaughter while intoxicated" ]
             - [ { sep: and }, " gross vehicular manslaughter" ]
             - [ { sep: and }, " vehicular manslaughter with ordinary negligence while intoxicated." ]
+        - { erratum: e1, if: "!gross_vehicular_manslaughter~o3" }
       if: vehicular_manslaughter_with_ordinary
   - - "To prove that the defendant is guilty of vehicular manslaughter with ordinary negligence, the People must prove that:"
   - elements:

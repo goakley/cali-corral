@@ -9,6 +9,13 @@ source:
   revision_line: "New January 2006; Revised August 2006, June 2007"
   body_sha256: "8e9ef9aa955c977869c773aa10889e51ed394bddd6465b0fc9feec3820fe8d1d"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The definition's shared ending is printed inside the second alternative (“[A prison, jail, camp, or other correctional facility used for the confinement of adults or both adults and minors/______ <insert other applicable definition from Penal Code section 289.6(c)> is a detention facility for the purpose of this definition.]”), so the first alternative alone would read “A prison, … adults and minors” with no predicate. Read as shared: “(A prison, … adults and minors/______) is a detention facility for the purpose of this definition.” (same flaw as 336)."
+    evidence: "calcrim-2026, PDF pp. 452–455, definition of “custodial officer”"
+    status: confirmed
+    audience: internal
 questions:
   - { id: under_count, type: boolean, prompt: "Include “under Count ___”?" }
   - id: peace_officer_firefighter_custodial
@@ -103,9 +110,10 @@ questions:
     type: choice
     options:
       - id: o1
-        label: "A prison, jail, camp, or other correctional facility used for the confinement o…"
-      - { id: o2, label: "___ is a detention facility for the purpose of this definition." }
-    prompt: "“…the care or control of inmates in a detention facility. [A prison, jail, camp, or other correctional facility used for the confinement of…]]”: which?"
+        label: "A prison, jail, camp, or other correctional facility used for the confinement of adults or both adults and minors"
+      - id: o2
+        label: "______ <insert other applicable definition from Penal Code section 289.6(c)>"
+    prompt: "“(A prison, jail, camp, or other correctional facility used for the confinement of adults or both adults and minors/______) is a detention facility for the purpose of this definition.”: which?"
   - id: prison_jail_camp_other
     type: boolean
     prompt: "Include “A prison, jail, camp, or other correctional facility used for the con…”?"
@@ -260,13 +268,14 @@ body:
   - - opt:
         - "For the purpose of this instruction, a nonsworn uniformed employee of a sheriff’s department is someone whose job includes the care or control of inmates in a detention facility. "
         - opt:
+            - { erratum: e1 }
             - choice: prison_jail_camp_other_2
               options:
                 - - "A prison, jail, camp, or other correctional facility used for the confinement of adults or both adults and minors"
                 - - field: "text.other_applicable_definition_from"
                     hint: "insert other applicable definition from Penal Code section 289.6(c)"
-                  - " is a detention facility for the purpose of this definition."
               bare: true
+            - " is a detention facility for the purpose of this definition."
           if: prison_jail_camp_other
       if: for_purpose_this_instruction
   - note: "When lawful performance is an issue, give the following paragraph and Instruction 2670, Lawful Performance: Peace Officer."

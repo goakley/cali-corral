@@ -23,14 +23,6 @@ questions:
     type: choice
     options: [ { id: o1, label: "you may request" }, { id: o2, label: "the court will provide" } ]
     prompt: "“…stress and/or trauma. Before you leave the courthouse, (you may request/the court will provide) written information about…”: which?"
-  - id: service_on_jury_trial_2
-    type: choice
-    options:
-      - id: o1
-        label: "Service on a jury trial [that involves evidence of violence] may cause stress a…"
-      - id: o2
-        label: "or trauma. Before you leave the courthouse, (you may request/the court will pro…"
-    prompt: "“[Service on a jury trial [that involves evidence of violence] may cause stress and/or…]”: which?"
   - id: service_on_jury_trial
     type: boolean
     prompt: "Include “Service on a jury trial [that involves evidence of violence] may caus…”?"
@@ -51,15 +43,11 @@ body:
       - - "If, in the future, the court is asked to decide whether this information will be released, notice will be sent to any juror whose information is involved. You may oppose the release of this information and ask that any hearing on the release be closed to the public. The court will decide whether and under what conditions any information may be disclosed."
     if: i_order_that_court
   - - opt:
-        - choice: service_on_jury_trial_2
-          options:
-            - - "Service on a jury trial "
-              - { opt: [ "that involves evidence of violence" ], if: that_involves_evidence_violence }
-              - " may cause stress and"
-            - - "or trauma. Before you leave the courthouse, "
-              - choice: you_may_request_court
-                options: [ [ "you may request" ], [ "the court will provide" ] ]
-              - " written information about mental health awareness, including stress relief and symptoms that may be experienced following exposure to trauma."
-          bare: true
+        - "Service on a jury trial "
+        - { opt: [ "that involves evidence of violence" ], if: that_involves_evidence_violence }
+        - " may cause stress and/or trauma. Before you leave the courthouse, "
+        - choice: you_may_request_court
+          options: [ [ "you may request" ], [ "the court will provide" ] ]
+        - " written information about mental health awareness, including stress relief and symptoms that may be experienced following exposure to trauma."
       if: service_on_jury_trial
   - [ "Again, thank you for your service. You are now excused." ]
