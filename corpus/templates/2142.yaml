@@ -18,21 +18,22 @@ questions:
       - id: o2
         label: "failing to perform a legal duty following a vehicle accident that caused proper…"
     prompt: "“The crime[s] of (failing to perform a legal duty following a vehicle accident that caused… (is a/are) lesser crime[s]…”: which? (one or more)"
-  - id: is_are
-    type: choice
-    options: [ { id: o1, label: "is a" }, { id: o2, label: are } ]
-    prompt: "“…following a vehicle accident that caused property damage) (is a/are) lesser crime[s] than failing…”: which?"
   - id: death
     type: multi
     options: [ { id: o1, label: death }, { id: o2, label: "permanent, serious injury" } ]
     prompt: "“…a legal duty following a vehicle accident that caused (death/[or] permanent, serious injury).”: which? (one or more) (also used in 2 other places)"
   - id: failing_perform_legal_duty
     type: boolean
-    prompt: "Include “failing to perform a legal duty following a vehicle accident that cau…”?"
+    prompt: "“You must consider whether the defendant is guilty of the lesser crime[s] of …”: include “…that caused injury”? (give at least one)"
+    suggest: { when: "failing_perform_legal~o1", then: true, else: false }
   - id: failing_perform_legal_duty_2
     type: boolean
-    prompt: "Include “failing to perform a legal duty following a vehicle accident that cau…”?"
-  - { id: crime_plural, type: boolean, prompt: "Include the “s” in “crime[s]”?" }
+    prompt: "“You must consider whether the defendant is guilty of the lesser crime[s] of …”: include “…that caused property damage”? (give at least one)"
+    suggest: { when: "failing_perform_legal~o2", then: true, else: false }
+  - id: crime_plural
+    type: boolean
+    prompt: "Include the “s” in “crime[s]” (both lesser crimes)?"
+    suggest: { when: "failing_perform_legal~o1 & failing_perform_legal~o2", then: true, else: false }
 body:
   - - "The crime"
     - { opt: [ s ], if: crime_plural }
@@ -43,7 +44,10 @@ body:
         - - { sep: and }
           - " failing to perform a legal duty following a vehicle accident that caused property damage"
     - " "
-    - { choice: is_are, options: [ [ "is a" ], [ are ] ] }
+    - when:
+        - "!failing_perform_legal~o1 | !failing_perform_legal~o2"
+        - "failing_perform_legal~o1 & failing_perform_legal~o2"
+      options: [ "is a", are ]
     - " lesser crime"
     - { opt: [ s ], if: crime_plural }
     - " than failing to perform a legal duty following a vehicle accident that caused "

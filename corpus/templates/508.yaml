@@ -28,13 +28,10 @@ questions:
     type: choice
     options: [ { id: o1, label: killed }, { id: o2, label: "attempted to kill" } ]
     prompt: "“…murder/[or] attempted voluntary manslaughter) if (he/she) (killed/attempted to kill) someone while trying to…”: which?"
-  - id: a_or_an
-    type: choice
-    options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "“…trying to arrest him or her for a violent felony. Such (a/an) [attempted] killing is…”: which?"
   - id: attempted
     type: boolean
     prompt: "Include the bracketed “attempted” in “…to arrest him or her for a violent felony. Such (a/an) [attempted] killing is justified, and…”? (also used in 4 other places)"
+    suggest: { when: "killed_attempted_kill=o2", then: true, else: false }
   - id: crime_that_crime_threatened
     type: choice
     options:
@@ -66,7 +63,7 @@ body:
     - " "
     - { choice: killed_attempted_kill, options: [ [ killed ], [ "attempted to kill" ] ] }
     - " someone while trying to arrest him or her for a violent felony. Such "
-    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - { when: [ "!attempted", attempted ], options: [ a, an ] }
     - " "
     - { opt: [ attempted ], if: attempted }
     - " killing is justified, and therefore not unlawful, if:"

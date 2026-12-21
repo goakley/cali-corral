@@ -23,6 +23,7 @@ questions:
     type: choice
     options: [ { id: o1, label: an }, { id: o2, label: a } ]
     prompt: "“…causing [or permitting] to be displayed) (an/a) (altered[,]/[or]…”: which?"
+    articleFor: altered
   - id: altered
     type: multi
     options:

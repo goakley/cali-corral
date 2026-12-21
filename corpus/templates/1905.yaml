@@ -40,6 +40,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Element 1: “…used[,]/[or] (attempted/[or] offered) to use)[a/an](false[,]/[or] altered[,]/[or…”: which?"
+    articleFor: "false"
   - id: a_an
     type: boolean
     prompt: "Include the bracketed “a/an” in Element 1: “…used[,]/[or] (attempted/[or] offered) to use) [a/an] (false[,]/[or] altered[,]/[or…”?"

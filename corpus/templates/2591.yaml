@@ -12,7 +12,7 @@ review: "machine-checked"
 errata:
   - id: e1
     kind: wording
-    note: "The article “a” is printed before a choice whose first two options carry their own (“convicted of a (a felony/a misdemeanor/…)”), so those choices read “a a felony” and “a a misdemeanor”. Reproduced as printed."
+    note: "The article “a” is printed before a choice whose first two options carry their own (“convicted of a (a felony/a misdemeanor/…)”), so every choice reads with a doubled or misplaced article: “a a felony”, “a a misdemeanor”, “a two offenses of brandishing a firearm”, “a the crime of …”. Reproduced as printed."
     evidence: "calcrim-2026, PDF p. 1840, line 3 (“defendant was previously convicted of a (a felony/a misdemeanor/two”)"
     status: confirmed
 questions:

@@ -35,7 +35,7 @@ questions:
       - { id: o1, label: check }
       - { id: o2, label: bill }
       - { id: o3, label: note }
-      - { id: o4, label: "other legal writing for the payment of money or property" }
+      - { id: o4, label: "legal writing for the payment of money or property" }
     prompt: "“…attempting to pass or use) (a/an) (false/[or] altered) (check[,]/[or] bill[,]/[or] note[,]/[or other] legal writing for the payment of… [in violation of Penal Code…”: which? (one or more) (also used in 1 other place)"
   - id: in_violation_penal_code
     type: boolean

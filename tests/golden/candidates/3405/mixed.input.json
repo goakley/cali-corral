@@ -1,9 +1,9 @@
 {
   "answers": {
     "parent_guardian": "o1",
-    "a_or_or": "o2",
-    "another": true,
-    "justifiable_physical_force_another": "o2",
+    "justifiable_physical_force_another": [
+      "o2"
+    ],
     "physical_force": [
       "o1"
     ],

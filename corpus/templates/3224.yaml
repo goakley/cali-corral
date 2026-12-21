@@ -114,10 +114,10 @@ questions:
     prompt: "“…cruelty, viciousness, or callousness)[s][constitutes the (use of great violence[,]/[or ]infliction of great bodily harm[,]/[or ]threat to…][or][show a high degree of…”: which? (one or more)"
   - id: constitutes_use_great_violence
     type: boolean
-    prompt: "Include “constitutes the (use of great violence[,]/[or ]infliction of great bo…”?"
+    prompt: "Include “constitutes the (use of great violence[,]/[or ]infliction of great bo…”? (give this, “show a high degree of cruelty…”, or both: at least one)"
   - id: show_high_degree_cruelty
     type: boolean
-    prompt: "Include “show a high degree of cruelty, viciousness, or callousness”?"
+    prompt: "Include “show a high degree of cruelty, viciousness, or callousness”? (give this, “constitutes the (use of great violence…)”, or both: at least one)"
   - id: you_must_decide_whether
     type: boolean
     prompt: "Include “You must decide whether the People have proved this allegation for ea…”?"

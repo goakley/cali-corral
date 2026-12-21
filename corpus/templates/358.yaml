@@ -12,16 +12,15 @@ review: "machine-checked"
 questions:
   - id: an
     type: boolean
-    prompt: "Include the bracketed “an” in “You have heard evidence that the defendant made [an] [oral] [and] [a] [written]…”?"
+    prompt: "Include “an” in “made [an] [oral] [and] [a] [written] statement[s]” (one oral statement)?"
+    suggest: { when: "oral & !statement_plural", then: true, else: false }
   - id: oral
     type: boolean
     prompt: "Include the bracketed “oral” in “You have heard evidence that the defendant made [an] [oral] [and] [a] [written]…”?"
-  - id: and
-    type: boolean
-    prompt: "Include the bracketed “and” in “You have heard evidence that the defendant made [an] [oral] [and] [a] [written] statement[s]…”?"
   - id: a
     type: boolean
-    prompt: "Include the bracketed “a” in “…heard evidence that the defendant made [an] [oral] [and] [a] [written] statement[s]…”?"
+    prompt: "Include “a” in “made [an] [oral] [and] [a] [written] statement[s]” (one written statement)?"
+    suggest: { when: "written & !statement_plural", then: true, else: false }
   - id: written
     type: boolean
     prompt: "Include the bracketed “written” in “…evidence that the defendant made [an] [oral] [and] [a] [written] statement[s] (before the…”?"
@@ -53,7 +52,7 @@ body:
     - " "
     - { opt: [ oral ], if: oral }
     - " "
-    - { opt: [ and ], if: and }
+    - { opt: [ and ], if: "oral & written" }
     - " "
     - { opt: [ a ], if: a }
     - " "

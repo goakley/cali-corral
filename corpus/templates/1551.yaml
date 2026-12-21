@@ -132,15 +132,13 @@ questions:
       - { id: o1, label: "great bodily injury to more than one person" }
       - { id: o2, label: "the burning of more than one structure" }
     prompt: "Element 1: “…arson could begin a chain of events likely to result in (great bodily injury to more than one person/[or] the burning of more than one structure)”: which? (one or more) (also used in 1 other place)"
-  - id: or_the
-    type: boolean
-    prompt: "Include the bracketed “or the” in Element 3: “(great bodily injury to more than one person/[or the] burning of more than one…”?"
   - id: great_bodily_injury_more
-    type: choice
+    type: multi
     options:
       - { id: o1, label: "great bodily injury to more than one person" }
-      - { id: o2, label: "[or the] burning of more than one structure" }
-    prompt: "Element 3: “The (great bodily injury to more than one person/[or the] burning of more than one structure) would not have happened if…”: which?"
+      - { id: o2, label: "the burning of more than one structure" }
+    prompt: "Element 3: “The (great bodily injury to more than one person/[or the] burning of more than one structure) would not have happened if…”: which? (one or more)"
+    suggestFrom: great_bodily_injury_2
   - id: in_order_prove_that
     type: boolean
     prompt: "Give the paragraph beginning “In order to prove that the defendant caused (great bodily i…”?"
@@ -315,10 +313,10 @@ body:
           - n: "3"
             text:
               - "The "
-              - choice: great_bodily_injury_more
+              - any: great_bodily_injury_more
                 options:
                   - [ "great bodily injury to more than one person" ]
-                  - [ { opt: [ "or the" ], if: or_the }, " burning of more than one structure" ]
+                  - [ { sep: "or the" }, " burning of more than one structure" ]
               - " would not have happened if the defendant had not committed arson"
             end: "."
             and: "AND"

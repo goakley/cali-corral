@@ -14,30 +14,24 @@ questions:
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 424(a)(___)”?"
-  - id: took_some_that_money
-    type: boolean
-    prompt: "Include “took some of that money for (his/her) own or someone else’s use witho…”?"
-  - id: loaned_made_profit_from
-    type: boolean
-    prompt: "Include “loaned, made a profit from, or used some of that money without legal…”?"
-  - id: knowingly_kept_false_account
-    type: boolean
-    prompt: "Include “knowingly kept a false account or made a false entry or erasure in an…”?"
-  - id: fraudulently_changed_falsified_hid
-    type: boolean
-    prompt: "Include “fraudulently changed, falsified, hid, destroyed, or obliterated an ac…”?"
-  - id: willfully_refused_failed_disburse
-    type: boolean
-    prompt: "Include “willfully refused or failed to disburse, on demand, any public money…”?"
-  - id: willfully_failed_transfer_any
-    type: boolean
-    prompt: "Include “willfully failed to transfer any public money when the transfer was r…”?"
-  - id: willfully_failed_refused_disburse
-    type: boolean
-    prompt: "Include “willfully failed or refused to disburse any money that (he/she) had r…”?"
+  - id: paragraph_424a
+    type: choice
+    options:
+      - { id: o1, label: "(a)(1) took money for own or another’s use" }
+      - { id: o2, label: "(a)(2) loaned, profited from, or used money" }
+      - { id: o3, label: "(a)(3) kept a false account or made a false entry" }
+      - { id: o4, label: "(a)(4) changed, falsified, hid, or destroyed an accounting" }
+      - { id: o5, label: "(a)(5) refused or failed to disburse on demand" }
+      - { id: o6, label: "(a)(6) failed to transfer when required by law" }
+      - { id: o7, label: "(a)(7) failed or refused to disburse to an authorized person" }
+    prompt: "Element 2: which paragraph of Penal Code section 424(a) is the defendant charged under?"
   - id: element_3
     type: boolean
-    prompt: "Include element 3 (“When the defendant did so, (he/she) (knew that (h…”)?"
+    prompt: "Include element 3 (“When the defendant did so, (he/she) (knew that (h…”)? Given for § 424(a)(1), (a)(2), (a)(5), (a)(6) and (a)(7)."
+    suggest:
+      when: "paragraph_424a=o1 | paragraph_424a=o2 | paragraph_424a=o5 | paragraph_424a=o6 | paragraph_424a=o7"
+      then: true
+      else: false
   - id: knew_that_he
     type: multi
     options:
@@ -86,45 +80,59 @@ body:
         end: ":"
         and: "[AND]"
   - note: "select the element that corresponds to the paragraph of Pen. Code § 424(a) with which defendant is charged"
-  - - { note: "(a)(1)" }
-    - " "
-    - opt:
-        - "took some of that money for "
-        - { pronoun: defendant, forms: [ his, her ] }
-        - " own or someone else’s use without legal authority;"
-      if: took_some_that_money
-  - - { note: "(a)(2)" }
-    - " "
-    - opt: [ "loaned, made a profit from, or used some of that money without legal authority;" ]
-      if: loaned_made_profit_from
-  - - { note: "(a)(3)" }
-    - " "
-    - opt:
-        - "knowingly kept a false account or made a false entry or erasure in any account of the money."
-      if: knowingly_kept_false_account
-  - - { note: "(a)(4)" }
-    - " "
-    - opt:
-        - "fraudulently changed, falsified, hid, destroyed, or obliterated an accounting of that money."
-      if: fraudulently_changed_falsified_hid
-  - - { note: "(a)(5)" }
-    - " "
-    - opt:
-        - "willfully refused or failed to disburse, on demand, any public money in "
-        - { pronoun: defendant, forms: [ his, her ] }
-        - " control in response to a draft, order, or warrant drawn upon that money by competent authority;"
-      if: willfully_refused_failed_disburse
-  - - { note: "(a)(6)" }
-    - " "
-    - opt: [ "willfully failed to transfer any public money when the transfer was required by law;" ]
-      if: willfully_failed_transfer_any
-  - - { note: "(a)(7)" }
-    - " "
-    - opt:
-        - "willfully failed or refused to disburse any money that "
-        - { pronoun: defendant, forms: [ he, she ] }
-        - " had received to a person legally authorized to receive that money, despite having a legal duty to do so;"
-      if: willfully_failed_refused_disburse
+  - keepCase: true
+    p:
+      - { note: "(a)(1)" }
+      - " "
+      - opt:
+          - "took some of that money for "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " own or someone else’s use without legal authority;"
+        if: "paragraph_424a=o1"
+  - keepCase: true
+    p:
+      - { note: "(a)(2)" }
+      - " "
+      - opt: [ "loaned, made a profit from, or used some of that money without legal authority;" ]
+        if: "paragraph_424a=o2"
+  - keepCase: true
+    p:
+      - { note: "(a)(3)" }
+      - " "
+      - opt:
+          - "knowingly kept a false account or made a false entry or erasure in any account of the money."
+        if: "paragraph_424a=o3"
+  - keepCase: true
+    p:
+      - { note: "(a)(4)" }
+      - " "
+      - opt:
+          - "fraudulently changed, falsified, hid, destroyed, or obliterated an accounting of that money."
+        if: "paragraph_424a=o4"
+  - keepCase: true
+    p:
+      - { note: "(a)(5)" }
+      - " "
+      - opt:
+          - "willfully refused or failed to disburse, on demand, any public money in "
+          - { pronoun: defendant, forms: [ his, her ] }
+          - " control in response to a draft, order, or warrant drawn upon that money by competent authority;"
+        if: "paragraph_424a=o5"
+  - keepCase: true
+    p:
+      - { note: "(a)(6)" }
+      - " "
+      - opt: [ "willfully failed to transfer any public money when the transfer was required by law;" ]
+        if: "paragraph_424a=o6"
+  - keepCase: true
+    p:
+      - { note: "(a)(7)" }
+      - " "
+      - opt:
+          - "willfully failed or refused to disburse any money that "
+          - { pronoun: defendant, forms: [ he, she ] }
+          - " had received to a person legally authorized to receive that money, despite having a legal duty to do so;"
+        if: "paragraph_424a=o7"
   - note: "give element 3 when instructing on Pen. Code § 424(a)(1), (a)(2), (a)(5), (a)(6), (a)(7)"
   - elements:
       - n: "3"
@@ -150,6 +158,7 @@ body:
         end: "."
         and: "AND"
         if: element_3
+    continues: true
   - - "A person who is "
     - { em: "responsible for" }
     - " public money only needs to have some control over the money. That control does not need to be a major part of that person’s job."

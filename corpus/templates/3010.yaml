@@ -22,6 +22,7 @@ questions:
     type: choice
     options: [ { id: o1, label: an }, { id: o2, label: a } ]
     prompt: "Element 2: “…recorded the (conversation/communication), (he/she) used (an/a) (electronic amplifying/record…”: which?"
+    articleFor: electronic_amplifying_recording
   - id: electronic_amplifying_recording
     type: choice
     options: [ { id: o1, label: "electronic amplifying" }, { id: o2, label: recording } ]

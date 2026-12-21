@@ -33,10 +33,6 @@ questions:
   - id: the
     type: boolean
     prompt: "Include the bracketed “The” in Element 1: “[The] (commission of[,]/[or]…”?"
-  - id: having_having
-    type: choice
-    options: [ { id: o1, label: "Having" }, { id: o2, label: having } ]
-    prompt: "Element 1: “…solicitation to commit[,]/[or] conviction of[,]/[or] (Having/having) a juvenile petition…”: which?"
   - id: commission
     type: multi
     options:
@@ -183,7 +179,10 @@ body:
               - [ { sep: or }, " conviction of", { sep: "," } ]
               - - { sep: or }
                 - " "
-                - { choice: having_having, options: [ [ "Having" ], [ having ] ] }
+                - when:
+                    - "!the & !commission~o1 & !commission~o2 & !commission~o3 & !commission~o4 & !commission~o5"
+                    - "the | commission~o1 | commission~o2 | commission~o3 | commission~o4 | commission~o5"
+                  options: [ [ "Having" ], [ having ] ]
                 - " a juvenile petition sustained for commission of"
           - " "
           - any: any_combination_two

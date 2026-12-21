@@ -31,12 +31,39 @@ function fieldValue(path: string, input: RenderInput): string | undefined {
  * the label doesn't start with a plain word ("[or] …", "(his/her) …",
  * "___"), so no guess is made.
  */
-function chosenWords(q: Question, input: RenderInput): string | undefined {
+function chosenWords(q: Question, input: RenderInput, t?: Template): string | undefined {
   if (q.type !== "choice" && q.type !== "multi") return undefined;
+  // A linked choice takes the earlier question's answer when it maps (863:
+  // "(a/an) (operator/driver/…)" repeating element 1's list).
+  const link = t !== undefined ? linkOf(t.body, q.id) : undefined;
+  if (link !== undefined && q.type === "choice") {
+    const i = link.map.indexOf(String(input.answers[link.q]));
+    const o = i >= 0 ? q.options[i] : undefined;
+    if (o !== undefined) return /^[A-Za-z]/.test(o.label) ? o.label : undefined;
+  }
   const a = input.answers[q.id];
   const picked = Array.isArray(a) ? a : [a];
   const o = q.options.find((x) => picked.includes(x.id));
   return o !== undefined && /^[A-Za-z]/.test(o.label) ? o.label : undefined;
+}
+
+/** The `link` of a choice node asking question `id`, if any. */
+function linkOf(x: unknown, id: string): { q: string; map: string[] } | undefined {
+  if (Array.isArray(x)) {
+    for (const y of x) {
+      const l = linkOf(y, id);
+      if (l !== undefined) return l;
+    }
+    return undefined;
+  }
+  if (x === null || typeof x !== "object") return undefined;
+  const n = x as { choice?: unknown; link?: { q: string; map: string[] } };
+  if (n.choice === id && n.link !== undefined) return n.link;
+  for (const v of Object.values(x)) {
+    const l = linkOf(v, id);
+    if (l !== undefined) return l;
+  }
+  return undefined;
 }
 
 /** Suggested answers for questions that can be inferred from case data. */
@@ -65,7 +92,7 @@ export function suggestAnswers(t: Template, input: RenderInput): Record<string, 
     }
     if (q.type !== "choice" || q.articleFor === undefined) continue;
     const from = (t.questions ?? []).find((x) => x.id === q.articleFor);
-    const v = from !== undefined ? chosenWords(from, input) : fieldValue(q.articleFor, input);
+    const v = from !== undefined ? chosenWords(from, input, t) : fieldValue(q.articleFor, input);
     if (!v) continue;
     const want = article(v);
     const opt = q.options.find((o) => o.label.toLowerCase() === want);

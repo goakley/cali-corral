@@ -21,7 +21,7 @@ questions:
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
-      - { id: o3, label: "other document[s] filed with the Franchise Tax Board" }
+      - { id: o3, label: "document[s] filed with the Franchise Tax Board" }
     prompt: "“(him/her)(in preparing (his/her) (tax return[,]/[or] statement[,]/[or other] document[s] filed with the Franchise Tax…/[or] failing to file a tax…”: which? (one or more)"
   - id: in_preparing_his
     type: multi
@@ -47,7 +47,7 @@ questions:
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
-      - { id: o3, label: "other document" }
+      - { id: o3, label: "document" }
     prompt: "Element 2A: “When the defendant submitted the (tax return[,]/[or] statement[,]/[or other] document) to the Franchise Tax Board,…”: which? (one or more)"
   - id: element_2_alternative
     type: choice

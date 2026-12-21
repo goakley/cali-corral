@@ -29,11 +29,6 @@ questions:
     type: multi
     options: [ { id: o1, label: gave }, { id: o2, label: offered } ]
     prompt: "Element 1: “The defendant (gave/[or] offered) a bribe to (a/an)…”: which? (one or more)"
-  - id: a_or_an
-    type: choice
-    options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "Element 1: “The defendant (gave/[or] offered) a bribe to (a/an) (ministerial officer/employee…”: which?"
-    articleFor: ministerial_officer_government_employee
   - id: state_california_city_county
     type: choice
     options:
@@ -42,13 +37,6 @@ questions:
       - { id: o3, label: "County of ___" }
       - { id: o4, label: "___" }
     prompt: "Element 1: “…to (a/an) (ministerial officer/employee/appointee) of the (State of California/City of ______ <insert name of city>/County of ______ <insert… [or to someone acting on the…”: which?"
-  - id: officer_employee_appointee
-    type: choice
-    options:
-      - { id: o1, label: "officer’s" }
-      - { id: o2, label: "employee’s" }
-      - { id: o3, label: "appointee’s" }
-    prompt: "Element 1: “…from Pen. Code, § 67.5>)[or to someone acting on the (officer’s/employee’s/appointee’s) behalf]”: which? (also used in 1 other place)"
   - id: someone_acting_on_officer
     type: boolean
     prompt: "Include “or to someone acting on the (officer’s/employee’s/appointee’s) behalf”?"
@@ -107,7 +95,10 @@ body:
           - "The defendant "
           - { any: gave, options: [ [ gave ], [ { sep: or }, " offered" ] ] }
           - " a bribe to "
-          - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+          - when:
+              - "ministerial_officer_government_employee=o1"
+              - "ministerial_officer_government_employee=o2 | ministerial_officer_government_employee=o3"
+            options: [ a, an ]
           - " "
           - choice: ministerial_officer_government_employee
             options: [ [ "ministerial officer" ], [ employee ], [ appointee ] ]
@@ -122,16 +113,22 @@ body:
           - " "
           - opt:
               - "or to someone acting on the "
-              - choice: officer_employee_appointee
-                options: [ [ "officer’s" ], [ "employee’s" ], [ "appointee’s" ] ]
+              - when:
+                  - "ministerial_officer_government_employee=o1"
+                  - "ministerial_officer_government_employee=o2"
+                  - "ministerial_officer_government_employee=o3"
+                options: [ "officer’s", "employee’s", "appointee’s" ]
               - " behalf"
             if: someone_acting_on_officer
         end: ";"
       - n: "2"
         text:
           - "The defendant acted with the corrupt intent to unlawfully influence that "
-          - choice: officer_employee_appointee
-            options: [ [ "officer’s" ], [ "employee’s" ], [ "appointee’s" ] ]
+          - when:
+              - "ministerial_officer_government_employee=o1"
+              - "ministerial_officer_government_employee=o2"
+              - "ministerial_officer_government_employee=o3"
+            options: [ "officer’s", "employee’s", "appointee’s" ]
           - " official "
           - any: act
             options:

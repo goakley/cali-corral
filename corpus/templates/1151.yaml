@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised April 2011, February 2012, August 2012, February 2015, April 2020, March 2021"
   body_sha256: "a5f8f75c008b7440ccc6272c97972b6226fbf3f101fa5abc716e5224d379cde9"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "The conjunction before element 2 is printed without brackets (“AND / 2.”) while optional element 3 carries its own (“[AND / 3. …]”), so with element 3 the list reads “1. …; AND 2. …; AND 3. …”. Reproduced as printed."
+    evidence: "calcrim-2026, PDF pp. 998–1001, elements 2 and 3"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -234,6 +240,7 @@ body:
           - choice: q_16_years_old_older
             options: [ [ "16 years old or older" ], [ "under the age of 16" ] ]
           - " at the time the defendant acted"
+          - { erratum: e1 }
         end: "."
         and: "AND"
         if: element_3

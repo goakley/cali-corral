@@ -216,9 +216,12 @@ def paragraphs(lines: list[Line], margins: dict[int, float]) -> list[Paragraph]:
                 # line that ends mid-phrase continues it (640: "…not guilty of
                 # first" / "degree murder and…"). After punctuation, a dedent
                 # still starts a paragraph (2842: "…for 2024," / "then you must").
+                # A blank continues it too (3408: "…not guilty of" / "______
+                # <insert charged crime>.").
                 mid_phrase = (
-                    ln.text[:1].islower()
+                    (ln.text[:1].islower() or ln.text.startswith("_"))
                     and prev.text[-1:].isalnum()
+                    and not prev.text.isupper()
                     and not re.match(r"^[a-z]\.\s", ln.text)
                 )
                 if rel_new < rel_prev - 5 and not mid_phrase:

@@ -2313,3 +2313,92 @@ describe("pronouns and verbs made plural by a switch (3261)", () => {
     expect(r.missingFields).toEqual([]);
   });
 });
+
+describe("italic connectors: “(*great bodily harm*/[*or*] *death*)” (821)", () => {
+  const t = tpl(
+    [
+      [
+        "likely to produce ",
+        {
+          any: "harm",
+          options: [[{ em: "harm" }], [{ sep: "or", italic: true }, " ", { em: "death" }]],
+        },
+        ".",
+      ],
+    ],
+    [multiQ("harm", "o1", "o2")],
+  );
+
+  it("validates and round-trips the italic connector", () => {
+    expect(validateTemplate(t)).toEqual([]);
+    expect(renderSource(t)).toEqual(["likely to produce (*harm*/[*or*] *death*)."]);
+  });
+
+  it("prints the connector in italics", () => {
+    const r = render(t, { answers: { harm: ["o1", "o2"] }, people: {} });
+    expect(toPlainText(r)).toBe("Likely to produce harm or death.");
+    expect(r.blocks[0]!.runs.find((x) => x.text === "or")?.em).toBe(true);
+  });
+});
+
+describe("numbered lists", () => {
+  it("keep their printed lowercase with keepCase (1160)", () => {
+    const t = tpl([
+      ["A trailer is a vehicle that"],
+      {
+        keepCase: true,
+        elements: [
+          { n: "1", text: ["has wheels"], end: ";" },
+          { n: "2", text: ["is towed"], end: ".", and: "AND" },
+        ],
+      },
+    ]);
+    expect(validateTemplate(t)).toEqual([]);
+    expect(jury(t, {})).toBe(
+      "A trailer is a vehicle that\n\n1. has wheels;\n\nAND\n\n2. is towed.",
+    );
+  });
+
+  it("continue past lowercase paragraphs that finish an element (2765)", () => {
+    const t = tpl(
+      [
+        {
+          elements: [
+            { n: "1", text: ["One"], end: ";" },
+            { n: "2", text: ["While acting"], end: ":", and: "[AND]" },
+          ],
+        },
+        { keepCase: true, p: [{ opt: ["took money;"], if: "a" }] },
+        {
+          elements: [{ n: "3", text: ["Three"], end: ".", and: "AND", if: "three" }],
+          continues: true,
+        },
+      ],
+      [bool("a"), bool("three")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(jury(t, { answers: { a: true, three: true } })).toBe(
+      "1. One;\n\n2. While acting:\n\ntook money;\n\nAND\n\n3. Three.",
+    );
+    expect(jury(t, { answers: { a: true, three: false } })).toBe(
+      "1. One;\n\nAND\n\n2. While acting:\n\ntook money;",
+    );
+  });
+
+  it("number whole alternative sets from the group's start (1820)", () => {
+    const set = (w: string) => ({
+      elements: [
+        { n: "1", text: [`${w} one`], end: ";" },
+        { n: "2", text: [`${w} two`], end: ".", and: "AND" },
+      ],
+    });
+    const t = tpl(
+      [{ elements: [{ alt: "alt", options: [set("A"), set("B")], or: "[OR]" }] }],
+      [multiQ("alt", "o1", "o2")],
+    );
+    expect(validateTemplate(t)).toEqual([]);
+    expect(jury(t, { answers: { alt: ["o1", "o2"] } })).toBe(
+      "1. A one;\n\nAND\n\n2. A two.\n\nOR\n\n1. B one;\n\nAND\n\n2. B two.",
+    );
+  });
+});

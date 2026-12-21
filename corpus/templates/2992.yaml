@@ -19,6 +19,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Element 3: “[(a/an)](book[,]/[or] paper[,]/[or]…”: which?"
+    articleFor: book
   - id: a_an
     type: boolean
     prompt: "Include the bracketed “(a/an)” in Element 3: “The place contained [(a/an)] (book[,]/[or] paper[,]/[or]…”?"

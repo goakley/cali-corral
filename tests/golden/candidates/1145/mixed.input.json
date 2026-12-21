@@ -2,41 +2,40 @@
   "answers": {
     "in_count": true,
     "in_violation_penal_code": false,
-    "an": false,
-    "an_2": false,
+    "an": true,
+    "an_2": true,
     "as_used_here": true,
-    "m_m": "o2",
     "film": [
+      "o2",
+      "o4",
+      "o6",
+      "o8"
+    ],
+    "matter_includes_digitally_altered": true,
+    "matter_does_not_include": false,
+    "matter_does_not_include_2": true,
+    "matter_does_not_have": false,
+    "control_over_it": [
+      "o1"
+    ],
+    "person_does_not_have": false,
+    "two_more_people_may": true,
+    "under_law_person_becomes": false,
+    "sexual_intercourse": [
       "o1",
       "o3",
-      "o5",
-      "o7",
-      "o9"
+      "o5"
     ],
-    "matter_includes_digitally_altered": false,
-    "matter_does_not_include": true,
-    "matter_does_not_include_2": false,
-    "matter_does_not_have": true,
-    "control_over_it": [
-      "o2"
-    ],
-    "person_does_not_have": true,
-    "two_more_people_may": false,
-    "under_law_person_becomes": true,
-    "sexual_intercourse": [
-      "o2",
-      "o4"
-    ],
-    "as_charged_in_count": true,
-    "if_you_find_defendant": false,
-    "you_must_decide_whether": true,
-    "prove_prior_conviction_allegation": false,
-    "prove_multiple_images_allegation": true,
-    "prove_sexual_sadism_sexual": false,
-    "image_plural": true,
-    "work_plural": false,
-    "count_plural": true,
-    "allegation_plural": false
+    "as_charged_in_count": false,
+    "if_you_find_defendant": true,
+    "you_must_decide_whether": false,
+    "prove_prior_conviction_allegation": true,
+    "prove_multiple_images_allegation": false,
+    "prove_sexual_sadism_sexual": true,
+    "image_plural": false,
+    "work_plural": true,
+    "count_plural": false,
+    "allegation_plural": true
   },
   "people": {
     "defendant": {

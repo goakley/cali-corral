@@ -11,8 +11,10 @@
     "possessed_in_passenger_driver": "o7",
     "another_person": true,
     "element_5": true,
-    "or": true,
-    "passenger_driver": "o2",
+    "passenger_driver": [
+      "o1",
+      "o2"
+    ],
     "driver": [
       "o1",
       "o2"

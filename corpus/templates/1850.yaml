@@ -17,6 +17,10 @@ questions:
   - id: a
     type: boolean
     prompt: "Include the bracketed “a” in “[A *penal institution* includes [a] (city jail/county jail/state…”?"
+    suggest:
+      when: "city_jail_county_jail=o1 | city_jail_county_jail=o2 | city_jail_county_jail=o3 | city_jail_county_jail=o5"
+      then: true
+      else: false
   - id: city_jail_county_jail
     type: choice
     options:

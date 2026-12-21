@@ -7,7 +7,7 @@ source:
   file: "calcrim-2026"
   release: "2026-10"
   revision_line: "New January 2006; Revised April 2008"
-  body_sha256: "a48c0aec68b08c2b92d018cd07ff22844514788cd446fc043c70c3103a5b2d80"
+  body_sha256: "68a140b552c26197c20ffe4d29331562d97a3cd2dce547d8fa259f6b8ce3f064"
 review: "machine-checked"
 questions:
   - { id: his_her_agent, type: boolean, prompt: "Include “or (his/her) agent”?" }
@@ -46,6 +46,7 @@ body:
     - { agree: defendant, sg: was, pl: were }
     - " entrapped, you must find "
     - { pronoun: defendant, forms: [ him, her ] }
-    - " not guilty of"
-  - [ { field: "text.charged_crime", hint: "insert charged crime" }, "." ]
+    - " not guilty of "
+    - { field: "text.charged_crime", hint: "insert charged crime" }
+    - "."
 people: { officer: { label: "Officer" } }

@@ -25,43 +25,41 @@
     "sell_distribute_distribute_show": "o3",
     "for_money_other_commercial": true,
     "as_used_here": false,
-    "m_m": "o1",
-    "you_may_consider_evidence": false,
+    "you_may_consider_evidence": true,
     "all_persons_under": [
-      "o1"
-    ],
-    "matter_is_not_considered": false,
-    "depiction_nudity_by_itself": true,
-    "depiction_sexual_activity_by": false,
-    "sexual_intercourse": [
-      "o1",
-      "o3",
-      "o5"
-    ],
-    "distribute_means_transfer_possession": false,
-    "commercial_benefit_means_receipt": true,
-    "person_accused_committing_this": false,
-    "production": [
-      "o1",
-      "o3",
-      "o5"
-    ],
-    "in_deciding_matter_nature": false,
-    "also": true,
-    "in_deciding_whether_matter": false,
-    "in_deciding_whether_applying": true,
-    "if_it_appears_from": false,
-    "two_more_people_may": true,
-    "control_over_it": [
       "o2"
     ],
-    "another_person_other_people": "o1",
-    "person_does_not_have": false,
-    "person_who_possesses_obscene": true,
-    "defendant_is_not_guilty": false,
-    "agent": true,
-    "person_is_agent_law": false,
-    "defendant_is_not_guilty_2": true
+    "matter_is_not_considered": true,
+    "depiction_nudity_by_itself": false,
+    "depiction_sexual_activity_by": true,
+    "sexual_intercourse": [
+      "o2",
+      "o4"
+    ],
+    "distribute_means_transfer_possession": true,
+    "commercial_benefit_means_receipt": false,
+    "person_accused_committing_this": true,
+    "production": [
+      "o2",
+      "o4",
+      "o6"
+    ],
+    "in_deciding_matter_nature": true,
+    "also": false,
+    "in_deciding_whether_matter": true,
+    "in_deciding_whether_applying": false,
+    "if_it_appears_from": true,
+    "two_more_people_may": false,
+    "control_over_it": [
+      "o1"
+    ],
+    "another_person_other_people": "o2",
+    "person_does_not_have": true,
+    "person_who_possesses_obscene": false,
+    "defendant_is_not_guilty": true,
+    "agent": false,
+    "person_is_agent_law": true,
+    "defendant_is_not_guilty_2": false
   },
   "people": {
     "defendant": {

@@ -15,6 +15,11 @@ errata:
     note: "The sentence's period is printed inside the last alternative (“(cannabis[,]/[or] concentrated cannabis[,]/[or] cannabis products.)”), so without “cannabis products” the sentence has no period before “If the People have not met this burden…”. Reproduced as printed."
     evidence: "calcrim-2026, PDF pp. 2378–2381, burden paragraph"
     status: confirmed
+  - id: e2
+    kind: punctuation
+    note: "The sentence's period is printed inside the optional phrase (“no more than 28.5 grams of cannabis [that is not in the form of concentrated cannabis.]]”), so without that phrase the item has no period. Reproduced as printed."
+    evidence: "calcrim-2026, PDF pp. 2378–2381, list item “(Possess[,]/…) …, without receiving compensation, no more than 28.5 grams of cannabis …”"
+    status: confirmed
 questions:
   - id: possess
     type: multi
@@ -112,6 +117,7 @@ body:
             - [ { sep: or }, " give away to persons 21 years of age or older" ]
         - ", without receiving compensation, no more than 28.5 grams of cannabis "
         - { opt: [ "that is not in the form of concentrated cannabis." ], if: that_is_not_in }
+        - { erratum: e2, if: "!that_is_not_in" }
       if: possess_process_transport_purchase
   - - opt:
         - any: possess

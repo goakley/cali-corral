@@ -54,11 +54,6 @@ questions:
   - id: it_is_not_necessary
     type: boolean
     prompt: "Include “It is not necessary that anyone actually be defrauded or actually suf…”?"
-  - id: a_or_an
-    type: choice
-    options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "“…by demanding payment under a contract of insurance for (a/an) ((loss/[or] injury)/health-ca…”: which?"
-    articleFor: same_loss_injury_payment
   - id: claim_for_payment_health
     type: boolean
     prompt: "Include “A claim for payment of a health-care benefit includes a claim submitt…”?"
@@ -128,7 +123,8 @@ body:
   - - "A person "
     - { em: "presents a claim for payment" }
     - " by demanding payment under a contract of insurance for "
-    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - when: [ "same_loss_injury_payment=o2 | loss~o1", "same_loss_injury_payment=o1 & !loss~o1" ]
+      options: [ a, an ]
     - " "
     - choice: same_loss_injury_payment
       options: [ [ { any: loss, options: [ [ loss ], [ { sep: or }, " injury" ] ] } ], [ "health-care benefit" ] ]

@@ -42,7 +42,7 @@ questions:
       - { id: o3, label: conveyance }
       - { id: o4, label: "court judgment" }
       - { id: o5, label: "officer’s return to a court’s process" }
-      - { id: o6, label: "other legal writing that the law accepts as evidence" }
+      - { id: o6, label: "legal writing that the law accepts as evidence" }
     prompt: "Element 2: “That document was [a record of] (a/an) (will[,]/codicil[,]/conveyance[,]/[or] court judgment[,]/[or] officer’s return to a…”: which? (one or more)"
   - id: altered_2
     type: multi

@@ -10,18 +10,10 @@ source:
   body_sha256: "be2178cc9eecd9318b7f24845d3cba2a0410f430974a460d0f99f12cb055604c"
 review: "machine-checked"
 questions:
-  - id: manslaughter_manslaughter
-    type: choice
-    options: [ { id: o1, label: "Manslaughter" }, { id: o2, label: manslaughter } ]
-    prompt: "“(Murder/[and] (Manslaughter/manslaughter))(is/are)[a][s](murder/[and]…”: which?"
   - id: murder
     type: multi
     options: [ { id: o1, label: "Murder" }, { id: o2, label: "(Manslaughter/manslaughter)" } ]
     prompt: "“Homicide is the killing of one human being by another. (Murder/[and] (Manslaughter/manslaughter)) (is/are) [a] type[s] of…”: which? (one or more)"
-  - id: is_are
-    type: choice
-    options: [ { id: o1, label: is }, { id: o2, label: are } ]
-    prompt: "“…by another. (Murder/[and] (Manslaughter/manslaughter)) (is/are) [a] type[s] of homicide. The…”: which?"
   - id: a
     type: boolean
     prompt: "Include the bracketed “a” in “…(Murder/[and] (Manslaughter/manslaughter)) (is/are) [a] type[s] of homicide. The…”?"
@@ -45,7 +37,7 @@ questions:
   - id: type_plural
     type: boolean
     prompt: "Include the “s” in “type[s]”?"
-    suggest: { when: "is_are=o2", then: true, else: false }
+    suggest: { when: "murder~o1 & murder~o2", then: true, else: false }
 body:
   - - "Homicide is the killing of one human being by another. "
     - any: murder
@@ -53,9 +45,9 @@ body:
         - [ "Murder" ]
         - - { sep: and }
           - " "
-          - { choice: manslaughter_manslaughter, options: [ [ "Manslaughter" ], [ manslaughter ] ] }
+          - { when: [ "!murder~o1", "murder~o1" ], options: [ [ "Manslaughter" ], [ manslaughter ] ] }
     - " "
-    - { choice: is_are, options: [ [ is ], [ are ] ] }
+    - { when: [ "!murder~o1 | !murder~o2", "murder~o1 & murder~o2" ], options: [ is, are ] }
     - " "
     - { opt: [ a ], if: a }
     - " type"

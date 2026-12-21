@@ -23,10 +23,6 @@ questions:
     prompt: "Include the bracketed “an” in Element 3: “The defendant knew that the matter contained [an] image[s] of a minor…”?"
     suggest: { when: image_plural, then: false, else: true }
   - { id: as_used_here, type: boolean, prompt: "Include “As used here,”?" }
-  - id: m_m
-    type: choice
-    options: [ { id: o1, label: "M" }, { id: o2, label: m } ]
-    prompt: "“[As used here, ](*M*/*m*)*atter* means any visual…”: which?"
   - id: film
     type: multi
     options:
@@ -129,7 +125,7 @@ body:
         end: "."
         and: "AND"
   - - { opt: [ "As used here, " ], if: as_used_here }
-    - { choice: m_m, options: [ [ { em: "M" } ], [ { em: m } ] ] }
+    - { when: [ "!as_used_here", as_used_here ], options: [ [ { em: "M" } ], [ { em: m } ] ] }
     - { em: atter }
     - " means any visual work"
     - { opt: [ s ], if: work_plural }

@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006; Revised April 2010, February 2025"
   body_sha256: "fbb55aee54bd5ce27bbb2c6b3e3541610a2466acf681a82f34fc8f1323f8c38c"
 review: "machine-checked"
+people: { other_person: { label: "The injured person" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: in_violation_penal_code
@@ -128,7 +129,7 @@ body:
       - n: "6"
         text:
           - "Put out someone’s eye or injure someone’s eye in a way that would so significantly reduce "
-          - { pronoun: defendant, forms: [ his, her ] }
+          - { pronoun: other_person, forms: [ his, her ] }
           - " ability to see that the eye would be useless for the purpose of ordinary sight"
         end: "."
         and: "[OR]"

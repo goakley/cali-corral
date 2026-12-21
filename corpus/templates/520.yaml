@@ -77,10 +77,6 @@ questions:
   - id: fetus_is_unborn_human
     type: boolean
     prompt: "Include “A fetus is an unborn human being that has progressed beyond the embry…”?"
-  - id: a_or_a
-    type: choice
-    options: [ { id: o1, label: "A" }, { id: o2, label: a } ]
-    prompt: "“[(An act/[or] (A/a) failure to act) causes death…”: which? (also used in 1 other place)"
   - id: act_2
     type: multi
     options: [ { id: o1, label: "An act" }, { id: o2, label: "(A/a) failure to act" } ]
@@ -244,7 +240,10 @@ body:
         - any: act_2
           options:
             - [ "An act" ]
-            - [ { sep: or }, " ", { choice: a_or_a, options: [ [ "A" ], [ a ] ] }, " failure to act" ]
+            - - { sep: or }
+              - " "
+              - { when: [ "!act_2~o1", "act_2~o1" ], options: [ [ "A" ], [ a ] ] }
+              - " failure to act"
         - " causes death if the death is the direct, natural, and probable consequence of the "
         - { any: act, options: [ [ act ], [ { sep: or }, " failure to act" ] ] }
         - " and the death would not have happened without the "
@@ -258,7 +257,10 @@ body:
         - any: act_2
           options:
             - [ "An act" ]
-            - [ { sep: or }, " ", { choice: a_or_a, options: [ [ "A" ], [ a ] ] }, " failure to act" ]
+            - - { sep: or }
+              - " "
+              - { when: [ "!act_2~o1", "act_2~o1" ], options: [ [ "A" ], [ a ] ] }
+              - " failure to act"
         - " causes death only if it is a substantial factor in causing the death. A "
         - { em: "substantial factor" }
         - " is more than a trivial or remote factor. However, it does not need to be the only factor that causes the death."

@@ -133,13 +133,17 @@ export function render(t: Template, input: RenderInput, mode: Mode = "jury"): Re
 /**
  * Whether a continuing list with included items follows body[i] within the
  * same run of lists (2140: "(c) …:" / bullets / "(d) …", the bullets don't
- * end the elements when (d) or (e) is given).
+ * end the elements when (d) or (e) is given). Notes and lowercase paragraphs
+ * that finish an element (2765) may come between.
  */
 function continuedAfter(body: Block[], i: number, ctx: Ctx): string | false {
   if (!endsWithList(body[i])) return false;
   for (let k = i + 1; k < body.length; k++) {
     const b = body[k];
     if (typeof b === "object" && !Array.isArray(b) && "note" in b) continue;
+    // A lowercase paragraph finishes the element before it (2765: "2. …:" /
+    // "<(a)(1)> [took …;]" / "[AND 3. …]"), so the list may still continue.
+    if (typeof b === "object" && !Array.isArray(b) && "p" in b && b.keepCase) continue;
     const list = continuingList(b, ctx);
     if (list === false) return false;
     if (list !== undefined) return list;
@@ -378,6 +382,7 @@ function renderBlock(b: Block, ctx: Ctx, out: RenderedBlock[]): void {
       out,
       b.prefix,
       b.continues === true,
+      b.keepCase === true,
     );
     return;
   }
@@ -444,6 +449,7 @@ function renderElements(
   out: RenderedBlock[],
   prefix?: string,
   continues = false,
+  keepCase = false,
 ): void {
   const depth = prefix !== undefined || style === "bullet" ? 3 : style === "number" ? 1 : 2;
   // A list that ends just before a continuing list doesn't end the elements;
@@ -532,7 +538,7 @@ function renderElements(
               ? "•"
               : undefined);
     if (l !== undefined) b.label = l;
-    if (style === "paren") b.keepCase = true;
+    if (style === "paren" || keepCase) b.keepCase = true;
     out.push(b);
   };
   positions.forEach((p, idx) => {
@@ -609,19 +615,28 @@ function renderElements(
       });
       return;
     }
-    n++;
+    // Alternatives of one position share its number ("5A. … OR 5B."); an
+    // alternative that is a whole numbered set ("1. … 2. … AND 3." OR "1. …",
+    // 1820) counts up from it.
+    const start = n + 1;
     p.selected.forEach((oi, j) => {
       if (j > 0 && !together)
         out.push({ kind: "conj", depth, runs: [{ text: unbracket(g.or ?? "OR") }] });
-      g.options[oi]!.elements.forEach((e, k) => {
+      const els = g.options[oi]!.elements;
+      const set = els.length > 1 && els.every((e, k) => e.n === String(Number(els[0]!.n) + k));
+      els.forEach((e, k) => {
         inner(e, k);
+        const m = set ? start + k : start;
+        n = Math.max(n, m);
         push(
           e,
-          n,
-          isFinal(oi, k),
-          style === "alpha" || style === "upper"
-            ? letterLabel(style, n, e.n)
-            : `${n}${e.n.replace(/^\d+/, "").replace(/^\[([A-Z])\]$/, "$1")}`,
+          m,
+          set ? last && k === els.length - 1 : isFinal(oi, k),
+          set
+            ? undefined
+            : style === "alpha" || style === "upper"
+              ? letterLabel(style, m, e.n)
+              : `${m}${e.n.replace(/^\d+/, "").replace(/^\[([A-Z])\]$/, "$1")}`,
         );
       });
     });
@@ -950,7 +965,7 @@ function anyNode(n: AnyNode, ctx: Ctx): Run[] {
     if (rank > 0) {
       runs.push(textRun(" ", origin));
       if (word !== undefined && (!hasComma || rank === count - 1))
-        runs.push(textRun(wordOf(word, ctx).trim() + " ", origin));
+        runs.push(textRun(wordOf(word, ctx).trim(), origin, word.italic), textRun(" ", origin));
     }
     runs.push(...inlines(opt, ctx, origin, { rank, count, hasCommaSeps: hasComma }));
     // A gap with its own "(,/;)" question takes its separator whenever

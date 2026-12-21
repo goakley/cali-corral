@@ -267,3 +267,65 @@ describe("a/an from the chosen words (863)", () => {
     expect(s({ who: ["other"] })).toEqual({});
   });
 });
+
+describe("articleFor a linked choice (863)", () => {
+  const t = {
+    schema: 1,
+    id: "999",
+    title: "Test",
+    source: { file: "x", release: "x", revision_line: "x", body_sha256: "0".repeat(64) },
+    review: "machine-checked",
+    questions: [
+      {
+        id: "role",
+        type: "choice",
+        options: [
+          { id: "o1", label: "operator" },
+          { id: "o2", label: "driver" },
+        ],
+      },
+      {
+        id: "a_an",
+        type: "choice",
+        options: [
+          { id: "o1", label: "a" },
+          { id: "o2", label: "an" },
+        ],
+        articleFor: "role_2",
+      },
+      {
+        id: "role_2",
+        type: "choice",
+        options: [
+          { id: "o1", label: "operator" },
+          { id: "o2", label: "driver" },
+        ],
+      },
+    ],
+    body: [
+      ["The ", { choice: "role", options: [["operator"], ["driver"]] }, "."],
+      [
+        "As ",
+        { choice: "a_an", options: [["a"], ["an"]] },
+        " ",
+        {
+          choice: "role_2",
+          options: [["operator"], ["driver"]],
+          link: { q: "role", map: ["o1", "o2"] },
+        },
+        ".",
+      ],
+    ],
+  } as unknown as Template;
+
+  it("validates", () => {
+    expect(validateTemplate(t)).toEqual([]);
+  });
+
+  it("follows the earlier answer, not the linked question's own stale one", () => {
+    expect(suggestAnswers(t, { answers: { role: "o1", role_2: "o2" }, people: {} }).a_an).toBe(
+      "o2",
+    );
+    expect(suggestAnswers(t, { answers: { role: "o2" }, people: {} }).a_an).toBe("o1");
+  });
+});

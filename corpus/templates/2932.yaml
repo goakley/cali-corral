@@ -19,7 +19,7 @@ questions:
     options:
       - { id: o1, label: "dwelling house" }
       - { id: o2, label: apartment }
-      - { id: o3, label: "other residential place" }
+      - { id: o3, label: "residential place" }
     prompt: "Element 1: “…defendant willfully entered or remained in a noncommercial (dwelling house[,]/[or] apartment[,]/[or other] residential place) belonging to someone else”: which? (one or more)"
   - id: owner
     type: multi

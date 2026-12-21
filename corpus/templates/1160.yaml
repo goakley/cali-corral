@@ -147,7 +147,8 @@ body:
         - " is "
         - { opt: [ also ], if: also }
         - " a park trailer that is intended for human habitation for recreational or seasonal use only and"
-      - elements:
+      - keepCase: true
+        elements:
           - { n: "1", text: [ "has a floor area of no more than 400 square feet" ], end: ";" }
           - { n: "2", text: [ "is not more than 14 feet wide" ], end: ";" }
           - { n: "3", text: [ "is built on a single chassis" ], end: ";" }

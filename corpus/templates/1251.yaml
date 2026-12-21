@@ -9,6 +9,7 @@ source:
   revision_line: "New January 2006"
   body_sha256: "9c0a41a3eb28c115417168ae63c6c1d5d6c1b210a93b663a43d8ce8e3fb1c982"
 review: "machine-checked"
+people: { custodian: { label: "The lawful custodian" } }
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: custody
@@ -84,7 +85,7 @@ body:
             options:
               - - "deprived a lawful custodian of "
                 - choice: his_her_its
-                  options: [ [ { pronoun: defendant, forms: [ his, her ], bare: true } ], [ its ] ]
+                  options: [ [ { pronoun: custodian, forms: [ his, her ], bare: true } ], [ its ] ]
                 - " right to custody"
               - [ { sep: or }, " deprived a person of a lawful right to visitation" ]
         end: "."

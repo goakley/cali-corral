@@ -16,6 +16,11 @@ errata:
     evidence: "calcrim-2026, PDF p. 987, line 33 (“6. The defendant knew[, or reasonably should have known, based on”)"
     status: confirmed
     audience: internal
+  - id: e2
+    kind: punctuation
+    note: "The sentence's period is printed inside the insert note (“______ <insert type of material described in Pen. Code, § 311.4.>”), so once the blank is filled in the sentence has no period. Reproduced as printed."
+    evidence: "calcrim-2026, PDF pp. 987–989, definition of “matter”"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - { id: in_violation, type: boolean, prompt: "Include “in violation of ___”?" }
@@ -63,10 +68,6 @@ questions:
     type: boolean
     prompt: "Include element 7 (“When the defendant acted, (he/she) intended that…”)?"
   - { id: as_used_here, type: boolean, prompt: "Include “As used here,”?" }
-  - id: m_m
-    type: choice
-    options: [ { id: o1, label: "M" }, { id: o2, label: m } ]
-    prompt: "“[As used here, ](*M*/*m*)*atter* means any…”: which?"
   - id: in_which_all
     type: multi
     options:
@@ -205,11 +206,12 @@ body:
         and: "AND"
         if: element_7
   - - { opt: [ "As used here, " ], if: as_used_here }
-    - { choice: m_m, options: [ [ { em: "M" } ], [ { em: m } ] ] }
+    - { when: [ "!as_used_here", as_used_here ], options: [ [ { em: "M" } ], [ { em: m } ] ] }
     - { em: atter }
     - " means any representation of information, data, or image, including any "
     - field: "text.type_material_described_in"
       hint: "insert type of material described in Pen. Code, § 311.4."
+    - { erratum: e2 }
     - " "
     - opt:
         - "For the purpose of this instruction "

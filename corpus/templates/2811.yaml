@@ -31,7 +31,7 @@ questions:
     options:
       - { id: o1, label: "tax return" }
       - { id: o2, label: statement }
-      - { id: o3, label: "other document" }
+      - { id: o3, label: "document" }
     prompt: "“…making and signing (a/an) (false/[or] inaccurate) (tax return[,]/[or] statement[,]/[or other] document) provided to the Franchise…”: which? (one or more) (also used in 4 other places)"
   - id: in_violation_revenue_taxation
     type: boolean
@@ -48,7 +48,7 @@ questions:
     options:
       - { id: o1, label: return }
       - { id: o2, label: statement }
-      - { id: o3, label: "other document" }
+      - { id: o3, label: "document" }
     prompt: "“…reasonable doubt that the defendant’s name is signed to a (return[,]/[or] statement[,]/[or other] document) filed with the Franchise Tax…”: which? (one or more)"
   - id: a_or_an_2
     type: choice

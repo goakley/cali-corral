@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised June 2007"
   body_sha256: "6b2fc7eb8b4ee7f9e0099623bf6ed98d88b37c1696e4a7b9d5e107d1c87bbfb6"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The sentence “The People must prove beyond a reasonable doubt that the defendant (failed to report income/[or] owed [additional] taxes)” is printed with no period. Reproduced as printed."
+    evidence: "calcrim-2026, PDF pp. 2036–2038, paragraph “The People do not have to prove the exact amount…”"
+    status: confirmed
 questions:
   - { id: in_count, type: boolean, prompt: "Include “in Count ___”?" }
   - id: file_tax_return
@@ -121,6 +127,7 @@ body:
           options:
             - [ "failed to report income" ]
             - [ { sep: or }, " owed ", { opt: [ additional ], if: additional }, " taxes" ]
+        - { erratum: e1 }
       if: people_do_not_have
   - - opt:
         - "The People do not have to prove that the "

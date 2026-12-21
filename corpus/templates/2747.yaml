@@ -39,6 +39,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Element 1: “…assisted in (bringing/sending))[(a/an)](firearm[,]/[or] deadly…”: which?"
+    articleFor: firearm
   - id: a_an
     type: boolean
     prompt: "Include the bracketed “(a/an)” in Element 1: “…(brought/sent/[or] assisted in (bringing/sending)) [(a/an)] (firearm[,]/[or] deadly…”? (also used in 1 other place)"
@@ -62,6 +63,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Element 3: “[(a/an)](firearm[,]/[or] deadly…”: which?"
+    articleFor: firearm_2
   - id: firearm_2
     type: multi
     options:

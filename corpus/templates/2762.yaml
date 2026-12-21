@@ -35,7 +35,7 @@ questions:
     options:
       - { id: o1, label: sheriff }
       - { id: o2, label: marshal }
-      - { id: o3, label: "other (police agency/peace officer)" }
+      - { id: o3, label: "(police agency/peace officer)" }
     prompt: "Element 1: “…ordered (him/her) placed into the custody of a (sheriff[,]/[or] marshal[,]/[or other] (police agency/peace officer))”: which? (one or more)"
   - id: element_1_alternative
     type: choice
@@ -50,7 +50,7 @@ questions:
     options:
       - { id: o1, label: sheriff }
       - { id: o2, label: marshal }
-      - { id: o3, label: "other (police agency/peace officer)" }
+      - { id: o3, label: "(police agency/peace officer)" }
     prompt: "Element 2: “…(escaped/[or] attempted to escape) from the custody of the (sheriff[,]/marshal[,]/[or other] (police agency/peace officer))”: which? (one or more)"
   - id: sworn_member_authorized_by
     type: boolean

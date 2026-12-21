@@ -22,13 +22,10 @@ questions:
     type: choice
     options: [ { id: o1, label: killed }, { id: o2, label: "attempted to kill" } ]
     prompt: "“…murder/[or] attempted voluntary manslaughter) if (he/she) (killed/attempted to kill) someone while preserving the…”: which?"
-  - id: a_or_an
-    type: choice
-    options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "“…to kill) someone while preserving the peace. Such (a/an) [attempted] killing is…”: which?"
   - id: attempted
     type: boolean
     prompt: "Include the bracketed “attempted” in “…to kill) someone while preserving the peace. Such (a/an) [attempted] killing is justified, and…”? (also used in 4 other places)"
+    suggest: { when: "killed_attempted_kill=o2", then: true, else: false }
   - id: suppressing_riot_keeping_preserving
     type: choice
     options:
@@ -62,7 +59,7 @@ body:
     - " "
     - { choice: killed_attempted_kill, options: [ [ killed ], [ "attempted to kill" ] ] }
     - " someone while preserving the peace. Such "
-    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - { when: [ "!attempted", attempted ], options: [ a, an ] }
     - " "
     - { opt: [ attempted ], if: attempted }
     - " killing is justified, and therefore not unlawful, if:"

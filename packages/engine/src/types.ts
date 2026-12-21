@@ -162,6 +162,8 @@ export interface SepNode {
    * unlawfully causing a fire)").
    */
   punct?: string;
+  /** The connector is printed in italics, "[*or*]", as in a defined phrase (821, 2502). */
+  italic?: true;
 }
 
 /**
@@ -412,6 +414,12 @@ export interface ElementsBlock {
    * sub-list's last item doesn't end the elements when this list has items.
    */
   continues?: true;
+  /**
+   * The items finish the sentence before the list and keep their printed
+   * lowercase start (1160: "… for recreational or seasonal use only and" /
+   * "1. has a floor area …").
+   */
+  keepCase?: true;
 }
 
 export type ElementItem = Element | NoteBlock | ElementGroup | RepeatElements;

@@ -14,7 +14,7 @@ questions:
   - id: great_bodily_harm
     type: multi
     options: [ { id: o1, label: "great bodily harm" }, { id: o2, label: death } ]
-    prompt: "“…[in Count ______] with child abuse likely to produce (great bodily harm/[or] death) [in violation of Penal Code…”: which? (one or more) (also used in 2 other places)"
+    prompt: "“…[in Count ______] with child abuse likely to produce (great bodily harm/[or] death) [in violation of Penal Code…”: which? (one or more) (also used in 3 other places)"
   - id: in_violation_penal_code
     type: boolean
     prompt: "Include “in violation of Penal Code section 273a(a)”?"
@@ -46,13 +46,6 @@ questions:
   - id: element_4
     type: boolean
     prompt: "Include element 4 (“The defendant did not act while reasonably discip…”)?"
-  - id: or
-    type: boolean
-    prompt: "Include the bracketed “*or*” in “*likely to produce*(*great bodily harm*/[*or*] *death*)(great bodily…”?"
-  - id: great_bodily_harm_death
-    type: choice
-    options: [ { id: o1, label: "great bodily harm" }, { id: o2, label: "[or] death" } ]
-    prompt: "“The phrase *likely to produce* (*great bodily harm*/[*or*] *death*) means the probability of…”: which?"
   - id: under_law_person_becomes
     type: boolean
     prompt: "Include “Under the law, a person becomes one year older as soon as the first m…”?"
@@ -141,8 +134,8 @@ body:
   - - "The phrase "
     - { em: "likely to produce" }
     - " "
-    - choice: great_bodily_harm_death
-      options: [ [ { em: "great bodily harm" } ], [ { opt: [ { em: or } ], if: or }, " ", { em: death } ] ]
+    - any: great_bodily_harm
+      options: [ [ { em: "great bodily harm" } ], [ { sep: or, italic: true }, " ", { em: death } ] ]
     - " means the probability of "
     - { any: great_bodily_harm, options: [ [ "great bodily harm" ], [ { sep: or }, " death" ] ] }
     - " is high."

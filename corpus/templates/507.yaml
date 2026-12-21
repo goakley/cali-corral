@@ -28,10 +28,6 @@ questions:
       - { id: o1, label: "acting as a peace officer" }
       - { id: o2, label: "obeying a peace officer’s command for aid and assistance" }
     prompt: "“…if (he/she) (killed/attempted to kill) someone while (acting as a peace officer/obeying a peace officer’s command for aid and assistance). (A/An) [attempted] killing…”: which? (also used in 1 other place)"
-  - id: a_or_an
-    type: choice
-    options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
-    prompt: "“…a peace officer’s command for aid and assistance). (A/An) [attempted] killing is…”: which?"
   - id: attempted
     type: boolean
     prompt: "Include the bracketed “attempted” in “…a peace officer’s command for aid and assistance). (A/An) [attempted] killing is justified, and…”? (also used in 3 other places)"
@@ -90,7 +86,7 @@ body:
         - [ "acting as a peace officer" ]
         - [ "obeying a peace officer’s command for aid and assistance" ]
     - ". "
-    - { choice: a_or_an, options: [ [ "A" ], [ "An" ] ] }
+    - { when: [ "!attempted", attempted ], options: [ "A", "An" ] }
     - " "
     - { opt: [ attempted ], if: attempted }
     - " killing is justified, and therefore not unlawful, if:"

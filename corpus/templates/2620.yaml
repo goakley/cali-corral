@@ -83,7 +83,13 @@ questions:
   - id: testimony_information
     type: choice
     options: [ { id: o1, label: testimony }, { id: o2, label: information } ]
-    prompt: "“…allegedly sought to influence> actually (gave false (testimony/information)/[or] withheld true…”: which? (also used in 1 other place)"
+    prompt: "“…actually (gave false (testimony/information)/[or] withheld true (testimony/information))”: “gave false” which?"
+    suggest: { when: "testimony~o1", then: o1, else: o2 }
+  - id: testimony_information_2
+    type: choice
+    options: [ { id: o1, label: testimony }, { id: o2, label: information } ]
+    prompt: "“…actually (gave false (testimony/information)/[or] withheld true (testimony/information))”: “withheld true” which?"
+    suggest: { when: "testimony~o1", then: o1, else: o2 }
   - id: gave_false_testimony
     type: multi
     options:
@@ -198,6 +204,6 @@ body:
               - { choice: testimony_information, options: [ [ testimony ], [ information ] ] }
             - - { sep: or }
               - " withheld true "
-              - { choice: testimony_information, options: [ [ testimony ], [ information ] ] }
+              - { choice: testimony_information_2, options: [ [ testimony ], [ information ] ] }
         - "."
       if: people_do_not_need

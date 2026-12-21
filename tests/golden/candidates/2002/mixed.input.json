@@ -10,13 +10,12 @@
     "governmental_agency_corporation_business": "o5",
     "for_purpose_this_instruction": false,
     "it_is_not_necessary": true,
-    "a_or_an": "o1",
     "loss": [
-      "o1"
+      "o2"
     ],
-    "loss_injury_health_care": "o2",
-    "person_causes_accident_if": true,
-    "there_may_be_more": false
+    "loss_injury_health_care": "o1",
+    "person_causes_accident_if": false,
+    "there_may_be_more": true
   },
   "people": {
     "defendant": {

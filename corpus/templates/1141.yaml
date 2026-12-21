@@ -73,10 +73,6 @@ questions:
     type: boolean
     prompt: "Include “for money or other commercial benefit”?"
   - { id: as_used_here, type: boolean, prompt: "Include “As used here,”?" }
-  - id: m_m
-    type: choice
-    options: [ { id: o1, label: "M" }, { id: o2, label: m } ]
-    prompt: "“[As used here, ](*M*/*m*)*atter* means any…”: which?"
   - id: you_may_consider_evidence
     type: boolean
     prompt: "Include “You may consider evidence of local community standards in deciding wh…”?"
@@ -281,7 +277,7 @@ body:
     - { em: "prurient interest" }
     - " is a shameful or morbid interest in nudity, sex, or excretion."
   - - { opt: [ "As used here, " ], if: as_used_here }
-    - { choice: m_m, options: [ [ { em: "M" } ], [ { em: m } ] ] }
+    - { when: [ "!as_used_here", as_used_here ], options: [ [ { em: "M" } ], [ { em: m } ] ] }
     - { em: atter }
     - " means any representation of information, data, or image, including any "
     - field: "text.type_material_described_in"

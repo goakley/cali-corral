@@ -4,7 +4,8 @@ Questions raised while working. Each says what was chosen in the meantime (the m
 
 ## Open
 
-None.
+- **Q14. 3405: “(justifiable physical force/ [(a/or) another] justifiable method)”** (2026-12-20). Printed as a pick-one whose second alternative offers “a another” or “or another”. Read in the meantime as a list: “justifiable physical force or another justifiable method” when both are given, and “another justifiable method” when only the second is given; “a another” is never produced. A displayed erratum (e1) flags the second-alone case. Other possible reading for the second alone: “a justifiable method”. Which should it be?
+- **Q15. Shared words printed inside one alternative** (2026-12-20). 336 (element 3 and the “Nor may you …” paragraph) and 602 (the detention-facility definition) print words that both alternatives need inside only one of them. They are read as shared by both, with internal structure errata, so either alternative can be given alone. Please confirm the readings.
 
 ## Resolved
 

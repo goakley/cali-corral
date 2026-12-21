@@ -9,6 +9,12 @@ source:
   revision_line: "New January 2006; Revised December 2008, February 2013, September 2019, September 2020, March 2022, October 2025"
   body_sha256: "64c49c76a313e7d19f53ff3eb450cde925e69c011fd04a2b74c8d1b5f8e2cd15"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: punctuation
+    note: "The sentence's period is printed inside the last optional phrase (“[and any other evidence that indicates whether the object would be used for a dangerous, rather than a harmless, purpose.]”), so without that phrase the sentence has no period. Reproduced as printed."
+    evidence: "calcrim-2026, PDF pp. 2201–2203, paragraph “In deciding whether an object is a deadly weapon…”"
+    status: confirmed
 questions:
   - id: choice
     type: boolean
@@ -110,6 +116,7 @@ body:
         - opt:
             - "and any other evidence that indicates whether the object would be used for a dangerous, rather than a harmless, purpose."
           if: any_other_evidence_that
+        - { erratum: e1, if: "!any_other_evidence_that" }
       if: in_deciding_whether_object
   - - { em: "Great bodily injury" }
     - " means significant or substantial physical injury. It is an injury that is greater than moderate harm."

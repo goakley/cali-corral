@@ -31,6 +31,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Element 2: “[unlawfully][(a/an)](firearm[,]/[or] deadly…”: which?"
+    articleFor: firearm
   - id: a_an
     type: boolean
     prompt: "Include the bracketed “(a/an)” in Element 2: “While confined there, the defendant [unlawfully] possessed [(a/an)] (firearm[,]/[or] deadly…”? (also used in 1 other place)"
@@ -47,6 +48,7 @@ questions:
     type: choice
     options: [ { id: o1, label: a }, { id: o2, label: an } ]
     prompt: "Element 4: “[(a/an)](firearm[,]/[or] deadly…”: which?"
+    articleFor: firearm
   - id: jail_is_place_confinement
     type: boolean
     prompt: "Include “A jail is a place of confinement where people are held in lawful cust…”?"

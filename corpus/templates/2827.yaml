@@ -60,6 +60,7 @@ questions:
   - id: a
     type: boolean
     prompt: "Include the bracketed “a” in Element 3: “…(evade/[or] defeat) the (assessment/[or] collection) of [a] (tax[,]/additions to a…”?"
+    suggest: { when: "tax~o1 | (!tax~o2 & tax~o3)", then: true, else: false }
   - id: tax
     type: multi
     options:

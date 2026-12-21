@@ -40,7 +40,7 @@ questions:
       - { id: o1, label: "tax return" }
       - { id: o2, label: affidavit }
       - { id: o3, label: claim }
-      - { id: o4, label: "other document" }
+      - { id: o4, label: "document" }
     prompt: "“…presentation) of a (false/[or] fraudulent) (tax return[,]/[or] affidavit[,]/[or] claim[,]/[or other] document) [in violation of Revenue and…”: which? (one or more) (also used in 5 other places)"
   - id: in_violation_revenue_taxation
     type: boolean

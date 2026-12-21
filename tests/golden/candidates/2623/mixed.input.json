@@ -1,33 +1,32 @@
 {
   "answers": {
     "acted_maliciously": true,
-    "and": false,
     "acted_in_furtherance": [
+      "o2"
+    ],
+    "acted_in_furtherance_conspiracy": true,
+    "element_1": false,
+    "element_2a": true,
+    "element_2b": false,
+    "witness": [
       "o1",
       "o3"
     ],
-    "acted_in_furtherance_conspiracy": false,
-    "element_1": true,
-    "element_2a": false,
-    "element_2b": true,
-    "witness": [
-      "o2"
-    ],
-    "element_2c": true,
+    "element_2c": false,
     "money": [
-      "o2"
-    ],
-    "in_order_obtain": [
       "o1"
     ],
-    "instruction_s_explain_s": false,
-    "person_acts_maliciously_when": true,
-    "this_each": "o2",
-    "for_any_allegation": true,
-    "this": "o2",
+    "in_order_obtain": [
+      "o2"
+    ],
+    "instruction_s_explain_s": true,
+    "person_acts_maliciously_when": false,
+    "this_each": "o1",
+    "for_any_allegation": false,
+    "this": "o1",
     "allegation_plural": true,
-    "instruction_plural": false,
-    "explain_plural": true
+    "instruction_plural": true,
+    "explain_plural": false
   },
   "people": {
     "defendant": {

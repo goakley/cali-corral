@@ -10,19 +10,20 @@
     "possessed_in_passenger_driver": "o6",
     "another_person": true,
     "element_5": false,
-    "or": true,
-    "passenger_driver": "o2",
-    "driver": [
-      "o1"
-    ],
-    "passenger_driver_area_means": false,
-    "two_more_people_may": true,
-    "control_over_it": [
+    "passenger_driver": [
       "o2"
     ],
-    "person_does_not_have": true,
-    "possessed_in_vehicle_carried": "o2",
-    "people_allege_that_defendant": true
+    "driver": [
+      "o2"
+    ],
+    "passenger_driver_area_means": true,
+    "two_more_people_may": false,
+    "control_over_it": [
+      "o1"
+    ],
+    "person_does_not_have": false,
+    "possessed_in_vehicle_carried": "o1",
+    "people_allege_that_defendant": false
   },
   "people": {
     "defendant": {

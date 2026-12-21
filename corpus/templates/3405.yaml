@@ -9,22 +9,23 @@ source:
   revision_line: "New January 2006"
   body_sha256: "a4a7042c9a6b5d354e02203a0c95b2ac5eaf67c3781d9409ebdb26e2b893a13b"
 review: "machine-checked"
+errata:
+  - id: e1
+    kind: structure
+    note: "“(justifiable physical force/ [(a/or) another] justifiable method)” is printed as a pick-one whose second alternative offers “a another” or “or another”. Read as a list: “justifiable physical force or another justifiable method” when both are given, and “another justifiable method” when only the second is given (“a another” is never used). Another possible reading for the second alone is “a justifiable method”; check the wording."
+    evidence: "calcrim-2026, PDF p. 2355, first paragraph"
+    status: confirmed
 questions:
   - id: parent_guardian
     type: choice
     options: [ { id: o1, label: parent }, { id: o2, label: guardian }, { id: o3, label: "___" } ]
     prompt: "“A (parent/guardian/______ <insert title of other person legally permitted to… is not guilty of ______…”: which?"
-  - id: a_or_or
-    type: choice
-    options: [ { id: o1, label: a }, { id: o2, label: or } ]
-    prompt: "“…<insert crime>(he/she)(justifiable physical force/[(a/or) another] justifiable…”: which?"
-  - { id: another, type: boolean, prompt: "Include “(a/or) another”?" }
   - id: justifiable_physical_force_another
-    type: choice
+    type: multi
     options:
       - { id: o1, label: "justifiable physical force" }
-      - { id: o2, label: "[(a/or) another] justifiable method" }
-    prompt: "“…is not guilty of ______ <insert crime> if (he/she) used (justifiable physical force/[(a/or) another] justifiable method) to discipline a child.…”: which?"
+      - { id: o2, label: "another justifiable method" }
+    prompt: "“…is not guilty of ______ <insert crime> if (he/she) used (justifiable physical force/[(a/or) another] justifiable method) to discipline a child.…”: which? (one or more)"
   - id: physical_force
     type: multi
     options: [ { id: o1, label: "Physical force" }, { id: o2, label: "___" } ]
@@ -50,11 +51,14 @@ body:
     - " if "
     - { pronoun: defendant, forms: [ he, she ] }
     - " used "
-    - choice: justifiable_physical_force_another
+    - any: justifiable_physical_force_another
       options:
         - [ "justifiable physical force" ]
-        - - { opt: [ { choice: a_or_or, options: [ [ a ], [ or ] ] }, " another" ], if: another }
+        - - opt: [ { sep: or, printed: "(a/or)" }, " another" ]
+            if: "justifiable_physical_force_another~o2"
           - " justifiable method"
+    - erratum: e1
+      if: "justifiable_physical_force_another~o2 & !justifiable_physical_force_another~o1"
     - " to discipline a child. "
     - any: physical_force
       options:

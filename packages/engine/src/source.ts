@@ -46,7 +46,10 @@ export function renderInlineSource(n: InlineNode): string {
     const alts = n.options.map((o, i) => (i > 0 && i !== miss ? "/" : "") + inlines(o)).join("");
     return "bare" in n && n.bare ? alts : wrap("(", alts, ")", n);
   }
-  if ("sep" in n) return n.printed ?? `[${n.sep}]`;
+  if ("sep" in n) {
+    const w = n.italic ? `*${n.printed ?? n.sep}*` : (n.printed ?? n.sep);
+    return n.printed !== undefined ? w : `[${w}]`;
+  }
   if ("pronoun" in n) return n.bare ? n.forms.join("/") : `(${n.forms.join("/")})`;
   if ("agree" in n) return n.alt ? `(${n.sg}/${n.pl})` : n.sg;
   if ("note" in n) return `<${n.note}>${n.after ?? ""}`;

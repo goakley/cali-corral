@@ -18,10 +18,6 @@ questions:
   - id: that_he_she_was
     type: boolean
     prompt: "Include “and that (he/she) was performing (his/her) duties as a school employee”?"
-  - id: the_or_the
-    type: choice
-    options: [ { id: o1, label: "The" }, { id: o2, label: the } ]
-    prompt: "Element 6: “…person assaulted was performing (his/her) duties[,]/[or] (The/the) defendant acted in…”: which?"
   - id: when_defendant_acted
     type: multi
     options:
@@ -113,7 +109,8 @@ body:
                 - { sep: "," }
               - - { sep: or }
                 - " "
-                - { choice: the_or_the, options: [ [ "The" ], [ the ] ] }
+                - when: [ "!when_defendant_acted~o1", "when_defendant_acted~o1" ]
+                  options: [ [ "The" ], [ the ] ]
                 - " defendant acted in retaliation for something the school employee had done in the course of "
                 - { pronoun: victim, forms: [ his, her ] }
                 - " duties"

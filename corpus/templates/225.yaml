@@ -22,6 +22,7 @@ questions:
   - id: n
     type: boolean
     prompt: "Include the bracketed “n” in “A[n] (intent/[and/or] mental…”?"
+    suggest: { when: "intent~o1", then: true, else: false }
   - { id: act_plural, type: boolean, prompt: "Include the “s” in “act[s]”?" }
 body:
   - - "The People must prove not only that the defendant did the act"

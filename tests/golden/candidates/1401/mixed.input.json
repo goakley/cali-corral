@@ -25,25 +25,24 @@
     "will_give_have_given": "o2",
     "decide_whether_organized_association": true,
     "the": false,
-    "having_having": "o1",
     "commission": [
-      "o2",
-      "o4",
-      "o6"
+      "o1",
+      "o3",
+      "o5"
     ],
-    "one_more_following_crimes": true,
+    "one_more_following_crimes": false,
     "any_combination_two": [
-      "o2"
+      "o1"
     ],
-    "defendant": true,
-    "decide_whether_member_gang": false,
-    "people_need_not_prove": true,
-    "if_you_find_defendant": false,
-    "you_may_not_consider": true,
-    "you_may_not_find": false,
-    "crime_plural": true,
-    "count_plural": false,
-    "offense_plural": true
+    "defendant": false,
+    "decide_whether_member_gang": true,
+    "people_need_not_prove": false,
+    "if_you_find_defendant": true,
+    "you_may_not_consider": false,
+    "you_may_not_find": true,
+    "crime_plural": false,
+    "count_plural": true,
+    "offense_plural": false
   },
   "people": {
     "defendant": {

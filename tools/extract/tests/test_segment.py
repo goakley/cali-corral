@@ -71,6 +71,13 @@ def test_lowercase_line_after_short_mid_phrase_line_continues_across_page():
     assert len(paras) == 1
 
 
+def test_blank_after_short_mid_phrase_line_continues_across_page():
+    # 3408: "…you must find (him/her) not guilty of" / (next page) "______ <insert charged crime>.".
+    lines = [line(1, 600, "x" * 40 + " guilty of", x1=330), line(2, 64, "______ <insert charged crime>.")]
+    paras = paragraphs(lines, {1: 60.0, 2: 60.0})
+    assert len(paras) == 1
+
+
 def test_lettered_item_after_page_break_still_starts_a_paragraph():
     lines = [
         line(1, 580, "x" * 60, x1=430),

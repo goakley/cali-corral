@@ -16,7 +16,8 @@ questions:
     prompt: "“…has been prosecuted for first degree murder under (two/______ <insert number>) theories: (1) ______ <insert…”: which?"
   - id: and
     type: boolean
-    prompt: "Include the bracketed “and” in “…“the murder was willful, deliberate, and premeditated”> [and] (2) ______ <insert second…”? (also used in 1 other place)"
+    prompt: "Include “and” between theories (1) and (2) in “(1) ______ [and] (2) ______ [and] [______ <insert additional theories>]”? (usually only with two theories)"
+    suggest: { when: choice, then: false, else: true }
   - id: choice
     type: boolean
     prompt: "Include the bracketed “______ <insert additional theories>” in “…e.g., “the murder was committed by lying in wait”> [and] [______ <insert additional theories>].”?"
@@ -142,7 +143,7 @@ body:
         - field: "text.second_theory_e_g"
           hint: "insert second theory, e.g., “the murder was committed by lying in wait”"
         - " "
-        - { opt: [ and ], if: and }
+        - { opt: [ and ], if: choice }
         - " "
         - opt: [ { field: "text.additional_theories", hint: "insert additional theories" } ]
           if: choice

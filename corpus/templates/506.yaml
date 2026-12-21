@@ -23,10 +23,6 @@ questions:
     options: [ { id: o1, label: killed }, { id: o2, label: "attempted to kill" } ]
     prompt: "“…murder/[or] attempted voluntary manslaughter) if (he/she) (killed/attempted to kill) to defend (himself/herself)…”: which?"
   - { id: any_other_person, type: boolean, prompt: "Include “or any other person”?" }
-  - id: a_or_an
-    type: choice
-    options: [ { id: o1, label: a }, { id: o2, label: an } ]
-    prompt: "“…[or any other person] in the defendant’s home. Such (a/an) [attempted] killing is…”: which?"
   - id: attempted
     type: boolean
     prompt: "Include the bracketed “attempted” in “…[or any other person] in the defendant’s home. Such (a/an) [attempted] killing is justified, and…”? (also used in 3 other places)"
@@ -79,7 +75,7 @@ body:
     - " "
     - { opt: [ "or any other person" ], if: any_other_person }
     - " in the defendant’s home. Such "
-    - { choice: a_or_an, options: [ [ a ], [ an ] ] }
+    - { when: [ "!attempted", attempted ], options: [ a, an ] }
     - " "
     - { opt: [ attempted ], if: attempted }
     - " killing is justified, and therefore not unlawful, if:"

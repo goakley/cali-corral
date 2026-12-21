@@ -69,6 +69,7 @@ questions:
     type: choice
     options: [ { id: o1, label: "A" }, { id: o2, label: "An" } ]
     prompt: "“*custodial officer*[[A/An] (county jail/city…”: which?"
+    articleFor: county_jail_city_jail_2
   - id: a_an
     type: boolean
     prompt: "Include the bracketed “A/An” in “*custodial officer*[[A/An] (county jail/city…”?"
