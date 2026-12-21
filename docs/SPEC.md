@@ -428,8 +428,8 @@ This fits browser limits easily. Don't use `localStorage`, which is capped at 5 
 - **.docx export:** the `docx` npm library (MIT), which runs in the browser; no PDF export (see Web delivery)
 - **PDF extraction (maintainer tooling only):** pdfplumber / pdfminer.six (MIT); avoid AGPL libraries if the tooling might be reused under other licenses
 - **Case-file encryption:** WebCrypto (AES-GCM with a passphrase-derived key)
-- **Signing:** minisign or Sigstore for corpus releases, verified in the app
-- **Hosting:** a hosting-agnostic setup of static files plus one small HTTP function (the relay), written against the standard Fetch API so it runs on Cloudflare Workers, Node or Deno. Reference deployment: Cloudflare (Pages for static files, a Worker for the relay); alternative: the owner's Linux VM. Ingestion jobs run on the owner's server; GitHub holds the corpus repo and CI. The project owner hosts the main build; no self-hosting for now
+- **Signing:** Ed25519 (minisign-compatible) for corpus releases, verified in the app (owner, 2026-12-21)
+- **Hosting:** a hosting-agnostic setup of static files plus one small HTTP function (the relay), written against the standard Fetch API so it runs on Cloudflare Workers, Node or Deno. Deployment: Cloudflare (Pages for static files, a Worker for the relay), for now (owner, 2026-12-21); alternative: the owner's Linux VM. Ingestion jobs run on the owner's server; GitHub holds the corpus repo and CI. The project owner hosts the main build; no self-hosting for now
 - **Relay anti-abuse:** rate limiting plus an open-source proof-of-work CAPTCHA such as ALTCHA
 
 ## Legal and licensing notes
@@ -459,18 +459,19 @@ Each phase ships only after its gate is met. Gates are criteria, not dates.
 - Draft and machine-check all ~800 instructions (skeleton plus semantic pass, as defined under Verification)
 - Note: `docs/PHASE-0.md` covers only the first part of this phase (foundations plus a 12-instruction pilot) and ends at its own stop point. Drafting the remaining instructions is a separate brief that follows owner review.
 
-> **Gate 0:** every template passes the round-trip test, and a practicing attorney approves sample output (the golden candidates) **and signs off on the rendering rules** (High-level design: Rendering rules; the rules were signed off 2026-11-22).
+> **Gate 0:** every template passes the round-trip test, and a practicing attorney approves sample output (the golden candidates) **and signs off on the rendering rules** (High-level design: Rendering rules; the rules were signed off 2026-11-22). **Met** (owner, 2026-12-21), without further manual golden reviews.
 
 **Phase 1: First release (single defendant)**
 - Instruction picker, questionnaire with on-demand case facts, live preview, edit tracking
 - Lesser-included-offense prompt for charged offenses; definition and reference suggestions
 - Rule 2.1055 .docx export; signed manifest and freshness checks
-- In-app flags via the relay, local overrides, flag banners, review levels shown
+- In-app flags via the relay, flag banners, review levels shown
+- Requirements: `docs/PHASE-1.md`
 
-> **Gate 1:** two attorneys use it in real trial prep, and the exports need no reformatting.
+> **Gate 1:** two attorneys use it in real trial prep, and the exports need no reformatting. Phase 1 is also not complete until an attorney confirms the .docx layout and a California attorney reviews the disclaimers and licensing (owner, 2026-12-21).
 
 **Phase 2: Breadth**
-- Template editor; proposed fixes become pull requests via the relay
+- Template editor; local overrides (moved from Phase 1, owner, 2026-12-21); proposed fixes become pull requests via the relay
 - Pending community fixes users can apply locally; report status tracking
 - Human review of the most-used instructions; multi-count cases, with plurality (`[s]` markers on counts and crimes) derived from the case data rather than asked marker by marker
 
@@ -490,7 +491,7 @@ Gates are criteria, not dates; timing depends mostly on how many reviewers join.
 3. **Reviewers:** who approves templates (volunteer attorneys, public defender offices, law school clinics), and what counts as an approval? Decided: a hand-picked group of users verifies templates. Verifiers review on GitHub for now; in-app review moves up only if that proves too hard for them.
 4. **PDF export:** print stylesheet or a .docx-to-PDF path? Pleading-style line numbers are the hard part. Decided: no PDF export; .docx only.
 5. **Name:** something that doesn't imply Judicial Council endorsement. Decided: Cali Corral (working name).
-6. **Corpus governance:** who can merge templates, and how users report and triage text errors. Partly decided: users flag and propose in the app through the relay; maintainers merge on GitHub. Still open: who the maintainers are.
+6. **Corpus governance:** who can merge templates, and how users report and triage text errors. Partly decided: users flag and propose in the app through the relay; maintainers merge on GitHub. Maintainer: the owner, for now (2026-12-21).
 7. **Grace period:** how long after a February or October meeting before the app warns, given publication lag. Decided: 30 days.
 8. **Court paper template:** confirm the .docx layout with practitioners in a few counties (rule 2.1055(e) bars local rules from requiring a different format).
 9. **CACI later?** Civil instructions use the same conventions and rules, so the engine could extend to them. Decided: no; CALCRIM only, permanently.

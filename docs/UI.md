@@ -18,10 +18,6 @@
 - Avoid excessive use of colour; colour should be used sparingly for important callouts.
 - Take advantage of the screen width when it meets or exceeds 1280px by using side-by-side views for input and previews.
 
-## Reference apps (optional)
-
-**TODO (Glen):** apps whose layout or flow you'd like this to feel like, with one line on what to borrow from each. Example: "VS Code: resizable side panels."
-
 ## Screens
 
 | Screen | Purpose | Status |
@@ -52,8 +48,3 @@
 - ✓ complete, ● in progress, ○ not started; ⚑ has open flags.
 - The top-right status line is the freshness indicator.
 - When below 1280px wide, allow toggling between the preview and the questions.
-- **TODO (Glen):** must-haves vs. nice-to-haves for this screen.
-
-## Must vs. nice-to-have
-
-**TODO (Glen):** list anything the agent may simplify or skip in Phase 1.

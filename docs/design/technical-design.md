@@ -432,7 +432,7 @@ Served from the app's origin at a stable URL (`/corpus/manifest.json`) with a sh
 }
 ```
 
-Signature: Ed25519 over the exact manifest bytes (minisign-compatible), verified in the app with WebCrypto; the app ships a small list of trusted public keys to allow rotation. Template files are covered transitively by `template_hash`. (Sigstore was considered; it needs online verification infrastructure that doesn't fit an offline PWA. Final choice in Phase 1.)
+Signature: Ed25519 over the exact manifest bytes (minisign-compatible), verified in the app with WebCrypto; the app ships a small list of trusted public keys to allow rotation. Template files are covered transitively by `template_hash`. (Sigstore was considered; it needs online verification infrastructure that doesn't fit an offline PWA. Ed25519 chosen by the owner, 2026-12-21.)
 
 Status rules (spec §7): if `body_sha256` of a newer release differs from the encoded template's, the instruction is `superseded` and export is blocked until the user overrides; a supplement revision marked as bench-notes-only (the supplement's `*` legend) leaves `body_sha256` unchanged, so the instruction stays current. Offline, the app compares its corpus date with `expected_next_release.warn_after`.
 
