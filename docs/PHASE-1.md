@@ -25,6 +25,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 - Multi-count cases with plurals derived from case data; in Phase 1 each `[s]` stays a question (Phase 2).
 - Multiple defendants, per-defendant elements, in-app review for maintainers (Phase 3).
 - Items marked *(later)* in the SPEC: saved starter sets, .docx re-import and its "export clean copy" option.
+- The source watcher and the release updater (owner, 2026-12-21): the daily check of courts.ca.gov, re-extraction and diffs, re-encoding a new release as pull requests with CI previews, merging an edition with its supplement, and the relay's encoding-request endpoint (SPEC, Ingestion pipeline). Not assigned to a later phase yet.
 - Decided against: PDF export, a desktop (Tauri) build, self-hosting kits.
 
 ## Requirements
@@ -110,6 +111,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 ### R10. Freshness (§7; Freshness manifest; technical design §8)
 
 - Check the signed manifest on launch and at least weekly while open; verify its Ed25519 signature against the app's trusted keys.
+- Without the watcher, a newer release reaches the manifest only when the maintainer publishes one, so in practice the offline schedule check below is the main warning. The app still implements the per-instruction status rules, so they work once releases are published.
 - Per-instruction status: an instruction whose official-text hash changed in a newer release is superseded (export blocked until overridden). Revoked or renumbered instructions are flagged in saved cases.
 - Offline schedule check: warn when the corpus predates the last expected February or October release by more than 30 days.
 - An always-visible, quiet status line ("October 2026 release · checked today"; "checked 4 days ago (offline)"), never a popup; it changes emphasis only when a warning applies.
@@ -124,7 +126,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 ### R12. Submission relay (Community fixes and publishing; technical design §10)
 
 - New package `packages/relay`: a same-origin HTTP function written against the Fetch API, deployed as a Cloudflare Worker.
-- Phase 1 endpoints: `GET /api/v1/challenge`, `POST /api/v1/flags`, and probably `POST /api/v1/encoding-requests`. Flags become GitHub issues through a project-owned GitHub App.
+- Phase 1 endpoints: `GET /api/v1/challenge` and `POST /api/v1/flags`. Flags become issues in this repository (`goakley/cali-corral`; one repository for code and corpus, ADR 0001) through the owner's GitHub App, labeled so template reports can be routed (`corpus/**`, ADR 0001).
 - Abuse controls: per-IP rate limits, ALTCHA proof of work, size limits, schema checks, unknown fields rejected. No field can hold rendered text or case data.
 
 ### R13. Build, signing and deployment (Community fixes and publishing; Web delivery)
@@ -145,15 +147,6 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 
 - No account, no telemetry, no case data on any server. The only network calls: same-origin corpus and manifest fetches, and user-initiated relay submissions (template data and a note only).
 
-## Not assigned to any phase (decide before the brief)
-
-These are in the SPEC but the roadmap names no phase for them. The first three look needed for Phase 1's freshness promises.
-
-1. **Source watcher** (Ingestion pipeline, steps 1–4): the daily conditional check of courts.ca.gov that detects a new edition or supplement, re-extracts, diffs, and publishes a quick data release marking changed instructions superseded. Without it, freshness warnings rely only on the schedule.
-2. **Re-encoding workflow for a new release:** drafting updated templates as pull requests (skeleton plus semantic pass), with CI posting the rendered template, source text and diff on the PR (Ingestion pipeline, steps 5–6).
-3. **Corpus merge across releases:** a release's corpus is the edition merged with its supplement instruction by instruction; the manifest needs `superseded`, `revoked` and `reserved` statuses filled from real data.
-4. **Encoding requests** (relay endpoint): all 782 are encoded, so this matters only for new or reserved numbers.
-
 ## Decisions (owner, 2026-12-21)
 
 - **Gate 0** is met without further manual golden reviews.
@@ -165,7 +158,9 @@ These are in the SPEC but the roadmap names no phase for them. The first three l
 - **UI:** `docs/UI.md` updated; no reference apps or must/nice-to-have list. The picker, case facts panel, export, flag and first-launch screens are designed during Phase 1.
 - **Hosting:** Cloudflare (Pages plus a Worker), for now.
 
+- **Watcher and updater:** out of scope for Phase 1.
+- **GitHub App:** owned by the owner; it files issues in this repository.
+
 ## Still open
 
-1. **The unassigned pipeline items above:** are the source watcher, the re-encoding workflow and the release merge in Phase 1?
-2. **Owner of the relay's GitHub App** and its credentials; the GitHub repository it files issues in.
+None. Next step: turn these requirements into a working brief with deliverables, acceptance criteria and a stop point.
