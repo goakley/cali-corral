@@ -12,9 +12,10 @@ review: "machine-checked"
 errata:
   - id: e1
     kind: structure
-    note: "“(justifiable physical force/ [(a/or) another] justifiable method)” is printed as a pick-one whose second alternative offers “a another” or “or another”. Read as a list: “justifiable physical force or another justifiable method” when both are given, and “another justifiable method” when only the second is given (“a another” is never used). Another possible reading for the second alone is “a justifiable method”; check the wording."
+    note: "“(justifiable physical force/ [(a/or) another] justifiable method)” is printed as a pick-one whose second alternative offers “a another” or “or another”. Read as a list: “justifiable physical force or another justifiable method” when both are given, and “another justifiable method” when only the second is given (“a another” is never used). Reading confirmed by the attorney (2026-12-21)."
     evidence: "calcrim-2026, PDF p. 2355, first paragraph"
     status: confirmed
+    audience: internal
 questions:
   - id: parent_guardian
     type: choice
