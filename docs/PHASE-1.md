@@ -37,6 +37,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 - Storage: IndexedDB or the Cache API for the corpus and working copy, never `localStorage`; request persistent storage; the corpus is a re-downloadable cache.
 - Shows app and corpus versions; prompts to reload when a new version is ready.
 - If service workers or storage are blocked, it still works online in a tab.
+- **Primary target: Microsoft Edge on managed Windows machines** (owner, 2026-12-21), including policies that block file-system access, clear site data on exit or disable service workers. Firefox and Safari must still work.
 - Desktop-first, usable on smaller screens; side-by-side questions and preview at 1280px and wider, a toggle below that (UI.md).
 - UI principles from UI.md: dense layouts, keyboard navigation (especially tabbing through inputs), an open-source component library with its defaults, very short transitions, no modal dialogs for routine actions, consistent icons, sparing color.
 
@@ -53,7 +54,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 - Save, reopen and duplicate case files as real files (`.calcorral.json`, case file format v1). Browser storage is only a working copy.
 - Optional passphrase encryption (WebCrypto, AES-GCM, PBKDF2; envelope in technical design §7). No recovery for a lost passphrase.
 - "Unsaved changes" indicator and last-saved time.
-- Save back to the same file where the File System Access API exists (Chromium); download and open-file elsewhere.
+- **Nothing may depend on browser-specific APIs** (owner, 2026-12-21). Many users can run only Microsoft Edge on locked-down machines, where IT policy can switch features off. Download and open-file must always work. Saving back to the same file (File System Access API, available in Edge and Chrome but blockable by policy) is an optional convenience used only when it is present and allowed.
 - Unknown fields are preserved; versioned migrations run on open (technical design §11).
 - When a reopened case's instructions changed in a newer corpus, show which ones and the before/after text (§7).
 
@@ -74,7 +75,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 
 ### R6. Questionnaire (§3)
 
-- One screen per instruction: yes/no for optional text, pick-one for alternatives, pick-one-or-more for lists, text or case-data fields for blanks, a count for repeatable content.
+- Start with one screen per instruction; this layout is provisional and may be replaced once it's tried (owner, 2026-12-21), so keep the question model independent of the screen layout. Question types: yes/no for optional text, pick-one for alternatives, pick-one-or-more for lists, text or case-data fields for blanks, a count for repeatable content.
 - Each drafter's note shown verbatim beside the questions it governs, with a link to the Bench Notes.
 - Only the questions rendering consults under the current answers are shown, so dependent questions appear and disappear.
 - Suggestions (a/an, plurals, repeated lists, wording that follows a count) are offered as defaults the user confirms, never applied silently.
