@@ -111,7 +111,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 
 ### R10. Freshness (§7; Freshness manifest; technical design §8)
 
-- Check the signed manifest on launch and at least weekly while open; verify its Ed25519 signature against the app's trusted keys.
+- Check the manifest on launch and at least weekly while open. Check every downloaded file against its SHA-256 in the manifest; install a new corpus only when every file checks out, otherwise keep the last good one and say so in the status line. Refuse a manifest older than the installed one (ADR 0009).
 - Without the watcher, a newer release reaches the manifest only when the maintainer publishes one, so in practice the offline schedule check below is the main warning. The app still implements the per-instruction status rules, so they work once releases are published.
 - Per-instruction status: an instruction whose official-text hash changed in a newer release is superseded (export blocked until overridden). Revoked or renumbered instructions are flagged in saved cases.
 - Offline schedule check: warn when the corpus predates the last expected February or October release by more than 30 days.
@@ -130,13 +130,13 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 - Phase 1 endpoints: `GET /api/v1/challenge` and `POST /api/v1/flags`. Flags become issues in this repository (`goakley/cali-corral`; one repository for code and corpus, ADR 0001) through the owner's GitHub App, labeled so template reports can be routed (`corpus/**`, ADR 0001).
 - Abuse controls: per-IP rate limits, ALTCHA proof of work, size limits, schema checks, unknown fields rejected. No field can hold rendered text or case data.
 
-### R13. Build, signing and deployment (Community fixes and publishing; Web delivery)
+### R13. Build and deployment (Community fixes and publishing; Web delivery; ADR 0009)
 
-- On every merge: validate all templates, compile one JSON file per instruction (content-hashed names) plus Bench Notes, build and sign the manifest (Ed25519, minisign-compatible; owner, 2026-12-21), deploy with the app.
+- On every merge: validate all templates, compile one JSON file per instruction (content-hashed names) plus Bench Notes, build the manifest with every file's SHA-256 (content-hashed file names), deploy with the app. No signing (ADR 0009).
 - On issue and pull request events: regenerate the open-flags file (feeds the flag banners).
 - Strict Content Security Policy (network only to the app's own origin), no third-party scripts or analytics, reproducible builds with published hashes.
 - Corpus and manifest on the app's origin. Hosting: Cloudflare Pages plus a Worker for the relay, for now (owner, 2026-12-21); the code stays hosting-agnostic so the owner's Linux VM remains an option. The owner hosts the main build.
-- Secrets (signing key, GitHub App credentials, Cloudflare tokens) live in environment variables or CI secrets, documented in `.env.example`, never committed.
+- Secrets (GitHub App credentials, Cloudflare tokens) live in environment variables or CI secrets, documented in `.env.example`, never committed.
 
 ### R14. Disclaimers and attribution (Required disclaimers; Legal and licensing notes)
 
@@ -155,7 +155,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 - **.docx layout:** checked manually against the owner's sample filing (never committed; no automated test depends on it), and confirmed by an attorney.
 - **Maintainer:** the owner, for now. Reviews flags and link proposals.
 - **Legal review** of disclaimers and licensing is required before Phase 1 is complete.
-- **Signing:** Ed25519 (minisign-compatible).
+- **Integrity:** content hashes, no signing (ADR 0009). Signing may be useful later if the corpus is served apart from the app or a verifier ships outside it, but it is not a priority.
 - **UI:** `docs/UI.md` updated; no reference apps or must/nice-to-have list. The picker, case facts panel, export, flag and first-launch screens are designed during Phase 1.
 - **Hosting:** Cloudflare (Pages plus a Worker), for now.
 

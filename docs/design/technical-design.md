@@ -399,7 +399,7 @@ A case file is UTF-8 JSON, saved and opened as a real file (`.calcorral.json`), 
 
 ## 8. Freshness manifest v1
 
-Served from the app's origin at a stable URL (`/corpus/manifest.json`) with a short cache lifetime, plus a detached signature (`manifest.json.sig`).
+Served from the app's origin at a stable URL (`/corpus/manifest.json`) with a short cache lifetime. Not signed (ADR 0009).
 
 ```json
 {
@@ -432,7 +432,7 @@ Served from the app's origin at a stable URL (`/corpus/manifest.json`) with a sh
 }
 ```
 
-Signature: Ed25519 over the exact manifest bytes (minisign-compatible), verified in the app with WebCrypto; the app ships a small list of trusted public keys to allow rotation. Template files are covered transitively by `template_hash`. (Sigstore was considered; it needs online verification infrastructure that doesn't fit an offline PWA. Ed25519 chosen by the owner, 2026-12-21.)
+Integrity (ADR 0009): `template_hash` is the SHA-256 of the compiled template file, which is also in its file name; the flags and pending-fixes file names carry their hashes the same way. The app checks each downloaded file against its hash (WebCrypto SHA-256) and installs a new corpus only when every file checks out, otherwise keeping the last good one. It refuses a manifest whose `corpus_version` or `published_at` is older than the installed one. There is no signature: while the checking code comes from the same origin as the files, it would add little. Signing (Ed25519, key kept off CI) may be added later as an optional field if the corpus is ever served apart from the app.
 
 Status rules (spec §7): if `body_sha256` of a newer release differs from the encoded template's, the instruction is `superseded` and export is blocked until the user overrides; a supplement revision marked as bench-notes-only (the supplement's `*` legend) leaves `body_sha256` unchanged, so the instruction stays current. Offline, the app compares its corpus date with `expected_next_release.warn_after`.
 

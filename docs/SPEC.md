@@ -192,7 +192,7 @@ AI drafts and user fixes both arrive as pull requests and must pass checks and a
 | Extractor and AI drafter | Owner's server (a CLI command; polls GitHub for encoding requests) | Splits PDFs into per-instruction text, normalizes it, and proposes templates as pull requests |
 | Validator | GitHub Actions, on every pull request (calls the same CLI) | Schema checks, round-trip test, property tests |
 | Review | GitHub pull request review (maintainers only) | Approve and merge; in-app review may replace this later |
-| Build and deploy | GitHub Actions, on merge and on issue/PR events | Compiles, signs and deploys the corpus, manifest, open flags and pending fixes |
+| Build and deploy | GitHub Actions, on merge and on issue/PR events | Compiles, hashes and deploys the corpus, manifest, open flags and pending fixes |
 | Submission relay | Serverless function on the app's origin | Turns in-app flags, fixes and encoding requests into issues and pull requests |
 | Rendering engine | Shared library (app and CI) | Turns template + answers into text, in jury, annotated and source modes |
 | Web app (PWA) | User's browser (static site, works offline) | Case model, picker, questionnaire, preview, local overrides, flagging, export, freshness check |
@@ -357,7 +357,7 @@ Some official markup doesn't fully determine the jury text. The engine resolves 
 4. The manifest is updated immediately to mark changed instructions **superseded**, and a quick data release goes out. Users are warned before re-encoding is done.
 5. The drafter proposes new or updated templates: a mechanical skeleton from the official markup, then a semantic pass (which may be AI-assisted) that makes it machine-checked. The validator runs.
 6. A pull request is opened. CI posts the rendered template, the source text and the diff as a comment, and maintainers review on GitHub (in-app review may come later).
-7. Merging triggers a build that compiles, signs and deploys the corpus alongside the app, usually within minutes.
+7. Merging triggers a build that compiles and deploys the corpus alongside the app, usually within minutes.
 
 ### Community fixes and publishing
 
@@ -374,7 +374,7 @@ Users flag and fix instructions inside the app; GitHub stays behind the scenes a
 
 This is a standard static-site deploy.
 
-1. On every merge, a GitHub Actions job validates all templates, compiles them into one JSON file per instruction (content-hashed file names), builds and signs the manifest, and deploys everything to the static host with the app.
+1. On every merge, a GitHub Actions job validates all templates, compiles them into one JSON file per instruction (content-hashed file names), builds the manifest with each file's SHA-256, and deploys everything to the static host with the app.
 2. On issue and pull request events, a lighter job regenerates two small files: open flags per instruction, and pending fixes that passed checks.
 3. The app fetches the manifest when online (short cache lifetime, so online users see updates within minutes), downloads only instruction files that changed, and the service worker keeps the last good copy, so the app keeps working offline for days or weeks while the freshness status line shows how long it has been.
 
@@ -382,16 +382,16 @@ From a merge or a new flag to users' screens takes a few minutes, mostly build t
 
 ### Freshness manifest
 
-A small signed JSON file at a stable URL (served from the app's own origin):
+A small JSON file at a stable URL (served from the app's own origin). It is not signed (ADR 0009):
 
-- `corpus_version`, `published_at`, `signature`
+- `corpus_version`, `published_at`
 - `source_release`: name and date of the CALCRIM edition or supplement the corpus reflects
 - `expected_next_release`: the next February or October Judicial Council meeting, plus a 30-day grace period
 - Per instruction: `number`, `title`, `status` (current / superseded / revoked / not\_encoded / reserved), review level (machine-checked / reviewed), open flag count, `source_revision`, `body_sha256`, `template_hash`
 
 `body_sha256` is the SHA-256 of the instruction's normalized official text, the same hash each template records in its `source`. An instruction becomes **superseded** only when a newer release changes this hash. The revision line alone can't decide it: a supplement revision that touches only the Bench Notes (marked with `*` in the supplement) leaves the instruction text and its hash unchanged, so the template stays current. Supplements contain only revised and new instructions, so the corpus for a release is the edition merged with its supplement instruction by instruction.
 
-The app verifies the signature, compares against its installed corpus, and applies the status rules in Features §7. Offline, it falls back to the schedule check using `expected_next_release`.
+The app checks every downloaded file against its hash in the manifest, refuses a manifest older than the one installed, compares against its installed corpus, and applies the status rules in Features §7. Offline, it falls back to the schedule check using `expected_next_release`.
 
 ### Web delivery (PWA)
 
@@ -416,7 +416,7 @@ This fits browser limits easily. Don't use `localStorage`, which is capped at 5 
 - **Saving files.** Saving back to the same file (File System Access API) works only in Chromium browsers. Firefox and Safari get download and open-file instead.
 - **Trust in hosted code.** A compromised host could serve code that sends case data elsewhere, a risk a signed desktop build doesn't have. Mitigation: a strict Content Security Policy that allows network requests only to the app's own origin; no third-party scripts or analytics; reproducible builds with published hashes.
 - **Update drift.** The service worker keeps serving the old app until it updates. Mitigation: show app and corpus versions, and prompt to reload when a new version is ready. Corpus freshness rules are unchanged.
-- **Same-origin corpus.** Host the corpus and manifest on the app's own origin (no CORS, one CSP). Keep manifest signatures so a tampered corpus file is detected.
+- **Same-origin corpus.** Host the corpus and manifest on the app's own origin (no CORS, one CSP). The manifest's content hashes detect a corrupt or mismatched corpus file. Signing was dropped: while the verifier is served from the same origin it adds little (ADR 0009).
 - **No PDF export.** Out of scope for now: .docx is the only document export.
 - **Blocked features.** Some managed browsers disable service workers or site storage. The app still works online in a tab, with no offline mode; current users are expected to have ordinary browser access, so no desktop build is planned.
 
@@ -428,7 +428,7 @@ This fits browser limits easily. Don't use `localStorage`, which is capped at 5 
 - **.docx export:** the `docx` npm library (MIT), which runs in the browser; no PDF export (see Web delivery)
 - **PDF extraction (maintainer tooling only):** pdfplumber / pdfminer.six (MIT); avoid AGPL libraries if the tooling might be reused under other licenses
 - **Case-file encryption:** WebCrypto (AES-GCM with a passphrase-derived key)
-- **Signing:** Ed25519 (minisign-compatible) for corpus releases, verified in the app (owner, 2026-12-21)
+- **Integrity:** content hashes in the manifest, no signing for now (ADR 0009; owner, 2026-12-21). Signing may help later if the corpus is served apart from the app
 - **Hosting:** a hosting-agnostic setup of static files plus one small HTTP function (the relay), written against the standard Fetch API so it runs on Cloudflare Workers, Node or Deno. Deployment: Cloudflare (Pages for static files, a Worker for the relay), for now (owner, 2026-12-21); alternative: the owner's Linux VM. Ingestion jobs run on the owner's server; GitHub holds the corpus repo and CI. The project owner hosts the main build; no self-hosting for now
 - **Relay anti-abuse:** rate limiting plus an open-source proof-of-work CAPTCHA such as ALTCHA
 
@@ -464,7 +464,7 @@ Each phase ships only after its gate is met. Gates are criteria, not dates.
 **Phase 1: First release (single defendant)**
 - Instruction picker, questionnaire with on-demand case facts, live preview, edit tracking
 - Lesser-included-offense prompt for charged offenses; definition and reference suggestions
-- Rule 2.1055 .docx export; signed manifest and freshness checks
+- Rule 2.1055 .docx export; manifest with content hashes, and freshness checks
 - In-app flags via the relay, flag banners, review levels shown
 - Requirements: `docs/PHASE-1.md`
 
