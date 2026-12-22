@@ -10,21 +10,14 @@
 
 Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md`, `docs/design/technical-design.md` and the ADRs in `docs/decisions/` first. Section references below are to `docs/SPEC.md` unless noted.
 
-## How to work
+General working rules (commits, tests, templates, ADRs, data handling, owner-only actions) are in `CLAUDE.md`; the engine API and notes for callers are in technical design §5.1.
 
-- **Commit to `master`** as work progresses, in small commits; CI (`.github/workflows/ci.yml`) must stay green. Extend CI to lint, typecheck and test the new packages.
-- **Tests ship with every change.** Engine changes need engine tests. Never weaken, skip or delete a round-trip or golden test to make CI pass; report it instead.
-- **The corpus is not yours to reword.** Template changes in this phase are limited to adding metadata (`related` links and definition tags, R5). Every template must still round-trip; run `node scripts/format.ts <n>` and `node scripts/stamp.ts <n>` (from `packages/engine`) after editing one. Never correct official typos; suspected flaws become errata. Never promote golden candidates.
-- **Significant choices get an ADR** (`docs/decisions/0010-…` onward): at least the UI framework and component library, the compiled corpus format, the end-to-end test tooling, and the court-paper layout adopted for .docx.
-- **Ambiguity:** add the question to `docs/QUESTIONS.md`, take the most conservative option, keep going. The owner prefers too many questions to a wrong guess.
-- **Dependencies:** permissive licenses only (CLAUDE.md); ask before anything else. Note each new runtime dependency's license in the relevant ADR.
-- **Data:** fixtures and screenshots use fictional names only. Durable scratch work goes in the gitignored `.review/`.
-- **Things only the owner does** (prepare them, then ask; never do them yourself): create or configure the Cloudflare account, Pages project, Worker, domain and tokens; create the GitHub App, install it and hold its private key; add CI secrets; deploy to production; review proposed `related` links; arrange the attorney reviews.
+## Phase 1 specifics
 
-## Engine facts the app relies on
-
-- API (technical design §5.1): `render(t, input, mode)` returns `blocks`, `missingFields`, `unanswered`, `relevant` (every question consulted under the current answers; show exactly these, R6) and `errata` (already excludes `audience: internal`). `suggestAnswers` gives defaults to offer; `expandRepeats` and `copyKey` handle repeatable content (ADR 0008); `toPlainText` produces plain text; `annotated` mode tags runs for highlighting and click-to-question.
-- The engine entry (`packages/engine/src/index.ts`) also exports `parseTemplateYaml` and `validateTemplate`, which pull in `yaml` and `ajv`. The app must import only the rendering modules (or a separate entry point you add), so neither ends up in the bundle; add a check that enforces this.
+- **Template changes** in this phase are limited to adding metadata (`related` links and definition tags, R5).
+- **ADRs expected:** at least the UI framework and component library, the compiled corpus format, the end-to-end test tooling, and the court-paper layout adopted for .docx.
+- **Owner-only actions here:** the Cloudflare account, Pages project, Worker, domain and tokens; the GitHub App, its installation and private key; CI secrets; production deployment; reviewing proposed `related` links; the attorney reviews.
+- **No yaml or ajv in the bundle:** add a check that enforces technical design §5.1's note.
 - Bench Notes come from `data/extracted/<release>/<n>.json` (`bench_notes` has `bench_notes`, `authority` and `related_issues`); `corpus/release.json` names the release. The Instructional Duty text (R4) and LESSER INCLUDED OFFENSES entries (R5) are parsed at compile time, not at runtime.
 - Case file v1 (technical design §7) has an `override` field for local overrides, which are Phase 2. Keep the field (null) for format stability but build nothing for it.
 

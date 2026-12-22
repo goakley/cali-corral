@@ -322,6 +322,12 @@ suggestAnswers(t: Template, input: RenderInput): Record<string, Answer>  // e.g.
 
 `RenderInput` is `{ answers, people: { [role]: { name, title, agency, pronouns } }, count?, text? }`. `RenderResult` has `blocks` (kind `p` / `bullet` / `element` / `conj`, with `number`, `label`, `depth` and `runs`), plus `missingFields`, `unanswered` and `relevant`. Unanswered choices render as their source markup and missing fields as `______`, so a preview never hides a gap and property tests catch any.
 
+Notes for callers (the app):
+- Show exactly the questions in `relevant`; it changes as answers change.
+- `errata` and block `errata` already leave out `audience: internal`; show what's listed.
+- `suggestAnswers` results are defaults to offer for confirmation, never applied silently.
+- The package entry also exports `parseTemplateYaml` and `validateTemplate`, which pull in `yaml` and `ajv`; browser code imports only the rendering modules (or a rendering-only entry point) so neither ships.
+
 Annotated mode returns the same text with each run tagged `{question}`, `{field}` or `{person}` for highlighting and click-to-question in the preview. Rendering is a pure function: the property tests assert determinism and that jury and annotated text are identical.
 
 ### 5.2 Question and answer model

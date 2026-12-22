@@ -21,13 +21,16 @@ A free, open-source, offline-capable web app (PWA) that turns CALCRIM (Californi
 
 ## Working agreements
 
-- **Git:** the default branch is `master`. Commit to `master` as work progresses.
+- **Git:** the default branch is `master`. Commit to `master` as work progresses, in small commits, and keep CI (`.github/workflows/ci.yml`) green. New packages get added to CI (lint, typecheck, tests).
 - **Work phase by phase.** Each phase brief ends with a stop point. When you reach it, stop, summarize, and wait for review. Do not start the next phase on your own.
-- **Ambiguity:** if the spec is unclear or seems wrong, add the question to `docs/QUESTIONS.md`, choose the most conservative option, and keep going.
-- **Significant technical choices** (stack, formats, contracts) get a short ADR in `docs/decisions/`.
-- **Tests:** every engine change ships with tests. Never weaken, skip or delete a failing round-trip or golden test to make CI pass; report it instead.
-- **Fixtures use fictional names only.** Never commit real case data.
+- **Ambiguity:** if the spec is unclear or seems wrong, add the question to `docs/QUESTIONS.md`, choose the most conservative option, and keep going. The owner would rather answer too many questions than have something derived wrongly.
+- **Significant technical choices** (stack, libraries, formats, contracts) get a short ADR in `docs/decisions/`. Note each new runtime dependency's license there.
+- **Tests:** every code change ships with tests. Never weaken, skip or delete a failing round-trip or golden test to make CI pass; report it instead.
+- **Templates:** never reword them. After editing one, run `node scripts/format.ts <n>` and `node scripts/stamp.ts <n>` from `packages/engine`; it must still round-trip. Suspected misprints become errata (`audience: internal` when the flaw never reaches jury text, which is then never shown to users). Never promote golden candidates; only an attorney approves goldens.
+- **Fixtures and screenshots use fictional names only.** Never commit real case data. `.cache/` may hold real case documents the owner supplied (such as a sample filing for checking .docx layout): use them only for manual or uncommitted local checks, never in automated tests, and never copy names, case numbers or text from them into the repo, commit messages or docs.
+- **Scratch work** that should survive a session goes in the gitignored `.review/`.
 - **Secrets** live in environment variables, documented in `.env.example`. Never commit them.
+- **Owner-only actions:** prepare them, then ask; never do them yourself. Creating or configuring hosting accounts, domains, GitHub Apps and tokens; adding CI secrets; deploying to production; approving proposed links between instructions; arranging attorney reviews.
 - **Be polite to courts.ca.gov:** cache downloads locally, use conditional requests (ETag / If-Modified-Since), send an identifying User-Agent with a contact address, and never fetch in parallel. The contact address comes from the `CALI_CORRAL_CONTACT` environment variable (the owner sets it locally; it is never committed). Tooling refuses to fetch if it is unset.
 
 ## Repo map
