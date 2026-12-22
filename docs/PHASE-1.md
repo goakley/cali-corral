@@ -1,6 +1,6 @@
 # Phase 1: First release (single defendant)
 
-> **Status: requirements draft (2026-12-21).** This lists every known requirement that Phase 0 did not deliver and the roadmap does not defer to Phase 2 or 3. It is not yet a working brief: deliverables, acceptance criteria and a stop point come next. Do not start Phase 1 work from this draft.
+> **Status: working brief, approved for implementation (owner, 2026-12-21).** It lists every requirement Phase 0 did not deliver and the roadmap does not defer to Phase 2 or 3, then the work plan, checkpoints, acceptance criteria and stop point. Stop at each checkpoint and at the stop point; do not start Phase 2.
 
 **Goal (SPEC, Roadmap):** a first release that attorneys can use for real trial prep on single-defendant cases.
 
@@ -8,7 +8,25 @@
 
 **Gate 0 is met** (owner, 2026-12-21): every template round-trips and the rendering rules are signed off; further golden reviews are not required first.
 
-Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design.md` first. Section references below are to `docs/SPEC.md` unless noted.
+Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md`, `docs/design/technical-design.md` and the ADRs in `docs/decisions/` first. Section references below are to `docs/SPEC.md` unless noted.
+
+## How to work
+
+- **Commit to `master`** as work progresses, in small commits; CI (`.github/workflows/ci.yml`) must stay green. Extend CI to lint, typecheck and test the new packages.
+- **Tests ship with every change.** Engine changes need engine tests. Never weaken, skip or delete a round-trip or golden test to make CI pass; report it instead.
+- **The corpus is not yours to reword.** Template changes in this phase are limited to adding metadata (`related` links and definition tags, R5). Every template must still round-trip; run `node scripts/format.ts <n>` and `node scripts/stamp.ts <n>` (from `packages/engine`) after editing one. Never correct official typos; suspected flaws become errata. Never promote golden candidates.
+- **Significant choices get an ADR** (`docs/decisions/0010-…` onward): at least the UI framework and component library, the compiled corpus format, the end-to-end test tooling, and the court-paper layout adopted for .docx.
+- **Ambiguity:** add the question to `docs/QUESTIONS.md`, take the most conservative option, keep going. The owner prefers too many questions to a wrong guess.
+- **Dependencies:** permissive licenses only (CLAUDE.md); ask before anything else. Note each new runtime dependency's license in the relevant ADR.
+- **Data:** fixtures and screenshots use fictional names only. Durable scratch work goes in the gitignored `.review/`.
+- **Things only the owner does** (prepare them, then ask; never do them yourself): create or configure the Cloudflare account, Pages project, Worker, domain and tokens; create the GitHub App, install it and hold its private key; add CI secrets; deploy to production; review proposed `related` links; arrange the attorney reviews.
+
+## Engine facts the app relies on
+
+- API (technical design §5.1): `render(t, input, mode)` returns `blocks`, `missingFields`, `unanswered`, `relevant` (every question consulted under the current answers; show exactly these, R6) and `errata` (already excludes `audience: internal`). `suggestAnswers` gives defaults to offer; `expandRepeats` and `copyKey` handle repeatable content (ADR 0008); `toPlainText` produces plain text; `annotated` mode tags runs for highlighting and click-to-question.
+- The engine entry (`packages/engine/src/index.ts`) also exports `parseTemplateYaml` and `validateTemplate`, which pull in `yaml` and `ajv`. The app must import only the rendering modules (or a separate entry point you add), so neither ends up in the bundle; add a check that enforces this.
+- Bench Notes come from `data/extracted/<release>/<n>.json` (`bench_notes` has `bench_notes`, `authority` and `related_issues`); `corpus/release.json` names the release. The Instructional Duty text (R4) and LESSER INCLUDED OFFENSES entries (R5) are parsed at compile time, not at runtime.
+- Case file v1 (technical design §7) has an `override` field for local overrides, which are Phase 2. Keep the field (null) for format stability but build nothing for it.
 
 ## Starting point (what Phase 0 delivered)
 
@@ -71,7 +89,10 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 - **Definitions:** when an instruction relies on another for a definition (2110 → 2241 for *driver*, *driving*; the fifteen "[The term *firearm* is defined in another instruction.]"), suggest it and name the terms. Warn before export if such a definition is kept without the instruction that defines it. An added definition instruction appears once, in its numerical position.
 - **Already defined earlier in the set (Q11):** at an optional (bracketed) definition already given in an earlier instruction of the set, say so and name that instruction. The user decides; nothing is removed or moved. Required definitions get no reminder.
 - **Lesser included offenses (always asked):** whenever an instruction for a charged offense is added, ask which lesser included offenses to instruct on. Show the instruction's LESSER INCLUDED OFFENSES Bench Notes verbatim, reviewed one-click links where they exist, a search for any other instruction, "None" and "Add another". Suggest the matching verdict-form instruction (3517, 3518 or 3519). The prompt never depends on links existing.
-- **Corpus work this needs:** only 4 templates have `related` links today. The extractor must propose reference, definition and lesser-included links (it parses LESSER INCLUDED OFFENSES entries and "give CALCRIM No." references), a maintainer reviews each, and templates tag the term each optional definition paragraph defines (for Q11).
+- **Corpus work this needs:** only 4 templates have `related` links today (format in technical design §4.7).
+  - Write a tool that reads the extracted records and proposes reference, definition and lesser-included links (from the LESSER INCLUDED OFFENSES entries and "give CALCRIM No." style references in text and Bench Notes). Output a review list for the owner, one line per proposed link with its evidence. Only links the owner approves are added to templates.
+  - Add a schema field that tags the term an optional definition paragraph defines, for Q11 (schema change with tests and a short ADR). Tag templates from approved proposals only.
+  - The lesser-included prompt must work, with search, before any links exist; link work never blocks the rest of Phase 1.
 
 ### R6. Questionnaire (§3)
 
@@ -101,7 +122,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
   - Index of approved instructions by number, special instructions numbered consecutively, and the checklist (given as proposed / given as modified / refused / withdrawn).
   - Each instruction on its own page, number and title at the top.
   - No blanks or unused brackets.
-  - Formatted as a court paper under the trial court rules (pleading layout).
+  - Formatted as a court paper under the trial court rules (pleading layout). Read the rules themselves on courts.ca.gov (at least rule 2.1055 and the rules on the form of papers in title 2 of the California Rules of Court) and record the layout you adopt, citing each rule, in an ADR.
 - **Jury copy:** the same text without numbers, titles and citations.
 - **Plain text / clipboard.**
 - Every export's footer names the CALCRIM release and carries the short disclaimer.
@@ -127,12 +148,15 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 ### R12. Submission relay (Community fixes and publishing; technical design §10)
 
 - New package `packages/relay`: a same-origin HTTP function written against the Fetch API, deployed as a Cloudflare Worker.
-- Phase 1 endpoints: `GET /api/v1/challenge` and `POST /api/v1/flags`. Flags become issues in this repository (`goakley/cali-corral`; one repository for code and corpus, ADR 0001) through the owner's GitHub App, labeled so template reports can be routed (`corpus/**`, ADR 0001).
+- Phase 1 endpoints: `GET /api/v1/challenge` and `POST /api/v1/flags` (contract in technical design §10; its other endpoints are later phases). Flags become issues in this repository (`goakley/cali-corral`; one repository for code and corpus, ADR 0001) through the owner's GitHub App, labeled so template reports can be routed (`corpus/**`, ADR 0001).
 - Abuse controls: per-IP rate limits, ALTCHA proof of work, size limits, schema checks, unknown fields rejected. No field can hold rendered text or case data.
+- Tests mock GitHub; no test calls GitHub or Cloudflare.
 
 ### R13. Build and deployment (Community fixes and publishing; Web delivery; ADR 0009)
 
-- On every merge: validate all templates, compile one JSON file per instruction (content-hashed names) plus Bench Notes, build the manifest with every file's SHA-256 (content-hashed file names), deploy with the app. No signing (ADR 0009).
+- On every merge: validate all templates, compile one JSON file per instruction (content-hashed names) plus Bench Notes, build the manifest with every file's SHA-256 (content-hashed file names), deploy with the app. No signing (ADR 0009). The compile step is a script (Node runs TypeScript directly, technical design §1); its output is a build artifact, never committed.
+- Manifest v1 (technical design §8) keeps `pending_fixes_file`; in Phase 1 it points to an empty list (pending fixes are Phase 2). `body_sha256` is the stamped official-text hash; `status` is `current` for every encoded instruction until a newer release is published.
+- Deployment config lives in the repo (Wrangler config, a GitHub Actions deploy workflow) and reads every credential from secrets. Until the owner has created the Cloudflare and GitHub App resources, the deploy job is skipped so CI stays green.
 - On issue and pull request events: regenerate the open-flags file (feeds the flag banners).
 - Strict Content Security Policy (network only to the app's own origin), no third-party scripts or analytics, reproducible builds with published hashes.
 - Corpus and manifest on the app's origin. Hosting: Cloudflare Pages plus a Worker for the relay, for now (owner, 2026-12-21); the code stays hosting-agnostic so the owner's Linux VM remains an option. The owner hosts the main build.
@@ -148,7 +172,7 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 
 - No account, no telemetry, no case data on any server. The only network calls: same-origin corpus and manifest fetches, and user-initiated relay submissions (template data and a note only).
 
-## Decisions (owner, 2026-12-21)
+## Decisions so far (owner, 2026-12-21)
 
 - **Gate 0** is met without further manual golden reviews.
 - **Local overrides** move to Phase 2.
@@ -162,6 +186,39 @@ Read `CLAUDE.md`, `docs/SPEC.md`, `docs/UI.md` and `docs/design/technical-design
 - **Watcher and updater:** out of scope for Phase 1.
 - **GitHub App:** owned by the owner; it files issues in this repository.
 
-## Still open
+## Work plan
 
-None. Next step: turn these requirements into a working brief with deliverables, acceptance criteria and a stop point.
+Suggested order; change it if another order is clearly better, and say why.
+
+1. **Compiled corpus and app shell** (R1, R13's compile step): templates and Bench Notes compiled to JSON, the app served locally, offline caching.
+2. **Core loop** (R4, R6, R7, R2): picker, questionnaire, live and annotated preview with errata, people and counts entered on demand. **Checkpoint A** follows.
+3. **Case files** (R3): save, open, duplicate, encryption, migrations, the unsaved-changes indicator.
+4. **Editing and export** (R8, R9): hand edits, special instructions, the .docx proposed set and jury copy, plain text.
+5. **Suggestions** (R5): references, definitions, Q11, the lesser-included prompt; the link-proposal tool and its review list.
+6. **Freshness** (R10) and **build and deployment config** (R13).
+7. **Relay and flags** (R11, R12). **Checkpoint B** follows.
+8. **Disclaimers, attribution and privacy** (R14, R15), then the acceptance criteria.
+
+### Checkpoints
+
+- **Checkpoint A (after step 2):** stop and show the owner a locally running app where an instruction can be picked, answered and previewed. The questionnaire layout is provisional (R6), so the owner decides whether to keep it before more is built on it. Summarize what works and any questions, then wait.
+- **Checkpoint B (relay and deploy):** when the relay and deploy workflow work locally with mocks, list exactly what the owner must set up: Cloudflare project and Worker, domain, API token, the GitHub App's permissions and installation, CI secrets, `.env.example` entries. Continue with work that doesn't need them while waiting.
+- **Link review:** when the link-proposal review list is ready, hand it to the owner and continue with other work.
+
+## Acceptance criteria
+
+- [ ] CI green: lint, typecheck, all engine tests (round-trip, property, golden), and unit tests for the app and relay.
+- [ ] End-to-end browser tests with fictional data cover: pick → answer → preview → save → reopen → export (.docx, jury copy, plain text); an encrypted case file round trip; the app working with service workers disabled and without the File System Access API; offline launch after a first visit.
+- [ ] A check shows the shipped bundle contains no `yaml` or `ajv`, and that no request leaves the app's origin during the end-to-end run.
+- [ ] Every one of the 782 instructions can be picked, fully answered and exported without errors (an automated sweep with generated answers is fine).
+- [ ] Preview and export text match the engine's jury output exactly (tested); the eight goldens export with exactly their approved text.
+- [ ] Manifest and hash checks are tested: a corrupt file (old corpus kept), an older manifest (refused), the offline schedule warning.
+- [ ] The relay passes its tests with GitHub mocked: schema, size limits, unknown fields, proof of work, rate limits.
+- [ ] Manual check notes for Microsoft Edge (Windows if possible), Firefox and Safari, recorded in `docs/design/`.
+- [ ] The .docx layout has been compared locally with the owner's sample filing (nothing from it committed) and any differences are listed for the owner.
+- [ ] Required disclaimers and attribution are in place (R14).
+- [ ] `docs/SPEC.md`, the technical design and `.env.example` reflect what was built; the new ADRs are written.
+
+## Stop point
+
+When the acceptance criteria are met, **stop**. In your final message, summarize what works, what doesn't, open questions, what the owner must do to deploy, and what remains for Gate 1. These belong to the owner, not you: production deployment, the attorney's review of the .docx layout, the California attorney's review of the disclaimers and licensing, and the two-attorney trial use. Do not start Phase 2.

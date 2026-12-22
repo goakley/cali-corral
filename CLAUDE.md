@@ -4,7 +4,7 @@ A free, open-source, offline-capable web app (PWA) that turns CALCRIM (Californi
 
 - Product spec: `docs/SPEC.md`
 - UI direction: `docs/UI.md`
-- Current phase brief: `docs/PHASE-0.md`
+- Current phase brief: `docs/PHASE-1.md` (Phase 0, done: `docs/PHASE-0.md`)
 - Decisions: `docs/decisions/` (short ADRs, `NNNN-title.md`)
 - Open questions for the owner: `docs/QUESTIONS.md`
 
